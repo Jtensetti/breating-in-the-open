@@ -42,13 +42,17 @@ A starting point sets only where a new character first appears. It does not choo
 
 ### Work along the way
 
-You can travel without taking a job. The current build has 31 named residents with one request each, spread across Kite's End, Little Kettle, the four home villages, Leth, seven nearby islands, twelve harbours and three distant forks in the air routes. Harbour requests lead out along the side roads to nearby workplaces.
+You can travel without taking a job. Fifty-six named residents have a first request each, spread across Kite's End, Little Kettle, the four home villages, Leth, the islands, twelve harbours, the towns and the Underfold. Harbour requests lead out along the side roads to nearby workplaces.
+
+Some of them have more to say once you know each other. Etta at The Low Ferry and Ephra Vale at Crow's Rest share a story in six chapters that ends at Bram's table, and the traveller decides where one sheet of paper will hang. Each home also asks for help with an instance, a Breath Pillar and an errand to the next people along. A few requests wait for rain, nightfall or a waking pillar. Nobody is turned away because of their people.
 
 You can hear a request before you commit, carry several at once or drop one. The server recognises relevant things you did before the conversation. The journal shows a bearing only when you ask for one.
 
 In Brindlewick, Edda wants to loosen a knot without scorching her sister’s net. In Reedle, Toma has wagered a year’s rent on rain in clear weather. Both jobs use the same tools. You can experiment with them before speaking to anyone.
 
-These are short jobs. Longer branching stories, failed deliveries and conflicts between residents belong to [stage 3](docs/ETAPPER.md).
+In the outer towns anybody at their bench will trade. Prices follow what each town makes and lacks, so ore bought cheaply in the hills sells well where the smithies are.
+
+Failed deliveries and conflicts between residents belong to [stage 3](docs/ETAPPER.md).
 
 ## Build and run
 

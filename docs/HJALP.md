@@ -74,7 +74,7 @@ Talk to Iven Pike beside the fruit stall. **Where does the brook go?** gets you 
 
 * Iven will show you where to fill the water bottle. Notice the sparks rising past the pot, even when the wind drops. Open your wing just above a cooking fire for a short climb. Orla Wick can show you how to get lift from burning grass too. You can also put out the flames with water.
 * Ask Mara Finch about the grate and the landing at Little Kettle. Kit Alder knows which lift goes down to Old Kettle and how to find the lower quay. Ask Nella Voss about making Soup before setting off for The Bellfoundry.
-* **Bag → Journal** lists the promises you made. **Field notes** keeps discoveries from your own experiments, including things you tried before you met anyone. When you return to a resident, choose your payment in goods or Breeze. The signal lantern stays lit for other travellers. Each traveller keeps a separate journal and can still lend a hand.
+* **Bag → Journal** lists the promises you made. **Field notes** keeps discoveries from your own experiments, including things you tried before you met anyone. When you return to a resident, choose your payment in goods or Breeze. Someone you have helped may bring up something else the next time you meet. Two people can ask for the same thing. Once you have settled it with one of them, the other will know. The signal lantern stays lit for other travellers. Each traveller keeps a separate journal and can still lend a hand.
 
 ### On a longer flight
 
@@ -207,6 +207,12 @@ Look for the stable keepers on the side roads out of Old Kettle, Brindlewick, Cr
 For a shared catch, the first person walks up quietly from behind. Helpers keep their feet on the ground within reach of the animal. If it turns on you, step away, let it settle and try again. A helper charging in can scatter the entire attempt.
 
 A practiced glider can take the last place. Keep **Space** held, tap **X** for trim, then press **E** on a shallow descent just above the saddle. On a shared catch the others must already have their hands in place. Diving at the animal or jumping beside it is too fast or too short. Fire, an attack or an obstruction can break contact. Waiting in the saddle or pushing against a wall earns no trust. If you want to make the journey alone, all the public roads can be walked.
+
+## Trading in the outer towns
+
+Walk up to somebody at their bench and press **E**. Under their greeting you see what that trade deals in, what one unit costs and what it brings. A market floor deals in all eight goods. Other trades buy and sell only what they use or make.
+
+Prices follow the town. Hills full of ore sell it cheaply, and a town with more smithies than ore pays well for it. If something has to be brought in, the panel names the nearest town with some to spare. Each unit you buy makes the next one dearer, and each one you sell makes the next worth less. By the next morning half of what travellers moved has evened out.
 
 ## Trading in Leth
 

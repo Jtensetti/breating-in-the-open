@@ -1,7 +1,7 @@
 //! Den enskildes anteckningar och ortens ljus har olika ägare.
 //! Kvittot, den ändrade packningen och fyrens tillstånd går i samma transaktion.
 use super::*;
-use karna::uppdrag::{Mal, Svar, arbete};
+use karna::uppdrag::{Mal, Svar, arbete, story};
 
 impl Hjarta {
     pub(super) fn notera(&mut self, id: u64, spar: Spar) -> bool {
@@ -37,7 +37,10 @@ impl Hjarta {
             if pl.rum != 0 || !pl.pos.is_finite() || pl.pos.distance(a.pos) > 6. {
                 return Err("for_langt");
             }
-            if !j.minnen.contains(&Spar::Motte(nr)) {
+            if a.rival.is_some_and(|n| j.klara.contains(&n)) {
+                return Err("arbete_forbi");
+            }
+            if !j.minnen.contains(&Spar::Motte(a.hos.unwrap_or(nr))) || !a.oppet(j) {
                 return Err("arbete_prata");
             }
         }
@@ -66,7 +69,7 @@ impl Hjarta {
                     return Err("arbete_prata");
                 }
                 let jag = self.mer(id);
-                if !a.mal.iter().all(|&m| j.uppfyllt(m, &jag)) {
+                if !a.redo(j, &jag, self.tid(), &self.saml.vackta) {
                     return Err("arbete_saknas");
                 }
                 let (sak, antal) = if svar == Svar::Lamna {
@@ -85,10 +88,17 @@ impl Hjarta {
                     return Err("arbete_saknas");
                 }
                 let kar = self.kar.get_mut(&id).unwrap();
-                kar.d.journal.aktiva.retain(|n| *n != nr);
+                kar.d.journal.aktiva.retain(|n| *n != nr && Some(*n) != a.rival);
                 kar.d.journal.klara.push(nr);
                 kar.andrad = true;
-                if !self.saml.fyrar.contains(&nr) {
+                if let Some((a, b)) = story::homes(nr) {
+                    // As much as one fair trade between the two peoples.
+                    self.saml.andra(a, b, 0.6);
+                    self.andrat.insert("samhalle");
+                    self.sag_varlden();
+                }
+                // A chapter has no lantern of its own. Its host's is already there.
+                if a.hos.is_none() && !self.saml.fyrar.contains(&nr) {
                     self.saml.fyrar.push(nr);
                     self.andrat.insert("samhalle");
                     self.sag_varlden();
@@ -124,6 +134,48 @@ mod prov {
             smedja: false,
         }
     }
+    #[test]
+    fn the_sheet_can_only_be_settled_once_and_chapters_wait_their_turn() {
+        use karna::uppdrag::story::{ARCHIVE, EPHRA, ERRANDS, SCHOOL};
+        let mut h = Hjarta::ny(crate::val(0, ":memory:".into())).unwrap();
+        let id = 81;
+        h.bok.db.execute("INSERT INTO kar(id) VALUES(?)", [id]).unwrap();
+        h.lagg_kar(id, Data::default());
+        for nr in [37, 38, EPHRA] { h.notera(id, Spar::Motte(nr)); }
+        // Nobody brings up the sheet with a stranger, nor pays for work not done.
+        for nr in [56, 57, ARCHIVE, SCHOOL] { assert_eq!(h.svara(id, nr, Svar::Ta, &vid(nr)), Err("arbete_prata")); }
+        h.kar.get_mut(&id).unwrap().d.journal.klara.extend([37, 56]);
+        h.svara(id, 57, Svar::Ta, &vid(57)).unwrap();
+        assert_eq!(h.svara(id, 57, Svar::Lamna, &vid(57)), Err("arbete_saknas"));
+        h.klarat(6, vec![id], 0.);
+        h.svara(id, 57, Svar::Lamna, &vid(57)).unwrap();
+        // Both people are asked. Only one of them can have it.
+        for nr in [ARCHIVE, SCHOOL] { h.svara(id, nr, Svar::Ta, &vid(nr)).unwrap(); }
+        assert!(h.ge(1, id, &[(Sak::Tra, 1), (Sak::Frostglas, 1)], "test"));
+        let glass = h.bok.har(id as i64, Sak::Frostglas);
+        h.svara(id, SCHOOL, Svar::Lamna, &vid(SCHOOL)).unwrap();
+        assert!(h.kar[&id].d.journal.aktiva.is_empty());
+        for svar in [Svar::Ta, Svar::Lamna, Svar::Varor] { assert_eq!(h.svara(id, ARCHIVE, svar, &vid(ARCHIVE)), Err("arbete_forbi")); }
+        assert_eq!(h.bok.har(id as i64, Sak::Frostglas), glass);
+        // The choice is in the saved journal and no chapter claims a lantern.
+        h.spola();
+        let saved: String = h.bok.db.query_row("SELECT data FROM kar WHERE id=?", [id], |r| r.get(0)).unwrap();
+        h.lagg_kar(id, las_kar(&saved).unwrap());
+        assert_eq!(h.svara(id, ARCHIVE, Svar::Ta, &vid(ARCHIVE)), Err("arbete_forbi"));
+        h.svara(id, 61, Svar::Ta, &vid(61)).unwrap();
+        assert!(h.saml.fyrar.is_empty());
+        // An errand between two homes counts once towards their trust.
+        h.kar.get_mut(&id).unwrap().d.journal.klara.push(0);
+        let before = h.saml.par;
+        for nr in [0, 1] { h.notera(id, Spar::Motte(nr)); }
+        h.svara(id, ERRANDS, Svar::Ta, &vid(ERRANDS)).unwrap();
+        assert!(h.ge(2, id, &[(Sak::Vass, 2)], "test"));
+        h.svara(id, ERRANDS, Svar::Lamna, &vid(ERRANDS)).unwrap();
+        assert!(h.svara(id, ERRANDS, Svar::Lamna, &vid(ERRANDS)).is_err());
+        assert!((h.saml.par[0] - before[0] - 0.6).abs() < 1e-4);
+        assert_eq!(h.saml.par[1..], before[1..]);
+    }
+
     #[test]
     fn saddle_pay_survives_abandonment_reload_and_a_second_rider() {
         use karna::uppdrag::saddle::FIRST;

@@ -16,6 +16,8 @@ pub const DAY: f64 = 1440.;
 pub const HOUR: f32 = 60.;
 /// The clock starts at this part of a day, as the sky draws it.
 const START: f64 = 0.36 * DAY;
+/// The hours when a town lights its windows.
+pub fn dark(time: f64) -> bool { !(0.27..0.75).contains(&(time / DAY + 0.36).fract()) }
 /// Rain that sends people in, between a drizzle at 0 and a downpour at 1.
 pub const SHOWER: f32 = 0.25;
 /// Longest walk to a workbench or a neighbour, in seconds.
@@ -510,6 +512,10 @@ impl Life {
             (leg.spot, !leg.outside, leg.doing)
         };
         Now { at, doing, indoors, goal: leg.spot, plan: leg.doing, laden: doing == Doing::Walk && i > 0 && legs[i - 1].doing == Doing::Shop }
+    }
+    /// The bench they stand at just now, for whoever wants to trade.
+    pub fn bench(&self, now: &Now) -> Option<Address> {
+        self.work.filter(|_| now.indoors && matches!(now.doing, Doing::Work | Doing::Talk)).map(|w| w.0)
     }
     pub fn home(&self) -> &'static Building {
         self.home

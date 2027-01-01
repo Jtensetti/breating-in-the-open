@@ -10,6 +10,7 @@ pub mod people;
 mod repetition;
 mod places;
 pub mod spans;
+pub mod trade;
 pub use architecture::*;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Use {

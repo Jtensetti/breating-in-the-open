@@ -95,8 +95,8 @@ func _forget() -> void:
 
 ## Ask once for what they are doing, then for their trade, then for home.
 var _heard := {}
-func greet(who: Dictionary, hud: Node) -> void:
-	if who.is_empty(): return
+func greet(who: Dictionary, hud: Node) -> String:
+	if who.is_empty(): return ""
 	var n: int = _heard.get(who.id, 0)
 	_heard[who.id] = n + 1
 	var line := ""
@@ -109,6 +109,7 @@ func greet(who: Dictionary, hud: Node) -> void:
 			if who.family.is_empty(): line = Text.t("folk_alone")
 			else: line = Text.t("folk_home_%d" % (int(who.id >> 16) % 3), [who.family[int(who.id >> 16) % who.family.size()]])
 	hud.tal(who.name, line)
+	return line
 
 func count() -> int:
 	return _figures.size()

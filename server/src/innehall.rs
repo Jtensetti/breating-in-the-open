@@ -136,7 +136,7 @@ fn original_population(c: Cell) -> Vec<Bo> {
         for &k in djur { if let Some(p) = plats(&mut s, m, 9.0) { v.push((k, p, None, 0)); } }
     }
     if !c.under {
-        for a in karna::uppdrag::alla().iter().skip(6).filter(|a| !karna::uppdrag::saddle::is_keeper(a.nr)) {
+        for a in karna::uppdrag::alla().iter().skip(6).filter(|a| a.nr < karna::uppdrag::saddle::FIRST) {
             if !ar_under(a.pos.y) && inne(vec2(a.pos.x,a.pos.z)) { v.push((Sort::Ledare, a.pos + Vec3::Y*0.2, None, a.nr as u16)); }
         }
         for (i, ort) in YTTRE.iter().enumerate() {
@@ -169,7 +169,7 @@ fn original_population(c: Cell) -> Vec<Bo> {
     // Append the new mill residents after the old herd entries, preserving
     // earlier per-cell ordinals used for persistent actor IDs.
     if c.under {
-        for a in karna::uppdrag::alla().iter().filter(|a| a.nr >= 45 && ar_under(a.pos.y)) {
+        for a in karna::uppdrag::alla().iter().filter(|a| a.nr >= 45 && a.hos.is_none() && ar_under(a.pos.y)) {
             if inne(vec2(a.pos.x, a.pos.z)) {
                 v.push((Sort::Ledare, a.pos + Vec3::Y * 0.2, None, a.nr as u16));
             }
@@ -187,6 +187,11 @@ fn original_population(c: Cell) -> Vec<Bo> {
                 v.push((Sort::Ledare, a.pos + Vec3::Y * 0.2, None, a.nr as u16));
             }
         }
+    }
+    // The map keeper arrives after everyone else for the same reason.
+    if !c.under {
+        let e = &karna::uppdrag::alla()[karna::uppdrag::story::EPHRA as usize];
+        if inne(vec2(e.pos.x, e.pos.z)) { v.push((Sort::Ledare, e.pos + Vec3::Y * 0.2, None, e.nr as u16)); }
     }
     let mut homes = v.into_iter().enumerate().filter(|(_, x)| !matches!(x.0.def().lag, Lag::Kvav) || (zon(0, x.1) != Zon::Fred && (!c.under || vec2(x.1.x, x.1.z).distance(NEDRE) > VALV_R + 1.))).map(|(n, (sort, pos, folk, nr))| {
         let id = resident_id(c, n);

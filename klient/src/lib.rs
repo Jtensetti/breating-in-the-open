@@ -467,7 +467,7 @@ impl Varldsvy {
         }
         if b.is_none() { if let Some(m) = self.ingang(p) { return varray!["ga_in", MALLAR[m].namn[0], m as i32]; } if matches!(s.rum, Rum::Instans(_)) { return VarArray::new(); } }
         if b.is_none() && let Some(near) = self.neighbours.close() {
-            return varray!["greet", near.person.given, -1];
+            return varray![if self.neighbours.counter { "counter" } else { "greet" }, near.person.given, -1];
         }
         b.map_or(VarArray::new(), |b| varray![b.1.as_str(), b.2.as_str(), b.3])
     }
@@ -648,6 +648,15 @@ impl Varldsvy {
             TillKlient::Nej(n) => self.hand(vdict! { "typ" => "nej", "nyckel" => n.as_str() }),
             TillKlient::Marknad(b) => { let j = serde_json::to_string(&b).unwrap_or_default(); self.hand(vdict! { "typ" => "marknad", "json" => j.as_str() }); }
             TillKlient::Byte(b) => { let j = serde_json::to_string(&b).unwrap_or_default(); self.hand(vdict! { "typ" => "byte", "json" => j.as_str() }); }
+            TillKlient::Counter { seed, floor, rows } => {
+                use karna::varld::towns::{outer, trade};
+                let book = trade::town(seed).map(|t| &trade::books()[t]);
+                let rows: VarArray = rows.iter().map(|&(good, ask, give)| {
+                    let from = book.and_then(|b| b.from[trade::GOODS.iter().position(|&g| g == good)?]).map_or("", |t| outer()[t as usize].name);
+                    varray![good.0 as i64, ask as i64, give as i64, from].to_variant()
+                }).collect();
+                self.hand(vdict! { "typ" => "counter", "seed" => seed as i64, "floor" => floor as i64, "rows" => &rows });
+            }
             TillKlient::Karaktar(d) => self.hand(vdict! { "typ" => "karaktar", "data" => &PackedByteArray::from(d.as_slice()) }),
             _ => {}
         }

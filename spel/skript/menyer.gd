@@ -956,6 +956,7 @@ func visa_flikar(f: String) -> void:
 func uppdatera() -> void:
 	if skarm == "ingang": _update_gate()
 	if skarm == "island": _update_barter()
+	if skarm == "counter": _update_counter()
 	if skarm == "flikar" and flik == "handel": _uppdatera_varor()
 	if skarm == "flikar" and flik in ["vaska", "tillverka", "grupp", "klan", "folken"] and not (get_viewport().gui_get_focus_owner() is LineEdit): _fyll()
 func _fyll() -> void:
@@ -1084,6 +1085,59 @@ func island_visit(index: int, name_tag: String, returning := false) -> void:
 	if returning: ask.grab_focus()
 	else: _fokus.call_deferred(options)
 
+# A bench in the outer towns. The server prices each unit and answers with the
+# shelf as it stands, so this panel only ever shows what it was told.
+var _keeper := {}
+func ask_counter(who: Dictionary, line: String) -> void:
+	_keeper = {"who": who, "line": line, "rows": []}
+	spel.kmd({"Counter": {"seed": who.bench[0], "floor": who.bench[1]}})
+func counter(h: Dictionary) -> void:
+	if _keeper.is_empty() or _keeper.who.bench != [h.seed, h.floor]: return
+	_keeper.rows = h.rows
+	if skarm == "counter": _update_counter()
+	elif skarm == "": _show_counter()
+func _show_counter() -> void:
+	var v := _panel("counter", maxf(640, _storlek(560)), _keeper.who.name)
+	v.add_child(_text(_keeper.line, 19, LJUS, true))
+	var purse := _text("", 15, TURKOS)
+	purse.name = "Purse"
+	v.add_child(purse)
+	var list := _rulle(300)
+	v.add_child(list.get_meta("rulle"))
+	for row: Array in _keeper.rows:
+		var good := int(row[0])
+		var about := _text("", 15)
+		about.name = "About%d" % good
+		about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var line := _hrad([Bilder.sak(good), about])
+		for sell in [false, true]:
+			var b := _knapp("", func():
+				for now: Array in _keeper.rows:
+					if int(now[0]) == good: spel.kmd({"Deal": {"seed": _keeper.who.bench[0], "floor": _keeper.who.bench[1], "good": good, "sell": sell, "price": int(now[2 if sell else 1])}}))
+			b.name = "%s%d" % ["Sell" if sell else "Buy", good]
+			b.custom_minimum_size.x = _storlek(128)
+			line.add_child(b)
+		list.add_child(line)
+	v.add_child(_knapp(Text.t("ar_hej"), stang_allt))
+	_update_counter()
+	_fokus.call_deferred(v)
+func _update_counter() -> void:
+	var purse := rot.find_child("Purse", true, false) as Label
+	purse.text = "%s: %d" % [Text.t("bris"), antal(0)]
+	for row: Array in _keeper.rows:
+		var good := int(row[0])
+		var about := rot.find_child("About%d" % good, true, false) as Label
+		if not about: continue
+		about.text = Text.t("counter_own", [saknamn(good), antal(good)])
+		if row[3] != "": about.text += "\n" + Text.t("counter_from", [row[3]])
+		for sell in [false, true]:
+			var price := int(row[2 if sell else 1])
+			var b := rot.find_child("%s%d" % ["Sell" if sell else "Buy", good], true, false) as Button
+			b.text = Text.t(("counter_full" if sell else "counter_none") if price == 0 else "counter_sell" if sell else "counter_buy", [] if price == 0 else [price])
+			b.accessibility_description = about.text
+			b.disabled = price == 0 or (antal(good) < 1 if sell else antal(0) < price)
+			if b.disabled and b.has_focus(): _fokus(rot)
+
 func _update_barter() -> void:
 	var trade := rot.find_child("Barter",true,false) as Button
 	var stock := rot.find_child("Stock",true,false) as Label
@@ -1115,16 +1169,25 @@ func _point_ahead(v: Container, nr: int) -> void:
 func _local_line(nr: int) -> String:
 	return Text.t("tal_ledare_%d" % nr) if nr < 5 else Text.t("local_%d" % nr)
 
+# What this resident would bring up now, beyond their own first request.
+func _chapters(nr: int, jobs: Array) -> Array:
+	return jobs.filter(func(j): return j.get("hos") != null and int(j.hos) == nr and j.oppet and not j.klar)
+
 func _conversation(a: Dictionary, lesson := false, rail := false) -> void:
 	var nr := int(a.nr)
 	var title: String = Text.namn("@ledare_%d" % nr) if nr < 6 else a.namn
+	var jobs := arbeten()
 	var v := _panel("arbete", 490, title)
 	speaker = Vector3(a.pos[0],a.pos[1],a.pos[2])
 	v.get_parent().size_flags_horizontal = Control.SIZE_SHRINK_END
 	var voice := _local_line(nr)
 	if rail and a.has("school"): voice = Text.t(a.school)
 	elif lesson: voice = Val.fyll(Text.t("lesson_%d" % nr))
-	elif a.klar: voice = a.svar
+	elif a.has("utan"): voice = a.utan
+	else:
+		if a.klar: voice = a.svar
+		for j in jobs:
+			if j.klar and j.get("hos") != null and int(j.hos) == nr: voice = j.svar
 	if nr == 0 and not lesson and spel.varldmer.get("klapp") != null:
 		var news := Text.t("tal_klapp_hel" if spel.varldmer.klapp else "tal_klapp_monster")
 		if a.klar: v.add_child(_text(news, 16, TURKOS))
@@ -1140,6 +1203,8 @@ func _conversation(a: Dictionary, lesson := false, rail := false) -> void:
 		options.add_child(_knapp(Text.t("ask_lesson" if nr == 6 else "ask_%d" % nr), _conversation.bind(a,true)))
 	if not a.klar:
 		options.add_child(_knapp(a.titel if a.aktiv else Text.t("ask_job"), _visa_arbete.bind(a,true)))
+	for j in _chapters(nr, jobs):
+		options.add_child(_knapp(("✓  " if j.aktiv and j.redo else "") + j.titel, _visa_arbete.bind(j,true)))
 	if lesson or a.klar: _point_ahead(options,nr)
 	options.add_child(_knapp(Text.t("ar_hej"),stang_allt))
 	_fokus.call_deferred(options)
@@ -1171,7 +1236,7 @@ func arbetsrad(nr: int, tack: bool, vem: String) -> void:
 	if tack:
 		spel.hud.tal(vem, alla[nr].svar)
 	elif not oppen() and spel.inne:
-		if alla[nr].aktiv:
+		if alla[nr].aktiv and _chapters(nr, alla).is_empty():
 			_visa_arbete(alla[nr], true)
 		else:
 			_conversation(alla[nr])

@@ -457,8 +457,13 @@ func _knappar(s: Vector2) -> int:
 			if Input.is_action_just_pressed("anvand"):
 				if handling == "ward_trade": kmd({"Barter": int(g[2])})
 				else: menyer.visa_flikar("tillverka")
-		elif handling == "greet":
-			if Input.is_action_just_pressed("anvand"): residents.greet(varld.greet(), hud)
+		elif handling in ["greet", "counter"]:
+			if Input.is_action_just_pressed("anvand"):
+				var who: Dictionary = varld.greet()
+				var line := residents.greet(who, hud)
+				if who.get("bench", []).size() == 2:
+					hud.pratare.clear() # The panel carries the same words.
+					menyer.ask_counter(who, line)
 		elif handling in ["ga_in", "valj_folk"]:
 			if Input.is_action_just_pressed("anvand"):
 				if handling == "valj_folk": menyer.visa_valj_folk()
@@ -531,6 +536,7 @@ func _handelse(h: Dictionary) -> void:
 		"chatt": hud.chatt(h)
 		"marknad": menyer.marknad(JSON.parse_string(h.json))
 		"byte": menyer.byte(JSON.parse_string(h.json))
+		"counter": menyer.counter(h)
 		"karaktar": menyer.spara_karaktar(h.data)
 		"nere": pass
 		"rum": yaw = 0.0 if h.mall >= 0 else yaw

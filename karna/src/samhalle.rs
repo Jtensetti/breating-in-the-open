@@ -51,7 +51,7 @@ impl Samhalle {
         self.released |= bit;
         new
     }
-    fn andra(&mut self, a: u8, b: u8, d: f32) { if a != b { let v = &mut self.par[par(a, b)]; *v = (*v + d).clamp(0.0, 100.0); } }
+    pub fn andra(&mut self, a: u8, b: u8, d: f32) { if a != b { let v = &mut self.par[par(a, b)]; *v = (*v + d).clamp(0.0, 100.0); } }
     /// Två spelare gör något bra ihop. Samma par räknas högst tre gånger per dygn, med fallande värde.
     pub fn samarbete(&mut self, a: (u64, u8), b: (u64, u8), vad: Gemensamt, nu: f64) -> bool {
         if a.1 == b.1 || a.0 == b.0 { return false; }

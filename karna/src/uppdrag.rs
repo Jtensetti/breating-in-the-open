@@ -10,6 +10,7 @@ use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
 pub mod saddle;
+pub mod story;
 pub mod waterline;
 
 // The two observations use the existing journal encoding. Slots 0–3
@@ -74,6 +75,28 @@ pub enum Mal {
     Lamna(Sak, u32),
     Gjuteriet,
     Suck,
+    /// Any one of these instance victories, as bits in `JagMer::klarat`.
+    Vunnit(u16),
+    /// True of the world around the host as the work is handed in.
+    Nu(Moment),
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Moment {
+    Rain,
+    Night,
+    /// At least one Breath Pillar is awake.
+    Awake,
+}
+
+impl Moment {
+    pub fn holds(self, at: Vec3, time: f64, awake: &[bool; 4]) -> bool {
+        match self {
+            Moment::Rain => crate::kropp::ground::rain(at, time) > 0.1,
+            Moment::Night => crate::varld::towns::people::dark(time),
+            Moment::Awake => awake.contains(&true),
+        }
+    }
 }
 
 pub type Rad = &'static str;
@@ -89,6 +112,12 @@ pub struct Arbete {
     pub mal: Vec<Mal>,
     pub lon: u32,
     pub vara: Sak,
+    /// The resident who tells this chapter, if somebody else's number.
+    pub hos: Option<u8>,
+    /// Any one of these has to be settled first. Empty means none.
+    pub efter: &'static [u8],
+    /// Settling that one rules this one out.
+    pub rival: Option<u8>,
 }
 
 impl Journal {
@@ -106,6 +135,9 @@ impl Journal {
             Mal::Lamna(s, n) => jag.antal(s) >= n,
             Mal::Gjuteriet => jag.klarat & 1 != 0,
             Mal::Suck => !jag.suckar.is_empty(),
+            Mal::Vunnit(any) => jag.klarat & any != 0,
+            // Needs the world. See `Arbete::redo`.
+            Mal::Nu(_) => false,
         }
     }
 }
@@ -247,6 +279,9 @@ fn katalog() -> Vec<Arbete> {
             mal,
             lon,
             vara,
+            hos: None,
+            efter: &[],
+            rival: None,
         });
     };
     let folk = |i| {
@@ -653,6 +688,7 @@ fn katalog() -> Vec<Arbete> {
         27, Sak::Malm,
     );
     saddle::append(&mut v);
+    story::append(&mut v);
     v
 }
 
@@ -770,6 +806,9 @@ fn hamnar(v: &mut Vec<Arbete>) {
             mal: vec![Bevittna(Gard(i as u8, 0)), andra],
             lon: 32,
             vara,
+            hos: None,
+            efter: &[],
+            rival: None,
         });
     }
 }
@@ -784,9 +823,20 @@ impl Arbete {
             "@ledare_4",
             "@ledare_5",
         ]
-        .get(self.nr as usize)
+        .get(self.hos.unwrap_or(self.nr) as usize)
         .copied()
         .unwrap_or(self.namn)
+    }
+    /// Whether the host would bring this up with this traveller.
+    pub fn oppet(&self, j: &Journal) -> bool {
+        (self.efter.is_empty() || self.efter.iter().any(|n| j.klara.contains(n)))
+            && !self.rival.is_some_and(|n| j.klara.contains(&n))
+    }
+    pub fn redo(&self, j: &Journal, jag: &crate::proto::JagMer, time: f64, awake: &[bool; 4]) -> bool {
+        self.mal.iter().all(|&m| match m {
+            Mal::Nu(x) => x.holds(self.pos, time, awake),
+            _ => j.uppfyllt(m, jag),
+        })
     }
 }
 
@@ -888,7 +938,11 @@ mod tests {
         use std::collections::HashSet;
         let mut names = HashSet::new();
         for a in alla() {
-            assert!(a.pos.is_finite() && names.insert(a.servernamn()));
+            // A chapter shares its host's body and name. Everybody else has their own.
+            match a.hos {
+                Some(h) => assert_eq!((a.servernamn(), a.pos), (arbete(h).unwrap().servernamn(), arbete(h).unwrap().pos)),
+                None => assert!(a.pos.is_finite() && names.insert(a.servernamn())),
+            }
             assert!(!a.mal.is_empty() && a.lon > 0 && a.vara.giltig());
             let mut costs = HashSet::new();
             for goal in &a.mal {

@@ -5,7 +5,8 @@ use karna::{
     data::Sak,
     session::Session,
     uppdrag::{Spar::*, *},
-    varld::{YTTRE, hissar, rescue, rivers, school, wards},
+    instans::MALLAR,
+    varld::{REGION, YTTRE, dungeon, hissar, hojd, rescue, rivers, school, wards},
     vec3,
 };
 use serde_json::{Value, json};
@@ -99,8 +100,28 @@ fn ledtrad(s: Spar) -> (String, Option<Vec3>) {
     (rad.to_string(), p)
 }
 
-fn rad(m: Mal, s: &Session) -> Value {
+fn rad(a: &Arbete, m: Mal, s: &Session) -> Value {
+    let here = Some(a.pos);
     let (text, pos) = match m {
+        Mal::Vunnit(any) if any.is_power_of_two() => {
+            let i = any.trailing_zeros() as usize;
+            let q = match i {
+                0..=3 => dungeon(i),
+                4..=7 => REGION[i - 4].mitt,
+                // Old Survey, above the last way down.
+                _ => karna::Vec2::ZERO,
+            };
+            (format!("Complete {}", MALLAR[i].namn[1]), Some(vec3(q.x, hojd(q.x, q.y), q.y)))
+        }
+        Mal::Vunnit(_) => ("Wake a Breath Pillar".to_string(), None),
+        Mal::Nu(x) => {
+            let text = match x {
+                Moment::Rain => format!("Stand with {} in a shower", a.namn),
+                Moment::Night => format!("Visit {} after dark", a.namn),
+                Moment::Awake => "Bring news of a waking Breath Pillar".to_string(),
+            };
+            return json!({"text":text, "ok":x.holds(a.pos, s.tid(), &s.vmer.vackta), "pos":here});
+        }
         Mal::Bevittna(x) => ledtrad(x),
         Mal::Antingen(x, y) => {
             let (a, p) = ledtrad(x);
@@ -125,13 +146,16 @@ fn rad(m: Mal, s: &Session) -> Value {
 pub(super) fn lista(s: &Session) -> String {
     let j = &s.journal;
     let r:Vec<_>=alla().iter().map(|a|{
-        let mal:Vec<_>=a.mal.iter().map(|&m|rad(m,s)).collect();
+        let mal:Vec<_>=a.mal.iter().map(|&m|rad(a,m,s)).collect();
         let mut row = json!({"nr":a.nr, "namn":a.namn, "ort":a.ort, "pos":a.pos, "titel":a.titel, "fraga":a.fraga,
             "svar":a.svar, "lon":format!("{} × {}", a.lon,Sak::Bris.namn()[1]), "vara":format!("2 × {}",a.vara.namn()[1]),
-            "aktiv":j.aktiva.contains(&a.nr), "klar":j.klara.contains(&a.nr), "kand":j.minnen.contains(&Motte(a.nr)),
-            "tand":s.vmer.fyrar.contains(&a.nr),"redo":a.mal.iter().all(|&m|j.uppfyllt(m,&s.mer)), "mal":mal});
+            "aktiv":j.aktiva.contains(&a.nr), "klar":j.klara.contains(&a.nr), "kand":a.hos.is_none() && j.minnen.contains(&Motte(a.nr)), "hos":a.hos, "oppet":a.oppet(j),
+            "tand":s.vmer.fyrar.contains(&a.nr),"redo":a.redo(j, &s.mer, s.tid(), &s.vmer.vackta), "mal":mal});
         if a.nr == waterline::JOB && s.vmer.fyrar.contains(&a.nr) && !j.klara.contains(&a.nr) {
             row["fraga"] = json!("The net’s up, but my brother still finds apples in his pots. I pay every witness once. Take water at The Hollow Pear, check the bridge from above or below, and swim out to the fruit at Windfall Cove.");
+        }
+        if let Some(line) = story::without(a.nr, j) {
+            row["utan"] = json!(line);
         }
         if let Some(line) = saddle::returning(a.nr, j) {
             row["fraga"] = json!(line);

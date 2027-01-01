@@ -4,6 +4,7 @@ use crate::bok::*;
 use karna::uppdrag::{Journal, Spar};
 mod arbete;
 mod coppice;
+mod shelves;
 use crate::ipc::*;
 use crate::nod::{RAND, agarfack, slump64};
 use karna::data::*;
@@ -108,7 +109,7 @@ pub struct Hjarta {
     cuts: coppice::Ledger,
     back: crate::strand::Backplats,
     val: Val, bok: Bok, _las: Option<std::fs::File>, kar: HashMap<u64, Kar>, namn: HashMap<String, u64>, noder: BTreeMap<u32, NodI>, agare: Vec<(Cell, u32)>, version: u32, inst: HashMap<u32, Inst>, rumnr: u32,
-    saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>,
+    saml: Samhalle, klaner: BTreeMap<u32, Klan>, baser: Vec<Bas>, bud: BTreeMap<u64, Bud0>, vagnar: HashMap<u64, (Vagn0, Instant)>, shelves: shelves::Shelves,
     ko: Receiver<H>, udp: UdpSocket, lankar: HashMap<u64, (Lank, SocketAddr, Option<u64>)>, per_address: HashMap<std::net::IpAddr, u32>, ut: Vec<(u32, FranHjarta)>, start: Instant, bas: f64, nr: u64, grupper: HashMap<u32, Vec<u64>>, andrat: HashSet<&'static str>, baser_nya: bool, karta_ny: bool, pub ops: u64,
 }
 pub const KLANPRIS: u32 = 60;
@@ -179,7 +180,7 @@ impl Hjarta {
         let mut h = Hjarta {
             cuts: coppice::restore(&bok, bas)?,
             back: crate::strand::Backplats::ny(strand, bas),
-            saml: saved(&bok, "samhalle")?, klaner: saved(&bok, "klaner")?, baser: saved(&bok, "baser")?, bud: saved(&bok, "bud")?,
+            saml: saved(&bok, "samhalle")?, klaner: saved(&bok, "klaner")?, baser: saved(&bok, "baser")?, bud: saved(&bok, "bud")?, shelves: saved(&bok, "shelves")?,
             vagnar: saved::<Vec<Vagn0>>(&bok, "vagnar")?.into_iter().map(|v| (v.id, (v, Instant::now()))).collect(),
             val, bok, _las: las, kar: HashMap::new(), namn: HashMap::new(), noder: BTreeMap::new(), agare: vec![], version: 0, inst: HashMap::new(), rumnr: (slump64() as u32 & 0x3fff_ffff) | 1, ko, udp, lankar: HashMap::new(), per_address: HashMap::new(), ut: vec![], start: Instant::now(), bas, nr: 0, grupper: HashMap::new(), andrat: HashSet::new(), baser_nya: false, karta_ny: false, ops: 0,
         };
@@ -265,7 +266,7 @@ impl Hjarta {
             if smutsig || andrad { let mut d = k.d.clone(); d.mer.saker.clear(); let s = serde_json::to_string(&d).unwrap(); self.bok.spara_kar(id, &s); }
             if andrad && let Some(n) = k.nod { let ver = k.ver; let mer = self.mer(id); self.ut.push((n, FranHjarta::Mer { id, ver, mer: Box::new(mer) })); }
         }
-        for a in std::mem::take(&mut self.andrat) { let s = match a { "coppice_v1" => serde_json::to_string(&self.cuts), "strand_v1" => serde_json::to_string(&self.back.strand), "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
+        for a in std::mem::take(&mut self.andrat) { let s = match a { "coppice_v1" => serde_json::to_string(&self.cuts), "strand_v1" => serde_json::to_string(&self.back.strand), "samhalle" => serde_json::to_string(&Samhalle { nyss: HashMap::new(), ..self.saml.clone() }), "klaner" => serde_json::to_string(&self.klaner), "baser" => serde_json::to_string(&self.baser), "bud" => serde_json::to_string(&self.bud), "shelves" => serde_json::to_string(&self.shelves), _ => serde_json::to_string(&self.vagnar.values().map(|v| &v.0).collect::<Vec<_>>()) }.unwrap(); self.bok.spara(a, &s); }
         self.bok.klar();
         if self.karta_ny { self.karta_ny = false; self.version += 1; let k = self.karta(); for n in self.noder.values() { n.ror.skicka(&FranHjarta::Karta(k.clone())); } }
         if self.baser_nya { self.baser_nya = false; for n in self.noder.values() { n.ror.skicka(&FranHjarta::Baser(self.baser.clone())); } self.sag_varlden(); }
@@ -636,6 +637,8 @@ impl Hjarta {
                 self.andra(id);
                 self.sag(id, "byte_klart", &[]);
             }
+            Kmd::Counter { seed, floor } => if let Err(no) = self.counter(id, seed, floor, &pl) { nej!(no) },
+            Kmd::Deal { seed, floor, good, sell, price } => if let Err(no) = self.deal(id, seed, floor, good, sell, price, &pl) { nej!(no) },
             Kmd::Arbete { nr, svar } => {
                 if let Err(fel) = self.svara(id, nr, svar, &pl) { nej!(fel) }
             }
@@ -870,7 +873,7 @@ mod test {
         let file = std::env::temp_dir().join(format!("veyr-unreadable-{}.varld", std::process::id()));
         let path = file.to_str().unwrap().to_string();
         let open = || Hjarta::ny(crate::val(0, path.clone()));
-        for key in ["samhalle", "klaner", "baser", "bud", "vagnar"] {
+        for key in ["samhalle", "klaner", "baser", "bud", "vagnar", "shelves"] {
             let mut bok = Bok::oppna(&path).unwrap();
             bok.spara(key, "{broken");
             bok.klar();

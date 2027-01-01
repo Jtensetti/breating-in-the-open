@@ -171,6 +171,9 @@ pub(super) fn append(v: &mut Vec<Arbete>) {
             mal,
             lon,
             vara,
+            hos: None,
+            efter: &[],
+            rival: None,
         });
     };
     add(

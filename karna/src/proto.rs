@@ -7,7 +7,7 @@ use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
 // Town walls, roof profiles and steps must agree on both peers.
-pub const VERSION: u16 = 14;
+pub const VERSION: u16 = 15;
 
 /// An optional visual profile. The server keeps armour, names and pledges
 /// separate. Wire tags are stable even if the order in a menu changes.
@@ -71,6 +71,10 @@ pub enum Kmd {
     Arbete { nr: u8, svar: crate::uppdrag::Svar },
     /// Accept the current worker's offer. Only the island index comes from the client.
     Barter(u16),
+    /// Ask what a resident's bench pays and charges today.
+    Counter { seed: u32, floor: u8 },
+    /// One unit over that bench, at the price the traveller was shown or better.
+    Deal { seed: u32, floor: u8, good: Sak, sell: bool, price: u32 },
 }
 
 /// The UI and the ledger both quote one unit of the worker's local material.
@@ -114,6 +118,8 @@ pub enum TillKlient {
     Dressed(Box<Ser>, Silhouette),
     /// Nearby harvests. A reset begins a replacement after entry or handoff.
     Coppice { reset: bool, changes: Vec<(u64,bool)> },
+    /// Ware, what it costs and what it brings. Zero means none left, or no room.
+    Counter { seed: u32, floor: u8, rows: Vec<(Sak, u32, u32)> },
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Bud { pub id: u64, pub sak: u16, pub antal: u32, pub pris: u32, pub saljare: String, pub egen: bool }

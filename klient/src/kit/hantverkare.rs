@@ -72,6 +72,7 @@ const NAMN: &[(&str, f32)] = &[
     ("Tib Netmaker", 1.04),
     ("Ona Mitten", 0.94),
     ("Jory Canvas", 0.99),
+    ("Ephra Vale", 1.0),     // map keeper
 ];
 
 pub fn namngiven(namn: &str) -> Option<(u32, f32)> {
@@ -2187,8 +2188,53 @@ impl F {
             39 => self.wheel_keeper(),
             40 => self.night_keeper(),
             41..=48 => self.drover(i - 41),
+            49 => self.map_keeper(),
             _ => unreachable!("no craftsperson at index {i}"),
         }
+    }
+
+    fn map_keeper(&mut self) {
+        const INK: u32 = 0x2f3c5c;
+        const SIGNAL: u32 = 0xc4432f;
+        self.kropp(&Kropp {
+            hud: 0x8a5a3c,
+            har: 0xcfc8c0,
+            frisyr: Knut,
+            rock: 0x56708c,
+            arm: 0x3e5470,
+            krage: LINNE,
+            balte: 0x2e2a30,
+            bredd: 0.205,
+            fall: 0.34,
+            vid: 0.27,
+            ..BAS
+        });
+        self.krage(0xe6dcc8, 1.2, 0.27);
+        // Old letter paper on a board, with the far side showing through.
+        self.hand(-1., |f| {
+            let o = vec3(0.02, 0.05, 0.13);
+            f.lada(TRA, RAK, o, vec3(0.17, 0.011, 0.13));
+            f.lada(LINNE, RAK, o + Vec3::Y * 0.014, vec3(0.152, 0.003, 0.114));
+            f.lada(MASSING, BRONS, o + vec3(0., 0.02, -0.105), vec3(0.04, 0.008, 0.016));
+            if f.fin {
+                for (x, z, w) in [(-0.06, -0.05, 0.05), (0.03, -0.01, 0.08), (-0.02, 0.04, 0.10), (0.06, 0.08, 0.04)] {
+                    f.lada(INK, RAK, o + vec3(x, 0.018, z), vec3(w, 0.0015, 0.0035));
+                }
+            }
+        });
+        // A pass flag, notched for the depth of the snow.
+        self.hand(1., |f| {
+            f.stav(TRA, 1.05);
+            for j in 0..4 {
+                f.lada(SIGNAL, RAK, Vec3::Y * (-0.62 + 0.24 * j as f32), vec3(0.021, 0.016, 0.021));
+            }
+            f.b.f(SIGNAL).mask(VAV).duk(
+                vec3(0., 1.03, 0.),
+                vec3(0.30, 0.94, 0.03),
+                vec3(0.28, 0.80, 0.03),
+                vec3(0., 0.77, 0.),
+            );
+        });
     }
 
     fn weight_keeper(&mut self) {
@@ -2529,7 +2575,7 @@ mod tests {
 
     #[test]
     fn alla_nya_arbeten_har_en_egen_figur() {
-        let nya = karna::uppdrag::alla().iter().filter(|a| a.nr >= 6);
+        let nya = karna::uppdrag::alla().iter().filter(|a| a.nr >= 6 && a.hos.is_none());
         assert_eq!(TRAVELLERS, 12);
         let mut nycklar = HashSet::new();
         for a in nya {

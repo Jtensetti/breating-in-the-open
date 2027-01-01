@@ -48,6 +48,8 @@ pub struct Neighbours {
     asked: Option<(Layer, Vec2)>,
     /// Whoever stands within reach of a greeting.
     close: Option<u64>,
+    /// They stand at their bench and can trade.
+    pub counter: bool,
     /// Hearths with somebody awake beside them, for the lights.
     pub hearths: Vec<Vec3>,
     serial: u32,
@@ -156,8 +158,7 @@ impl Neighbours {
 
         self.close = None;
         self.hearths.clear();
-        let hour = (t / people::DAY + 0.36).fract();
-        let dark = !(0.27..0.75).contains(&hour);
+        let dark = people::dark(t);
         let mut close = 2.6;
         let mut near = vec![];
         for s in self.lives.values_mut() {
@@ -190,6 +191,7 @@ impl Neighbours {
             if let Some(gap) = me.map(|me| me.distance(now.at.at)).filter(|&g| g < close && now.doing != Doing::Sleep) {
                 close = gap;
                 self.close = Some(s.life.person.id());
+                self.counter = s.life.bench(&now).is_some();
             }
             let mut goal = now.at.at;
             if !now.indoors && l != Layer::Drift {
@@ -239,7 +241,9 @@ impl Neighbours {
         let now = s.life.at(t);
         let p = &s.life.person;
         let family: PackedStringArray = people::find_household(p.home).iter().filter(|q| q.home != p.home).map(|q| GString::from(q.given)).collect();
+        let bench = s.life.bench(&now).map_or(VarArray::new(), |a| varray![a.seed as i64, a.floor as i64]);
         vdict! {
+            "bench" => &bench,
             "id" => p.id() as i64,
             "name" => format!("{} {}", p.given, p.family).as_str(),
             "given" => p.given,

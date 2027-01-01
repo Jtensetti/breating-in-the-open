@@ -943,7 +943,7 @@ mod tests {
     #[test]
     fn hantverkare_delar_dockans_grepp() {
         let (forsta, _) = hantverkare("Iven Pike").unwrap();
-        for k in forsta..forsta + (karna::uppdrag::alla().len() as u32 - 6) {
+        for k in forsta..forsta + (karna::uppdrag::alla().iter().filter(|a| a.hos.is_none()).count() as u32 - 6) {
             for lod in [0, 2000] {
                 let n = nat(lod + k).unwrap();
                 for (ben, s) in [(33., 1.), (34., -1.)] {

@@ -33,6 +33,7 @@ func steg(spel: Node3D, p: Vector3) -> void:
 	if not spel.inne: return
 	if orter.is_empty():
 		for a in spel.menyer.arbeten():
+			if a.get("hos") != null: break  # Chapters follow every host and share their lanterns.
 			var q: Array = a.pos
 			var plats := Vector3(q[0],q[1],q[2]) + Vector3(-1.16,0,-0.72)
 			if int(a.nr) == 6: plats += Vector3(0,0,1.3)
