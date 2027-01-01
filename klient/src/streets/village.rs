@@ -100,9 +100,11 @@ fn stand(b: &mut B, piece: &Piece, near: bool) {
             b.f(0xf1e5cf).lada(vec3(w * 0.62, h + 0.004, 0.), w * 0.3, 0.006, d * 1.01);
             if !near { b.f(0xc98742).lada(vec3(-w * 0.2, h + 0.09, 0.), w * 0.6, 0.09, d * 0.7); return; }
             // The cloth hangs over the front with its two red stripes.
+            b.hung(|b| {
             b.fyr(vec3(w * 0.32, h - 0.42, d * 1.06), vec3(w * 0.92, h - 0.36, d * 1.06), vec3(w * 0.92, h, d * 1.02), vec3(w * 0.32, h, d * 1.02));
             b.f(0xb2392f);
             for x in [0.38, 0.84] { b.fyr(vec3(w * x, h - 0.40, d * 1.065), vec3(w * (x + 0.04), h - 0.40, d * 1.065), vec3(w * (x + 0.04), h, d * 1.03), vec3(w * x, h, d * 1.03)); }
+            });
             for k in 0..8 { loaf(b, vec3(w * (-0.82 + 0.3 * (k % 4) as f32), h + if k > 5 { 0.14 } else { 0. }, if k < 4 { -0.2 } else { 0.18 }), 0.19, salt + k); }
         }
         Kind::Barrel => {

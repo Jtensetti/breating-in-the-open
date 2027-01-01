@@ -356,12 +356,14 @@ fn awning(b: &mut B, h: &Building, p: &Pigment, top: Vec3, x: f32, reach: f32) {
         let (a, c) = (at(i), at(i + 1));
         b.f(if i % 2 == 0 { p.dye } else { LINEN }).mask(VAV);
         b.duk(a, c, c + edge, a + edge);
-        b.duk(
-            a + edge,
-            c + edge,
-            c + edge - Y * 0.083,
-            (a + c) * 0.5 + edge - Y * 0.175,
-        );
+        b.hung(|b| {
+            b.duk(
+                a + edge,
+                c + edge,
+                c + edge - Y * 0.083,
+                (a + c) * 0.5 + edge - Y * 0.175,
+            );
+        });
     }
     for s in [-1., 1.] {
         let at = top + X * x * s;

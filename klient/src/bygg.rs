@@ -19,6 +19,9 @@ pub const BLIND: f32 = 17.0;
 /// The upper side of a roof, where snow and ash settle. Otherwise plain.
 pub const ROOF: f32 = 18.0;
 
+/// The joint number of hanging cloth. Its data is the drop and the length.
+pub const HUNG: f32 = 14.0;
+
 #[derive(Clone, Default)]
 pub struct Nat { pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub uv: Vec<[f32; 2]>, pub led: Vec<[f32; 4]> }
 impl Nat {
@@ -146,6 +149,19 @@ impl B {
             self.fyr(q(a, r - tj, bredd), q(b, r - tj, bredd), q(b, r, bredd), q(a, r, bredd)); self.fyr(q(b, r - tj, -bredd), q(a, r - tj, -bredd), q(a, r, -bredd), q(b, r, -bredd)); }
         self
     }
+    /// Cloth that hangs from its upper edge. The lower it is, the further the
+    /// wind carries it, and its trim goes with it. See figur.gdshader.
+    pub fn hung(&mut self, f: impl FnOnce(&mut B)) -> &mut Self {
+        let from = self.nat.p.len();
+        f(self);
+        let y = || self.nat.p[from..].iter().map(|p| p.y);
+        let (low, high) = (y().fold(f32::MAX, f32::min), y().fold(f32::MIN, f32::max));
+        for i in from..self.nat.p.len() {
+            self.nat.uv[i][0] = HUNG;
+            self.nat.led[i] = [high - self.nat.p[i].y, high - low, 0., -99.];
+        }
+        self
+    }
     /// Thin cloth that shows from both sides.
     pub fn duk(&mut self, a: Vec3, b: Vec3, c: Vec3, d: Vec3) -> &mut Self { self.fyr(a, b, c, d); self.fyr(d, c, b, a); self }
 }
@@ -153,6 +169,12 @@ impl B {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn hung_cloth_is_held_at_the_top() {
+        let mut b = B::ny();
+        b.hung(|b| { b.duk(vec3(0., 3., 0.), vec3(1., 3., 0.), vec3(1., 1., 0.), vec3(0., 1., 0.)); });
+        for (p, led) in b.nat.p.iter().zip(&b.nat.led) { assert_eq!(led[..2], [3. - p.y, 2.]); }
+    }
     #[test]
     fn hjulets_utsidor_vander_utat() {
         let mut b = B::ny();

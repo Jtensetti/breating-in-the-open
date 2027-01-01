@@ -23,7 +23,8 @@ vec3 malat(vec3 n, vec3 l, float open, vec3 colour, bool sun, mat4 view) {
 	float passage = lit * (1.0 - lit) * 4.0;
 	vec3 warm = mix(vec3(1.0), vec3(1.24, 0.90, 0.72), passage * 0.6);
 	float up = dot(n, view[1].xyz) * 0.5 + 0.5;
-	return lit * warm * colour / PI + (1.0 - lit) * mix(markstuds, himmelsken, up);
+	// Even a surface that looks straight up catches some light off sunlit ground.
+	return lit * warm * colour / PI + (1.0 - lit) * mix(markstuds, himmelsken, up * 0.78);
 }
 
 // The renderer draws everything twice when the sun casts shadows. Land past

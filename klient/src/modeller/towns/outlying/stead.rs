@@ -73,12 +73,14 @@ pub(super) fn draw(b: &mut B, h: &Building, p: &Pigment, r: Roof, lod: u8) {
                     .mask(VAV)
                     .duk(start + a, edge + a, edge + c, start + c);
                 if near {
-                    b.f(dye).mask(VAV).duk(
-                        edge + a,
-                        edge + a - Y * 0.14,
-                        edge + c - Y * 0.14,
-                        edge + c,
-                    );
+                    b.hung(|b| {
+                        b.f(dye).mask(VAV).duk(
+                            edge + a,
+                            edge + a - Y * 0.14,
+                            edge + c - Y * 0.14,
+                            edge + c,
+                        );
+                    });
                 }
             }
             b.f(p.beam).lada(edge + Y * 0.036, w + 0.13, 0.071, 0.069);

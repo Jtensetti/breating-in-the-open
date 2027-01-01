@@ -653,13 +653,15 @@ fn linen(b: &mut B, p: &Pigment, w: f32, s: u32, near: bool) {
         let c = edge(x + w * 0.19);
         let fall = vec3(0.048, -0.29 - (k % 5) as f32 * 0.05, 0.068);
         let colour = [LINEN, p.dye, p.trim, mix(p.dye, LINEN, 146)][(k >> 4 & 3) as usize];
-        b.f(colour)
-            .mask(VAV)
-            .duk(a, a + fall, c + fall - Y * 0.046, c);
-        if near && k & 4 == 0 {
-            let hem = fall - Y * 0.008 + Z * 0.023;
-            line(b.f(p.beam).mask(VAV), a + hem, c + hem - Y * 0.046, 0.029);
-        }
+        b.hung(|b| {
+            b.f(colour)
+                .mask(VAV)
+                .duk(a, a + fall, c + fall - Y * 0.046, c);
+            if near && k & 4 == 0 {
+                let hem = fall - Y * 0.008 + Z * 0.023;
+                line(b.f(p.beam).mask(VAV), a + hem, c + hem - Y * 0.046, 0.029);
+            }
+        });
     }
 }
 
@@ -755,12 +757,14 @@ fn weather(b: &mut B, h: &Building, p: &Pigment, s: u32) {
                 b.f(dye)
                     .mask(VAV)
                     .duk(left, left + edge, right + edge, right);
-                b.f(dye).mask(VAV).duk(
-                    left + edge,
-                    left + edge - Y * 0.103,
-                    right + edge - Y * 0.103,
-                    right + edge,
-                );
+                b.hung(|b| {
+                    b.f(dye).mask(VAV).duk(
+                        left + edge,
+                        left + edge - Y * 0.103,
+                        right + edge - Y * 0.103,
+                        right + edge,
+                    );
+                });
             }
         }
         Cinder | Vault => {

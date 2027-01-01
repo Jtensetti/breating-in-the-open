@@ -16,7 +16,7 @@ float gronska(vec3 c) { return smoothstep(-0.05, 0.0, c.g - c.r) * smoothstep(0.
 global uniform float season; // +1 in the wet half of the year, -1 in the dry
 vec3 angsfarg(float f) {
 	f -= 0.1 * season;
-	vec3 c = mix(vec3(0.27, 0.40, 0.17), vec3(0.43, 0.53, 0.20), smoothstep(0.22, 0.50, f));
+	vec3 c = mix(vec3(0.32, 0.43, 0.17), vec3(0.50, 0.56, 0.21), smoothstep(0.22, 0.50, f));
 	return mix(c, vec3(0.66, 0.58, 0.27), smoothstep(0.56, 0.82, f));
 }
 

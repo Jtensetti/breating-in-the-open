@@ -125,4 +125,4 @@ Open fields now lie in blocks around the towns of the wet west, with trees only 
 
 ## 1 January 2027 · The weakest computer
 
-The owner's MacBook with an Apple A18 Pro, 8 GB of memory and no fan is the weakest computer the game has to run on. The proposed limit of 30 frames per second after 15 minutes is in the [next goal](production/GOAL_NEXT.md) and waits for the owner's yes. The recommended computer is not chosen yet.
+The owner's MacBook with an Apple A18 Pro, 8 GB of memory and no fan is the weakest computer the game has to run on. It has to hold 30 frames per second, with the slowest twentieth under 33 ms, at 1280 × 720 after 15 minutes of play. The owner set that limit in the [current goal](production/GOAL_NEXT.md). The recommended computer is not chosen yet.

@@ -219,22 +219,24 @@ fn gateway(b: &mut B, h: &Building, p: &Pigment, near: bool) {
         if castle || civic {
             let foot = head - Y * 1.83;
             let w = X * 0.194;
-            b.f(p.dye)
-                .mask(VAV)
-                .duk(head - w, foot - w + Y * 0.26, foot, head);
-            b.duk(head, foot, foot + w + Y * 0.26, head + w);
-            line(
-                b.f(p.trim),
-                head - w + Z * 0.029,
-                head + w + Z * 0.029,
-                0.055,
-            );
-            line(
-                b,
-                head - Y * 0.29 + Z * 0.029,
-                foot + Y * 0.35 + Z * 0.029,
-                0.056,
-            );
+            b.hung(|b| {
+                b.f(p.dye)
+                    .mask(VAV)
+                    .duk(head - w, foot - w + Y * 0.26, foot, head);
+                b.duk(head, foot, foot + w + Y * 0.26, head + w);
+                line(
+                    b.f(p.trim),
+                    head - w + Z * 0.029,
+                    head + w + Z * 0.029,
+                    0.055,
+                );
+                line(
+                    b,
+                    head - Y * 0.29 + Z * 0.029,
+                    foot + Y * 0.35 + Z * 0.029,
+                    0.056,
+                );
+            });
         } else {
             b.f(IRON)
                 .tapp(head - Y * 1.2, (0.145, 0.137), (0.234, 0.249), 0.451);
@@ -511,6 +513,7 @@ fn colour(b: &mut B, p: &Pigment, rod: Vec3, w: f32, length: f32, near: bool) {
     let at = |u, v| point(u, v) + Z * 0.044;
     b.f(p.beam)
         .ror(rod - X * w * 1.21, rod + X * w * 1.21, 0.068, 0.068, 5);
+    b.hung(|b| {
     for s in [-1., 1.] {
         let c = if s > 0. {
             p.dye
@@ -535,6 +538,7 @@ fn colour(b: &mut B, p: &Pigment, rod: Vec3, w: f32, length: f32, near: bool) {
         line(b, at(0., 0.382), at(0., 0.6), 0.051);
         b.fyr(at(0., 0.69), at(0.253, 0.6), at(0., 0.518), at(-0.253, 0.6));
     }
+    });
 }
 
 fn civic_front(b: &mut B, h: &Building, p: &Pigment, top: f32, near: bool) {

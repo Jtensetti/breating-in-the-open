@@ -11,7 +11,8 @@ const STEPS := [
 	{"map": 1024, "reach": 0.0, "shape": 5.0, "scale": 0.6},
 ]
 const SLOW := 0.029   # seconds; leaves 4 ms for uneven frames under 33
-const LIMIT := 0.033  # the slowest twentieth may not pass this either
+const LIMIT := 0.0345 # the slowest twentieth; a 60 Hz screen shows a late frame for 33.3 ms, and that is still 30 a second
+const EVEN := 2       # past this step a lower one only costs looks, it does not even out the frames
 const FAST := 0.019
 
 var step := 0
@@ -28,7 +29,7 @@ func feed(dt: float) -> bool:
 	var usual := _times[22]
 	_rough = _rough + 1 if _times[42] > LIMIT else 0   # a loading hitch can straddle two looks
 	_times.clear()
-	if (usual > SLOW or _rough > 2) and step < STEPS.size() - 1:
+	if (usual > SLOW and step < STEPS.size() - 1) or (_rough > 2 and step < EVEN):
 		step += 1
 		_rough = 0
 		_calm = 0.0

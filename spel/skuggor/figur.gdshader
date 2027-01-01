@@ -404,6 +404,14 @@ void vertex() {
 		} else if (yta == 5) { vec3 v = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz; float h = max(VERTEX.y - 0.5, 0.0); p.xz += (vind * (0.5 + 0.5 * sin(TIME * 1.3 + v.x * 0.2 + VERTEX.y * 0.4)) + vec2(sin(TIME * 2.7 + VERTEX.x * 2.0 + v.z), cos(TIME * 2.3 + VERTEX.z * 2.0)) * 0.35) * 0.018 * h * rorelse; }
 		if (yta == 1 && ben == 6) { p.z += sin(TIME * 3.0) * 0.1; }
 	}
+	if (ben == 14) {
+		// Hanging cloth is pinned along the top and swings as one piece.
+		float drop = led.x / max(led.y, 0.01), at = dot((MODEL_MATRIX * vec4(VERTEX, 1.0)).xz, vec2(0.31, 0.23));
+		vec3 bris = vec3(vind.x, 0.0, vind.y) * mat3(MODEL_MATRIX);
+		float gust = 0.55 + 0.3 * sin(TIME * 1.7 + at) + 0.15 * sin(TIME * 4.3 + at * 3.0 - led.x * 2.5);
+		vec2 push = bris.xz * 0.05 * gust;
+		p.xz += push / max(1.0, length(push) / 0.45) * led.x * drop * rorelse;
+	}
 	if (yta == 17) {
 		// Each household draws its blind at its own moment.
 		float when = fract(sin(led.y * 78.2) * 437.5) * 0.35;

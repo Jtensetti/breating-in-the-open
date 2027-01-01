@@ -142,12 +142,9 @@ fn face(b: &mut B, s: Span, side: f32, lod: u8) {
                 if i < n {
                     let end = top - Vec3::Y * (0.50 + i as f32 * 0.032);
                     let edge = Vec3::X * r * 0.114;
-                    b.f(if i % 2 == 0 { trim } else { 0xfbe5a1 }).duk(
-                        top - edge,
-                        top + edge,
-                        end + edge,
-                        end - edge,
-                    );
+                    b.f(if i % 2 == 0 { trim } else { 0xfbe5a1 }).hung(|b| {
+                        b.duk(top - edge, top + edge, end + edge, end - edge);
+                    });
                 }
             }
         }

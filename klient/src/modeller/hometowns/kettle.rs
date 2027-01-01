@@ -9,8 +9,8 @@ use karna::varld::villages::House;
 use karna::{Vec3, vec3};
 use std::f32::consts::{PI, TAU};
 
-const STONE: [u32; 6] = [0x6f6262, 0x7d6d66, 0x605559, 0x544b55, 0x857369, 0x69595a];
-const JOINT: u32 = 0x39303a;
+const STONE: [u32; 6] = [0x75675a, 0x83725f, 0x66584f, 0x594b45, 0x8b7661, 0x6f5d52];
+const JOINT: u32 = 0x382d2b;
 const TILE: [u32; 5] = [0x8e3b2f, 0x7f342d, 0x9c4a37, 0x6e2f2d, 0x894235];
 const WOOD: u32 = 0x6b4630;
 const DARK: u32 = 0x3a2a2e;
