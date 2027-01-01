@@ -1,0 +1,55 @@
+{
+  "id": "V124",
+  "accepted_limit_degrees": 5.0,
+  "selection": "Largest tested normal amplitude with zero guard backoffs and zero introduced named-pair contacts in gust and reverse.",
+  "tests": [
+    {
+      "limit_degrees": 0.18,
+      "peak_mm": 0.3007596433162689,
+      "guard_backoffs": 0,
+      "introduced_named_pair_poses": 0
+    },
+    {
+      "limit_degrees": 0.3,
+      "peak_mm": 0.5012509822845459,
+      "guard_backoffs": 0,
+      "introduced_named_pair_poses": 0
+    },
+    {
+      "limit_degrees": 1.0,
+      "peak_mm": 1.6708130836486816,
+      "guard_backoffs": 0,
+      "introduced_named_pair_poses": 0
+    },
+    {
+      "limit_degrees": 3.0,
+      "peak_mm": 5.012042045593262,
+      "guard_backoffs": 0,
+      "introduced_named_pair_poses": 0
+    },
+    {
+      "limit_degrees": 5.0,
+      "peak_mm": 8.35211181640625,
+      "guard_backoffs": 0,
+      "introduced_named_pair_poses": 0
+    },
+    {
+      "limit_degrees": 7.5,
+      "peak_mm": 12.524435043334961,
+      "guard_backoffs": 3,
+      "introduced_named_pair_poses": 0
+    },
+    {
+      "limit_degrees": 10.0,
+      "peak_mm": 16.68382453918457,
+      "guard_backoffs": 9,
+      "introduced_named_pair_poses": 0
+    }
+  ],
+  "negative_control": {
+    "limit_degrees": 25.0,
+    "peak_mm": 41.14097213745117,
+    "changed_intersecting_triangle_pair_poses": 705,
+    "audit_expected_exit": 1
+  }
+}

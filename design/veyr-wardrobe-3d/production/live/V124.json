@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "V124",
+  "title": "After Closing",
+  "close_sha256": "58f6cee72272f9d9d324ac72ef9a3b71b89b57aef32989fd8fce6ea0f8d20175",
+  "passed": true,
+  "decision": "Accept the bounded 5-degree post-animation beard response. Tool cases and sleeves remain stiff and animator-owned.",
+  "tests": [
+    {
+      "name": "godot_lifecycle",
+      "passed": true,
+      "checks": 23073,
+      "failures": 0,
+      "forced_guard_cases": 36,
+      "forced_guard_rejections": 4,
+      "evidence": "response/live/V124-evidence/V124_lifecycle.json"
+    },
+    {
+      "name": "exact_mesh_bvh",
+      "passed": true,
+      "poses_per_scenario": 809,
+      "scenarios": 4,
+      "named_pairs_per_pose": 35,
+      "pair_pose_checks_per_scenario": 28315,
+      "introduced_contact_pair_poses": 0,
+      "peak_deformation_mm": 8.35211181640625,
+      "evidence": "response/live/V124-evidence/V124_verification.json"
+    },
+    {
+      "name": "negative_collision_control",
+      "passed": true,
+      "overdrive_degrees": 25.0,
+      "peak_deformation_mm": 41.14097213745117,
+      "changed_intersecting_attachment_pair_poses": 705,
+      "expected_audit_exit": 1,
+      "evidence": "response/live/V124-evidence/V124_audit_overdrive.json"
+    },
+    {
+      "name": "plate_action_preservation",
+      "passed": true,
+      "frames": 129,
+      "protected_vertex_delta_mm": 0.0,
+      "minimum_sleeve_case_clearance_mm": 115.992,
+      "evidence": "response/live/V124-evidence/V124_action.json"
+    },
+    {
+      "name": "visual_response_review",
+      "passed": true,
+      "scope": "Response-only same-camera comparison; not visual approval of the source model.",
+      "evidence": "response/live/V124-evidence/V124_visual_review.json"
+    }
+  ],
+  "evidence": [
+    "response/live/V124_live_response.md",
+    "response/live/V124_manifest.json",
+    "response/live/V124-evidence/V124_verification.json",
+    "response/live/V124-evidence/V124_authored_live_montage.jpg",
+    "response/live/V124-evidence/V124_concept_comparison.jpg",
+    "response/live/V124-evidence/V124_lifecycle.json",
+    "response/live/V124-evidence/V124_audit_overdrive.json",
+    "response/live/V124-evidence/V124_action.json"
+  ],
+  "limitations": [
+    "The close source remains visibly simpler than the concept in anatomy, jacket drape, seams, materials, beard grooming, ear hardware and sandals.",
+    "The 25-degree control changes triangle-pair intersections at the authored beard attachment; it is not reported as a newly introduced named-section contact.",
+    "Testing uses discrete 60 Hz Blender BVH and Godot headless lifecycle probes, not continuous collision detection.",
+    "No physical cloth, shader, audio, client, crowd or rendered hardware-performance approval is claimed.",
+    "The BVH audit used available Blender 4.3.2 rather than the production-preferred Blender 5.3.1."
+  ],
+  "reviewed_at": "2027-01-01"
+}

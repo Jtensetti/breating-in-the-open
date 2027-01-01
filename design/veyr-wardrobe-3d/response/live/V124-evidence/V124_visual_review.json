@@ -1,0 +1,20 @@
+{
+  "id": "V124",
+  "concept_sha256": "b677c3f67c29931c3ed67386888949b2db0c688ae9b135c57106011801fa7679",
+  "comparison": "Exact concept plate beside exact rigged-GLB authored/live offline proxy at one selected drive-action pose; authored/live use identical cameras.",
+  "approval": "Response-only inspection evidence, not visual approval of the source model.",
+  "observed_deviations": [
+    "The exact GLB preserves the bald elf, pointed white beard, charcoal open jacket, yellow trousers and blue tool cases, but is more compact and faceted than the concept.",
+    "The concept's jacket folds, fine angular seam work and trouser fabric volume are simplified into coarse surfaces.",
+    "The blue tool cases keep their long loaded silhouette; their flap and strap construction is simplified.",
+    "The gold ear fitting and shoulder hardware are present with reduced material and engraving detail.",
+    "The offline proxy does not reproduce wet-reed lighting, fabric fibre, beard grooming or engine shader effects."
+  ],
+  "review_targets": [
+    "pointed beard response against chest, torque and both lapels",
+    "left sleeve edge against the left blue tool-case flap",
+    "right sleeve edge against the right blue tool-case flap",
+    "stiff loaded-pocket silhouette through the stroll"
+  ],
+  "pocket_limit": "The tool cases have dedicated animator bones but no safe independent flexible flap chain; they remain stiff and animator-owned."
+}

@@ -1,0 +1,10 @@
+# Working tree HEAD ab1c10284d62625e7b0269adbfca33ebc8e1c482
+godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V124_weather_stress.gd -- design/veyr-wardrobe-3d/rigged/V124.glb /tmp/V124-fit/final-SCENARIO SCENARIO
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P design/veyr-wardrobe-3d/response/live/V124_audit_weather.py -- /tmp/V124-fit/final-SCENARIO.json /tmp/V124-fit/final-audit-SCENARIO.json
+# overdrive is required to exit 1 after writing its JSON report
+godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V124_test_lifecycle.gd -- design/veyr-wardrobe-3d/rigged/V124.glb /tmp/V124-fit/final-lifecycle.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P design/veyr-wardrobe-3d/response/live/V124_measure_action.py -- /tmp/V124-fit/final-gust.json design/veyr-wardrobe-3d/production/poses/V124.json /tmp/V124-fit/final-action.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P design/veyr-wardrobe-3d/response/live/V124_visual.py -- /tmp/V124-fit/final-gust.json /tmp/V124-fit/final-visual
+python3 design/veyr-wardrobe-3d/response/live/V124_make_comparison.py /tmp/V124-fit/final-visual design/veyr-wardrobe/images/skeld-watch/V124.png /tmp/V124-fit/final-comparison
+python3 design/veyr-wardrobe-3d/response/live/V124_verify.py
+python3 design/veyr-wardrobe-3d/response/live/V124_build_manifest.py
