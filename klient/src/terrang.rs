@@ -56,6 +56,11 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
         for i in 0..3 { f[i] = lerp(a[i], b[i], dye); }
         return f;
     }
+    // Basalt. The cone that stands over Old Kettle is dark and warm.
+    if !under && m == Mark::Sten && p.distance_squared(REGION[0].mitt) < 405.*405. {
+        let (a, b, t) = (rgb(0x4a3a3e), rgb(0x76574c), brus(x * 0.03, z * 0.03));
+        return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0.];
+    }
     if under || p.abs().max_element() > LOCAL_HALF || p.length_squared() <= HEM_R * HEM_R || m == Mark::Vatten { return f; }
     let ton = match (jordbygd(p), m) {
         (0, Mark::Sno) => 0xb8e6e5, // glacier

@@ -4,8 +4,10 @@ extends RefCounted
 const HOME := Vector2(0,570)
 const HARBOUR := Vector2(0,2688)
 const LADLES := Vector2(-1344,2328)
-# Northglass leaves from the eastern door. Follow that side of the
-# first cottage before joining the cart road beyond the hedges.
+# The west street goes under the aqueduct and meets the cart road there.
+# The north street is the nearest way to a long straight road.
+const STREET := [Vector2(-3,574),Vector2(-14,578.5),Vector2(-27,587.5),Vector2(-44,598)]
+const NORTH := [Vector2(5,567),Vector2(-1,556),Vector2(-7,541),Vector2(-5,524),Vector2(0,504)]
 const VERGE := Vector2(-56.,613.)
 const TURN := [Vector2(-300,760),Vector2(-354,696),
 	Vector2(-430,788),Vector2(-426,991),Vector2(-373,1178),Vector2(-242,1281),
@@ -342,17 +344,19 @@ func run(prov: Node) -> void:
 		print("CAMERA LOG ",file)
 		if not reverse: pilot._mat_borja()
 	lane[0] = VERGE
+	lane = PackedVector2Array(STREET) + lane
 	if pilot.val.has("crew") and not pilot.val.has("foundry"):
 		pilot.resprov = true
-		var stops := {0:["Iona Cole","casting_rim"],2:["Bea Law","casting_haul"],
-			7:["Ren Shale","casting_strip"],9:["Joss Vane","casting_sail"]}
+		var first := STREET.size()
+		var stops := {first:["Iona Cole","casting_rim"],first+2:["Bea Law","casting_haul"],
+			first+7:["Ren Shale","casting_strip"],first+9:["Joss Vane","casting_sail"]}
 		for i in lane.size():
 			await _walk(lane[i])
 			if stops.has(i): await _listen(stops[i][0],stops[i][1])
 		await _walk(TURN[0])
 		await _anchor("The Bellfoundry")
 		watch.stop()
-		pilot.krav("all four visits and the yard on foot",lane.size()>9 and game.forut.rider<0 and not game.mer.valt and game.hud.riktmarke.is_empty())
+		pilot.krav("all four visits and the yard on foot",lane.size()>9+STREET.size() and game.forut.rider<0 and not game.mer.valt and game.hud.riktmarke.is_empty())
 		print("CREW %s: %d of %d checks" % ["DONE" if pilot.antal_fel == 0 else "FAILED",pilot.antal_krav-pilot.antal_fel,pilot.antal_krav])
 		game.avsluta(0 if pilot.antal_fel == 0 else 1)
 		return
@@ -368,7 +372,7 @@ func run(prov: Node) -> void:
 		pilot._mat_borja()
 		await _walk(TURN[0])
 		for q in lane: await _walk(q)
-		await _walk(VERGE.lerp(HOME,0.3))
+		await _walk(HOME + Vector2(4,6))
 		await pilot.fel("return survey ended before the last station")
 	for q in TURN: await _walk(q)
 	await _anchor("Greasewater")
@@ -403,8 +407,9 @@ func run(prov: Node) -> void:
 # Measure only steady strides on the first stretch of the real road.
 # The same forward input stays down across the three changes of pace.
 func _pace() -> void:
+	for q: Vector2 in NORTH: await _walk(q, 2.5)
 	var start: Vector3 = game.varld.pos()
-	var direction: Vector2 = (VERGE - Vector2(start.x,start.z)).normalized()
+	var direction := Vector2(0.,-1.)
 	var aim := atan2(direction.x,direction.y)
 	var deadline := Time.get_ticks_msec() + 60000
 	var sprint_start := 0.

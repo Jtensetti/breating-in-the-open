@@ -95,7 +95,7 @@ fn stand(b: &mut B, piece: &Piece, near: bool) {
             }
         }
         Kind::Table => {
-            for s in [-1., 1.] { for t in [-1., 1.] { b.f(WOOD[2]).tapp(vec3(s * (w - 0.14), 0., t * (d - 0.1)), (0.05, 0.05), (0.06, 0.06), h - 0.08); } }
+            for s in [-1., 1.] { for t in [-1., 1.] { b.f(WOOD[2]).tapp(vec3(s * (w - 0.14), -0.5, t * (d - 0.1)), (0.05, 0.05), (0.06, 0.06), h + 0.42); } }
             for k in -1..=1 { b.f(WOOD[(k + 1) as usize]).lada(vec3(0., h - 0.045, k as f32 * d * 0.66), w, 0.045, d * 0.32); }
             b.f(0xf1e5cf).lada(vec3(w * 0.62, h + 0.004, 0.), w * 0.3, 0.006, d * 1.01);
             if !near { b.f(0xc98742).lada(vec3(-w * 0.2, h + 0.09, 0.), w * 0.6, 0.09, d * 0.7); return; }
@@ -202,14 +202,29 @@ fn aqueduct(b: &mut B, piece: &Piece, near: bool) {
     }
 }
 
-/// The fire in every oven and forge near the traveller.
-pub fn ovens(p: Vec3) -> impl Iterator<Item = Vec3> {
+/// After dark the door lanterns light the step and the paving before them.
+pub fn lanterns(p: Vec3, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
+    for h in (0..4).filter_map(villages::houses).flatten() {
+        if h.at.distance_squared(vec2(p.x, p.z)) > 30. * 30. { continue; }
+        let Some((a, r)) = crate::modeller::hometowns::kettle::lantern(h.house) else { continue };
+        let (s, c) = (a + h.yaw).sin_cos();
+        let q = h.at + vec2(s, c) * (r + 1.) + vec2(c, -s) * 0.86;
+        let at = vec3(q.x, karna::varld::surface_floor(h.at.x, h.at.y) + 1.9, q.y);
+        lights.push((p.distance(at), at, 0xffb35e, super::LAMP_RANGE));
+    }
+}
+
+/// The fire in every oven and forge near the traveller, and the point in
+/// front of the arch from which it lights the street.
+pub fn ovens(p: Vec3) -> impl Iterator<Item = (Vec3, Vec3)> {
     use karna::varld::villages::House;
     (0..4).filter_map(villages::houses).flatten()
         .filter(move |h| matches!(h.house, House::Oven | House::Forge) && h.at.distance_squared(vec2(p.x, p.z)) < 45. * 45.)
         .map(|h| {
-            let q = h.at + vec2(h.yaw.sin(), h.yaw.cos()) * (2.6 * h.s - 0.2);
-            vec3(q.x, karna::varld::surface_floor(q.x, q.y) + 1.15, q.y)
+            let out = vec2(h.yaw.sin(), h.yaw.cos());
+            let q = h.at + out * (2.6 * h.s - 0.2);
+            let fire = vec3(q.x, karna::varld::surface_floor(q.x, q.y) + 1.15, q.y);
+            (fire, fire + vec3(out.x * 1.5, 0.75, out.y * 1.5))
         })
 }
 

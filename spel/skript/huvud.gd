@@ -360,6 +360,7 @@ func _process(dt: float) -> void:
 		dir = Vector2(sin(yaw), cos(yaw)) * s.y + Vector2(-cos(yaw), sin(yaw)) * s.x
 		knappar = _knappar(s)
 	var t0 := Time.get_ticks_usec()
+	varld.day_clock(_day_fraction(varld.tid()))
 	varld.bild(dt, dir, yaw, pitch, knappar, kam.position)
 	hud.bildtid = lerpf(hud.bildtid, (Time.get_ticks_usec() - t0) / 1000.0, 0.05)
 	_forbindelse(dt)

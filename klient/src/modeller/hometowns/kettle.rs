@@ -11,7 +11,7 @@ use std::f32::consts::{PI, TAU};
 
 const STONE: [u32; 6] = [0x6f6262, 0x7d6d66, 0x605559, 0x544b55, 0x857369, 0x69595a];
 const JOINT: u32 = 0x39303a;
-const TILE: [u32; 5] = [0xa83a2b, 0x97342b, 0xb54833, 0x822d2b, 0xa04233];
+const TILE: [u32; 5] = [0x8e3b2f, 0x7f342d, 0x9c4a37, 0x6e2f2d, 0x894235];
 const WOOD: u32 = 0x6b4630;
 const DARK: u32 = 0x3a2a2e;
 const BRASS: u32 = 0xc98d48;
@@ -127,6 +127,24 @@ fn panel(b: &mut B, w: f32, foot: f32, y: f32, z: f32, n: usize) {
     }
 }
 
+/// Layered tongues over the coals. Three are enough across the village.
+fn flames(b: &mut B, foot: f32, r: f32, size: f32, near: bool) {
+    let n = if near { 7 } else { 3 };
+    for k in 0..n {
+        let x = (k as f32 / (n - 1) as f32 - 0.5) * 1.56 * size;
+        let tall = (0.95 - 0.85 * x.abs() / size + 0.2 * (k % 2) as f32) * size;
+        for (c, part, z) in [(0xff6a1e, 1., 0.18), (0xffa238, 0.66, 0.21), (0xffe08a, 0.34, 0.24)] {
+            if !near && part < 0.5 { continue; }
+            b.f(c).mask(GLOD);
+            let (a, h) = (if near { 0.15 } else { 0.3 } * part * size, tall * part);
+            let lean = 0.07 * (k as f32 * 2.3).sin();
+            let (left, right) = (vec3(x - a * 0.9 + lean, foot + h * 0.45, r + z), vec3(x + a * 0.8 + lean, foot + h * 0.5, r + z));
+            b.fyr(vec3(x - a, foot, r + z), vec3(x + a, foot, r + z), right, left);
+            b.tri(left, right, vec3(x + lean * 2., foot + h, r + z));
+        }
+    }
+}
+
 fn oven(b: &mut B, r: f32, near: bool) {
     let (w, sill, y) = (1.15, 0.92, 1.5);
     arch(b, w, sill, y, r + 0.12, 0.36, near);
@@ -139,18 +157,8 @@ fn oven(b: &mut B, r: f32, near: bool) {
     panel(b, w * 0.72, sill, y - 0.55, r + 0.14, 6);
     b.f(0x97857a).lada(vec3(0., sill - 0.09, r + 0.34), 1.6, 0.1, 0.42);
     b.f(0x7c6c69).lada(vec3(-1.25, sill * 0.5 - 0.1, r + 0.26), 0.2, sill * 0.5, 0.26).lada(vec3(1.25, sill * 0.5 - 0.1, r + 0.26), 0.2, sill * 0.5, 0.26);
+    flames(b, sill + 0.08, r, 1., near);
     if !near { return; }
-    for k in 0..7 {
-        let x = (k as f32 - 3.) * 0.26;
-        let tall = 0.95 - 0.85 * x.abs() + 0.2 * (k % 2) as f32;
-        for (c, size, z) in [(0xff6a1e, 1., 0.18), (0xffa238, 0.66, 0.21), (0xffe08a, 0.34, 0.24)] {
-            b.f(c).mask(GLOD);
-            let (a, h) = (0.15 * size, tall * size);
-            let lean = 0.07 * (k as f32 * 2.3).sin();
-            b.fyr(vec3(x - a, sill + 0.08, r + z), vec3(x + a, sill + 0.08, r + z), vec3(x + a * 0.8 + lean, sill + 0.08 + h * 0.5, r + z), vec3(x - a * 0.9 + lean, sill + 0.08 + h * 0.45, r + z));
-            b.tri(vec3(x - a * 0.9 + lean, sill + 0.08 + h * 0.45, r + z), vec3(x + a * 0.8 + lean, sill + 0.08 + h * 0.5, r + z), vec3(x + lean * 2., sill + 0.08 + h, r + z));
-        }
-    }
     for k in 0..9 {
         let x = (k as f32 - 4.) * 0.21;
         b.f(if k % 3 == 0 { 0xff7a2c } else { 0x35222a }).mask(if k % 3 == 0 { GLOD } else { crate::bygg::RAK }).klot(vec3(x, sill + 0.07, r + 0.27), vec3(0.13, 0.09, 0.08), 0, 0.3);
@@ -206,6 +214,17 @@ fn window(b: &mut B, r: f32, near: bool) {
     }
 }
 
+/// Where the door lantern hangs: the angle of the door and the wall's radius.
+pub(crate) fn lantern(house: House) -> Option<(f32, f32)> {
+    Some(match house {
+        House::Oven => (1.05, 5.),
+        House::Inn => (0., 5.1),
+        House::Forge => (1.1, 4.7),
+        House::Cottage => (0.35, 3.6),
+        House::Barn => return None,
+    })
+}
+
 pub(super) fn build(b: &mut B, house: House, near: bool) {
     let (r, eave, wall, rise, flue) = match house {
         House::Oven => (5., 6.3, 3.3, 4., 1.6),
@@ -253,8 +272,9 @@ pub(super) fn build(b: &mut B, house: House, near: bool) {
             b.f(0x2a1d25);
             panel(b, w, 0., y, r + 0.08, 8);
             if house == House::Forge {
-                b.f(0xff7426).mask(GLOD);
-                panel(b, 0.52, 0.75, 1.12, r + 0.12, 6);
+                b.f(0x7a2a16);
+                panel(b, 0.66, 0.7, 1.15, r + 0.12, 6);
+                flames(b, 0.74, r, 0.75, near);
                 b.f(0x5f5057).lada(vec3(0., 0.4, r + 0.16), 0.75, 0.36, 0.12);
                 turn(1.1, b, |b| door(b, r, near));
                 if near {

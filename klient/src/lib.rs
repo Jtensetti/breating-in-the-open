@@ -135,7 +135,7 @@ pub struct Varldsvy {
     varning: Option<Gd<MeshInstance3D>>, faltyta: Option<Gd<MeshInstance3D>>, isyta: Option<Gd<MeshInstance3D>>, falt_sum: u64, rainfall: f32, cover: surface::Cover, rumsrot: Option<Gd<Node3D>>, rumsmall: i32, vaggar: Vec<(Gd<Node3D>, i32, i32, f32)>, statiska: Vec<Gd<Node3D>>,
     ack: f32, forra: Vec3, nu: Vec3, mjukfel: Vec3, jag: JagLage, sista_yaw: f32, hander: VarArray, mer_json: GString, varld_json: GString, mer_ny: bool, varld_ny: bool, varld_forra: Option<VarldMer>,
     feet: contact::Feet,
-    hjarna: Option<Hjarna>, tid: f32, steg_ljud: f32, antal_figurer: i32, sista_ind: Indata, tapped: u16, forra_lage: Lage,
+    hjarna: Option<Hjarna>, tid: f32, dark: bool, steg_ljud: f32, antal_figurer: i32, sista_ind: Indata, tapped: u16, forra_lage: Lage,
 }
 impl Varldsvy {
     /// The material of something that stands in a tile at this level of detail.
@@ -156,7 +156,7 @@ impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
         Varldsvy { base, feet: Default::default(), s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), behind: [-1.; 2], mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, tree_mat: None, mark_far: None, figur_far: None, tree_far: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], room: (0, u8::MAX, None), varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
-            ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), tapped: 0, forra_lage: Lage::Mark }
+            ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, dark: false, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), tapped: 0, forra_lage: Lage::Mark }
     }
     fn ready(&mut self) {
         let mut rot = self.base().clone().upcast::<Node3D>();
@@ -204,6 +204,9 @@ impl Varldsvy {
     #[func] fn nekad(&self) -> GString { self.s.as_ref().map_or(GString::new(), |s| GString::from(s.nekad.as_str())) }
     #[func] fn daligt_nat(&mut self, ms: i32, forlust: f32) { if let Some(s) = &mut self.s { s.daligt_nat(ms as u64, forlust); } }
     #[func] fn tid(&self) -> f64 { self.s.as_ref().map_or(0.0, |s| s.tid()) }
+    /// The day fraction, from the head script. The session is lent out while a
+    /// frame is drawn, so the lamps cannot ask it for the time.
+    #[func] fn day_clock(&mut self, day: f64) { self.dark = towns::people::dark((day - 0.36) * karna::varld::towns::people::DAY); }
     #[func] fn andning(&self) -> f32 { karna::varld::andning(self.tid()) }
     #[func] fn vindvarsel(&self) -> f32 { karna::varld::vindvarsel(self.tid()) }
     #[func] fn natlage(&self) -> VarDictionary { self.s.as_ref().map_or(VarDictionary::new(), |s| vdict! { "rtt" => s.rtt(), "tyst" => s.tyst_ms() as i64, "synliga" => s.andra.len() as i64, "ritade" => self.antal_figurer, "byten" => s.byten as i64,
@@ -1426,7 +1429,7 @@ impl Varldsvy {
     fn near_lights(&mut self, lights: &mut [(f32, Vec3, u32, f32)], enclosed: bool) {
         use godot::classes::light_3d::Param;
         lights.sort_by(|a, b| a.0.total_cmp(&b.0));
-        let dark = towns::people::dark(self.tid());
+        let dark = self.dark;
         for (i, l) in self.lampor.iter_mut().enumerate() {
             let Some(&(d, q, c, r)) = lights.get(i).filter(|light| light.0 < 60.) else {
                 l.set_visible(false);
@@ -1439,7 +1442,7 @@ impl Varldsvy {
                 // Turned down by day, when the windows do the work.
                 if dark { 3.8 } else { 1.1 }
             } else {
-                (2.2 + (self.tid * 9.0 + i as f32 * 2.0).sin() * 0.25) * if enclosed { 1.4 } else { 1.0 }
+                (2.2 + (self.tid * 9.0 + i as f32 * 2.0).sin() * 0.25) * if enclosed { 1.4 } else if dark { 2.1 } else { 1.0 }
             };
             l.set_visible(true);
             l.set_position(v3(q));
@@ -1469,10 +1472,14 @@ impl Varldsvy {
 
     /// Flames and light from every hearth that somebody keeps.
     fn hearthlight(&mut self, eye: Vec3, dt: f32, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
-        for at in self.neighbours.hearths.iter().copied().chain(streets::village::ovens(eye)) {
+        if self.dark {
+            streets::village::lanterns(eye, lights);
+        }
+        let indoors = self.neighbours.hearths.iter().map(|&at| (at, at + Vec3::Y * 0.9));
+        for (at, glow) in indoors.chain(streets::village::ovens(eye)) {
             let d = at.distance(eye);
             // shortcut: no shadows, so the glow reaches a neighbour's wall. Give it a room box when rooms get reflection probes
-            lights.push((d, at + Vec3::Y * 0.9, 0xff9a4a, 13.));
+            lights.push((d, glow, 0xff8636, 13.));
             if d < 20. && self.moln.s.f() < dt * 14. {
                 self.moln.eld(at - Vec3::Y * 0.2, 0.14);
             }
