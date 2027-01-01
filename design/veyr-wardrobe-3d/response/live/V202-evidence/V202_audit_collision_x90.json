@@ -1,0 +1,1524 @@
+{
+  "id": "V202",
+  "scenario": "collision_x",
+  "sha256": "dcf0f2db81cdce50846a1efa97d489b9aaa6058130ac204dafa1c7cf96608346",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V202_wedding_curl": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left pearls": {
+      "peak_mm": 323.25537109375,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    },
+    "Right pearls": {
+      "peak_mm": 323.2270812988281,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    }
+  },
+  "pairs": {
+    "Left pearls / Right pearls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Bridal cap": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              11
+            ],
+            [
+              25,
+              11
+            ],
+            [
+              26,
+              406
+            ],
+            [
+              26,
+              409
+            ],
+            [
+              27,
+              11
+            ],
+            [
+              28,
+              406
+            ],
+            [
+              29,
+              406
+            ],
+            [
+              29,
+              409
+            ],
+            [
+              31,
+              406
+            ],
+            [
+              31,
+              409
+            ],
+            [
+              32,
+              11
+            ],
+            [
+              33,
+              11
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              11
+            ],
+            [
+              25,
+              11
+            ],
+            [
+              26,
+              11
+            ],
+            [
+              26,
+              406
+            ],
+            [
+              26,
+              409
+            ],
+            [
+              27,
+              11
+            ],
+            [
+              28,
+              406
+            ],
+            [
+              29,
+              11
+            ],
+            [
+              29,
+              406
+            ],
+            [
+              29,
+              409
+            ],
+            [
+              31,
+              406
+            ],
+            [
+              31,
+              409
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              11
+            ],
+            [
+              25,
+              11
+            ],
+            [
+              26,
+              11
+            ],
+            [
+              26,
+              406
+            ],
+            [
+              26,
+              409
+            ],
+            [
+              27,
+              11
+            ],
+            [
+              28,
+              406
+            ],
+            [
+              29,
+              11
+            ],
+            [
+              29,
+              406
+            ],
+            [
+              29,
+              409
+            ],
+            [
+              31,
+              406
+            ],
+            [
+              31,
+              409
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              11
+            ],
+            [
+              25,
+              11
+            ],
+            [
+              26,
+              11
+            ],
+            [
+              26,
+              406
+            ],
+            [
+              26,
+              409
+            ],
+            [
+              27,
+              11
+            ],
+            [
+              28,
+              406
+            ],
+            [
+              29,
+              11
+            ],
+            [
+              29,
+              406
+            ],
+            [
+              29,
+              409
+            ],
+            [
+              30,
+              11
+            ],
+            [
+              31,
+              11
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              11
+            ],
+            [
+              25,
+              11
+            ],
+            [
+              26,
+              11
+            ],
+            [
+              26,
+              406
+            ],
+            [
+              26,
+              409
+            ],
+            [
+              27,
+              11
+            ],
+            [
+              28,
+              406
+            ],
+            [
+              28,
+              409
+            ],
+            [
+              29,
+              11
+            ],
+            [
+              29,
+              406
+            ],
+            [
+              29,
+              409
+            ],
+            [
+              30,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    "Left pearls / Cap embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Cheek scales": {
+      "authored": 0,
+      "candidate": 638,
+      "introduced": 638,
+      "changed_triangle_pairs": 638,
+      "examples": [
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              154,
+              3
+            ],
+            [
+              155,
+              3
+            ],
+            [
+              157,
+              3
+            ],
+            [
+              167,
+              3
+            ],
+            [
+              169,
+              3
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              154,
+              3
+            ],
+            [
+              154,
+              13
+            ],
+            [
+              155,
+              13
+            ],
+            [
+              157,
+              3
+            ],
+            [
+              167,
+              13
+            ],
+            [
+              169,
+              3
+            ],
+            [
+              169,
+              13
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              157,
+              3
+            ],
+            [
+              157,
+              13
+            ],
+            [
+              169,
+              3
+            ],
+            [
+              169,
+              13
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              157,
+              3
+            ],
+            [
+              157,
+              13
+            ],
+            [
+              169,
+              3
+            ],
+            [
+              169,
+              13
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              157,
+              3
+            ],
+            [
+              157,
+              13
+            ],
+            [
+              169,
+              3
+            ],
+            [
+              169,
+              13
+            ]
+          ]
+        }
+      ]
+    },
+    "Left pearls / Embroidered bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Gold clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Grasping tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Jacket body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Left boot inlay": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Left boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Left cap spiral": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Left eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Left sleeve lily": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Right boot inlay": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Right boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Right cap spiral": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Right eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Right sleeve lily": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Scalloped edge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Side medallions": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Skull": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Tail scutes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left pearls / Wedding skirts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Bridal cap": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              36
+            ],
+            [
+              24,
+              37
+            ],
+            [
+              24,
+              610
+            ],
+            [
+              24,
+              612
+            ],
+            [
+              25,
+              37
+            ],
+            [
+              25,
+              610
+            ],
+            [
+              25,
+              612
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              27,
+              36
+            ],
+            [
+              27,
+              610
+            ],
+            [
+              27,
+              612
+            ],
+            [
+              27,
+              613
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              36
+            ],
+            [
+              24,
+              37
+            ],
+            [
+              24,
+              610
+            ],
+            [
+              24,
+              612
+            ],
+            [
+              25,
+              37
+            ],
+            [
+              25,
+              610
+            ],
+            [
+              25,
+              612
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              27,
+              36
+            ],
+            [
+              27,
+              610
+            ],
+            [
+              27,
+              612
+            ],
+            [
+              27,
+              613
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              36
+            ],
+            [
+              24,
+              610
+            ],
+            [
+              24,
+              613
+            ],
+            [
+              25,
+              36
+            ],
+            [
+              25,
+              37
+            ],
+            [
+              25,
+              610
+            ],
+            [
+              25,
+              612
+            ],
+            [
+              25,
+              613
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              27,
+              36
+            ],
+            [
+              27,
+              610
+            ],
+            [
+              27,
+              613
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              36
+            ],
+            [
+              24,
+              610
+            ],
+            [
+              24,
+              613
+            ],
+            [
+              25,
+              36
+            ],
+            [
+              25,
+              37
+            ],
+            [
+              25,
+              610
+            ],
+            [
+              25,
+              612
+            ],
+            [
+              25,
+              613
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              27,
+              36
+            ],
+            [
+              27,
+              610
+            ],
+            [
+              27,
+              613
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              24,
+              36
+            ],
+            [
+              24,
+              610
+            ],
+            [
+              24,
+              613
+            ],
+            [
+              25,
+              36
+            ],
+            [
+              25,
+              37
+            ],
+            [
+              25,
+              610
+            ],
+            [
+              25,
+              613
+            ],
+            [
+              26,
+              36
+            ],
+            [
+              27,
+              36
+            ],
+            [
+              27,
+              610
+            ],
+            [
+              27,
+              613
+            ],
+            [
+              28,
+              36
+            ]
+          ]
+        }
+      ]
+    },
+    "Right pearls / Cap embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Cheek scales": {
+      "authored": 0,
+      "candidate": 808,
+      "introduced": 808,
+      "changed_triangle_pairs": 808,
+      "examples": [
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              148,
+              186
+            ],
+            [
+              149,
+              186
+            ],
+            [
+              149,
+              189
+            ],
+            [
+              150,
+              187
+            ],
+            [
+              151,
+              186
+            ],
+            [
+              151,
+              187
+            ],
+            [
+              153,
+              187
+            ],
+            [
+              153,
+              197
+            ],
+            [
+              153,
+              199
+            ],
+            [
+              161,
+              189
+            ],
+            [
+              163,
+              189
+            ],
+            [
+              165,
+              189
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              148,
+              186
+            ],
+            [
+              149,
+              186
+            ],
+            [
+              149,
+              189
+            ],
+            [
+              150,
+              187
+            ],
+            [
+              151,
+              186
+            ],
+            [
+              151,
+              187
+            ],
+            [
+              153,
+              187
+            ],
+            [
+              153,
+              197
+            ],
+            [
+              153,
+              199
+            ],
+            [
+              161,
+              189
+            ],
+            [
+              163,
+              189
+            ],
+            [
+              165,
+              189
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              148,
+              186
+            ],
+            [
+              149,
+              186
+            ],
+            [
+              149,
+              189
+            ],
+            [
+              150,
+              187
+            ],
+            [
+              151,
+              186
+            ],
+            [
+              151,
+              187
+            ],
+            [
+              153,
+              187
+            ],
+            [
+              153,
+              197
+            ],
+            [
+              161,
+              189
+            ],
+            [
+              163,
+              189
+            ],
+            [
+              165,
+              189
+            ],
+            [
+              165,
+              197
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              148,
+              186
+            ],
+            [
+              149,
+              186
+            ],
+            [
+              150,
+              187
+            ],
+            [
+              151,
+              186
+            ],
+            [
+              151,
+              187
+            ],
+            [
+              153,
+              187
+            ],
+            [
+              153,
+              197
+            ],
+            [
+              161,
+              186
+            ],
+            [
+              161,
+              189
+            ],
+            [
+              163,
+              189
+            ],
+            [
+              165,
+              189
+            ],
+            [
+              165,
+              197
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V202_wedding_curl",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              148,
+              186
+            ],
+            [
+              149,
+              186
+            ],
+            [
+              150,
+              187
+            ],
+            [
+              151,
+              186
+            ],
+            [
+              151,
+              187
+            ],
+            [
+              153,
+              187
+            ],
+            [
+              153,
+              197
+            ],
+            [
+              161,
+              186
+            ],
+            [
+              161,
+              189
+            ],
+            [
+              163,
+              189
+            ],
+            [
+              165,
+              189
+            ],
+            [
+              165,
+              197
+            ]
+          ]
+        }
+      ]
+    },
+    "Right pearls / Embroidered bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Gold clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Grasping tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Jacket body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Left boot inlay": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Left boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Left cap spiral": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Left eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Left sleeve lily": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Right boot inlay": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Right boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Right cap spiral": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Right eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Right sleeve lily": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Scalloped edge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Side medallions": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Skull": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Tail scutes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right pearls / Wedding skirts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 2,
+  "all_named_sections": 36,
+  "section_pairs": 69,
+  "pair_pose_count": 55821,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}

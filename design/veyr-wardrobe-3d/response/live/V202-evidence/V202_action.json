@@ -1,0 +1,106 @@
+{
+  "id": "V202",
+  "clip": "action_V202_wedding_curl",
+  "frames_60hz": 129,
+  "sha256": "dcf0f2db81cdce50846a1efa97d489b9aaa6058130ac204dafa1c7cf96608346",
+  "source_30hz": {
+    "last_frame": 64,
+    "render_frame": 32,
+    "lowest_sole_m": [
+      -0.0,
+      -0.0
+    ],
+    "crossings": {
+      "Grasping tail / Scalloped edge": [],
+      "Grasping tail / Wedding skirts": [],
+      "Grasping tail / leg": [],
+      "pearls / sleeve": [],
+      "pearls / eye": [],
+      "pearls / Gold clasps": [],
+      "hand / Wedding skirts": [],
+      "cap spiral / eye": [],
+      "Scalloped edge / leg": [],
+      "pearls / Standing collar": [],
+      "pearls / Jacket body": []
+    },
+    "work_check": {
+      "work_frame_count": 65,
+      "ranges": {
+        "hip_height_m": [
+          0.504747,
+          0.508231
+        ],
+        "tail_roll_deg": [
+          0.0,
+          359.999986
+        ],
+        "arch_gap_m": [
+          0.031238,
+          0.047945
+        ],
+        "spiral_drift_m": [
+          0.0,
+          0.0
+        ],
+        "pearl_travel_m": [
+          0.004148,
+          0.057472
+        ]
+      }
+    }
+  },
+  "work_check": {
+    "work_frame_count": 65,
+    "ranges": {
+      "hip_height_m": [
+        0.504747,
+        0.508231
+      ],
+      "tail_roll_deg": [
+        0.0,
+        359.999986
+      ],
+      "arch_gap_m": [
+        0.031238,
+        0.047945
+      ],
+      "spiral_drift_m": [
+        0.0,
+        0.0
+      ],
+      "pearl_travel_m": [
+        0.004148,
+        0.057472
+      ]
+    }
+  },
+  "ownership": {
+    "live": [
+      "strand.L",
+      "beads.L",
+      "strand.R",
+      "beads.R"
+    ],
+    "animator": [
+      "head",
+      "neck",
+      "chest",
+      "spine",
+      "hips",
+      "tail_0",
+      "tail_1",
+      "tail_2",
+      "tail_3",
+      "tail_4",
+      "tail_5",
+      "tail_6",
+      "tail_7",
+      "tail_8",
+      "tail_9",
+      "tail_10"
+    ],
+    "max_protected_transform_component_delta": 0.0
+  },
+  "preservation": "Head/spiral carrier and all eleven tail joints have exact authored/live 3x4 transform samples at every wedding-curl frame. Live motion is additive only on the two pearl chains.",
+  "scope": "Action measurement and transform preservation; spiral meshes remain head-owned and the authored tail curl remains animator-owned."
+}

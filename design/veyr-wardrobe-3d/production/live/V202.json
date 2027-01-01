@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "V202",
+  "title": "The Wedding on the Plain",
+  "close_sha256": "dcf0f2db81cdce50846a1efa97d489b9aaa6058130ac204dafa1c7cf96608346",
+  "passed": true,
+  "decision": "Accept the bounded 25-degree post-animation response on both hanging-pearl chains. The bridal-cap spirals, head carrier and authored tail curl remain animator-owned.",
+  "tests": [
+    {
+      "name": "godot_lifecycle",
+      "passed": true,
+      "checks": 32649,
+      "failures": 0,
+      "forced_guard_cases": 144,
+      "forced_rotation_probe_rejections": 136,
+      "collision_x_90_guard_rejected": true,
+      "evidence": "response/live/V202-evidence/V202_lifecycle.json"
+    },
+    {
+      "name": "exact_mesh_bvh",
+      "passed": true,
+      "poses_per_scenario": 809,
+      "scenarios": 3,
+      "named_pairs_per_pose": 69,
+      "pair_pose_checks_per_scenario": 55821,
+      "introduced_contact_pair_poses": 0,
+      "peak_deformation_mm": 33.84539031982422,
+      "evidence": "response/live/V202-evidence/V202_verification.json"
+    },
+    {
+      "name": "negative_collision_control",
+      "passed": true,
+      "overdrive_degrees": 90.0,
+      "axis": "local X on all four owned pearl joints",
+      "peak_deformation_mm": 323.25537109375,
+      "introduced_contact_pair_poses": 3064,
+      "contact_pairs": [
+        "Left pearls / Bridal cap",
+        "Left pearls / Cheek scales",
+        "Right pearls / Bridal cap",
+        "Right pearls / Cheek scales"
+      ],
+      "runtime_guard_rejected": true,
+      "evidence": "response/live/V202-evidence/V202_audit_collision_x90.json"
+    },
+    {
+      "name": "plate_action_preservation",
+      "passed": true,
+      "frames": 129,
+      "protected_transform_delta": 0.0,
+      "tail_roll_degrees": [0.0, 359.999986],
+      "cap_spiral_drift_m": [0.0, 0.0],
+      "evidence": "response/live/V202-evidence/V202_action.json"
+    },
+    {
+      "name": "visual_response_review",
+      "passed": true,
+      "scope": "Response-only same-camera comparison; not visual approval of the source model.",
+      "evidence": "response/live/V202-evidence/V202_visual_review.json"
+    }
+  ],
+  "evidence": [
+    "response/live/V202_live_response.md",
+    "response/live/V202_manifest.json",
+    "response/live/V202-evidence/V202_verification.json",
+    "response/live/V202-evidence/V202_authored_live_montage.jpg",
+    "response/live/V202-evidence/V202_concept_comparison.jpg",
+    "response/live/V202-evidence/V202_lifecycle.json",
+    "response/live/V202-evidence/V202_audit_collision_x90.json",
+    "response/live/V202-evidence/V202_action.json"
+  ],
+  "limitations": [
+    "The source remains simpler than the concept in anatomy, facial and scale detail, pearl spacing, cap and floral embroidery, coat folds, breeches, boots and material finish.",
+    "Testing uses discrete 60 Hz Blender BVH plus fitted runtime point guards, not continuous collision detection.",
+    "No physical cloth, shader, audio, Godot GPU, client, crowd, LOD or rendered hardware-performance approval is claimed.",
+    "The BVH audit used available Blender 4.3.2 rather than the production-preferred Blender 5.3.1."
+  ],
+  "reviewed_at": "2027-01-01"
+}
