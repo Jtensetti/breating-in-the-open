@@ -1,0 +1,11 @@
+# Run from repository root at 620658874be15ef68cf60dece19c9588baa07e0f.
+python3 design/veyr-wardrobe-3d/response/live/V117_ownership_audit.py design/veyr-wardrobe-3d/rigged/V117.glb design/veyr-wardrobe/images/skeld-watch/V117.png design/veyr-wardrobe-3d/response/live/V117-evidence/V117_ownership.json
+python3 design/veyr-wardrobe-3d/src/validate_rig.py design/veyr-wardrobe-3d/rigged/V117.glb
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P design/veyr-wardrobe-3d/response/live/V117_scan_audit.py -- design/veyr-wardrobe-3d/rigged/V117.glb design/veyr-wardrobe-3d/response/live/V117-evidence/V117_scan.json
+mkdir -p /tmp/V117-rigged && cp design/veyr-wardrobe-3d/rigged/V117.glb /tmp/V117-rigged/V117.glb
+godot --headless --path . --script design/veyr-wardrobe-3d/rig_smoke.gd -- /tmp/V117-rigged
+godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V117_test_ownership.gd -- design/veyr-wardrobe-3d/rigged/V117.glb design/veyr-wardrobe-3d/response/live/V117-evidence/V117_ownership.json design/veyr-wardrobe-3d/response/live/V117-evidence/V117_lifecycle.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P design/veyr-wardrobe-3d/response/live/V117_visual.py -- design/veyr-wardrobe-3d/rigged/V117.glb /tmp/V117-visual
+python3 design/veyr-wardrobe-3d/response/live/V117_make_comparison.py design/veyr-wardrobe/images/skeld-watch/V117.png /tmp/V117-visual design/veyr-wardrobe-3d/response/live/V117-evidence
+python3 design/veyr-wardrobe-3d/response/live/V117_verify.py . design/veyr-wardrobe-3d/response/live/V117-evidence design/veyr-wardrobe-3d/response/live/V117-evidence/V117_verification.json
+python3 design/veyr-wardrobe-3d/response/live/V117_build_manifest.py . design/veyr-wardrobe-3d/response/live/V117_manifest.json
