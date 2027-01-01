@@ -1,0 +1,20 @@
+{
+  "id": "S404",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "source_sha256": "90acda37e6acf44a127ea431a54d36bfaa311e75c6c99dbb3dbe5fa772ec5418",
+  "checks": 21629,
+  "failures": 0,
+  "owned_bones": ["silk", "pearls", "tail.L", "edge.L", "tail.R", "edge.R"],
+  "dry_peak_sum_degrees": 0.357054625541096,
+  "wet_peak_sum_degrees": 0.324278168550111,
+  "freeze_max_relative_drift_degrees": 0.0,
+  "thaw_max_relative_change_degrees": 0.0884693258953794,
+  "angular_stress_cases": 648,
+  "angular_stress_rejections": 0,
+  "introduced_triangle_collision_cases": 1,
+  "introduced_triangle_collision_rejections": 1,
+  "exact_patch_candidate_checks": 292321,
+  "exact_patch_rejections": 1,
+  "verified": ["stale hash rejection", "strict ownership", "begin/end order", "duplicate begin/end rejection", "exact pose restoration", "dry response", "wet attenuation", "freeze hold", "thaw response", "introduced exact-triangle collision rejection", "reset restoration", "one-second hitch rejection"],
+  "counter_correction": "An earlier local trace called the non-colliding angular sweep a forced negative. It was not published. This corrected trace reports the sweep as angular stress and separately asserts a 1/1 exact-triangle negative rejection."
+}
