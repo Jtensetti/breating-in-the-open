@@ -1,0 +1,99 @@
+{
+  "id": "V115",
+  "candidate_space": "Each owned ear tip, local X/Y/Z, -90 through +90 degrees in 15-degree increments excluding zero, at the retained drive pose.",
+  "tested": 72,
+  "rejected": 9,
+  "candidates": [
+    {
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "bone": "ear_tip.R",
+      "degrees": 15,
+      "reason": "discrete fitted-probe clearance failed"
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "bone": "ear_tip.R",
+      "degrees": -90,
+      "reason": "discrete fitted-probe clearance failed"
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "bone": "ear_tip.R",
+      "degrees": -75,
+      "reason": "discrete fitted-probe clearance failed"
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "bone": "ear_tip.R",
+      "degrees": -60,
+      "reason": "discrete fitted-probe clearance failed"
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "bone": "ear_tip.R",
+      "degrees": -45,
+      "reason": "discrete fitted-probe clearance failed"
+    },
+    {
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "bone": "ear_tip.R",
+      "degrees": -30,
+      "reason": "discrete fitted-probe clearance failed"
+    },
+    {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bone": "ear_tip.R",
+      "degrees": -45,
+      "reason": "discrete fitted-probe clearance failed"
+    },
+    {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bone": "ear_tip.R",
+      "degrees": -30,
+      "reason": "discrete fitted-probe clearance failed"
+    },
+    {
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "bone": "ear_tip.R",
+      "degrees": -15,
+      "reason": "discrete fitted-probe clearance failed"
+    }
+  ],
+  "note": "These are deliberately retained fail-closed negative controls. The accepted runtime limit remains 0.35 degrees per distal ear tip; no rejected pose was kept."
+}

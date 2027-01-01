@@ -1,0 +1,23 @@
+{
+  "id": "V115",
+  "source_sha256": "4a399f44fa1f6cf222160840c37ecdddc31ee7aa19707fcad54f0b7dcae33650",
+  "sample": [
+    "action_V115_drive",
+    8,
+    0,
+    0,
+    0
+  ],
+  "same_pose_authored_live": true,
+  "peak_owned_vertex_delta_mm": 0.3473596298135817,
+  "camera": "Shared orthographic framing per authored/live pair.",
+  "views": [
+    "front",
+    "quarter",
+    "rear",
+    "ear-close",
+    "hood-goggle-close",
+    "brush-jacket-close"
+  ],
+  "material_note": "Blender proxy uses captured source vertex colour plus source metallic/roughness. No Godot GPU, alpha-sorting, continuous-collision, physical-cloth, or hardware-performance claim."
+}

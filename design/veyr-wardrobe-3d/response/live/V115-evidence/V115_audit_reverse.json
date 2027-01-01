@@ -1,0 +1,618 @@
+{
+  "id": "V115",
+  "scenario": "reverse",
+  "sha256": "4a399f44fa1f6cf222160840c37ecdddc31ee7aa19707fcad54f0b7dcae33650",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V115_drive": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left cupped ear": {
+      "peak_mm": 0.350120484828949,
+      "over_0_1mm": 599,
+      "over_1mm": 0
+    },
+    "Right cupped ear": {
+      "peak_mm": 0.3482341766357422,
+      "over_0_1mm": 613,
+      "over_1mm": 0
+    }
+  },
+  "pairs": {
+    "Left cupped ear / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Bias storm flap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Cropped split jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Guard hair and throat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 171,
+      "examples": [
+        {
+          "sample": [
+            "action_V115_drive",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              91,
+              1500
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              92,
+              820
+            ],
+            [
+              95,
+              820
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              88,
+              393
+            ],
+            [
+              91,
+              393
+            ],
+            [
+              92,
+              342
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            10,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              88,
+              1500
+            ],
+            [
+              88,
+              1501
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            11,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              261,
+              820
+            ]
+          ]
+        }
+      ]
+    },
+    "Left cupped ear / Ice goggles": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Left boot trim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Left chest pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Open storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Padded hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Right boot trim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Right thigh pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cupped ear / White tipped brush": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Bias storm flap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Cropped split jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Guard hair and throat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 170,
+      "examples": [
+        {
+          "sample": [
+            "action_V115_drive",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              259,
+              1358
+            ],
+            [
+              259,
+              1361
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              981
+            ],
+            [
+              63,
+              981
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              60,
+              374
+            ],
+            [
+              61,
+              374
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            11,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              90,
+              1390
+            ],
+            [
+              90,
+              1394
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            12,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              262,
+              1370
+            ]
+          ]
+        }
+      ]
+    },
+    "Right cupped ear / Ice goggles": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 5,
+      "examples": [
+        {
+          "sample": [
+            "action_V115_drive",
+            20,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              36,
+              189
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            45,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              306,
+              189
+            ],
+            [
+              309,
+              189
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            90,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              308,
+              189
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V115_drive",
+            98,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              34,
+              186
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            259,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              36,
+              189
+            ]
+          ]
+        }
+      ]
+    },
+    "Right cupped ear / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Left boot trim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Left chest pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Open storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Padded hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Right boot trim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Right thigh pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cupped ear / White tipped brush": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 2,
+  "all_named_sections": 26,
+  "section_pairs": 49,
+  "pair_pose_count": 39641,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}

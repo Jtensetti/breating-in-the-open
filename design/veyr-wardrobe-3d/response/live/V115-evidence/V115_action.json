@@ -1,0 +1,113 @@
+{
+  "id": "V115",
+  "clip": "action_V115_drive",
+  "frames_60hz": 129,
+  "sha256": "4a399f44fa1f6cf222160840c37ecdddc31ee7aa19707fcad54f0b7dcae33650",
+  "ear_clearance": {
+    "Left cupped ear / Ice goggles": {
+      "authored": {
+        "minimum_mm": 1.9634083958272834,
+        "frame_60hz": 0,
+        "intersection_frames": 129
+      },
+      "live": {
+        "minimum_mm": 1.9634083958272834,
+        "frame_60hz": 0,
+        "intersection_frames": 129
+      }
+    },
+    "Left cupped ear / Guard hair and throat": {
+      "authored": {
+        "minimum_mm": 3.1779904757220603,
+        "frame_60hz": 8,
+        "intersection_frames": 129
+      },
+      "live": {
+        "minimum_mm": 3.1482224234432166,
+        "frame_60hz": 8,
+        "intersection_frames": 129
+      }
+    },
+    "Left cupped ear / Padded hood": {
+      "authored": {
+        "minimum_mm": 62.99471060550693,
+        "frame_60hz": 64,
+        "intersection_frames": 0
+      },
+      "live": {
+        "minimum_mm": 62.99471060550693,
+        "frame_60hz": 64,
+        "intersection_frames": 0
+      }
+    },
+    "Right cupped ear / Ice goggles": {
+      "authored": {
+        "minimum_mm": 1.9651709928990901,
+        "frame_60hz": 65,
+        "intersection_frames": 129
+      },
+      "live": {
+        "minimum_mm": 1.9651709928990901,
+        "frame_60hz": 65,
+        "intersection_frames": 129
+      }
+    },
+    "Right cupped ear / Guard hair and throat": {
+      "authored": {
+        "minimum_mm": 0.5982500247595718,
+        "frame_60hz": 68,
+        "intersection_frames": 129
+      },
+      "live": {
+        "minimum_mm": 0.6029501397962211,
+        "frame_60hz": 68,
+        "intersection_frames": 129
+      }
+    },
+    "Right cupped ear / Padded hood": {
+      "authored": {
+        "minimum_mm": 87.31755663460972,
+        "frame_60hz": 0,
+        "intersection_frames": 0
+      },
+      "live": {
+        "minimum_mm": 87.31755663460972,
+        "frame_60hz": 0,
+        "intersection_frames": 0
+      }
+    }
+  },
+  "brush_jacket_intersection_frames": {
+    "authored": 0,
+    "live": 0
+  },
+  "source_30hz": {
+    "last_frame": 64,
+    "render_frame": 32,
+    "lowest_sole_m": [
+      -0.0,
+      -0.0
+    ],
+    "crossings": {
+      "White tipped brush / Cropped split jacket": [],
+      "Ice goggles / amber gaze": [],
+      "Padded hood / cupped ear": [],
+      "Padded hood / Ice goggles": [],
+      "Right thigh pocket / working paw": []
+    },
+    "brush_floor_mm": [
+      49.16,
+      63
+    ]
+  },
+  "ownership": {
+    "live": [
+      "ear_tip.L",
+      "ear_tip.R"
+    ],
+    "animator": "brush, ear roots, hood, goggles, jacket, seat, body",
+    "max_protected_vertex_delta_mm": 0.0
+  },
+  "headrest_note": "The GLB contains a Seat control but no headrest mesh; hood-to-headrest clearance cannot be measured from these bytes.",
+  "scope": "Discrete exact-topology 60 Hz action evidence; no continuous collision or vehicle/headrest claim."
+}

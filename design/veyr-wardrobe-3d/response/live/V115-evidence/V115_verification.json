@@ -1,0 +1,24 @@
+{
+  "id": "V115",
+  "verified": true,
+  "audit_scenarios": 4,
+  "poses_per_scenario": 809,
+  "moving_named_sections": 2,
+  "all_named_sections": 26,
+  "section_pairs_per_scenario": 49,
+  "pair_pose_checks_per_scenario": 39641,
+  "introduced_named_section_pair_pose_count": 0,
+  "authored_contact_pairs_retained": [
+    "Left cupped ear / Guard hair and throat",
+    "Left cupped ear / Ice goggles",
+    "Right cupped ear / Guard hair and throat",
+    "Right cupped ear / Ice goggles"
+  ],
+  "action_frames": 129,
+  "protected_max_delta_mm": 0.0,
+  "lifecycle_checks": 28470,
+  "lifecycle_failures": 0,
+  "forced_guard_candidates": 72,
+  "forced_guard_rejections": 9,
+  "limits": "Discrete 60 Hz sampled topology/BVH and selected fitted probes only; existing authored contacts remain; no continuous collision, headrest, hardware, client, crowd, global or physical-cloth claim."
+}
