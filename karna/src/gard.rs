@@ -1,5 +1,5 @@
-//! Fasta bärande kroppar på Kite's End. Samma karta ger klientens
-//! placering, kamerans hinder och underlagen på servern.
+//! Fixed load-bearing bodies on Kite's End. One map gives the client's
+//! placement, the camera's obstacles and the floors on the server.
 use crate::{Vec3, varld::Hinder};
 
 /// Modell, fotpunkt X/Z, riktning runt Y, skala.

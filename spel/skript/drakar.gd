@@ -1,6 +1,6 @@
 extends RefCounted
-## Tre vinddrakar på en gemensam lina. Allt sys i samma nät.
-## U mäter meter från bommens spets, V meter längs svansens båda band.
+## Three wind kites on a shared line. Everything is sewn into the same mesh.
+## U measures metres from the tip of the boom, V metres along both bands of the tail.
 const DUK := Color("fff3cf")
 const SOL := Color("ec5736")
 const GULD := Color("ffaf3a")
@@ -38,7 +38,7 @@ func _drake(u: float, ton: Color, skala: float) -> void:
 		for p in [spets,nav,kant]: _stygn(p,u,0,ton if sida<0 else DUK.darkened(0.12))
 		for p in [topp,kant,vinge,spets,kant,vinge]:
 			_stygn(p,u,0,GULD if sida>0 else SOL)
-		# Smala av banden mot änden. Första kanten sitter i nedre sömmen.
+		# Narrow the bands towards the end. The first edge sits in the lower seam.
 		for i in 12:
 			for k: int in [0,1,2,2,1,3]:
 				var t := float(i+(k>>1))/12.0

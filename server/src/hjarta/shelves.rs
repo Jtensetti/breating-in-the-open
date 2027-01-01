@@ -59,6 +59,7 @@ impl Hjarta {
         }
         self.shelves.moved.insert(town as u16, moved);
         self.andrat.insert("shelves");
+        self.dealt(id);
         self.andra(id);
         self.rensa_utr(id);
         self.counter(id, seed, floor, pl)

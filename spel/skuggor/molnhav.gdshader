@@ -10,8 +10,8 @@ global uniform vec2 nollpunkt;
 global uniform sampler2D penslar : filter_linear_mipmap, repeat_enable;
 varying vec3 p;
 
-// Mellan skären. Världskoordinater gör att öppningarna ligger kvar
-// när man cirklar över dem. Fallande höjd öppnar sikten mot landningen.
+// Between the skerries. World coordinates keep the openings in place
+// when you circle above them. Falling height opens the view towards the landing.
 void vertex() {
 	p = (MODEL_MATRIX * vec4(VERTEX,1.)).xyz;
 }

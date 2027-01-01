@@ -1,4 +1,4 @@
-//! Alla figurer, djur, fiender och ting. En funktion per form.
+//! All figures, animals, enemies and things. One function per form.
 pub(crate) mod towns;
 mod threshold;
 pub(crate) mod wick;
@@ -9,6 +9,7 @@ mod ember_tree;
 mod woodland;
 pub(crate) mod ecology;
 mod hearth;
+pub(crate) mod ferry;
 mod luftgard;
 pub(crate) mod lodges;
 mod island_trades;
@@ -20,10 +21,10 @@ use karna::data::Sort;
 use karna::varld::Objekt;
 use karna::{Vec3, vec3};
 
-// Ben: 1 v ben, 2 h ben, 3 v arm, 4 h arm, 5 huvud, 6 mantel/svans, 7–10 fyra ben (vf hf vb hb), 11 v vinge, 12 h vinge, 13 snurrar, 14 käke, 15 svävar
+// Bones: 1 l leg, 2 r leg, 3 l arm, 4 r arm, 5 head, 6 cloak/tail, 7–10 four legs (lf rf lb rb), 11 l wing, 12 r wing, 13 spins, 14 jaw, 15 floats
 const UTAN: f32 = -99.0;
 
-/// drakt: 0 vardag, 1 värn, 2 vävare, 3 vindskytt, 4 ångkokare
+/// drakt: 0 everyday, 1 ward, 2 weaver, 3 wind marksman, 4 steam cook
 pub fn manniska(drakt: usize, niva: usize) -> Nat {
     let mut b = B::ny();
     let metall = [0x8d8f98, 0xb7bcc9, 0xe2c27a][niva.min(2)];
@@ -37,17 +38,17 @@ pub fn manniska(drakt: usize, niva: usize) -> Nat {
         b.f(lader).kon(vec3(0.105 * s, 0.05, 0.0), 0.075, 0.088, 0.28, 6).tapp(vec3(0.105 * s, 0.0, 0.045), (0.066, 0.135), (0.056, 0.1), 0.1);
         if drakt == 1 { b.f(metall).tapp(vec3(0.105 * s, 0.4, 0.05), (0.07, 0.05), (0.05, 0.04), 0.13).tapp(vec3(0.105 * s, 0.12, 0.05), (0.06, 0.04), (0.075, 0.05), 0.24); }
     }
-    // Bål
+    // Torso
     b.kropp();
     b.f(0xffffff).mask(TYG).tapp(vec3(0.0, 0.88, 0.0), (0.165, 0.115), (0.205, 0.13), 0.4);
     b.tapp(vec3(0.0, 1.28, 0.0), (0.205, 0.13), (0.1, 0.09), 0.09);
-    // Kjolen på tunikan
+    // The skirt of the tunic
     for i in 0..8 { let q = |k: usize, r: f32, y: f32| { let a = k as f32 * 0.7854 + 0.39; vec3(a.sin() * r, y, a.cos() * r * 0.78) }; let l = [0.62, 0.42, 0.64, 0.6, 0.66][drakt]; b.duk(q(i, 0.25, l), q(i + 1, 0.25, l), q(i + 1, 0.19, 0.92), q(i, 0.19, 0.92)); }
     b.f(lader).tapp(vec3(0.0, 0.88, 0.0), (0.18, 0.13), (0.18, 0.13), 0.07);
     b.f(0xd8b25a).lada(vec3(0.0, 0.915, 0.135), 0.035, 0.03, 0.012);
     // Hals
     b.f(0xffffff).mask(HUD).kon(vec3(0.0, 1.33, 0.0), 0.055, 0.05, 0.1, 6);
-    // Halsduk: folkets färg, syns på håll
+    // Scarf: the people's colour, shows from afar
     b.f(0xf4ead2).kon(vec3(0.0, 1.325, 0.0), 0.115, 0.095, 0.075, 7);
     match drakt {
         1 => { b.f(metall).tapp(vec3(0.0, 0.98, 0.02), (0.18, 0.13), (0.225, 0.155), 0.3); b.f(0xffffff).mask(TYG).tapp(vec3(0.0, 1.0, 0.16), (0.05, 0.016), (0.07, 0.02), 0.24); }
@@ -101,7 +102,7 @@ pub fn vapen(v: usize, niva: usize) -> Nat {
     let metall = [0x9a9ca6, 0xc8d0de, 0xf0cf86][niva.min(2)];
     let g = [0x7fd6ff, 0x9ff0ff, 0xffe08a][niva.min(2)];
     b.ben(4, vec3(0.235, 1.27, 0.0), 1.0);
-    // Vapnet hålls i handen och pekar framåt
+    // The weapon is held in the hand and points forward
     b.med(M4::flytt(vec3(0.263, 0.755, 0.03)).mul(&M4::rx(1.35)), |b| match v {
         1 => { b.f(0x4a3020).kon(vec3(0.0, -0.3, 0.0), 0.022, 0.022, 0.95, 6); b.f(metall).lada(vec3(0.0, 0.68, 0.0), 0.085, 0.09, 0.17).tapp(vec3(0.0, 0.6, 0.17), (0.07, 0.02), (0.07, 0.05), 0.16); b.f(g).mask(GLOD).lada(vec3(0.0, 0.68, 0.0), 0.09, 0.02, 0.1); }
         2 => { b.f(0x6b4a35).ror(vec3(0.0, -0.6, 0.0), vec3(0.0, 0.75, 0.0), 0.02, 0.026, 6); b.f(metall).hjul(vec3(0.0, 0.9, 0.0), 0.15, 0.03, 0.018, 9); b.f(g).mask(GLOD).klot(vec3(0.0, 0.9, 0.0), Vec3::splat(0.07), 1, 0.0); }
@@ -109,13 +110,13 @@ pub fn vapen(v: usize, niva: usize) -> Nat {
         4 => { b.f(0x5a3d2b).ror(vec3(0.0, -0.3, 0.0), vec3(0.0, 0.6, 0.0), 0.02, 0.02, 6); b.f([0xb87333, 0xd98f4a, 0xf0cf86][niva.min(2)]).klot(vec3(0.0, 0.7, 0.0), vec3(0.15, 0.13, 0.15), 1, 0.0); b.f(g).mask(GLOD).klot(vec3(0.0, 0.78, 0.0), vec3(0.11, 0.06, 0.11), 1, 0.0); }
         _ => { b.f(0x6b4a35).ror(vec3(0.0, -0.12, 0.0), vec3(0.0, 0.62, 0.0), 0.024, 0.036, 6); b.f(0x8f6a48).klot(vec3(0.0, 0.62, 0.0), vec3(0.05, 0.07, 0.05), 0, 0.2); }
     });
-    // Skölden på ryggen: rund, med hemlandets märke
+    // The shield on the back: round, with the mark of the homeland
     b.ben(0, Vec3::ZERO, UTAN);
     b.med(M4::flytt(vec3(0.0, 1.08, -0.2)).mul(&M4::rx(0.12)), |b| { b.f(0x6b4a35).ror(vec3(0.0, 0.0, 0.03), vec3(0.0, 0.0, -0.02), 0.27, 0.25, 10); b.f(metall).hjul(vec3(0.0, 0.0, 0.0), 0.28, 0.035, 0.03, 10); b.f(0xffffff).mask(TYG).ror(vec3(0.0, 0.0, -0.02), vec3(0.0, 0.0, -0.05), 0.12, 0.06, 6); });
     b.nat
 }
-/// C2. Varje våd spänns mellan en fast framkant och två ribbor.
-/// Handtaget ligger i spelarens grepp i glidposen, före bålens lutning.
+/// C2. Each panel is stretched between a fixed leading edge and two ribs.
+/// The handle lies in the player's grip in the glide pose, before the torso leans.
 pub fn vinge(niva: u32) -> Nat {
     let mut b = B::ny();
     let (antal,snitt) = match niva { 0 => (8,5), 1 => (6,3), _ => (4,2) };
@@ -165,7 +166,7 @@ pub fn surfskold() -> Nat { let mut b = B::ny(); b.kropp(); b.f(0x6b4a35).kon(ve
 fn fyrben(b: &mut B, farg: u32, hov: u32, h: f32, dx: f32, zf: f32, zb: f32, r: f32) { for (i, x, z) in [(7, -dx, zf), (8, dx, zf), (9, -dx, zb), (10, dx, zb)] { let kna = h * 0.48; b.ben(i, vec3(x, h, z), kna); b.f(farg).ror(vec3(x, h + r, z), vec3(x, kna, z), r * 1.35, r * 0.8, 6).ror(vec3(x, kna + r * 0.3, z), vec3(x, h * 0.1, z), r * 0.8, r * 0.55, 6); b.f(hov).kon(vec3(x, 0.0, z), r * 0.85, r * 0.65, h * 0.14, 6); } }
 fn ogon(b: &mut B, y: f32, z: f32, dx: f32, r: f32, f: u32) { for s in [-1.0f32, 1.0] { b.f(f).mask(GLOD).klot(vec3(dx * s, y, z), Vec3::splat(r), 1, 0.0); } }
 
-/// Kvavets varelser: stillastående, tung luft som klumpat ihop sig. Gula springor där andetagen läcker ut.
+/// Creatures of The Hush: still, heavy air that has clotted. Yellow cracks where the breaths leak out.
 fn kvav(b: &mut B, skala: f32, sort: Sort) {
     let (mork, mellan, ljus) = (0x3b3346, 0x574a66, 0x8b7a94);
     let glo = 0xffc83d;
@@ -199,7 +200,7 @@ fn kvav(b: &mut B, skala: f32, sort: Sort) {
             for (i, s) in [(3, -1.0f32), (4, 1.0)] { b.ben(i, vec3(0.28 * s, 1.4, 0.0), 1.05); b.f(0x2e2739).ror(vec3(0.25 * s, 1.42, 0.0), vec3(0.34 * s, 0.75, 0.08), 0.1, 0.07, 5); if s > 0.0 { b.f(0xb9b3c9).tapp(vec3(0.34, 0.72, 0.1), (0.02, 0.05), (0.02, 0.05), 0.04); b.med(M4::flytt(vec3(0.34, 0.72, 0.1)).mul(&M4::rx(1.4)), |b| { b.tapp(Vec3::ZERO, (0.012, 0.05), (0.004, 0.012), 1.0); }); } else { b.f(0x6b4a35).ror(vec3(-0.34, 0.72, 0.1), vec3(-0.34, 0.5, 0.22), 0.015, 0.015, 4); b.f(glo).mask(GLOD).klot(vec3(-0.34, 0.42, 0.24), vec3(0.08, 0.1, 0.08), 1, 0.0); } }
             b.ben(5, vec3(0.0, 1.5, 0.0), UTAN); b.f(0x241f2e).klot(vec3(0.0, 1.68, 0.0), vec3(0.2, 0.23, 0.21), 1, 0.0).ror(vec3(0.0, 1.78, -0.08), vec3(0.0, 1.98, -0.3), 0.13, 0.0, 6); b.f(0xe9e2f4).tapp(vec3(0.0, 1.55, 0.17), (0.07, 0.03), (0.11, 0.03), 0.22); ogon(b, 1.68, 0.21, 0.05, 0.025, glo);
         }
-        _ => { // Strålare: ett stenöga på tre ben
+        _ => { // Beamer: a stone eye on three legs
             b.kropp(); b.f(0x5b5a66); for k in 0..3 { let a = k as f32 * 2.094 + 0.5; b.ror(vec3(a.sin() * 0.3, 0.95, a.cos() * 0.3), vec3(a.sin() * 0.95, 0.75, a.cos() * 0.95), 0.12, 0.09, 5).ror(vec3(a.sin() * 0.95, 0.8, a.cos() * 0.95), vec3(a.sin() * 1.05, 0.0, a.cos() * 1.05), 0.1, 0.05, 5); }
             b.f(0x6f6d7c).kon(vec3(0.0, 0.8, 0.0), 0.5, 0.36, 0.35, 8);
             b.ben(5, vec3(0.0, 1.2, 0.0), UTAN); b.f(0x5b5a66).klot(vec3(0.0, 1.6, 0.0), vec3(0.56, 0.5, 0.56), 1, 0.05); b.f(0x8d8b9c).ror(vec3(0.0, 1.6, 0.4), vec3(0.0, 1.6, 0.6), 0.36, 0.3, 9); b.f(0xff7a2e).mask(GLOD).klot(vec3(0.0, 1.6, 0.52), Vec3::splat(0.2), 1, 0.0); b.f(0x3b3346).tapp(vec3(0.0, 2.0, -0.1), (0.4, 0.4), (0.1, 0.1), 0.25);
@@ -220,13 +221,13 @@ fn boss(b: &mut B, sort: Sort) {
         _ => { b.f(glo).mask(GLOD); for k in 0..9 { let a = (k as f32 - 4.0) * 0.32; b.ror(vec3(a.sin() * 0.6, 5.9, 0.35), vec3(a.sin() * 1.1, 6.5 + a.cos() * 0.6 + 0.3 * (k % 2) as f32, -0.2), 0.2, 0.0, 4); } b.kropp(); for k in 0..5 { b.ror(vec3(-1.0 + 0.5 * k as f32, 4.9, -0.9), vec3(-1.4 + 0.7 * k as f32, 5.9 + 0.4 * (k % 2) as f32, -1.4), 0.26, 0.0, 4); } }
     }
 }
-/// Urandan: världens första andetag, fången i sten. Mossig, sorgsen, enorm.
+/// The First Breath: the world's first breath, caught in stone. Mossy, sorrowful, enormous.
 fn urandan(b: &mut B) {
     let (sten, mossa, ljus) = (0x5d6470, 0x5f7a58, 0x8e96a3);
     for (i, s) in [(1, -1.0f32), (2, 1.0)] { b.ben(i, vec3(2.0 * s, 4.6, 0.0), 2.5); b.f(sten).ror(vec3(1.9 * s, 5.0, 0.0), vec3(2.2 * s, 0.8, 0.2), 1.35, 1.1, 8); b.f(ljus).tapp(vec3(2.2 * s, 0.0, 0.7), (1.35, 1.9), (0.95, 1.1), 1.1); b.f(mossa).klot(vec3(2.1 * s, 2.7, 0.9), vec3(0.9, 0.9, 0.6), 1, 0.15); }
     for (i, s) in [(3, -1.0f32), (4, 1.0)] { b.ben(i, vec3(4.0 * s, 9.6, 0.0), 6.2); b.f(sten).ror(vec3(3.6 * s, 9.9, 0.0), vec3(4.9 * s, 6.2, 0.4), 1.25, 0.95, 8).ror(vec3(4.9 * s, 6.4, 0.4), vec3(5.1 * s, 3.0, 1.3), 1.05, 1.35, 8); b.f(ljus).klot(vec3(5.1 * s, 2.5, 1.5), vec3(1.5, 1.3, 1.5), 1, 0.1); b.f(mossa).klot(vec3(4.1 * s, 10.5, -0.1), vec3(1.7, 1.0, 1.6), 1, 0.14); }
     b.kropp(); b.f(sten).klot(vec3(0.0, 7.6, 0.0), vec3(3.9, 4.0, 2.8), 2, 0.07); b.f(ljus).klot(vec3(0.0, 7.0, 1.3), vec3(2.5, 2.8, 1.9), 2, 0.05); b.f(mossa).klot(vec3(0.0, 9.9, -1.5), vec3(3.2, 1.8, 1.8), 1, 0.13);
-    // Bandet som stryper andetaget
+    // The band that chokes the breath
     b.f(0x2b2535).med(M4::flytt(vec3(0.0, 10.6, 0.5)).mul(&M4::rx(1.3)), |b| { b.hjul(Vec3::ZERO, 2.3, 0.5, 0.35, 12); });
     b.f(0x7fe8d8).mask(GLOD).klot(vec3(0.0, 7.6, 2.75), vec3(0.9, 1.3, 0.5), 1, 0.05); for k in 0..6 { let a = k as f32 * 1.047; b.med(M4::flytt(vec3(a.cos() * 1.6, 7.6 + a.sin() * 1.9, 2.75)).mul(&M4::rz(a)), |b| { b.lada(Vec3::ZERO, 0.55, 0.06, 0.08); }); }
     b.ben(5, vec3(0.0, 11.0, 0.6), UTAN); b.f(ljus).klot(vec3(0.0, 12.1, 1.2), vec3(1.6, 1.5, 1.6), 2, 0.06); b.f(sten).tapp(vec3(0.0, 12.6, 2.1), (1.35, 0.5), (1.1, 0.4), 0.4).tapp(vec3(0.0, 11.0, 1.9), (0.95, 0.6), (1.1, 0.7), 0.6); ogon(b, 12.25, 2.6, 0.62, 0.24, 0x7fe8d8);
@@ -310,9 +311,9 @@ fn vindgaller_ligger_lagt_och_bar_bade_nara_och_pa_hall() {
     }
 }
 
-/// Byns galler över ett andhål: smidda bronsstänger i en krans av huggen kalksten.
-/// Marken har inget hål, så schaktets djup målas strax ovanför gräset.
-/// Högsta punkten är 0,155 m, alltså under 0,19 m även i skala 1,2.
+/// The village grating over an air hole: wrought bronze bars in a ring of cut limestone.
+/// The ground has no hole, so the depth of the shaft is painted just above the grass.
+/// The highest point is 0.155 m, which stays below 0.19 m at scale 1.2 too.
 fn vindgaller(b: &mut B, nara: bool) {
     use crate::kit::BRONS;
     use karna::brus::hash;
@@ -321,7 +322,7 @@ fn vindgaller(b: &mut B, nara: bool) {
     let p = |a: f32, r: f32, y: f32| vec3(a.cos() * r, y, a.sin() * r);
     let v = |k: usize| (k % VARV) as f32 * TAU / VARV as f32;
 
-    // Schaktet mörknar mot en punkt vid sidan av mitten.
+    // The shaft darkens towards a point beside the middle.
     let start = b.nat.p.len();
     b.f(0x5a4632).ton = 0.0;
     for k in 0..VARV {
@@ -331,7 +332,7 @@ fn vindgaller(b: &mut B, nara: bool) {
         for c in &mut f[..3] { *c *= 0.25; }
     }
 
-    // Bruk under stenarna och en ärgad ram som bär stängernas ändar.
+    // Mortar under the stones and a green frame that carries the ends of the bars.
     b.ton = 0.07;
     for k in 0..VARV {
         let (a, c) = (v(k), v(k + 1));
@@ -342,8 +343,8 @@ fn vindgaller(b: &mut B, nara: bool) {
         b.fyr(p(a, 1.93, 0.05), p(c, 1.93, 0.05), p(c, 1.93, 0.084), p(a, 1.93, 0.084));
     }
 
-    // En stång längs x. Små smidesknäckar bryter blänket. Ändarna döljs under stenen,
-    // och undersidan syns aldrig.
+    // A bar along x. Small kinks from the hammer break the shine. The ends are hidden under the stone,
+    // and the underside never shows.
     let stang = |b: &mut B, z: f32, w: f32, y: f32, kulor: [u32; 3], fro: i32| {
         let halv = (2.12f32 * 2.12 - z * z).sqrt();
         let snitt = [-halv, -halv * (0.3 + 0.35 * hash(fro, 411)), halv * (0.3 + 0.35 * hash(fro, 412)), halv];
@@ -362,20 +363,20 @@ fn vindgaller(b: &mut B, nara: bool) {
         }
     };
     b.med(M4::ry(0.31), |b| {
-        // Bärande stänger ligger lägst, så att inga ovansidor delar plan.
+        // The bearing bars lie lowest, so that no top faces share a plane.
         b.med(M4::ry(FRAC_PI_2), |b| {
             for j in -3..=3 {
                 stang(b, j as f32 * 0.55, 0.06, 0.072, [0x587a6b, 0x80603a, 0x668675], 60 + j);
             }
         });
-        // Fötter har nött mitten honungsgul. Ärgen sitter kvar mot kanten.
+        // Feet have worn the middle honey yellow. The green stays towards the edge.
         for i in -7..=7 {
             let bunden = i % 3 == 0;
             let arg = |k: i32| if hash(i, k) < 0.65 { [0x719988, 0x82a38c][(i & 1) as usize] } else { 0xa67a3d };
             let mitt = if bunden { 0xd6a04a } else { [0xc08a40, 0xb47d39][(i & 1) as usize] };
             stang(b, i as f32 * 0.26, if bunden { 0.062 } else { 0.054 }, 0.094, [arg(441), mitt, arg(442)], i);
         }
-        // Guldbanden håller ihop var tredje stång med bärarna under.
+        // The gold bands hold every third bar to the bearers below.
         if nara {
             b.f(0xe0b557).mask(BRONS);
             for i in [-6, -3, 0, 3, 6] {
@@ -389,7 +390,7 @@ fn vindgaller(b: &mut B, nara: bool) {
         }
     });
 
-    // Kransens stenar har olika bredd, höjd och ytterkant. Foten når ned i sluttande mark.
+    // The stones of the ring differ in width, height and outer edge. The foot reaches down into sloping ground.
     const STENAR: usize = 15;
     let fog = |k: usize| (k as f32 + (hash((k % STENAR) as i32, 451) - 0.5) * 0.3) * TAU / STENAR as f32;
     for k in 0..STENAR {
@@ -411,7 +412,7 @@ fn vindgaller(b: &mut B, nara: bool) {
         let t = lager[2];
         b.fyr(t[0], t[1], t[2], t[3]);
     }
-    // Låg naturklippa bryter kransens ytterkant på några ställen.
+    // Low natural rock breaks the outer edge of the ring in a few places.
     if nara {
         for (i, a) in [0.4f32, 1.35, 2.9, 4.15, 5.3].into_iter().enumerate() {
             b.f([0x9a8d7d, 0x867d75][i % 2]).klot(p(a, 2.54, 0.01), vec3(0.23, 0.085, 0.19), 0, 0.15);
@@ -419,7 +420,7 @@ fn vindgaller(b: &mut B, nara: bool) {
     }
 }
 
-/// Ting i landskapet. detalj 1 = nära, 0 = på håll.
+/// Things in the landscape. detalj 1 = near, 0 = far.
 pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     use Objekt::*;
     let mut b = B::ny();
@@ -457,11 +458,11 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
                 });
             }
         }
-        // Öarnas fällbara träd. Samma instans och rot i båda detaljgraderna.
+        // The islands' trees that can be felled. The same instance and root at both detail levels.
         Lov if d == 240 || d == 241 => ember_tree::build(&mut b, d == 241),
         Lov if d >= 2 => {
             use karna::brus::hash;
-            // Tvärsnitten följer böjen hela vägen ut till nästa klyka.
+            // The cross sections follow the bend all the way to the next fork.
             fn gren(b: &mut B, vag: &[(Vec3, f32)], n: usize) {
                 let mut forra = vec![Vec3::ZERO; n];
                 let mut axel = Vec3::X;
@@ -515,7 +516,7 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
                             b.tri(q, l, r);
                             b.tri(q, r, l);
                         }
-                        // Ljuset faller igenom bladet. Skugga stjälken på båda sidor.
+                        // Light falls through the leaf. Shade the stalk on both sides.
                         for i in start..b.nat.p.len() {
                             let n = b.nat.n[i];
                             let upp = if n.y < 0.0 { -n } else { n };
@@ -572,7 +573,7 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
             b.med(M4::ry(1.5708), |b| { b.f(0x5a3d2b).lada(vec3(0.0, 1.2, -2.42), 0.55, 0.95, 0.1); b.f(0x8a5f3c).lada(vec3(0.0, 2.2, -2.5), 0.72, 0.1, 0.14).lada(vec3(-0.65, 1.2, -2.46), 0.09, 1.0, 0.13).lada(vec3(0.65, 1.2, -2.46), 0.09, 1.0, 0.13); b.f(0xffdf8a).mask(GLOD).klot(vec3(0.95, 1.85, -2.5), Vec3::splat(0.13), 1, 0.0); }); b.f(0xffe2a0).mask(GLOD); for a in [0.9f32, -0.9] { b.med(M4::ry(a), |b| { b.lada(vec3(0.0, 1.6, 2.38), 0.32, 0.32, 0.05); }); } }
         Smedja => { b.f(0x77717f).kon(vec3(0.0, -0.8, 0.0), 2.75, 2.6, 1.0, 8); b.f(0x6b4a35); for k in 0..6 { let a = k as f32 * 1.047; b.ror(vec3(a.cos() * 2.2, 0.0, a.sin() * 2.2), vec3(a.cos() * 2.2, 2.9, a.sin() * 2.2), 0.15, 0.13, 6); } b.f(0xffffff).mask(TYG).kon(vec3(0.0, 2.8, 0.0), 3.1, 0.6, 1.3, 6); b.f(0x5b5a66).tapp(vec3(0.0, 0.2, -0.9), (0.85, 0.6), (0.6, 0.45), 1.3).kon(vec3(0.0, 1.5, -0.9), 0.4, 0.3, 3.4, 6); b.f(0xff7a1e).mask(GLOD).lada(vec3(0.0, 0.8, -0.35), 0.42, 0.28, 0.08); b.f(0x33323a).tapp(vec3(0.6, 0.2, 0.9), (0.2, 0.2), (0.15, 0.15), 0.5).tapp(vec3(0.6, 0.7, 0.9), (0.42, 0.16), (0.5, 0.18), 0.2); }
         Stall => { b.f(0x8a5f3c); for (x, z) in [(-2.0, -1.6), (2.0, -1.6), (2.0, 1.6), (-2.0, 1.6)] { b.ror(vec3(x, -0.6, z), vec3(x, 2.6, z), 0.15, 0.13, 6); } b.lada(vec3(0.0, 0.9, -1.6), 2.0, 0.1, 0.07).lada(vec3(0.0, 1.5, -1.6), 2.0, 0.1, 0.07).lada(vec3(-2.0, 0.9, 0.0), 0.07, 0.1, 1.6).lada(vec3(2.0, 0.9, 0.0), 0.07, 0.1, 1.6); b.f(0xffffff).mask(TYG).fyr(vec3(-2.6, 2.4, 2.2), vec3(2.6, 2.4, 2.2), vec3(2.6, 3.9, 0.0), vec3(-2.6, 3.9, 0.0)); b.fyr(vec3(2.6, 2.4, -2.2), vec3(-2.6, 2.4, -2.2), vec3(-2.6, 3.9, 0.0), vec3(2.6, 3.9, 0.0)); b.f(0x6b4a35).fyr(vec3(2.6, 2.4, 2.2), vec3(-2.6, 2.4, 2.2), vec3(-2.6, 3.8, 0.0), vec3(2.6, 3.8, 0.0)); b.fyr(vec3(-2.6, 2.4, -2.2), vec3(2.6, 2.4, -2.2), vec3(2.6, 3.8, 0.0), vec3(-2.6, 3.8, 0.0)); b.f(0xd8b45a).klot(vec3(-1.0, 0.3, -0.7), vec3(0.75, 0.5, 0.6), 1, 0.12).klot(vec3(0.9, 0.2, -0.9), vec3(0.6, 0.4, 0.5), 1, 0.12); }
-        Pelare => { // Andpelaren: ett stelnat andetag som skruvar sig mot himlen
+        Pelare => { // The Breath Pillar: a frozen breath that screws its way towards the sky
             let n = 11; b.f(0x9a94a8).kon(vec3(0.0, -1.5, 0.0), 8.2, 7.4, 2.0, n).kon(vec3(0.0, 0.5, 0.0), 6.9, 6.2, 1.0, n); b.f(0xb9b2c6).ton = 0.07; for k in 0..8 { let t = k as f32 / 8.0; let r = |t: f32| 5.9 - 2.4 * (t * 3.1416).sin() + t * 0.8; b.med(M4::ry(k as f32 * 0.28), |b| { b.kon(vec3(0.0, 1.5 + t * 32.0, 0.0), r(t), r(t + 0.125), 4.05, n); }); }
             for s in 0..3 { let mut p: Option<Vec3> = None; for k in 0..=22 { let t = k as f32 / 22.0; let a = t * 7.5 + s as f32 * 2.094; let r = 6.2 - 2.4 * (t * 3.1416).sin() + t * 0.9; let q = vec3(a.cos() * r, 1.6 + t * 31.5, a.sin() * r); if let Some(p) = p { b.f(0x7fe8d8).mask(GLOD).ror(p, q, 0.2, 0.2, 4); } p = Some(q); } } b.f(0x9a94a8).kon(vec3(0.0, 32.4, 0.0), 6.6, 7.6, 1.6, n); if d > 0 { for k in 0..n { let a = k as f32 / n as f32 * 6.2832; b.ror(vec3(a.cos() * 7.0, 33.8, a.sin() * 7.0), vec3(a.cos() * 8.4, 37.5, a.sin() * 8.4), 0.7, 0.0, 5); } } }
         Vindpelare => { b.f(0x9a94a8).kon(vec3(0.0, -1.0, 0.0), 3.2, 2.6, 1.5, 8); b.f(0xc4bccb).kon(vec3(0.0, 0.5, 0.0), 1.6, 1.0, 10.0, 7).kon(vec3(0.0, 10.3, 0.0), 1.7, 1.75, 0.7, 7); b.ben(13, vec3(0.0, 12.6, 0.0), UTAN); b.f(0xffffff).mask(TYG); for k in 0..4 { let a = k as f32 * 1.5708; let r = vec3(a.cos(), 0.0, a.sin()); let t = vec3(-a.sin(), 0.0, a.cos()); b.duk(r * 0.3 + Vec3::Y * 11.6, r * 2.3 + Vec3::Y * 11.9 + t * 0.6, r * 2.3 + Vec3::Y * 13.4 + t * 0.6, r * 0.3 + Vec3::Y * 13.6); } b.f(0x7fe8d8).mask(GLOD).klot(vec3(0.0, 12.6, 0.0), Vec3::splat(0.5), 1, 0.0); }
@@ -596,15 +597,15 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     }
     b.nat
 }
-/// Samma vinkelsteg i grästorv och klippkant. Yttersta vandringsytan
-/// följer serverns radie även där klippan skjuter ut längre ned.
+/// The same angular step in turf and cliff edge. The outermost walking surface
+/// follows the server's radius even where the cliff juts out further down.
 pub(super) const SEGMENT: usize = 64;
 pub(super) fn radial(i: usize) -> Vec3 {
     let a = -((i % SEGMENT) as f32) * std::f32::consts::TAU / SEGMENT as f32;
     vec3(a.cos(), 0., a.sin())
 }
 
-/// Vandrande berg: en ö på ben som går genom landskapet. Origo är ryggens topp.
+/// Walking mountain: an island on legs that walks through the landscape. The origin is the top of its back.
 pub fn berg() -> Nat {
     let mut b = B::ny(); fyrben(&mut b, 0x7a736a, 0x5a544c, 14.0, 5.2, 4.6, -4.6, 1.7);
     for v in &mut b.nat.p { v.y -= 22.0; } for l in &mut b.nat.led { l[1] -= 22.0; if l[3] > -90.0 { l[3] -= 22.0; } }
@@ -613,7 +614,7 @@ pub fn berg() -> Nat {
     b.ben(5, vec3(0.0, -7.0, 8.0), UTAN); b.f(0x8f887c).klot(vec3(0.0, -7.5, 10.5), vec3(3.0, 2.6, 3.4), 1, 0.08); ogon(&mut b, -6.8, 13.3, 1.5, 0.35, 0xffe08a);
     b.nat
 }
-/// Himmelsrocka. Origo är ryggen.
+/// Sky ray. The origin is its back.
 pub fn rocka() -> Nat {
     let mut b = B::ny(); b.kropp(); b.f(0x5f86b8).klot(vec3(0.0, -0.75, 0.0), vec3(2.2, 0.75, 4.2), 2, 0.03); b.f(0xe4eef8).klot(vec3(0.0, -1.0, 0.2), vec3(1.9, 0.6, 3.8), 1, 0.0); ogon(&mut b, -0.6, 3.8, 1.0, 0.2, 0xfff0b0);
     for (i, s) in [(11, -1.0f32), (12, 1.0)] { b.ben(i, vec3(1.6 * s, -0.6, 0.0), UTAN); b.f(0x6f98c8).duk(vec3(1.6 * s, -0.55, 3.0), vec3(1.6 * s, -0.55, -2.6), vec3(4.6 * s, -0.5, -2.2), vec3(5.0 * s, -0.5, 0.6)); b.f(0x8fb4dc).duk(vec3(5.0 * s, -0.5, 0.6), vec3(4.6 * s, -0.5, -2.2), vec3(7.6 * s, -0.5, -2.8), vec3(7.4 * s, -0.5, -2.0)); }

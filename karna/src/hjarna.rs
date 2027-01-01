@@ -1,7 +1,7 @@
-//! En enda hjärna för alla medspelare: följeslagare i spelet, robotar i testerna och autopiloten.
+//! A single brain for every fellow player: companions in the game, robots in the tests and the autopilot.
 //!
-//! Den vet inget om enskilda banor. Den läser samma material som kemin och räknar ut vad som behövs:
-//! "det där är is, alltså behöver jag eld, närmaste eld finns där".
+//! It knows nothing of particular levels. It reads the same material as the chemistry and works out what is needed:
+//! "that is ice, so I need fire, and the nearest fire is there".
 use crate::brus::Slump;
 use crate::data::*;
 use crate::instans::{Instans, Rum};
@@ -33,10 +33,10 @@ impl Hjarna {
     pub fn ny(roll: u8, fro: u64) -> Self {
         Hjarna { roll, vantar_pa_byte: None, pending_vent: None, mal: Mal::Vila, slump: Slump(fro), vag: vec![], vagmal: Vec3::ZERO, vagt: 0.0, forra: Vec3::ZERO, fast: 0.0, sido: 0.0, sidodir: Vec2::X, tid: 0.0, blinka: false, slot: 0.0, sikte: Vec2::ZERO, lat: 0.0, undvek: 0.0, ge_upp: vec![], puffat: 0.0, uppehall: 0.0 }
     }
-    /// Tänk en gång. `dt` är tiden sedan förra tanken.
+    /// Think once. `dt` is the time since the last thought.
     pub fn tank(&mut self, s: &Sinnen, dt: f32) -> Indata {
         let mut i = self.tank_om(s, dt);
-        // Vad den än tänker på: ingen faller fritt med en vinge på ryggen
+        // Whatever it is thinking about, nobody falls freely with a wing on their back
         let k = &s.jag.kropp; if s.jag.nere <= 0.0 && s.jag.fast == 0 && (k.lage == Lage::Luft && k.vel.y < -7.0 || k.lage == Lage::Glid) { i.knappar |= knapp::HOPP; }
         i
     }
@@ -52,7 +52,7 @@ impl Hjarna {
         let j = s.jag;
         let p = j.kropp.pos;
         if j.nere > 0.0 || j.hp <= 0.0 { return i; }
-        // Fastnat? Räkna bara när vi försökt röra oss.
+        // Stuck? Count only when we have tried to move.
         if self.lat > 0.0 { self.fast = 0.0; }
         if p.distance(self.forra) > 0.8 { self.forra = p; self.fast = 0.0; } else { self.fast += dt; }
 
@@ -76,7 +76,7 @@ impl Hjarna {
         let mal = self.malpos(s);
         if j.hp < j.maxhp * 0.45 && self.laka(s, &mut i, dt) { return i; }
         if self.losa(s, &mut i, dt) { return i; }
-        // Den som är på väg försvarar sig men jagar inte. Efter tolv sekunders strid, eller med halva livet kvar, springer hen vidare i åtta
+        // Someone on their way defends themself but does not give chase. After twelve seconds of fighting, or with half their life left, they run on for eight
         let resa = matches!(self.mal, Mal::Ga(_)) && matches!(s.o.rum, Rum::Varld);
         if resa && self.uppehall >= 0.0 && j.hp < j.maxhp * 0.5 && s.sedda.iter().any(|x| x.fiende && x.r.hp > 0.0 && x.r.pos.distance(p) < 12.0) { self.uppehall = -8.0; }
         if self.uppehall < 0.0 { self.uppehall = (self.uppehall + dt).min(0.0); }
@@ -96,7 +96,7 @@ impl Hjarna {
             Mal::Ga(p) => Some((p, 1.5)),
             Mal::Hall(p, r) => Some((p, r)),
             Mal::Rensa => {
-                // Närmaste stängda port är målet. Annars kistan.
+                // The nearest closed gate is the goal. Otherwise the chest.
                 let p = s.jag.kropp.pos;
                 let mut v: Vec<&Sedd> = s.sedda.iter().filter(|x| matches!(x.sort, Sort::Kista) && x.r.hp > 0.0).collect();
                 v.sort_by(|a, b| a.r.pos.distance(p).total_cmp(&b.r.pos.distance(p)));
@@ -105,7 +105,7 @@ impl Hjarna {
         }
     }
 
-    /// Människans robot får börja ett arbete. En följeslagare hjälper den som börjat, eller lyder en order.
+    /// A player's robot may start a job. A companion helps whoever has started, or obeys an order.
     fn samarbeta(&mut self, s: &Sinnen, i: &mut Indata, dt: f32) -> bool {
         let (Some(m), Rum::Instans(inst)) = (s.mote, s.o.rum) else { return false };
         if m.klar { return false; }
@@ -121,7 +121,7 @@ impl Hjarna {
         if behov == 0 || !borja { return false; }
         if m.bunden() && (m.post().distance(p) > 40. || self.vag_till(s, inst, m.post()).is_none()) { return false; }
         let van = |x: &&Sedd| x.van && x.r.hp > 0.0;
-        // Någon måste ha händerna fria att lossa linan. Annars står alla och bromsar en bunden vagn.
+        // Someone must have their hands free to untie the line. Otherwise everyone stands braking a tied cart.
         let spelare = s.sedda.iter().filter(van).filter(|x| x.sort == Sort::Spelare).count() + usize::from(!foljare);
         let grepp_som_behovs = if m.bunden() { behov.min(spelare.saturating_sub(1)) } else { behov };
         let narmast = |q: Vec3| s.sedda.iter().filter(van).filter(|x| (x.sort == Sort::Foljare) == foljare && m.haller(x.id).is_none()).all(|x| x.r.pos.distance(q) >= p.distance(q));
@@ -146,7 +146,7 @@ impl Hjarna {
             self.ga(s, q, i, dt); if d > 7.0 && s.jag.kropp.ork > 40.0 { i.knappar |= knapp::SPRING; }
         } else {
             self.lat = 0.4;
-            // E växlar. Vänta in svaret, annars släpper nästa tryck greppet igen på ett långsamt nät.
+            // E toggles. Wait for the answer, or the next press lets go again on a slow network.
             if self.slot <= 0.0 {
                 i.knappar |= knapp::ANVAND;
                 self.slot = 0.8;
@@ -178,7 +178,7 @@ impl Hjarna {
                     return true;
                 }
                 Form::Kon { .. } | Form::Cirkel { .. } if vek && self.undvek <= 0.0 && i_form(att.form, x.r.pos, x.r.yaw, p, 0.6) => {
-                    // Värnet parerar, de andra rullar undan
+                    // The ward parries, the others roll away
                     let bort = vec2(p.x - x.r.pos.x, p.z - x.r.pos.z).normalize_or(Vec2::X);
                     if self.roll == 0 { if kvar < 0.2 { i.knappar |= knapp::PARERA; i.yaw = (-bort.x).atan2(-bort.y); self.undvek = 0.5; } return kvar < 0.2; }
                     if j.kropp.ork > 16.0 { i.dir = bort; i.knappar |= knapp::RULLA; self.undvek = 0.8; return true; }
@@ -194,7 +194,7 @@ impl Hjarna {
         false
     }
 
-    /// Ånga läker. Finns den nära går vi dit, annars äter vi.
+    /// Steam heals. If it is near we go there, otherwise we eat.
     fn laka(&mut self, s: &Sinnen, i: &mut Indata, dt: f32) -> bool {
         let p = s.jag.kropp.pos;
         let (cx, cz) = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
@@ -206,31 +206,32 @@ impl Hjarna {
         false
     }
 
-    /// Knutar, rankor och sköldar: ta reda på vad som krävs, hämta det och använd det.
+    /// Knots, vines and shields: find out what is needed, fetch it and use it.
     fn losa(&mut self, s: &Sinnen, i: &mut Indata, dt: f32) -> bool {
         let p = s.jag.kropp.pos;
         let oppet = |x: &&Sedd| {
             if x.r.hp <= 0.0 { return false; }
             if x.sort.knut() || x.sort == Sort::Ranka { return true; }
-            x.sort.boss() && x.sort != Sort::Urandan && x.r.sparr().is_some()
+            x.fiende && x.sort != Sort::Urandan && x.r.sparr().is_some()
         };
         let mut v: Vec<&Sedd> = s.sedda.iter().filter(oppet).filter(|x| !self.ge_upp.iter().any(|g| g.0 == x.id)).filter(|x| matches!(s.o.rum, Rum::Instans(_)) || x.r.pos.distance(p) < 30.0).collect();
         v.sort_by(|a, b| a.r.pos.distance(p).total_cmp(&b.r.pos.distance(p)));
-        // Följare löser det som är nära. Den som rensar tar allt i sin avdelning.
+        // Companions solve what is near. Whoever is clearing takes everything in their section.
         for x in v.into_iter().take(4) {
             let d = x.r.pos.distance(p);
             if !matches!(self.mal, Mal::Rensa) && d > 26.0 { continue; }
-            // Avbryt bara för en fiende som stridsvalet kan nå. Annars
-            // kan den som står bakom porten hindra oss från att öppna den.
-            if !x.sort.boss() && s.sedda.iter().any(|f| f.fiende && f.r.hp > 0. && !f.sort.boss()
+            // Break off only for an enemy that the combat choice can reach. Otherwise
+            // whoever stands behind the gate can keep us from opening it.
+            if !x.sort.boss() && s.sedda.iter().any(|f| f.fiende && f.id != x.id && f.r.hp > 0. && !f.sort.boss()
                 && f.sort != Sort::Fro && f.r.pos.distance_squared(p) < 49.
                 && match s.o.rum {
                     Rum::Instans(inst) => self.vag_till(s, inst, f.r.pos).is_some(),
                     Rum::Varld => true,
                 }) { return false; }
-            if x.sort.boss() && self.roll == 0 { continue; } // värnet håller blicken
+            let shielded = x.fiende && x.r.sparr().is_some();
+            if shielded && self.roll == 0 { continue; } // the ward holds their gaze
             if let Rum::Instans(inst) = s.o.rum && self.vag_till(s, inst, x.r.pos).is_none() { continue; }
-            let sort = if x.sort.boss() { sparr_sort(x.r.sparr().unwrap()) } else { x.sort };
+            let sort = if shielded { sparr_sort(x.r.sparr().unwrap()) } else { x.sort };
             let skor = x.r.flaggor & flagga::SKOR != 0;
             if sort == Sort::SlaggKnut && skor || (sort == Sort::Ranka && !self.har(s, El::Eld) && self.roll == 0) { self.hugg(s, x, i, dt); return true; }
             if x.r.flaggor & flagga::BRAND != 0 && sort == Sort::Ranka { return false; }
@@ -244,7 +245,7 @@ impl Hjarna {
     }
     fn har(&self, s: &Sinnen, behov: El) -> bool { El::ALLA.into_iter().any(|e| duger(behov, e) && s.jag.kit.har(e)) }
 
-    /// Gå till närmaste källa och fyll motsvarande verktyg. Falskt om ingen finns.
+    /// Walk to the nearest source and fill the matching tool. False if there is none.
     fn hamta(&mut self, s: &Sinnen, el: El, i: &mut Indata, dt: f32) -> bool {
         let p = s.jag.kropp.pos;
         let sikt = Indata { yaw: i.yaw, ..Default::default() }.sikte();
@@ -271,9 +272,9 @@ impl Hjarna {
         true
     }
 
-    /// Tab går ett steg. Vid hög tur-och-returtid kan ett andra tryck
-    /// annars passera rätt redskap innan vi har fått se det. En utebliven
-    /// ändring (t.ex. en avbruten handling) får ett nytt försök efter 0,6 s.
+    /// Tab moves one step. With a long round trip a second press could
+    /// otherwise pass the right tool before we have seen it. A missing
+    /// change (such as an interrupted action) gets a new try after 0.6 s.
     fn redo(&mut self, s: &Sinnen, el: El, i: &mut Indata) -> bool {
         if self.vantar_pa_byte.is_some() { return false; }
         let kit = &s.jag.kit;
@@ -291,8 +292,8 @@ impl Hjarna {
         let l = d.length() - r;
         let fri = s.o.fri_sikt(p, mal - d.normalize_or_zero() * (r + 0.6));
         i.yaw = d.x.atan2(d.z); i.pitch = (d.y / d.length().max(0.1)).asin(); self.sikte = vec2(i.yaw, i.pitch);
-        // Sikta över målet för att kompensera fallet. En urladdning
-        // kräver att spetsen kommer ända fram.
+        // Aim above the target to make up for the drop. A discharge
+        // needs the tip to reach all the way.
         let avstand = match el { El::Blixt => 1.4, El::Vatten | El::Luft => 4.8, _ => 7.5 };
         if l > avstand || !fri { self.ga(s, mal, i, dt); i.yaw = self.sikte.x; return false; }
         self.lat = 0.4;
@@ -319,26 +320,26 @@ impl Hjarna {
         let rack = if matches!(s.o.rum, Rum::Instans(_)) { 32.0 } else if matches!(self.mal, Mal::Ga(_)) { 9.0 } else { 20.0 };
         let kan = |x: &&Sedd| x.fiende && x.r.hp > 0.0 && x.r.pos.distance(p) < rack && !matches!(x.sort, Sort::Fro) && (x.r.pos.y - p.y).abs() < 12.0;
         let mut v: Vec<&Sedd> = s.sedda.iter().filter(kan).collect();
-        // Frusna mål först: de krossas. Sedan de närmaste.
+        // Frozen targets first, since they shatter. Then the nearest.
         v.sort_by(|a, b| { let k = |x: &Sedd| x.r.pos.distance(p) - if x.r.flaggor & flagga::FRUSEN != 0 { 9.0 } else { 0.0 } + if self.ge_upp.iter().any(|g| g.0 == x.id) { 60.0 } else { 0.0 }; k(a).total_cmp(&k(b)) });
         let Some(x) = (if let Rum::Instans(inst) = s.o.rum { v.iter().take(6).find(|x| self.vag_till(s, inst, x.r.pos).is_some()) } else { v.first() }) else { return false };
-        // Följare lämnar inte sin ledare långt bakom sig
+        // Companions do not leave their leader far behind
         if let (Mal::Folj(_) | Mal::Fanga(_) | Mal::Slapp(_), Some((m, _))) = (self.mal, mal) && m.distance(p) > 30.0 { return false; }
         if let (Mal::Hall(c, r), true) = (self.mal, true) && x.r.pos.distance(c) > r + 15.0 { return false; }
         if self.fast > 5.0 { self.ge_upp.push((x.id, 6.0)); self.fast = 0.0; }
         let d = x.r.pos.distance(p) - x.sort.def().r;
         let f = x.r.flaggor;
-        // Urandan på knä: upp på ryggen
+        // The First Breath on its knees: up on its back
         if x.sort == Sort::Urandan && f & flagga::STEL != 0 {
             let sort = x.r.sparr().map(sparr_sort);
             let redo = sort.is_none_or(|q| self.har(s, el_for(q)));
             if redo { if d < 2.6 { i.knappar |= self.tryck(knapp::ANVAND); self.lat = 0.4; } else { self.ga(s, x.r.pos, i, dt); i.knappar |= knapp::SPRING; } return true; }
             if self.hamta(s, el_for(sort.unwrap()), i, dt) { i.knappar |= knapp::SPRING; return true; }
         }
-        // Ha rätt element redo till Urandans nästa knut
+        // Have the right element ready for the next knot of The First Breath
         if x.sort == Sort::Urandan && self.roll != 0 && let Some(q) = x.r.sparr().map(sparr_sort) && !self.har(s, el_for(q)) && self.hamta(s, el_for(q), i, dt) { return true; }
         if f & flagga::FRUSEN != 0 { self.hugg(s, x, i, dt); return true; }
-        // Vävare och skyttar använder det de bär när det ger en reaktion
+        // Weavers and marksmen use what they carry when it gives a reaction
         if self.roll != 0 && x.sort != Sort::Urandan && s.jag.kit.vila <= 0.0 && d < 13.0 && self.puffat <= 0.0 {
             for el in El::ALLA.into_iter().filter(|&e| e != El::Luft && s.jag.kit.har(e)) {
                 let bra = match el { El::Kold => f & flagga::BRAND == 0, El::Blixt => s.jag.st.blot <= 0.0 || d > KEDJA * 2.0, El::Vatten => f & (flagga::BLOT | flagga::BRAND) == 0, El::Eld => f & (flagga::BLOT | flagga::BRAND) == 0, _ => false };
@@ -349,7 +350,7 @@ impl Hjarna {
                 if hamta_material(s.o, p, sikt).is_some() { i.knappar |= self.tryck(knapp::FYLL); return true; }
             }
         }
-        // Ångkokaren blåser ånga åt den som är svagast: vatten på eld eller eld på blött
+        // The steam cook blows steam to the weakest: water on fire or fire on wet
         self.hugg(s, x, i, dt);
         true
     }
@@ -368,7 +369,7 @@ impl Hjarna {
         let mut sparr: Vec<(i32, i32)> = s.sedda.iter().filter(|x| matches!(x.sort, Sort::Dorr | Sort::Ranka) && x.r.hp > 0.0).map(|x| inst.vid(x.r.pos.x, x.r.pos.z)).collect();
         if let Some(h) = s.mote.and_then(|m| m.hinder()) { sparr.push(inst.vid(h.x, h.z)); }
         let v = inst.vag(s.jag.kropp.pos, m, s.o.tid, |i, j| sparr.contains(&(i, j)));
-        // En vandrande vägg kan stå i vägen just nu men inte om en stund
+        // A walking wall may be in the way right now but not in a while
         v.or_else(|| inst.vag(s.jag.kropp.pos, m, s.o.tid + 30.0, |i, j| sparr.contains(&(i, j))))
     }
 
@@ -382,7 +383,7 @@ impl Hjarna {
                 if self.vagt <= 0.0 || self.vagmal.distance(m) > 2.0 { self.vag = self.vag_till(s, inst, m).unwrap_or_default(); self.vagmal = m; self.vagt = 0.7; }
                 while self.vag.len() > 1 && self.vag[0].distance(vec2(p.x, p.z)) < 0.9 { self.vag.remove(0); }
                 if let Some(&q) = self.vag.first() && self.vag.len() > 1 { mot = q - vec2(p.x, p.z); }
-                // Vänta vid en vägg som snart flyttar sig
+                // Wait by a wall that will soon move
                 let (a, b) = inst.vid(p.x + mot.normalize_or_zero().x * 1.8, p.z + mot.normalize_or_zero().y * 1.8);
                 if inst.vagg(a, b, s.o.tid) >= 6.0 && matches!(inst.ruta(a, b), b'A' | b'B') { self.lat = 0.5; return; }
             }
@@ -396,7 +397,7 @@ impl Hjarna {
         }
         i.dir = mot.normalize_or_zero();
         if matches!(s.o.rum, Rum::Varld) && matches!(s.jag.kropp.lage, Lage::Mark | Lage::Luft | Lage::Glid) {
-            // Gå runt lava: vrid så lite som möjligt, och håll fast vid den sida du valt
+            // Walk around lava: turn as little as possible, and keep to the side you chose
             let het = |d: Vec2| [2.5f32, 5.0, 8.0].iter().any(|r| { let q = p + Vec3::new(d.x, 0.0, d.y) * *r; s.o.marktyp(q) == Mark::Lava });
             if s.o.marktyp(p) == Mark::Lava {
                 if let Some(d) = (0..80).map(|k| Vec2::from_angle(k as f32 * 0.7854) * (1.5 + (k / 8) as f32 * 1.5)).find(|d| s.o.marktyp(p + Vec3::new(d.x, 0.0, d.y)) != Mark::Lava) { i.dir = d.normalize(); i.knappar |= knapp::SPRING; return; }
@@ -413,7 +414,7 @@ impl Hjarna {
     }
 }
 
-/// Resväg längs vägnätet.
+/// A route along the road network.
 pub fn fard(a: Vec2, b: Vec2) -> Vec<Vec2> {
     let v = vagar();
     let mut n: Vec<Vec2> = vec![a, b];
@@ -421,7 +422,7 @@ pub fn fard(a: Vec2, b: Vec2) -> Vec<Vec2> {
     let mut kant: Vec<(usize, usize, f32)> = vec![];
     for (p, q) in v {
         let (i, j) = (ix(p, &mut n), ix(q, &mut n));
-        // Gå av och på vägen där den är närmast
+        // Leave and join the road where it is nearest
         let mut punkter = vec![(0.0, i), (1.0, j)];
         for (e, m) in [(0, a), (1, b)] { let t = ((m - p).dot(q - p) / (q - p).length_squared()).clamp(0.0, 1.0); let c = p.lerp(q, t); if c.distance(m) < 420.0 { let k = ix(c, &mut n); kant.push((e, k, c.distance(m) * 1.5)); punkter.push((t, k)); } }
         punkter.sort_by(|x, y| x.0.total_cmp(&y.0));
@@ -659,7 +660,7 @@ mod test {
         }
     }
 
-    /// Gå från a till b i den riktiga världen, utan fiender. Ger tiden i sekunder.
+    /// Walk from a to b in the real world, without enemies. Gives the time in seconds.
     fn vandra(a: Vec2, b: Vec2, nog: f32) -> Result<f32, String> {
         let v = Varld::ny(); let rum = Rum::Varld;
         let mut j = JagLage { hp: 100.0, maxhp: 100.0, maxork: 100.0, orkfaktor: 1.0, ..Default::default() };

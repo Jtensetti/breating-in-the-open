@@ -1,5 +1,6 @@
 //! Compare the same input on real, reachable two-metre cells. Use the
 //! controller and its fixed tick, including server-side rider dimensions.
+use glam::Vec3Swizzles;
 use super::*;
 use crate::{
     DT,
@@ -232,7 +233,7 @@ fn the_same_wet_peat_catches_boots_and_hooves_on_three_different_floors() {
             assert!(o.vatten(p) < p.y);
             o.tid = (0..1200)
                 .step_by(10)
-                .find(|t| rain(p, *t as f64) == 0.)
+                .find(|t| standing(Torv, p, *t as f64) == 0.)
                 .unwrap() as f64;
             let mut k = Kropp {
                 pos: p,
@@ -343,7 +344,7 @@ fn the_eight_ward_spans_keep_their_own_grip_above_ice() {
         }
         let c = o.contact(mid, &h, support, false);
         assert!(!c.ice, "ice beneath span {}", w.index);
-        let expected = Contact::new(bed, None, wetness(bed, None, o.rain(mid)), false, false);
+        let expected = Contact::new(bed, None, wetness(bed, None, o.standing(mid, bed)), false, false);
         assert_eq!(c.grip, expected.grip, "span {} {bed:?}", w.index);
     }
     assert_eq!((stone, timber), (4, 4));
@@ -383,4 +384,59 @@ fn wet_duff_loses_grip_and_fern_brakes_slow_the_feet_below_a_deck() {
         assert!(scene.contact(a, &[], None, mounted).ice);
         assert_eq!(scene.contact(b, &[], None, mounted).pace, 1.);
     }
+}
+
+/// Every bed is as wet as the shower while it falls. Afterwards gravel dries
+/// first and peat last, never more than it got, and salt air takes it sooner.
+#[test]
+fn a_passed_shower_leaves_each_bed_in_its_own_time() {
+    let p = vec3(-2061., 20., -71.);
+    let top = (0..600).max_by(|a, b| rain(p, *a as f64).total_cmp(&rain(p, *b as f64))).unwrap() as f64;
+    assert!(rain(p, top) > 0.9);
+    let end = (0..900).map(|s| top + s as f64).find(|t| rain(p, *t) == 0.).unwrap();
+    let mut last = 0;
+    for m in [Grus, Sten, Sand, Gras, Jord, Lera, Torv] {
+        assert!((standing(m, p, top) - rain(p, top)).abs() < 0.02, "{m:?}");
+        let dry = (0..400).find(|s| standing(m, p, end + *s as f64) == 0.).unwrap();
+        assert!(dry >= last, "{m:?} dried after {dry} s, before the one ahead of it");
+        for s in 0..400 {
+            let t = end + s as f64;
+            let most = (0..=(3. * m.chemistry().wet) as usize).map(|k| rain(p, t - k as f64)).fold(0f32, f32::max);
+            assert!(standing(m, p, t) <= most + 1e-3);
+        }
+        last = dry;
+    }
+    assert!(last > 60, "peat was dry after {last} s");
+    assert_eq!(standing(Torv, vec3(p.x, crate::varld::UNDER, p.z), top), 0.);
+}
+
+/// A shower lifts the river, never the sea, and the land gives the water back.
+/// Snow country swells in the afternoon instead, and the Underfold ten minutes late.
+#[test]
+fn rivers_swell_after_rain_and_fall_back() {
+    let p = vec3(-2061., 20., -71.);
+    let rise: Vec<f32> = (0..3000).map(|t| high_water(p, t as f64)).collect();
+    let top = rise.iter().copied().fold(0., f32::max);
+    assert!((0.25..=HIGH_WATER).contains(&top), "{top}");
+    assert!(rise.contains(&0.), "the river never falls back");
+    assert!(rise.windows(2).all(|w| (w[1] - w[0]).abs() < 0.02), "a wave runs down the river");
+    assert_eq!((lifted(0., top), lifted(6., top)), (0., 6. + top));
+    let under = vec3(p.x, crate::varld::UNDER, p.z);
+    assert!((600..3000).all(|t| high_water(under, t as f64) == rise[t - 600]));
+
+    let snow = (-390..390).step_by(10).flat_map(|x| (-390..390).step_by(10).map(move |z| vec3(x as f32 * 1e3, 5., z as f32 * 1e3)))
+        .filter(|p| p.xz().abs().max_element() > LOCAL_HALF)
+        .max_by(|a, b| expanse::reach::climate(a.xz()).x.total_cmp(&expanse::reach::climate(b.xz()).x)).unwrap();
+    let at = |hour: f64| high_water(snow, (hour / 24. - 0.36 + 1.) * DAY);
+    assert!(at(15.) > 0.2 && at(3.) < 0.02, "{} {}", at(15.), at(3.));
+}
+
+/// The dry half of the year has fewer wet hours than the wet half.
+#[test]
+fn the_year_has_a_wet_and_a_dry_half() {
+    let p = vec3(-2061., 20., -71.);
+    let wet = |from: f64| (0..2000).filter(|k| rain(p, (from + *k as f64 * 0.007) * DAY) > 0.25).count();
+    let (first, second) = (wet(0.5), wet(15.5));
+    assert!(first > second * 11 / 10, "{first} {second}");
+    assert_eq!(season(0.), 0.);
 }

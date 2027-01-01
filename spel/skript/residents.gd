@@ -93,10 +93,30 @@ func _forget() -> void:
 			_models.erase(i)
 			return
 
+## Two residents talking close by. Each line shows once and never over an answer.
+var _caught := []
+func overhear(varld: Node, hud: Node) -> void:
+	var now: Array = varld.overheard()
+	if now == _caught or now.is_empty(): return
+	if hud.pratare[2] > 0.0 and not hud.pratare[1] == _passing: return
+	_caught = now
+	_passing = Text.t("chat_%d_%d" % [now[1], now[2]])
+	hud.pratare = [now[0], _passing, 5.5]
+var _passing := ""
+
+## The resident last spoken to, when they remember an earlier day.
+func again(h: Dictionary, hud: Node) -> String:
+	if h.who != _last.get("id", -1): return ""
+	var line := Text.t("folk_again_deals", [h.deals]) if h.deals >= 5 else Text.t("folk_again_day") if h.days == 1 else Text.t("folk_again_days", [h.days]) if h.days < 30 else Text.t("folk_again_long")
+	if _last.bench.is_empty(): hud.tal(_last.name, line)
+	return line
+
 ## Ask once for what they are doing, then for their trade, then for home.
 var _heard := {}
+var _last := {}
 func greet(who: Dictionary, hud: Node) -> String:
 	if who.is_empty(): return ""
+	_last = who
 	if who.trade == "school" and who.age < 15:
 		who.trade = "pupil"
 		if who.doing == "work": who.doing = "learn"

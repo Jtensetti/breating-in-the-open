@@ -785,6 +785,13 @@ fn lookup(a: Address) -> Option<(usize, &'static Building)> {
 pub fn find_household(a: Address) -> Vec<Person> {
     lookup(a).map_or(vec![], |(i, b)| household(&outer()[i], b, a.floor))
 }
+/// Somebody lives under this id, close enough to have walked to `p`.
+pub fn in_reach(id: u64, p: Vec3) -> bool {
+    let Some(a) = address(id) else { return false };
+    lookup(a).is_some_and(|(i, b)| Layer::at(b.pos) == Layer::at(p)
+        && vec2(b.pos.x - p.x, b.pos.z - p.z).length() < STRAY + 40.
+        && (a.slot as usize) < household(&outer()[i], b, a.floor).len())
+}
 /// The one person who sleeps in this bed.
 pub fn find(id: u64) -> Option<Life> {
     let a = address(id)?;

@@ -75,6 +75,7 @@ pub(super) fn sample(p: Vec2) -> Option<Sample> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::kropp::ground;
     use crate::{
         DT, back,
         instans::Rum,
@@ -96,6 +97,9 @@ mod tests {
         };
         let (x, z, y, radius) = OAR[0];
         for (i, level) in LEVELS.into_iter().enumerate() {
+            // The pools swell with the rain like every other water.
+            let at = centre(i);
+            let level = ground::lifted(level, ground::high_water(vec3(at.x, level, at.y), env.tid));
             let side = if i == 0 { -1. } else { 1. };
             let c = centre(i);
             assert!(near_tile((c / 64.).floor() * 64., 64.));
@@ -110,7 +114,7 @@ mod tests {
                     for wind in [Vec2::X, Vec2::Y, -Vec2::X, -Vec2::Y] {
                         let p = landing + wind * (0.06 * flight * flight);
                         let q = vec3(p.x, level, p.y);
-                        assert_eq!(env.vatten(q), level);
+                        assert_eq!(env.vatten(q), ground::lifted(LEVELS[i], ground::high_water(q, env.tid)));
                         assert_eq!(env.marktyp(q), Mark::Vatten);
                         assert!(env.mark(q) < level - 2., "{q:?}");
                     }

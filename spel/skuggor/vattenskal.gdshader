@@ -1,5 +1,5 @@
 shader_type spatial;
-// L-02. Ett enda varsel från världens tryckvåg, oberoende av lokal bildtid.
+// L-02. A single warning from the world's pressure wave, independent of local frame time.
 uniform float varsel = 0.0;
 global uniform float rorelse;
 varying vec2 yta;
@@ -10,7 +10,7 @@ float ring(float x) {
 float vag(float r) {
 	float t = abs(varsel);
 	float kraft = smoothstep(0.0, 0.10, t) * (1.0 - smoothstep(0.89, 1.0, t));
-	// Vid lugnare bild stannar ringen på den inre eller den yttre randen.
+	// With calmer motion the ring stops at the inner or the outer edge.
 	float radie = mix(0.31, 0.71, step(0.0, varsel));
 	if (rorelse > 0.5) radie = mix(0.06, 0.97, varsel > 0.0 ? t : 1.0 - t);
 	float d = (r - radie) * sign(varsel);

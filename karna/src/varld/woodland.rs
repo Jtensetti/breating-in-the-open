@@ -10,6 +10,7 @@ pub enum Stand {
     Clearing,
     Bog,
     Skerry,
+    Jungle,
 }
 use Stand::*;
 

@@ -7,15 +7,18 @@ varying vec3 molten;
 uniform vec4 pour_frame = vec4(0.0);
 uniform float pour_length = 0.0;
 // Rock, fine soils and loose grit develop a surface film at different rates.
-uniform vec3 surface_film = vec3(0.0);
+uniform vec4 film_axes = vec4(0.0);
+uniform vec4 film_edges = vec4(0.0);
 uniform sampler2D rain_mask : hint_default_white, filter_linear, repeat_disable;
 uniform vec3 rain_frame = vec3(0.0);
 varying vec2 pour_m;
 float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float brus(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
-// Ängens fält. Samma formler finns i gras.gdshader. Ändra båda samtidigt.
+// The fields of the meadow. The same formulas are in gras.gdshader. Change both together.
 float gronska(vec3 c) { return smoothstep(-0.05, 0.0, c.g - c.r) * smoothstep(0.14, 0.24, c.g - c.b); }
+global uniform float season; // +1 in the wet half of the year, -1 in the dry
 vec3 angsfarg(float f) {
+	f -= 0.1 * season;
 	vec3 c = mix(vec3(0.33, 0.44, 0.16), vec3(0.50, 0.58, 0.20), smoothstep(0.22, 0.46, f));
 	return mix(c, vec3(0.70, 0.64, 0.25), smoothstep(0.50, 0.76, f));
 }
@@ -71,7 +74,7 @@ float cold_pour(inout vec3 earth, vec2 p, float grain, float broad, float px, fl
 // The eight UV directions match rita::substrate. A dot product above
 // cos(45 degrees) is possible only if that material belongs to this face.
 float ground_detail(inout vec3 earth, vec2 bed, float fine, float broad,
-                    float metres, float near_weight, float trail, float slope) {
+                    float metres, float near_weight, float trail, float soak, float slope) {
     vec2 diag = vec2(bed.x + bed.y, bed.y - bed.x) * 0.70710678;
     vec4 axes = smoothstep(vec4(0.72), vec4(0.96), vec4(bed, -bed));
     vec4 edges = smoothstep(vec4(0.72), vec4(0.96), vec4(diag, -diag));
@@ -83,14 +86,20 @@ float ground_detail(inout vec3 earth, vec2 bed, float fine, float broad,
     float soil = edges.y;
     float peat = edges.z;
     float ore = edges.w;
-    float wet = surface_film.x * (stone + ore + grass)
-              + surface_film.y * (soil + mud + peat)
-              + surface_film.z * (sand + gravel);
-    if (wet > 0.0 && rain_frame.z > 0.0) {
+    float wet = dot(film_axes, axes) + dot(film_edges, edges);
+    // Loose beds drink the shower and turn dark until they have dried. The
+    // marks are the soak of gravel, sand, soil and peat, see rita::soak.
+    float drunk = mix(film_edges.x, film_axes.y, clamp((soak - 0.146) / 0.146, 0.0, 1.0));
+    drunk = mix(drunk, film_edges.y, clamp((soak - 0.292) / 0.25, 0.0, 1.0));
+    drunk = mix(drunk, film_edges.z, clamp((soak - 0.542) / 0.458, 0.0, 1.0));
+    drunk *= clamp(soak / 0.146, 0.0, 1.0);
+    if (max(wet, drunk) > 0.0 && rain_frame.z > 0.0) {
         vec2 uv = (varld.xz - rain_frame.xy) / rain_frame.z;
         vec2 radial = abs(uv - vec2(0.5));
         float outside = smoothstep(0.39, 0.5, max(radial.x, radial.y));
-        wet *= mix(textureLod(rain_mask, uv, 0.0).r, 1.0, outside);
+        float open = mix(textureLod(rain_mask, uv, 0.0).r, 1.0, outside);
+        wet *= open;
+        drunk *= open;
     }
     float gloss = wet * (0.32 + 0.35 * fine) * (1.0 - 0.55 * slope);
     float grain = near_weight * (1.0 - smoothstep(0.025, 0.14, metres));
@@ -125,7 +134,7 @@ float ground_detail(inout vec3 earth, vec2 bed, float fine, float broad,
         }
     }
     earth *= mix(1.0, tint, grain * (1.0 - 0.57 * trail));
-    earth *= 1.0 - wet * near_weight * (0.14 + 0.11 * broad);
+    earth *= 1.0 - near_weight * (wet * (0.1 + 0.06 * broad) + drunk * (0.22 + 0.14 * broad));
     return min(gloss * near_weight, 0.94);
 }
 
@@ -147,15 +156,15 @@ void fragment() {
 	vec3 nv = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	float brant = 1.0 - smoothstep(0.62, 0.8, nv.y);
 	vec3 f = COLOR.rgb;
-	// Bara gräsgrön mark målas om. Väg, sand, snö, ljung och sten behåller sin färg.
+	// Only grass-green ground is repainted. Road, sand, snow, heather and stone keep their colour.
 	float gront = gronska(f) * (1.0 - brant);
 	if (gront > 0.001) {
 		float falt = brus(jord * 0.045 + 11.0) * 0.65 + brus(jord * 0.17 + 3.0) * 0.35;
-		// Avlånga penseldrag bryter fältens kanter nära kameran
+		// Long brush strokes break the edges of the fields near the camera
 		float drag = 0.5;
 		if (nara > 0.0) { drag = brus(vec2(dot(jord, vec2(0.8, 0.6)) * 0.8 + stor * 4.0, dot(jord, vec2(-0.6, 0.8)) * 3.4)); }
 		vec3 a = angsfarg(falt + (drag - 0.5) * 0.24 * nara);
-		// Varm umbra i svackorna i stället för blågrön skugga
+		// Warm umber in the hollows instead of blue-green shade
 		a *= mix(vec3(0.86, 0.77, 0.68), vec3(1.0), smoothstep(0.2, 0.5, stor));
 		f = mix(f, a, gront * 0.78);
 	}
@@ -178,15 +187,15 @@ void fragment() {
 			f = mix(f, rock, view);
 		}
 	}
-	// Den svala tonen på den här höjden gäller inte gräset, som annars blir limegrönt
+	// The cool tone at this height does not apply to the grass, which would turn lime green
 	float strand = smoothstep(328.0,330.0,varld.y)*(1.-smoothstep(330.,332.,varld.y)) * (1.0 - gront);
 	f *= mix(vec3(1.),mix(vec3(0.68,0.80,0.96),vec3(0.99,0.97,1.),smoothstep(0.2,0.79,stor)),strand);
 	// Keep derivatives outside divergent branches on the compatibility renderer.
 	vec2 footprint = fwidth(pour_m);
 	vec2 world_pixel = fwidth(jord);
 	float shine = 0.0;
-	if (nara > 0.0 && dot(UV, UV) > 0.5) {
-		shine = ground_detail(f, UV, n, stor, max(world_pixel.x, world_pixel.y), nara, UV2.x, brant);
+	if (nara > 0.0 && (dot(UV, UV) > 0.5 || UV2.y > 0.0)) {
+		shine = ground_detail(f, UV, n, stor, max(world_pixel.x, world_pixel.y), nara, UV2.x, UV2.y, brant);
 	}
 	if (pour_m.x > 0.0 && pour_m.x < pour_length && abs(pour_m.y) < 3.2
 			&& varld.y > 4.0 && varld.y < 10.0 && nara > 0.0 && brant < 1.0) {

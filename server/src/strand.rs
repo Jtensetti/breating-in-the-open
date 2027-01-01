@@ -1,6 +1,6 @@
-//! Den delade bäcken är ett enda litet simuleringsområde. Det körs bredvid
-//! världsboken även när de vanliga cellerna är avlastade. Endast noden som
-//! äger en kropp skickar dess närkontakt och omprövade grepp.
+//! The shared brook is a single small area of simulation. It runs beside
+//! the world's book even when the ordinary cells are handed out. Only the node that
+//! owns a body sends its close contact and its rechecked grips.
 use crate::ipc::Beroring;
 use karna::back::Strand;
 use karna::{DT, Vec3, vec2};
@@ -32,8 +32,8 @@ impl Backplats {
 
     pub fn steg(&mut self, nu: f64) -> bool {
         let fore = self.strand.bild.slag;
-        // Begränsa ett varv under en tillfällig fördröjning. Resten av
-        // simuleringstiden finns kvar att ta igen i nästa varv.
+        // Limit a lap during a passing delay. The rest of
+        // the simulation time is still there to catch up in the next lap.
         for _ in 0..30 {
             if self.tid + DT as f64 > nu { break; }
             self.tid += DT as f64;

@@ -1,4 +1,4 @@
-//! Folken, falangmätaren, kriget, brott, karavaner och belägringar. Rena regler; `hjarta` i servern äger tillståndet.
+//! The peoples, the trust meter, the war, crimes, caravans and sieges. Pure rules. `hjarta` in the server owns the state.
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -13,25 +13,25 @@ pub const DYGN: f64 = 86400.0;
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Samhalle {
-    /// Vem som åter fått sitt signalljus tänt. Består över världscykler.
+    /// Who has had their signal light lit again. Lasts across world cycles.
     #[serde(default)] pub fyrar: Vec<u8>,
-    /// Falangmätaren: förtroende 0–100 för varje par av folk.
+    /// The trust meter: trust 0–100 for each pair of peoples.
     pub par: [f32; 6],
-    /// Vem som håller varje vindpelare på slätten, och hur långt en erövring kommit.
+    /// Who holds each Windspire on the plain, and how far a capture has come.
     pub vindpelare: [Vindpelare; 5],
-    /// Vilka andpelare som är väckta i denna cykel.
+    /// Which Breath Pillars are awake in this cycle.
     pub vackta: [bool; 4],
     pub gap: bool,
     /// Lower catches released during this cycle. An old save starts sealed.
     #[serde(default)] pub released: u16,
-    /// Världen andas ut till denna tid: vapenvila och överflöd.
+    /// The world breathes out until this time: truce and plenty.
     pub utandning_till: f64,
-    /// Old Kettle har fått en hel kläpp (true), ett gjutmönster
-    /// (false) eller ingenting i denna cykel.
+    /// Old Kettle has been given a whole clapper (true), a casting pattern
+    /// (false) or nothing in this cycle.
     #[serde(default)] pub klapp: Option<bool>,
     pub cykel: u32,
     pub nasta_kvav: f64,
-    /// Senaste gången ett visst spelarpar flyttade mätaren, så att två vänner inte kan mata den.
+    /// The last time a given pair of players moved the meter, so that two friends cannot feed it.
     #[serde(default)] pub nyss: HashMap<(u64, u64), (f64, u8)>,
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -52,7 +52,7 @@ impl Samhalle {
         new
     }
     pub fn andra(&mut self, a: u8, b: u8, d: f32) { if a != b { let v = &mut self.par[par(a, b)]; *v = (*v + d).clamp(0.0, 100.0); } }
-    /// Två spelare gör något bra ihop. Samma par räknas högst tre gånger per dygn, med fallande värde.
+    /// Two players do something good together. The same pair counts three times a day at most, with falling value.
     pub fn samarbete(&mut self, a: (u64, u8), b: (u64, u8), vad: Gemensamt, nu: f64) -> bool {
         if a.1 == b.1 || a.0 == b.0 { return false; }
         let nyckel = (a.0.min(b.0), a.0.max(b.0));
@@ -66,11 +66,11 @@ impl Samhalle {
         true
     }
     pub fn svek(&mut self, a: u8, b: u8, vad: Svek) { self.andra(a, b, match vad { Svek::Drap => -0.25, Svek::Ran => -6.0, Svek::Erovring => -4.0 }); }
-    /// Förtroendet dras långsamt mot mitten, och gamla minnen glöms.
+    /// Trust is drawn slowly towards the middle, and old memories are forgotten.
     pub fn ticka(&mut self, nu: f64, dt: f32) {
         for v in &mut self.par { *v += (46.0 - *v) * (dt / (5.0 * 86400.0)); }
         if self.nyss.len() > 50_000 { self.nyss.retain(|_, e| nu - e.0 < DYGN); }
-        // Efter utandningen smyger Kvavet tillbaka, en pelare i taget
+        // After the exhalation The Hush creeps back, one pillar at a time
         if self.utandning_till > 0.0 && nu > self.utandning_till && nu > self.nasta_kvav {
             if let Some(i) = self.vackta.iter().position(|&v| v) { self.vackta[i] = false; self.nasta_kvav = nu + 2.0 * TIMME; }
             else { self.gap = false; self.released = 0; self.utandning_till = 0.0; self.cykel += 1; self.klapp = None; }
@@ -80,13 +80,13 @@ impl Samhalle {
         if a == b || nu < self.utandning_till { return Relation::Allierade; }
         relation(self.par[par(a, b)])
     }
-    /// Parvärdena som striden använder. Under utandningen råder vapenvila.
+    /// The pair values that combat uses. During the exhalation there is a truce.
     pub fn strids_par(&self, nu: f64) -> [f32; 6] { if nu < self.utandning_till { [100.0; 6] } else { self.par } }
-    /// Folket som håller för mycket. Alla andra får 15 % mer skada mot just det.
+    /// The people that holds too much. Everyone else gets 15 % more damage against them.
     pub fn overmakt(&self) -> Option<u8> { (0..4u8).find(|&f| self.vindpelare.iter().filter(|p| p.agare == Some(f)).count() >= 4) }
     pub fn balans(&self, angripare: u8, offer: u8) -> f32 { if self.overmakt() == Some(offer) && angripare != offer { 1.15 } else { 1.0 } }
 
-    /// Närvaro vid en vindpelare avgör. Lika starka sidor låser den. Fler hjälper, men avtagande.
+    /// Presence at a Windspire decides. Equal sides lock it. More people help, with diminishing effect.
     pub fn erovra(&mut self, i: usize, narvaro: [u32; 4], dt: f32, nu: f64) -> Option<(Option<u8>, u8)> {
         if nu < self.utandning_till { return None; }
         let p = self.vindpelare[i];
@@ -103,8 +103,8 @@ impl Samhalle {
         if let Some(g) = p.agare { self.svek(bast, g, Svek::Erovring); }
         Some((p.agare, bast))
     }
-    /// En lyckad ny gjutning kan ersätta ett mönster. En annan
-    /// grupps missöde tar aldrig ned en hel kläpp från byns klocka.
+    /// A successful new casting can replace a pattern. Another
+    /// group's mishap never takes a whole clapper down from the village bell.
     pub fn aterlamna(&mut self, hel: bool) -> bool {
         if self.klapp == Some(true) || self.klapp == Some(hel) { return false; }
         self.klapp = Some(hel);
@@ -114,25 +114,25 @@ impl Samhalle {
     pub fn befria(&mut self, nu: f64) { self.utandning_till = nu + 3.0 * DYGN; self.nasta_kvav = self.utandning_till; }
 }
 
-// ---- Märkning av den som jagar nybörjare ----
+// ---- Marking someone who hunts beginners ----
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Brott { pub markt_till: f64, pub antal: u16 }
 impl Brott {
     pub fn markt(&self, nu: f64) -> bool { nu < self.markt_till }
     pub fn begatt(&mut self, nu: f64) { self.antal = self.antal.saturating_add(1); self.markt_till = self.markt_till.max(nu) + 1800.0 * self.antal.min(6) as f64; }
 }
-/// Belöningen tas ur den märktes egen ficka. Därför kan två vänner aldrig tjäna på att turas om:
-/// det de får är det de själva förlorar.
+/// The reward is taken from the marked player's own pocket. Two friends can therefore never profit by taking turns:
+/// what they gain is what they lose.
 pub fn skottpengar(den_marktes_bris: u32) -> u32 { (den_marktes_bris / 4).min(200) }
 
 // ---- Karavaner ----
 pub const KARAVAN_INSATS: u32 = 40;
-/// Vinsten växer med avståndet. Den som rånar får aldrig mer än tre fjärdedelar av insatsen,
-/// så två vänner kan inte tjäna på att råna varandra.
+/// The gain grows with distance. A robber never gets more than three quarters of the stake,
+/// so two friends cannot profit by robbing each other.
 pub fn karavan_varde(avstand: f32) -> u32 { KARAVAN_INSATS + (avstand / 12.0) as u32 }
 pub fn ran_byte(varde: u32) -> u32 { (varde / 2).min(KARAVAN_INSATS * 3 / 4) }
 
-// ---- Klanbaser och belägring ----
+// ---- Clan bases and sieges ----
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Belagring { pub av: u32, pub start: f64, pub slut: f64 }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -140,7 +140,7 @@ pub struct Basskydd { pub belagring: Option<Belagring>, pub fri_till: f64, /** T
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Nej { EgenBas, RedanBelagrad, Skyddad, ForNybildad }
 impl Basskydd {
-    /// Förvarna en belägring: minst 20 timmar bort, på försvararnas valda timme, en timme lång.
+    /// Give notice of a siege: at least 20 hours ahead, at the defenders' chosen hour, one hour long.
     pub fn forklara(&mut self, av: u32, agare: u32, angripare_bildad: f64, nu: f64) -> Result<Belagring, Nej> {
         if av == agare { return Err(Nej::EgenBas); }
         if self.belagring.is_some_and(|b| nu < b.slut) { return Err(Nej::RedanBelagrad); }
@@ -154,11 +154,11 @@ impl Basskydd {
         self.fri_till = b.slut + 5.0 * DYGN;
         Ok(b)
     }
-    /// Byggnader kan bara skadas av den angripande klanen, under den utsatta timmen.
+    /// Buildings can be damaged only by the attacking clan, during the appointed hour.
     pub fn sarbar(&self, av: u32, nu: f64) -> bool { self.belagring.is_some_and(|b| b.av == av && nu >= b.start && nu < b.slut) }
 }
 pub const BAS_AVSTAND: f32 = 90.0;
-/// Var en bas får byggas. Antalet baser har inget tak: hela vildmarken är öppen.
+/// Where a base may be built. There is no cap on the number of bases: the whole wilderness is open.
 pub fn far_bygga_bas(p: glam::Vec2, andra: impl Iterator<Item = glam::Vec2>) -> bool {
     use crate::varld::*;
     let h = hojd(p.x, p.y);
@@ -168,7 +168,7 @@ pub fn far_bygga_bas(p: glam::Vec2, andra: impl Iterator<Item = glam::Vec2>) -> 
         && (0..4).all(|i| p.distance(by(i)) > 200.0 && p.distance(REGION[i].mitt) > 90.0 && p.distance(dungeon(i)) > 60.0) && andra.into_iter().all(|q| q.distance(p) > BAS_AVSTAND)
 }
 
-pub const MARKNADSSKATT: u32 = 20; // var tjugonde bris försvinner
+pub const MARKNADSSKATT: u32 = 20; // every twentieth bris disappears
 
 #[cfg(test)]
 mod test {

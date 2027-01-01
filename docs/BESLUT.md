@@ -110,3 +110,15 @@ The owner decided that mounts keep the speeds they have in the game. This settle
 Only 8 to 13 percent of the street sides in the six port wards had a house beside them, so a ward of 5,000 houses looked like a field of loose cottages. The six wards were surveyed again. Houses now stand in rows along both sides of a paved street, two to three metres apart. A court or a hamlet closes the far end where there is room. Streets only run where the ground can carry houses.
 
 The other six wards are countryside. Every home there keeps its plot and number. House numbers in the ports have changed. Protocol 14 keeps an older client away from walls it cannot see. A traveller caught in new masonry is moved to a clear floor or the entrance, as before.
+
+## 1 January 2027 · What holds an island up
+
+No approved source says how the floating islands keep their height. The working answer is heat. Keel fires burn in iron beds hung from the rims, and their warm air presses up under the rock. A wing can ride the same column past the edge. The owner has not reviewed this. See [Keel fires](STAGE2_ISLES.md).
+
+## 1 January 2027 · Rafts between the ports
+
+Twelve rafts cross between neighbouring ports on the outer coast. Their places follow the world clock. They leave without a passenger, a fare or another player online, as [W-12](WORLD.md) asks. A raft makes about 22 km/h. The road between the same two ports stays open.
+
+## 1 January 2027 · Farm country and a jungle belt
+
+Open fields now lie in blocks around the towns of the wet west, with trees only in the hedges. Rain from the west meets ash soil from the south in a belt of tall figs and palms. Both use the existing growth rules, so the host and the client agree on every trunk.

@@ -26,7 +26,7 @@ impl Plant {
 
     pub fn yield_item(self) -> Option<Sak> {
         match self.kind {
-            Oak | Birch | Fir | Pine | Alder | Palm | Snag | Log | Cap => Some(Sak::Tra),
+            Oak | Fig | Birch | Fir | Pine | Alder | Palm | Snag | Log | Cap => Some(Sak::Tra),
             _ => None,
         }
     }
@@ -37,7 +37,7 @@ impl Plant {
             Cap => 180.,
             Alder | Birch => 240.,
             Fir | Pine | Palm => 300.,
-            Oak => 420.,
+            Oak | Fig => 420.,
             Snag | Log => 360.,
             _ => 0.,
         }

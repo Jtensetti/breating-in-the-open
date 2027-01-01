@@ -16,13 +16,13 @@ var river_target := Vector3.ZERO
 var river_timeout := 0.0
 var musik: Array[AudioStreamPlayer] = []
 var onskad := -1
-var spelar := -1            # numret på stycket som hörs
+var spelar := -1            # the number of the piece that is heard
 var styckena := {}
 var verk := Ljudverk.new()
 var gors := {}
 var strid_kvar := 0.0
 var stoppar := false
-var spelade := {}           # för provet: vad som faktiskt låtit
+var spelade := {}           # for the test: what has actually sounded
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -128,7 +128,7 @@ func spela(namn: String, pos = null, styrka := 1.0) -> void:
 	p.play()
 func klick() -> void: spela("klick")
 
-## Vad passar just nu? Strid hörs direkt, resten får ta sin tid.
+## What fits right now? Combat is heard at once, the rest may take its time.
 func stamning(d: Dictionary) -> void:
 	if stoppar: return
 	var dt := get_process_delta_time()

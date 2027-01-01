@@ -1,7 +1,7 @@
-//! Simuleringen av de rutor en process äger. Känner inte till nät eller databas.
+//! The simulation of the tiles a process owns. Knows nothing of network or database.
 //!
-//! Allt som en varelse gör mot en annan går genom `Effekt`. Finns målet i en annan process
-//! skickas samma effekt dit, så regler ser likadana ut mitt i en ruta och över en gräns.
+//! Everything one creature does to another goes through `Effekt`. If the target is in another process
+//! the same effect is sent there, so rules look the same in the middle of a tile and across a border.
 mod moten;
 mod riding;
 mod quays;
@@ -49,8 +49,8 @@ impl Varelse {
     }
 }
 
-/// Syn och förflyttning kan följa en flygare över kanten. Ett markfält
-/// hör däremot alltid till ett golv. Eld på en ö kan aldrig bränna byn under.
+/// Sight and movement can follow a flyer over the edge. A ground field,
+/// though, always belongs to a floor. Fire on an island can never burn the village below.
 pub type Faltlager = (u32, u8);
 pub type Faltdelta = (Faltlager, i32, i32, Option<(Falt, f32)>, Option<Part>);
 pub fn faltlager(rum: u32, p: Vec3) -> Faltlager {
@@ -58,7 +58,7 @@ pub fn faltlager(rum: u32, p: Vec3) -> Faltlager {
 }
 pub fn lager(rum: u32, p: Vec3) -> Lager { (rum, rum == 0 && ar_under(p.y)) }
 
-/// Det som sällan ändras och som andra får se.
+/// What seldom changes and what others may see.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Stat { pub look: Silhouette, pub namn: String, pub drakt: u16, pub vapen: u16, pub rider: Option<Sort>, pub klan: String, pub klanid: u32, pub part: Option<Part>, pub lag: Lag, pub ver: u32 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -181,7 +181,7 @@ impl Varelse {
         if self.sort == Sort::Urandan { f = f & !flagga::STEL | if self.oppen > 0.0 { flagga::STEL } else { 0 }; }
         if let Some(s) = &self.sp { if s.parera > 0.0 { f |= bitar::PARERAR; } if s.ater > 0.0 { f |= bitar::ATER; } }
         let mut fas = 0;
-        // Så att andra ser mina slag
+        // So that others see my blows
         if let Some(s) = &self.sp && s.slagvila > 0.0 { f |= (s.kombo as u16 % 3 + 1) << bitar::ATTACK; fas = (s.slagvila * 30.0) as u8; }
         if let Some((a, kvar)) = self.attack { f |= (a as u16 + 1) << bitar::ATTACK; fas = (kvar * 30.0).clamp(0.0, 127.0) as u8; }
         if let Some(s) = self.sparr { f |= (s as u16 + 1) << bitar::SPARR; }
@@ -199,7 +199,7 @@ impl Varelse {
     }
 }
 
-/// Får den här sidan skada den där? Samma svar för slag, puffar, eld och riddjur.
+/// May this side harm that one? The same answer for blows, puffs, fire and mounts.
 pub fn fiender(a: Lag, ap: Option<&Part>, b: Lag, bp: Option<&Part>, z: Zon, par: &[f32; 6]) -> bool {
     match (a, b) {
         (Lag::Kvav, Lag::Kvav) | (Lag::Vild, Lag::Vild) | (Lag::Ting, Lag::Ting) => false,
@@ -234,7 +234,7 @@ impl Sim {
         for i in -1..=1 { for j in -1..=1 { if let Some(h) = self.hgrid.get(&(l.0, l.1, x + i, z + j)) { v.extend_from_slice(h); } } }
         v
     }
-    /// Kör `f` med omgivningen för en plats.
+    /// Run `f` with the surroundings of a place.
     pub fn med<R>(&self, rum: u32, p: Vec3, f: impl FnOnce(&Omgivning) -> R) -> R {
         let l = lager(rum, p);
         let mut extra = self.nara_hinder(l, p);
@@ -269,15 +269,15 @@ impl Sim {
         self.agare.get(&crate::nod::agarfack(c)).copied()
     }
 
-    /// En grannods kopia är till för att se. Endast ägaren får ta
-    /// den sista skvätten. En instans kör alltid på en enda nod.
+    /// A neighbouring node's copy is for looking. Only the owner may take
+    /// the last splash. An instance always runs on a single node.
     fn ager_falt(&self, rum: u32, x: i32, z: i32) -> bool {
         if rum != 0 || self.agare.is_empty() { return true; }
         let p = vec3((x as f32 + 0.5) * RUTA, 0., (z as f32 + 0.5) * RUTA);
         self.cellagare(Cell::vid(0, p)) == Some(self.nod)
     }
 
-    // ---- Mark ----
+    // ---- Ground ----
     pub fn satt_falt(&mut self, l: Faltlager, x: i32, z: i32, f: Option<(Falt, f32)>, av: Option<Part>) {
         match f { Some((f, t)) => { self.falt.insert((l.0, l.1, x, z), F { f, till: self.tid + t as f64, av }); } None => { self.falt.remove(&(l.0, l.1, x, z)); } }
         self.falt_nytt.push((l, x, z, f, av));
@@ -325,8 +325,8 @@ impl Sim {
         let tid = self.tid;
         let mut ut = vec![]; let mut sprid = vec![];
         for (&k, f) in &self.falt { if f.till <= tid { ut.push((k, f.f, f.av)); } else if f.f == Falt::Eld && self.tick % 15 == 0 { sprid.push((k, f.av)); } }
-        // Slumpströmmen måste konsumeras i samma ordning även om processens
-        // HashMap har ett annat frö eller fälten kom i omvänd nätordning.
+        // The random stream must be used in the same order even if the process's
+        // HashMap has another seed or the fields arrived in reverse network order.
         ut.sort_unstable_by_key(|(k, _, _)| *k);
         sprid.sort_unstable_by_key(|(k, _)| *k);
         for (k, f, av) in ut {
@@ -337,7 +337,7 @@ impl Sim {
             };
             self.satt_falt((k.0, k.1), k.2, k.3, rest, av);
         }
-        // Elden sprids med vinden. Taket per process hindrar att en skogsbrand äter upp alla spelares tid.
+        // Fire spreads with the wind. The cap per process keeps a forest fire from eating every player's time.
         let manga = sprid.len() > 900;
         for (k, av) in sprid {
             let (px, pz) = ((k.2 as f32 + 0.5) * RUTA, (k.3 as f32 + 0.5) * RUTA);
@@ -402,7 +402,7 @@ impl Sim {
         });
     }
 
-    // ---- Ett steg ----
+    // ---- One step ----
     pub fn steg(&mut self) {
         self.tick += 1;
         self.tid += DT as f64;
@@ -440,7 +440,7 @@ impl Sim {
 
     fn handelse(&mut self, rum: u32, p: Vec3, id: u64, h: Hande) { self.hande.push((rum, p, id, h)); }
 
-    // ---- Spelare och följeslagare ----
+    // ---- Players and companions ----
     fn spelarsteg(&mut self, e: &mut Varelse) {
         let dt = DT;
         if e.sort == Sort::Foljare && self.tick % 3 == e.id % 3 { self.tank_medspelare(e); }
@@ -461,7 +461,7 @@ impl Sim {
             s.nere -= dt; e.k.lage = Lage::Nere;
             if s.nere <= 0.0 { self.vakna(e, &mut s); }
         }
-        // Fart och plats
+        // Speed and place
         if s.fast != 0 {
             let m = self.syn_av(s.fast).map(|m| (m.s.pos, m.s.sort, m.s.flaggor, m.s.hp, m.s.yaw));
             match m {
@@ -511,7 +511,7 @@ impl Sim {
                 self.spara_nu.push(e.id);
             }
             if e.spelare() && e.hp > 0. && self.tick % 6 == e.id % 6 {
-                // Skicka varje konstaterad händelse högst en gång per session.
+                // Send each established event once per session at most.
                 let mut se = |spar| if !s.sedda.contains(&spar) {
                     s.sedda.push(spar);
                     self.op.push(Op::Minne { id: e.id, spar });
@@ -555,7 +555,7 @@ impl Sim {
         let hp = if e.sort == Sort::Foljare { 160. } else { av_fron(s.mer.fron).0 };
         e.maxhp = maxliv(e.rum, e.k.pos, hp);
         e.hp = e.hp.min(e.maxhp);
-        // Mörker och ledljus
+        // Darkness and light
         let mork_plats = if e.rum == 0 { ar_under(p.y) } else { self.rum.get(&e.rum).is_some_and(|r| MALLAR[r.mall].mork) };
         if (self.tick + e.id) % 10 == 0 {
             if mork_plats {
@@ -596,8 +596,8 @@ impl Sim {
             let val = if e.sort == Sort::Foljare { Some(Sak::Soppa) } else { [Sak::Soppa, Sak::Varmsoppa, Sak::Kallsoppa, Sak::Bar].into_iter().find(|m| s.mer.antal(*m) > 0) };
             if let Some(m) = val { s.ater = MATTID; s.atersak = m.0; }
         }
-        // Handgrepp är ömsesidigt uteslutande. De skickade knapparna
-        // kan aldrig ange material, mängd eller var en träff inträffar.
+        // Hand grips exclude each other. The keys sent
+        // can never state material, amount or where a hit takes place.
         let ledig = s.ater <= 0. && s.slagvila <= 0. && s.parera <= 0.
             && ny & (knapp::SLAG | knapp::PARERA | knapp::ANVAND) == 0
             && !matches!(e.k.lage, Lage::Klattra | Lage::Glid | Lage::Rulla);
@@ -667,14 +667,14 @@ impl Sim {
             }
         }
         if tryck(ny, forra, knapp::PARERA) && s.parera <= 0.0 { s.parera = eg.parera; }
-        // Slå: tredje slaget är tungt
+        // Strike: the third blow is heavy
         if tryck(ny, forra, knapp::SLAG) && s.slagvila <= 0.0 && s.ater <= 0.0 {
             let i = s.kombo as usize % 3;
             s.slagvila = SLAGTID[i]; s.slagkvar = 0.14; s.kombo = s.kombo.wrapping_add(1) % 3; s.slagidag = i as f32;
         }
         if s.slagvila <= 0.0 && ny & knapp::SLAG == 0 && s.kombo != 0 && self.tick % 40 == e.id % 40 { s.kombo = 0; }
         if s.slagkvar > 0.0 { s.slagkvar -= dt; if s.slagkvar <= 0.0 { self.slagtraff(e, &mut s, &eg, &ind); } }
-        // Rammen: ett stort djur i full fart är ett tungt slag
+        // The ram: a large animal at full speed is a heavy blow
         if let Some((sort, _)) = s.rider && let Some(r) = sort.def().rid {
             let fart = vec2(e.k.vel.x, e.k.vel.z).length();
             if r.ramm > 0.0 && fart > r.spring * 0.75 && self.tick % 10 == e.id % 10
@@ -682,7 +682,7 @@ impl Sim {
                 let mut m = vec![]; self.nara(e.rum, p, 4.0, |x| if x.s.id != e.id && x.s.pos.distance(p) < sort.def().r + x.s.sort.def().r + 1.0 { m.push(x.s.id); });
                 for id in m { let mut f = Effekt::ny(id, e); f.skada = r.ramm; f.tyngd = 10.0; f.knuff = e.k.vel.normalize_or_zero() * 14.0 + Vec3::Y * 6.0; self.eff.push(f); }
             }
-            // Vilda djur kastar av dig när orken tar slut
+            // Wild animals throw you off when stamina runs out
             if !r.tam { s.ridork -= dt; if s.ridork <= 0.0 { self.kliv_av(e, &mut s, true); } }
             else if s.tamjer > 0.0 { self.first_ride(e, &mut s, sort, p); }
         }
@@ -704,7 +704,7 @@ impl Sim {
         if let Some(f) = contact {
             if f.f == Falt::Anga && s.nere <= 0.0 { e.hp = (e.hp + ANGA_LAKER * dt).min(e.maxhp); }
             if let Some(el) = falt_verkan(f.f) && s.nere <= 0.0 && !quays::sheltered(e.rum, p) {
-                // Någon annans eld skadar bara den som får skadas. Annars kunde eld bli ett sätt att plåga nybörjare.
+                // Someone else's fire harms only those who may be harmed. Otherwise fire could become a way to torment beginners.
                 let far = match (f.av, e.part()) { (Some(a), Some(b)) => a.id == b.id || el != El::Eld || far_skada(&a, &b, self.zon(e.rum, p), &self.par), (None, _) => el != El::Eld || self.zon(e.rum, p) != Zon::Fred, (Some(_), None) => el != El::Eld };
                 if far { paverka(&KOTT, &mut e.st, el, true); }
             }
@@ -783,7 +783,7 @@ impl Sim {
         e.sp = Some(Box::new(s.clone())); e.nystat(self.tid); e.sp = None;
     }
 
-    /// E-knappen: det närmaste som går att göra något med.
+    /// The E key: the nearest thing that something can be done with.
     fn anvand(&mut self, e: &mut Varelse, s: &mut Sp) {
         let p = e.k.pos;
         if s.rider.is_some() { self.kliv_av(e, s, false); return; }
@@ -828,8 +828,8 @@ impl Sim {
                 }
                 s.refuge = passages::refuge(mal);
                 let mal = self.unload_at(e.id, mal);
-                // Greppet finns bara på denna station. Ett hållet E eller
-                // ett försenat paket får inte utlösa en andra färd.
+                // The grip exists only at this station. A held E or
+                // a delayed packet must not set off another ride.
                 e.k = Kropp { pos: mal, ork: e.k.ork, yaw: e.k.yaw, trott: e.k.trott, ..Default::default() };
                 s.utepos = mal;
                 self.spara_nu.push(e.id);
@@ -890,7 +890,7 @@ impl Sim {
                     self.ride_note(e.id, "ride_contact", vec![]);
                     return;
                 }
-                // Djuret byter plats med ryttaren. Ägs det av en annan process måste den säga till först.
+                // The animal changes places with the rider. If another process owns it, that process must agree first.
                 let mut f = Effekt::ny(id, e); f.lyft = true; f.kraft = 2.0; self.eff.push(f);
             }
         }
@@ -900,7 +900,7 @@ impl Sim {
         if r.klar { return; }
         let (mall, avd) = (r.mall, self.ix.get(&id).and_then(|_| self.syn_av(id)).map(|_| ()));
         if avd.is_none() { return; }
-        let kvar = self.syn.iter().any(|x| x.s.rum == e.rum && x.s.hp > 0.0 && (x.s.stat.lag == Lag::Kvav && x.s.sort != Sort::Skuggvakt || x.s.sort.knut()));
+        let kvar = self.syn.iter().any(|x| x.s.rum == e.rum && x.s.hp > 0.0 && (x.s.stat.lag == Lag::Kvav && (x.s.sort != Sort::Skuggvakt || !x.s.stat.namn.is_empty()) || x.s.sort.knut()));
         if kvar { self.till.push((e.id, TillKlient::Sag { nyckel: "kista_last".into(), arg: vec![] })); return; }
         if r.mote.is_some_and(|m| !m.klar) {
             self.till.push((e.id, TillKlient::Sag { nyckel: "kista_vagn".into(), arg: vec![] }));
@@ -1015,7 +1015,7 @@ impl Sim {
         self.tankar.insert(e.id, t);
     }
 
-    // ---- Alla andra ----
+    // ---- Everyone else ----
     fn mobsteg(&mut self, e: &mut Varelse, ordning: usize) {
         let dt = DT;
         let d = e.sort.def();
@@ -1027,8 +1027,10 @@ impl Sim {
         e.vila = (e.vila - dt).max(0.0); e.vakt = (e.vakt - dt).max(0.0); e.strid = (e.strid - dt).max(0.0);
         if e.oppen > 0.0 {
             e.oppen -= dt;
-            if e.oppen <= 0.0 { if e.sort == Sort::Urandan { e.hp = e.hp.max(e.maxhp * 0.45); } else if e.sort.boss() { e.sparr = Some(bossparr(e.sort)); e.sparr_st = Default::default(); } }
+            if e.oppen <= 0.0 { if e.sort == Sort::Urandan { e.hp = e.hp.max(e.maxhp * 0.45); } else if e.sort.boss() { e.sparr = Some(bossparr(e.sort)); e.sparr_st = Default::default(); } else if let Some(b) = self.own_shield(e) { e.sparr = Some(b); e.sparr_st = Default::default(); } }
         }
+        // A party that retreats finds the leader whole again.
+        if e.strid <= 0. && e.hp < e.maxhp && self.own_shield(e).is_some() { e.hp = (e.hp + e.maxhp * 0.04 * dt).min(e.maxhp); }
         if d.fast && d.hjarna != Hjarna::Skjuter { if (self.tick + e.id) % 15 == 0 && d.material.bransle > 0.0 { self.mark_mot_ting(e); } return; }
         let kna = e.sort == Sort::Urandan && e.oppen > 0.0;
         if !e.st.last() && !kna {
@@ -1046,7 +1048,7 @@ impl Sim {
         let mut k = e.k; let mut ind = e.ind; let last = e.st.last() || kna;
         // A handler can check a fleeing animal, but cannot root it in place.
         if self.holds.contains_key(&e.id) { ind.dir *= 0.22; }
-        // En varelse som står still på plan mark behöver inte räknas varje steg
+        // A creature that stands still on level ground need not be computed each step
         if ind.dir == Vec2::ZERO && k.vel.length_squared() < 0.01 && k.lage == Lage::Mark && (self.tick + e.id) % 15 != 0 { return; }
         let fore = k.pos;
         self.med(e.rum, k.pos, |o| kropp::steg(&mut k, &fy, &ind, o, last, dt));
@@ -1124,7 +1126,7 @@ impl Sim {
         e.ind.knappar &= knapp::HOPP;
         if e.vagn() { self.vagn_tanke(e); return; }
         let z = self.zon(e.rum, p);
-        // Vem är värd att bry sig om?
+        // Who is worth caring about?
         let mut mal: Option<(f32, Vec3, u64)> = None;
         let mut larm = false;
         if !matches!(d.hjarna, Hjarna::Ingen) {
@@ -1160,7 +1162,7 @@ impl Sim {
                 }
                 Hjarna::Trog => { if e.mal != 0 && e.vakt > 0.0 { mal = kand.iter().find(|k| k.2 == e.mal).map(|k| (k.1.distance(p), k.1, k.2)); } }
                 Hjarna::Skygg => {
-                    // Fly från elden och den som slåss
+                    // Flee from the fire and from whoever is fighting
                     // A grazer can hear a runner. A quiet traveller on foot
                     // can close the gap, unless someone else startles it.
                     if d.lag == Lag::Vild && let Some(k) = kand.iter().find(|k| {
@@ -1180,13 +1182,13 @@ impl Sim {
         if firebox::lone(e.id) && firebox::watch(self, e, mal.is_some()) { return; }
         if e.st.brand > 0.0 && d.hjarna == Hjarna::Skygg { e.vakt = 4.0; }
         if larm { e.vakt = 14.0; let (_, q, id) = mal.unwrap(); let mut v = vec![]; self.nara(e.rum, p, 26.0, |x| if x.s.sort == Sort::Skuggvakt { v.push(x.s.id); }); for m in v { let mut f = Effekt::ny(m, e); f.hopp = 8; f.knuff = q; f.kraft = -1.0; self.eff.push(f); } self.till.push((id, TillKlient::Sag { nyckel: "upptackt".into(), arg: vec![] })); }
-        // Långt hemifrån: vänd om
+        // Far from home: turn back
         let koppel = if e.rum != 0 { 1e9 } else { 48.0 };
         if hem.length() > koppel { e.mal = 0; e.vakt = 0.0; e.ind.dir = hem.normalize(); e.hp = (e.hp + e.maxhp * 0.02).min(e.maxhp); if hem.length() > 90.0 { e.k.pos = e.hem; } return; }
         let Some((avst, q, id)) = mal else {
             e.mal = 0;
             if e.vakt > 0.0 && d.hjarna == Hjarna::Smygvakt && e.sista.distance(p) > 1.5 { let v = self.mot(e, e.sista); e.ind.dir = v * 0.6; return; }
-            // Vandra lite
+            // Wander a little
             if e.sort != Sort::Ledare && !d.fast && !e.sort.boss() {
                 if self.slump.f() < 0.025 {
                     e.sista = e.hem + vec3(self.slump.mellan(-7.0, 7.0), 0.0, self.slump.mellan(-7.0, 7.0));
@@ -1225,7 +1227,7 @@ impl Sim {
         }
         let onskat = match d.hjarna { Hjarna::Skjuter if !d.fast => 9.0, _ => d.r * 0.2 + 1.2 };
         e.ind.dir = if d.fast || d.fart == 0.0 { Vec2::ZERO } else if d.hjarna == Hjarna::Skjuter && kant < 5.0 { -v.normalize_or_zero() } else if kant > onskat { self.mot(e, q) } else { Vec2::ZERO };
-        // Sprid ut dig: ingen hög av fiender på samma punkt
+        // Spread out: no heap of enemies on the same point
         if e.ind.dir != Vec2::ZERO { let mut bort = Vec2::ZERO; self.nara(e.rum, p, 2.0, |x| if x.s.id != e.id && x.s.stat.lag == e.stat.lag { let w = vec2(p.x - x.s.pos.x, p.z - x.s.pos.z); if w.length() < d.r + x.s.sort.def().r { bort += w.normalize_or(Vec2::X); } }); e.ind.dir = (e.ind.dir + bort * 0.7).normalize_or_zero(); }
     }
     fn mot(&self, e: &Varelse, q: Vec3) -> Vec2 {
@@ -1238,7 +1240,7 @@ impl Sim {
     }
     fn vagn_tanke(&mut self, e: &mut Varelse) {
         let p = e.k.pos;
-        // Vagnen rullar bara när någon av det egna folket går med
+        // The cart rolls only when someone of its own people walks along
         let Lag::Folk(folk) = e.stat.lag else { return };
         let mut eskort = false;
         self.nara(0, p, 40.0, |x| if x.s.sort == Sort::Spelare && x.s.stat.lag == Lag::Folk(folk) && x.s.hp > 0.0 && x.s.pos.distance(p) < 40.0 { eskort = true; });
@@ -1274,9 +1276,9 @@ impl Sim {
         }
     }
 
-    /// En horisontell luftstöt gör plats bakom ångan. Den första
-    /// ångplymen tar upp stöten. Samma skvätt kan inte flyttas två
-    /// gånger av en enda rörelse, inte heller förlängas eller kopieras.
+    /// A horizontal push of air makes room behind the steam. The first
+    /// plume of steam takes the push. The same splash cannot be moved
+    /// twice by a single movement, nor lengthened or copied.
     fn flytta_anga(&mut self, rum: u32, p: Vec3, v: Vec3, player: Option<u64>) -> bool {
         let l = faltlager(rum, p);
         let x = (p.x / RUTA).floor() as i32;
@@ -1322,7 +1324,7 @@ impl Sim {
         self.puffar = puffar;
     }
 
-    /// Samma yta för kontakt med handen och för ett kast i rörelse.
+    /// The same surface for contact with the hand and for a throw in motion.
     fn fast_mal(&self, rum: u32, p: Vec3) -> Option<u64> {
         let mut traff: Option<(f32, u64)> = None;
         self.nara(rum, p, 7., |x| {
@@ -1354,8 +1356,8 @@ impl Sim {
             } else { forsta_stopp(o, fran, slut) };
             (golv, vatten, stopp)
         });
-        // Om det första hindret självt är en port, ranka eller byggnad
-        // ska dess material prövas. Ett mål bakom väggen får ingen träff.
+        // If the first obstacle is itself a gate, vine or building
+        // its material must be tested. A target behind the wall takes no hit.
         if let Some(stopp) = vagg && !u.fien {
             u.pos = stopp;
             if let Some(id) = self.fast_mal(u.rum, stopp) {
@@ -1382,7 +1384,7 @@ impl Sim {
                 Some(El::Luft) => 0.22 * u.kraft, Some(El::Kold) => 0.32,
                 Some(El::Blixt) => 0., _ => 0.08,
             } }, kraft: u.kraft, knut: false, hopp: 0, lyft: false });
-            // En skvätt som träffat en kropp skapar ingen extra pöl.
+            // A splash that has hit a body makes no extra puddle.
             self.ljud(u);
             return false;
         }
@@ -1405,7 +1407,7 @@ impl Sim {
         }
         true
     }
-    /// Smygvakter hör var en puff landar och går dit.
+    /// Stealth guards hear where a puff lands and go there.
     fn ljud(&mut self, u: &Puff) {
         if u.rum == 0 || u.fien { return; }
         let (p, mut v) = (u.pos, vec![]);
@@ -1413,7 +1415,7 @@ impl Sim {
         for id in v { self.eff.push(Effekt { mal: id, av: 0, part: None, sort: Sort::Spelare, skada: 0.0, tyngd: 0.0, el: None, knuff: p, kraft: -2.0, knut: false, hopp: 8, lyft: false }); }
     }
 
-    // ---- När något träffar ----
+    // ---- When something lands ----
     pub fn traffa(&mut self, e: &mut Varelse, f: &Effekt) {
         let d = e.sort.def();
         let p = e.k.pos;
@@ -1425,7 +1427,7 @@ impl Sim {
             if f.el == Some(El::Vatten) { e.st.brand = 0.; }
             return;
         }
-        // En blixt som hoppar träffar varje mål högst en gång. Annars studsar den mellan blöta vänner tills de dör.
+        // Lightning that jumps hits each target once at most. Otherwise it bounces between wet friends until they die.
         if f.el == Some(El::Blixt) && f.hopp < 4 { let nyss = self.tid - e.kedjad < 0.6; if f.hopp > 0 && nyss { return; } e.kedjad = self.tid; }
         if f.hopp == 7 {
             e.take_saddle(f, self.tid);
@@ -1434,7 +1436,7 @@ impl Sim {
         if f.lyft { self.lyft(e, f); return; }
         if e.sp.is_some() { self.traffa_spelare(e, f); return; }
         if e.hp <= 0.0 { return; }
-        // Folkets egna och vagnar följer krigets regler
+        // The people's own and the carts follow the rules of the war
         if let Lag::Folk(_) = e.stat.lag { let fran = f.sort.def().lag; let fran = if let Some(q) = f.part { Lag::Folk(q.folk) } else { fran }; if e.sort == Sort::Ledare || !fiender(fran, f.part.as_ref(), e.stat.lag, e.stat.part.as_ref(), self.zon(e.rum, p), &self.par) { if f.el == Some(El::Vatten) { e.st.brand = 0.0; } return; } }
         if e.sort.bygge() {
             let k = f.part.map_or(0, |q| q.klan);
@@ -1442,7 +1444,7 @@ impl Sim {
             if !ok { return; }
         }
         let person = false;
-        // Sköldar, knutar och Urandans band är material som allt annat
+        // Shields, knots and the bands of The First Breath are material like everything else
         if e.sort == Sort::Urandan && f.knut {
             let Some(b) = e.sparr else { return };
             if e.oppen <= 0.0 { return; }
@@ -1455,7 +1457,7 @@ impl Sim {
             }
             return;
         }
-        // På knä tar den ingen skada. Nu är det banden som räknas, inte slagen.
+        // On its knees it takes no damage. Now the bands count, not the blows.
         if e.sort == Sort::Urandan && e.oppen > 0.0 { return; }
         if e.sort.boss() && self.rum.get(&e.rum).and_then(|r| r.mote).is_some_and(|m| m.oppen()) { return; }
         let mut faktor = 1.0;
@@ -1480,7 +1482,7 @@ impl Sim {
         if e.sort == Sort::Ranka && f.el != Some(El::Eld) { skada *= 0.25; }
         if e.sort.bygge() && f.tyngd >= 10.0 { skada *= 3.0; }
         if skada <= 0.0 && u.vad == Handelse::Inget { return; }
-        // Blixten hoppar vidare till allt blött eller ledande
+        // Lightning jumps on to everything wet or conducting
         if u.vad == Handelse::Kedja && f.hopp < 3 { self.kedja(e.id, e.rum, p, f); }
         if d.material.massa < KOLOSS && !d.fast { let m = d.material.massa; e.k.vel += f.knuff / m; if f.knuff.y > 2.0 / m { e.k.pos.y += 0.1; e.k.lage = Lage::Luft; } }
         if skada > 0.0 { e.hp -= skada; }
@@ -1531,16 +1533,16 @@ impl Sim {
         let far = match f.part { Some(a) => f.av == e.id || e.stat.part.is_some_and(|b| far_skada(&a, &b, z, &self.par)), None => f.sort != Sort::Spelare };
         let sjalv = f.av == e.id;
         if s.nere > 0.0 || e.hp <= 0.0 { e.sp = Some(s); return; }
-        // Din egen blixt kan hoppa tillbaka till dig om du är blöt
+        // Your own lightning can jump back to you if you are wet
         let studs = sjalv && f.el == Some(El::Blixt) && (1..=3).contains(&f.hopp);
         if (!far || sjalv) && !studs {
-            // En vän kan släcka branden med vatten
+            // A friend can put out the fire with water
             if !sjalv { match f.el { Some(El::Vatten) if e.st.brand > 0.0 => { paverka(&KOTT, &mut e.st, El::Vatten, true); } _ => {} } }
             else if f.hopp == 9 && let Some(el) = f.el { paverka(&KOTT, &mut e.st, el, true); }
             e.sp = Some(s); return;
         }
         let eg = s.eg();
-        // Undanmanöver i sista stund ger ett motslag
+        // A dodge at the last moment gives a counterblow
         if e.k.rull > 0.0 && f.hopp != 9 { s.motslag = 2.5; e.sp = Some(s); return; }
         let slagen = f.skada > 0.0;
         if slagen && s.parera > 0.0 && f.hopp == 0 {
@@ -1566,7 +1568,7 @@ impl Sim {
         if e.hp <= 0.0 { self.fall(e, &mut s, Some((f.av, f.part))); }
         e.sp = Some(s);
     }
-    /// E-knappen från någon annan: res upp, prata, plocka eller rid.
+    /// The E key from someone else: get up, talk, pick or ride.
     fn lyft(&mut self, e: &mut Varelse, f: &Effekt) {
         match e.sort {
             Sort::Spelare | Sort::Foljare => { let mut s = e.sp.take().unwrap(); if s.nere > 0.0 { s.nere = 0.0; e.hp = e.maxhp * 0.4; e.k.lage = Lage::Mark; self.handelse(e.rum, e.k.pos, e.id, Hande::Traff { alias: 0, skada: 0, vad: Handelse::Anga, kritisk: false }); } e.sp = Some(s); }
@@ -1576,12 +1578,12 @@ impl Sim {
                 self.till.push((f.av, TillKlient::Tal { vem: e.stat.namn.clone(), nyckel: format!("arbete_{nr}") }));
             }
             Sort::Ledare | Sort::Folk => { let n = self.slump.n(3); let nyckel = format!("tal_{}_{}", if e.sort == Sort::Ledare { "ledare" } else { "folk" }, if e.sort == Sort::Ledare { e.nr as usize } else { (e.nr as usize % 5) * 3 + n }); self.till.push((f.av, TillKlient::Tal { vem: e.stat.namn.clone(), nyckel })); }
-            // En infrusen suck måste tinas först
+            // A frozen Sigh must be thawed first
             Sort::Fro => if e.nr % 3 != 1 || e.hp <= 0.0 { self.op.push(Op::Suck { id: f.av, nr: e.nr }); } else { self.till.push((f.av, TillKlient::Sag { nyckel: "suck_frusen".into(), arg: vec![] })); },
             q if q.def().rid.is_some() && e.hp > 0.0 && f.kraft == 2.0 => {
                 if e.agare != 0 && e.agare != f.av { return; }
                 if e.agare == 0 && !self.wild_contact(e, f.av) { return; }
-                // Djuret försvinner här och dyker upp under ryttaren i samma ögonblick
+                // The animal disappears here and appears under the rider at the same moment
                 // A boarding reply carries the animal's footing for an incoming glider.
                 self.eff.push(Effekt { mal: f.av, av: e.id, part: None, sort: e.sort, skada: e.hp, tyngd: 0.0, el: None, knuff: e.k.pos, kraft: 3.0, knut: false, hopp: 7, lyft: false });
                 e.hp = 0.0; e.liv = 0.0;
@@ -1601,12 +1603,13 @@ impl Sim {
             self.dod_till.insert(e.id, self.tid + delay);
         }
         let grans = e.maxhp * 0.05;
-        // Alla som hjälpte till får egna fynd. Då finns inget att bråka om eller stjäla.
+        // Everyone who helped gets finds of their own. Then there is nothing to quarrel over or steal.
         let helpers: Vec<u64> = e.bidrag.iter().filter(|b| b.1 >= grans && b.0 >> 62 == 0).map(|b| b.0).collect();
         for till in helpers {
             let mut saker = vec![];
             for &(s, chans, n) in e.sort.def().byte { if self.slump.f() < chans { saker.push((s, 1 + self.slump.n(n as usize) as u32)); } }
             if e.rum == 0 && let Some(r) = region_vid(vec2(e.k.pos.x, e.k.pos.z)) && self.slump.f() < 0.4 { saker.push((VARA[r], 1)); }
+            if e.rum == 0 && !e.sort.boss() && self.own_shield(e).is_some() { saker.push((Sak::Djupglod, 2)); }
             if e.rum == 0 && ar_under(e.k.pos.y) && self.slump.f() < 0.35 { saker.push((Sak::Djupglod, 1)); }
             if !saker.is_empty() { self.op.push(Op::Fynd { till, saker, orsak: format!("{:?}", e.sort) }); }
         }
@@ -1626,6 +1629,11 @@ impl Sim {
             e.avd = f.avdelning;
             if f.sort.boss() { e.maxhp *= antal / 5.0; e.hp = e.maxhp; e.skala = 0.8 + antal * 0.02; e.sparr = Some(if f.sort == Sort::Urandan { 0 } else { bossparr(f.sort) }); }
             else if f.sort.def().lag == Lag::Kvav { e.maxhp *= 0.6 + antal * 0.12; e.hp = e.maxhp; e.skala = 0.6 + antal.min(8.0) * 0.06; }
+            if f.leader {
+                let l = &karna::instans::LEADERS[mall];
+                e.maxhp = LEADER_HP * (0.6 + antal * 0.12); e.hp = e.maxhp; e.sparr = Some(l.shield);
+                let stat = Arc::make_mut(&mut e.stat); stat.namn = l.name.into(); stat.ver = 1;
+            }
             self.lagg_till(e);
         }
         for k in 0..fyll {
@@ -1639,14 +1647,21 @@ impl Sim {
             self.lagg_till(e);
         }
     }
+    /// The shield of a dungeon leader or of the old one in a pack. Nothing else
+    /// of their kind bears a name.
+    fn own_shield(&self, e: &Varelse) -> Option<u8> {
+        if e.stat.lag != Lag::Kvav || e.stat.namn.is_empty() { return None; }
+        if e.rum == 0 { return crate::innehall::reach::elder(e.id, e.sort).map(|o| o.1); }
+        karna::instans::LEADERS.get(self.rum.get(&e.rum)?.mall).map(|l| l.shield)
+    }
     fn rumsteg(&mut self) {
         let ids: Vec<u32> = self.rum.keys().copied().collect();
         for rum in ids {
-            // En port öppnas när allt i avdelningen före är löst
+            // A gate opens when everything in the section before it is solved
             let mut kvar = [false; 16]; let mut spelare = false;
             for e in self.v.iter().filter(|e| e.rum == rum) {
                 if e.sort == Sort::Spelare { spelare = true; }
-                if e.hp > 0.0 && (e.sort.def().lag == Lag::Kvav && e.sort != Sort::Skuggvakt || e.sort.knut()) { kvar[e.avd as usize & 15] = true; }
+                if e.hp > 0.0 && (e.sort.def().lag == Lag::Kvav && (e.sort != Sort::Skuggvakt || !e.stat.namn.is_empty()) || e.sort.knut()) { kvar[e.avd as usize & 15] = true; }
             }
             let mut oppnade = vec![];
             for e in self.v.iter_mut().filter(|e| e.rum == rum && e.sort == Sort::Dorr && e.hp > 0.0) { if !kvar[..=e.avd as usize & 15].iter().any(|&k| k) { e.hp = 0.0; oppnade.push(e.k.pos); } }
@@ -1665,10 +1680,12 @@ impl Sim {
 }
 impl Varelse { pub fn vagn(&self) -> bool { self.sort == Sort::Vagn } pub fn cell(&self) -> Cell { Cell::vid(self.rum, self.k.pos) } }
 fn el_tander(el: Option<El>) -> bool { matches!(el, Some(El::Eld | El::Vatten | El::Kold)) }
+/// Life of a dungeon leader before the size of the party counts.
+const LEADER_HP: f32 = 420.;
 pub(crate) fn bossparr(s: Sort) -> u8 { match s { Sort::Isfadern => 0, Sort::Glodfodd => 1, Sort::Slaggfadern => 2, _ => 3 } }
 fn knutmaterial(b: u8) -> Material { [IS, GLODKNUT, SLAGG, GNISTKNUT][b as usize & 3] }
 
-/// När så här mycket av måltiden är kvar är första tuggan tagen
+/// When this much of the meal is left the first bite has been taken
 const TUGGA: f32 = MATTID - 1.0;
 fn matverkan(hp: &mut f32, maxhp: f32, s: &mut Sp) {
     let sak = Sak(s.atersak);
@@ -1789,15 +1806,15 @@ mod test {
         let Mesh::Overlamna(f) = postcard::from_bytes(&b).unwrap() else { panic!() };
         assert_eq!(format!("{e:?}"), format!("{f:?}"));
     }
-    /// Varje rad i kemitabellen i SPELET.md, genom serverns riktiga träffväg, för varje sort som finns i spelet:
-    /// spelare, folk, djur, fiender och bossar. Ingen sort får ha en egen regel.
+    /// Every row of the chemistry table in SPELET.md, through the server's real way of hitting, for every kind in the game:
+    /// players, folk, animals, enemies and bosses. No kind may have a rule of its own.
     #[test]
     fn varje_kemiregel_galler_varje_varelse() {
         let mut s = Sim::ny(0); s.tid = 100.0;
         let (mut spelare, mut folk, mut djur, mut fiender_n) = (0, 0, 0, 0);
         for nr in 0..Sort::ANTAL as u8 {
             let sort = Sort::fran(nr); let d = sort.def();
-            // Ledare går inte att skada alls. Ting har egna material och prövas i karna. Urandan är ett tillstånd i taget.
+            // Leaders cannot be harmed at all. Things have materials of their own and are tried in karna. The First Breath is one state at a time.
             if sort == Sort::Ledare || d.lag == Lag::Ting || d.hp < 2.0 { continue; }
             match d.lag { _ if sort == Sort::Spelare => spelare += 1, Lag::Folk(_) => folk += 1, Lag::Vild => djur += 1, _ => fiender_n += 1 }
             let ny = || { let mut e = Varelse::ny(7, sort, 0, vec3(500.0, 40.0, 200.0)); e.hp = 5000.0; e.maxhp = 5000.0; e.sparr = None; if sort == Sort::Spelare { e.sp = Some(Box::new(Sp::ny(JagMer { namn: "A".into(), valt: true, ..Default::default() }, 1, 2, 3))); e.nystat(100.0); } e };
@@ -1805,17 +1822,17 @@ mod test {
             let f = |el: Option<El>, skada: f32| { let mut f = Effekt::ny(7, &fran); f.el = el; f.skada = skada; f.knuff = if el == Some(El::Luft) { vec3(9.0, 0.0, 0.0) } else { Vec3::ZERO }; f };
             let n = d.namn[0]; let koloss = d.material.massa >= KOLOSS;
             let brinner = d.material.bransle > 0.0;
-            // Eld tänder, och det som brinner tar skada
+            // Fire lights, and what burns takes damage
             let mut e = ny(); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); assert_eq!(e.st.brand > 0.0, brinner, "{n}: eld");
-            // Luft fläktar elden
+            // Air fans the fire
             if brinner { let b = e.st.brand; s.traffa(&mut e, &f(Some(El::Luft), 0.0)); assert!(e.st.brand > b, "{n}: luft fläktar eld"); }
-            // Vatten släcker
+            // Water puts it out
             if brinner { s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); assert_eq!(e.st.brand, 0.0, "{n}: vatten släcker"); }
-            // Köld släcker också
+            // Cold puts it out too
             let mut e = ny(); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); s.traffa(&mut e, &f(Some(El::Kold), 0.0)); assert_eq!(e.st.brand, 0.0, "{n}: köld släcker");
-            // Vatten gör blöt, och eld torkar i stället för att tända
+            // Water makes things wet, and fire dries instead of lighting
             let mut e = ny(); s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); assert!(e.st.blot > 0.0, "{n}: blöt"); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); assert!(e.st.blot == 0.0 && e.st.brand == 0.0, "{n}: eld på blött ger ånga");
-            // Köld på blött fryser, men en koloss blir bara trög. Slag mot fruset krossar.
+            // Cold on wet freezes, but a colossus only slows down. A blow on something frozen shatters it.
             let mut e = ny(); s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); s.traffa(&mut e, &f(Some(El::Kold), 0.0));
             assert_eq!(e.st.frusen > 0.0, !koloss, "{n}: fryser"); if koloss { assert!(e.st.kyla > 0.0, "{n}: trög"); }
             if !koloss {
@@ -1825,7 +1842,7 @@ mod test {
                 // Eld tinar
                 let mut e = ny(); s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); s.traffa(&mut e, &f(Some(El::Kold), 0.0)); s.traffa(&mut e, &f(Some(El::Eld), 0.0)); assert_eq!(e.st.frusen, 0.0, "{n}: eld tinar");
             }
-            // Blixt slår hårdare mot det som är blött
+            // Lightning strikes harder at what is wet
             let skada = |s: &mut Sim, blot: bool| { let mut e = ny(); e.kedjad = -9.0; if blot { s.traffa(&mut e, &f(Some(El::Vatten), 0.0)); } let hp = e.hp; s.traffa(&mut e, &f(Some(El::Blixt), 0.0)); hp - e.hp };
             let (torr, vat) = (skada(&mut s, false), skada(&mut s, true)); assert!(vat > torr && torr > 0.0, "{n}: blixt {torr} torr, {vat} blöt");
             // Luft knuffar allt utom kolosser
@@ -1865,7 +1882,7 @@ mod test {
     fn elden_sprids_med_vinden_och_vatten_stoppar_den() {
         let p = gras(); let ut = vec2(p.x, p.z).normalize();
         let mut driv = [0.0f32; 2];
-        // Samma eld under utandning (vinden blåser ut från Gapet) och inandning (den vänder)
+        // The same fire on exhalation (the wind blows out from the Gap) and inhalation (it turns)
         for (i, tid) in [10.0, 40.0].into_iter().enumerate() {
             for fro in 0..12 {
                 let mut s = Sim::ny(0); s.tid = 6000.0 + tid; s.slump = Slump(fro * 77 + 5);
@@ -1876,7 +1893,7 @@ mod test {
             }
         }
         assert!(driv[0] > 40.0 && driv[1] < -40.0, "elden följer vinden: {driv:?}");
-        // Blött gräs tar inte eld
+        // Wet grass does not catch fire
         let mut s = Sim::ny(0); s.tid = 6010.0; s.element_pa_mark(0, p, El::Vatten, 2, None, 1.0); s.element_pa_mark(0, p, El::Eld, 1, None, 1.0);
         assert!(s.falt.values().all(|f| f.f != Falt::Eld) && s.falt.values().any(|f| f.f == Falt::Anga));
     }
@@ -1898,7 +1915,7 @@ mod test {
         let mut sp = e.sp.take().unwrap();
         let eg = sp.eg();
         let ind = Indata { yaw: 0.0, ..Default::default() };
-        // Rakt under ön, strax under rötterna, över kronan och för långt bort i sidled.
+        // Straight below the island, just under the roots, above the crown and too far to the side.
         for p in [nara - Vec3::Y * 300., nara - Vec3::Y * 3.,
                   nara.with_y(stam.y1 + 6.), trad.pos - Vec3::Z * (stam.r + 2.1)] {
             e.k.pos = p;
@@ -1906,7 +1923,7 @@ mod test {
             assert_eq!(sp.skord, (0, 0), "slag från {p:?}");
             assert!(sim.hande.is_empty() && sim.op.is_empty());
         }
-        // Samma stam kan träffas både högt uppe och nere vid marken.
+        // The same trunk can be hit high up and down by the ground.
         e.k.pos = nara.with_y(stam.y1 - 1.0);
         sim.slagtraff(&mut e, &mut sp, &eg, &ind);
         assert_eq!(sp.skord, (trad.id, 1));

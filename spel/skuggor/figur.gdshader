@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode cull_back;
 #include "ljus.gdshaderinc"
-// All animation räknas här, så att hundratals figurer kan röra sig samtidigt.
+// All animation is computed here, so that hundreds of figures can move at once.
 // CUSTOM0 stores joint coordinates and knee height, or a plant wind profile.
 // CUSTOM1 is colour. UV stores bone and surface type.
 global uniform vec2 vind; global uniform float rorelse;
@@ -9,7 +9,7 @@ global uniform vec3 spelare;
 // Snow or ash lying on trees and roofs, set by skript/atmosphere.gd. Colour and strength.
 global uniform vec4 nedfall;
 global uniform float lampor;         // how far the lamps behind the windows are lit
-// Orörda modellkoordinater håller tygstrukturen stilla mot den rörliga kroppen.
+// Untouched model coordinates keep the weave still against the moving body.
 varying vec3 pensel;
 varying vec2 plats;
 varying float materialtyp;
@@ -17,11 +17,11 @@ varying float bar;                  // 1 placed model, 2 plant, 0 town mesh or l
 varying float ute_i_det;            // 1 for somebody under open sky
 varying vec3 farg; varying float glod; varying float blixt; varying float is_;
 mat2 r2(float a) { float s = sin(a), c = cos(a); return mat2(vec2(c, s), vec2(-s, c)); }
-void vridx(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.yz = m * (p.yz - o.yz) + o.yz; n.yz = m * n.yz; }  // positivt = framåt för det som hänger ner
+void vridx(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.yz = m * (p.yz - o.yz) + o.yz; n.yz = m * n.yz; }  // positive = forward for what hangs down
 void vridy(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.xz = m * (p.xz - o.xz) + o.xz; n.xz = m * n.xz; }
 void vridz(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(a); p.xy = m * (p.xy - o.xy) + o.xy; n.xy = m * n.xy; }
-// 40–51. En lättare ledkedja för de sju arterna i M-01.
-// Hovar och knän har samma vridpunkt även när material byts.
+// 40–51. A lighter chain of joints for the seven species in M-01.
+// Hooves and knees share a pivot even when the material changes.
 // Pose 11 is the grounded Brindlehorn or Bellowram, its saddle and
 // traveller. Both sides of the saddle must travel the same distance.
 float seat_rise(float phase, float amp, float run) {
@@ -135,7 +135,7 @@ void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
 	} else if (ben == 51) {
 		p.xz = led.xz + (p.xz-led.xz)*(1.0+0.065*andas+0.18*varsel);
 	}
-	// Korta steg om benen är korta. Ett varsel förskjuter vikten framåt.
+	// Short steps if the legs are short. A warning shifts the weight forward.
 	float kropp = smoothstep(0.0,0.95,p.y);
 	if (hoof) {
 		p.y += kropp * seat_rise(fas,amp,run);
@@ -144,8 +144,8 @@ void fauna(inout vec3 p, inout vec3 n, int ben, vec3 led, float kna,
 	}
 }
 
-// Servern bestämmer vad Pibble håller. Tomma tassar vilar mot pälsen.
-// Varken nosen eller tassarna flyttar ett föremål i simulationen.
+// The server decides what Pibble is holding. Empty paws rest against the fur.
+// Neither nose nor paws move an object in the simulation.
 void pibble(inout vec3 p, inout vec3 n, int ben, vec3 led,
 		float fas, float amp, float pose, float t) {
 	float steg = sin(fas)*amp;
@@ -187,7 +187,7 @@ void vertex() {
 	int sjal = 0;
 	bool ledad = ben >= 20 && ben < 40;
 	if (ledad) {
-		// Fas är i [0,2π). Behåll flaggornas precision i GL Compatibility.
+		// The phase is in [0,2π). Keep the precision of the flags in GL Compatibility.
 		sjal = int(fas / 8.0);
 		fas -= 8.0 * float(sjal);
 	}
@@ -207,13 +207,13 @@ void vertex() {
 		if (ledad) { ben = ben >= 30 ? ben-30 : ben-20; }
 		bool verktyg = original == 37 || original == 38;
 		if (verktyg) { ben = 0; }
-		// 27–29 är rockens fåll, segel och flaskor. De är inte hovar.
+		// 27–29 are the hem of the coat, sails and bottles. They are not hooves.
 		if (original >= 27 && original <= 29) { ben = 0; }
 		float s1 = sin(fas), lut = 0.0, sank = 0.0, vrid = 0.0;
 		bool arm = ben == 3 || ben == 4, uben = ben == 1 || ben == 2, ovre = arm || ben == 5 || ben == 6;
 		float sida = (ben == 1 || ben == 3) ? -1.0 : 1.0;
 		if (ledad && arm) { sida *= -1.0; }
-		float a = 0.0, k = 0.0, ut = 0.0;   // höft/axel, knä/armbåge, ut åt sidan
+		float a = 0.0, k = 0.0, ut = 0.0;   // hip/shoulder, knee/elbow, out to the side
 		float andas = sin(t * 1.6) * rorelse;
 		if (uben) { float f = fas + (ben == 2 ? PI : 0.0); a = sin(f) * 0.72 * min(amp, 1.25); k = max(0.0, sin(f + 2.3)) * 1.15 * min(amp, 1.3) + 0.05; }
 		if (arm) { float f = fas + (sida < 0.0 ? PI : 0.0); a = sin(f) * 0.62 * min(amp, 1.2) + andas * 0.025; k = 0.22 + 0.6 * min(amp, 1.2); ut = 0.1; }
@@ -232,7 +232,7 @@ void vertex() {
 			sank = in_saddle ? seat_rise(fas,amp,run) : abs(s1) * 0.06 * amp * rorelse;
 			lut = 0.14 * smoothstep(0.6,1.6,amp) + 0.20 * run;
 		}
-		else { if (uben) { a = 1.35; k = 2.1; } if (arm) { a = 0.9; k = 0.2; } lut = 0.3; }   // på knä
+		else { if (uben) { a = 1.35; k = 2.1; } if (arm) { a = 0.9; k = 0.2; } lut = 0.3; }   // on its knees
 		float sv = 0.0; float hv = 0.0;
 		if (hand >= 1 && hand <= 3) {
 			float up = smoothstep(0.0, 0.28, pr), ner = smoothstep(0.28, 0.52, pr), till = smoothstep(0.7, 1.0, pr);
@@ -251,8 +251,8 @@ void vertex() {
 		}
 		else if (hand == 5) { if (arm) { a = 1.35; k = 1.0; ut = -0.3; } sank -= 0.05; }
 		else if (hand == 6) { if (ben == 4) { a = 1.2 + sin(t * 7.0) * 0.12; k = 1.55; ut = -0.25; } }
-		// 11 = redo. 7 = fyller och 8 = använder. Rörelsen börjar först
-		// vid serverbeskedet. Verktyget och högra handen delar ett fäste.
+		// 11 = ready. 7 = filling and 8 = using. The movement starts only
+		// with word from the server. The tool and the right hand share a mount.
 		bool i_hand = ledad && (hand == 7 || hand == 8 || hand == 11);
 		// A stowed grip rides with the body. An active tool keeps its
 		// original launch alignment for the duration of the action.
@@ -263,8 +263,8 @@ void vertex() {
 			float fyll = hand == 7 ? sin(pr*PI) : 0.0;
 			float bruk = hand == 8 ? sin(PI*sqrt(pr)) : 0.0;
 			float vila = hand == 11 ? 1.0 : smoothstep(0.52,0.98,pr);
-			// Avståndet från grepp till spets är 27 cm. Spetsen vid
-			// avfyrning motsvarar karna::verktyg::grepp längs lokal +Z.
+			// The distance from grip to tip is 27 cm. The tip on
+			// firing matches karna::verktyg::grepp along local +Z.
 			vec3 e = vec3(-0.28,1.078,0.02);
 			vec3 g = vec3(-0.319,0.87,0.16);
 			vec3 e1 = vec3(-0.297,1.134,0.161);
@@ -284,8 +284,8 @@ void vertex() {
 				p += (e1-e)*w;
 			}
 		} else if ((hand == 9 || hand == 10) && arm && ledad) {
-			// Två händer runt en sten 52 cm framför kroppen. Bara när
-			// servern bekräftat bäraren och inget annat grepp tagit över.
+			// Two hands around a stone 52 cm in front of the body. Only when
+			// the server has confirmed the bearer and no other grip has taken over.
 			vec3 e = vec3(sida*0.28,1.078,0.02);
 			vec3 g = vec3(sida*0.319,0.87,0.16);
 			vec3 e1 = vec3(sida*0.24,1.08,0.23);
@@ -299,8 +299,8 @@ void vertex() {
 			}
 		} else if (uben || arm) {
 			if (ledad) {
-				// Skilda underarmar och smalben håller hela redskapet i
-				// handen när det passerar armbågens höjd under ett slag.
+				// Separate forearms and shins keep the whole tool in
+				// the hand when it passes the height of the elbow during a blow.
 				if (arm) {
 					k -= 0.45;
 					if (pose > 1.5 && pose < 2.5) { a = 0.08; k = -0.56; ut = 1.36; }
@@ -319,8 +319,8 @@ void vertex() {
 		}
 		if (ben == 5) { vridx(p, n, led, -hv * 0.6 - lut * 0.7 + andas * 0.02 + (pose > 3.5 && pose < 4.5 ? -0.3 : 0.0)); vridy(p, n, led, sin(t * 0.45) * 0.16 * rorelse * (1.0 - min(amp, 1.0)) - sv * 0.6); }
 		if (original == 26) {
-			// Vinden anges i världsplanet. För halsduken tillbaka till
-			// spelarens koordinater före förskjutningen av den lösa änden.
+			// The wind is given in the world plane. For the scarf, go back to
+			// the player's coordinates before shifting the loose end.
 			vec3 bris = vec3(vind.x,0.0,vind.y) * mat3(MODEL_MATRIX);
 			float del = smoothstep(0.04,0.52,length(p-led));
 			p.xz += del * (0.13*bris.xz - vec2(0.0,amp*0.22)) * rorelse;
@@ -336,7 +336,7 @@ void vertex() {
 		if (ben == 11 || ben == 12) { float sidv = ben == 11 ? -1.0 : 1.0; float l = abs(VERTEX.x - led.x); float oppna = pose > 1.5 && pose < 2.5 ? 1.35 : 0.0; vridz(p, n, led, sidv * (oppna + sin(fas * 1.0 - l * 0.25) * (0.12 + 0.3 * min(amp, 1.2)))); }
 		if (ben == 13) { vridy(p, n, led, t * 1.2); }
 		if (ben == 16) {
-			// Bara bakkanten kan fladdra. Framkanten sitter i stagen.
+			// Only the trailing edge can flutter. The leading edge is held by the stays.
 			float fri = smoothstep(0.08,0.51,0.52-0.4*pow(abs(p.x)/1.87,2.0)-p.z);
 			p.y += fri*(0.012+min(0.02,length(vind)*0.004))*sin(6.7*t+p.x*4.8)*rorelse;
 		}
@@ -357,7 +357,7 @@ void vertex() {
 		if (ben == 17) { vridx(p,n,led,-fas); }
 		if (ben == 18) { vridx(p,n,led,kna > 1.5 ? 0.93*(1.0-amp) : kna*1.21*amp); }
 		if (ben == 19) {
-			// Lokal +Z mellan två ändpunkter. Tvärsnittet vrids med linan.
+			// Local +Z between two end points. The cross section turns with the line.
 			float lutning = atan(amp, max(fas,0.0001));
 			p.z *= length(vec2(fas,amp));
 			vridx(p,n,vec3(0.0),lutning);
@@ -440,7 +440,7 @@ void vertex() {
 void fragment() {
 	vec3 f = mix(farg, vec3(0.45, 0.78, 0.95), is_ * 0.72);
 	if (materialtyp > 5.5 && materialtyp < 11.5) {
-		// Ett streck följer vävens tvärtråd. Fasa ut före pixelgränsen.
+		// A line follows the cross thread of the weave. Fade it out before the pixel limit.
 		vec2 q = vec2(pensel.x+pensel.z*0.82,pensel.y);
 		float strimma = (q.y*2.0+q.x*0.32)*95.0;
 		float vikt = 1.0-smoothstep(0.6,2.4,fwidth(strimma));

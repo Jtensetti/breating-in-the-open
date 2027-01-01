@@ -1,5 +1,5 @@
-//! Den enskildes anteckningar och ortens ljus har olika ägare.
-//! Kvittot, den ändrade packningen och fyrens tillstånd går i samma transaktion.
+//! Personal notes and the light of a place have different owners.
+//! The receipt, the changed pack and the state of the beacon go in the same transaction.
 use super::*;
 use karna::uppdrag::{Mal, Svar, arbete, story};
 

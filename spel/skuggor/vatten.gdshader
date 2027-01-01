@@ -3,6 +3,7 @@ render_mode cull_disabled, depth_draw_opaque, shadows_disabled;
 #include "ljus.gdshaderinc"
 global uniform vec2 vind;
 global uniform float rorelse;
+uniform float high_water = 0.0; // metres, from ground::high_water
 uniform vec3 himmel : source_color = vec3(0.55, 0.78, 0.92);
 varying vec3 varld;
 varying vec3 nar;   // the same surface, counted from a nearby mark
@@ -17,6 +18,9 @@ void vertex() {
 	float flowing = step(0.09, COLOR.g) * (1.0 - step(0.96, COLOR.g));
 	float river = flowing * step(0.25, COLOR.g);
 	stream = vec3((COLOR.ba - vec2(0.5)) * 4.0, 1.0) * flowing;
+	// Same fade as ground::lifted. Springs on the sky islands never swell.
+	float swell = varld.y < -2.0 ? 1.0 : clamp(varld.y / 0.8, 0.0, 1.0);
+	VERTEX.y += high_water * swell * smoothstep(0.25, 0.36, COLOR.g) * (1.0 - step(150.0, varld.y));
 	float t = TIME * rorelse;
 	float lift = (sin(nar.x * 0.35 + t * 1.1) + sin(nar.z * 0.27 - t * 0.9));
 	VERTEX.y += lift * mix(0.05, 0.018, COLOR.g) * (1.0 - river) * rorelse;

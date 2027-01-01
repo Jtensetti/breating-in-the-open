@@ -1,5 +1,5 @@
-//! Element kommer ur verktyg, aldrig ur kroppen. Proven går genom samma
-//! knappar och steg som spelaren. Bara utgångsläget ställs in direkt.
+//! Elements come from tools, never from the body. The tests go through the same
+//! keys and steps as the player. Only the starting state is set directly.
 mod ground;
 use crate::sim::{Sim, Sp, Varelse};
 use karna::data::Sort;
@@ -10,7 +10,7 @@ use karna::{DT, Vec3, vec3};
 use std::f32::consts::PI;
 
 const BACK: Vec3 = vec3(115., 330., 307.);
-/// Torrt gräs på samma ö, utom räckhåll för bäcken och varje annan källa.
+/// Dry grass on the same island, out of reach of the brook and every other source.
 const TORRT: Vec3 = vec3(115., 330., 317.);
 const TOM: u8 = 0;
 const BALG: u8 = 1;
@@ -29,7 +29,7 @@ fn hall(s: &mut Sim, knappar: u16, steg: usize) {
     s.v[0].ind.knappar = knappar;
     for _ in 0..steg { s.steg(); }
 }
-/// Ett tryck, ett släpp och en hel sekunds vila.
+/// One press, one release and a full second of rest.
 fn tryck(s: &mut Sim, k: u16) {
     hall(s, k, 1);
     hall(s, 0, (1. / DT).ceil() as usize);
@@ -51,7 +51,7 @@ fn valt(s: &Sim) -> u8 { s.v[0].sp.as_ref().unwrap().kit.valt }
 fn mangd(s: &Sim) -> [u8; 5] { s.v[0].sp.as_ref().unwrap().kit.mangd }
 fn vatten(s: &Sim) -> u8 { mangd(s)[El::Vatten as usize] }
 fn falt(s: &Sim, p: Vec3) -> Option<Falt> { s.med(0, p, |o| o.falt_vid(p.x, p.z)) }
-/// Allt som har lämnat ett verktyg, även det som redan hunnit landa.
+/// Everything that has left a tool, including what has already landed.
 fn kast(s: &Sim) -> Vec<El> {
     s.hande.iter().filter_map(|h| match &h.3 { Hande::Puff { el, .. } => Some(*el), _ => None }).collect()
 }
@@ -131,7 +131,7 @@ fn flaskan_fylls_i_backen_och_tar_slut_pa_riktigt() {
     tryck(&mut s, knapp::FYLL);
     assert_eq!(vatten(&s), full, "en full flaska rymmer inte mer");
 
-    // Ett nytt tryck innan verktyget har vilat kostar ingenting.
+    // A new press before the tool has rested costs nothing.
     hall(&mut s, knapp::BRUKA, 1);
     assert!((0.0..1.0).contains(&s.v[0].sp.as_ref().unwrap().kit.vila));
     assert!(s.v[0].sp.as_ref().unwrap().kit.vila > 0.);
@@ -147,7 +147,7 @@ fn flaskan_fylls_i_backen_och_tar_slut_pa_riktigt() {
     }
     assert_eq!(kast(&s), vec![El::Vatten; full as usize]);
 
-    // Vila återställer varken vatten eller en gratis luftpuff.
+    // Rest gives back neither water nor a free puff of air.
     hall(&mut s, 0, (5. / DT).ceil() as usize);
     for _ in 0..3 { tryck(&mut s, knapp::BRUKA); }
     assert_eq!(valt(&s), FLASKA);
@@ -194,11 +194,11 @@ fn en_utslagen_skvatt_blir_aldrig_mer_vatten() {
     tryck(&mut s, knapp::BRUKA);
     assert_eq!(kast(&s), [El::Vatten]);
     assert_eq!(vatten(&s), 0);
-    // Flaskan är utsträckt. Vid denna vinkel träffas nästa ruta framåt.
+    // The bottle is held out. At this angle the next tile ahead is hit.
     let pol = TORRT + Vec3::Z * 1.15;
     assert_eq!(falt(&s, pol), Some(Falt::Blott), "{:?}", s.falt.keys());
     assert_eq!(s.falt.len(), 1);
-    // Ös upp allt som går att nå. Hällandet får aldrig skapa nytt vatten.
+    // Scoop up everything within reach. Pouring must never make new water.
     for i in 0..9 {
         let innan = vatten(&s);
         sikta(&mut s, i as f32 * PI / 4., 0.);
@@ -215,7 +215,7 @@ fn en_utslagen_skvatt_blir_aldrig_mer_vatten() {
 
 #[test]
 fn grannens_kopia_av_polen_kan_inte_tommas() {
-    // Vardera simuleringen ser samma ruta och samma överenskomna cellägare.
+    // Each simulation sees the same tile and the same agreed owner of the cell.
     let mut tagna = 0;
     for nod in [1, 2] {
         let mut s = varld(TORRT, TOM, [0; 5]);
@@ -337,7 +337,7 @@ fn skopa_vid_kristallens_yta_men_inte_genom_vaggen() {
     use karna::varld::{Hinder, NEDRE, hojd_under};
     use karna::kropp::Omgivning;
     use karna::strid::hamta_material;
-    // Den nordöstra kristallen i The Flour Vault utanför hissens tryckficka.
+    // The north-eastern crystal in The Flour Vault outside the pressure pocket of the lift.
     let a = std::f32::consts::FRAC_PI_3;
     let v = karna::vec2(a.sin(), -a.cos());
     let plats = NEDRE + v * 13.35;

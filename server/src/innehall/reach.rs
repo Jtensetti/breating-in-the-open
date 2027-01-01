@@ -90,6 +90,25 @@ pub(crate) fn named(id: u64) -> Option<&'static Great> {
     (id & !7 == GREAT).then(|| great().get((id & 7) as usize)).flatten()
 }
 
+/// Every fourth hunting pack follows an old one. It bears a shield, takes more
+/// beating and leaves deepglow behind. Who it is can be read from the ID alone.
+pub(crate) fn elder(id: u64, sort: Sort) -> Option<(&'static str, u8)> {
+    if id & (TAG | GREAT) != TAG || id & 7 != 0 || sort.def().lag != karna::data::Lag::Kvav {
+        return None;
+    }
+    let part = |by: u32| (id >> by & 0x3fff) as i32 - 8192;
+    let old = match sort {
+        Sort::Buse => ("Elder Grudgeback", 2),
+        Sort::Blasare => ("Drowned Bellower", 1),
+        Sort::Stralare => ("Rimed Beamer", 0),
+        _ => return None,
+    };
+    (roll(part(17), part(3), 22) < 0.25).then_some(old)
+}
+fn roll(x: i32, z: i32, k: i32) -> f32 {
+    hash(97 * x + 241 * k + 11, 131 * z - 457 * k)
+}
+
 fn grazers(land: [f32; 4], mark: Mark, choice: f32) -> &'static [Sort] {
     use Sort::*;
     let [frost, salt, soot, damp] = land;
@@ -148,7 +167,7 @@ pub(super) fn populate(c: Cell, out: &mut Vec<Bo>) {
         }
     }
     let (x, z) = (i32::from(c.x), i32::from(c.z));
-    let roll = |k: i32| hash(97 * x + 241 * k + 11, 131 * z - 457 * k);
+    let roll = |k: i32| roll(x, z, k);
     let grazing = roll(1) < 0.15;
     let hunting = !grazing && roll(2) < 0.04;
     if lair || !(grazing || hunting) {
@@ -237,6 +256,24 @@ mod tests {
         eprintln!("{} bodies in 3125 cells: {kinds:?}", ids.len());
         assert!(kinds.len() >= 9, "{kinds:?}");
         assert!((200..1600).contains(&ids.len()), "{}", ids.len());
+    }
+
+    #[test]
+    fn some_packs_follow_an_elder() {
+        let (mut packs, mut elders) = (0, HashSet::new());
+        for c in WILDS.into_iter().flat_map(|p| patch(p, 30)) {
+            for b in befolkning(c).iter().filter(|b| b.id & (TAG | GREAT) == TAG && b.sort.def().lag == Lag::Kvav) {
+                packs += usize::from(b.id & 7 == 0);
+                let Some((name, shield)) = elder(b.id, b.sort) else { continue };
+                let e = ny_bo(&Sim::ny(1), b);
+                assert_eq!((e.stat.namn.as_str(), e.sparr), (name, Some(shield)));
+                assert!(e.hp > 2.5 * b.sort.def().hp && e.hp == e.maxhp);
+                elders.insert((b.id, name));
+            }
+        }
+        let names: HashSet<_> = elders.iter().map(|e| e.1).collect();
+        eprintln!("{} of {packs} packs follow an elder: {names:?}", elders.len());
+        assert!(elders.len() * 8 > packs && elders.len() * 2 < packs && names.len() == 3, "{names:?}");
     }
 
     #[test]

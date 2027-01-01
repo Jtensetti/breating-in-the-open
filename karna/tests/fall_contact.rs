@@ -4,7 +4,7 @@ use karna::{
     Vec2,
     instans::Rum,
     kemi::Mark,
-    kropp::Omgivning,
+    kropp::{Omgivning, ground},
     varld::{
         Varld,
         expanse::reach::{SIGHTS, waters},
@@ -51,16 +51,19 @@ fn both_sides_of_the_lip_agree_on_wading_and_bottle_contact() {
                 let Some(raw) = waters::sample(p) else {
                     continue;
                 };
-                let water = visible(p);
-                let pos = vec3(p.x, water, p.y);
+                // The mesh holds the mark. Rain lifts it for both the eye and the foot.
+                let mark = vec3(p.x, visible(p), p.y);
+                let water = ground::lifted(mark.y, ground::high_water(mark, env.tid));
+                let pos = mark.with_y(water);
                 let floor = v.hojd(p.x, p.y, false);
                 assert_eq!(env.vatten(pos), water, "{name} at {p:?}");
                 assert_eq!(
-                    v.mark(p.x, p.y, false) == Mark::Vatten,
+                    env.marktyp(pos.with_y(floor)) == Mark::Vatten,
                     floor < water,
                     "{name} at {p:?}"
                 );
-                assert_eq!(thermal(pos) == Some(Mark::Vatten), raw.hot && floor < water);
+                // The spring is hot, the rain on its margin is not.
+                assert_eq!(thermal(pos) == Some(Mark::Vatten), raw.hot && floor < mark.y);
                 if floor < water { wet += 1 } else { dry += 1 }
             }
         }

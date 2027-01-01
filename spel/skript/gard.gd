@@ -1,6 +1,6 @@
 extends Node3D
-## Fasta former grupperas efter plats och nät, inte efter färg.
-## Förflyttningar av kläpp och stenar kommer uteslutande från servern.
+## Fixed forms are grouped by place and mesh, not by colour.
+## Movements of the clapper and stones come only from the server.
 const BRASS := Color("e4a247")
 const SHADE := Color("733929")
 const STONE := Color("f5e1ba")
@@ -25,8 +25,8 @@ var sken := OmniLight3D.new()
 # In front of each open doorway, for the light that spills onto the path at night.
 var windows := PackedVector3Array()
 
-# Ett veck längs mittnerven ger två olika reflexer när lövet vänder i vinden.
-# Samma sex trianglar används i kronan, på stigen och av lövregnet.
+# A fold along the midrib gives two different reflections when the leaf turns in the wind.
+# The same six triangles are used in the crown, on the path and by the leaf fall.
 func _lov(langd := 1.0, bredd := 1.0) -> ArrayMesh:
 	var yta := SurfaceTool.new()
 	yta.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -129,10 +129,10 @@ var _lund := preload("res://skript/lund.gd").new()
 func trad(nr: int) -> void:
 	_lund.bygg(self,ort,nr)
 
-# De två uppdragna takfallen lämnar plats för ljusinsläpp på vinden.
-# Ett gemensamt nät med välvd pannkant, takfot, undertak och puts.
-# Kanten vid u = 0,28 möter bärväggens radie 2,42 m. Taket planar
-# ut vid u = 0,56 ovanför övre stommen med radie 1,48 m (karna/src/gard.rs).
+# The two raised roof slopes leave room for light in the loft.
+# One shared mesh with a curved tile edge, eaves, soffit and plaster.
+# The edge at u = 0.28 meets the 2.42 m radius of the bearing wall. The roof levels
+# out at u = 0.56 above the upper frame with a radius of 1.48 m (karna/src/gard.rs).
 func _takpunkt(a: float, u: float) -> Vector3:
 	var gavel := 1.44*pow(cos(a),10.0)+0.33*pow(sin(a),8.0)
 	var hojd := 3.37 + gavel*pow(1.0-u,1.8) + u + 1.46*smoothstep(0.13,0.7,u)
@@ -158,8 +158,8 @@ func _tegeltak() -> ArrayMesh:
 		_takfalt(m,fot-Y*0.16,kant-Y*0.16,granne-Y*0.12,inre-Y*0.12,Color("a5653d"))
 		_takfalt(m,inre-Y*0.12,granne-Y*0.12,granne.slide(Y)*0.98+Y*3.1,inre.slide(Y)*0.98+Y*3.1,STONE)
 		for j in 9:
-			# Pannans nedre läpp skuggar raden under. Samma hörn i sidled
-			# ger en tät yta även där taket kröker sig brant över gaveln.
+			# The lower lip of the tile shades the row below. The same corners sideways
+			# give a tight surface even where the roof bends steeply over the gable.
 			var u := 0.106*j
 			var v := 0.106*(j+1)
 			var p := _takpunkt(a,u)
@@ -293,7 +293,7 @@ func hus() -> void:
 				bit("rund",jar,Vector3(0.16,0.28,0.16),BLUE if k==1 else accent)
 				bit("rund",jar+Y*0.16,Vector3(0.11,0.07,0.11),BRASS,Basis.IDENTITY,2)
 			ring(Z*2.56+Y*2.9,0.18,BRASS,Basis(X,PI/2))
-		# En kort sträva vid varje sparre, förankrad mellan fönstren.
+		# A short strut at each rafter, anchored between the windows.
 		var sparre := Basis(Y,a+PI/8.0)
 		var takfot := _takpunkt(a+PI/8.0,0.025)-Y*0.16
 		stav(sparre.z*2.39+Y*2.7,takfot,0.074,SHADE)
@@ -317,10 +317,10 @@ func hus() -> void:
 	for a in [0.425,1.19,4.4,5.75]:
 		_kvarnranka(a,3.17,f(1.16,2.35),IVORY if a>3.0 else accent)
 
-# Svep ett hugget tvärsnitt längs klykan. Samma nät vänds ett halvt
-# varv för den andra sidan. Hinder och klockans axel ligger kvar.
+# Sweep a hewn cross section along the fork. The same mesh is turned half
+# round for the other side. Obstacles and the axle of the bell stay where they are.
 func _klockbage() -> ArrayMesh:
-	# X, höjd och radie. Lägg midjan utanför draglinans ring.
+	# X, height and radius. Put the waist outside the ring of the pull line.
 	var profil := PackedVector3Array([
 		Vector3(2.0,0.12,0.56),Vector3(2.02,0.49,0.48),
 		Vector3(2.075,0.8,0.429),Vector3(2.092,1.08,0.403),
@@ -343,7 +343,7 @@ func _klockbage() -> ArrayMesh:
 		var rad := PackedVector3Array()
 		for j in 20:
 			var a := TAU*j/20.0
-			# Fördjupningen slutar i en spets på båda sidor om foten.
+			# The hollow ends in a point on both sides of the foot.
 			var spar := 0.39*(1.0-smoothstep(1.18,2.22,p.y)) if j%10==5 else 0.0
 			var r := p.z*(1.0-spar+0.013*sin(j*4.18+i*0.79))
 			rad.append(p.slide(Z)+ram*radie(a)*r)
@@ -382,14 +382,14 @@ func _faste() -> void:
 		bit("rund",fot+Y*0.255,Vector3(0.606,0.162,0.606),Color("d4bd9b"))
 		ring(fot+Y*0.34,0.56,Color("a57243"))
 		_klockbeslag(ram*Vector3(1.83,3.78,0),ram*Basis(Z,0.436),0.364)
-		# Träoket vilar i två metallskor. Bandet går över tappen.
+		# The wooden yoke rests in two metal shoes. The band goes over the pin.
 		bit("rund",ram*Vector3(1.14,4.39,0),Vector3(0.171,0.213,0.171),Color("ad6b35"),ram*Basis(Z,PI/2),2)
 		for h in [1.04,1.24]:
 			ring(ram*Vector3(h,4.39,0),0.19,BRASS,ram*Basis(Z,PI/2))
 	stav(Vector3(-1.64,4.39,0),Vector3(1.64,4.39,0),0.131,SHADE)
 	stav(Y*3.23,Y*4.4,0.091,BRASS,"rund",2)
 	ring(Y*4.01,0.22,BRASS,Basis(X,PI/2))
-	# Ihålig klocka. Innerradien vid slagbandet matchar pendelns ytterläge.
+	# A hollow bell. The inner radius at the striking band matches the pendulum at its widest.
 	var lathe := SurfaceTool.new()
 	lathe.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var profil := PackedVector2Array([
@@ -398,7 +398,7 @@ func _faste() -> void:
 		Vector2(0.718,2.64),Vector2(0.78,2.13),Vector2(0.813,2.01),
 		Vector2(0.90,1.81),Vector2(1.02,1.62),Vector2(0.905,1.59),
 		Vector2(0.65,2.12),Vector2(0.54,3.16),Vector2(0.03,3.4)])
-	# Mörkare gjuthud under vulsterna, blanknött brons längs slagbandet.
+	# Darker cast skin under the beads, polished bronze along the striking band.
 	var toner := PackedColorArray([
 		Color("87512a"),Color("c58545"),Color("ce934e"),Color("b87836"),
 		Color("a9612a"),Color("904823"),Color("c68237"),Color("dea350"),
@@ -531,8 +531,8 @@ func _vatten(side: int) -> void:
 	nod.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(nod)
 
-# Fasade kanter med olika stora avslag. Vänd samma häll ett halvt varv
-# för att få den stora fasningen på andra sidan utan ytterligare nät.
+# Bevelled edges with chips of different sizes. Turn the same slab half round
+# to get the large bevel on the other side without another mesh.
 func _gatsten() -> ArrayMesh:
 	var m := SurfaceTool.new()
 	m.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -560,7 +560,7 @@ func _gatsten() -> ArrayMesh:
 	m.index()
 	return m.commit()
 
-# Ett nedfallet solblad med samma mittskåra som löven på träden.
+# A fallen sun leaf with the same middle cleft as the leaves on the trees.
 func _solblad() -> ArrayMesh:
 	var m := SurfaceTool.new()
 	m.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -614,15 +614,15 @@ func _stig(a: Vector3,b: Vector3,bredd: int) -> void:
 	for i in n:
 		var p := a.lerp(b,float(i)/n)+sida*(0.48*sin(i*0.23))
 		if absf(p.z-307.)<1.78: continue
-		# Packad sand syns mellan hällarna. De bärande markhöjderna är oförändrade.
+		# Packed sand shows between the slabs. The bearing ground heights are unchanged.
 		bit("box",p+Y*f(0.006,0.012),Vector3(2.0*halv-0.18,0.042,steg+0.16),Color("bc9874"),bas)
 		var antal := bredd+(i%2)
 		var vanster := -halv+f(-0.103,0.083)
 		for j in antal:
 			var hoger := halv*(2.0*(j+1)/antal-1.0)+f(-0.14,0.14)
 			var mitt := 0.5*(vanster+hoger)
-			# En svagt böjd fog följer raden in i nästa häll. Varje rad
-			# får sin egen riktning, så raka skarvar tar slut vid nästa fog.
+			# A slightly curved joint follows the row into the next slab. Each row
+			# gets its own direction, so straight seams end at the next joint.
 			var vag := i*1.38+mitt*1.72
 			var q := p+sida*mitt+d*(0.071*sin(vag))+Y*f(0.056,0.071)
 			var vrid := bas*Basis(Y,-0.12*cos(vag)+f(-0.038,0.038)+(PI if (i+j)%3==0 else 0.0))
@@ -633,7 +633,7 @@ func _stig(a: Vector3,b: Vector3,bredd: int) -> void:
 			if kant:
 				var rikt := sida*(-1.0 if j==0 else 1.0)
 				_vagren(p+rikt*halv,rikt)
-			# Vinden samlar de flesta bladen vid sidan av gångstråket.
+			# The wind gathers most leaves beside the walking line.
 			if f(0.0,1.0)<(0.51 if kant else 0.19):
 				var hog := q+sida*mitt*0.094+Y*0.006
 				for k in (3 if kant else 1):
@@ -642,8 +642,8 @@ func _stig(a: Vector3,b: Vector3,bredd: int) -> void:
 					bit("solblad",hog+radie(k*2.4)*f(0.,0.19)+Y*0.002*k,Vector3.ONE*r,lov,Basis(Y,f(0.0,TAU)))
 			vanster = hoger
 
-# Flata hällar med nedsliten kant. Ovansidan är plan så att de fyra
-# bärande stenarnas fotfäste stämmer med servern även nära kanten.
+# Flat slabs with worn edges. The top is level so that the footing of the four
+# bearing stones agrees with the server close to the edge too.
 func _hall() -> ArrayMesh:
 	var yta := SurfaceTool.new()
 	yta.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -801,7 +801,7 @@ func _strand() -> void:
 	former["Sight"] = _bridge_sight()
 	bit("Sight",Vector3(110,330.32,307),Vector3.ONE,Color.WHITE,Basis.IDENTITY,2)
 	bygg_del("Brook",48,false)
-	# Tuvor av låga vita blommor och nedfallna solblad på kalkstenen.
+	# Tufts of low white flowers and fallen sun leaves on the limestone.
 	for i in 228:
 		var a := f(0,TAU)
 		var p := Vector3(120,330,300)+radie(a)*sqrt(f(0,1))*31.5
@@ -822,8 +822,8 @@ func _strand() -> void:
 		if absf(p.z-307)>1.65: bit("lov",p,Vector3(0.068,0.014,0.037),BRASS.lerp(TILE,f(0,1)),Basis(Y,f(0,6)))
 	bygg_del("Blommor",68,false)
 
-# L-02. Samma skål vid bäcken och vid hissarna. En profilerad kant i
-# ärgad mässing omger vattenytan. Höjden räknas från skålens fot.
+# L-02. The same bowl by the brook and by the lifts. A moulded edge in
+# green brass surrounds the water. Height counts from the foot of the bowl.
 var skalvatten := ShaderMaterial.new()
 var skalar: Array[MeshInstance3D] = []
 func _vattenskalar() -> void:
@@ -855,7 +855,7 @@ func _vattenskalar() -> void:
 	vatten.size = Vector2(0.62,0.62)
 	vatten.subdivide_width = 32
 	vatten.subdivide_depth = 32
-	# Omforma rutnätet till en skiva med obruten kant.
+	# Reshape the grid to a disc with an unbroken edge.
 	var ar := vatten.get_mesh_arrays()
 	var punkter: PackedVector3Array = ar[Mesh.ARRAY_VERTEX]
 	for i in punkter.size():
@@ -1055,7 +1055,7 @@ func bygg(v: Varldsvy) -> void:
 	blad.initial_velocity_max = 0.52
 	blad.angular_velocity_min = -109
 	blad.angular_velocity_max = 144
-	# Mått i meter direkt i nätet. Billboards ignorerar annars partikelns skala.
+	# Sizes in metres directly in the mesh. Billboards otherwise ignore the scale of the particle.
 	var lov := _lov(0.064,0.038)
 	blad.scale_amount_min = 0.63
 	blad.scale_amount_max = 1.15

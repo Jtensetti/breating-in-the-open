@@ -40,10 +40,10 @@ fn main() {
     let port: u16 = tal("--port", 7777);
     let fil = arg("--fil").unwrap_or("min.varld".into());
     let evigt = Arc::new(AtomicBool::new(false));
-    // När spelet som startade oss försvinner ska vi också göra det
+    // When the game that started us goes away, so should we
     if flagga("--med-foralder") { let s = evigt.clone(); std::thread::spawn(move || { let mut b = [0u8; 1]; loop { match std::io::Read::read(&mut std::io::stdin(), &mut b) { Ok(0) | Err(_) => break, _ => {} } } s.store(true, std::sync::atomic::Ordering::Relaxed); std::thread::sleep(std::time::Duration::from_millis(800)); std::process::exit(0); }); }
     match lage.as_str() {
-        // Allt i en process: din egen värld
+        // Everything in one process: your own world
         "world" | "varld" if tal("--noder", 1) == 1 => {
             let mut h = match hjarta::Hjarta::ny(val(port, fil)) { Ok(h) => h, Err(e) => { eprintln!("Could not start world: {e}"); std::process::exit(2) } };
             let s = evigt.clone();
@@ -57,7 +57,7 @@ fn main() {
             });
             h.kor(evigt, Some(port));
         }
-        // Hjärtat och flera processer på samma maskin. Dör en process startas en ny.
+        // The heart and several processes on one machine. If a process dies, a new one is started.
         "world" | "varld" => {
             let n: usize = tal("--noder", 1);
             let exe = std::env::current_exe().unwrap();

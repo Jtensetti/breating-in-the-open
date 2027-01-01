@@ -1,4 +1,4 @@
-//! Eld, ånga, stänk, frost, gnistor och vind. En enda partikelpöl, ritad i två anrop.
+//! Fire, steam, splashes, frost, sparks and wind. A single pool of particles, drawn in two calls.
 mod river;
 use karna::brus::Slump;
 use karna::kemi::El;
@@ -6,7 +6,7 @@ use karna::{Vec3, vec3};
 
 #[derive(Clone, Copy)]
 pub struct P { pub pos: Vec3, pub fart: Vec3, pub t: f32, pub liv: f32, pub r0: f32, pub r1: f32, pub farg: [f32; 4], pub form: f32, pub lyft: f32, pub broms: f32, pub ljus: bool }
-type Kast = (u32, u32); // alias, serverns steg vid bruk
+type Kast = (u32, u32); // alias, the server's step on use
 #[derive(Clone, Copy)]
 struct Bana {
     id: Kast,
@@ -77,7 +77,7 @@ impl Moln {
     pub fn eld(&mut self, p: Vec3, r: f32) { let q = p + vec3(self.s.mellan(-r, r), 0.1, self.s.mellan(-r, r)); let f = vec3(self.s.mellan(-0.3, 0.3), self.s.mellan(1.4, 2.8), self.s.mellan(-0.3, 0.3)); let l = self.s.mellan(0.45, 0.9); let s = self.s.mellan(0.35, 0.7); let k = [0xffd24a, 0xff8a1e, 0xff5a1a][self.s.n(3)]; self.ny(P { pos: q, fart: f, t: 0.0, liv: l, r0: s, r1: 0.06, farg: c(k, 0.85), form: 1.0, lyft: 1.5, broms: 0.6, ljus: true }); if self.s.f() < 0.18 { let f = f + self.sp(0.8); self.ny(P { pos: q, fart: f, t: 0.0, liv: 1.6, r0: 0.045, r1: 0.02, farg: c(0xffc04a, 1.0), form: 0.0, lyft: 1.8, broms: 0.3, ljus: true }); } if self.s.f() < 0.1 { self.ny(P { pos: q + Vec3::Y, fart: f, t: 0.0, liv: 2.2, r0: 0.4, r1: 1.3, farg: c(0x3a3438, 0.3), form: 2.0, lyft: 0.8, broms: 0.4, ljus: false }); } }
     pub fn anga(&mut self, p: Vec3, r: f32) { let q = p + vec3(self.s.mellan(-r, r), self.s.mellan(0.1, 0.8), self.s.mellan(-r, r)); let f = vec3(self.s.mellan(-0.3, 0.3), self.s.mellan(0.3, 0.9), self.s.mellan(-0.3, 0.3)); self.ny(P { pos: q, fart: f, t: 0.0, liv: 2.0, r0: 0.5, r1: 1.5, farg: c(0xf4fbff, 0.42), form: 2.0, lyft: 0.3, broms: 0.5, ljus: false }); if self.s.f() < 0.12 { self.ny(P { pos: q, fart: f * 1.6, t: 0.0, liv: 1.3, r0: 0.09, r1: 0.03, farg: c(0x9affb0, 1.0), form: 3.0, lyft: 0.5, broms: 0.2, ljus: true }); } }
     pub fn kvav(&mut self, p: Vec3) { let q = p + self.sp(0.9); let f = self.sp(0.25); self.ny(P { pos: q + Vec3::Y * 0.8, fart: f, t: 0.0, liv: 1.8, r0: 0.4, r1: 0.95, farg: c(0x8474a0, 0.15), form: 2.0, lyft: 0.1, broms: 0.5, ljus: false }); }
-    /// Handens verktyg ger en enda bana. Inga lokala kast före serverns besked.
+    /// The tool in the hand gives a single path. No local throws before word from the server.
     pub fn puff(&mut self, id: Kast, pos: Vec3, vel: Vec3, el: El, kraft: f32, kvar: f32) -> bool {
         if kvar <= 0. || self.banor.len() >= self.tak
             || self.banor.iter().any(|b| b.id == id)
@@ -87,8 +87,8 @@ impl Moln {
         self.spar(b);
         true
     }
-    /// Sista spåret hör till serverns träffpunkt. Tidigare partiklar tonar ut
-    /// där de redan ligger. Ett sent startpaket får inte väcka banan igen.
+    /// The last track belongs to the server's point of impact. Earlier particles fade
+    /// where they already lie. A late start packet must not wake the path again.
     pub fn stopp(&mut self, id: Kast, pos: Vec3) {
         if let Some(i) = self.banor.iter().position(|b| b.id == id) {
             let b = self.banor.swap_remove(i);
@@ -108,8 +108,8 @@ impl Moln {
         let r0 = r0 * b.kraft.clamp(0.7,1.35);
         self.ny(P { pos: b.pos, fart: Vec3::ZERO, t: 0., liv, r0, r1, farg: c(elfarg(b.el), a), form, lyft: 0., broms: 0., ljus });
     }
-    /// Samma fart och gravitation som i simuleringen. Sampla per tidsenhet
-    /// så att antalet spår är oberoende av bildskärmens uppdateringstakt.
+    /// The same speed and gravity as in the simulation. Sample per unit of time
+    /// so that the number of tracks does not depend on the refresh rate of the screen.
     fn banor(&mut self, dt: f32) {
         for (_, tid) in &mut self.avslutade { *tid -= dt; }
         while self.avslutade.front().is_some_and(|s| s.1 <= 0.) { self.avslutade.pop_front(); }
@@ -128,7 +128,7 @@ impl Moln {
         }
         self.banor.retain(|b| b.kvar > 0.);
     }
-    /// Stänk vid flaskhalsen, issplitter i skopan, gnistor vid spetsen.
+    /// Splashes at the neck of the bottle, ice chips in the scoop, sparks at the tip.
     pub fn fyll(&mut self, spets: Vec3, e: El) {
         let form = match e { El::Eld => 1., El::Vatten => 4., El::Kold => 3., El::Blixt => 5., El::Luft => return };
         for _ in 0..7 {
@@ -152,7 +152,7 @@ impl Moln {
         }
     }
 
-    pub fn damm(&mut self, p: Vec3, farg: u32) { let f = self.sp(0.7) + Vec3::Y * 0.6; self.ny(P { pos: p, fart: f, t: 0.0, liv: 0.55, r0: 0.12, r1: 0.42, farg: c(farg, 0.4), form: 2.0, lyft: 0.0, broms: 1.5, ljus: false }); }
+    pub fn damm(&mut self, p: Vec3, farg: u32, fly: f32) { let f = (self.sp(0.7) + Vec3::Y * 0.6) * fly; self.ny(P { pos: p, fart: f, t: 0.0, liv: 0.55 * fly, r0: 0.12, r1: 0.42, farg: c(farg, 0.4), form: 2.0, lyft: 0.0, broms: 1.5, ljus: false }); }
     pub fn steg(&mut self, dt: f32, vind: Vec3) { for p in &mut self.p { p.t += dt; p.fart.y += p.lyft * dt; let b = (1.0 - p.broms * dt).max(0.0); p.fart *= b; if p.form == 2.0 || p.form == 1.0 || p.form == 7.0 { p.fart += vind * dt * 1.4; } p.pos += p.fart * dt; } self.p.retain(|p| p.t < p.liv); self.banor(dt); }
 }
 

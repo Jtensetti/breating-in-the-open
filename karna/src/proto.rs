@@ -1,4 +1,4 @@
-//! Allt som sägs mellan klient och server.
+//! Everything said between client and server.
 use crate::data::{Lag, Sak, Sort};
 use crate::kemi::{El, Handelse, Tillstand};
 use crate::kropp::{Indata, Kropp, Lage};
@@ -7,7 +7,7 @@ use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
 // Town walls, roof profiles and steps must agree on both peers.
-pub const VERSION: u16 = 15;
+pub const VERSION: u16 = 16;
 
 /// An optional visual profile. The server keeps armour, names and pledges
 /// separate. Wire tags are stable even if the order in a menu changes.
@@ -38,7 +38,7 @@ impl Silhouette {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum FranKlient {
     Logga { namn: String, nyckel: String, version: u16 },
-    /// Ta med en karaktär från en annan värld. Bara om serverägaren tillåter det.
+    /// Bring a character from another world. Only if the server's owner allows it.
     Importera { namn: String, nyckel: String, data: Vec<u8> },
     Kmd(Kmd),
     /// Optional birthplace for a new character. Append to keep existing packet tags stable.
@@ -57,7 +57,7 @@ pub enum Kmd {
     Chatt { kanal: Kanal, till: String, text: String },
     Blockera(String), Rapportera { namn: String, text: String },
     GruppBjud(String), GruppJa, GruppLamna,
-    /// Gå in i den dungeon eller raid du står vid. `fyll` = låt datorstyrda följeslagare fylla gruppen.
+    /// Enter the dungeon or raid you stand by. `fyll` = let computer-controlled companions fill the group.
     GaIn { fyll: u8 }, GaUt,
     Kalla(u8), SkickaHem,
     KlanGrunda(String), KlanBjud(String), KlanJa, KlanLamna,
@@ -66,7 +66,7 @@ pub enum Kmd {
     Salj { sak: Sak, antal: u32, pris: u32 }, Kop { id: u64, antal: u32 }, SeMarknad,
     Karavan(u8), Duell(String), DuellJa,
     VaknaUpp, Exportera,
-    /// Klienten är redo att byta till den nya servern.
+    /// The client is ready to move to the new server.
     Framme,
     Arbete { nr: u8, svar: crate::uppdrag::Svar },
     /// Accept the current worker's offer. Only the island index comes from the client.
@@ -75,6 +75,8 @@ pub enum Kmd {
     Counter { seed: u32, floor: u8 },
     /// One unit over that bench, at the price the traveller was shown or better.
     Deal { seed: u32, floor: u8, good: Sak, sell: bool, price: u32 },
+    /// Speak to a resident, by their lasting id.
+    Greet(u64),
 }
 
 /// The UI and the ledger both quote one unit of the worker's local material.
@@ -94,7 +96,7 @@ pub fn barter_terms(island: usize) -> Option<(Sak, u16, Sak)> {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub enum TillKlient {
     Valkommen { id: u64, adress: String, token: u64 },
-    /// Byt server utan laddningsskärm: anslut dit och släpp den gamla.
+    /// Change server without a loading screen: connect there and let go of the old one.
     Flytta { adress: String, token: u64 },
     Har { id: u64, tid: f64 },
     Ser(Box<Ser>), Borta(Vec<u32>),
@@ -104,7 +106,7 @@ pub enum TillKlient {
     Jag(Box<JagMer>), Varlden(Box<VarldMer>),
     Instans(Option<u8>),
     Chatt { kanal: Kanal, fran: String, text: String },
-    /// Text ur tabellen i `text.rs`, så att varje spelare får sitt språk.
+    /// Text from the table in `text.rs`, so that each player gets their own language.
     Sag { nyckel: String, arg: Vec<String> },
     Tal { vem: String, nyckel: String },
     Marknad(Vec<Bud>), Byte(Option<BytLage>),
@@ -120,6 +122,8 @@ pub enum TillKlient {
     Coppice { reset: bool, changes: Vec<(u64,bool)> },
     /// Ware, what it costs and what it brings. Zero means none left, or no room.
     Counter { seed: u32, floor: u8, rows: Vec<(Sak, u32, u32)> },
+    /// A resident the traveller met some days ago, and the units traded since.
+    Known { who: u64, days: u32, deals: u32 },
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Bud { pub id: u64, pub sak: u16, pub antal: u32, pub pris: u32, pub saljare: String, pub egen: bool }
@@ -145,28 +149,28 @@ pub struct JagMer { pub namn: String, pub folk: u8, pub valt: bool, pub saker: V
 impl JagMer {
     pub fn antal(&self, s: Sak) -> u32 { self.saker.iter().find(|x| x.0 == s).map_or(0, |x| x.1) }
     pub fn styrka(&self) -> f32 { crate::data::styrka(self.drakt, self.vapen, self.fron) }
-    /// Den som inte valt folk än är inte part i någon strid.
+    /// Someone who has not chosen a people yet takes no side in any fight.
     pub fn part(&self, id: u64, nu: f64) -> Option<crate::strid::Part> { self.valt.then(|| crate::strid::Part { folk: self.folk, grupp: self.gruppid, klan: self.klan, styrka: self.styrka(), markt: self.brott.markt(nu), duell: self.duell, id }) }
 }
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct VarldMer { #[serde(default)] pub fyrar: Vec<u8>, pub klapp: Option<bool>, pub par: [f32; 6], pub vindpelare: [Vindpelare; 5], pub vackta: [bool; 4], pub gap: bool, #[serde(default)] pub released: u16, pub utandning: bool, pub overmakt: Option<u8>, pub cykel: u32, pub baser: Vec<(u32, String, Vec2, Option<Belagring>)>, pub inloggade: u32 }
 
-/// Hela den egna kroppen, skickas i varje läge så att klienten kan rätta sin förutsägelse.
+/// The whole of your own body, sent with every position so that the client can correct its prediction.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct JagLage {
     pub kropp: Kropp, pub hp: f32, pub maxhp: f32, pub kit: crate::verktyg::Faltkit, pub st: Tillstand,
     pub matt: f32, pub ater: f32, pub rider: Option<Sort>, pub tamjer: f32, pub strid: bool, pub tryck: f32, pub fast: u64, pub nere: f32, pub maxork: f32, pub orkfaktor: f32,
 }
 
-// ---- Andra varelsers lägen: 14 byte var ----
+// ---- Positions of other creatures: 14 bytes each ----
 pub mod bitar {
     pub const PARERAR: u16 = 1 << 9;
     pub const ATER: u16 = 1 << 10;
     pub const LAGE: u16 = 6;
     pub const ATTACK: u16 = 11;
     pub const SPARR: u16 = 13;
-    // En spelare eller följare har inga bossknutar. Dela tre bitar med
-    // spärren. Fasens översta bit skiljer verktyg från en riktig spärr.
+    // A player or companion has no boss knots. Share three bits with
+    // the barrier. The top bit of the phase tells a tool from a real barrier.
     pub const VERKTYG: u8 = 128;
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -174,9 +178,9 @@ pub struct Rorelse { pub alias: u32, pub pos: Vec3, pub yaw: f32, pub hp: f32, p
 pub const KVAR_PAKET: usize = 1160;
 impl Rorelse {
     pub fn lage(&self) -> Lage { Lage::fran((self.flaggor >> bitar::LAGE & 7) as u8) }
-    /// Vilken attack som laddas (index) och hur länge det är kvar.
+    /// Which attack is charging (index) and how long is left.
     pub fn attack(&self) -> Option<(usize, f32)> { let a = self.flaggor >> bitar::ATTACK & 3; (a > 0).then(|| (a as usize - 1, (self.fas & !bitar::VERKTYG) as f32 / 30.0)) }
-    /// 0–3 = is, glöd, slagg, gnist. None = ingen sköld uppe.
+    /// 0–3 = ice, ember, slag, spark. None = no shield up.
     pub fn verktyg(&self) -> u8 {
         if self.fas & bitar::VERKTYG != 0 { (self.flaggor >> bitar::SPARR & 7) as u8 } else { 0 }
     }
@@ -218,7 +222,7 @@ pub fn las_lage(p: &[u8]) -> Option<Lagesbild> {
     Some(Lagesbild { tick, tid, ack, jag, andra })
 }
 
-/// Indata skickas med de senaste stegen upprepade, så att ett tappat paket inte märks.
+/// Input is sent with the latest steps repeated, so that a lost packet goes unnoticed.
 pub fn skriv_indata(seq: u32, senaste: &[Indata]) -> Vec<u8> {
     let n = senaste.len().min(12);
     let mut v = Vec::with_capacity(5 + n * 7);
@@ -235,7 +239,7 @@ pub fn kvantisera(i: &Indata) -> [u8; 7] {
 pub fn avkvantisera(c: &[u8]) -> Indata {
     Indata { dir: vec2(c[0] as i8 as f32, c[1] as i8 as f32) / 100.0, yaw: u16::from_le_bytes([c[2], c[3]]) as f32 / 65536.0 * std::f32::consts::TAU, pitch: c[4] as i8 as f32 / 80.0, knappar: u16::from_le_bytes([c[5], c[6]]) }.tvatta()
 }
-/// (sekvensnummer för sista steget, stegen i ordning)
+/// (sequence number of the last step, the steps in order)
 pub fn las_indata(p: &[u8]) -> Option<(u32, Vec<Indata>)> {
     let seq = u32::from_le_bytes(p.get(..4)?.try_into().ok()?);
     let n = *p.get(4)? as usize;
@@ -278,7 +282,7 @@ mod test {
         assert!(l.andra.iter().zip(&r).all(|(a, b)| a.alias == b.alias && a.pos.distance(b.pos) < 0.06 && (a.yaw - b.yaw).abs() < 0.03));
         assert_eq!((l.andra[0].lage(), l.andra[0].attack(), l.andra[0].sparr()), (Lage::Klattra, Some((0, 0.3)), Some(1)));
     }
-    /// Inget i protokollet tar slut när många spelar: nummer rymmer miljarder.
+    /// Nothing in the protocol runs out when many play: numbers hold billions.
     #[test]
     fn protokollet_har_inget_tak_for_antalet_spelare() {
         for id in [1u64, 70_000, 5_000_000_000, 1 << 61] {

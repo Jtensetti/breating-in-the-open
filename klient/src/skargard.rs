@@ -3,6 +3,7 @@
 mod cliffs;
 mod far;
 mod highlands;
+mod keel;
 mod springs;
 use crate::modeller::{SEGMENT, radial};
 use crate::terrang::{Order, RUTA, markfarg};
@@ -71,6 +72,7 @@ fn mesh(i: usize, far: bool) -> (Himmelo, usize) {
     } else {
         3 * SEGMENT * (2 * base_rings(OAR[i].3, far) - 1)
     };
+    keel::append(&mut island, i, far);
     // Appended walkways and bank props use their own colour.
     island.ground.resize(island.p.len(), Mark::Tra);
     if !far {
@@ -200,7 +202,7 @@ impl Varldsvy {
         // The turf and the cliff share one static mesh, material and bound.
         let mut m = MeshInstance3D::new_alloc();
         m.set_mesh(&rita::terrain(
-            &o.p, Some(&o.n), &o.f, Some(&o.ix), o.trail.as_deref(), Some(&o.ground),
+            &o.p, Some(&o.n), &o.f, Some(&o.ix), o.trail.as_deref(), Some(&o.ground), None,
         ));
         m.set_material_override(self.mark_mat.as_ref().unwrap());
         m.set_layer_mask(1 | (1 << 17));

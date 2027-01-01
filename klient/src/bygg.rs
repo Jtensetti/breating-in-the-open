@@ -1,8 +1,8 @@
-//! Bygger trianglar. Allt i spelet är format här i kod, så inget är hämtat någon annanstans ifrån.
+//! Builds triangles. Everything in the game is shaped here in code, so nothing is taken from elsewhere.
 use karna::brus::hash;
 use karna::{Vec3, vec3};
 
-/// Vad ytan är. Skuggaren färgar tyg efter folk och hud efter person.
+/// What the surface is. The shader colours cloth by people and skin by person.
 pub const RAK: f32 = 0.0;
 pub const TYG: f32 = 1.0;
 pub const HUD: f32 = 2.0;
@@ -41,7 +41,7 @@ impl B {
     pub fn ny() -> Self { Self::default() }
     pub fn f(&mut self, h: u32) -> &mut Self { self.farg = rgb(h); self.mask = RAK; self }
     pub fn mask(&mut self, m: f32) -> &mut Self { self.mask = m; self }
-    /// Välj ben: vilket led allt efterföljande hänger i.
+    /// Choose a bone: the joint that everything after this hangs from.
     pub fn ben(&mut self, b: i32, led: Vec3, kna: f32) -> &mut Self { self.ben = b as f32; self.led = [led.x, led.y, led.z, kna]; self }
     /// Marks what `f` draws facing the sky as open to snow and ash.
     pub fn under_sky(&mut self, f: impl FnOnce(&mut B)) -> &mut Self {
@@ -53,12 +53,12 @@ impl B {
     pub fn kropp(&mut self) -> &mut Self { self.ben(0, Vec3::ZERO, -99.0) }
     pub fn med(&mut self, m: M4, f: impl FnOnce(&mut B)) -> &mut Self { let g = self.m; self.m = g.mul(&m); f(self); self.m = g; self }
     pub fn vid(&mut self, o: Vec3, f: impl FnOnce(&mut B)) -> &mut Self { self.med(M4::flytt(o), f) }
-    /// En triangel. Godot ritar framsidan medurs.
+    /// One triangle. Godot draws the front clockwise.
     pub fn tri(&mut self, a: Vec3, b: Vec3, c: Vec3) {
         let (a, b, c) = (self.m.p(a), self.m.p(b), self.m.p(c));
         let n = (b - a).cross(c - a).normalize_or_zero();
         if n == Vec3::ZERO { return; }
-        // Små tonskillnader mellan ytorna ger handmålad känsla
+        // Small differences in tone between faces give a hand-painted feel
         let t = 1.0 + (hash((a.x * 91.0 + b.y * 57.0) as i32, (c.z * 73.0 + a.y * 31.0) as i32) - 0.5) * 2.0 * self.ton;
         for p in [a, c, b] {
             self.nat.p.push(p); self.nat.n.push(n);
@@ -67,7 +67,7 @@ impl B {
         }
     }
     pub fn fyr(&mut self, a: Vec3, b: Vec3, c: Vec3, d: Vec3) { self.tri(a, b, c); self.tri(a, c, d); }
-    /// Låda som kan smalna av uppåt. `m` är mitten av botten.
+    /// A box that can narrow upwards. `m` is the middle of the bottom.
     pub fn tapp(&mut self, m: Vec3, b: (f32, f32), t: (f32, f32), h: f32) -> &mut Self {
         let q = |s: (f32, f32), y: f32, i: usize| m + vec3(s.0 * [-1.0, 1.0, 1.0, -1.0][i], y, s.1 * [1.0, 1.0, -1.0, -1.0][i]);
         for i in 0..4 { let j = (i + 1) % 4; self.fyr(q(b, 0.0, i), q(b, 0.0, j), q(t, h, j), q(t, h, i)); }
@@ -76,9 +76,9 @@ impl B {
         self
     }
     pub fn lada(&mut self, m: Vec3, hx: f32, hy: f32, hz: f32) -> &mut Self { self.tapp(m - Vec3::Y * hy, (hx, hz), (hx, hz), hy * 2.0) }
-    /// Kon eller stympad kon längs y, från botten m.
+    /// A cone or cut cone along y, from the bottom m.
     pub fn kon(&mut self, m: Vec3, r0: f32, r1: f32, h: f32, n: usize) -> &mut Self { self.ror(m, m + Vec3::Y * h, r0, r1, n) }
-    /// Avsmalnande rör mellan två punkter.
+    /// A tapering tube between two points.
     pub fn ror(&mut self, a: Vec3, b: Vec3, r0: f32, r1: f32, n: usize) -> &mut Self {
         let d = (b - a).normalize_or(Vec3::Y);
         let u = if d.y.abs() > 0.9 { vec3(1.0, 0.0, 0.0).cross(d).normalize() } else { Vec3::Y.cross(d).normalize() };
@@ -90,7 +90,7 @@ impl B {
         }
         self
     }
-    /// Kantigt klot. `skrov` gör det ojämnt som sten eller lövverk.
+    /// An angular ball. `skrov` makes it uneven like stone or leaves.
     pub fn klot(&mut self, m: Vec3, r: Vec3, del: u32, skrov: f32) -> &mut Self {
         let t = 1.618034f32;
         let h: [Vec3; 12] = [vec3(-1.0, t, 0.0), vec3(1.0, t, 0.0), vec3(-1.0, -t, 0.0), vec3(1.0, -t, 0.0), vec3(0.0, -1.0, t), vec3(0.0, 1.0, t), vec3(0.0, -1.0, -t), vec3(0.0, 1.0, -t), vec3(t, 0.0, -1.0), vec3(t, 0.0, 1.0), vec3(-t, 0.0, -1.0), vec3(-t, 0.0, 1.0)].map(|p| p.normalize());
@@ -105,7 +105,7 @@ impl B {
         for y in Y { dela(self, h[y[0]], h[y[1]], h[y[2]], del, &f); }
         self
     }
-    /// Platt ring eller hjul runt z-axeln.
+    /// A flat ring or wheel around the z axis.
     pub fn hjul(&mut self, m: Vec3, r: f32, tj: f32, bredd: f32, n: usize) -> &mut Self {
         for i in 0..n {
             let vinkel = |k: usize| (k % n) as f32 * std::f32::consts::TAU / n as f32;
@@ -115,7 +115,7 @@ impl B {
             self.fyr(q(a, r - tj, bredd), q(b, r - tj, bredd), q(b, r, bredd), q(a, r, bredd)); self.fyr(q(b, r - tj, -bredd), q(a, r - tj, -bredd), q(a, r, -bredd), q(b, r, -bredd)); }
         self
     }
-    /// Tunn duk som syns från båda håll.
+    /// Thin cloth that shows from both sides.
     pub fn duk(&mut self, a: Vec3, b: Vec3, c: Vec3, d: Vec3) -> &mut Self { self.fyr(a, b, c, d); self.fyr(d, c, b, a); self }
 }
 

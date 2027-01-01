@@ -1,8 +1,8 @@
-//! Bokföringen. Den enda platsen där någon kan få eller förlora något.
+//! The ledger. The only place where anyone can gain or lose anything.
 //!
-//! Dubbel bokföring: varje rad har en motrad, så summan av alla konton är alltid noll för varje sak.
-//! Konto 0 är världen. Den får gå minus, ingen annan. Varje händelse har ett nummer och bokförs en gång,
-//! även om samma meddelande kommer flera gånger efter en krasch.
+//! Double entry: every row has a counter row, so the sum of all accounts is always zero for each item.
+//! Account 0 is the world. It may go below zero, nobody else. Each event has a number and is booked once,
+//! even if the same message arrives several times after a crash.
 use karna::data::Sak;
 use rusqlite::{Connection, params};
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -28,7 +28,7 @@ impl Bok {
     pub fn har(&self, konto: i64, s: Sak) -> i64 { self.saldo.get(&konto).and_then(|m| m.get(&s.0)).copied().unwrap_or(0) }
     pub fn saker(&self, konto: i64) -> Vec<(Sak, u32)> { self.saldo.get(&konto).map(|m| m.iter().filter(|x| *x.1 > 0).map(|x| (Sak(*x.0), *x.1 as u32)).collect()).unwrap_or_default() }
     fn borja(&mut self) { if !self.i_tx { self.db.execute_batch("BEGIN").unwrap(); self.i_tx = true; } }
-    /// Skriv allt sedan sist till disken. Inget svar får lämna hjärtat före detta.
+    /// Write everything since last time to disk. No answer may leave the heart before this.
     pub fn klar(&mut self) { if self.i_tx { self.db.execute_batch("COMMIT").unwrap(); self.i_tx = false; if self.nyss.len() > 200_000 { self.nyss.clear(); } } }
     pub fn gjord(&self, op: u64) -> bool { self.nyss.contains(&op) || self.db.prepare_cached("SELECT 1 FROM op WHERE id=?").unwrap().exists([op as i64]).unwrap() }
     /// A worker taking over an unfinished meal can repeat the request.
@@ -47,7 +47,7 @@ impl Bok {
         self.db.prepare_cached("SELECT 1 FROM op WHERE id=? AND orsak=?").unwrap()
             .exists(params![op as i64, receipt]).unwrap()
     }
-    /// Bokför allt eller inget. Falskt om den redan är gjord, inte går jämnt ut eller om någon inte har råd.
+    /// Book all or nothing. False if it is already done, does not balance or someone cannot afford it.
     pub fn flytta(&mut self, op: u64, orsak: &str, rader: &[(i64, Sak, i64)]) -> bool {
         if self.gjord(op) { return false; }
         let mut netto: BTreeMap<(i64, u16), i64> = BTreeMap::new(); let mut summa: BTreeMap<u16, i64> = BTreeMap::new();

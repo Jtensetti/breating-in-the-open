@@ -1,5 +1,5 @@
-//! Lågupplöst höjdunderlag för en ort och dess närmaste grannar.
-//! Själva spelklienten använder ännu sitt äldre detaljnät för startlandet.
+//! Low-resolution height map for a place and its nearest neighbours.
+//! The game client itself still uses its older detail net for the starting land.
 use crate::adress::{Adress, OMRADE_MM, Omrade};
 use crate::kust::Kust;
 use std::collections::BTreeMap;
@@ -30,13 +30,13 @@ impl Horisont {
         self.blad.len()
     }
 
-    /// Samtliga blad innehåller sina egna öst- och sydkanter. Prov från
-    /// intilliggande blad ska kunna jämföras även i skilda processer.
-    /// Vid representationsgränsen lämnas föregående fönster orört.
+    /// Every sheet holds its own eastern and southern edges. Samples from
+    /// adjoining sheets must be comparable even in separate processes.
+    /// At the limit of representation the previous window is left untouched.
     pub fn flytta(&mut self, till: Adress) -> Option<usize> {
         let mitt: Omrade = till.ruta();
         mitt.granne(-1, -1)?;
-        mitt.granne(2, 2)?; // sista bladets sydöstra hörn
+        mitt.granne(2, 2)?; // the south-east corner of the last sheet
         let mut behov = [mitt; 9];
         for (i, plats) in behov.iter_mut().enumerate() {
             *plats = mitt.granne(i as i64 % 3 - 1, i as i64 / 3 - 1)?;

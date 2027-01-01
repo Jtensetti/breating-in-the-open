@@ -1,5 +1,5 @@
-//! Landskapet. Allt räknas fram ur koordinaten, i bitar om 32 x 32 meter, först när någon är nära.
-//! Klient, server och robotar får därför samma värld utan att en enda höjd skickas.
+//! The landscape. Everything is worked out from the coordinate, in pieces of 32 x 32 metres, only when someone is near.
+//! Client, server and robots therefore share the same world without a single height being sent.
 use crate::brus::*;
 use crate::kemi::{El, Mark};
 use glam::{Vec2, Vec3, vec2, vec3};
@@ -51,6 +51,7 @@ pub fn home_haul(p: Vec2) -> bool {
 pub use underfold::{DeepSite, deep_sites, deep_yard, orchard_path, RegionalLift, regional_lifts, cell_west_resident, cell_west_herd, cell_west_firebox};
 pub mod roadside;
 pub mod rescue;
+pub mod ferry;
 pub mod foundry;
 pub mod school;
 pub use ytter::{Ort, STIG as INLAND_TRAIL, YTTRE, bygd, jordbygd};
@@ -72,28 +73,29 @@ pub const REGION: [Region; 4] = [
 ];
 /// Hembyarna.
 pub fn by(i: usize) -> Vec2 { REGION[i].mitt * 0.6 }
-/// Ingången till varje folks dungeon.
+/// The entrance to each people's dungeon.
 pub fn dungeon(i: usize) -> Vec2 { let m = REGION[i].mitt.normalize(); m * 760.0 + m.perp() * 300.0 }
-/// Den neutrala staden. Lä: skydd för vinden.
+/// The neutral city. Shelter: protection from the wind.
 pub const LA: Vec2 = Vec2::new(400.0, 400.0);
-/// Vindpelarna på slätten, som folken strider om.
+/// The Windspires on the plain, which the peoples contend for.
 pub fn vindpelare(i: usize) -> Vec2 { let a = i as f32 * std::f32::consts::TAU / 5.0 + 0.45; vec2(a.cos(), a.sin()) * 270.0 }
 pub const VINDPELARE: usize = 5;
 pub const BY_FRED: f32 = 190.0;
 
 pub(crate) mod skargard;
 pub mod sky_houses;
+pub use skargard::keel;
 pub use skargard::springs::{Spring, island_spring, spring_clear, spring_water};
 pub use skargard::{OAR, REDERIER, FLYGLEDER, vindbrunn, bryggbrunn, o_normal, strandradie};
 pub use sky_houses::{o_marktyp, o_relief};
 
-/// Klippans köl. Samma skala och frö för kollision och bild.
+/// The keel of the cliff. The same scale and seed for collision and picture.
 pub fn klippdjup(r: f32, i: usize) -> f32 {
     (r * (0.74 + 0.53 * crate::brus::hash(i as i32, 427))).max(8.)
 }
 
-/// Bergprofil från gräskanten till kölen. Djup och bredd som andelar.
-/// Samma linjära segment används för rörelse, sikt och klippnät.
+/// The rock profile from the grass edge to the keel. Depth and width as shares.
+/// The same straight segments are used for movement, sight and the cliff mesh.
 pub const KLIPPA: [(f32, f32); 6] = [
     (0., 1.), (0.25, 0.977), (0.49, 0.83), (0.64, 0.61), (0.83, 0.31), (1., 0.06),
 ];
@@ -154,8 +156,8 @@ fn every_cliff_narrows_below_its_original_shore() {
 
 pub const START: Vec3 = Vec3::new(112.0, 330.5, 318.0);
 
-/// En hiss för varje nivåskillnad. Bara den som står vid en verklig
-/// station kan byta lager. Målet beräknas ur samma terräng som golvet.
+/// A lift for each difference in level. Only someone who stands at a real
+/// station can change layer. The goal is computed from the same terrain as the floor.
 pub const NEDRE: Vec2 = Vec2::new(12., 562.);
 pub const OVRE: Vec2 = Vec2::new(-12., 562.);
 pub const FICKA_R: f32 = 12.;
@@ -170,7 +172,7 @@ pub fn hissar() -> [(Vec3, Vec3, &'static str); 2] {
 }
 
 pub fn hiss(p: Vec3) -> Option<(&'static str, Vec3)> {
-    // Retur från Old Survey, även när världen nyss stängt Gapet.
+    // The way back from Old Survey, even when the world has just closed the Gap.
     if ar_under(p.y) && p.distance(vec3(0., hojd_under(0., 0.), 0.)) < 3. {
         return Some(("g_old_survey", vec3(40., hojd(40., 0.), 0.)));
     }
@@ -189,16 +191,16 @@ pub fn tryckficka(p: Vec3) -> bool {
         || passages::near_freight(vec2(p.x, p.z)) || passages::sheltered(p))
 }
 
-/// Förseglade hjärtan i The Underfold (P-01). Ljus ändrar sikten,
-/// aldrig själva trycket. Ett byte av band ger ingen läkande effekt.
+/// Sealed hearts in The Underfold (P-01). Light changes the view,
+/// never the pressure itself. Changing band gives no healing.
 pub fn maxliv(rum: u32, p: Vec3, grund: f32) -> f32 {
     if rum != 0 || !ar_under(p.y) || tryckficka(p) { return grund; }
     let antal = if p.y > UNDER - 12. { 1. } else if p.y > UNDER - 40. { 2. } else { 3. };
     (grund - 20. * antal).max(40.).min(grund)
 }
 
-/// Golv som kan bära ett fält på himlaöarna. Under en ö finns
-/// fortfarande den verkliga marken med egen kemi.
+/// Floors that can carry a field on the sky islands. Under an island
+/// the real ground is still there with its own chemistry.
 pub fn o_hojd(p: Vec3) -> Option<f32> {
     if p.x.abs().max(p.z.abs()) > LOCAL_HALF { return expanse::sky::support(p).map(|s|s.0); }
     skargard::fot(p).map(|(i,q)| OAR[i].2 + o_relief(i,q))
@@ -217,7 +219,7 @@ pub fn fixed_island_objects() -> Vec<Obj> {
         .collect()
 }
 
-/// Vägnätet, som par av punkter.
+/// The road network, as pairs of points.
 // Keep one slot per historic road when seeding supplies and picking destinations.
 pub fn road_links() -> Vec<(Vec2, Vec2)> {
     let ring: Vec<Vec2> = (0..8).map(|i| { let a = i as f32 * std::f32::consts::TAU / 8.0; vec2(a.cos(), a.sin()) * 150.0 }).collect();
@@ -249,13 +251,13 @@ pub enum Objekt { Lov, Gran, Sten, Dod, Svamptrad, Palm, Hydda, Pelare, Vindpela
 #[derive(Clone, Copy, Debug)]
 pub struct Obj { pub sort: Objekt, pub pos: Vec3, pub s: f32, pub rot: f32, pub id: u32 }
 
-/// Något fast man kan stå på, gå in i eller klättra på.
+/// Something solid to stand on, walk into or climb.
 #[derive(Clone, Copy, Debug)]
 pub struct Hinder { pub x: f32, pub z: f32, pub r: f32, pub hx: f32, pub hz: f32, pub rot: f32, pub y0: f32, pub y1: f32, pub klattra: bool, pub fart: Vec3, pub id: u32, pub surface: Mark }
 impl Hinder {
     pub fn cyl(x: f32, z: f32, r: f32, y0: f32, y1: f32) -> Self { Hinder { x, z, r, hx: 0.0, hz: 0.0, rot: 0.0, y0, y1, klattra: true, fart: Vec3::ZERO, id: 0, surface: Mark::Tra } }
     pub fn lada(x: f32, z: f32, hx: f32, hz: f32, rot: f32, y0: f32, y1: f32) -> Self { Hinder { x, z, r: 0.0, hx, hz, rot, y0, y1, klattra: true, fart: Vec3::ZERO, id: 0, surface: Mark::Tra } }
-    /// Avstånd utanför kanten (negativt = innanför) och riktning ut.
+    /// Distance outside the edge (negative = inside) and the direction out.
     pub fn avst(&self, x: f32, z: f32) -> (f32, Vec2) {
         let d = vec2(x - self.x, z - self.z);
         if self.r > 0.0 { let l = d.length(); return (l - self.r, if l > 0.001 { d / l } else { Vec2::X }); }
@@ -293,7 +295,7 @@ impl Obj {
             _ => None,
         }
     }
-    /// Träd och sten går att skörda.
+    /// Trees and stones can be harvested.
     pub fn ger(&self) -> Option<crate::data::Sak> {
         use crate::data::Sak;
         if let Some(sak) = skargard::fynd(self) { return Some(sak); }
@@ -317,9 +319,9 @@ fn surface(x: f32, z: f32, shaped: bool) -> f32 {
     let mut h = 9.0 + (fbm(x * 0.006 + 40.0, z * 0.006 + 7.0, 4) - 0.5) * 44.0 + (brus(x * 0.05, z * 0.05) - 0.5) * 1.8;
     h = h.max(2.2 + (h - 2.2) * 0.15);
     let vag = VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(1e9, f32::min));
-    let fri = rf(vag, 7.0, 40.0); // 0 på vägen, 1 ute i terrängen
+    let fri = rf(vag, 7.0, 40.0); // 0 on the road, 1 out in the terrain
     {
-        // Rimfjäll: pelaren på toppen, vägen går rakt upp
+        // Skeld: the pillar on the summit, the road goes straight up
         let d = p.distance(REGION[2].mitt);
         if d < 430.0 {
             let m = rf(d, 400.0, 30.0);
@@ -330,7 +332,7 @@ fn surface(x: f32, z: f32, shaped: bool) -> f32 {
         }
     }
     {
-        // Tusensjön med holmar och en bruten vall ut till pelaren
+        // The Merrowen lake with holms and a broken causeway out to the pillar
         let d = p.distance(REGION[1].mitt);
         if d < 420.0 {
             let djup = -8.0 + 7.0 * mjuk(0.55, 0.75, fbm(x * 0.014 + 9.0, z * 0.014, 3)) + 5.0 * mjuk(0.72, 0.8, fbm(x * 0.02, z * 0.02 + 30.0, 2));
@@ -342,18 +344,18 @@ fn surface(x: f32, z: f32, shaped: bool) -> f32 {
         }
     }
     {
-        // Askheden: kraterring med lavakärl
+        // Kharoven: a crater ring with lava vessels
         let d = p.distance(REGION[0].mitt);
         if d < 420.0 {
             h = lerp(h, 7.0, rf(d, 230.0, 170.0));
             h += (-(d - 200.0) * (d - 200.0) / 1100.0).exp() * (46.0 + 18.0 * brus(x * 0.02, z * 0.02)) * fri;
-            h = lerp(h, h.max(6.3), rf(d, 400.0, 345.0)); // lava finns bara i kärlen nedan
+            h = lerp(h, h.max(6.3), rf(d, 400.0, 345.0)); // lava exists only in the vessels below
             let lava = mjuk(0.62, 0.66, fbm(x * 0.021 + 70.0, z * 0.021, 3)) * rf(d, 340.0, 280.0) * rf(vag, 12.0, 24.0) * rf(d, 34.0, 50.0);
             h -= lava * 3.0;
         }
     }
     {
-        // Dånslätten: taffelberg i två våningar
+        // Tavara: a table mountain in two storeys
         let d = p.distance(REGION[3].mitt);
         if d < 430.0 {
             let w = rf(d, 400.0, 330.0) * rf(d, 40.0, 70.0) * fri;
@@ -375,7 +377,7 @@ fn surface(x: f32, z: f32, shaped: bool) -> f32 {
     if r0 <= HEM_R - 90. { return kust; }
     lerp(kust, ytter::hojd(p, r0), mjuk(HEM_R - 90., HEM_R, r0))
 }
-/// Underlandet är ytan upp och ner: det högsta berget är den djupaste ravinen.
+/// The Underfold is the surface upside down: the highest mountain is the deepest ravine.
 fn under_base(x: f32, z: f32) -> f32 {
     // A new shoreline above must not lower an old cavern underneath it.
     let p=vec2(x,z);
@@ -391,14 +393,14 @@ pub fn hojd_under(x: f32, z: f32) -> f32 {
 }
 thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
 
-/// Avstånd till närmaste väg.
+/// Distance to the nearest road.
 pub fn vag_avst(p: Vec2) -> f32 {
     if p.abs().max_element() > LOCAL_HALF { return expanse::prospect::trail_distance(p).min(expanse::landings::distance(p)); }
     if p.length_squared() >= (HEM_R - 90.).powi(2) { return ytter::vag(p); }
     VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(ytter::stig(p).min(wards::home_lane(p)).min(vaults::trail_distance(p)), f32::min))
 }
 pub fn region_vid(p: Vec2) -> Option<usize> { (0..4).find(|&i| p.distance(REGION[i].mitt) < 400.0) }
-/// Hur starkt varje region präglar platsen, 0–1.
+/// How strongly each region marks the place, 0–1.
 pub fn pragel(p: Vec2) -> [f32; 4] {
     if p.abs().max_element() > LOCAL_HALF { return [0.;4]; }
     if p.length_squared() > HEM_R*HEM_R { return ytter::pragel(p); }
@@ -500,7 +502,7 @@ impl Varld {
             cut_revision: Cell::new(0),
         }
     }
-    /// Glöm bitar långt bort. Klienten behåller bara det som är nära.
+    /// Forget pieces far away. The client keeps only what is near.
     pub fn glom(&self, mitt: Vec3, radie: f32) {
         let u = ar_under(mitt.y);
         self.bitar.borrow_mut().retain(|k, _| k.0 == u && ((k.1 as f32 + 0.5) * BIT - mitt.x).hypot((k.2 as f32 + 0.5) * BIT - mitt.z) < radie);
@@ -692,7 +694,7 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     if lund > 0.56 { (t < 0.85).then_some(Objekt::Lov) } else { (t < 0.07).then_some(Objekt::Lov) }
 }
 
-/// Allt som står på bestämda platser: byar, pelare, portar, källor till element.
+/// Everything that stands in a set place: villages, pillars, gates, sources of elements.
 fn platsobjekt() -> Vec<(bool, Obj)> {
     let mut v = vec![];
     let mut yta = |sort: Objekt, p: Vec2, s: f32, rot: f32| v.push((false, Obj { sort, pos: vec3(p.x, hojd(p.x, p.y), p.y), s, rot, id: 0 }));
@@ -709,7 +711,7 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
         let d = dungeon(i);
         yta(Objekt::Port, d, 1.2, (-d.y).atan2(-d.x));
         for (p, a) in ring(d, 6, 10.0, 0.5) { yta(Objekt::Obelisk, p, 0.6, a); }
-        // Allt som behövs finns nära, men aldrig precis framför näsan
+        // All you need is near, but never right in front of your nose
         for (p, _) in ring(d, 2, 15.0, 1.0) { yta(Objekt::Lager, p, 0.7, 0.0); }
     }
     for (n, (p, a)) in ring(LA, 12, 40.0, 0.13).enumerate() { yta([Objekt::Hydda, Objekt::Hydda, Objekt::Smedja, Objekt::Stall][n % 4], p, 1.25, -a); }
@@ -718,7 +720,7 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
     for i in 0..VINDPELARE { let p = vindpelare(i); yta(Objekt::Vindpelare, p, 1.0, 0.0); for (q, a) in ring(p, 5, 12.0, 0.2) { yta(Objekt::Mur, q, 0.7, a + 1.57); } }
     for (p, _) in ring(Vec2::ZERO, 8, 62.0, 0.39) { yta(Objekt::Andhal, p, 1.2, 0.0); }
     for (p, a) in ring(Vec2::ZERO, 16, GAP_R + 5.0, 0.0) { yta(Objekt::Obelisk, p, 1.0, a); }
-    // Åskväxter, lägereldar och kristaller utspridda längs vägarna så att alla element går att hitta
+    // Storm plants, campfires and crystals spread along the roads so that every element can be found
     for (k, (a, b)) in road_links().into_iter().enumerate() {
         let n = (a.distance(b) / 95.0) as i32;
         for i in 1..=n { let t = i as f32 / (n + 1) as f32; let (site, tangent) = foundry::on_road(a,b,t); let side = tangent.normalize().perp() * 9.0 * if i % 2 == 0 { 1.0 } else { -1.0 }; yta([Objekt::Lager, Objekt::Askvaxt, Objekt::Ring][(k + i as usize) % 3], site + side, 1.0, 0.0); }
@@ -728,12 +730,12 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
         if i == 0 { v.push((false, Obj { sort: Objekt::Lager, pos: vec3(x + 6.0, y, z - 4.0), s: 1.0, rot: 0.0, id: 0 })); v.push((false, Obj { sort: Objekt::Lov, pos: vec3(x - 14.0, y - 0.1, z + 10.0), s: 1.8, rot: 0.0, id: 0 })); }
         else { v.push((false, Obj { sort: if i % 2 == 0 { Objekt::Lov } else { Objekt::Obelisk }, pos: vec3(x + r * 0.5, y - 0.1, z + r * 0.35), s: 1.0, rot: 0.0, id: 0 })); }
     }
-    // Underlandet: glödlökar från Gapet mot djupet under Rimfjäll
+    // The Underfold: glow bulbs from the Gap towards the deep under Skeld
     let mal = REGION[2].mitt;
     for i in 0..26 { let t = i as f32 / 25.0; let p = mal * t * 0.95 + vec2((i as f32 * 1.9).sin() * 9.0, 0.0); v.push((true, Obj { sort: if i % 3 == 1 { Objekt::Lager } else { Objekt::Glodlok }, pos: vec3(p.x, hojd_under(p.x, p.y), p.y), s: 1.0, rot: 0.0, id: 0 })); }
     let p = mal - mal.normalize() * 30.0;
     v.push((true, Obj { sort: Objekt::Port, pos: vec3(p.x, hojd_under(p.x, p.y), p.y), s: 2.2, rot: 1.57, id: 0 }));
-    // Nya ankare sist. Äldre fällda träd och andra objekt behåller sina id:n.
+    // New anchors last. Older felled trees and other objects keep their ids.
     v.push((true, Obj { sort: Objekt::Port, pos: vec3(0., hojd_under(0., 0.), 0.), s: 1.1, rot: 1.57, id: 0 }));
     for (a, b, _) in hissar() {
         for p in [a, b] {
@@ -751,8 +753,8 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
         let q = NEDRE + vec2(vinkel.cos(), vinkel.sin()) * FICKA_R;
         v.push((true, Obj { sort: Objekt::Ring, pos: vec3(q.x, hojd_under(q.x, q.y), q.y), s: 0.46, rot: vinkel, id: 0 }));
     }
-    // Provschaktet öppnar till ett avgränsat rum. Den norra slussen
-    // följer Gapet och lämnar alltid själva hissen fri.
+    // The trial shaft opens into an enclosed room. The northern lock
+    // follows the Gap and always leaves the lift itself clear.
     for i in 0..12 {
         let a = i as f32 * std::f32::consts::TAU / 12.;
         let d = vec2(a.sin(), -a.cos());
@@ -770,7 +772,7 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
     for (sort, x, z, s) in [(Objekt::Lov, 12., 570., 1.35), (Objekt::Lager, 1., 564., 0.75), (Objekt::Andhal, 6., 553., 1.0)] {
         v.push((false, Obj { sort, pos: vec3(x, OAR[11].2, z), s, rot: 0., id: 0 }));
     }
-    // Lägg till sist så att befintliga sparvärldar behåller objektens id:n.
+    // Add last so that existing saved worlds keep the ids of their objects.
     for (i, &(x, z, y, r)) in OAR[12..19].iter().enumerate() {
         let mut satt = |sort, dx, dz, s| {
             let q = vec2(r*dx,r*dz);
@@ -790,26 +792,26 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
     v
 }
 
-// ---- Världens andning och allt som rör sig enligt klockan ----
+// ---- The world's breathing and everything that moves by the clock ----
 pub const ANDETAG: f64 = 60.0;
-/// -1 = full inandning, 0 = håller andan, 1 = full utandning.
+/// -1 = full inhalation, 0 = holding its breath, 1 = full exhalation.
 pub fn andning(t: f64) -> f32 {
     let f = (t.rem_euclid(ANDETAG)) as f32;
     if f < 26.0 { mjuk(0.0, 4.0, f) * mjuk(26.0, 22.0, f) } else if f < 30.0 { 0.0 } else if f < 56.0 { -mjuk(30.0, 34.0, f) * mjuk(56.0, 52.0, f) } else { 0.0 }
 }
-/// Under vindstilla når nästa tryckvåg först vattnet i skålarna (L-02).
-/// Tecknet anger nästa vindriktning. Samma klocka även efter återanslutning.
+/// In still air the next pressure wave first reaches the water in the bowls (L-02).
+/// The sign gives the next wind direction. The same clock after reconnecting too.
 pub fn vindvarsel(t: f64) -> f32 {
     if andning(t) == 0.0 { andning(t + 4.0) } else { 0.0 }
 }
-/// Vindens riktning och styrka: ut från Gapet vid utandning, in mot det vid inandning.
+/// Direction and strength of the wind: out from the Gap on exhalation, in towards it on inhalation.
 pub fn vind(p: Vec3, t: f64) -> Vec2 { vec2(p.x, p.z).normalize_or(Vec2::X) * andning(t) }
 
-/// Vandrande berg och himmelsrockor. Läget är en ren funktion av tiden, så de kostar ingen nätverkstrafik.
+/// Walking mountains and sky rays. Their place is a pure function of time, so they cost no network traffic.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Vandrare { Berg, Rocka }
 pub fn vandrare(t: f64) -> [(Vandrare, Vec3, f32, f32); 8] {
-    // Räkna varven i f64: världstiden är sekunder sedan 1970, och f32 hade tappat all precision
+    // Count the laps in f64: world time is seconds since 1970, and f32 would have lost all precision
     let varv = |k: f64| (t * k).rem_euclid(std::f64::consts::TAU) as f32;
     std::array::from_fn(|i| {
         if i < 3 {
@@ -826,6 +828,7 @@ pub fn vandrare(t: f64) -> [(Vandrare, Vec3, f32, f32); 8] {
 }
 pub fn vandrar_hinder(p: Vec3, t: f64, ut: &mut Vec<Hinder>) {
     if ar_under(p.y) { return; }
+    ferry::obstacles(p, t, ut);
     let (a, b) = (vandrare(t), vandrare(t + 0.05));
     for i in 0..a.len() {
         let (sort, q, r, rot) = a[i];
@@ -833,12 +836,14 @@ pub fn vandrar_hinder(p: Vec3, t: f64, ut: &mut Vec<Hinder>) {
         let fart = (b[i].1 - q) / 0.05;
         ut.push(Hinder { fart, surface: if sort == Vandrare::Berg {Mark::Sten} else {Mark::Tra}, id: 0xF000_0000 + i as u32, ..Hinder::cyl(q.x, q.z, r, q.y - if sort == Vandrare::Berg { 5.0 } else { 1.0 }, q.y) });
         if sort == Vandrare::Berg {
-            // Rankor längs sidan att klättra i
+            // Vines along the side to climb
             for k in 0..4 { let v = rot + k as f32 * 1.57; let (x, z) = (q.x + v.cos() * (r + 0.4), q.z + v.sin() * (r + 0.4)); ut.push(Hinder { fart, id: 0xF000_0100 + (i * 4 + k) as u32, ..Hinder::cyl(x, z, 0.9, q.y - 22.0, q.y) }); }
         }
     }
 }
 
+#[cfg(test)]
+mod places_test;
 #[cfg(test)]
 mod test {
     use super::*;
@@ -865,7 +870,7 @@ mod test {
         let v = Varld::ny();
         assert_eq!(hojd(123.4, -567.8), hojd(123.4, -567.8));
         for i in 0..4 { assert!((v.hojd(by(i).x, by(i).y, false) - 10.0).abs() < 1.0); assert!(region_vid(REGION[i].mitt) == Some(i)); }
-        // Vägarna får inte vara för branta att gå på (Tusensjöns brutna vall undantagen)
+        // The roads must not be too steep to walk (except the broken causeway in the Merrowen lake)
         for (n, (a, b)) in vagar().into_iter().enumerate() {
             let steg = (a.distance(b) / 4.0) as i32;
             for i in 0..steg { let p = a.lerp(b, i as f32 / steg as f32); let ny = v.normal(p.x, p.y, false).y; assert!(ny > 0.6 || region_vid(p) == Some(1), "väg {n} brant vid {p}: {ny}"); }

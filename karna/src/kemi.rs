@@ -1,8 +1,8 @@
-//! Världens kemi.
+//! The chemistry of the world.
 //!
-//! Ingenting i spelet har en egen "vad händer om"-kod. Allt (mark, spelare, monster, dörrar, murar,
-//! knutar) har ett `Material` och ett `Tillstand`, och `paverka` är den enda platsen där
-//! element möter materia. Ny sak i världen = ny rad data, inte ny kod.
+//! Nothing in the game has "what happens if" code of its own. Everything (ground, players, monsters, doors, walls,
+//! knots) has a `Material` and a `Tillstand`, and `paverka` is the only place where
+//! element meets matter. A new thing in the world = a new row of data, not new code.
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -13,24 +13,24 @@ impl El {
     pub fn fran(n: u8) -> El { El::ALLA[(n as usize).min(4)] }
 }
 
-/// Fasta egenskaper. Ändras aldrig under spelet.
+/// Fixed properties. Never change during play.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Material {
-    /// Hur länge det kan brinna, sekunder. 0 = brinner inte.
+    /// How long it can burn, in seconds. 0 = does not burn.
     pub bransle: f32,
-    /// Leder blixt även torrt (metall).
+    /// Conducts lightning even when dry (metal).
     pub leder: bool,
-    /// Är gjort av is: eld förstör det i stället för att tända det.
+    /// Is made of ice: fire destroys it instead of lighting it.
     pub is: bool,
-    /// Glöder av sig självt. Går bara sönder av nedkylning + slag, eller en ramm.
+    /// Glows by itself. Breaks only from cooling and a blow, or a ram.
     pub glodande: bool,
-    /// Brinner för evigt tills något släcker det.
+    /// Burns for ever until something puts it out.
     pub evig_eld: bool,
-    /// Väntar på en laddning.
+    /// Waits for a charge.
     pub laddbar: bool,
-    /// Kan bli blött och frysa fast.
+    /// Can get wet and freeze fast.
     pub vater: bool,
-    /// Vikt. Avgör knuffar. Över `KOLOSS` fryser den aldrig fast.
+    /// Weight. Decides pushes. Above `KOLOSS` it never freezes fast.
     pub massa: f32,
 }
 pub const KOLOSS: f32 = 50.0;
@@ -48,7 +48,7 @@ pub const SLAGG: Material = Material { glodande: true, vater: false, massa: 1000
 pub const GLODKNUT: Material = Material { evig_eld: true, vater: false, massa: 1000.0, ..BAS };
 pub const GNISTKNUT: Material = Material { laddbar: true, vater: false, massa: 1000.0, ..BAS };
 
-/// Det som ändras. Alla värden är sekunder kvar.
+/// What changes. All values are seconds left.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Tillstand {
     pub brand: f32,
@@ -56,9 +56,9 @@ pub struct Tillstand {
     pub frusen: f32,
     pub kyla: f32,
     pub stel: f32,
-    /// Spröd: nedkylt glödande material som kan krossas.
+    /// Brittle: cooled glowing material that can be shattered.
     pub skor: f32,
-    /// Skydd mot att frysas igen direkt.
+    /// Protection against being frozen again at once.
     pub tinad: f32,
 }
 pub mod flagga {
@@ -74,7 +74,7 @@ impl Tillstand {
         let f = |v: f32, b: u16| if v > 0.0 { b } else { 0 };
         f(self.brand, 1) | f(self.blot, 2) | f(self.frusen, 4) | f(self.kyla, 8) | f(self.stel, 16) | f(self.skor, 32)
     }
-    /// Låt tiden gå. Returnerar brandskada.
+    /// Let time pass. Returns burn damage.
     pub fn ticka(&mut self, dt: f32) -> f32 {
         let skada = BRANDSKADA * self.brand.min(dt).max(0.0);
         for v in [&mut self.brand, &mut self.blot, &mut self.kyla, &mut self.stel, &mut self.skor, &mut self.tinad] { *v = (*v - dt).max(0.0); }
@@ -93,7 +93,7 @@ pub struct Utfall { pub skada: f32, pub vad: Handelse, pub bruten: bool }
 const fn ut(skada: f32, vad: Handelse) -> Utfall { Utfall { skada, vad, bruten: false } }
 const BROTT: Utfall = Utfall { skada: 0.0, vad: Handelse::Bruten, bruten: true };
 
-/// Den enda regeln för element mot materia. `person` = styrd av en människa.
+/// The only rule for element against matter. `person` = steered by a human.
 pub fn paverka(m: &Material, t: &mut Tillstand, el: El, person: bool) -> Utfall {
     use Handelse::*;
     match el {
@@ -145,7 +145,7 @@ pub fn paverka(m: &Material, t: &mut Tillstand, el: El, person: bool) -> Utfall 
     }
 }
 
-/// Ett slag eller en ramm. `tyngd` 1 = vanligt slag, 2 = tungt, 10 = ramm av något stort.
+/// A blow or a ram. `tyngd` 1 = ordinary blow, 2 = heavy, 10 = ram by something large.
 pub fn slag(m: &Material, t: &mut Tillstand, bas: f32, tyngd: f32) -> Utfall {
     if m.is { return if tyngd >= 2.0 { BROTT } else { ut(0.0, Handelse::Inget) }; }
     if m.glodande { return if tyngd >= 10.0 || t.skor > 0.0 { BROTT } else { ut(0.0, Handelse::Inget) }; }
@@ -154,7 +154,7 @@ pub fn slag(m: &Material, t: &mut Tillstand, bas: f32, tyngd: f32) -> Utfall {
     ut(bas, Handelse::Inget)
 }
 
-/// Hur långt blixten hoppar mellan blöta eller ledande mål.
+/// How far lightning jumps between wet or conducting targets.
 pub const KEDJA: f32 = 9.0;
 
 // Ground types are part of the shared terrain mesh. Append new codes only.
@@ -177,7 +177,52 @@ pub struct GroundChemistry {
     pub burn: f32,
 }
 
+/// What the bed is made of, for a boot, a shower and a fire alike.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct GroundPhysics {
+    /// Tonnes in a loose cubic metre. Light beds fly further off a heel.
+    pub density: f32,
+    /// 0 holds every drop on top, 1 lets a light rain straight through.
+    pub drain: f32,
+    /// Heat through the bed in W/mK. Steam settles soonest on a cold slab.
+    pub conductivity: f32,
+    /// The dry load it bears, in kPa, before a foot sinks.
+    pub strength: f32,
+}
+
 impl Mark {
+    pub fn physics(self) -> GroundPhysics {
+        use Mark::*;
+        let (density, drain, conductivity, strength) = match self {
+            Sten => (2.6, 0.4, 2.8, 5000.),
+            Sand => (1.6, 1., 1.0, 40.),
+            Lera => (1.8, 0., 1.3, 35.3),
+            Jord => (1.3, 0., 0.9, 600.),
+            Grus => (1.9, 1., 0.7, 109.),
+            Torv => (0.4, 0., 0.4, 26.1),
+            Gras | Ljung => (1.2, 0.4, 0.6, 600.),
+            Tra => (0.6, 0.4, 0.2, 5000.),
+            Moss => (0.3, 0.4, 0.4, 600.),
+            Mineral => (4.2, 0.4, 4.0, 5000.),
+            Sno => (0.3, 0., 0.2, 600.),
+            Aska => (0.7, 1., 0.3, 600.),
+            Vatten => (1.0, 0., 0.6, 0.),
+            Lava => (2.7, 0., 1.5, 600.),
+        };
+        GroundPhysics { density, drain, conductivity, strength }
+    }
+
+    /// The share of free pace a boot loses in the dry bed. Nothing above 600 kPa gives.
+    pub fn sink(self) -> f32 {
+        let bears = self.physics().strength;
+        if bears <= 0. { 0. } else { (6. / bears - 0.01).max(0.) }
+    }
+
+    /// Seconds a puff of steam stays over the bed.
+    pub fn steam(self) -> f32 {
+        (7. * (0.6 / self.physics().conductivity).sqrt()).clamp(5., 9.)
+    }
+
     pub fn chemistry(self) -> GroundChemistry {
         use Mark::*;
         let (wet, frost, burn) = match self {
@@ -220,7 +265,7 @@ impl Mark {
 pub fn paverka_mark(m: Mark, nu: Option<Falt>, el: El) -> Option<Option<(Falt, f32)>> {
     use Falt::*;
     match (el, nu) {
-        (El::Eld, Some(Blott)) => Some(Some((Anga, 7.0))),
+        (El::Eld, Some(Blott)) => Some(Some((Anga, m.steam()))),
         (El::Eld, Some(Is)) => Some(if m == Mark::Vatten { None } else { Some((Blott, m.chemistry().wet.min(12.))) }),
         (El::Eld, Some(Kol | Eld | Anga | Kvav)) => None,
         (El::Eld, None) if m.brinner() => Some(Some((Eld, m.chemistry().burn))),
@@ -234,22 +279,22 @@ pub fn paverka_mark(m: Mark, nu: Option<Falt>, el: El) -> Option<Option<(Falt, f
         _ => None,
     }
 }
-/// Ånga kräver kondens innan den kan tappas på flaska.
+/// Steam needs condensation before it can be bottled.
 pub fn falt_material(f: Falt) -> Option<El> {
     match f { Falt::Eld => Some(El::Eld), Falt::Blott => Some(El::Vatten), Falt::Is => Some(El::Kold), _ => None }
 }
-/// Vad ett fält gör med den som står i det.
+/// What a field does to whoever stands in it.
 pub fn falt_verkan(f: Falt) -> Option<El> {
     match f { Falt::Eld => Some(El::Eld), Falt::Blott => Some(El::Vatten), _ => None }
 }
-pub const ANGA_LAKER: f32 = 5.0; // hp per sekund, till alla som står i den
+pub const ANGA_LAKER: f32 = 5.0; // hp per second, to everyone standing in it
 
 #[cfg(test)]
 mod test {
     use super::*;
     fn t() -> Tillstand { Tillstand::default() }
 
-    /// Varje kemiregel i SPELET.md, för spelare, folk, djur och fiender.
+    /// Every rule of chemistry in SPELET.md, for players, folk, animals and enemies.
     #[test]
     fn samma_regler_for_alla() {
         for (namn, m, person) in [("spelare", KOTT, true), ("folk", KOTT, false), ("djur", KOTT, false), ("fiende", KOTT, false), ("rustad", RUSTAD, false)] {
@@ -288,7 +333,7 @@ mod test {
         assert_eq!(paverka(&JATTE, &mut s, El::Kold, false).vad, Handelse::Trog);
         assert_eq!(s.frusen, 0.0);
     }
-    /// Varje spärr går att lösa på minst två sätt.
+    /// Every barrier can be solved in at least two ways.
     #[test]
     fn varje_sparr_har_minst_tva_losningar() {
         for (namn, m) in [("is", IS), ("glöd", GLODKNUT), ("slagg", SLAGG), ("gnist", GNISTKNUT)] {

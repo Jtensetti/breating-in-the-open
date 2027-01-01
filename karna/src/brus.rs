@@ -1,4 +1,4 @@
-//! Deterministiskt brus. Hela världen räknas fram ur detta, så inget landskap lagras eller skickas.
+//! Deterministic noise. The whole world is worked out from it, so no landscape is stored or sent.
 pub fn hash(x: i32, y: i32) -> f32 {
     let mut h = (x.wrapping_mul(374761393)).wrapping_add(y.wrapping_mul(668265263)) as u32;
     h = (h ^ (h >> 13)).wrapping_mul(1274126177);
@@ -24,12 +24,12 @@ pub fn fbm(mut x: f32, mut y: f32, oktaver: u32) -> f32 {
     s / n
 }
 pub fn lerp(a: f32, b: f32, t: f32) -> f32 { a + (b - a) * t }
-/// Mjukt steg från 0 vid a till 1 vid b (a får vara större än b).
+/// Smooth step from 0 at a to 1 at b (a may be larger than b).
 pub fn mjuk(a: f32, b: f32, v: f32) -> f32 {
     let t = ((v - a) / (b - a)).clamp(0.0, 1.0);
     t * t * (3.0 - 2.0 * t)
 }
-/// Liten slumpkälla för servern. Inte kryptografisk.
+/// A small random source for the server. Not cryptographic.
 #[derive(Clone, Debug)]
 pub struct Slump(pub u64);
 impl Slump {

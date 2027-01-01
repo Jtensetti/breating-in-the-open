@@ -8,6 +8,17 @@
 
 Introduce a stable encounter ID, version, group size, type, reward source and optional link to a pillar or the finale. Keep separate records of encounters completed per player and cycle rewards already granted. Run the migration on a copy. Read old bits 0–8 exactly once. Never convert a completion into a new reward. Test old template 8, new five-player dungeon 9, the 15→16 transition and the final raid in every menu, after reconnecting and in an offline world. Replaying an encounter must never wake the wrong pillar.
 
+**Built on 1 January 2027.** Templates 0–3 end with a leader in the last chamber, marked `W` in the same maps. [LEADERS](../karna/src/instans.rs) holds the name, the body and the shield. Each body keeps the behaviour it has elsewhere, so the four fights differ. The shield is one of the four knots from the doors of the halls and returns eleven seconds after it breaks.
+
+| Template | Leader | Body | Shield and its answer |
+|---|---|---|---|
+| 0 | Marn, Keeper of the Pour | Grudgeback, charges and swings | Molten. Cool it, then strike |
+| 1 | The Watching Lintel | Beamer, stands still and sights along the floor | Frozen. Carry fire from the hall before |
+| 2 | Velket the Listener | Shade Warden, hunts by sound and calls the others | Silent. Carry a spark from the thunder plant |
+| 3 | Old Moth-Eater | Bellower, spits water at the lights | Burning. Water or snow |
+
+Marn's vat, Velket's net and the chase after the brightest light below are still plans.
+
 ## D-01 · Players, place and responsibility
 
 Plan for five players and 20–40 minutes per dungeon. A raid should take 8–16 players 45–90 minutes with time to regroup between sections. These times are hypotheses for playtesting. A solo player can bring companions. They use the same tools, take the same paths and lose their grip on the same stone as the group. The player points out a place and issues a simple order such as *Hold*, *Follow*, *Catch* or *Release*. If a stone is too heavy, the companion must be able to show why without teleporting.

@@ -1,19 +1,21 @@
 shader_type spatial;
 render_mode cull_disabled, skip_vertex_transform;
 #include "ljus.gdshaderinc"
-// Nätet byggs i huvud.gd, _grasmesh():
-//   UV.y   höjd längs strået, 0 vid roten och 1 i toppen
-//   UV.x   0 till 1 tvärs över strået. 2 är blommans mitt och 3 kronbladens kant
-//   NORMAL stråets sidled. Ljuset använder i stället en normal rakt upp
+// The mesh is built in huvud.gd, _grasmesh():
+//   UV.y   height along the blade, 0 at the root and 1 at the top
+//   UV.x   0 to 1 across the blade. 2 is the middle of the flower and 3 the edge of the petals
+//   NORMAL the blade's sideways direction. The light uses a normal straight up instead
 global uniform vec2 vind; global uniform vec3 spelare; global uniform float rorelse;
 varying float hojd; varying float sida; varying float gront;
 varying vec3 farg;
 
-// Ängens fält. Samma formler finns i mark.gdshader, så att stråets rot möter markens färg.
+// The fields of the meadow. The same formulas are in mark.gdshader, so that the root of the blade meets the colour of the ground.
 float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float brus(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
 float gronska(vec3 c) { return smoothstep(-0.05, 0.0, c.g - c.r) * smoothstep(0.14, 0.24, c.g - c.b); }
+global uniform float season; // +1 in the wet half of the year, -1 in the dry
 vec3 angsfarg(float f) {
+	f -= 0.1 * season;
 	vec3 c = mix(vec3(0.33, 0.44, 0.16), vec3(0.50, 0.58, 0.20), smoothstep(0.22, 0.46, f));
 	return mix(c, vec3(0.70, 0.64, 0.25), smoothstep(0.50, 0.76, f));
 }
@@ -34,33 +36,33 @@ void vertex() {
 	float torr = smoothstep(0.40, 0.72, f);
 	gront = gronska(COLOR.rgb);
 
-	// Tuvor i olika höjd: låga i vissa stråk, yviga i andra
+	// Tufts of different height: low in some bands, bushy in others
 	vec3 lokal = VERTEX;
 	lokal.y *= mix(0.62, 1.12, smoothstep(0.25, 0.72, liten)) * (0.88 + 0.24 * slump);
 	lokal.xz *= mix(1.25, 0.85, slump);
 	float ax = 0.0;
 	if (krona) {
-		// Tuvor utan blomma fäller ihop kronan till en punkt
+		// Tufts without a flower fold the head to a point
 		if (!blommar) { lokal = vec3(0.0); }
 	} else {
 		float at = sign(UV.x - 0.5);
-		// Några långa strån bär en fjäderlik vippa, oftare där ängen är torr
+		// A few long blades carry a feathery plume, more often where the meadow is dry
 		if (!blommar && gront > 0.5 && slump > mix(0.86, 0.52, torr)) { ax = smoothstep(0.6, 0.78, hojd); }
 		float bredd = ax * 0.016 * (1.0 - step(0.99, hojd));
-		// Lite bredare på håll, annars flimrar de tunna stråna
+		// A little wider from afar, or the thin blades flicker
 		bredd += 0.012 * smoothstep(12.0, 55.0, avst) * (1.0 - hojd * 0.5);
 		lokal += NORMAL * (at * bredd);
 	}
 
 	vec3 v = (MODEL_MATRIX * vec4(lokal, 1.0)).xyz;
-	// Sjunker ner mjukt långt bort i stället för att försvinna
+	// Sinks down softly far away instead of disappearing
 	v.y -= (nara ? smoothstep(34.0, 56.0, avst) : smoothstep(65.0, 110.0, avst)) * 1.25;
 	float vag = sin(TIME * 1.7 - dot(jord, normalize(vind + vec2(0.001))) * 0.32) * 0.5 + 0.6 + sin(TIME * 4.3 + jord.x * 1.3 + jord.y) * 0.16;
 	v.xz += vind * vag * 0.13 * hojd * hojd * rorelse;
 	vec3 d = v - spelare; float n = 1.0 - smoothstep(0.2, 1.1, length(d.xz)); n *= 1.0 - smoothstep(0.5, 2.0, abs(d.y));
 	v.xz += normalize(d.xz + vec2(0.001)) * n * 0.5 * hojd; v.y -= n * 0.35 * hojd;
 
-	// Färgen räknas per hörn. Ljung och mossa behåller sin egen ton.
+	// The colour is computed per corner. Heather and moss keep their own tone.
 	if (krona) {
 		if (blom < 0.4) { farg = slump > 0.5 ? vec3(1.0, 0.76, 0.22) : vec3(0.94, 0.40, 0.24); }
 		else if (blom < 0.6) { farg = vec3(1.0, 0.96, 0.87); }
@@ -82,13 +84,13 @@ void fragment() {
 	if (sida > 1.5) {
 		f = mix(vec3(0.95, 0.66, 0.16), f, smoothstep(2.22, 2.34, sida));
 	} else {
-		// Gyllene kant på stråets ena sida, som ett penseldrag
+		// A golden edge on one side of the blade, like a brush stroke
 		f = mix(f, vec3(0.93, 0.78, 0.40), smoothstep(0.62, 0.88, sida) * hojd * gront * 0.55);
 	}
 	ALBEDO = lin(f); ROUGHNESS = 1.0; SPECULAR = 0.0;
 }
 void light() {
-	// Topparna släpper igenom ljus när man ser mot solen
+	// The tips let light through when you look towards the sun
 	float mot = clamp(dot(-VIEW, LIGHT), 0.0, 1.0);
 	DIFFUSE_LIGHT += ((0.76 + 0.7 * mot * mot * mot * hojd) * ATTENUATION) * LIGHT_COLOR / PI;
 	if (LIGHT_IS_DIRECTIONAL) { DIFFUSE_LIGHT += (1.0 - ATTENUATION) * mix(markstuds, himmelsken, 0.45 + 0.5 * hojd); }

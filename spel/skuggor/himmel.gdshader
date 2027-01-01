@@ -16,8 +16,8 @@ float h2(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33
 float brus(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1, 0)), f.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), f.x), f.y); }
 vec3 pigment(vec3 c) { return pow(c, vec3(2.2)); }
 
-// Höga sönderskurna fjäll bortom spelområdets horisont.
-// Profilen använder hela riktningen så att norr och söder ser olika ut.
+// High, jagged mountains beyond the horizon of the playing area.
+// The profile uses the whole direction so that north and south look different.
 float fjall(vec2 v) {
 	vec2 p = v*3.4 + vec2(0.7,1.3);
 	float toppar = max(0.,1.0-abs(v.x+0.006)*6.8) * smoothstep(0.2,0.6,-v.y);

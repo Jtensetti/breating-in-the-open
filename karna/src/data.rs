@@ -1,9 +1,9 @@
-//! Allt innehåll som data. En ny varelse, sak eller sten är en rad här, inte ny kod.
+//! All content as data. A new creature, item or stone is a row here, not new code.
 #![allow(non_upper_case_globals)]
 use crate::kemi::*;
 use serde::{Deserialize, Serialize};
 
-/// Vilken sida någon står på.
+/// Which side someone is on.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Lag { Folk(u8), Kvav, Vild, Ting }
 
@@ -33,24 +33,24 @@ const ALLA: [Sort; Sort::ANTAL] = {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Hjarna {
-    /// Står still.
+    /// Stands still.
     Ingen,
-    /// Jagar och slåss.
+    /// Chases and fights.
     Jagar,
-    /// Håller avstånd och skjuter.
+    /// Keeps its distance and shoots.
     Skjuter,
-    /// Betar, flyr från eld och strid.
+    /// Grazes, flees from fire and fighting.
     Skygg,
-    /// Går sin runda och larmar om någon syns.
+    /// Walks its round and raises the alarm if it sees someone.
     Smygvakt,
-    /// Vandrar sakta och bryr sig bara om den som slår först.
+    /// Wanders slowly and minds only the one who strikes first.
     Trog,
-    /// Samma hjärna som robotspelarna (`hjarna.rs`).
+    /// The same brain as the robot players (`hjarna.rs`).
     Medspelare,
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Form { Kon { r: f32, halv: f32 }, Cirkel { r: f32 }, /** Ring längs marken: hoppa över. */ Ring { r: f32 }, Skott { fart: f32 }, Strale { r: f32 } }
-/// En attack förvarnas alltid i `sikta` sekunder innan den träffar.
+/// An attack always gives warning for `sikta` seconds before it lands.
 #[derive(Clone, Copy, Debug)]
 pub struct Attack { pub form: Form, pub skada: f32, pub el: Option<El>, pub sikta: f32, pub vila: f32, pub rack: f32, pub knuff: f32 }
 #[derive(Clone, Copy, Debug)]
@@ -141,12 +141,12 @@ impl Sak {
     pub const Fro: Sak = Sak(12);
     pub const GRUND: u16 = 13;
     pub const fn rustning(inr: u8, plats: u8, niva: u8) -> Sak { Sak(100 + inr as u16 * 6 + plats as u16 * 3 + niva as u16) }
-    /// (inriktning, plats, nivå)
+    /// (path, slot, tier)
     pub fn utr(self) -> Option<(u8, u8, u8)> { (100..124).contains(&self.0).then(|| { let n = self.0 - 100; ((n / 6) as u8, (n % 6 / 3) as u8, (n % 3) as u8) }) }
     pub fn giltig(self) -> bool { self.0 < Self::GRUND || self.utr().is_some() }
     pub fn mat(self) -> bool { matches!(self, Sak::Bar | Sak::Soppa | Sak::Varmsoppa | Sak::Kallsoppa) }
     pub fn namn(self) -> [String; 2] {
-        // N-01 och I-01. Egennamn, föremål och utföranden följer sitt id vid språkbyte.
+        // N-01 and I-01. Proper names, items and finishes follow their id when the language changes.
         const N: [&str; 13] = ["Breeze", "Timber", "Stone", "Ore", "Mere Reed", "Frostglass", "Thunderstone", "Berries", "Deepglow", "Soup", "Warming Soup", "Cooling Soup", "Sigh"];
         let namn = if let Some((i, p, n)) = self.utr() {
             let niva = ["Plain", "Fine", "Deepforged"][n as usize];
@@ -158,10 +158,10 @@ impl Sak {
         [namn.clone(), namn]
     }
 }
-/// Regionens egen vara. De andra folken behöver den.
+/// The region's own goods. The other peoples need them.
 pub const VARA: [Sak; 4] = [Sak::Malm, Sak::Vass, Sak::Frostglas, Sak::Dansten];
 
-/// Recept: (vad, [vad det kostar]).
+/// Recipes: (what, [what it costs]).
 pub fn recept() -> Vec<(Sak, Vec<(Sak, u16)>)> {
     let mut v = vec![
         (Sak::Soppa, vec![(Sak::Bar, 3)]),
@@ -170,7 +170,7 @@ pub fn recept() -> Vec<(Sak, Vec<(Sak, u16)>)> {
     ];
     for i in 0..4u8 {
         for p in 0..2u8 {
-            // Alltid ett eget och ett främmande material: därför behövs handel
+            // Always one material of your own and one foreign. That is why trade is needed.
             let (egen, annan) = (VARA[i as usize], VARA[(i as usize + 1 + p as usize) % 4]);
             v.push((Sak::rustning(i, p, 0), vec![(Sak::Tra, 4), (egen, 2)]));
             v.push((Sak::rustning(i, p, 1), vec![(Sak::rustning(i, p, 0), 1), (egen, 8), (annan, 6)]));
@@ -180,7 +180,7 @@ pub fn recept() -> Vec<(Sak, Vec<(Sak, u16)>)> {
     v
 }
 
-/// Inriktningarna. Summan av det du bär, aldrig ett låst val.
+/// The paths. The sum of what you carry, never a locked choice.
 pub const INRIKTNING: [[&str; 2]; 4] = [["Ward", "Ward"], ["Weaver", "Weaver"], ["Windshot", "Windshot"], ["Steamer", "Steamer"]];
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Egenskaper { pub skada: f32, pub skydd: f32, pub handlag: f32, pub verkanskraft: f32, pub rackvidd: f32, pub lakning: f32, pub blick: f32, pub metall: bool, pub parera: f32 }
@@ -202,11 +202,11 @@ pub fn egenskaper(drakt: Option<Sak>, vapen: Option<Sak>) -> Egenskaper {
     }
     e
 }
-/// Sammanlagd styrka, för nybörjarskyddet.
+/// Combined strength, for the protection of beginners.
 pub fn styrka(drakt: Option<Sak>, vapen: Option<Sak>, fron: u16) -> f32 {
     [drakt, vapen].into_iter().flatten().filter_map(|s| s.utr()).map(|(_, _, n)| 1.0 + n as f32).sum::<f32>() + fron as f32 * 0.25
 }
-/// Frön ger hjärtan, större behållare och ork i tur och ordning.
+/// Seeds give hearts, larger containers and stamina in turn.
 pub fn av_fron(n: u16) -> (f32, usize, f32) { let steg = n / 3; (100.0 + 20.0 * (steg.div_ceil(3)) as f32, 1 + ((steg + 1) / 3).min(2) as usize, 100.0 + 20.0 * (steg / 3) as f32) }
 
 #[cfg(test)]

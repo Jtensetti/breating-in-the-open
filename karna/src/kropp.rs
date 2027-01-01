@@ -1,4 +1,4 @@
-//! Hur kroppar rör sig. Servern kör detta på riktigt, klienten kör exakt samma sak för att slippa vänta.
+//! How bodies move. The server runs this for real. The client runs exactly the same to avoid waiting.
 use crate::brus::lerp;
 use crate::instans::Rum;
 use crate::kemi::{Falt, Mark, RUTA};
@@ -28,7 +28,7 @@ pub mod knapp {
 pub struct Indata { pub dir: Vec2, pub yaw: f32, pub pitch: f32, pub knappar: u16 }
 impl Indata {
     pub fn har(&self, k: u16) -> bool { self.knappar & k != 0 }
-    /// Servern litar aldrig på siffror utifrån.
+    /// The server never trusts numbers from outside.
     pub fn tvatta(mut self) -> Self {
         if !self.dir.is_finite() { self.dir = Vec2::ZERO; }
         self.dir = self.dir.clamp_length_max(1.0);
@@ -47,9 +47,9 @@ impl Lage { pub fn fran(n: u8) -> Lage { use Lage::*; [Mark, Luft, Glid, Klattra
 pub struct Kropp {
     pub pos: Vec3, pub vel: Vec3, pub yaw: f32, pub lage: Lage, pub ork: f32,
     pub rull: f32, pub rulldir: Vec2, pub luft: f32, pub vagg: Vec3, pub trott: f32, pub hoppade: bool,
-    /// Hur länge man tryckt sig mot en vägg. Först då börjar man klättra, så att träd inte klättras av misstag.
+    /// How long you have pressed against a wall. Only then do you start to climb, so that trees are not climbed by mistake.
     pub tryck: f32,
-    /// Farten nedåt vid senaste landning, 0 om ingen landning detta steg.
+    /// The downward speed at the last landing, 0 if there was no landing this step.
     pub duns: f32,
     /// Locally accumulated fractions of a horizontal position step. The
     /// authoritative position and the existing save and packet layouts stay intact.
@@ -106,12 +106,12 @@ pub const TRIM: f32 = 10.5;
 pub const MANNISKA: Fysik = Fysik { r: 0.4, h: 1.7, ga: JOG, spring: SPRINT, hopp: 8.6, simmar: false, glider: true, klattrar: true, maxork: 100.0, i_strid: false, orkfaktor: 1.0, rider: false };
 pub const G: f32 = 23.0;
 
-/// Allt en kropp behöver veta om platsen den är på.
+/// Everything a body needs to know about the place it is in.
 pub struct Omgivning<'a> {
     pub varld: &'a Varld, pub rum: &'a Rum, pub tid: f64,
     pub extra: &'a [Hinder],
     pub falt: &'a dyn Fn(i32, i32) -> Option<Falt>,
-    /// Fällda träd: id som inte längre finns.
+    /// Felled trees: ids that no longer exist.
     pub borta: &'a dyn Fn(u32) -> bool,
 }
 impl Omgivning<'_> {
@@ -120,14 +120,16 @@ impl Omgivning<'_> {
         match self.rum {
             Rum::Instans(i) => i.vatten(p.x, p.z),
             Rum::Varld if crate::back::i_backen(p) => 330.12,
-            Rum::Varld if ar_under(p.y) => deep_water(p).unwrap_or(-1e6),
+            Rum::Varld if ar_under(p.y) => deep_water(p).map_or(-1e6, |level| {
+                if distant(p) { ground::lifted(level, ground::high_water(p, self.tid)) } else { level }
+            }),
             Rum::Varld if p.y > 150. && !distant(p) => spring_water(p).unwrap_or(-1e6),
             Rum::Varld if p.y > 150. => expanse::sky::water(p).map_or(-1e6, |w| w.0),
             Rum::Varld if p.y > 120. && o_hojd(p).is_some() => -1e6,
             Rum::Varld if distant(p) && let Some(s)=expanse::reach::contact(vec2(p.x,p.z)) => {
-                if s.lava {-1e6} else {s.level}
+                if s.lava {-1e6} else {ground::lifted(s.level, ground::high_water(p, self.tid))}
             }
-            Rum::Varld if let Some(s) = rivers::sample(vec2(p.x, p.z)) => s.level,
+            Rum::Varld if let Some(s) = rivers::sample(vec2(p.x, p.z)) => ground::lifted(s.level, ground::high_water(p, self.tid)),
             Rum::Varld if p.y > 60. || (self.varld.gap_oppet.get() && vec2(p.x, p.z).length() < GAP_R) => -1e6,
             Rum::Varld => 0.,
         }
@@ -149,7 +151,13 @@ impl Omgivning<'_> {
                 else if island_spring(i).is_some_and(|s| s.crossing(q) && p.y >= OAR[i].2+s.deck()-0.05) { Mark::Tra }
                 else {o_marktyp(i,q)}
             }
-            Rum::Varld => wards::deck(p).unwrap_or_else(||self.varld.mark(p.x, p.z, ar_under(p.y))),
+            Rum::Varld => wards::deck(p).unwrap_or_else(|| {
+                let under = ar_under(p.y);
+                let m = self.varld.mark(p.x, p.z, under);
+                let drowned = !matches!(m, Mark::Vatten | Mark::Lava) && p.y <= 150.
+                    && self.varld.hojd(p.x, p.z, under) < self.vatten(p);
+                if drowned { Mark::Vatten } else { m }
+            }),
             Rum::Instans(i) => i.mark(p.x,p.z)
         }
     }
@@ -224,10 +232,15 @@ impl Omgivning<'_> {
                     skargard::nara(p,r,|i| {
                         let (x,z,y,rr)=OAR[i];
                         let q=vec2(p.x-x,p.z-z);
-                        if q.length_squared() >= (rr+r).powi(2) {return;}
+                        // Keel shelves reach past the turf.
+                        if q.length_squared() >= (rr+r+2.*keel::SHELF).powi(2) {return;}
                         if let Some(s) = island_spring(i) {
                             let deck = s.bridge(i);
                             if deck.avst(p.x, p.z).0 < r { ut.push(deck); }
+                        }
+                        for k in 0..keel::count(i) {
+                            let shelf = keel::shelf(i, k);
+                            if shelf.avst(p.x, p.z).0 < r { ut.push(shelf); }
                         }
                         // The head meets the widest part of the cliff first.
                         // A sight line samples the profile at the intersection.
@@ -278,7 +291,7 @@ impl Omgivning<'_> {
                 _ => {}
             });
             if !below {
-                // Bredvid varje andpelare stiger det alltid lite
+                // Beside every Breath Pillar there is always a little lift
                 for r in &REGION { let m = r.mitt + r.mitt.normalize().perp() * 14.0; if m.distance(vec2(p.x, p.z)) < 6.0 { u = u.max(12.0); } }
             }
         } else if let Rum::Instans(i) = self.rum { u = u.max(i.uppvind(p.x, p.z)); }
@@ -299,7 +312,7 @@ impl Omgivning<'_> {
         }
         b
     }
-    /// Fri sikt mellan två punkter (för vakter och strålar).
+    /// Clear sight between two points (for guards and beams).
     pub fn fri_sikt(&self, a: Vec3, b: Vec3) -> bool {
         // A timber partition can be thinner than the old outdoor ray step.
         let step = if matches!(self.rum, Rum::Varld)
@@ -369,17 +382,17 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
             k.vel.y = lerp(k.vel.y, (vat - 0.9 - k.pos.y) * 5.0, 1.0 - (-8.0 * dt).exp());
             if !f.simmar && dir != Vec2::ZERO { kostnad = 4.0; }
             if nytt_hopp { k.vel.y = 6.0; }
-            // En kant att dra sig upp på
+            // An edge to pull yourself up on
             if mot_vagg && hopp { k.vel.y = 6.5; }
         } else if mot_vagg && f.klattrar && orkar && (!pa || hopp || k.tryck > 0.3) {
-            // Klättra: rakt upp längs väggen
+            // Climb: straight up along the wall
             k.lage = Lage::Klattra;
             k.vel.y = if k.vagg.y < 0.0 { 0.0 } else { 3.1 };
             plan = -vec2(k.vagg.x, k.vagg.z) * 1.2;
             kostnad = 8.0 * mild;
             if nytt_hopp && k.luft > 0.3 { k.vel.y = 7.5; k.ork -= 9.0; }
         } else if k.lage == Lage::Klattra && dir != Vec2::ZERO && k.vagg == Vec3::ZERO && !pa {
-            // Över kanten
+            // Over the edge
             k.vel.y = 5.2; plan = dir * 3.5; k.lage = Lage::Luft;
         } else if ind.har(knapp::SURF) && pa && !f.rider {
             k.lage = Lage::Surf;
@@ -435,11 +448,11 @@ fn steg_inre(k: &mut Kropp, f: &Fysik, ind: &Indata, o: &Omgivning, last: bool, 
         } else {
             let uppvind = o.uppvind(k.pos);
             if k.lage != Lage::Glid && k.lage != Lage::Luft { k.lage = Lage::Luft; }
-            if nytt_hopp && k.luft < 0.12 && k.vel.y <= 0.0 { k.vel.y = f.hopp; } // förlåtande sent hopp
+            if nytt_hopp && k.luft < 0.12 && k.vel.y <= 0.0 { k.vel.y = f.hopp; } // forgiving late jump
             let vill = hopp && f.glider && (k.vel.y < 0.0 || uppvind > 0.0) && k.luft > 0.18;
             if vill {
                 k.lage = Lage::Glid;
-                // Trötta armar håller vingen uppe men orkar inte styra den: du sjunker fort, men faller inte ihjäl.
+                // Tired arms keep the wing up but cannot steer it. You sink fast but do not fall to your death.
                 let svag = !orkar;
                 kostnad = if svag { 0.0 } else { 2.2 * mild };
                 let wind = vind(k.pos, o.tid);
@@ -660,7 +673,7 @@ mod test {
         assert!(near.iter().any(|h| h.id == vine.id));
     }
 
-    /// En ny spelare ska överleva sin första färd från himlen, hur lite ork hen än har.
+    /// A new player must survive their first flight from the sky, however little stamina they have.
     #[test]
     fn vingen_bar_hela_vagen_ner() {
         let v = Varld::ny(); let f = MANNISKA;
@@ -674,7 +687,7 @@ mod test {
         for i in 0..(sek * 30.0) as i32 { steg(k, f, &ind, &Omgivning { varld: v, rum, tid: t0 + i as f64 / 30.0, extra: &[], falt: &|_, _| None, borta: &|_| false }, false, crate::DT); }
     }
     fn vid(v: &Varld, p: Vec2) -> Kropp { Kropp { pos: vec3(p.x, v.hojd(p.x, p.y, false), p.y), ork: 100.0, ..Default::default() } }
-    /// Havsytan gäller inte i schaktet. Annars flyter man i Gapet i stället för att falla till Underlandet.
+    /// Sea level does not apply in the shaft. Otherwise you float in the Gap instead of falling to The Underfold.
     #[test]
     fn gapet_leder_ner() {
         let v = Varld::ny(); v.gap_oppet.set(true);
@@ -747,7 +760,7 @@ mod test {
         assert!((q - p).length() > 15.0);
         assert!(k.pos.distance(q) < 2.5, "{} från", k.pos.distance(q));
     }
-    /// Isflak bär på sjön, och eld i gräset ger uppvind åt den som glider.
+    /// Ice floes carry you on the lake, and fire in the grass gives lift to a glider.
     #[test]
     fn is_bar_och_eld_lyfter() {
         let v = Varld::ny();

@@ -1,5 +1,5 @@
 extends Control
-## Allt som ritas ovanpå världen under spelets gång. En enda yta, inga noder per figur.
+## Everything drawn on top of the world during play. A single surface, no nodes per figure.
 
 var spel: Node3D
 var status := ""
@@ -7,15 +7,15 @@ var riktmarke: Array = []
 var bildtid := 0.0
 var boss: Dictionary = {}
 var party := preload("res://skript/party.gd").new()
-var siffror := []      # skadesiffror: [plats, text, farg, tid, stor]
-var rader := []        # händelser och chatt: [text, farg, tid]
+var siffror := []      # damage numbers: [place, text, colour, time, large]
+var rader := []        # events and chat: [text, colour, time]
 var pratare := ["", "", 0.0]
-var skylt := ["", "", 0.0]   # platsens namn när du kommer dit
+var skylt := ["", "", 0.0]   # the name of the place when you arrive
 var plats := ""
 var sist_zon := -1
 var hpvisad := 0.0
 var skadad := 0.0
-var gjort := {}        # vilka av de första råden som är avklarade
+var gjort := {}        # which of the first pieces of advice are done
 var inter := preload("res://typsnitt/Inter-Medium.otf")
 var fet := preload("res://typsnitt/Inter-Bold.otf")
 var titel := preload("res://typsnitt/Caladea-Bold.ttf")
@@ -23,25 +23,25 @@ const EL := [Color("e8fff8"), Color("ff8a2a"), Color("4fb8e8"), Color("bfeeff"),
 const FOLK := [Color("e8663f"), Color("3fb0d6"), Color("9cc0fa"), Color("b07be6"), Color("dcbc62")]
 const MORK := Color(0.05, 0.07, 0.11, 0.62)
 const LJUS := Color("f7f0df")
-# Instrumentets material: bläck, förgylld brons, elfenben, ärg och rött lack
+# Materials of the instrument: ink, gilded bronze, ivory, verdigris and red lacquer
 const BLACK := Color("111a20")
 const BRONS := Color("8a5a2b")
 const GULD := Color("e2b566")
 const ARG := Color("5fb3a4")
 const LACK := Color("d63d2c")
-const HJARTRAD := Vector2(88, 34)    # första hjärtats mitt
+const HJARTRAD := Vector2(88, 34)    # the middle of the first heart
 const HJARTSTEG := Vector2(26, 34)
-# Två lackade blad kring en bronsrygg, i enheter av hjärtats radie
+# Two lacquered blades around a bronze spine, in units of the heart's radius
 var _blad: Array[PackedVector2Array] = [
 	PackedVector2Array([Vector2(0.09, -0.5), Vector2(0.44, -1.05), Vector2(0.94, -0.6), Vector2(0.87, 0.04), Vector2(0.52, 0.55), Vector2(0.09, 1.1)]),
 	PackedVector2Array([Vector2(-0.09, -0.5), Vector2(-0.44, -1.05), Vector2(-0.94, -0.6), Vector2(-0.87, 0.04), Vector2(-0.52, 0.55), Vector2(-0.09, 1.1)])]
 var _infattning := PackedVector2Array([Vector2(0, -0.66), Vector2(0.42, -1.3), Vector2(1.17, -0.68), Vector2(1.08, 0.12), Vector2(0.66, 0.72), Vector2(0, 1.46),
 	Vector2(-0.66, 0.72), Vector2(-1.08, 0.12), Vector2(-1.17, -0.68), Vector2(-0.42, -1.3), Vector2(0, -0.66)])
-var _fjader_rot := PackedVector2Array()   # orkens fjäder: strålarnas fästen och spetsar
+var _fjader_rot := PackedVector2Array()   # the feather of stamina: the roots and tips of the barbs
 var _fjader_spets := PackedVector2Array()
 var _fjader_spole := PackedVector2Array()
 var _fjader_form := PackedVector2Array()
-var _matare: Control      # ritas om bara när värdena ändras, inte varje bild
+var _matare: Control      # redrawn only when the values change, not every frame
 var _matvarde: Array = []
 
 func _ready() -> void:
@@ -119,7 +119,7 @@ func _process(dt: float) -> void:
 	if visible: queue_redraw()
 
 func ikon(p: Vector2, r: float, el: int, f: Color) -> void:
-	# Varje element har egen form, inte bara färg
+	# Each element has its own form, not only a colour
 	match el:
 		1:
 			var v := PackedVector2Array()
@@ -148,7 +148,7 @@ func ikon(p: Vector2, r: float, el: int, f: Color) -> void:
 			draw_arc(p + Vector2(0.12, -0.28) * r, r * 0.42, PI * 0.5, PI * 2.2, 12, f, r * 0.17, true)
 			draw_line(p + Vector2(-0.95, 0.14) * r, p + Vector2(0.12, 0.14) * r, f, r * 0.17, true)
 			draw_line(p + Vector2(-0.6, 0.55) * r, p + Vector2(0.62, 0.55) * r, f, r * 0.17, true)
-# Små silhuetter i mässing. Materialet visar sig i verktyget först när det finns där.
+# Small outlines in brass. The material shows in the tool only when it is there.
 func _redskap(p: Vector2, j: Dictionary) -> void:
 	var id: int = j.verktyg
 	var metall := Color("f4d398")
@@ -158,13 +158,13 @@ func _redskap(p: Vector2, j: Dictionary) -> void:
 	draw_arc(p, 25.5, 0, TAU, 48, Color(metall, 0.26 if j.vila > 0 else 0.78), 1.5, true)
 	draw_set_transform(p)
 	match id:
-		1: # Två skänklar, läderveck och pip
+		1: # Two legs, leather folds and a nozzle
 			draw_colored_polygon(PackedVector2Array([Vector2(-10, -9), Vector2(9, -3), Vector2(9, 3), Vector2(-10, 9), Vector2(-7, 0)]), Color("b66a40"))
 			for k in [-1, 1]:
 				draw_line(Vector2(-16, 11 * k), Vector2(9, 3 * k), metall, 3, true)
 			draw_line(Vector2(-6, 0), Vector2(11, 0), LJUS, 1.5, true)
 			draw_line(Vector2(9, 0), Vector2(18, 0), metall, 4, true)
-		2: # Korslagda skänklar med glöd i greppet
+		2: # Crossed legs with an ember in the grip
 			for k in [-1, 1]:
 				draw_polyline(PackedVector2Array([Vector2(7 * k, 15), Vector2(-8 * k, -8), Vector2(-5 * k, -14)]), metall, 2.5, true)
 			draw_circle(Vector2(0, 4), 3, LJUS)
@@ -185,7 +185,7 @@ func _redskap(p: Vector2, j: Dictionary) -> void:
 			ikon(Vector2.ZERO, 8, 4, ton)
 	draw_set_transform(Vector2.ZERO)
 
-# Hjärtat ritas på mätarens yta och får bara anropas därifrån.
+# The heart is drawn on the gauge's surface and may be called only from there.
 func hjarta(p: Vector2, r: float, fyll: float, f: Color) -> void:
 	var plats_i := Transform2D(Vector2(r, 0), Vector2(0, r), p)
 	var ram: PackedVector2Array = plats_i * _infattning
@@ -211,13 +211,13 @@ func hjarta(p: Vector2, r: float, fyll: float, f: Color) -> void:
 					toner.append(f.lightened(0.16).lerp(f.darkened(0.34), clampf((q.y - topp) / (botten - topp), 0.0, 1.0)))
 					if absf(q.y - yta) < 0.1: fran = minf(fran, q.x); till = maxf(till, q.x)
 				_matare.draw_polygon(b, toner)
-				# Elfenbenskanten visar hur mycket som finns kvar, även utan färg.
+				# The ivory edge shows how much is left, without colour too.
 				if fyll < 0.995 and till > fran: _matare.draw_line(Vector2(fran, yta), Vector2(till, yta), LJUS, 1.4, true)
 	if fyll > 0.85:   # ljus i lackens slipade kant
 		_matare.draw_polyline(plats_i * PackedVector2Array([Vector2(-0.45, -0.8), Vector2(-0.73, -0.53), Vector2(-0.69, -0.08)]), Color(LJUS, 0.7), 1.2, true)
 	_matare.draw_line(p + Vector2(0, -0.66) * r, p + Vector2(0, 1.4) * r, GULD, 1.3, true)
 
-# Tryckets lock av ärgad koppar, låst med en diagonal regel
+# The lid of pressure in green copper, locked with a diagonal bolt
 func _forseglat(p: Vector2, r: float) -> void:
 	hjarta(p, r, 1.0, ARG.darkened(0.22))
 	var d := Vector2(0.92, -0.92) * r
@@ -228,7 +228,7 @@ func _forseglat(p: Vector2, r: float) -> void:
 		_matare.draw_circle(q, 3.2, BLACK, true, -1.0, true)
 		_matare.draw_circle(q, 2.0, GULD, true, -1.0, true)
 
-# Visaren anger hur många hjärtan djupets tryck har förseglat, noll till tre.
+# The hand shows how many hearts the pressure of the deep has sealed, nought to three.
 func _tryckur(m: Vector2, forseglade: int) -> void:
 	var start := -PI * 1.25
 	var spann := PI * 1.5
@@ -246,7 +246,7 @@ func _tryckur(m: Vector2, forseglade: int) -> void:
 		var ut := Vector2.from_angle(start + spann * i / 12.0)
 		var hel := i % 4 == 0
 		_matare.draw_line(m + ut * (12.0 if hel else 15.5), m + ut * 18.4, LJUS if hel else Color(LJUS, 0.6), 1.7 if hel else 1.0, true)
-	# Tre graverade vinddrag under visaren
+	# Three engraved lines of wind under the hand
 	for i in 3:
 		_matare.draw_line(m + Vector2(-5.5 + i * 1.6, 9.0 + i * 3.0), m + Vector2(5.5 - i * 1.6, 9.0 + i * 3.0), Color(GULD, 0.7), 1.0, true)
 	var v := Vector2.from_angle(start + spann * mini(forseglade, 3) / 3.0)
@@ -265,7 +265,7 @@ func _rita_matare() -> void:
 	var visade: int = _matvarde[1]
 	var hp: float = _matvarde[2] / 4.0
 	var ton: Color = Color("ffb59e") if _matvarde[3] else LACK
-	# En gemensam bronsskena bär hjärtana och går in i uret.
+	# A shared bronze rail carries the hearts and runs into the dial.
 	var rader_n := ceili(visade / 10.0)
 	for rad_i in rader_n:
 		var y := HJARTRAD.y + rad_i * HJARTSTEG.y + 9.0
@@ -286,7 +286,7 @@ func _rita_matare() -> void:
 
 func _kompassram(c: Vector2) -> void:
 	var b := minf(400, _matare.size.x * 0.32) / 2
-	# Bläcktonen tunnas ut mot sidorna så att himlen syns.
+	# The ink thins towards the sides so that the sky shows.
 	for k in [-1.0, 1.0]:
 		_matare.draw_polygon(PackedVector2Array([c + Vector2(0, -13), c + Vector2(b * k, -13), c + Vector2(b * k, 14), c + Vector2(0, 14)]),
 			PackedColorArray([Color(BLACK, 0.74), Color(BLACK, 0.42), Color(BLACK, 0.42), Color(BLACK, 0.74)]))
@@ -298,7 +298,7 @@ func _kompassram(c: Vector2) -> void:
 		_matare.draw_polyline(spets, GULD, 1.5, true)
 	_matare.draw_line(c + Vector2(-b, -13), c + Vector2(b, -13), GULD, 1.2, true)
 	_matare.draw_line(c + Vector2(-b, 12), c + Vector2(b, 12), BLACK, 5.0)
-	# Fast visare för blickens riktning
+	# A fixed hand for the direction of view
 	_matare.draw_colored_polygon(PackedVector2Array([c + Vector2(-7, -19), c + Vector2(7, -19), c + Vector2(0, -8)]), BLACK)
 	_matare.draw_colored_polygon(PackedVector2Array([c + Vector2(-4.6, -17.5), c + Vector2(4.6, -17.5), c + Vector2(0, -10)]), GULD)
 
@@ -324,7 +324,7 @@ func _bygg_fjader() -> void:
 	_fjader_form.append(Vector2(0, 34))
 	_fjader_form.append(Vector2(6, 27))
 
-# En vindfjäder som töms uppifrån. Skåran visar den låga nivån utan färg.
+# A wind feather that empties from the top. The notch shows the low level without colour.
 func _ork(q: Vector2, j: Dictionary) -> void:
 	var kvar := clampf(j.ork / j.maxork, 0.0, 1.0) * 10.0
 	var lag: bool = j.trott or j.ork < 20
@@ -344,7 +344,7 @@ func _ork(q: Vector2, j: Dictionary) -> void:
 	draw_polyline(_fjader_spole, GULD, 1.5, true)
 	var niva := _fjader_rot[clampi(ceili(20.0 / maxf(j.maxork, 1.0) * 10.0), 0, 9) * 2]
 	draw_line(niva + Vector2(-4, 1), niva + Vector2(4, 1), LJUS, 1.6, true)
-	if j.trott:   # knäckt spole när orken är slut
+	if j.trott:   # a broken quill when stamina is gone
 		draw_line(Vector2(-7, 4), Vector2(12, -7), BLACK, 5.0, true)
 		draw_line(Vector2(-7, 4), Vector2(12, -7), Color("ff8b66"), 2.2, true)
 	draw_set_transform(Vector2.ZERO)
@@ -419,7 +419,7 @@ func _draw() -> void:
 	var sp := Text.EN
 	var kam: Camera3D = spel.kam
 	var p: Vector3 = spel.varld.pos()
-	# --- Namn över figurer ---
+	# --- Names above figures ---
 	boss = {}
 	var boss_title := ""
 	var plates: Array = spel.varld.skyltar(kam.position, 26)
@@ -429,7 +429,7 @@ func _draw() -> void:
 			if not boss_title.is_empty(): boss = g
 			continue
 		if kam.is_position_behind(g.pos): continue
-		# Låt samma väggar som hejdar kameran också skymma fiendens mätare.
+		# Let the same walls that stop the camera hide the enemy's gauge too.
 		if g.fiende and spel.varld.kamera_fri(kam.position, g.pos) < 0.99: continue
 		var q := kam.unproject_position(g.pos)
 		var d: float = kam.position.distance_to(g.pos)
@@ -448,19 +448,19 @@ func _draw() -> void:
 			var n: String = ("▲ " if g.fiende and Val.v.farger else "") + Text.namn(g.namn) + (" <%s>" % g.klan if g.klan != "" else "")
 			skriv(Vector2(q.x, y), n, 13, f, null, 1)
 			if g.markt: skriv(Vector2(q.x, y - 15), "✖ " + Text.t("markt_kort"), 12, Color(1, 0.3, 0.3, a), fet, 1)
-	var upptaget: Array[Rect2] = []   # siffrorna läggs bredvid varandra, inte ovanpå
+	var upptaget: Array[Rect2] = []   # the numbers are laid beside each other, not on top
 	for i in range(siffror.size() - 1, -1, -1):
 		var s: Array = siffror[i]
 		if kam.is_position_behind(s[0]): continue
 		var q := kam.unproject_position(s[0] + Vector3.UP * (0.9 - s[3]) * 1.3)
 		var r := Rect2(q - Vector2(18, 16), Vector2(36, 20)); var krock := true; var varv := 0
-		while krock and varv < 4:   # högst fyra på höjden, annars blir ett stort slag ett siffertorn
+		while krock and varv < 4:   # four high at most, or a large blow becomes a tower of numbers
 			krock = false; varv += 1
 			for u in upptaget: if u.intersects(r): r.position.y = u.position.y - 20.5; krock = true
 		if krock or q.y - r.position.y > 80.0: continue
 		upptaget.append(r); q = r.position + Vector2(18, 16)
 		skriv(q, s[1], 26 if s[4] else 18, Color(s[2], clampf(s[3] * 3.0, 0, 1)), fet, 1)
-	# --- Hjärtan ---
+	# --- Hearts ---
 	var per := 20.0
 	hpvisad = lerpf(hpvisad, j.hp, 0.2)
 	var antal := int(ceil(j.maxhp / per - 0.01))
@@ -468,7 +468,7 @@ func _draw() -> void:
 	if p.y < -340.0 and j.mall < 0:
 		var fynd := int(spel.mer.get("fron", 0))
 		var grund := 5 + (fynd / 3 + 2) / 3
-		# Tryck förseglar hjärtan. En diagonal regel skiljer dem från tomma.
+		# Pressure seals hearts. A diagonal bolt tells them from empty ones.
 		visade = maxi(antal, grund)
 	var blink: bool = j.hp <= j.maxhp * 0.3 and not Val.v.mindre_rorelse and int(Time.get_ticks_msec() / 250) % 2 != 0
 	var nytt := [antal, visade, roundi(hpvisad * 4.0), blink, w]
@@ -493,7 +493,7 @@ func _draw() -> void:
 		if j.ork < j.maxork - 0.5 or j.trott:
 			_ork(feather, j)
 		_air_gauge(feather, p, j)
-	# Tomma händer lämnar bilden fri. Bälgen har inget magasin.
+	# Empty hands leave the picture clear. The bellows have no magazine.
 	var ly := h - 58.0
 	if j.verktyg > 0:
 		_redskap(Vector2(51, ly), j)
@@ -506,12 +506,12 @@ func _draw() -> void:
 		ikon(c + Vector2(30, 0), 9, nu, ton)
 		if Val.v.visa_rad and not full:
 			skriv(c + Vector2(46, st(5)), "%s   %s" % [Val.knappnamn("hamta"), Text.t("hamta_%d" % nu)], 14)
-	# --- Vad användknappen gör ---
+	# --- What the use key does ---
 	var feed_width := minf(610.0, w * 0.48)
 	var action_bottom := 0.0
 	var g: Array = spel.varld.anvand_nu()
-	# Under glidflykten behövs fri sikt för landningen. Folkvalet
-	# finns kvar på E och syns igen på marken.
+	# The glide needs a clear view for landing. The choice of people
+	# stays on E and shows again on the ground.
 	var i_luften: bool = j.lage in [1,2,3] and not g.is_empty() and g[0] == "g_valj_folk"
 	if g.size() > 0 and j.nere <= 0 and not i_luften:
 		var t: String = Text.t("g_" + str(g[0]).trim_prefix("g_"))
@@ -568,7 +568,7 @@ func _draw() -> void:
 		skriv(Vector2(w / 2, bas), skylt[0], grad, Color(LJUS, a), titel, 1)
 		if skylt[1] != "":
 			skriv(Vector2(w / 2, bas + st(24)), skylt[1], 14, Color("ffe6bb", a), fet, 1)
-	# --- Råd ---
+	# --- Advice ---
 	var rd := _rad(j, p) if Val.v.visa_rad else ""
 	if rd != "":
 		var s := st(14)
@@ -633,7 +633,7 @@ func _draw_feed(top: float, bottom: float, width: float) -> int:
 func _kompass(c: Vector2, p: Vector3) -> void:
 	var b := minf(400, size.x * 0.32)
 	var pos := func(a: float) -> float: return wrapf(spel.yaw - a, -PI, PI) / 1.5
-	# Ramen ligger i mätarens yta. Här rör sig bara gradskalan och sjökortets växlande kant.
+	# The frame lies in the gauge's surface. Only the scale and the changing edge of the chart move here.
 	var streck := PackedVector2Array()
 	var kant := PackedVector2Array()
 	var falt := TAU / 24.0 / 1.5
@@ -653,7 +653,7 @@ func _kompass(c: Vector2, p: Vector3) -> void:
 		var x: float = pos.call(v[1])
 		if absf(x) >= 0.93: continue
 		var q := Vector2(c.x + x * b / 2, c.y)
-		if v[0] == "N":   # norr bär en röd lacksköld
+		if v[0] == "N":   # north carries a red lacquer shield
 			var s := st(12)
 			var skold := PackedVector2Array([q + Vector2(0, -s), q + Vector2(s, -1), q + Vector2(0, s), q + Vector2(-s, -1), q + Vector2(0, -s)])
 			draw_colored_polygon(skold.slice(0, 4), LACK.darkened(0.2))
@@ -664,7 +664,7 @@ func _kompass(c: Vector2, p: Vector3) -> void:
 		var d := Vector2(m[0].x - p.x, m[0].y - p.z)
 		var x: float = clampf(pos.call(atan2(d.x, d.y)), -0.95, 0.95)
 		var q := Vector2(c.x + x * b / 2, c.y)
-		# Målet är en liten drake med spröt, skild från norrskölden även i gråskala.
+		# The goal is a small kite with spars, told from the north shield in greyscale too.
 		var drake := PackedVector2Array([q + Vector2(0, -11), q + Vector2(7, -3), q + Vector2(0, 11), q + Vector2(-7, -3), q + Vector2(0, -11)])
 		draw_polyline(drake, BLACK, 5.0, true)
 		draw_colored_polygon(drake.slice(0, 4), m[1])
@@ -679,7 +679,7 @@ func _kompass(c: Vector2, p: Vector3) -> void:
 				if absf(dy) >= (4.0 if riktmarke.size() >= 3 else 30.0):
 					avstand += "   " + Text.t("over" if dy > 0 else "under", [roundi(absf(dy))])
 			skriv(Vector2(c.x, c.y + 12 + st(16)), namn + avstand, 13, m[1], null, 1)
-## Det du är på väg mot: [plats, färg, visa avstånd]
+## What you are on your way to: [place, colour, show distance]
 func _mal() -> Array:
 	if not riktmarke.is_empty(): return [[riktmarke[1], Color("ffe4a0"), true]]
 	var ut := []
@@ -719,7 +719,7 @@ func _rad(j: Dictionary, p: Vector3) -> String:
 	if v.utandning: return Text.t("rad_9")
 	if not m.valt:
 		if j.fart.length() > 1.0: gjort[0] = gjort.get(0, 0.0) + get_process_delta_time()
-		# En missad knapp eller ett tomt verktyg räknas inte som ett försök.
+		# A missed key or an empty tool does not count as a try.
 		var glod: int = j.mangd[1]
 		if glod > 0: gjort[1] = 9.0
 		if j.verktyg == 2 and glod < int(gjort.get("glod", 0)): gjort[2] = 9.0

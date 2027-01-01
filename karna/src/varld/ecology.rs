@@ -9,6 +9,7 @@ pub use coppice::location;
 mod reach;
 pub(crate) use reach::stand;
 mod roots;
+pub mod tillage;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Kind {
@@ -46,6 +47,7 @@ pub enum Kind {
     ShelfFungus,
     GlowFern,
     CrystalFan,
+    Fig,
 }
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Plant {
@@ -63,6 +65,7 @@ impl Plant {
         let cyl = |r, h| Some(Hinder::cyl(p.x, p.z, r * s, p.y - 0.42, p.y + h * s));
         match self.kind {
             Oak => cyl(0.45, 5.),
+            Fig => cyl(0.72, 9.),
             Birch | Alder => cyl(0.34, 4.7),
             Fir | Pine => cyl(0.39, 6.1),
             Palm | Snag => cyl(0.35, 4.5),

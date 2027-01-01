@@ -14,7 +14,7 @@ use Kind::*;
 use Stand::*;
 use glam::{Vec2, vec2, vec3};
 
-fn field(p: Vec2, period: f32) -> f32 {
+pub(super) fn field(p: Vec2, period: f32) -> f32 {
     let a = p.rotate(vec2(0.8, 0.6)) / period;
     brus(a.x + 123.1, a.y - 53.8)
 }
@@ -41,6 +41,12 @@ pub(crate) fn stand(p: Vec2, y: f32, m: Mark) -> Option<Stand> {
         return Some(Clearing);
     }
     let needles = field(p + vec2(612., 47.), 217.) + 0.32 * mjuk(27., 78., y);
+    // Ash from the south and rain from the west meet in one belt. Rich, wet
+    // ground there carries tall figs over palms.
+    let air = reach::climate(p);
+    if !snowy && y < 70. && air.w > 0.34 && air.z > 0.16 {
+        return Some(Jungle);
+    }
     Some(if snowy || needles > 0.67 {
         Conifer
     } else if needles < 0.39 {
@@ -104,6 +110,9 @@ pub(super) fn root(p: Vec2) -> Option<(f32, Mark, f32)> {
 fn choice(p: Vec2, y: f32, m: Mark, bank: f32, t: f32, s: f32) -> Option<Kind> {
     let wet = bank < 12.;
     let dry = m == Mark::Sand && reach::climate(p).y > 0.45;
+    if let Some(strip) = super::tillage::strip(p, varld::vag_avst(p), m) {
+        return if strip.hedge && bank > 4. { super::tillage::hedge(t, s) } else { None };
+    }
     let grove = stand(p, y, m);
     // The vanished orchard leaves short rows of sawn crowns and new birch.
     // Gaps where the cart trail cut through it are still bare.
@@ -184,6 +193,24 @@ fn choice(p: Vec2, y: f32, m: Mark, bank: f32, t: f32, s: f32) -> Option<Kind> {
                     Heath
                 } else {
                     Fern
+                }
+            }
+            Jungle => {
+                if t > 0.93 {
+                    return None;
+                }
+                if s < 0.30 {
+                    Fig
+                } else if s < 0.52 {
+                    Palm
+                } else if s < 0.60 {
+                    Alder
+                } else if s < 0.65 {
+                    Log
+                } else if s < 0.86 {
+                    Fern
+                } else {
+                    Bracken
                 }
             }
             g => {
@@ -303,6 +330,7 @@ pub(super) fn scatter(lo: Vec2, size: f32, ground_cover: bool, emit: &mut impl F
                 Snag => 1.35,
                 Fir | Birch => 3.,
                 Oak | Pine | Alder | Palm => 4.8,
+                Fig => 6.4,
                 _ => 0.,
             };
             if span > 0. && prospect::crosses_view(p, span * scale) {
@@ -331,7 +359,7 @@ pub(super) fn scatter(lo: Vec2, size: f32, ground_cover: bool, emit: &mut impl F
                 thicket(p, base, kind, roll, emit);
             }
             let cover = match kind {
-                Oak | Birch | Alder => {
+                Oak | Birch | Alder | Fig => {
                     if roll(7) < 0.64 {
                         Litter
                     } else {

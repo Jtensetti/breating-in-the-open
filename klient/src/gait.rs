@@ -84,7 +84,8 @@ pub fn dust(ground: Mark) -> Option<u32> {
 #[derive(Clone, Copy, PartialEq, Debug)]
 pub enum Disturbance {
     None,
-    Dust(u32),
+    /// Colour, and how far a light bed flies off the heel.
+    Dust(u32, f32),
     Spray(u32),
 }
 
@@ -132,7 +133,8 @@ pub fn step(m: Mark, field: Option<karna::kemi::Falt>, rain: f32) -> (&'static s
             _ => 0x94cbd9,
         })
     } else {
-        dust(m).map_or(Disturbance::None, Disturbance::Dust)
+        let fly = (1.3 / m.physics().density).sqrt().clamp(0.6, 1.8);
+        dust(m).map_or(Disturbance::None, |c| Disturbance::Dust(c, fly))
     };
     (sound, trail)
 }

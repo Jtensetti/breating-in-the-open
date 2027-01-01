@@ -270,6 +270,7 @@ pub(super) fn carve(p: Vec2, old: f32) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::kropp::ground;
     use crate::{
         DT,
         instans::Rum,
@@ -458,7 +459,7 @@ mod tests {
                 for j in 0..=course.length().ceil() as i32 {
                     let p = pair[0] + course * (j as f32 / course.length().ceil());
                     assert!(
-                        (env.vatten(p) - p.y).abs() < 0.03,
+                        (env.vatten(p) - ground::lifted(p.y, ground::high_water(p, env.tid))).abs() < 0.03,
                         "{} changed level at {:?}",
                         r.name,
                         p

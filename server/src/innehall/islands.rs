@@ -86,7 +86,7 @@ fn landmarks(i: usize) -> &'static [Obj] {
                     .copied()
                     .filter(|o| {
                         // Upper terrace buildings are as real as the ones in the valley.
-                        ((o.pos.y - y).abs() < 15. || matches!(i, LOOM | DOWNS) && o.pos.y >= y)
+                        ((-1. ..15.).contains(&(o.pos.y - y)) || matches!(i, LOOM | DOWNS) && o.pos.y >= y)
                             && xz(o.pos).distance_squared(vec2(x, z)) < (r + 3.).powi(2)
                     })
                     .collect()

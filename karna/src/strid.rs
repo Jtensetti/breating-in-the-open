@@ -1,4 +1,4 @@
-//! Vem får skada vem, hur mycket, och vilka källor ett verktyg når.
+//! Who can harm whom, how much, and which sources a tool reaches.
 use crate::data::*;
 use crate::kemi::*;
 use crate::kropp::Omgivning;
@@ -18,11 +18,11 @@ pub fn zon(rum: u32, p: Vec3) -> Zon {
     if q.length() < KRIG_R { Zon::Krig } else { Zon::Ytan }
 }
 
-/// En part i en strid mellan människor eller folk.
+/// One side in a fight between people or peoples.
 #[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Part { pub folk: u8, pub grupp: u32, pub klan: u32, pub styrka: f32, pub markt: bool, pub duell: u64, pub id: u64 }
 
-/// Får a skada b? Samma svar oavsett vapen, element eller riddjur.
+/// May a harm b? The same answer whatever the weapon, element or mount.
 pub fn far_skada(a: &Part, b: &Part, z: Zon, relationer: &[f32; 6]) -> bool {
     if a.id == b.id { return false; }
     if a.duell == b.id && b.duell == a.id { return z != Zon::Fred || a.duell != 0; }
@@ -33,25 +33,25 @@ pub fn far_skada(a: &Part, b: &Part, z: Zon, relationer: &[f32; 6]) -> bool {
     let r = relation(relationer[par(a.folk, b.folk)]);
     match z { Zon::Under => r != Relation::Allierade, Zon::Krig => r != Relation::Allierade, _ => r == Relation::Fientliga }
 }
-/// Hur mycket svagare motståndaren får vara innan skadan skalas ner.
+/// How much weaker the opponent may be before damage is scaled down.
 pub const SKYDD_GRANS: f32 = 4.0;
-/// Skada mellan spelare. Nybörjare är aldrig en träff från döden.
+/// Damage between players. A beginner is never one hit from death.
 pub fn pvp_faktor(a: &Part, b: &Part) -> f32 {
     let over = a.styrka - b.styrka - SKYDD_GRANS;
     0.55 * if over > 0.0 && !b.markt { (1.0 - over * 0.12).max(0.2) } else { 1.0 }
 }
-/// Är detta att jaga nybörjare?
+/// Is this hunting beginners?
 pub fn ar_overgrepp(a: &Part, b: &Part, z: Zon) -> bool { !b.markt && z == Zon::Ytan && a.styrka - b.styrka > SKYDD_GRANS }
 
 const HANDRADIE: f32 = 0.065;
 
-/// Kontroll med korta steg så att även en tunn port stoppar en hand.
-/// Målet får ligga precis på en yta, exempelvis ett stycke is.
+/// Check in short steps so that even a thin gate stops a hand.
+/// The target may lie exactly on a surface, such as a piece of ice.
 pub fn inom_rackhall(o: &Omgivning, a: Vec3, b: Vec3) -> bool {
     forsta_stopp(o, a, b).is_none()
 }
 
-/// Även ett hinder som stoppar kastet kan själv vara brännbart.
+/// An obstacle that stops the throw may itself be flammable.
 pub fn forsta_stopp(o: &Omgivning, a: Vec3, b: Vec3) -> Option<Vec3> {
     let n = (a.distance(b) / 0.12).ceil().max(1.) as i32;
     let mut hinder = vec![];
@@ -64,16 +64,16 @@ pub fn forsta_stopp(o: &Omgivning, a: Vec3, b: Vec3) -> Option<Vec3> {
     None
 }
 
-/// Både spelarens hand och följarens måste nå en verklig källa.
-/// En koordinat betyder att ett litet förråd på marken ska förbrukas.
+/// The player's hand and the companion's must both reach a real source.
+/// A coordinate means that a small store on the ground is to be used up.
 pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option<(i32, i32)>)> {
     let hand = p + Vec3::Y;
     let mut fast: Option<(f32, El)> = None;
     let mut prova = |q: Vec3, el: El, radie: f32| {
         let d = q.distance(p);
         if d > 1.65 + radie || fast.is_some_and(|f| d >= f.0) { return; }
-        // Kristallens kollisionsyta är lodrät. Mät till ytan i markplanet
-        // så att handen tangerar kristallen även på en sluttning.
+        // The crystal's collision surface is upright. Measure to the surface in the ground plane
+        // so that the hand touches the crystal on a slope too.
         let mot = (p - q).with_y(0.);
         let yta = if el == El::Kold { radie + HANDRADIE + 0.001 } else { radie };
         let kant = q + Vec3::Y * 0.7 + mot.normalize_or_zero() * yta.min(mot.length());
@@ -97,8 +97,8 @@ pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option
         }
         crate::instans::Rum::Instans(i) => for (el, q) in i.kallor() { prova(q, el, 0.75) },
     }
-    // Rikta ner handen mot ett markfält för att välja det framför
-    // en lägereld eller åskväxt som råkar stå bakom ryggen.
+    // Point the hand down at a ground field to choose it over
+    // a campfire or storm plant that happens to stand behind you.
     let ner = sikte.y < -0.3;
     if !ner && let Some((_, el)) = fast { return Some((el, None)); }
     let fram = Vec3::new(sikte.x, 0., sikte.z).normalize_or_zero();
@@ -122,7 +122,7 @@ pub fn hamta_material(o: &Omgivning, p: Vec3, sikte: Vec3) -> Option<(El, Option
     fast.map(|(_, el)| (el, None))
 }
 
-/// Kroppens gränser just nu, med eller utan riddjur. Samma svar i klient och server.
+/// The body's limits right now, with or without a mount. The same answer in client and server.
 pub fn fysik(j: &crate::proto::JagLage) -> crate::kropp::Fysik {
     use crate::kropp::*;
     let bas = Fysik { maxork: j.maxork, i_strid: j.strid, orkfaktor: j.orkfaktor, ..MANNISKA };
@@ -136,13 +136,13 @@ pub fn fysik(j: &crate::proto::JagLage) -> crate::kropp::Fysik {
         None => bas,
     }
 }
-/// Det av varelserna som är i vägen: portar, rankor och byggen.
+/// Those creatures that are in the way: gates, vines and buildings.
 pub fn hinder_av(s: Sort, p: Vec3, yaw: f32) -> Option<Hinder> {
     let d = s.def();
     let l = |hx: f32, hz: f32, k: bool| Some(Hinder { klattra: k, ..Hinder::lada(p.x, p.z, hx, hz, yaw, p.y - 2.0, p.y + d.h) });
     match s { Sort::Dorr => l(1.5, 1.5, false), Sort::Ranka => l(1.5, 0.8, false), Sort::Byggmur | Sort::Byggport => l(2.0, 0.5, true), Sort::Byggtorn | Sort::Byggsmedja => l(d.r * 0.8, d.r * 0.8, true), Sort::Hjartsten => l(0.9, 0.9, false), _ => None }
 }
-/// Fri glöd ger ledljus när tången hålls i handen.
+/// Free embers give light when the tongs are held in the hand.
 pub fn ljus(o: &Omgivning, p: Vec3, bar_eld: bool) -> bool {
     if bar_eld { return true; }
     let (cx, cz) = ((p.x / RUTA).floor() as i32, (p.z / RUTA).floor() as i32);
@@ -195,7 +195,7 @@ mod test {
         assert!(pvp_faktor(&vet, &ny) < pvp_faktor(&vet, &jamn) * 0.5);
         assert!(ar_overgrepp(&vet, &ny, Zon::Ytan) && !ar_overgrepp(&vet, &jamn, Zon::Ytan) && !ar_overgrepp(&ny, &vet, Zon::Ytan));
         assert!(!ar_overgrepp(&vet, &Part { markt: true, ..ny }, Zon::Ytan), "att stoppa en märkt är inget övergrepp");
-        // Den starkaste kan inte döda en ny spelare i ett slag, inte ens med kross
+        // The strongest cannot kill a new player in one blow, not even with a shatter
         let s = egenskaper(Some(Sak::rustning(0, 0, 2)), Some(Sak::rustning(0, 1, 2))).skada;
         assert!(22.0 * s * 2.5 * 1.15 * pvp_faktor(&vet, &ny) < 50.0);
     }

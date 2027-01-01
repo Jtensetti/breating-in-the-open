@@ -1,7 +1,7 @@
-//! Tillförlitlig och otillförlitlig trafik över UDP. Ren logik utan socket, så att förluster kan testas exakt.
+//! Reliable and unreliable traffic over UDP. Pure logic without a socket, so that losses can be tested exactly.
 //!
-//! Lägen skickas otillförlitligt (ett tappat läge ersätts av nästa). Händelser, byten och kommandon
-//! skickas tillförlitligt och i ordning, även om paket försvinner.
+//! Positions are sent unreliably (a lost position is replaced by the next). Events, moves and commands
+//! are sent reliably and in order, even if packets go missing.
 use std::collections::{BTreeMap, VecDeque};
 
 pub const MTU: usize = 1180;
@@ -35,7 +35,7 @@ impl Lank {
     pub fn ko(&self) -> usize { self.ut.len() }
     pub fn dod(&self, nu: u64) -> bool { nu.saturating_sub(self.senast_hord) > TYST_MS }
 
-    /// Bygg paket att skicka nu. `lage` är det otillförlitliga innehållet (får vara tomt).
+    /// Build packets to send now. `lage` is the unreliable content (may be empty).
     pub fn paket(&mut self, nu: u64, lage: &[u8], ut: &mut Vec<Vec<u8>>) {
         let vanta = (self.rtt * 1.5 + 30.0).clamp(50.0, 700.0) as u64;
         let mut klara: Vec<usize> = (0..self.ut.len().min(FONSTER)).filter(|&i| self.ut[i].sant.is_none_or(|s| nu >= s + vanta * (1 + self.ut[i].forsok.min(4) as u64) / 2)).collect();
@@ -102,7 +102,7 @@ impl Lank {
     }
 }
 
-/// Ett dåligt nät: fördröjning, jitter och förlust. Används i tester och av robotar.
+/// A bad network: delay, jitter and loss. Used in tests and by robots.
 pub struct Dalignat { pub ms: u64, pub forlust: f32, pub slump: crate::brus::Slump, ko: Vec<(u64, Vec<u8>)> }
 impl Dalignat {
     pub fn ny(ms: u64, forlust: f32, fro: u64) -> Self { Dalignat { ms, forlust, slump: crate::brus::Slump(fro), ko: vec![] } }

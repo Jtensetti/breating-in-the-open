@@ -1,5 +1,5 @@
-//! Kite's End. Varje sten finns en gång i världens rad. Ett grepp flyttar
-//! just den stenen. Ingen av åtgärderna skapar föremål i en väska.
+//! Kite's End. Each stone exists once in the world's row. A grip moves
+//! that very stone. None of the actions creates an item in a bag.
 use crate::{DT, Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
@@ -20,8 +20,8 @@ pub enum Grepp {
     Lossa(u8),
 }
 
-/// Det som berörda klienter behöver se. En spelare får hålla i en sten i
-/// taget, även när två noder lämnar in en avsikt för samma ögonblick.
+/// What the clients concerned need to see. A player can hold one stone at
+/// a time, even when two nodes hand in an intent for the same moment.
 #[derive(Clone, Copy, PartialEq, Debug, Serialize, Deserialize)]
 pub struct Back {
     pub pibble: Vec3,
@@ -86,8 +86,8 @@ impl Back {
         })
     }
 
-    /// Samma val igen på den ägande processen. Ett gammalt grepp får aldrig
-    /// bli ett nytt grepp om grannstenen om någon annan hann före.
+    /// The same choice again on the owning process. An old grip must never
+    /// become a new grip on the neighbouring stone if someone else got there first.
     pub fn anvand(&mut self, id: u64, p: Vec3, yaw: f32, avsikt: Grepp) -> bool {
         if !yaw.is_finite() || self.grepp(id, p) != Some(avsikt) { return false; }
         match avsikt {
@@ -111,8 +111,8 @@ impl Back {
     fn folj_hand(&mut self, i: usize, p: Vec3, yaw: f32) {
         self.stenar[i] = p + vec3(0., 1., 0.) + fram(yaw) * 0.52;
     }
-    /// Tappat grepp (avhopp, frånkoppling eller omstart) lämnar stenen på
-    /// sista säkra platsen. Den får ingen ny identitet.
+    /// A lost grip (jumping off, disconnecting or a restart) leaves the stone at
+    /// its last safe place. It gets no new identity.
     pub fn hander(&mut self, mut hand: impl FnMut(u64) -> Option<(Vec3, f32)>) {
         for i in 0..ANTAL {
             if let Some(id) = self.hand[i] {
@@ -126,8 +126,8 @@ impl Back {
         }
     }
     fn tassar(&mut self) {
-        // En sten i fel läge har företräde. Om ingen ligger fel, följ en
-        // hand med sten. Ett tomt djur sitter kvar vid den verkliga raden.
+        // A stone in the wrong place comes first. If none lies wrong, follow a
+        // hand with a stone. An animal with nothing stays by the real row.
         let fel = || (0..ANTAL)
             .filter(|&i| self.fri(i) && self.stenar[i].distance(bo(i)) > 0.08)
             .min_by(|&i,&j| self.stenar[i].distance_squared(self.pibble).total_cmp(&self.stenar[j].distance_squared(self.pibble)));
@@ -157,7 +157,7 @@ impl Back {
     }
 }
 
-/// Räkna rörelse även när ingen ser platsen. Hastigheten stannar på servern.
+/// Count movement even when nobody sees the place. The speed stays on the server.
 #[derive(Clone, Copy, Default, PartialEq, Debug, Serialize, Deserialize)]
 pub struct Strand {
     pub bild: Back,
@@ -165,15 +165,15 @@ pub struct Strand {
 }
 
 impl Strand {
-    /// Luftstrålens svepta sträcka i just detta steg, inklusive riktning.
-    /// Även en stillastående kläpp kan få en knuff utan att slå.
+    /// The distance swept by the air jet in this very step, with its direction.
+    /// Even a clapper at rest can get a push without striking.
     pub fn vindstot(&mut self, fran: Vec3, till: Vec3, kraft: f32) -> bool {
         let v = till - fran;
         let l2 = v.length_squared();
         if l2 <= 0. || !l2.is_finite() || !kraft.is_finite() { return false; }
         let q = klapp(self.bild.vinkel);
-        // Två intilliggande delsträckor delar ändpunkt. Räkna bara den
-        // sträcka som faktiskt passerar kläppens närmaste punkt.
+        // Two adjoining stretches share an end point. Count only the
+        // stretch that really passes the clapper's nearest point.
         let t = (q - fran).dot(v) / l2;
         if !(0.0..1.0).contains(&t) { return false; }
         let nara = fran + v * t;
@@ -198,8 +198,8 @@ impl Strand {
     }
 }
 
-// Vridmoment kring en fri axel. Kraften i linan beror bara på lasten,
-// aldrig på föremålets namn. Skilj metallkontakt från en bromsande kropp.
+// Torque about a free axis. The force in the line depends only on the load,
+// never on the name of the object. Tell metal contact from a braking body.
 fn pendel(fart: &mut f32, v: f32, massa: f32, vind: f32, hinder: impl Fn(Vec3) -> bool) -> (f32, Option<f32>) {
     let g = crate::kropp::G;
     let moment = -g / ARM * v.sin() + 3.7 * vind * vind.abs() + g * massa * 0.55 / (2. * ARM * ARM);
@@ -293,7 +293,7 @@ mod prov {
         bromsad.steg(0., |_| true);
         kor(&mut bromsad, 1800, 0.);
         assert_eq!(bromsad.bild.slag, 0);
-        // En vinkelrät knuff längs axeln ger inget vridmoment.
+        // A push at right angles along the axis gives no torque.
         let mut sida = Strand::default();
         assert!(sida.vindstot(q, q + Vec3::X, 2.));
         kor(&mut sida, 1800, 0.);

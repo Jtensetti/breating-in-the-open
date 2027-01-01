@@ -1,4 +1,4 @@
-//! Vad som bor var. Allt räknas ur rutans koordinat, så ingen process behöver fråga någon annan.
+//! What lives where. Everything is worked out from the tile's coordinate, so no process needs to ask another.
 use crate::ipc::{CELL, Cell};
 use crate::sim::{Sim, Stat, Varelse};
 use karna::brus::{Slump, hash};
@@ -22,7 +22,7 @@ mod roads;
 
 pub struct Bo { pub id: u64, pub sort: Sort, pub pos: Vec3, pub folk: Option<u8>, pub nr: u16 }
 
-/// Suckarna: små fångade andetag som bara den nyfikna hittar. (plats, sort: 0 öppen, 1 infrusen, 2 högt upp)
+/// The Sighs: small caught breaths that only the curious find. (place, kind: 0 open, 1 frozen in, 2 high up)
 pub fn suckar() -> &'static [(Vec3, u8)] {
     static S: std::sync::OnceLock<Vec<(Vec3, u8)>> = std::sync::OnceLock::new();
     S.get_or_init(|| {
@@ -30,7 +30,7 @@ pub fn suckar() -> &'static [(Vec3, u8)] {
         for i in 0..VINDPELARE { let p = vindpelare(i); v.push((vec3(p.x, hojd(p.x, p.y) + 11.0, p.y), 2)); }
         for &(x, z, y, r) in &OAR[..11] { v.push((vec3(x - r * 0.6, y, z - r * 0.5), 0)); }
         for r in &REGION { v.push((vec3(r.mitt.x, hojd(r.mitt.x, r.mitt.y) + 34.0, r.mitt.y), 2)); }
-        // Resten ligger på de högsta och lägsta punkterna i varje grannskap: titta dit ögat dras
+        // The rest lie at the highest and lowest points of each neighbourhood: look where the eye is drawn
         for i in -8..8 { for j in -8..8 {
             if hash(i * 7 + 3, j * 13 + 5) > 0.42 { continue; }
             let (ox, oz) = (i as f32 * 170.0, j as f32 * 170.0);
@@ -42,7 +42,7 @@ pub fn suckar() -> &'static [(Vec3, u8)] {
             if (i,j)==(-1,3) { b=Some((0.,vec2(-100.,510.))); }
             if let Some((_, q)) = b { let h = hojd(q.x, q.y); v.push((vec3(q.x, h + 0.1, q.y), if h > 40.0 && hash(i, j) < 0.6 { 1 } else { 0 })); }
         } }
-        // Gamla Sigh-nummer ligger i sparfilerna. Utöka bara i slutet.
+        // Old Sigh numbers are in the save files. Extend only at the end.
         v.push((vec3(11., OAR[11].2, 555.), 0));
         for ort in YTTRE { v.push((vec3(ort.mitt.x,8.1,ort.mitt.y+11.),0)); }
         v.push((vec3(-174.,hojd(-174.,646.)+0.1,646.),0));
@@ -56,7 +56,7 @@ fn vakter(v: &mut Vec<(Sort, Vec2, Option<u8>, u16)>) {
         v.push((Sort::Ledare, b + vec2(4.0, 3.0), Some(i), i as u16));
         for k in 0..8 { let a = k as f32 * 0.785 + 0.4; v.push((Sort::Folk, b + vec2(a.cos(), a.sin()) * (11.0 + (k % 3) as f32 * 4.0), Some(i), i as u16)); }
         for k in 0..6 { let a = k as f32 * 1.047; v.push((Sort::Vakt, b + vec2(a.cos(), a.sin()) * 47.0, Some(i), 0)); }
-        // Folkets eget riddjur betar vid stallet
+        // The people's own mount grazes by the stable
         for k in 0..4 { let a = k as f32 * 1.57 + 0.9; v.push(([Sort::Stenbagge, Sort::Flotare, Sort::Vindlopare, Sort::Ragbock][i as usize], b + vec2(a.cos(), a.sin()) * 62.0, None, 0)); }
     }
     v.push((Sort::Ledare, LA + vec2(3.0, 4.0), None, 4));
@@ -211,13 +211,18 @@ pub fn ny_bo(s: &Sim, b: &Bo) -> Varelse {
             else if let Some(i) = islands::worker(e.id) { karna::island_life::island_story(i).worker }
             else if let Some((who, _)) = households::resident(b.id).or_else(|| drovers::speaker(b.id)) { who }
             else if b.sort == Sort::Folk { FOLKNAMN[(b.id % 97) as usize % 16] } else { "" };
-        // Vakterna i Lä skyddar alla mot Kvavet, men tar aldrig parti
+        // The guards in Leth protect everyone from The Hush, but never take sides
         e.stat = Arc::new(Stat { look: Default::default(), namn: roads::name(b.id).unwrap_or_else(||namn.into()), drakt: 0, vapen: 0, rider: None, klan: String::new(), klanid: 0, part, lag: Lag::Folk(b.folk.unwrap_or(4)), ver: 1 });
     }
     e.yaw = (b.id % 628) as f32 / 100.0;
     islands::resume(&mut e, s.tid);
     roads::resume(s, &mut e);
     if firebox::lone(e.id) { firebox::resume(s, &mut e); }
+    if let Some((name, shield)) = reach::elder(e.id, e.sort) {
+        let stat = Arc::make_mut(&mut e.stat);
+        (stat.namn, stat.ver) = (name.into(), 1);
+        e.maxhp *= 3.; e.hp = e.maxhp; e.skala = 1.2; e.sparr = Some(shield);
+    }
     e
 }
 #[cfg(test)]

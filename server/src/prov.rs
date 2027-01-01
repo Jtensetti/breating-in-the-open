@@ -1,4 +1,4 @@
-//! Punkt G och H: varje MMO-system provas av riktiga klienter mot en riktig server, även av dem som försöker fuska.
+//! Items G and H: every MMO system is tried by real clients against a real server, including those who try to cheat.
 use crate::bok::Bok;
 use crate::robot::*;
 use karna::data::*;
@@ -20,7 +20,7 @@ impl Prov {
         let mut p = Prov { tempo: 1, rs: vec![], fil, port, s: None, fel: 0, antal: 0, varld: Rc::new(Varld::ny()), namn: fig.iter().map(|f| f.namn.clone()).collect() };
         p.starta(extra); p
     }
-    /// Starta (om) servern på samma fil och logga in alla igen.
+    /// Start (or restart) the server on the same file and log everyone in again.
     fn starta(&mut self, extra: &str) {
         self.tempo = extra.split_once("--tempo ").and_then(|x| x.1.split(' ').next()).map_or(1, |x| x.parse().unwrap());
         self.rs.clear();
@@ -33,13 +33,13 @@ impl Prov {
     fn krav(&mut self, namn: &str, ok: bool) { self.antal += 1; if !ok { self.fel += 1; } println!("  {} {namn}", if ok { "ok " } else { "FEL" }); }
     fn kor(&mut self, sek: f32) { vanta(&mut self.rs, sek, |_| false); }
     fn tills(&mut self, sek: f32, f: impl FnMut(&mut [Robot]) -> bool) -> bool { vanta(&mut self.rs, sek, f) }
-    /// Gör något och kontrollera att servern säger nej av rätt skäl.
+    /// Do something and check that the server says no for the right reason.
     fn nekas(&mut self, namn: &str, i: usize, k: Kmd, skal: &str) { self.rs[i].mottaget.clear(); self.rs[i].s.kmd(k); let ok = self.tills(3.0, |r| r[i].mottaget.iter().any(|m| matches!(m, TillKlient::Nej(n) if n == skal))); if !ok { println!("      svar: {:?}", self.rs[i].mottaget.iter().filter(|m| matches!(m, TillKlient::Nej(_) | TillKlient::Sag { .. })).collect::<Vec<_>>()); } self.krav(&format!("nekas: {namn}"), ok); }
     fn gor(&mut self, i: usize, k: Kmd) { self.rs[i].s.kmd(k); self.kor(0.4); }
     fn har(&self, i: usize, s: Sak) -> i64 { self.saldo(i as i64 + 1, s) }
     fn saldo(&self, konto: i64, s: Sak) -> i64 { let db = rusqlite::Connection::open(&self.fil).unwrap(); db.query_row("SELECT antal FROM saldo WHERE konto=? AND sak=?", rusqlite::params![konto, s.0], |r| r.get(0)).unwrap_or(0) }
     fn pos(&self, i: usize) -> Vec3 { self.rs[i].s.jag.kropp.pos }
-    /// Slå mot en annan figur så länge, eller tills villkoret är sant.
+    /// Strike at another figure for this long, or until the condition holds.
     fn sla(&mut self, i: usize, mal: u64, sek: f32, mut klar: impl FnMut(&mut [Robot]) -> bool) -> bool {
         let extra = self.tempo - 1;
         let ok = vanta(&mut self.rs, sek, |r| { for _ in 0..extra { r[i].varv(); } let p = r[i].s.jag.kropp.pos; if let Some(g) = r[i].s.andra.get(&mal) { let d = g.r.pos - p; let v = vec2(d.x, d.z); r[i].hand = Some(Indata { yaw: v.x.atan2(v.y), dir: if v.length() > 1.5 + g.ser.sort.def().r { v.normalize() } else { Vec2::ZERO }, knappar: knapp::SLAG, ..Default::default() }); } klar(r) });
@@ -69,7 +69,7 @@ fn handel(port: u16) -> bool {
     p.nekas("lägga fram mer än man har", 0, Kmd::BytLagg(vec![(tra, 4000)]), "har_inte");
     p.nekas("samma sak två gånger så att det blir för mycket", 0, Kmd::BytLagg(vec![(tra, 40), (tra, 40)]), "har_inte");
     p.nekas("påhittat föremål", 0, Kmd::BytLagg(vec![(Sak(9999), 1)]), "fel_byt");
-    // Lova bort samma sak på två ställen
+    // Promise the same thing in two places
     p.gor(0, Kmd::BytLagg(vec![(tra, 55)])); p.gor(0, Kmd::Salj { sak: tra, antal: 55, pris: 1 }); p.gor(0, Kmd::BytKlar); p.gor(1, Kmd::BytLagg(vec![(bris, 1)])); p.gor(1, Kmd::BytKlar); p.gor(0, Kmd::BytKlar);
     p.krav("fusk: samma timmer i ett byte och på torget", p.har(0, tra) == 0 && p.har(1, tra) == 65 && p.har(1, bris) == 90);
     p.gor(1, Kmd::SeMarknad);
@@ -87,7 +87,7 @@ fn handel(port: u16) -> bool {
     p.nekas("byta med någon långt bort", 2, Kmd::BytBjud("Bo".into()), "for_langt");
     p.nekas("smida utan smedja och material", 0, Kmd::Tillverka(Sak::rustning(0, 0, 0)), "behover_smedja");
     p.nekas("bära det man inte har", 0, Kmd::Utrusta(Sak::rustning(0, 0, 2)), "har_inte");
-    // Krasch mitt i: servern dödas hårt och allt finns kvar
+    // A crash in the middle: the server is killed hard and everything is still there
     let fore: Vec<i64> = (0..2).flat_map(|i| [p.har(i, tra), p.har(i, bris)]).collect(); if let Some(b) = &mut p.s { let _ = b.0.kill(); } p.s = None; p.starta("");
     let efter: Vec<i64> = (0..2).flat_map(|i| [p.har(i, tra), p.har(i, bris)]).collect(); p.krav("allt finns kvar efter en hård krasch", fore == efter);
     p.slut()
@@ -115,7 +115,7 @@ fn klan(port: u16) -> bool {
     let kl = p.rs[0].s.mer.klan;
     p.nekas("belägra en nybyggd bas", 2, Kmd::Belagra(kl), "bas_skyddad");
     let id = mur(&p.rs[2]).map_or(0, |m| m.0); p.sla(2, id, 5.0, |_| false); p.krav("fusk: riva muren utan belägring", mur(&p.rs[2]).is_some_and(|m| m.1 > 0.99));
-    // Åtta dygn senare
+    // Eight days later
     p.gor(0, Kmd::BasTimme(20)); p.starta("--starttid 1700000");
     p.nekas("belägra egen bas", 0, Kmd::Belagra(kl), "samma_folk");
     p.gor(2, Kmd::Belagra(kl)); p.kor(1.5); let bel = p.rs[0].s.vmer.baser.iter().find(|b| b.0 == kl).and_then(|b| b.3);
@@ -132,7 +132,7 @@ fn klan(port: u16) -> bool {
     p.slut()
 }
 fn strid(port: u16) -> bool {
-    // Härdarna och Strömfolket är fientliga från början, Härdarna och Rimvakten vaksamma
+    // The Hearthbound and The Merefolk are hostile from the start, The Hearthbound and The Skeld Watch wary
     let y = vec2(455.0, 235.0); let f = by(0) + vec2(25.0, 25.0);
     let stark = |n: &str, folk, q| Figur { utr: Some((0, 2)), fron: 20, ..figur(n, folk, q, 400) };
     let mut p = Prov::ny("strid", port, &[figur("Alva", 0, y, 400), figur("Bo", 1, y + vec2(3.0, 0.0), 400), figur("Cia", 2, y + vec2(0.0, 3.0), 400), figur("Dan", 0, y + vec2(-3.0, 0.0), 400), stark("Ek", 1, y + vec2(4.0, 5.0)), figur("Fia", 1, f, 400), figur("Gry", 0, f + vec2(2.0, 0.0), 400)], "");
@@ -142,7 +142,7 @@ fn strid(port: u16) -> bool {
     p.sla(0, 3, 3.0, |_| false); p.krav("vaksamma folk kan inte skada varandra på Ytan", hel(&p, 2));
     p.sla(5, 7, 3.0, |_| false); p.krav("ingen skadas i en fredad by", hel(&p, 6) && !p.rs[5].s.andra.get(&7).is_some_and(|g| g.ser.fientlig));
     let r = p.sla(0, 2, 12.0, |r| r[1].s.jag.hp < r[1].s.jag.maxhp * 0.8); p.krav("fientliga folk kan slåss på Ytan", r && p.rs[0].s.andra[&2].ser.fientlig);
-    // Någon mycket starkare jagar en nybörjare
+    // Someone much stronger hunts a beginner
     let hp = p.rs[0].s.jag.hp; p.sla(4, 1, 1.4, |r| r[0].s.jag.hp < hp - 0.5); let d = hp - p.rs[0].s.jag.hp; p.krav(&format!("skyddet dämpar slag mot svagare ({d:.1} skada)"), d > 0.0 && d < 14.0);
     let ok = p.sla(4, 1, 60.0, |r| r[4].s.mer.brott.markt_till > 0.0); p.krav("den som jagar nybörjare blir märkt inför hela världen", ok && p.rs[5].sag("markt"));
     p.kor(0.5); let x = p.rs[2].s.andra.get(&5).is_some_and(|g| g.ser.fientlig); p.krav("den märkte är laglig för alla, även vaksamma", x);
@@ -162,7 +162,7 @@ fn krig(port: u16) -> bool {
     p.kor(4.0); p.krav("jämnt läge: ingen tar pelaren", p.rs[0].s.vmer.vindpelare[1].agare.is_none());
     let fore = p.rs[0].s.vmer.par;
     p.rs[1].hand = Some(Indata { dir: vec2(-1.0, 0.0), knappar: knapp::SPRING, ..Default::default() });
-    p.kor(12.0); p.rs[1].hand = Some(Indata::default()); p.rs[0].hand = None; p.rs[0].h.mal = Mal::Hall(hojdpunkt(q), 8.0); // Pelaren måste försvaras mot Kväven också
+    p.kor(12.0); p.rs[1].hand = Some(Indata::default()); p.rs[0].hand = None; p.rs[0].h.mal = Mal::Hall(hojdpunkt(q), 8.0); // The pillar must be defended against The Hush too
     let ok = p.tills(110.0, |r| r[0].s.vmer.vindpelare[1].agare == Some(0)); println!("      Alva {:?} hp {} Bo {:?} pelare {:?}", p.pos(0), p.rs[0].s.jag.hp, p.pos(1), p.rs[0].s.vmer.vindpelare[1]); p.krav("den som håller platsen tar pelaren", ok && p.rs[2].s.vmer.vindpelare[1].agare == Some(0));
     p.krav("alla får veta det", p.rs[2].sag("vindpelare_tagen")); p.krav("erövringen höjer inte någons förtroende", (0..6).all(|i| p.rs[0].s.vmer.par[i] <= fore[i] + 0.5));
     p.gor(0, Kmd::GruppBjud("Bo".into())); p.gor(1, Kmd::GruppJa); p.krav("grupper kan blanda folk", p.rs[0].s.mer.grupp.len() == 2);
@@ -175,7 +175,7 @@ fn karavan(port: u16) -> bool {
     p.nekas("skicka karavan utan insats", 3, Kmd::Karavan(0), "har_inte_rad"); p.nekas("skicka karavan till där man står", 4, Kmd::Karavan(1), "fel_plats"); p.nekas("skicka karavan mitt i vildmarken", 1, Kmd::Karavan(2), "fel_plats");
     p.gor(0, Kmd::Karavan(1)); p.krav("insatsen ligger i vagnen", p.har(0, Sak::Bris) == 100 - KARAVAN_INSATS as i64); p.nekas("två karavaner samtidigt", 0, Kmd::Karavan(2), "har_vagn");
     let vag = |r: &Robot| r.s.andra.values().find(|g| g.ser.sort == Sort::Vagn && g.r.hp > 0.0).map(|g| (g.ser.id, g.r.hp));
-    // Vagnen rullar bara med eskort: Alva går bredvid
+    // The cart rolls only with an escort: Alva walks beside it
     p.kor(1.0); if let Some((v, _)) = vag(&p.rs[0]) { p.rs[0].hand = None; p.rs[0].h.mal = Mal::Folj(v); }
     let ok = p.tills(90.0, |r| vag(&r[2]).is_some_and(|v| r[2].s.andra[&v.0].r.pos.distance(r[2].s.jag.kropp.pos) < 18.0)); println!("      väg {led:?} by {:?}", by(1)); println!("      Alva {:?} vagn {:?} Cia {:?}", p.pos(0), p.rs[0].s.andra.values().find(|g| g.ser.sort == Sort::Vagn).map(|g| (g.r.pos, g.r.hp)), p.pos(2)); p.krav("karavanen kommer längs vägen", ok);
     let Some((v, hp)) = vag(&p.rs[2]) else { return p.slut() };
@@ -206,7 +206,7 @@ fn chatt(port: u16) -> bool {
     p.gor(1, Kmd::Rapportera { namn: "Alva".into(), text: "skräp".into() }); let n: i64 = rusqlite::Connection::open(&p.fil).unwrap().query_row("SELECT COUNT(*) FROM kv WHERE nyckel LIKE 'rapport:%'", [], |r| r.get(0)).unwrap(); p.krav("rapporten sparas hos den som driver världen", n == 1);
     p.slut()
 }
-/// Punkt H: klienter som ljuger.
+/// Item H: clients that lie.
 fn fusk(port: u16) -> bool {
     let q = vec2(455.0, 235.0);
     let mut p = Prov::ny("fusk", port, &[figur("Alva", 0, q, 100), figur("Bo", 1, q + vec2(12.0, 0.0), 100), figur("Vittne", 2, q + vec2(6.0, 6.0), 100)], "");
@@ -216,12 +216,12 @@ fn fusk(port: u16) -> bool {
         let a = syns(&p, 1); p.rs[0].hand = Some(Indata { dir: d, knappar: knapp::SPRING, ..Default::default() }); p.kor(1.5); p.rs[0].hand = Some(Indata::default()); p.kor(0.4); let l = syns(&p, 1).distance(a);
         p.krav(&format!("{namn}: {l:.1} m på 1,9 s"), l < 1.9 * 8.8 * 1.25 && syns(&p, 1).is_finite());
     }
-    // Skicka tio gånger fler steg än tiden medger
+    // Send ten times more steps than time allows
     let a = syns(&p, 1); let t = std::time::Instant::now(); while t.elapsed().as_secs_f32() < 3.0 { for r in p.rs.iter_mut() { r.varv(); } p.rs[0].hand = Some(Indata { dir: vec2(0.0, 1.0), knappar: knapp::SPRING, ..Default::default() }); for _ in 0..9 { p.rs[0].varv(); } std::thread::sleep(std::time::Duration::from_millis(33)); }
     p.rs[0].hand = Some(Indata::default()); p.kor(1.0); let l = syns(&p, 1).distance(a); p.krav(&format!("tio gånger fler steg: {l:.1} m på 4 s"), l < 4.0 * 8.8 * 1.25);
-    // Ljug om var du är: klientens egen position spelar ingen roll
+    // Lie about where you are: the client's own position does not matter
     let a = syns(&p, 1); p.rs[0].s.jag.kropp.pos = vec3(0.0, 500.0, 0.0); p.kor(0.7); p.krav("påstå att man är någon annanstans", syns(&p, 1).distance(a) < 1.0);
-    // Skada: slå på 12 meters håll och slå fortare än svärdet
+    // Damage: strike from 12 metres away and faster than the sword
     let h = p.rs[1].s.jag.hp; let d = syns(&p, 2) - syns(&p, 1); p.rs[0].hand = Some(Indata { yaw: d.x.atan2(d.z), knappar: knapp::SLAG, ..Default::default() }); p.kor(2.0); p.krav("slå någon utom räckhåll", p.rs[1].s.jag.hp >= h - 0.01);
     let m = p.rs[1].s.jag.maxhp; p.sla(0, 2, 12.0, |r| r[1].s.jag.hp < m - 1.0); let h = p.rs[1].s.jag.hp; let t = std::time::Instant::now();
     while t.elapsed().as_secs_f32() < 2.0 { let (a, b) = (p.pos(0), p.pos(1)); let d = b - a; for k in 0..10u16 { p.rs[0].hand = None; p.rs[0].ind = Indata { yaw: d.x.atan2(d.z), knappar: if k % 2 == 0 { knapp::SLAG } else { 0 }, dir: vec2(d.x, d.z).normalize_or_zero(), pitch: 0.0 }; let i = p.rs[0].ind; p.rs[0].s.las(); p.rs[0].s.steg(i); } p.rs[1].varv(); p.rs[2].varv(); std::thread::sleep(std::time::Duration::from_millis(33)); }
@@ -229,7 +229,7 @@ fn fusk(port: u16) -> bool {
     // Skapa saker
     let f = p.har(0, Sak::Bris); p.nekas("tillverka pengar", 0, Kmd::Tillverka(Sak::Bris), "finns_inte"); p.nekas("tillverka påhittat", 0, Kmd::Tillverka(Sak(65535)), "finns_inte"); p.gor(0, Kmd::Ata(Sak::rustning(0, 0, 0))); p.gor(0, Kmd::ValjFolk(3)); p.krav("inget föremål och inget folkbyte gick igenom", p.har(0, Sak::Bris) == f && p.rs[0].s.mer.folk == 0);
     p.gor(0, Kmd::GaUt); p.gor(0, Kmd::VaknaUpp); p.gor(0, Kmd::Framme); let a = syns(&p, 1); p.kor(0.5); p.krav("vakna upp och gå ut fungerar inte som resa", syns(&p, 1).distance(a) < 1.0 && a.distance(hojdpunkt(q)) < 80.0);
-    // Logga in som någon annan, med skräp och med en karaktärsfil man skrivit själv
+    // Log in as someone else, with junk and with a character file you wrote yourself
     let adr = format!("127.0.0.1:{port}"); let v = p.varld.clone();
     let prova = |p: &mut Prov, namn: &str, nyckel: &str, import: Option<Vec<u8>>| { let mut s = karna::session::Session::ny(&adr, namn, nyckel, v.clone()).unwrap(); if let Some(d) = import { s.importera(d); } for _ in 0..90 { s.las(); s.steg(Indata::default()); for r in &mut p.rs { r.varv(); } std::thread::sleep(std::time::Duration::from_millis(33)); if s.fas == Fas::Nekad || (s.fas == Fas::Inne && !s.mer.namn.is_empty()) { break; } } s };
     let s = prova(&mut p, "Bo", "gissad-nyckel", None); p.krav("logga in som någon annan", s.fas == Fas::Nekad && s.nekad == "fel_nyckel");
@@ -237,7 +237,7 @@ fn fusk(port: u16) -> bool {
     let s = prova(&mut p, "Rik", "hemlig-Rik", Some(rik.clone())); let tak = crate::innehall::suckar().len() as u16 + 60;
     let b = s.mer.saker.iter().filter(|x| x.0 == Sak::Bris).map(|x| x.1).sum::<u32>(); p.krav(&format!("ändrad karaktärsfil ger inga saker ({b} bris, styrka {})", s.mer.fron), s.fas == Fas::Inne && b < 100 && s.mer.drakt.is_none() && s.mer.klan == 0 && s.mer.fron < 200);
     p.krav(&format!("ändrad karaktärsfil, import på: styrka {} av högst {tak}, ingen klan och inget på kroppen", s.mer.fron), s.fas == Fas::Inne && s.mer.drakt.is_none() && s.mer.klan == 0 && s.mer.fron <= tak);
-    // En äkta fil från en värld tar med sig sakerna (AGANDE.md, löfte 5). Ändras en enda siffra i den följer inget med
+    // A genuine file from one world brings its items (AGANDE.md, promise 5). Change a single number in it and nothing comes along
     p.gor(0, Kmd::Exportera); p.kor(1.0); let fil = p.rs[0].mottaget.iter().rev().find_map(|m| if let TillKlient::Karaktar(d) = m { Some(d.clone()) } else { None }).unwrap_or_default();
     let bris = |s: &karna::session::Session| s.mer.saker.iter().filter(|x| x.0 == Sak::Bris).map(|x| x.1).sum::<u32>(); let har = p.har(0, Sak::Bris) as u32;
     let s = prova(&mut p, "Akta", "hemlig-Akta", Some(fil.clone())); p.krav(&format!("en äkta karaktärsfil tar med sig sakerna ({} av {har} bris)", bris(&s)), s.fas == Fas::Inne && har > 0 && bris(&s) == har);
@@ -245,12 +245,12 @@ fn fusk(port: u16) -> bool {
     p.starta("--publik 127.0.0.1"); let s = prova(&mut p, "Rik2", "hemlig-Rik2", Some(rik)); p.krav("ändrad karaktärsfil nekas i en öppen värld", s.fas == Fas::Nekad && s.nekad == "import_av");
     let sock = std::net::UdpSocket::bind("0.0.0.0:0").unwrap(); let mut sl = karna::brus::Slump(9); for i in 0..20_000 { let n = sl.n(1300); let b: Vec<u8> = (0..n).map(|_| sl.nasta() as u8).collect(); let _ = sock.send_to(&b, ("127.0.0.1", port + (i % 2) as u16)); if i % 400 == 0 { p.kor(0.034); } }
     p.kor(1.5); p.krav("20 000 skräppaket stör ingen", p.rs.iter().all(|r| r.s.fas == Fas::Inne && r.s.tyst_ms() < 600));
-    // Den interna porten släpper inte in någon utan nyckel
+    // The internal port lets nobody in without a key
     if let Ok(mut c) = std::net::TcpStream::connect(("127.0.0.1", port)) { use std::io::{Read, Write}; let _ = c.write_all(&[0xff; 4096]); let _ = c.set_read_timeout(Some(std::time::Duration::from_secs(2))); let mut b = [0u8; 64]; let _ = c.read(&mut b); }
     p.kor(1.0); p.krav("skräp på den interna porten stör ingen", p.rs.iter().all(|r| r.s.fas == Fas::Inne && r.s.tyst_ms() < 600));
     p.slut()
 }
-/// Punkt C: hundratusen karaktärer i boken, och nästa person kommer ändå in. Utan --tak finns ingen gräns.
+/// Item C: a hundred thousand characters in the book, and the next person still gets in. Without --tak there is no limit.
 /// Three clients in one world compare what they see, and time how long a step takes to reach a neighbour.
 fn delat(port: u16) -> bool {
     let mut lives: Vec<_> = { let d = towns::people::district(0); d.town.buildings.iter().take(60).flat_map(|b| d.family(b, 0)).collect() };
@@ -303,7 +303,7 @@ fn tak(port: u16) -> bool {
     let ok = p.tills(5.0, |r| r[3].s.fas == Fas::Inne); let id = p.rs[3].s.id; p.krav(&format!("en ny karaktär får nummer {id}"), ok && id == 100_001);
     p.slut()
 }
-/// Håller ett slag eller en klanbas igång så att den går att fotografera från klienten.
+/// Keeps a battle or a clan base going so that it can be photographed from the client.
 pub fn scen(del: &str, port: u16, sek: f32) -> bool {
     let fil = provfil("scen"); let bas = del == "bas"; let q = basplats(3);
     let platser: Vec<(Sort, Vec2, f32)> = { let mut v = vec![]; for k in 0..20 { let a = k as f32 * std::f32::consts::TAU / 20.0; let s = if k == 4 { Sort::Byggport } else if k % 5 == 1 { Sort::Byggtorn } else { Sort::Byggmur }; v.push((s, vec2(a.cos(), a.sin()) * 11.5, std::f32::consts::FRAC_PI_2 + a)); } v.push((Sort::Byggsmedja, vec2(-5.0, 4.0), 0.6)); v };

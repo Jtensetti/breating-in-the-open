@@ -16,7 +16,7 @@ pub const RUTA: f32 = 128.0;
 pub type Nyckel = (bool, i32, i32);
 #[derive(Clone, Copy)]
 pub struct Order { pub nyckel: Nyckel, pub lod: u8 }
-pub struct Klar { pub blocks: Vec<crate::streets::Batch>, pub accents: Vec<ecology::Plant>, pub vegetation: Vec<ecology::Plant>, land_indices: usize, pub ground: Vec<Mark>, pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub trail: Option<Vec<f32>>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
+pub struct Klar { pub blocks: Vec<crate::streets::Batch>, pub accents: Vec<ecology::Plant>, pub vegetation: Vec<ecology::Plant>, land_indices: usize, pub ground: Vec<Mark>, pub soaks: Vec<f32>, pub nyckel: Nyckel, pub lod: u8, pub p: Vec<Vec3>, pub n: Vec<Vec3>, pub f: Vec<[f32; 4]>, pub trail: Option<Vec<f32>>, pub ix: Vec<i32>, pub vp: Vec<Vec3>, pub vf: Vec<[f32; 4]>, pub gras: Vec<Vec<(Vec3, [f32; 4], f32)>>, pub obj: Vec<Obj>, pub oar: Vec<crate::skargard::Himmelo> }
 
 pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
     let v = brus(x * 0.013 + 7.0, z * 0.013); let w = brus(x * 0.09, z * 0.09 + 40.0);
@@ -129,12 +129,9 @@ fn surface_water(tile: &mut Klar, n: usize, channel: bool, far: bool, ground: &[
         for i in (0..n).step_by(stride) {
             let a = j * row + i;
             let corners = [a, a + stride, a + row * stride, a + (row + 1) * stride];
-            if corners.iter().all(|&k| ground[k] != Mark::Vatten && tile.p[k].y > 0.3) {
-                continue;
-            }
-            let quad = corners.map(|k| {
+            let mut stream_at = |k: usize| {
                 let bed = tile.p[k];
-                let stream = if channel {
+                if channel {
                     *cached[k].get_or_insert_with(|| {
                         let at = vec2(bed.x, bed.z);
                         if !far {
@@ -147,7 +144,16 @@ fn surface_water(tile: &mut Klar, n: usize, channel: bool, far: bool, ground: &[
                     })
                 } else {
                     None
-                };
+                }
+            };
+            // High water reaches further up the bank than the drawn bed does.
+            if corners.iter().all(|&k| ground[k] != Mark::Vatten && tile.p[k].y > 0.3
+                && stream_at(k).is_none_or(|(level, ..)| tile.p[k].y > level + karna::kropp::ground::HIGH_WATER)) {
+                continue;
+            }
+            let quad = corners.map(|k| {
+                let bed = tile.p[k];
+                let stream = stream_at(k);
                 // R is depth, G identifies the water, BA carry signed X/Z m/s.
                 let at = vec2(bed.x, bed.z);
                 let (level, kind, velocity) = stream.unwrap_or_else(|| {
@@ -234,7 +240,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
     let h: Vec<f32> = (0..w * w).map(|i| hit(under, ox + ((i % w) as f32 - 1.0) * steg, oz + ((i / w) as f32 - 1.0) * steg)).collect();
     let hh = |i: usize, j: usize| h[(j + 1) * w + i + 1];
     let k = n + 1;
-    let mut r = Klar { blocks: Vec::new(), accents: Vec::new(), vegetation: Vec::new(), land_indices: 0, ground: Vec::new(), nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], trail: None, ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
+    let mut r = Klar { blocks: Vec::new(), accents: Vec::new(), vegetation: Vec::new(), land_indices: 0, ground: Vec::new(), soaks: Vec::new(), nyckel: o.nyckel, lod: o.lod, p: Vec::with_capacity(k * k), n: vec![], f: vec![], trail: None, ix: Vec::with_capacity(n * n * 6), vp: vec![], vf: vec![], gras: vec![], obj: vec![], oar: crate::skargard::bygg(o) };
     let mut marker = vec![Mark::Sten; k * k];
     let mut vagar = vec![f32::INFINITY; k * k];
     let mut understory=vec![None;k*k];
@@ -261,20 +267,25 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             for (a,b) in f[..3].iter_mut().zip(rgb(bed.tint)) { *a=lerp(*a,b,0.67); }
         }
         if !under {
+            vagar[j * k + i] = vag_avst(p);
             use woodland::Stand::*;
             let habitat=if strand::near(p){None}else{woodland::survey(p,y,m)};
             understory[j*k+i]=habitat;
             if let Some(stand)=habitat {
                 let colour=match stand {
                     Broadleaf=>0xa67b43, Conifer=>0x44583e, Mixed=>0x867340,
-                    Clearing=>0xb9c75d, Bog=>0x615537, Skerry=>0x7d8171,
+                    Clearing=>0xb9c75d, Bog=>0x615537, Skerry=>0x7d8171, Jungle=>0x3d4a22,
                 };
                 let tint=if m==Mark::Sno {0.09}else{0.35+0.38*brus(x*0.095,z*0.095)};
                 for (a,b) in f[..3].iter_mut().zip(rgb(colour)) { *a=lerp(*a,b,tint); }
             }
             strandline::tint(p,y,&mut f);
+            // Turned earth, lighter where the strip lies fallow this year.
+            if let Some(s) = ecology::tillage::strip(p, vagar[j * k + i], m) && !s.hedge {
+                let soil = if s.crop == ecology::tillage::Crop::Fallow {0x8e8a4a} else {0x6f5138};
+                for (a,b) in f[..3].iter_mut().zip(rgb(soil)) { *a=lerp(*a,b,0.7); }
+            }
             // Worn earth on roads and market squares
-            vagar[j * k + i] = vag_avst(p);
             let v = vagar[j * k + i] + (brus(x * 0.3, z * 0.3) - 0.5) * 2.2;
             let torg = (0..4).map(|i| p.distance(by(i)) - 22.0).chain([p.distance(LA) - 34.0]).fold(1e9, f32::min) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
             if y > 0.4 && !matches!(m, Mark::Lava | Mark::Vatten) {
@@ -373,10 +384,16 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             let m = marker[cj * k + ci]; let m2 = marker[(cj + 1) * k + ci + 1];
             if m != m2 || !matches!(m, Mark::Gras | Mark::Ljung | Mark::Moss) { continue; }
             let (x0, z0) = (ox + ci as f32 * 2.0, oz + cj as f32 * 2.0);
-            let tat = if under { 2 } else { (mjuk(0.25, 0.6, fbm(x0 * 0.03, z0 * 0.03, 2)) * 7.0) as i32 + 2 };
+            // Crops stand in rows of their own colour. The soil between stays bare.
+            let crop = if under { None } else { ecology::tillage::strip(vec2(x0 + 1., z0 + 1.), vagar[cj * k + ci], m).filter(|s| !s.hedge && s.crop != ecology::tillage::Crop::Fallow) };
+            let tat = if crop.is_some() { 10 } else if under { 2 } else { (mjuk(0.25, 0.6, fbm(x0 * 0.03, z0 * 0.03, 2)) * 7.0) as i32 + 2 };
             for t in 0..tat {
                 let s = |k: i32| hash(x0 as i32 * 31 + t * 7 + k * 101, z0 as i32 * 17 + k * 13);
-                let (x, z) = (x0 + s(1) * 2.0, z0 + s(2) * 2.0);
+                let (mut x, mut z) = (x0 + s(1) * 2.0, z0 + s(2) * 2.0);
+                if crop.is_some() && let Some(s) = ecology::tillage::strip(vec2(x, z), vagar[cj * k + ci], m) {
+                    x = (x - s.across.x * s.row * 0.9).clamp(x0, x0 + 2.);
+                    z = (z - s.across.y * s.row * 0.9).clamp(z0, z0 + 2.);
+                }
                 // Only test individual blades in cells close enough to touch a road.
                 if !under && ((vagar[cj*k+ci] < 9. && vag_avst(vec2(x, z)) < 3.4) || (0..4).any(|i| by(i).distance(vec2(x, z)) < 24.0) || LA.distance(vec2(x, z)) < 36.0) { continue; }
                 if harbour && expanse::landings::fixtures().iter().any(|s| s.solid.avst(x,z).0 < 0.25) { continue; }
@@ -406,6 +423,17 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                     Some(Bog)=>{size*=1.45; f[3]=0.;}
                     Some(Skerry)=>continue,
                     _=>{}
+                }
+                if let Some(strip) = crop {
+                    use ecology::tillage::Crop::*;
+                    let (leaf, tall, bud) = match strip.crop {
+                        Rye => (if s(5) < 0.6 { 0xdcb455 } else { 0xb98f3c }, 1.75, 0.),
+                        Beans => (0x3f7a36, 1.35, if s(4) < 0.2 { 0.25 } else { 0. }),
+                        _ => (if s(5) < 0.5 { 0x5f8f4a } else { 0x7a4a5e }, 0.8, 0.),
+                    };
+                    for (a,b) in f[..3].iter_mut().zip(rgb(leaf)) { *a = lerp(*a, b, 0.86); }
+                    size = tall * (0.85 + 0.3 * s(6));
+                    f[3] = bud;
                 }
                 if !under && foundry::nearby(p) {
                     // The corners of a 2 m grid square can miss a slag edge.
@@ -471,6 +499,7 @@ fn render_tile(order: Order, world: &Varld) -> Klar {
         }
     }
     if order.lod != 0 { return tile; }
+    tile.soaks = tile.ground.iter().map(|&m| crate::rita::soak(m)).collect();
     let mut duplicates = std::collections::HashMap::new();
     for cell in tile.ix[..tile.land_indices].chunks_exact_mut(6) {
         let origin = tile.p[cell[0] as usize];
@@ -484,6 +513,7 @@ fn render_tile(order: Order, world: &Varld) -> Klar {
                 tile.n.push(tile.n[k]);
                 tile.f.push(tile.f[k]);
                 tile.ground.push(bed);
+                tile.soaks.push(tile.soaks[k]);
                 if let Some(trail) = &mut tile.trail { trail.push(trail[k]); }
                 copy
             });
@@ -612,6 +642,7 @@ pub fn ytterkarta(n: usize) -> Vec<u8> {
 #[cfg(test)]
 mod yttre_prov {
     use super::*;
+    use karna::kropp::ground;
 
     #[test]
     fn molten_bearings_follow_both_fissures_after_byte_packing() {
@@ -665,7 +696,7 @@ mod yttre_prov {
                 for (&v,c) in tile.vp.iter().zip(&tile.vf) {
                     if c[0] <= 0. {continue;}
                     let q=vec2(v.x,v.z);
-                    assert_eq!(v.y,env.vatten(v));
+                    assert_eq!(ground::lifted(v.y, ground::high_water(v, env.tid)), env.vatten(v));
                     if q.distance(at) > 5. {continue;}
                     let s=waters::sample(q).unwrap();
                     assert!(!s.lava);
@@ -709,7 +740,8 @@ mod yttre_prov {
                     assert_eq!((p.y, colour[1]), (0., 0.));
                     continue;
                 };
-                assert_eq!(p.y, env.vatten(p));
+                // The mesh holds the mark. The shader adds the rise.
+                assert_eq!(ground::lifted(p.y, ground::high_water(p, env.tid)), env.vatten(p));
                 assert_eq!(colour[1], 0.5);
                 let current = vec2(colour[2], colour[3]) * 4. - Vec2::splat(2.);
                 assert!(current.distance(s.current) < 0.001);
@@ -817,6 +849,7 @@ fn the_contact_mesh_tracks_eight_beds_and_both_depths() {
         let tile = render_tile(Order {nyckel: key, lod:0}, &world);
         assert_eq!(tile.ground.len(), tile.p.len());
         assert_eq!(tile.ground.len(), tile.f.len());
+        assert_eq!(tile.soaks.len(), tile.p.len());
         let ordinary = 65 * 65 + 8 * 65;
         println!("Contact mesh {key:?}: {} standard vertices, {} additional", ordinary, tile.p.len() - ordinary);
         let mut contacts = 0;

@@ -167,6 +167,15 @@ fn grove(b: &mut B, k: Kind, d: usize) {
             vec3(1.49, 1.05, 1.31),
             0.62,
         ),
+        Fig => (
+            0x6d5a4c,
+            0x9a836b,
+            [0x17402f, 0x2c6a3a, 0x6f9a3c],
+            7.1,
+            2.9,
+            vec3(2.55, 0.92, 2.45),
+            0.48,
+        ),
         _ => (
             0x54382d,
             0x886047,
@@ -177,8 +186,8 @@ fn grove(b: &mut B, k: Kind, d: usize) {
             -0.31,
         ),
     };
-    let r = if k == Birch { 0.32 } else { 0.41 };
-    let radius = if k == Oak { 0.31 } else { 0.21 };
+    let r = match k { Birch => 0.32, Fig => 0.66, _ => 0.41 };
+    let radius = if matches!(k, Oak | Fig) { 0.31 } else { 0.21 };
     let fork = vec3(lean * 0.38, split, 0.07);
     let sides = [10, 6, 4][d];
     bole(b.f(bark), -Y * 0.30, fork, r, radius, sides);
@@ -242,6 +251,15 @@ fn grove(b: &mut B, k: Kind, d: usize) {
         crown(b, centre, ext * (0.76 + f * 0.24), colour, angle, d);
     }
     crown(b, tip + Y * 0.61, ext * 1.14, colour, 4.14, d);
+    if k == Fig && d < 2 {
+        // Air roots hang from the boughs. The longest nearly reach the ground.
+        for j in 0..[7, 3][d] {
+            let u = ray(0.35 + TURN * j as f32);
+            let top = fork + u * (1.5 + 0.34 * (j % 4) as f32) + Y * 1.1;
+            let foot = vec3(top.x * 0.93, [0.5, 2.4, 1.3][j % 3], top.z * 0.93);
+            timber(b.f(if j % 2 == 0 { bark } else { 0x4d6a38 }), top, foot, 0.06, 0.035, 3);
+        }
+    }
     if k == Pine && d == 0 {
         for j in 0..6 {
             let u = ray(TURN * j as f32);
@@ -629,7 +647,7 @@ pub(crate) fn mesh(kind: Kind, detail: u8) -> Nat {
     // In a grove, CUSTOM0.xy carries sway per metre and the height of
     // the rigid base. Buds, stems and luminous tips move as one plant.
     let (flex, base) = match kind {
-        Oak | Pine | Fir | Alder => (0.023, 1.4),
+        Oak | Pine | Fir | Alder | Fig => (0.023, 1.4),
         Birch | Palm => (0.035, 1.4),
         Bluebell | CottonGrass | Willowherb => (0.155, 0.),
         Reed | Rush | Sedge | Fern | Bracken | GlowFern => (0.105, 0.),
@@ -640,7 +658,7 @@ pub(crate) fn mesh(kind: Kind, detail: u8) -> Nat {
     };
     b.led = [flex, base, 0., -99.];
     match kind {
-        Oak | Pine | Birch | Alder => grove(&mut b, kind, d),
+        Oak | Pine | Birch | Alder | Fig => grove(&mut b, kind, d),
         Fir => fir(&mut b, d),
         Palm => palm(&mut b, d),
         Snag => snag(&mut b, d),
@@ -734,7 +752,7 @@ mod tests {
             CrystalFan,
         ];
         for k in [
-            Oak, Birch, Fir, Pine, Alder, Palm, Snag, Stump, Log, Rush, Fern, Heath, Litter, Cap,
+            Oak, Fig, Birch, Fir, Pine, Alder, Palm, Snag, Stump, Log, Rush, Fern, Heath, Litter, Cap,
             Glow, Reed, Thistle, Moss, Needle,
         ]
         .into_iter()

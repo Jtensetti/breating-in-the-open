@@ -36,7 +36,7 @@ float pensel(vec2 p) {
 
 void fragment() {
 	if (blad > 0.5) {
-		// De tunna ribborna försvinner på avstånd, men den ljusa randen består.
+		// The thin ribs disappear at a distance, but the bright edge remains.
 		float u = (UV.x-0.5) / max(0.05,UV.y);
 		float nerv = 0.049 * sin(84.*u) * (1.-smoothstep(0.012,0.07,fwidth(u)));
 		ALBEDO = ton * (0.90 + nerv + 0.069 * smoothstep(0.81,1.,UV.y));

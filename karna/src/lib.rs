@@ -1,5 +1,5 @@
 //! Breathing in the open: reglerna.
-//! Ingen kod här vet något om nätverk, filer eller grafik (utom `nat` och `session`).
+//! No code here knows about the network, files or graphics (except `nat` and `session`).
 pub mod adress;
 pub mod back;
 pub mod brus;
@@ -24,6 +24,6 @@ pub mod verktyg;
 
 pub use glam::{Vec2, Vec3, vec2, vec3};
 
-/// Simuleringens takt. Klient och server räknar i exakt samma steg.
+/// The rate of the simulation. Client and server count in exactly the same step.
 pub const HZ: u32 = 30;
 pub const DT: f32 = 1.0 / HZ as f32;

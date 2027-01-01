@@ -1,6 +1,6 @@
 extends RefCounted
-## Fruktträden på Kite's End, A-03. Silhuetten och luckorna mellan bladen
-## byggs med geometri så att både skuggan och vyn underifrån stämmer.
+## The fruit trees on Kite's End, A-03. The outline and the gaps between the leaves
+## are built with geometry so that both the shadow and the view from below are right.
 const X := Vector3.RIGHT
 const Y := Vector3.UP
 const Z := Vector3.BACK
@@ -13,8 +13,8 @@ var _horn := 0
 
 func _init() -> void:
 	_yta.shader = preload("res://skuggor/lund.gdshader")
-	# Fyra veckade solfjädrar på samma kortskott. U längs bladets rand,
-	# V från fästet mot spetsen. Mittskåran släpper igenom solljuset.
+	# Four pleated sun fans on one short shoot. U along the edge of the leaf,
+	# V from the root to the tip. The middle cleft lets the sunlight through.
 	var blad := SurfaceTool.new()
 	blad.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var kant := [0.79,0.94,1.0,0.96,1.01,0.79,0.98,0.94,1.0,0.91,0.78]
@@ -45,7 +45,7 @@ func _init() -> void:
 func _f(lag: float, hog: float) -> float:
 	return _slump.randf_range(lag,hog)
 
-# Svep en ring längs grenen. Vridningen och barkens ådring följer hela böjen.
+# Sweep a ring along the branch. The twist and the grain of the bark follow the whole bend.
 func _ved(nat: SurfaceTool, vag: Array[Vector3], r: Array[float], sidor: int) -> void:
 	var ram := Basis(Quaternion(Y,(vag[1]-vag[0]).normalized()))
 	var langd := 0.0
@@ -75,7 +75,7 @@ func _ved(nat: SurfaceTool, vag: Array[Vector3], r: Array[float], sidor: int) ->
 				nat.add_index(k-1)
 
 func _krona(mm: MultiMesh, ved: SurfaceTool, index: int, p: Vector3, ton: Color) -> void:
-	# Fördela kortskotten runt en tillplattad oval, med nedhängande ytterblad.
+	# Spread the short shoots around a flattened oval, with outer leaves hanging down.
 	var start := _f(0,TAU)
 	var bredd := _f(0.78,1.14)
 	var hang := _f(0.29,0.68)

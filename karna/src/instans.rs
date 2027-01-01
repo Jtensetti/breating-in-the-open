@@ -1,4 +1,4 @@
-//! Egna rum för en grupp: dungeons och raider. Kartorna är text. Varje tecken är en ruta på 3 x 3 meter.
+//! Private rooms for a group: dungeons and raids. The maps are text. Each character is a tile of 3 x 3 metres.
 use crate::data::Sort;
 use crate::kemi::Mark;
 use crate::varld::Hinder;
@@ -8,10 +8,20 @@ use std::collections::VecDeque;
 pub const T: f32 = 3.0;
 pub struct Mall { pub namn: [&'static str; 2], pub grupp: (u8, u8), pub mork: bool, pub smyg: bool, pub karta: &'static [&'static str] }
 
-// # vägg   X låg mur (klättra)   . sten   g gräs   ~ vatten   s snö   a aska   l lava   1 2 avsatser
-// A B väggar som byter plats med världens andning   ^ uppvind   S start
-// L lägereld  z åskväxt  R ranka  I/E/G/N knutar (is, eld, slagg, gnist)  D port  T kista
-// m kvaving  M buse  b blåsare  v strålare  p skuggvakt  W boss
+/// Who waits in the last chamber of a dungeon. The shield is a knot of the
+/// same four kinds as on the doors, so the hall has already taught its answer.
+pub struct Leader { pub name: &'static str, pub sort: Sort, pub shield: u8 }
+pub static LEADERS: [Leader; 4] = [
+    Leader { name: "Marn, Keeper of the Pour", sort: Sort::Buse, shield: 2 },
+    Leader { name: "The Watching Lintel", sort: Sort::Stralare, shield: 0 },
+    Leader { name: "Velket the Listener", sort: Sort::Skuggvakt, shield: 3 },
+    Leader { name: "Old Moth-Eater", sort: Sort::Blasare, shield: 1 },
+];
+
+// # wall   X low wall (climb)   . stone   g grass   ~ water   s snow   a ash   l lava   1 2 ledges
+// A B walls that change places with the world's breathing   ^ updraft   S start
+// L campfire  z storm plant  R vine  I/E/G/N knots (ice, ember, slag, spark)  D gate  T chest
+// m choker  M bully  b blower  v beamer  p shadow watch  W boss
 pub static MALLAR: [Mall; 9] = [
     Mall { namn: ["The Bellfoundry", "The Bellfoundry"], grupp: (1, 5), mork: false, smyg: false, karta: &[
         "#####################",
@@ -38,7 +48,7 @@ pub static MALLAR: [Mall; 9] = [
         "####......G......####",
         "##########D##########",
         "#####...........#####",
-        "####..s...M...s..####",
+        "####..s...W...s..####",
         "####.....M.M...v.####",
         "####..L.......z..####",
         "#######...T...#######",
@@ -68,7 +78,7 @@ pub static MALLAR: [Mall; 9] = [
         "#.####.###A###.####.#",
         "#.......~~~~~.......#",
         "##########D##########",
-        "#######.M...M.#######",
+        "#######.M.W.M.#######",
         "#######...T...#######",
         "#####################",
     ] },
@@ -94,7 +104,7 @@ pub static MALLAR: [Mall; 9] = [
         "##########D##########",
         "#####.....N.....#####",
         "####..X.......X..####",
-        "####..z...M...s..####",
+        "####..z...W...s..####",
         "####......T......####",
         "#####################",
     ] },
@@ -120,7 +130,7 @@ pub static MALLAR: [Mall; 9] = [
         "####g.s.~~.~~.L.g.###",
         "##########D##########",
         "#####gg.M...M.gg#####",
-        "####gg....M....gg####",
+        "####gg....W....gg####",
         "####.L..s...~~.L.####",
         "########..T..########",
         "#####################",
@@ -237,15 +247,15 @@ const ARENA4: &[&str] = &[
     "##########....T......##########",
     "###############################",
 ];
-/// Rutan för raiden i andpelare i, respektive Urandan.
+/// The tile for the raid in Breath Pillar i, or The First Breath.
 pub const RAID0: usize = 4;
 pub const URANDAN: usize = 8;
 
 pub enum Rum { Varld, Instans(Box<Instans>) }
 pub struct Instans { pub mall: usize, pub w: i32, pub h: i32, rutor: Vec<u8>, pub start: Vec3 }
-pub struct Fynd { pub sort: Sort, pub pos: Vec3, pub avdelning: u8 }
+pub struct Fynd { pub sort: Sort, pub pos: Vec3, pub avdelning: u8, pub leader: bool }
 
-/// Instansernas koordinater börjar här, så att rena världspositioner aldrig krockar.
+/// The coordinates of instances start here, so that plain world positions never collide.
 impl Instans {
     pub fn ny(mall: usize) -> Self {
         let k = MALLAR[mall].karta;
@@ -268,7 +278,7 @@ impl Instans {
         match self.ruta(i, j) { b'g' => Mark::Gras, b'~' => Mark::Vatten, b's' => Mark::Sno, b'a' => Mark::Aska, b'l' => Mark::Lava, _ => Mark::Sten }
     }
     pub fn uppvind(&self, x: f32, z: f32) -> f32 { let (i, j) = self.vid(x, z); if self.ruta(i, j) == b'^' { 13.0 } else { 0.0 } }
-    /// Rutans vägghöjd just nu. A och B står uppe varannan halv andning.
+    /// The wall height of the tile right now. A and B stand up every other half breath.
     pub fn vagg(&self, i: i32, j: i32, t: f64) -> f32 {
         let fas = t.rem_euclid(60.0) < 30.0;
         match self.ruta(i, j) { b'#' => 9.0, b'X' => 2.8, b'1' => 4.0, b'2' => 8.0, b'A' if fas => 6.0, b'B' if !fas => 6.0, _ => 0.0 }
@@ -286,21 +296,22 @@ impl Instans {
             let sort = match c {
                 b'm' => Sort::Kvaving, b'M' => Sort::Buse, b'b' => Sort::Blasare, b'v' => Sort::Stralare, b'p' => Sort::Skuggvakt,
                 b'I' => Sort::IsKnut, b'E' => Sort::GlodKnut, b'G' => Sort::SlaggKnut, b'N' => Sort::GnistKnut, b'D' => Sort::Dorr, b'R' => Sort::Ranka, b'T' => Sort::Kista,
+                b'W' if self.mall < RAID0 => LEADERS[self.mall].sort,
                 b'W' => [Sort::Slaggfadern, Sort::Gnistmodern, Sort::Isfadern, Sort::Glodfodd, Sort::Urandan][self.mall - RAID0],
                 _ => return None,
             };
-            Some(Fynd { sort, pos: self.mitt(i, j), avdelning: self.avdelning(j) })
+            Some(Fynd { sort, pos: self.mitt(i, j), avdelning: self.avdelning(j), leader: c == b'W' && self.mall < RAID0 })
         }).collect()
     }
-    /// Fasta källor: lägereldar och åskväxter.
+    /// Fixed sources: campfires and storm plants.
     pub fn kallor(&self) -> impl Iterator<Item = (crate::kemi::El, Vec3)> + '_ {
         self.alla().filter_map(|(i, j, c)| match c { b'L' => Some((crate::kemi::El::Eld, self.mitt(i, j))), b'z' => Some((crate::kemi::El::Blixt, self.mitt(i, j))), _ => None })
     }
-    /// Närmaste ruta av en marktyp, för hjärnan.
+    /// The nearest tile of a ground type, for the brain.
     pub fn narmaste(&self, p: Vec3, f: impl Fn(u8) -> bool) -> Option<Vec3> {
         self.alla().filter(|r| f(r.2)).map(|r| self.mitt(r.0, r.1)).min_by(|a, b| a.distance_squared(p).total_cmp(&b.distance_squared(p)))
     }
-    /// Kortaste vägen i rutor. `sparrad` säger om en ruta är stängd (portar, rankor).
+    /// The shortest way in tiles. `sparrad` says whether a tile is closed (gates, vines).
     pub fn vag(&self, fran: Vec3, till: Vec3, t: f64, sparrad: impl Fn(i32, i32) -> bool) -> Option<Vec<Vec2>> {
         let (s, m) = (self.vid(fran.x, fran.z), self.vid(till.x, till.z));
         let n = (self.w * self.h) as usize;
@@ -338,14 +349,14 @@ mod test {
             assert!(k.iter().all(|r| r.len() == k[0].len()), "{}: ojämna rader {:?}", MALLAR[m].namn[0], k.iter().map(|r| r.len()).collect::<Vec<_>>());
             let i = Instans::ny(m);
             for f in i.fynd() {
-                // Nåbart från start i minst en av andningens två faser, med portar öppna
+                // Reachable from the start in at least one of the two phases of the breath, with gates open
                 let v = [0.0, 40.0].iter().any(|&t| i.vag(i.start, f.pos, t, |_, _| false).is_some());
                 assert!(v, "{}: {:?} vid {:?} går inte att nå", MALLAR[m].namn[0], f.sort, i.vid(f.pos.x, f.pos.z));
             }
             assert!(i.fynd().iter().any(|f| f.sort == Sort::Kista));
         }
     }
-    /// Varje avdelning med en knut har minst en källa som löser den, i samma eller en tidigare avdelning.
+    /// Every section with a knot has at least one source that solves it, in the same or an earlier section.
     #[test]
     fn varje_knut_har_sin_losning_inom_rackhall() {
         for m in 0..MALLAR.len() {
@@ -354,6 +365,14 @@ mod test {
             for f in i.fynd().iter().filter(|f| f.sort.knut()) {
                 let ok = match f.sort { Sort::IsKnut => har(f.avdelning, b"Ll"), Sort::GnistKnut => har(f.avdelning, b"z"), _ => har(f.avdelning, b"~s") };
                 assert!(ok, "{}: {:?}", MALLAR[m].namn[0], f.sort);
+            }
+            // The same holds for the shield of whoever waits in the last chamber.
+            if let Some(l) = LEADERS.get(m) {
+                let c: &[u8] = [&b"Ll"[..], b"~s", b"~s", b"z"][l.shield as usize];
+                let found: Vec<_> = i.fynd().into_iter().filter(|f| f.leader).collect();
+                assert!(found.len() == 1 && found[0].sort == l.sort && har(found[0].avdelning, c), "{}", l.name);
+                let chest = i.fynd().into_iter().find(|f| f.sort == Sort::Kista).unwrap();
+                assert_eq!(found[0].avdelning, chest.avdelning, "{} guards the chest", l.name);
             }
         }
     }

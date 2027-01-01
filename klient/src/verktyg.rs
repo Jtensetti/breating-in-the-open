@@ -1,6 +1,6 @@
-//! Fem verktyg med samma greppunkt i den utsträckta högra handen.
-//! Lokalt +Z går från handen till spetsen. Skuggaren flyttar redskapet
-//! som en helhet så att inte exempelvis flaskhalsen böjs i handleden.
+//! Five tools with the same grip point in the outstretched right hand.
+//! Local +Z runs from the hand to the tip. The shader moves the tool
+//! as a whole so that the neck of the bottle, for one, does not bend at the wrist.
 use crate::bygg::{B, GLOD, M4, Nat};
 use crate::kit::BRONS;
 use karna::kemi::El;
@@ -15,7 +15,7 @@ const LADER: u32 = 0x793f2c;
 const TRA: u32 = 0xb87b46;
 const LACK: u32 = 0x1d665e;
 
-/// Två utföranden per verktyg. Luft behöver inget magasin.
+/// Two finishes per tool. Air needs no magazine.
 pub fn nyckel(lod: u32, nr: u8, fylld: bool) -> u32 {
     lod + 420 + nr as u32 + if nr != 1 && fylld { 10 } else { 0 }
 }
@@ -50,8 +50,8 @@ pub fn nat(k: u32) -> Option<Nat> {
     }
     match el {
         El::Luft => {
-            // Veckad hud mellan två lackerade skivor. Endast bälgens
-            // kropp går ihop vid pumpslaget, mynningen sitter still.
+            // Pleated hide between two lacquered boards. Only the body of
+            // the bellows closes on the stroke. The mouth stays still.
             b.ben(38, FASTE, -99.);
             let antal = if nara { 7 } else { 3 };
             for i in 0..antal {
@@ -91,7 +91,7 @@ pub fn nat(k: u32) -> Option<Nat> {
             }
         }
         El::Eld => {
-            // Saxskänklar, rörlig nit och käftar med plats för ett glödande kol.
+            // Scissor legs, a moving rivet and jaws with room for a glowing coal.
             for s in [-1., 1.] {
                 let a = vec3(s * 0.067, 0., 0.207);
                 let d = vec3(-s * 0.036, 0., 0.022);
@@ -123,7 +123,7 @@ pub fn nat(k: u32) -> Option<Nat> {
             }
         }
         El::Vatten => {
-            // Blå keramik, bärrem och kontrasterande nivåfönster.
+            // Blue ceramic, a carrying strap and a level window in contrast.
             let f = if fylld { 0x27a9d8 } else { 0x396076 };
             b.f(f)
                 .klot(z(0.129), vec3(0.099, 0.113, 0.111), nara as u32, 0.);
@@ -160,7 +160,7 @@ pub fn nat(k: u32) -> Option<Nat> {
             }
         }
         El::Kold => {
-            // Bred öppen isskopa med trärygg, förstärkt skär och sidor.
+            // A wide open ice scoop with a wooden back, a reinforced edge and sides.
             b.f(TRA).ror(z(0.027), z(0.15), 0.024, 0.034, sidor);
             b.f(0x6996ac)
                 .mask(BRONS)
@@ -188,7 +188,7 @@ pub fn nat(k: u32) -> Option<Nat> {
             }
         }
         El::Blixt => {
-            // Kopparlindning och isolatorer mellan två skilda kontaktstift.
+            // Copper winding and insulators between two separate contact pins.
             b.f(JARN).ror(z(0.05), z(0.185), 0.073, 0.064, sidor);
             for s in [-1., 1.] {
                 let a = vec3(s * 0.061, 0., 0.137);

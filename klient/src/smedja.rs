@@ -1,5 +1,5 @@
-//! K1 och L4. Bygg bärverk och räls en gång per rum. All rörlig geometri
-//! utgår från samma lägen som karna::mote, utan egen klocka eller kolliderare.
+//! K1 and L4. Build the frames and rails once per room. All moving geometry
+//! starts from the same positions as karna::mote, with no clock or collider of its own.
 use crate::bygg::{B, GLOD, M4, Nat};
 use crate::kit::BRONS;
 use karna::instans::Instans;
@@ -19,7 +19,7 @@ pub const KNUT: u32 = 953;
 pub const LUCKA: u32 = 954;
 pub const LINA: u32 = 955;
 
-// UV.y i figur.gdshader. Hetta är oberoende av brinnande och frusen.
+// UV.y in figur.gdshader. Heat does not depend on burning or frozen.
 const HETTA: f32 = 10.;
 const DRAG: f32 = 11.;
 const VED: u32 = 0x754133;
@@ -50,8 +50,8 @@ pub fn nat(k: u32) -> Option<Nat> {
     Some(b.nat)
 }
 
-/// En ihålig klangskål med gjutränder, ärg och kläpp. Profilen anger
-/// både ytterkant och mynning, så hålet syns även nerifrån golvet.
+/// A hollow sounding bowl with casting seams, verdigris and a clapper. The profile gives
+/// both the outer edge and the mouth, so the hole shows from the floor too.
 fn klocka(b: &mut B, p: Vec3, r: f32) {
     b.vid(p, |b| {
         let q = |i: usize, y: f32, d: f32| {
@@ -120,8 +120,8 @@ fn klocka(b: &mut B, p: Vec3, r: f32) {
     });
 }
 
-/// Den översta bjälken ligger över spelbar höjd. Lämna både dörrar och
-/// låg mur fria, också när vagnen står tvärs för gångvägen.
+/// The top beam lies above playable height. Leave both the gates and
+/// the low wall free, also when the cart stands across the walkway.
 pub fn inred(b: &mut B, i: &Instans) {
     let Some(m) = Mote::ny(i) else { return };
     b.kropp();
@@ -184,7 +184,7 @@ pub fn inred(b: &mut B, i: &Instans) {
             b.f(KOPPAR)
                 .mask(BRONS)
                 .lada(start - Vec3::Y * 2.77, 0.287, 0.107, 0.495);
-            // Behåll det öppna himlavalvet över Orrek.
+            // Keep the open sky above Orrek.
             if raid {
                 b.f(0x5b4741)
                     .lada(start - Vec3::X * s * 2.15, 2.55, 0.32, 0.327);
@@ -217,8 +217,8 @@ pub fn inred(b: &mut B, i: &Instans) {
 }
 
 fn vagn(b: &mut B) {
-    // Alla fyra hjul ryms över rälsens två löpytor. 17 är rullning
-    // kring X. Vridningen kommer från verklig körsträcka i meter.
+    // All four wheels fit over the two running surfaces of the rails. 17 is rolling
+    // about X. The turn comes from the real distance driven in metres.
     for z in [-0.541, 0.541] {
         let p = vec3(0., R + 0.06, z);
         b.f(MALM)
@@ -265,8 +265,8 @@ fn vagn(b: &mut B) {
             );
             b.tapp(p + Vec3::Y * 0.484, (0.332, 0.372), (0.289, 0.326), 0.063);
         }
-        // Täta skift upp till balkens strålskydd. Läderremmen löper
-        // över båda stenarna, också när vagnen börjar rulla.
+        // Dense courses up to the beam's heat shield. The leather strap runs
+        // over both stones, also when the cart starts to roll.
         let o = vec3(0., 1.129, s * 0.387);
         b.f(if s < 0. { 0xbf9573 } else { 0xd4b48a });
         b.tapp(o, (0.685, 0.378), (0.678, 0.371), 0.368);
@@ -294,7 +294,7 @@ fn vagn(b: &mut B) {
             10,
         );
     }
-    // På fram- och baksidan syns samma temperatur som på axelns ändar.
+    // The front and back show the same temperature as the ends of the axle.
     for s in [-1., 1.] {
         b.f(KOPPAR)
             .mask(HETTA)
@@ -303,7 +303,7 @@ fn vagn(b: &mut B) {
 }
 
 fn rep(b: &mut B, r: f32) {
-    // Ett sammanhängande rep. Skuggaren lägger det mellan fästpunkterna.
+    // One continuous rope. The shader lays it between the fixing points.
     b.ben(19, Vec3::ZERO, -99.);
     for i in 0..16 {
         let p = Vec3::Z * (i as f32 / 16.);
@@ -359,8 +359,8 @@ fn broms(b: &mut B) {
     b.kropp();
 }
 
-/// Två gångjärn gör att öppen och stängd lucka har olika silhuett.
-/// Spjällens lysande list styrs av verkligt drag, också med låg grafik.
+/// Two hinges give an open and a closed hatch different outlines.
+/// The glowing strip on the dampers follows the real draught, on low graphics too.
 fn lucka(b: &mut B) {
     b.f(MALM).kon(Vec3::ZERO, 1.147, 1.065, 0.086, 16);
     b.f(0x33505c)
@@ -424,7 +424,7 @@ impl crate::Varldsvy {
             [dist, v.y, 200., if brand { 1. } else { 0. }],
         );
     }
-    /// Repet går till samma interpolerade kropp som ritas, även över nätet.
+    /// The rope goes to the same interpolated body that is drawn, over the network too.
     pub(super) fn dra(&mut self, m: Option<&Mote>, id: u64, p: Vec3, yaw: f32) -> bool {
         let Some(m) = m else { return false };
         let Some(k) = m.haller(id) else { return false };
@@ -437,7 +437,7 @@ impl crate::Varldsvy {
         );
         true
     }
-    /// Bildprov av samma rum, grepp och mekanik som i en session.
+    /// A picture test of the same room, grips and mechanics as in a session.
     pub(super) fn visa_grepp(&mut self, i: &Instans) {
         let Some(mut m) = Mote::ny(i) else { return };
         let raid = i.mall == 4;

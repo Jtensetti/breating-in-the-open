@@ -1,5 +1,5 @@
-//! Lågupplöst kartprov. Jämför två nya processers utdata med cmp.
-//! Första argumentet kan vara baklanges. Inga befolkade spelceller skapas.
+//! Low-resolution map probe. Compare the output of two fresh processes with cmp.
+//! The first argument can be baklanges, for reverse order. No populated cells are created.
 use karna::adress::{Adress, Axel, Hojdlager::*, Kant, Omrade};
 use karna::horisont::{Blad, Horisont, SIDA, STEG};
 use karna::kust::{Kust, VERSION};
@@ -13,8 +13,8 @@ fn main() -> io::Result<()> {
     let mut kanter = 0;
     let mut topp = 0;
     let mut ut = io::BufWriter::new(io::stdout().lock());
-    // I varje färdriktning, först från nollpunkten och sedan långt bort.
-    // Samma väg i motsatt ordning ska ge exakt samma provfil.
+    // In each direction of travel, first from the origin and then far away.
+    // The same route in the opposite order must give exactly the same sample profile.
     for avstand in [0_i64, 1_000_000_000] {
         for (dx, dz) in [
             (0, 1),
@@ -32,8 +32,8 @@ fn main() -> io::Result<()> {
                     z: Axel::ny(dz * avstand, 0).unwrap(),
                     ..Adress::noll(None, lager)
                 };
-                // Håll bara den här radens kontrollvärden i minnet. Färdens
-                // längd berör inte storleken på terrängens arbetsminne.
+                // Keep only this row's check values in memory. The length
+                // of the journey does not affect the terrain's working memory.
                 let mut prov = [[0_i32; 12]; 128];
                 for i in 0..128 {
                     let k = if bak { 127 - i } else { i };

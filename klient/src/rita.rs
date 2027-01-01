@@ -1,4 +1,4 @@
-//! Hjälp för att lämna över trianglar och instanser till Godot.
+//! Helps to hand triangles and instances over to Godot.
 use crate::bygg::Nat;
 use godot::classes::mesh::{ArrayFormat, ArrayType, PrimitiveType};
 use godot::classes::multi_mesh::TransformFormat;
@@ -17,12 +17,12 @@ pub fn nat(n: &Nat) -> Gd<ArrayMesh> {
     let mut a = tom();
     a.set(ArrayType::VERTEX.ord() as usize, &pv(&n.p).to_variant());
     a.set(ArrayType::NORMAL.ord() as usize, &pv(&n.n).to_variant());
-    // Färgen ligger i CUSTOM1, för COLOR gångras med varje figurs egen färg innan skuggaren ser den
+    // The colour lies in CUSTOM1, because COLOR is multiplied by each figure's own colour before the shader sees it
     a.set(ArrayType::CUSTOM1.ord() as usize, &n.f.iter().flatten().map(|c| (c * 255.0) as u8).collect::<PackedByteArray>().to_variant());
     a.set(ArrayType::TEX_UV.ord() as usize, &n.uv.iter().map(|u| Vector2::new(u[0], u[1])).collect::<PackedVector2Array>().to_variant());
     a.set(ArrayType::CUSTOM0.ord() as usize, &n.led.iter().flatten().copied().collect::<PackedFloat32Array>().to_variant());
     let mut m = ArrayMesh::new_gd();
-    // CUSTOM0 som fyra flyttal: format 7 på plats 13
+    // CUSTOM0 as four floats: format 7 at position 13
     m.add_surface_from_arrays_ex(PrimitiveType::TRIANGLES, &a).flags(ArrayFormat::from_ord(7 << 13)).done();
     m
 }
@@ -30,7 +30,7 @@ pub fn yta(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>) -
     yta_med_stig(p, n, f, ix, None)
 }
 pub fn yta_med_stig(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>, trail: Option<&[f32]>) -> Gd<ArrayMesh> {
-    terrain(p, n, f, ix, trail, None)
+    terrain(p, n, f, ix, trail, None, None)
 }
 
 // Eight unit vectors distinguish the beds. At a shared edge, interpolation
@@ -52,16 +52,25 @@ fn substrate(m: karna::kemi::Mark) -> Vector2 {
     }
 }
 
-pub fn terrain(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>, trail: Option<&[f32]>, ground: Option<&[karna::kemi::Mark]>) -> Gd<ArrayMesh> {
+/// How long a loose bed stays dark after a shower, against peat. Rock and turf only take a film.
+pub fn soak(m: karna::kemi::Mark) -> f32 {
+    use karna::kemi::Mark::*;
+    if matches!(m, Grus | Sand | Jord | Lera | Torv) { m.chemistry().wet / Torv.chemistry().wet } else { 0. }
+}
+
+/// `soaks` is the soak of each point before the beds were split by cell, so
+/// that the dark of a shower fades from one bed into the next.
+pub fn terrain(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]>, trail: Option<&[f32]>, ground: Option<&[karna::kemi::Mark]>, soaks: Option<&[f32]>) -> Gd<ArrayMesh> {
     let mut a = tom();
     if let Some(beds) = ground {
         debug_assert_eq!(beds.len(), p.len());
         let uv = beds.iter().copied().map(substrate).collect::<PackedVector2Array>();
         a.set(ArrayType::TEX_UV.ord() as usize, &uv.to_variant());
     }
-    if let Some(weights) = trail {
-        debug_assert_eq!(weights.len(), p.len());
-        let uv = weights.iter().map(|&w| Vector2::new(w, 0.)).collect::<PackedVector2Array>();
+    if trail.is_some() || ground.is_some() {
+        debug_assert!(trail.is_none_or(|t| t.len() == p.len()) && soaks.is_none_or(|s| s.len() == p.len()));
+        let dark = |k: usize| soaks.map(|s| s[k]).or(ground.map(|g| soak(g[k]))).unwrap_or(0.);
+        let uv = (0..p.len()).map(|k| Vector2::new(trail.map_or(0., |t| t[k]), dark(k))).collect::<PackedVector2Array>();
         a.set(ArrayType::TEX_UV2.ord() as usize, &uv.to_variant());
     }
     a.set(ArrayType::VERTEX.ord() as usize, &pv(p).to_variant());
@@ -73,10 +82,10 @@ pub fn terrain(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]
     if !p.is_empty() { m.add_surface_from_arrays(PrimitiveType::TRIANGLES, &a); }
     m
 }
-/// Riktning (yaw), storlek och plats som tolv tal.
+/// Direction (yaw), size and place as twelve numbers.
 pub fn plats(b: &mut Vec<f32>, p: Vec3, yaw: f32, s: f32) { let (si, c) = yaw.sin_cos(); b.extend([c * s, 0.0, si * s, p.x, 0.0, s, 0.0, p.y, -si * s, 0.0, c * s, p.z]); }
 
-/// Alla figurer av samma form ritas i ett enda anrop.
+/// All figures of the same form are drawn in a single call.
 pub struct Grupp {
     pub mm: Gd<MultiMesh>, pub nod: Gd<MultiMeshInstance3D>, pub buf: Vec<f32>, tak: usize,
     bounds: (Vec3, Vec3),

@@ -1,7 +1,8 @@
-//! Hjärtat: det enda som måste finnas i ett exemplar. Vet vem som är var, vem som äger vad och hur folken har det.
-//! Kör även bäckens gemensamma ankare. Varje svar skickas först när det är sparat.
+//! The heart: the only thing that must exist as a single copy. Knows who is where, who owns what and how the peoples fare.
+//! Runs the brook's shared anchors too. Each answer is sent only once it is saved.
 use crate::bok::*;
 use karna::uppdrag::{Journal, Spar};
+mod acquaintance;
 mod arbete;
 mod coppice;
 mod shelves;
@@ -24,7 +25,7 @@ use std::sync::mpsc::{Receiver, channel};
 use std::time::{Duration, Instant};
 
 #[derive(Clone, Default, Serialize, Deserialize)]
-struct Data { #[serde(default)] refuge: Option<Vec3>, mer: JagMer, pos: Vec3, #[serde(default)] journal: Journal }
+struct Data { #[serde(default)] refuge: Option<Vec3>, mer: JagMer, pos: Vec3, #[serde(default)] journal: Journal, #[serde(default)] met: BTreeMap<u64, acquaintance::Met> }
 
 // The former outer shelf needs a legacy correction. In the flooded yard,
 // preserve airborne and swimming saves while lifting buried travellers to
@@ -92,7 +93,7 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
     Ok(d)
 }
 
-struct Kar { d: Data, rum: u32, epok: u32, nod: Option<u32>, inne: bool, ver: u32, andrad: bool, smutsig: bool, bjud_grupp: u32, bjud_klan: u32, bjud_byt: u64, bjud_duell: u64, byt: Option<Byt>, sedd: Instant }
+struct Kar { d: Data, rum: u32, epok: u32, nod: Option<u32>, inne: bool, ver: u32, andrad: bool, smutsig: bool, bjud_grupp: u32, bjud_klan: u32, bjud_byt: u64, bjud_duell: u64, byt: Option<Byt>, spoke: u64, sedd: Instant }
 struct Byt { med: u64, ger: Vec<(Sak, u32)>, klar: bool }
 #[derive(Clone, Serialize, Deserialize)]
 struct Klan { id: u32, namn: String, ledare: u64, folk: u8, medlemmar: Vec<u64>, bildad: f64 }
@@ -117,8 +118,8 @@ pub const KLANPRIS: u32 = 60;
 pub fn hash_nyckel(s: &str) -> String { use sha2::{Digest, Sha256}; Sha256::digest(s.as_bytes()).iter().map(|b| format!("{b:02x}")).collect() }
 pub fn giltigt_namn(s: &str) -> bool { let n = s.chars().count(); (2..=16).contains(&n) && s.chars().all(|c| c.is_alphanumeric() || c == '-' || c == ' ') && s.trim() == s && !s.contains("  ") && s.chars().any(|c| c.is_alphabetic()) }
 
-// Lokala världar som spelet själv startar återupptas i sin egen tid.
-// En publik värld följer fortfarande klockan, även efter serveromstart.
+// Local worlds that the game itself starts resume in their own time.
+// A public world still follows the clock, after a server restart too.
 fn bastid(nu: f64, sparad: Option<f64>, start: Option<f64>, privat: bool) -> f64 {
     if privat && start.is_none() {
         sparad.unwrap_or_else(|| {
@@ -168,7 +169,7 @@ impl Hjarta {
         let (t, las) = (tx.clone(), udp.try_clone()?);
         std::thread::spawn(move || { let mut b = [0u8; 2048]; loop { match las.recv_from(&mut b) { Ok((n, a)) => if t.send(H::Udp(a, b[..n].to_vec())).is_err() { break }, Err(_) => std::thread::sleep(Duration::from_millis(1)) } } });
         std::thread::spawn(move || { let mut n = 0; for s in l.incoming().flatten() { n += 1; let k = n; koppla_anmald::<TillHjarta, H>(s, tx.clone(), move |r| Some(H::NyNod(k, r.clone())), move |m| H::Nod(k, m)); } });
-        // En värld kan bara vara öppen på ett ställe. Två servrar på samma fil skulle skriva över varandra. Låset släpps av systemet även vid en krasch.
+        // A world can be open in one place only. Two servers on the same file would overwrite each other. The system releases the lock even after a crash.
         let las = if val.fil == ":memory:" { None } else { let f = std::fs::File::create(format!("{}.las", val.fil))?; f.try_lock().map_err(|_| std::io::Error::other("this world is already open in another window or on another server"))?; Some(f) };
         let bok = Bok::oppna(&val.fil).map_err(std::io::Error::other)?;
         let j = |k: &str| bok.las(k);
@@ -195,17 +196,17 @@ impl Hjarta {
         }
         Ok(h)
     }
-    fn lagg_kar(&mut self, id: u64, d: Data) { self.kar.insert(id, Kar { d, rum: 0, epok: 0, nod: None, inne: false, ver: 1, andrad: false, smutsig: false, bjud_grupp: 0, bjud_klan: 0, bjud_byt: 0, bjud_duell: 0, byt: None, sedd: Instant::now() }); }
+    fn lagg_kar(&mut self, id: u64, d: Data) { self.kar.insert(id, Kar { d, rum: 0, epok: 0, nod: None, inne: false, ver: 1, andrad: false, smutsig: false, bjud_grupp: 0, bjud_klan: 0, bjud_byt: 0, bjud_duell: 0, byt: None, spoke: 0, sedd: Instant::now() }); }
     pub fn tid(&self) -> f64 { self.bas + self.start.elapsed().as_secs_f64() * self.val.tempo }
     fn ms(&self) -> u64 { self.start.elapsed().as_millis() as u64 + 1 }
-    /// Världens egen nyckel. Den bor i världsfilen och skapas första gången den behövs
+    /// The world's own key. It lives in the world file and is made the first time it is needed
     fn varldsnyckel(&mut self) -> ed25519_dalek::SigningKey {
         let k = self.bok.las("nyckel").and_then(|s| ohex::<32>(&s)).unwrap_or_else(|| { let mut k = [0u8; 32]; getrandom::fill(&mut k).unwrap(); self.bok.spara("nyckel", &hex(&k)); k });
         ed25519_dalek::SigningKey::from_bytes(&k)
     }
     fn op(&mut self) -> u64 { self.nr += 1; slump64() }
 
-    /// `redo`: skriv REDO först när en process har tagit hand om världen. Innan dess finns inget att logga in i.
+    /// `redo`: write REDO only when a process has taken charge of the world. Before that there is nothing to log in to.
     pub fn kor(&mut self, slut: Arc<AtomicBool>, mut redo: Option<u16>) {
         let embedded_worker = redo.is_some() && crate::tal("--noder", 1) == 1;
         let (mut sek, mut lang) = (Instant::now(), Instant::now());
@@ -249,7 +250,7 @@ impl Hjarta {
         self.andrat.insert("strand_v1");
         self.spola();
     }
-    /// Först disken, sedan svaren.
+    /// First the disk, then the answers.
     fn spola(&mut self) {
         if self.andrat.contains("strand_v1") {
             let now = self.tid();
@@ -286,10 +287,10 @@ impl Hjarta {
     fn hitta_inne(&self, namn: &str) -> Option<u64> { self.hitta(namn).filter(|i| self.kar[i].inne) }
     fn andra(&mut self, id: u64) { if let Some(k) = self.kar.get_mut(&id) { k.andrad = true; } }
 
-    // ---- Karta och noder ----
+    // ---- Map and nodes ----
     fn karta(&self) -> Karta { Karta { version: self.version, noder: self.noder.iter().filter(|n| !n.1.mesh.is_empty()).map(|(i, n)| (*i, n.mesh.clone(), n.udp.clone())).collect(), celler: self.agare.clone(), instanser: self.inst.iter().map(|(r, i)| (*r, i.nod, i.mall, i.n, i.fyll)).collect() } }
     fn agare(&self, p: Vec3) -> Option<u32> { let c = Cell::vid(0, p); let (x, z) = agarfack(c); let i = ((x + RAND) as usize) * (2 * RAND as usize) + (z + RAND) as usize; self.agare.get(i).map(|a| a.1) }
-    /// Dela världen så att varje process får lika mycket att göra. Delar upp tunga platser, slår ihop tomma.
+    /// Divide the world so that each process has as much to do. Splits heavy places, merges empty ones.
     fn balansera(&mut self, tvinga: bool) {
         if self.noder.is_empty() { self.agare.clear(); return; }
         if !tvinga {
@@ -304,7 +305,7 @@ impl Hjarta {
         for x in -RAND..RAND { for z in -RAND..RAND { celler.push(((x, z), 0.02 + vikt.get(&(x, z)).copied().unwrap_or(0.0))); } }
         fn dela(mut c: Vec<((i16, i16), f32)>, n: &[u32], ut: &mut Vec<(Cell, u32)>) {
             if n.len() == 1 || c.len() < 2 { for (k, _) in c { ut.push((Cell { rum: 0, under: false, x: k.0, z: k.1 }, n[0])); } return; }
-            // Dela längs den riktning där folk är mest utspridda
+            // Divide along the direction in which people are most spread out
             let sp = |f: fn(&(i16, i16)) -> i16| { let s: f32 = c.iter().map(|x| x.1).sum(); let m = c.iter().map(|x| f(&x.0) as f32 * x.1).sum::<f32>() / s; c.iter().map(|x| (f(&x.0) as f32 - m).powi(2) * x.1).sum::<f32>() };
             if sp(|k| k.0) > sp(|k| k.1) { c.sort_by_key(|x| x.0); } else { c.sort_by_key(|x| (x.0.1, x.0.0)); }
             let h = n.len() / 2;
@@ -392,7 +393,7 @@ impl Hjarta {
         // there is a destination. The normal retry then carries the original
         // origin (or import) exactly once. Keep the error for a missing world.
         if self.agare.is_empty() && nu < 5_000 { return; }
-        if !self.lankar.contains_key(&t) && self.lankar.len() > 20_000 { return; } // skydd mot översvämning av halvöppna inloggningar
+        if !self.lankar.contains_key(&t) && self.lankar.len() > 20_000 { return; } // protection against a flood of half-open logins
         if !self.lankar.contains_key(&t) {
             // One address cannot fill the table for everyone. A shared home or school line stays far below.
             // shortcut: forged sender addresses get past this. Answer with a cookie first once worlds are hosted publicly.
@@ -431,12 +432,12 @@ impl Hjarta {
         let id = match self.hitta(namn) {
             Some(id) => { let r: String = self.bok.db.query_row("SELECT nyckel FROM kar WHERE id=?", [id as i64], |r| r.get(0)).map_err(|_| "fel")?; if r != h { return Err("fel_nyckel"); } if import.is_some() { return Err("namn_upptaget"); } id }
             None => {
-                let mut d = Data { refuge: None, journal: Journal::default(), mer: JagMer { namn: namn.into(), ..Default::default() }, pos: karna::uppdrag::start(origin).ok_or("fel_plats")? };
+                let mut d = Data { refuge: None, journal: Journal::default(), met: BTreeMap::new(), mer: JagMer { namn: namn.into(), ..Default::default() }, pos: karna::uppdrag::start(origin).ok_or("fel_plats")? };
                 let mut saker = vec![(Sak::Bar, 5)];
                 if let Some(b) = import {
                     if !self.val.importera { return Err("import_av"); }
                     let x: Export = serde_json::from_slice(&b).map_err(|_| "fel_fil")?;
-                    // En fil som ändrats efter att världen skrev under den ger bara utseendet: namn och folk
+                    // A file changed after the world signed it gives only the looks: name and people
                     akta = x.akta();
                     if !akta { d.mer = JagMer { namn: namn.into(), folk: x.mer.folk.min(3), valt: x.mer.valt, ..Default::default() }; } else {
                     d.mer = JagMer { namn: namn.into(), folk: x.mer.folk.min(3), valt: x.mer.valt, fron: x.mer.suckar.len().min(crate::innehall::suckar().len()) as u16, suckar: x.mer.suckar, tam: x.mer.tam, klarat: x.mer.klarat, ..Default::default() };
@@ -453,7 +454,7 @@ impl Hjarta {
                 id
             }
         };
-        // Samma person en gång till: den gamla kroppen släpps, den nya gäller
+        // The same person once more: the old body is let go, the new one counts
         let k = self.kar.get_mut(&id).unwrap();
         k.epok += 1; let epok = k.epok; let (rum, pos) = (k.rum, k.d.pos);
         for n in self.noder.values() { n.ror.skicka(&FranHjarta::Kasta { id, epok }); }
@@ -470,14 +471,14 @@ impl Hjarta {
         Ok(TillKlient::Valkommen { id, adress, token })
     }
 
-    // ---- Varje sekund ----
+    // ---- Every second ----
     fn sekund(&mut self, dt: f32) {
         let nu = self.tid();
         let mut n = [[0u32; 4]; 5];
         for i in self.noder.values().filter(|i| i.sedd.elapsed().as_secs() < 4) { for p in 0..5 { for f in 0..4 { n[p][f] += i.narvaro[p][f]; } } }
         for p in 0..5 { if let Some((_, vem)) = self.saml.erovra(p, n[p], dt, nu) { self.sag_alla("vindpelare_tagen", &[&vem.to_string()]); } }
         self.saml.ticka(nu, dt);
-        // En process som dör tar sina vagnar med sig. Då får ägaren tillbaka sin insats.
+        // A process that dies takes its carts with it. The owner then gets their stake back.
         let bort: Vec<u64> = self.vagnar.iter().filter(|v| v.1.1.elapsed().as_secs() > 25).map(|v| *v.0).collect();
         for id in bort { let v = self.vagnar.remove(&id).unwrap().0; let op = self.op(); self.bok.flytta(op, "karavan åter", &[(vagn(id), Sak::Bris, -(KARAVAN_INSATS as i64)), (v.agare as i64, Sak::Bris, KARAVAN_INSATS as i64)]); self.andra(v.agare); self.sag(v.agare, "karavan_ater", &[]); self.andrat.insert("vagnar"); }
         let borta: Vec<u64> = self.kar.iter().filter(|k| k.1.inne && k.1.sedd.elapsed().as_secs() > 30).map(|k| *k.0).collect();
@@ -492,7 +493,7 @@ impl Hjarta {
         for n in self.noder.values() { n.ror.skicka(&FranHjarta::Samhalle(Box::new(s.clone()), Box::new(v.clone()))); }
     }
 
-    // ---- Händelser ur världen ----
+    // ---- Events from the world ----
     fn ge(&mut self, op: u64, till: u64, saker: &[(Sak, u32)], orsak: &str) -> bool {
         if !self.kar.contains_key(&till) { return false; }
         let r: Vec<_> = saker.iter().flat_map(|s| [(VARLDEN, s.0, -(s.1 as i64)), (till as i64, s.0, s.1 as i64)]).collect();
@@ -501,7 +502,7 @@ impl Hjarta {
         ok
     }
     fn ta_ifran(&mut self, id: u64, saker: &[(Sak, u32)], orsak: &str) -> bool { let op = self.op(); let r: Vec<_> = saker.iter().flat_map(|s| [(id as i64, s.0, -(s.1 as i64)), (VARLDEN, s.0, s.1 as i64)]).collect(); let ok = self.bok.flytta(op, orsak, &r); if ok { self.andra(id); self.rensa_utr(id); } ok }
-    /// Det man inte längre äger kan man inte ha på sig.
+    /// You cannot wear what you no longer own.
     fn rensa_utr(&mut self, id: u64) { let (d, v) = { let m = &self.kar[&id].d.mer; (m.drakt, m.vapen) }; if d.is_some_and(|s| self.bok.har(id as i64, s) < 1) { self.kar.get_mut(&id).unwrap().d.mer.drakt = None; self.andra(id); } if v.is_some_and(|s| self.bok.har(id as i64, s) < 1) { self.kar.get_mut(&id).unwrap().d.mer.vapen = None; self.andra(id); } }
     fn gor(&mut self, nr: u64, op: Op) -> bool {
         let nu = self.tid();
@@ -559,14 +560,14 @@ impl Hjarta {
         ma.gruppid = 0; mo.gruppid = 0;
         let (Some(pa), Some(po)) = (ma.part(a, nu), mo.part(offer, nu)) else { return };
         if po.markt {
-            // Skottpengarna tas ur den märktes egen ficka, och märkningen är sonad
+            // The bounty is taken from the marked player's own pocket, and the mark is served
             let p = skottpengar(self.bok.har(offer as i64, Sak::Bris).clamp(0, 1 << 30) as u32);
             if p > 0 { let op = self.op(); self.bok.flytta(op, "skottpengar", &[(offer as i64, Sak::Bris, -(p as i64)), (a as i64, Sak::Bris, p as i64)]); }
             self.kar.get_mut(&offer).unwrap().d.mer.brott.markt_till = 0.0; self.andra(a); self.andra(offer);
             let (x, y) = (self.namn(a), self.namn(offer)); self.sag_alla("markt_stoppad", &[&x, &y, &p.to_string()]);
         } else {
             let zz = if z == Zon::Ytan as u8 { Zon::Ytan } else { Zon::Krig };
-            if ar_overgrepp(&pa, &po, zz) { self.kar.get_mut(&a).unwrap().d.mer.brott.begatt(nu); let x = self.namn(a); self.sag_alla("markt", &[&x]); self.andra(a); } // utropet går före märket
+            if ar_overgrepp(&pa, &po, zz) { self.kar.get_mut(&a).unwrap().d.mer.brott.begatt(nu); let x = self.namn(a); self.sag_alla("markt", &[&x]); self.andra(a); } // the call goes before the mark
             if pa.folk != po.folk { self.saml.svek(pa.folk, po.folk, Svek::Drap); self.andrat.insert("samhalle"); }
         }
     }
@@ -582,7 +583,7 @@ impl Hjarta {
             let mut saker = vec![(Sak::Bris, if raid { 60 } else { 25 }), (VARA[if raid { mall % 4 } else { mall }], 6)];
             if raid { saker.push((Sak::Djupglod, 4)); } else { saker.push((VARA[(folk + 1) % 4], 3)); }
             self.ge(op, id, &saker, "kista");
-            // Den första segern i varje cykel stärker dig själv, inte bara fickan
+            // The first victory of each cycle strengthens you, not only your pocket
             use std::hash::{Hash, Hasher}; let mut h = std::collections::hash_map::DefaultHasher::new(); ("första", mall, cykel, id).hash(&mut h);
             if self.bok.flytta(h.finish(), "första segern", &[]) { let k = self.kar.get_mut(&id).unwrap(); k.d.mer.fron += if raid { 3 } else { 2 }; self.sag(id, "starkare", &[]); }
         }
@@ -610,7 +611,7 @@ impl Hjarta {
         }
     }
 
-    // ---- Det spelaren ber om ----
+    // ---- What the player asks for ----
     fn kmd(&mut self, id: u64, k: Kmd, pl: Plats) {
         let nu = self.tid();
         let p2 = vec2(pl.pos.x, pl.pos.z);
@@ -638,6 +639,7 @@ impl Hjarta {
                 self.sag(id, "byte_klart", &[]);
             }
             Kmd::Counter { seed, floor } => if let Err(no) = self.counter(id, seed, floor, &pl) { nej!(no) },
+            Kmd::Greet(who) => if let Err(no) = self.greet(id, who, &pl) { nej!(no) },
             Kmd::Deal { seed, floor, good, sell, price } => if let Err(no) = self.deal(id, seed, floor, good, sell, price, &pl) { nej!(no) },
             Kmd::Arbete { nr, svar } => {
                 if let Err(fel) = self.svara(id, nr, svar, &pl) { nej!(fel) }
@@ -729,7 +731,7 @@ impl Hjarta {
                 if v.len() > 12 || v.iter().any(|s| !s.0.giltig() || s.1 == 0) { nej!("fel_byt") }
                 let mut s: BTreeMap<Sak, u32> = BTreeMap::new(); for x in v { let e = s.entry(x.0).or_default(); *e = e.saturating_add(x.1); }
                 if s.iter().any(|(k, n)| self.bok.har(id as i64, *k) < *n as i64) { nej!("har_inte") }
-                // Varje ändring river upp bådas ja. Annars kunde man byta ut varan i sista stund.
+                // Each change tears up both sides' yes. Otherwise the goods could be swapped at the last moment.
                 let b = self.kar.get_mut(&id).unwrap().byt.as_mut().unwrap(); b.ger = s.into_iter().collect(); b.klar = false;
                 if let Some(b) = self.kar.get_mut(&med).and_then(|k| k.byt.as_mut()) { b.klar = false; }
                 self.visa_byt(id);
@@ -814,7 +816,7 @@ impl Hjarta {
         let Some(n) = self.noder.iter().filter(|n| !n.1.mesh.is_empty()).min_by_key(|n| n.1.spelare as usize + self.inst.values().filter(|i| i.nod == *n.0).count() * 5).map(|n| *n.0) else { return };
         self.rumnr += 1; let rum = self.rumnr;
         self.inst.insert(rum, Inst { nod: n, mall: mall as u8, n: v.len() as u8, fyll, grupp: g, skapad: Instant::now(), medlemmar: v.clone() });
-        // Kartan måste nå alla processer före spelarna
+        // The map must reach every process before the players
         self.version += 1; let k = self.karta(); for n in self.noder.values() { n.ror.skicka(&FranHjarta::Karta(k.clone())); }
         self.slapp_in(v, rum, mall);
     }
@@ -839,11 +841,11 @@ fn entrance(rooms: &HashMap<u32, Inst>, template: usize, open: bool, id: u64, gr
     if closed { Err("deep_gate_closed") } else { Ok(None) }
 }
 
-/// Karaktären som fil. Läsbar JSON, så att den är din på riktigt.
+/// The character as a file. Readable JSON, so that it is truly yours.
 #[derive(Serialize, Deserialize)]
 pub struct Export { pub version: u32, pub bonus: u16, pub mer: JagMer, #[serde(default)] pub varld: String, #[serde(default)] pub intyg: String }
-/// Världen skriver under filen när den sparas. Alla kan läsa den, men den som ändrar en siffra bryter underskriften.
-/// Den publika nyckeln följer med, så filen går att pröva även när världen den kommer från är borta.
+/// The world signs the file when it is saved. Anyone can read it, but whoever changes a number breaks the signature.
+/// The public key comes along, so the file can be checked even when the world it comes from is gone.
 impl Export {
     fn text(&self) -> Vec<u8> { serde_json::to_vec(&serde_json::json!([self.version, self.bonus, self.mer, self.varld])).unwrap() }
     fn skriv_under(&mut self, k: &ed25519_dalek::SigningKey) { use ed25519_dalek::Signer; self.varld = hex(k.verifying_key().as_bytes()); self.intyg = hex(&k.sign(&self.text()).to_bytes()); }
@@ -1360,7 +1362,7 @@ mod test {
         let pengar = h.bok.har(7, Sak::Bris);
         assert!(pengar > 0);
         h.spola();
-        // Samma händelse kan komma om efter en omkoppling.
+        // The same event can come again after a reconnection.
         assert!(!h.gor(11, fynd(true)));
         assert_eq!(h.saml.klapp, Some(false));
         assert_eq!(h.bok.har(7, Sak::Bris), pengar);

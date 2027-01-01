@@ -2,7 +2,7 @@
 
 The game includes the `server` executable. You can run it independently. The repository contains the full source code.
 
-Update the client, host and all workers together for protocol 15, which adds the town counters. Both ends must agree on the new district addresses, occupied floors, shared lofts and walkable crossings. A traveller caught in new masonry on an older save is moved to a clear floor or the entrance. The host saves active cuts alongside the world clock. Earlier saves without a harvest record start with intact outer woods.
+Update the client, host and all workers together for protocol 16. Protocol 15 added the town counters and 16 lets residents remember a traveller. Both ends must agree on the new district addresses, occupied floors, shared lofts and walkable crossings. A traveller caught in new masonry on an older save is moved to a clear floor or the entrance. The host saves active cuts alongside the world clock. Earlier saves without a harvest record start with intact outer woods.
 
 ## At home
 

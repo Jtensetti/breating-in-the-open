@@ -16,6 +16,9 @@ const TALK: f32 = 4.;
 const EAT: f32 = 6.;
 const CARRY: f32 = 7.;
 const LIE: f32 = -1.;
+/// An exchange has four lines of this many seconds. `text.gd` holds the topics.
+const LINE: f64 = 5.5;
+const TOPICS: u64 = 7;
 /// Seconds of answer to a greeting.
 const ANSWER: f64 = 4.6;
 /// The farthest view, with room for a step before the register answers.
@@ -50,6 +53,8 @@ pub struct Neighbours {
     close: Option<u64>,
     /// They stand at their bench and can trade.
     pub counter: bool,
+    /// Two people talking within earshot: who speaks, the topic and the line.
+    pub chat: Option<(u64, u64, u64)>,
     /// Hearths with somebody awake beside them, for the lights.
     pub hearths: Vec<Vec3>,
     serial: u32,
@@ -183,6 +188,15 @@ impl Neighbours {
             near.push((d, now, s));
         }
         near.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let pair = me.and_then(|me| {
+            let talking: Vec<_> = near.iter().take(limit).filter(|(_, now, _)| now.doing == Doing::Talk && now.at.at.distance(me) < 7.)
+                .map(|(_, now, s)| (s.life.person.id(), now.at.at)).collect();
+            talking.iter().enumerate().find_map(|(i, a)| talking[i + 1..].iter().find(|b| a.1.distance(b.1) < 3.2).map(|b| (a.0.min(b.0), a.0.max(b.0))))
+        });
+        self.chat = pair.map(|(a, b)| {
+            let turn = (t / LINE) as u64;
+            ([a, b][turn as usize % 2], (a ^ (b >> 8)).wrapping_add(turn / 4) % TOPICS, turn % 4)
+        });
         for (i, (d, now, s)) in near.into_iter().enumerate() {
             if i >= limit {
                 s.stance = Stance::default();
@@ -200,7 +214,9 @@ impl Neighbours {
                     goal.y = ground;
                 }
             }
+            let id = s.life.person.id();
             let clip = match now.doing {
+                Doing::Talk if pair.is_some_and(|(a, b)| id == a || id == b) => if self.chat.is_some_and(|c| c.0 == id) { TALK } else { IDLE },
                 Doing::Walk => WALK,
                 Doing::Sleep => LIE,
                 Doing::Eat => EAT,
@@ -227,6 +243,10 @@ impl Neighbours {
     /// The person beside the traveller, unless they sleep.
     pub fn close(&self) -> Option<&Life> {
         self.close.and_then(|id| self.lives.get(&id)).map(|s| &s.life)
+    }
+    /// Name, topic and line of the exchange beside the traveller.
+    pub fn overheard(&self) -> VarArray {
+        self.chat.and_then(|(who, topic, line)| Some(varray![self.lives.get(&who)?.life.person.given, topic as i64, line as i64])).unwrap_or_default()
     }
     pub fn greet(&mut self, t: f64) -> VarDictionary {
         let Some(id) = self.close else { return VarDictionary::new() };

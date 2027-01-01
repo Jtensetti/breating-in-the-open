@@ -1,5 +1,5 @@
 extends Node3D
-## Spelets nav: världen, kameran, inmatningen och den egna servern.
+## The hub of the game: the world, the camera, input and your own server.
 
 const Hud := preload("res://skript/hud.gd")
 const Menyer := preload("res://skript/menyer.gd")
@@ -44,23 +44,23 @@ var fri := 1.0
 var skak := 0.0
 var fov := 62.0
 var inne := false
-var forut: Dictionary = {}      # jag() från förra bilden
+var forut: Dictionary = {}      # jag() from the last frame
 var mer: Dictionary = {}        # JagMer
 var varldmer: Dictionary = {}   # VarldMer
 var narvarande := true
-var hjalpserver := {}           # rör till den egna servern
+var hjalpserver := {}           # pipe to your own server
 var port := 0
 var anslutning := []            # [address, character, birthplace]
 var omstart := 0.0
-var extra_server := []          # provet kan låta tiden gå fortare
+var extra_server := []          # the test can let time run faster
 var spring_lage := false
 var walking := false
 var parera_lage := false
-var hall := 0                   # knappar som provet håller nere
-var klocka := -1.0              # tvingad tid på dygnet, för bilder
+var hall := 0                   # keys that the test holds down
+var klocka := -1.0              # forced time of day, for pictures
 var importfil := PackedByteArray()
 var auto: Node = null
-var fast_kamera := []           # [plats, mål] när bilder tas
+var fast_kamera := []           # [place, goal] when pictures are taken
 var skarm_ljus := 1.0
 var meny_kamera := true
 var survey := preload("res://skript/relief.gd").new()
@@ -80,7 +80,8 @@ func _ready() -> void:
 	var axis := run.normalized()
 	ground.set_shader_parameter("pour_frame", Vector4(sites[1].x, sites[1].y, axis.x, axis.y))
 	ground.set_shader_parameter("pour_length", run.length())
-	ground.set_shader_parameter("surface_film", Vector3.ZERO)
+	ground.set_shader_parameter("film_axes", Vector4.ZERO)
+	ground.set_shader_parameter("film_edges", Vector4.ZERO)
 	ground.set_shader_parameter("rain_frame", Vector3.ZERO)
 	varld.mark_mat = ground
 	varld.court_glass = m.call("court_glass")
@@ -139,7 +140,7 @@ func _ready() -> void:
 		site.setup(tabeller.atlas)
 	add_child(sodra)
 	sodra.bygg(varld)
-	# Endast den tredimensionella bilden passerar filtret. HUD ligger på egen canvas.
+	# Only the three-dimensional picture passes the filter. The HUD lies on its own canvas.
 	fartmat.shader = preload("res://skuggor/fart.gdshader")
 	fartfilter.material = fartmat
 	fartfilter.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -180,7 +181,7 @@ func _grasmesh() -> ArrayMesh:
 		var h := hojder[i]
 		var fall := h * (0.5 if lang else 0.62)
 		var halv := 0.024 if lang else (0.028 if i < 6 else 0.034)
-		# Varje nivå: höjd, hur långt strået lutat ut, bredd
+		# Each level: height, how far the blade has leaned out, width
 		var nivaer := PackedVector3Array([Vector3(0, 0, 1), Vector3(0.4, 0.1, 0.92), Vector3(0.78, 0.46, 0.6)]) if lang else PackedVector3Array([Vector3(0, 0, 1), Vector3(0.5, 0.25, 0.85)])
 		var bas := v.size()
 		for q in nivaer:
@@ -192,7 +193,7 @@ func _grasmesh() -> ArrayMesh:
 		for o in range(bas, topp - 2, 2):
 			ix.append_array(PackedInt32Array([o, o + 2, o + 1, o + 1, o + 2, o + 3]))
 		ix.append_array(PackedInt32Array([topp - 2, topp, topp - 1]))
-	# Kronan sitter på det längsta strået, som pekar längs X, och lutar lite utåt
+	# The head sits on the longest blade, which points along X, and leans out a little
 	var krona := Vector3(0.36, 0.66, 0)
 	var upp := Vector3(0.45, 1, 0).normalized()
 	var tvar := upp.cross(Vector3.BACK)
@@ -224,7 +225,7 @@ func _val() -> void:
 	atmosphere.quality(g)
 	RenderingServer.global_shader_parameter_set("rorelse", 0.35 if Val.v.mindre_rorelse else 1.0)
 
-# ---- Den egna servern ----
+# ---- Your own server ----
 func nyckel() -> String:
 	var f := "user://nyckel.txt"
 	if not FileAccess.file_exists(f):
@@ -252,7 +253,7 @@ func starta_server(publik: bool) -> bool:
 func stoppa_server() -> void:
 	if hjalpserver.is_empty():
 		return
-	hjalpserver.stdio.close()   # servern sparar och stänger när röret stängs
+	hjalpserver.stdio.close()   # the server saves and closes when the pipe closes
 	var pid: int = hjalpserver.pid
 	for i in 80:
 		if not OS.is_process_running(pid):
@@ -306,13 +307,13 @@ func avsluta(kod := 0) -> void:
 # ---- Inmatning ----
 func skjut(sekunder: float) -> void:
 	skak = maxf(skak, sekunder)
-## Musen styr blicken. Spelet håller reda på det själv: fönstret kan svara fel, till exempel utan skärm
+## The mouse steers the view. The game keeps track of it itself: the window can answer wrong, for example without a screen
 var mus_last := false
 func fangad() -> bool:
 	return inne and not menyer.oppen()
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseMotion and fangad() and mus_last:
-		# Godot räknar om rörelsen till menyernas mått. Räkna tillbaka, så att musen är lika snabb i alla fönster
+		# Godot converts the movement to the measure of the menus. Convert back, so that the mouse is as fast in every window
 		var k := 0.0026 * float(Val.v.kanslighet) * get_viewport().get_screen_transform().get_scale().x
 		yaw -= e.relative.x * k
 		pitch = clampf(pitch - e.relative.y * k * (-1.0 if Val.v.vand_y else 1.0), -1.35, 1.2)
@@ -370,6 +371,7 @@ func _process(dt: float) -> void:
 	RenderingServer.global_shader_parameter_set("vind",vind)
 	residents.step(varld, _day_fraction(varld.tid()), kam.position, dt, varld.kvalitet, vind, atmosphere.snow)
 	if inne:
+		residents.overhear(varld, hud)
 		var cover: Image = varld.rain_cover()
 		if cover != null:
 			if rain_mask == null:
@@ -379,7 +381,10 @@ func _process(dt: float) -> void:
 			for wet: ShaderMaterial in [varld.mark_mat, atmosphere.rain]:
 				wet.set_shader_parameter("rain_mask", rain_mask)
 				wet.set_shader_parameter("rain_frame", varld.rain_frame())
-	varld.mark_mat.set_shader_parameter("surface_film", varld.ground_film() if inne else Vector3.ZERO)
+	varld.vatten_mat.set_shader_parameter("high_water", varld.high_water())
+	RenderingServer.global_shader_parameter_set("season", varld.season())
+	varld.mark_mat.set_shader_parameter("film_axes", varld.ground_film(false) if inne else Vector4.ZERO)
+	varld.mark_mat.set_shader_parameter("film_edges", varld.ground_film(true) if inne else Vector4.ZERO)
 	gard.visible = p.y > -1000.0 and varld.hall() < 0
 	fyrar.visible = gard.visible
 	fyrar.steg(self,p)
@@ -461,9 +466,14 @@ func _knappar(s: Vector2) -> int:
 			if Input.is_action_just_pressed("anvand"):
 				var who: Dictionary = varld.greet()
 				var line := residents.greet(who, hud)
+				if not who.is_empty(): kmd({"Greet": who.id})
 				if who.get("bench", []).size() == 2:
 					hud.pratare[2] = 0.0 # The panel carries the same words.
 					menyer.ask_counter(who, line)
+		elif handling == "ferry":
+			if Input.is_action_just_pressed("anvand"):
+				var hours: Array = varld.ferry_hours().map(func(r: Array): return Text.t("ferry_now" if r[1] < 1 else "ferry_soon" if r[1] < 60 else "ferry_hour", [r[0]] if r[1] < 60 else [r[0], ceili(r[1] / 60.0)]))
+				hud.tal(Text.t("ferry_board"), " ".join(PackedStringArray(hours)))
 		elif handling in ["ga_in", "valj_folk"]:
 			if Input.is_action_just_pressed("anvand"):
 				if handling == "valj_folk": menyer.visa_valj_folk()
@@ -483,13 +493,14 @@ func _forbindelse(dt: float) -> void:
 		yaw = 3.005
 		pitch = -0.15
 		if varld.pos().distance_to(Vector3(112,330,318)) < 2.0:
-			# Stigen mot bron med klockan till höger om färdriktningen.
+			# The path to the bridge with the bell to the right of the direction of travel.
 			yaw = 3.31
 			pitch = -0.121
 		menyer.stang_allt()
+		menyer.curtain()
 		hud.rensa()
 	if not inne and anslutning.size() > 0 and not hjalpserver.is_empty() and not OS.is_process_running(hjalpserver.pid):
-		lamna_varlden()   # den egna servern stängde sig: världen är öppen någon annanstans
+		lamna_varlden()   # your own server closed: the world is open somewhere else
 		menyer.fel(Text.t("varlden_upptagen"))
 	elif f == 4:
 		var n := varld.nekad()
@@ -537,14 +548,17 @@ func _handelse(h: Dictionary) -> void:
 		"marknad": menyer.marknad(JSON.parse_string(h.json))
 		"byte": menyer.byte(JSON.parse_string(h.json))
 		"counter": menyer.counter(h)
+		"known":
+			var again := residents.again(h, hud)
+			if again != "": menyer.remembered(h.who, again)
 		"karaktar": menyer.spara_karaktar(h.data)
 		"nere": pass
 		"rum": yaw = 0.0 if h.mall >= 0 else yaw
-## Skicka en avsikt till servern.
+## Send an intent to the server.
 func kmd(k) -> void:
 	varld.kmd(JSON.stringify(k))
 
-# ---- Kamera och ljus ----
+# ---- Camera and light ----
 # Compose a view across the pair, leaving room for the dialogue on the right.
 # Never turn the player's controls or move through a wall to frame a speaker.
 func _frame_speaker(p: Vector3, actor: Vector3) -> bool:
@@ -625,7 +639,7 @@ const HALLS := [
 
 func _ljussatt(dt: float) -> void:
 	var tid := varld.tid()
-	var kl := _day_fraction(tid)   # 0 = midnatt, 0.5 = mitt på dagen
+	var kl := _day_fraction(tid)   # 0 = midnight, 0.5 = the middle of the day
 	var j := forut
 	var p: Vector3 = varld.pos() if inne else (kam.position if fast_kamera.size() == 2 else Vector3(112, 333, 318))
 	var under: bool = p.y < -300.0 and j.get("mall", -1) < 0
@@ -634,7 +648,7 @@ func _ljussatt(dt: float) -> void:
 	var dag := smoothstep(-0.12, 0.25, h)
 	var gryn := exp(-pow(h / 0.48, 2.0)) * smoothstep(-0.25, 0.0, h)
 	var v := (kl - 0.25) * TAU
-	var sd := Vector3(cos(v) * 0.85, maxf(absf(sin(v)), 0.24), 0.42).normalized()   # månen lyser på natten
+	var sd := Vector3(cos(v) * 0.85, maxf(absf(sin(v)), 0.24), 0.42).normalized()   # the moon shines at night
 	var region := varld.region_vid(p)
 	var topp := Color(0.03, 0.05, 0.13).lerp(Color(0.2, 0.47, 0.82), dag)
 	var kant := Color(0.08, 0.12, 0.22).lerp(Color(0.74, 0.88, 0.94), dag).lerp(Color(0.98, 0.66, 0.44), gryn * 0.65)
@@ -677,7 +691,7 @@ func _ljussatt(dt: float) -> void:
 		amb = Color("7d9dce").lerp(Color("c4d2ef"),dag)
 		ae = lerpf(0.83,0.51,dag)
 		ens = lerpf(0.415,0.59,dag)
-	# Varmt släpljus, svalare skugga. Ändra inte exponering i rummen.
+	# Warm raking light, cooler shade. Do not change the exposure in the rooms.
 	if not under and mall<0:
 		sf = sf.lerp(Color("ffb365"),gryn*0.68)
 		amb = amb.lerp(Color("b6baff"),gryn*0.35)

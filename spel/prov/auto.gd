@@ -1,10 +1,10 @@
 extends Node
-## Prov och bilder. Körs med: godot --path spel -- <läge> [nyckel=värde …]
+## Tests and pictures. Run with: godot --path spel -- <mode> [key=value …]
 var spel: Node3D
 var val := {}
 var resprov := false
 var flygbild := false
-var hort := {}   # nycklar servern sagt sedan sist
+var hort := {}   # keys the server has said since last time
 # Blows seen since the start, by karna::kemi::Handelse.
 const REACTIONS := ["ignited", "thawed", "steamed", "wetted", "doused", "frozen", "slowed", "chilled", "chained", "shocked", "pushed", "fanned", "brittle", "guard broken", "shattered", "plain"]
 var reactions := {}
@@ -27,6 +27,8 @@ func _ready() -> void:
 		film.gap = int(1000. / float(val.get("fps", "20")))
 		film.only_leaders = val.get("film_at", "") == "boss"
 		add_child(film)
+	# meter=1 goes with any pilot: frame, draw, memory and ground figures per leg.
+	if val.has("meter"): add_child(load("res://prov/meter.gd").new())
 	match a[0]:
 		"bilder": bilder.call_deferred()
 		"meny": meny.call_deferred()
@@ -43,6 +45,9 @@ func _ready() -> void:
 		"river": load("res://prov/river.gd").run.call_deferred(self)
 		"story": load("res://prov/story.gd").run.call_deferred(self)
 		"trade": load("res://prov/trade.gd").run.call_deferred(self)
+		"ferry": load("res://prov/ferry.gd").run.call_deferred(self)
+		"journey": load("res://prov/journey.gd").run.call_deferred(self)
+		"menus": load("res://prov/menus.gd").run.call_deferred(self)
 		"rooms": load("res://prov/rooms.gd").run.call_deferred(self)
 		"visit": load("res://prov/visit.gd").run.call_deferred(self)
 		"nature": load("res://prov/nature.gd").run.call_deferred(self)
@@ -144,7 +149,7 @@ func meny() -> void:
 	await vanta(float(val.get("t", "9")))
 	await bild("meny")
 	spel.avsluta()
-## Titta på en plats i världen utan att spela.
+## Look at a place in the world without playing.
 func bilder() -> void:
 	spel.menyer.stang_allt()
 	spel.menyer.visible = false
@@ -360,7 +365,7 @@ func _wildlife(view: String, eye: Vector3, limit: int) -> void:
 				if a[0] == species: at = a[1]; break
 		await bild("%s_%s" % [view, species])
 
-## Fotografera ett pågående slag eller en bas på en server som redan kör (server robot scen).
+## Photograph an ongoing battle or a base on a server that is already running (server robot scen).
 func titta() -> void:
 	var adress: String = val.adress
 	spel.menyer.stang_allt(); spel.menyer.visa_laddar()
@@ -414,7 +419,7 @@ func skriv(t: String) -> void:
 			var e := InputEventKey.new(); e.unicode = c.unicode_at(0); e.keycode = c.to_upper().unicode_at(0); e.pressed = ned
 			Input.parse_input_event(e)
 		await get_tree().process_frame
-## Översätt hjärnans vilja till mus och tangenter.
+## Translate the will of the brain to mouse and keys.
 func styr(i: Dictionary) -> void:
 	var k: float = 0.0026 * float(Val.v.kanslighet)
 	mus(Vector2(-wrapf(i.yaw - spel.yaw, -PI, PI) / k, -(clampf(i.pitch, -1.3, 1.15) - spel.pitch) / k))
@@ -427,7 +432,7 @@ func styr(i: Dictionary) -> void:
 	var t := 0.38 * d.length() if d.length() > 0.1 else 9.0
 	tryck("fram", f > t); tryck("bak", f < -t); tryck("hoger", h > t); tryck("vanster", h < -t)
 	for p in [["hopp", 1], ["spring", 2], ["slag", 4], ["hamta", 8], ["bruka", 16], ["rulla", 32], ["anvand", 64], ["surf", 128], ["parera", 256], ["vissla", 512], ["ata", 1024], ["byt", 2048]]: tryck(p[0], (int(i.knappar) & p[1]) != 0)
-## Börja från menyn, som en människa.
+## Start from the menu, like a person.
 func borja(namn: String) -> void:
 	await vanta(0.5)
 	var n: LineEdit = spel.menyer.find_children("*", "LineEdit", true, false)[0]
@@ -444,7 +449,7 @@ func borja(namn: String) -> void:
 			return
 		await get_tree().process_frame
 	print("Joined as ", spel.varld.jag().id)
-## En tur på Kite's End med riktiga inmatningar och serverns egna materialmängder.
+## A tour of Kite's End with real input and the server's own amounts of material.
 func _verktygstryck(h: String, job := -1) -> void:
 	# A timer may expire in the same frame that queued the input. Flush
 	# both edges and hold across a client update before starting the timer.
@@ -542,7 +547,7 @@ func _handprov() -> void:
 	krav("the shortest tap still counts", spel.forut.verktyg == 1)
 	while spel.forut.verktyg != 0: await _verktygstryck("byt")
 
-# Bara ett återbesök i en separat provvärld skapad av klientprovet.
+# Only a return visit in a separate test world made by the client test.
 func aterbesok() -> void:
 	if not FileAccess.file_exists("user://min.varld") or not val.has("id") or not val.has("x") or not val.has("z"):
 		spel.avsluta(1)
@@ -591,8 +596,8 @@ func market_return() -> void:
 	print("MARKET RETURN %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
-## Mät riktiga bildintervall inom en del av resan. Håll inläsning,
-## skärmbilder (GPU-läsning) och pauser utanför det mätta intervallet.
+## Measure real frame intervals within a part of the journey. Keep loading,
+## screenshots (GPU reads) and pauses out of the measured interval.
 var tider: Array[float] = []
 var foregaende := 0
 func _efter_bild() -> void:
@@ -1092,7 +1097,7 @@ func lek() -> void:
 	await bild("1_handbalg")
 	var bellows := await _stroke(1)
 	krav("hand bellows in open air", spel.forut.verktyg == 1 and bellows.used and bellows.heard)
-	# Närma dig bäcken från söder och rikta blicken mot vattnet.
+	# Approach the brook from the south and look towards the water.
 	var back := Vector3(115, 330, 307)
 	if not await spela_mot("ga", back, func(): return platt(spel.varld.pos(), back) < 1.8, 24, "", false): await fel("could not find the brook")
 	styr({"dir": Vector2.ZERO, "yaw": PI, "pitch": -0.5, "knappar": 0})
@@ -1131,7 +1136,7 @@ func lek() -> void:
 	print("TOOLS %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED", antal_krav - antal_fel, antal_krav])
 	spel.avsluta(0 if antal_fel == 0 else 1)
 
-# ---- Punkt B: hela äventyret, från ny karaktär till att Urandan är fri ----
+# ---- Item B: the whole adventure, from a new character until The First Breath is free ----
 var tempo := 4.0
 var start_ms := 0
 # Waking up leaves up to another second on the server clock. Observe
@@ -1168,7 +1173,7 @@ func fel(t: String) -> void:
 	slapp()
 	logg("FAILED: " + t + "  " + str(spel.forut)); await bild("fel"); spel.avsluta(1)
 	await vanta(1e9)
-## Styr med hjärnan tills villkoret är sant. Bilden ritas bara när ett kort tas.
+## Steer with the brain until the condition holds. The picture is drawn only when a shot is taken.
 func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort := "", valj_folk := true) -> bool:
 	RenderingServer.render_loop_enabled = RenderingServer.frame_post_draw.is_connected(_efter_bild)
 	var t0 := Time.get_ticks_msec(); var sist := 0.0; var kort_t := t0 + 5000; var nr := 0; var bosskort := false
@@ -1216,7 +1221,7 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 		styr(i)
 		if kort != "" and not bosskort and j.strid:
 			for g in spel.varld.skyltar(spel.varld.pos(), 26):
-				if g.boss and g.pos.distance_to(spel.varld.pos()) < 9.0:   # hela bossen och gruppen i en bild
+				if g.boss and g.pos.distance_to(spel.varld.pos()) < 9.0:   # the whole boss and the group in one picture
 					bosskort = true; slapp()
 					var bort: Vector3 = spel.varld.pos() - g.pos; bort.y = 0.0
 					spel.fast_kamera = [g.pos * Vector3(1, 0, 1) + (bort.normalized() if bort.length() > 0.5 else Vector3.FORWARD) * 12.0 + Vector3.UP * 7.0, g.pos * Vector3(1, 0, 1) + Vector3.UP * (6.0 if mall_stor() else 2.6)]
@@ -1229,8 +1234,8 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 	return false
 func mall_stor() -> bool: return spel.forut.mall == 8
 func platt(a: Vector3, b: Vector3) -> float: return Vector2(a.x - b.x, a.z - b.z).length()
-# Little Kettle ligger rakt ovanför Old Kettle. En lodrät projektion
-# kan inte avgöra om vi nått byn eller landat på ön 230 m ovanför.
+# Little Kettle lies straight above Old Kettle. A vertical projection
+# cannot tell whether we have reached the village or landed on the island 230 m above.
 func _till_hembyn(p: Vector3) -> void:
 	var ovre: Vector3 = spel.varld.stationer()[1]
 	var framme := func():
@@ -1282,7 +1287,7 @@ func rensa(mall: int) -> void:
 	else: spel.menyer.stang_allt()
 	await vanta(1.0)
 	if spel.forut.mall >= 0: await fel("could not leave " + namn)
-## Knappen på samma rad som en text i en lista, framrullad så att musen når den.
+## The button on the same row as a text in a list, scrolled into view so that the mouse reaches it.
 func radknapp(text: String, t: String) -> Button:
 	for b in spel.menyer.innehall.find_children("*", "Button", true, false):
 		if b.text != t or b.is_queued_for_deletion() or b.disabled: continue
@@ -1296,7 +1301,7 @@ func radknapp(text: String, t: String) -> Button:
 func flik(namn: String) -> void:
 	spel.menyer.stang_allt()
 	tryck(namn, true); await vanta(0.1); tryck(namn, false); await vanta(0.3)
-## Hugg ved vid vägen, gå till smedjan och smid och ta på det väskan räcker till.
+## Chop wood by the road, walk to the forge, and make and put on what the bag allows.
 func rusta(by: Vector3) -> void:
 	for forsok in 40:
 		if spel.menyer.antal(1) >= 8: break
@@ -1325,8 +1330,8 @@ func rusta(by: Vector3) -> void:
 			if b: await klicka(b); await vanta(0.4); logg("forged and equipped " + namn)
 	await bild("smide"); spel.menyer.stang_allt()
 	if spel.mer.drakt == null: await fel("could not forge any armour")
-## Kort, separat resa med en ny karaktär i en isolerad provvärld.
-## Inga positioner skrivs. Även hissarna måste användas via en riktig knapp.
+## A short, separate journey with a new character in an isolated test world.
+## No positions are written. The lifts too must be used through a real button.
 func _hiss(fran: Vector3, till: Vector3, nyckel: String) -> void:
 	await ga_till(fran, nyckel, 1.9)
 	await vanta(0.25)
@@ -1343,8 +1348,8 @@ func _hiss(fran: Vector3, till: Vector3, nyckel: String) -> void:
 	logg("lift " + nyckel + " " + str(spel.varld.pos()))
 	await vanta(0.3)
 
-# Vid entrén står spelaren med fri sikt till följeslagarna.
-# Prova den verkliga visslingen och svaret i dialogen innan gruppen rör sig.
+# At the entrance the player has a clear view of the companions.
+# Try the real whistle and the answer in the dialogue before the group moves.
 func _prov_vissla(mall: int) -> void:
 	await vanta(0.8)
 	var order: String = spel.varld.order_nu()
@@ -1370,7 +1375,7 @@ func _prov_salar() -> void:
 	await vanta(1.5)
 	krav("the pillar in Kharoven awoke", spel.varldmer.vackta[0])
 
-# Två namn i samma lokala värld. Inga insatta pengar, inga skapade varor.
+# Two names in the same local world. No money put in, no goods made up.
 func _till_leth(kort: String) -> void:
 	var la: Vector2 = spel.tabeller.la
 	await ga_till(Vector3(la.x, spel.varld.hojd(la.x, la.y), la.y), "Leth", 7.5)
@@ -1499,7 +1504,7 @@ func genomspelning() -> void:
 	await borja("Vandrare")
 	seed(1)   # after the world has drawn its port, or two pilots would share one
 	await vanta(2); await bild("himlen")
-	# Gå fram till kanten och välj folk.
+	# Walk to the edge and choose a people.
 	await spela_mot("ga", Vector3(108, 330, 271), func(): return spel.mer.get("valt", false), 60)
 	if not spel.mer.valt: await fel("could not choose a people")
 	var hojd := func(p: Vector2) -> Vector3: return Vector3(p.x, spel.varld.hojd(p.x, p.y), p.y)
@@ -1541,7 +1546,7 @@ func genomspelning() -> void:
 	print("PLAYTHROUGH COMPLETE")
 	spel.avsluta(0)
 
-# ---- Punkt I: menyer, språk, tangentbord, mus och handkontroll ----
+# ---- Item I: menus, language, keyboard, mouse and gamepad ----
 var antal_fel := 0
 var antal_krav := 0
 func krav(namn: String, ok: bool) -> void:
@@ -1566,7 +1571,7 @@ func klientprov() -> void:
 	krav("English controls", Val.bindnamn(["m",2]) == "Right mouse" and Val.bindnamn(["t",KEY_SPACE]) == "Space")
 	krav("English start and journal", Text.t("spela_ensam") == "Play on this computer" and Text.t("journal") == "Journal")
 	var sk := filer("res://skuggor", ".gdshader")
-	for f in sk: (load(f) as Shader).get_shader_uniform_list()   # ett skuggfel skrivs i loggen, som provet läser
+	for f in sk: (load(f) as Shader).get_shader_uniform_list()   # a shader error is written to the log, which the test reads
 	krav("%d shaders loaded" % sk.size(), sk.size() >= 5)
 	var skalar: Array = spel.gard.skalar
 	krav("one water bowl at the bridge and one at each station", skalar.size() == 1 + spel.varld.stationer().size())
@@ -1575,10 +1580,10 @@ func klientprov() -> void:
 	for i in skalar.size():
 		var bas: Vector3 = Vector3(111.19,330.98,308.9) if i == 0 else spel.varld.stationer()[i-1] + Vector3(2,0.96,0.62)
 		krav("water bowl %d on its stand" % i, skalar[i].mesh == skal.mesh and skalar[i].global_position.is_equal_approx(bas))
-	# Varje handling går att göra med både tangentbord/mus och handkontroll, och ingen knapp har två jobb
+	# Each action can be done with both keyboard/mouse and gamepad, and no button has two jobs
 	Val.aterstall_tangenter()
-	# Styrkorset och Enter skulle annars välja Spela med ett tidigare namn.
-	# Prova först bindningarna utan meny, sedan menyn med samma kontroller.
+	# The D-pad and Enter would otherwise choose Play with an earlier name.
+	# Test the bindings without a menu first, then the menu with the same controls.
 	spel.menyer.stang_allt()
 	await get_tree().process_frame
 	var sett := {}
@@ -1591,7 +1596,7 @@ func klientprov() -> void:
 			Val.kontroll = plats == 1; krav("%s shows correct binding" % h, Val.knappnamn(h) == Val.bindnamn(b))
 	krav("no server running before start", spel.hjalpserver.is_empty() and not spel.inne)
 	spel.menyer.visa_huvud(); await get_tree().process_frame
-	# Alla går att binda om, och byter plats om knappen är upptagen
+	# All can be rebound, and change places if the button is taken
 	var fria := [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0, KEY_Z, KEY_F1, KEY_F2, KEY_B, KEY_N, KEY_G, KEY_H, KEY_J, KEY_K, KEY_L, KEY_U, KEY_O, KEY_P, KEY_Y, KEY_T]
 	for i in Val.HANDLINGAR.size():
 		var h: String = Val.HANDLINGAR[i]
@@ -1600,19 +1605,19 @@ func klientprov() -> void:
 	krav("occupied keys swap", Val.bind_om("fram", deras) == andra and Val.bindningar[andra][0] == forr)
 	Val.bind_om("hopp", ["k", JOY_BUTTON_B]); skicka(["k", JOY_BUTTON_B], true); krav("gamepad can be remapped", Input.is_action_pressed("hopp") and not Input.is_action_pressed("rulla")); skicka(["k", JOY_BUTTON_B], false)
 	var c := ConfigFile.new(); c.load(Val.FIL); krav("bindings saved", c.get_value("tangenter", "hopp", [[], []])[1] == ["k", JOY_BUTTON_B])
-	# Samma sak genom menyn, som en spelare gör det
+	# The same thing through the menu, as a player does it
 	Val.aterstall_tangenter(); spel.menyer.visa_kontroller(); await vanta(0.2)
 	var kn: Button = null
 	for b in spel.menyer.find_children("*", "Button", true, false): if b.is_visible_in_tree() and b.text == Val.bindnamn(Val.bindningar["surf"][0]): kn = b; break
 	krav("menu shows the key", kn != null)
 	if kn: kn.grab_focus(); kn.pressed.emit(); await vanta(0.2); skicka(["t", KEY_G], true); skicka(["t", KEY_G], false); await vanta(0.2)
 	krav("rebound in the menu", Val.bindningar["surf"][0] == ["t", KEY_G]); Val.aterstall_tangenter()
-	# Menyn går att styra med bara handkontroll
+	# The menu can be steered with a gamepad alone
 	spel.menyer.stang_allt(); spel.menyer.visa_huvud(); await vanta(0.2)
 	var f0 := get_viewport().gui_get_focus_owner(); krav("menu receives focus on open", f0 != null)
 	skicka(["k", JOY_BUTTON_DPAD_DOWN], true); skicka(["k", JOY_BUTTON_DPAD_DOWN], false); await vanta(0.1)
 	krav("D-pad moves focus", get_viewport().gui_get_focus_owner() != f0)
-	# Spela: gå med spaken, med piltangent och med en ombunden tangent
+	# Play: walk with the stick, with an arrow key and with a rebound key
 	spel.menyer.stang_allt(); spel.menyer.visa_huvud(); await vanta(0.2); await borja("Knappen"); await vanta(3.0)
 	await _handprov()
 	for sort in [["stick", Val.STANDARD["fram"][1]], ["keyboard", Val.STANDARD["fram"][0]], ["remapped key", ["t", KEY_U]]]:
@@ -1621,9 +1626,9 @@ func klientprov() -> void:
 		krav("walk forward using " + sort[0], platt(p, spel.varld.pos()) > 1.5)
 	Val.aterstall_tangenter()
 	var y0: float = spel.yaw; skicka(Val.bindningar["titta_h"][1], true); await vanta(0.4); skicka(Val.bindningar["titta_h"][1], false); krav("right stick rotates the camera", absf(spel.yaw - y0) > 0.1)
-	mus(Vector2(40, 0)); await vanta(0.2)   # första rörelsen byter från handkontroll till mus
+	mus(Vector2(40, 0)); await vanta(0.2)   # the first movement changes from gamepad to mouse
 	y0 = spel.yaw; mus(Vector2(120, 0)); await vanta(0.1); krav("mouse rotates the camera", absf(spel.yaw - y0) > 0.05)
-	# Alla menyer, båda språken, olika skärmar: allt ska synas och gå att nå
+	# All menus, both languages, different screens: everything must show and be reachable
 	for storlek in [Vector2i(1280, 720), Vector2i(1720, 720), Vector2i(1280, 960)]:
 		get_window().content_scale_size = storlek; get_window().size = storlek
 		for sp in 2:
@@ -1651,7 +1656,7 @@ func klientprov() -> void:
 					if m == "folk": krav("choosing a people is optional", get_viewport().gui_get_focus_owner() == knapp(Text.t("valj_senare")))
 					if m == "bekrafta_folk": krav("focus starts on Back before confirming", get_viewport().gui_get_focus_owner() == knapp(Text.t("tillbaka")))
 	Val.satt("textstorlek", 1.0); Val.kontroll = false
-	# Risk, identitet och markeringar ska ha samma betydelse i båda språken.
+	# Risk, identity and markings must mean the same in both languages.
 	for sp in 2:
 		Val.kontroll = bool(sp)
 		for p in [[32, "fientliga"], [33, "vaksamma"], [66, "vaksamma"], [67, "allierade"]]:
@@ -1666,13 +1671,13 @@ func klientprov() -> void:
 		await klicka(knapp(Text.MARKNAD))
 		krav("compass bearing removable", spel.hud.riktmarke.is_empty())
 	Val.kontroll = false
-	# Ljud och musik
+	# Sound and music
 	krav("all sounds present", Ljud.ljud.size() == Ljudverk.namn().size() and Ljud.ljud.size() >= 30)
 	for i in 100: if Ljud.spelar < 0: await vanta(0.2)
 	krav("music playing", Ljud.spelar >= 0 and Ljud.musik[0].playing and Ljud.musik[0].bus == &"Musik")
 	krav("buttons make sound", Ljud.spelade.size() > 0)
 	Val.satt("musik", 0.0); krav("music can be muted", AudioServer.is_bus_mute(AudioServer.get_bus_index("Musik"))); Val.satt("musik", 0.6)
-	# Bryt med pågående konversation och inbjudan.
+	# Break off with a conversation and an invitation in progress.
 	spel.menyer.stang_allt()
 	spel.menyer.inbjudan("bjuden_grupp", "Alva")
 	spel.menyer.viskar = "Alva"
@@ -1682,7 +1687,7 @@ func klientprov() -> void:
 	spel.lamna_varlden(); await vanta(0.3)
 	krav("no stale conversations after logout", spel.menyer.chattrad == null and spel.menyer.kanal == "Nara" and spel.menyer.viskar == "")
 	krav("no stale invitations after logout", spel.menyer.fraga.is_empty() and spel.menyer.fragruta == null)
-	# Är världen redan öppen någon annanstans ska spelaren få veta det, inte vänta för alltid
+	# If the world is already open elsewhere the player must be told, not wait for ever
 	var annan := OS.execute_with_pipe(spel.serverfil(), ["varld", "--port", "19555", "--fil", OS.get_user_data_dir().path_join("min.varld"), "--med-foralder"], false); await vanta(1.0)
 	spel.starta_server(false); spel.menyer.visa_laddar(); spel.anslut("127.0.0.1:%d" % spel.port, "Knappen"); await vanta(2.5)
 	krav("already open world shows a message", spel.menyer.skarm == "huvud" and spel.menyer.besked.text == Text.t("varlden_upptagen"))

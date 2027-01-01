@@ -2,6 +2,7 @@
 //! All positions are in world metres. Client prediction uses this same module.
 use super::{Falt, Hinder, Mark, Omgivning, Rum, Vec2, Vec3, ar_under, expanse, vec2};
 use crate::brus::{lerp, mjuk};
+use crate::varld::towns::people::DAY;
 use crate::varld::{HEM_R, LOCAL_HALF, jordbygd, o_yta, pragel, wards};
 
 /// The bands cross the chart from the western sea. Use f64 until the local
@@ -9,17 +10,71 @@ use crate::varld::{HEM_R, LOCAL_HALF, jordbygd, o_yta, pragel, wards};
 /// The wet coast receives longer showers than the salt and cinder rain shadows.
 /// This is liquid deposition only. Cold fronts do not lay water on snow.
 pub fn rain(p: Vec3, time: f64) -> f32 {
+    falling(p, [time])[0]
+}
+
+/// The water still standing on this bed, as the shower that would keep it that
+/// wet. A passed shower runs off and dries away in the bed's own time: twenty
+/// seconds on gravel, two and a half minutes on peat. Salt and cinder air takes
+/// it faster, the wet coast slower.
+pub fn standing(m: Mark, p: Vec3, time: f64) -> f32 {
+    const STEPS: usize = 6;
+    let q = vec2(p.x, p.z);
+    let air = if !ar_under(p.y) && q.abs().max_element() > LOCAL_HALF {
+        let w = expanse::reach::climate(q);
+        1. - 0.45 * w.y - 0.3 * w.z + 0.35 * w.w
+    } else {
+        1.
+    };
+    let dry = (3. * m.chemistry().wet * air) as f64;
+    let past = falling(p, std::array::from_fn::<_, STEPS, _>(|k| time - dry * k as f64 / STEPS as f64));
+    past.into_iter().enumerate().fold(0., |most, (k, r)| most.max(r * (1. - k as f32 / STEPS as f32)))
+}
+
+/// The wet and the dry half of the year, +1 to -1. A year is thirty days of the
+/// shared clock, and every world starts where the wet half begins.
+pub fn season(time: f64) -> f32 {
+    ((time / (30. * DAY)).fract() * std::f64::consts::TAU).sin() as f32
+}
+
+/// How far fresh water stands above its mark, in metres. Rivers, lakes and fens
+/// swell while a shower drains off the land and fall back within five minutes.
+/// Snow country has no rain to drain, but its snow melts in the afternoon. The
+/// water under the land is the same rain, ten minutes later.
+pub fn high_water(p: Vec3, time: f64) -> f32 {
+    const STEPS: usize = 8;
+    let below = ar_under(p.y);
+    let time = if below { time - 600. } else { time };
+    let past = falling(p.with_y(0.), std::array::from_fn::<_, STEPS, _>(|k| time - 300. * k as f64 / STEPS as f64));
+    let storm = past.into_iter().enumerate().fold(0f32, |most, (k, r)| most.max(r * (1. - k as f32 / STEPS as f32)));
+    let q = vec2(p.x, p.z);
+    let snow = if q.abs().max_element() > LOCAL_HALF { expanse::reach::climate(q).x } else { 0. };
+    // Warmest at three in the afternoon, and no melt between dusk and morning.
+    let warm = (((time / DAY + 0.36).fract() - 0.625) * std::f64::consts::TAU).cos().max(0.) as f32;
+    HIGH_WATER * storm.max(0.8 * snow * warm)
+}
+pub const HIGH_WATER: f32 = 0.35;
+
+/// The rise fades out where a river meets the sea, which does not swell.
+pub fn lifted(level: f32, rise: f32) -> f32 {
+    level + rise * if level < -2. { 1. } else { (level / 0.8).clamp(0., 1.) }
+}
+
+/// Rain at one place at several times. The place is only looked up once.
+fn falling<const N: usize>(p: Vec3, times: [f64; N]) -> [f32; N] {
     if ar_under(p.y) {
-        return 0.;
+        return [0.; N];
     }
     let q = vec2(p.x, p.z);
-    let wave = |period: f64, dx: f64, dz: f64| {
-        let turns = time / period - p.x as f64 / dx - p.z as f64 / dz;
-        (turns.rem_euclid(1.) * std::f64::consts::TAU).cos() as f32
-    };
-    let front = 0.5 - 0.37 * wave(600., 15800., 35400.) - 0.13 * wave(231., 5400., -3960.);
-    if front <= 0.48 {
-        return 0.;
+    let front = times.map(|time| {
+        let wave = |period: f64, dx: f64, dz: f64| {
+            let turns = time / period - p.x as f64 / dx - p.z as f64 / dz;
+            (turns.rem_euclid(1.) * std::f64::consts::TAU).cos() as f32
+        };
+        0.5 - 0.37 * wave(600., 15800., 35400.) - 0.13 * wave(231., 5400., -3960.)
+    });
+    if front.iter().all(|f| *f <= 0.48) {
+        return [0.; N];
     }
     let (threshold, liquid) = if q.abs().max_element() > LOCAL_HALF {
         let w = expanse::reach::climate(q);
@@ -37,7 +92,9 @@ pub fn rain(p: Vec3, time: f64) -> f32 {
         let [ash, fen, frost, thunder] = pragel(q);
         (0.66 + 0.14 * ash - 0.18 * fen - 0.05 * thunder, 1. - frost)
     };
-    liquid * mjuk(threshold, (threshold + 0.24).min(1.), front)
+    // The dry half keeps the lighter showers from reaching the ground.
+    let threshold = threshold - 0.04 * season(times[0]);
+    front.map(|f| if f <= 0.48 { 0. } else { liquid * mjuk(threshold, (threshold + 0.24).min(1.), f) })
 }
 
 /// Check point cover using the same nearby colliders as the locomotion pass.
@@ -63,6 +120,20 @@ impl Omgivning<'_> {
         self.hinder(p, 0.05, &mut obstacles);
         if exposed(p, &obstacles) { rate } else { 0. }
     }
+
+    /// What the last shower left on an open bed.
+    pub fn standing(&self, p: Vec3, m: Mark) -> f32 {
+        if !matches!(self.rum, Rum::Varld) {
+            return 0.;
+        }
+        let left = standing(m, p, self.tid);
+        if left <= 0. {
+            return 0.;
+        }
+        let mut obstacles = vec![];
+        self.hinder(p, 0.05, &mut obstacles);
+        if exposed(p, &obstacles) { left } else { 0. }
+    }
 }
 
 /// Surface film. A poured field takes precedence over passing drizzle.
@@ -75,9 +146,10 @@ pub fn wetness(m: Mark, field: Option<Falt>, rainfall: f32) -> f32 {
         _ => match m {
             Vatten => 1.,
             Sno | Lava => 0.,
-            Lera | Torv | Jord => mjuk(0., 0.67, rainfall),
-            Sand | Grus => mjuk(0.20, 1., rainfall),
-            _ => mjuk(0.08, 0.92, rainfall),
+            _ => {
+                let drain = m.physics().drain;
+                mjuk(0.2 * drain, (0.67 + 0.625 * drain).min(1.), rainfall)
+            }
         },
     }
 }
@@ -158,13 +230,13 @@ impl Contact {
             Sand => (
                 lerp(9., 12., wet),
                 lerp(0.58, 0.37, wet),
-                lerp(0.14, 0.04, wet),
+                m.sink() - 0.1 * wet,
                 1. - 0.72 * wet,
             ),
             Lera => (
                 lerp(9.8, 3.9, wet),
                 lerp(0.54, 0.20, wet),
-                0.16 + 0.16 * wet,
+                m.sink() + 0.16 * wet,
                 0.88 + 0.6 * wet,
             ),
             Jord => (
@@ -173,11 +245,11 @@ impl Contact {
                 0.12 * wet,
                 0.65 * wet,
             ),
-            Grus => (lerp(8.7, 7.8, wet), 0.69, 0.045, 0.3),
+            Grus => (lerp(8.7, 7.8, wet), 0.69, m.sink(), 0.3),
             Torv => (
                 lerp(10.2, 6.4, wet),
                 0.73,
-                0.22 + 0.11 * wet,
+                m.sink() + 0.11 * wet,
                 1.1 + wet * 0.65,
             ),
             Gras | Ljung => (
@@ -269,7 +341,7 @@ impl Omgivning<'_> {
         let world = matches!(self.rum, Rum::Varld);
         let (m, field) = self.footing(p, support);
         let rate = if world && matches!(field, None | Some(Falt::Anga | Falt::Kvav)) {
-            rain(p, self.tid)
+            standing(m, p, self.tid)
         } else {
             0.
         };

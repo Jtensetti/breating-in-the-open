@@ -8,6 +8,7 @@
 //! herd (B-06). Only the step aside for a nearby traveller is local.
 use crate::fauna::Wild;
 use karna::kemi::Mark;
+use karna::varld::towns::people::DAY;
 use karna::varld::{self, LOCAL_HALF, Objekt, Varld, ar_under, expanse, o_yta, towns};
 use karna::{Vec2, Vec3, vec2, vec3};
 use std::collections::HashMap;
@@ -124,8 +125,36 @@ pub fn climate(q: Vec2) -> [f32; 5] {
     [frost, salt, soot, damp, (1. - frost - salt - soot - damp).max(0.)]
 }
 
-/// Chance weights. Zero means the animal has no business there.
+/// Who hunts whom. The hunted keep clear of these, and hunters live only
+/// where their prey does, in no greater numbers.
+fn prey(w: Wild) -> &'static [Wild] {
+    use Wild::*;
+    match w {
+        Spindlefox => &[Hushling, Hailspinner, Sleepglass, Petticoat],
+        CressetEel => &[Glimmergill],
+        Mournscale => &[Glimmergill, Lacefin],
+        _ => &[],
+    }
+}
+/// Out after dark and asleep at noon.
+fn nocturnal(w: Wild) -> bool {
+    matches!(w, Wild::Hushling | Wild::Spindlefox)
+}
 fn liking(w: Wild, s: &Site) -> f32 {
+    use Wild::*;
+    let base = habitat(w, s);
+    let food = match w {
+        // Grazers find little on bare rock, sand and snow.
+        CragElk | Rimehart | ChimeOx | Gallopenny | Grumple | Snuffleback | KilnHare
+            if !matches!(s.mark, Mark::Gras | Mark::Ljung | Mark::Moss | Mark::Jord | Mark::Torv) => 0.35,
+        _ if base > 0. && !prey(w).is_empty() => (prey(w).iter().map(|&p| habitat(p, s)).sum::<f32>() / base).min(1.),
+        _ => 1.,
+    };
+    base * food
+}
+
+/// Chance weights. Zero means the animal has no business there.
+fn habitat(w: Wild, s: &Site) -> f32 {
     use Mark::*;
     use Wild::*;
     let [frost, salt, soot, damp, mild] = s.land;
@@ -268,9 +297,20 @@ struct Now {
     stride: f32,
     swing: f32,
     air: f32,
+    /// Lying down, from 0 to 1.
+    lie: f32,
 }
 
 impl Critter {
+    /// Seconds this animal has been up and about, and whether it is now. Its
+    /// walk stands still while it sleeps, so it lies down where it was.
+    fn awake(&self, t: f64) -> (f64, bool) {
+        const UP: f64 = 0.52;
+        let rise = if nocturnal(self.kind) { 0.75 } else { 0.24 } + self.phase as f64 * 0.006;
+        let days = t / DAY + 0.36 - rise;
+        let hour = days.rem_euclid(1.);
+        ((days.floor() * UP + hour.min(UP)) * DAY, hour < UP)
+    }
     /// Where the clock puts it, and the way it faces.
     fn place(&self, t: f64) -> (Vec3, f32) {
         let turn = |period: f32| (t.rem_euclid(period as f64) as f32) / period * TAU;
@@ -320,6 +360,10 @@ pub struct Herds {
     cells: HashMap<Cell, Vec<Critter>>,
     eye: Vec3,
     speed: f32,
+    /// Hunters drawn last frame.
+    hunters: Vec<(Wild, Vec3)>,
+    /// Where creatures fell, and until when it draws the Tatterwings.
+    carrion: Vec<(Vec3, f64)>,
 }
 /// One instance for the renderer: mesh key, place, facing, scale, tint, pose.
 pub struct Shown {
@@ -454,6 +498,10 @@ impl Herds {
         }
     }
 
+    pub fn fell(&mut self, p: Vec3, t: f64) {
+        self.carrion.push((p, t + 150.));
+    }
+
     /// Advance and list what is in view. `calm` holds all but slow drift
     /// still for travellers who asked for less motion.
     #[allow(clippy::too_many_arguments)]
@@ -474,6 +522,9 @@ impl Herds {
         self.eye = eye;
         let pace = if walked < 40. { walked } else { 0. };
         self.speed += (pace - self.speed) * (1. - (-dt * 5.).exp());
+        self.hunters.clear();
+        self.hunters.extend(self.seen.iter().filter(|(w, _)| !prey(*w).is_empty()));
+        self.carrion.retain(|(_, until)| (t..t + 600.).contains(until));
         self.seen.clear();
         let detail = [16., 26., 38.][quality.clamp(0, 2) as usize];
         let view = [0.55, 0.85, 1.][quality.clamp(0, 2) as usize];
@@ -483,7 +534,19 @@ impl Herds {
                 c.now = None;
                 continue;
             }
-            let (mut goal, mut face) = c.place(t);
+            let ground = matches!(c.motion, Motion::Walk { .. } | Motion::Perch);
+            let (up, awake) = if ground && l != Layer::Deep { c.awake(t) } else { (t, true) };
+            let (mut goal, mut face) = c.place(up);
+            // Ragged wings find the dead from a good way off.
+            if c.kind == Wild::Tatterwing && awake {
+                if let Some((p, _)) = self.carrion.iter().find(|(p, _)| p.distance(c.home) < 160.) {
+                    let side = vec3(c.phase.sin(), 0., c.phase.cos());
+                    let q = *p + side * (1.1 + c.tone);
+                    if c.free(l, q.with_y(c.home.y)) {
+                        (goal, face) = (q, (-side.x).atan2(-side.z));
+                    }
+                }
+            }
             let d = goal.distance(eye);
             if d > life.reach * view {
                 c.now = None;
@@ -492,23 +555,25 @@ impl Herds {
             let near = d < 45.;
             // A slow, quiet approach lets anyone study any animal up close.
             let mut startled = 0.;
-            if let Some(me) = me.filter(|_| life.space > 0. && near) {
+            let hunter = self.hunters.iter().filter(|(w, _)| prey(*w).contains(&c.kind)).map(|h| h.1)
+                .min_by(|a, b| a.distance(goal).total_cmp(&b.distance(goal)));
+            for me in me.into_iter().chain(hunter).filter(|_| life.space > 0. && near) {
                 let away = (goal - me).with_y(0.);
                 let keep = life.space * c.size.max(0.6) * 0.45 + life.space * 0.32 * self.speed.min(8.);
-                startled = (1. - away.length() / keep.max(0.01)).clamp(0., 1.);
-                if startled > 0. {
-                    let step = away.normalize_or(vec3(c.phase.sin(), 0., c.phase.cos())) * startled * keep * 1.15;
+                let alarm = (1. - away.length() / keep.max(0.01)).clamp(0., 1.);
+                startled = alarm.max(startled);
+                if alarm > 0. {
+                    let step = away.normalize_or(vec3(c.phase.sin(), 0., c.phase.cos())) * alarm * keep * 1.15;
                     if c.free(l, goal + step) {
                         goal += step;
                     }
                 }
             }
-            let ground = matches!(c.motion, Motion::Walk { .. } | Motion::Perch);
             if ground && near && (l != Layer::Sky) {
                 goal.y = world.hojd(goal.x, goal.z, l == Layer::Deep);
             }
-            let mut n = c.now.unwrap_or(Now { pos: goal, yaw: face, stride: c.phase, swing: 0., air: 0. });
-            if n.pos.distance(goal) > 12. {
+            let mut n = c.now.unwrap_or(Now { pos: goal, yaw: face, stride: c.phase, swing: 0., air: 0., lie: f32::from(!awake) });
+            if n.pos.distance(goal) > if c.motion == Motion::Perch { 200. } else { 12. } {
                 n.pos = goal;
             }
             let fly = f32::from(c.motion == Motion::Perch && (startled > 0.05 || n.pos.distance(goal) > 1.2));
@@ -533,8 +598,10 @@ impl Herds {
             n.stride = (n.stride + moved.length() * 3.4 / leg.max(0.05)).rem_euclid(TAU);
             let swing = (speed / (leg * 9.8).sqrt().max(0.2) * 1.15).min(1.6);
             n.swing += (swing - n.swing) * (1. - (-dt * 8.).exp());
+            n.lie += (f32::from(!awake && startled == 0. && speed < 0.2) - n.lie) * (1. - (-dt * 1.4).exp());
             c.now = Some(n);
-            let mut pos = n.pos;
+            // Legs folded under the body.
+            let mut pos = n.pos - Vec3::Y * leg * 0.62 * n.lie;
             let mut pose = [n.stride, n.swing, 0., 0.];
             match c.motion {
                 Motion::Walk { hoof } => {
@@ -725,6 +792,51 @@ mod tests {
             }
         }
         assert!(seen.len() >= 18, "Only {seen:?}");
+    }
+
+    #[test]
+    fn animals_sleep_in_place_flee_hunters_and_gather_at_the_dead() {
+        let world = Varld::ny();
+        let c = |kind, home| Critter { kind, motion: life(kind).motion, home, size: 1., tone: 0.5, phase: 0.,
+            pace: 1., path: vec![], cycle: 1., now: None };
+        let noon = DAY * (4. + 0.5 - 0.36);
+        for (w, up) in [(Wild::CragElk, true), (Wild::Spindlefox, false)] {
+            let a = c(w, Vec3::ZERO);
+            assert_eq!((a.awake(noon).1, a.awake(noon + DAY * 0.5).1), (up, !up), "{w:?}");
+            // The walk never jumps, not even over dawn.
+            for i in 0..1440 {
+                let step = a.awake(noon + i as f64 + 1.).0 - a.awake(noon + i as f64).0;
+                assert!((-1e-6..1.001).contains(&step), "{w:?} {i} {step}");
+            }
+        }
+        // A hunter never outnumbers what it lives on.
+        for &w in Wild::ALL {
+            for i in 0..5 {
+                let mut land = [0.; 5];
+                land[i] = 1.;
+                for water in [None, Some(9.)] {
+                    let s = Site { layer: Layer::Ground, land, mark: Mark::Gras, water, steep: false };
+                    let food: f32 = prey(w).iter().map(|&p| habitat(p, &s)).sum();
+                    assert!(prey(w).is_empty() || liking(w, &s) <= food + 1e-5, "{w:?}");
+                }
+            }
+        }
+        // Open ground near Kite's Beck. One bird, one meal, one hare-sized neighbour with a fox beside it.
+        let q = (0..400).map(|i| vec2(150. + i as f32 * 7., 350.)).find(|&q| {
+            (-3..=3).all(|x| (-3..=3).all(|z| c(Wild::Tatterwing, Vec3::ZERO.with_y(varld::surface_floor(q.x, q.y))).free(Layer::Ground,
+                vec3(q.x + x as f32 * 4., varld::surface_floor(q.x + x as f32 * 4., q.y + z as f32 * 4.), q.y + z as f32 * 4.))))
+        }).expect("open ground");
+        let at = |x: f32| vec3(q.x + x, varld::surface_floor(q.x + x, q.y), q.y);
+        let key = (Layer::Ground, (q.x / SIDE).floor() as i32, (q.y / SIDE).floor() as i32);
+        let mut h = Herds::default();
+        for x in -3..=3 { for z in -3..=3 { h.cells.insert((Layer::Ground, key.1 + x, key.2 + z), vec![]); } }
+        h.cells.insert(key, vec![c(Wild::Tatterwing, at(-9.)), c(Wild::Spindlefox, at(6.)), c(Wild::Petticoat, at(6.5))]);
+        let evening = DAY * (4. + 0.752 - 0.36);
+        h.fell(at(0.), evening);
+        for i in 0..240 { h.step(&world, evening + i as f64 / 30., at(0.) + Vec3::Z * 12., None, 1. / 30., 2, false, &mut vec![]); }
+        let place = |w| h.seen.iter().find(|s| s.0 == w).unwrap().1;
+        assert!(place(Wild::Tatterwing).distance(at(0.)) < 4., "{}", place(Wild::Tatterwing).distance(at(0.)));
+        assert!(place(Wild::Petticoat).distance(place(Wild::Spindlefox)) > 0.55, "{}", place(Wild::Petticoat).distance(place(Wild::Spindlefox)));
     }
 
     #[test]

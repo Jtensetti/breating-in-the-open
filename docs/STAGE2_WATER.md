@@ -37,7 +37,10 @@ The [drainage network](../karna/src/varld/expanse/reach/waters/drainage.rs) is i
 - Cold seals exposed lava for nine seconds. Water raises steam, followed by three seconds of crust. Cooled rock protects a crossing and cannot supply embers. A high jump or a raised walkway also clears the heat.
 - The [host](../server/src/sim/nature.rs) owns these temporary changes. Recovery after a save uses the local waterline. The renderer follows the same current and keeps the layers separate. Local spray, steam and sparks follow the motion setting. The effects mixer positions running water, falls, springs and lava in space.
 
-The beds, glacier outlines and lava corridors stay fixed. Local effects change during play. The game does not simulate seasonal glacier growth, changing reservoir volumes or lava spreading into new terrain.
+- Fresh water rises after rain. The [swell](../karna/src/kropp/ground.rs) adds up the last five minutes of rain over the place, plus an afternoon of snowmelt where the climate is cold, and never passes 0.35 m. Underground water follows ten minutes later. The sea does not move. Ground below the swollen level counts as water for feet, fire and frost, and the client lifts the surface by the same amount.
+- The year has thirty days with a wet and a dry half. More showers reach the ground in the wet half and grass yellows in the dry one.
+
+The beds, glacier outlines and lava corridors stay fixed. The game does not simulate seasonal glacier growth, changing reservoir volumes or lava spreading into new terrain.
 
 ## Verification
 

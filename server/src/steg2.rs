@@ -1,4 +1,4 @@
-//! Spelregler genom samma steg som det lokala spelet och livevärlden.
+//! Game rules through the same step as the local game and the live world.
 use crate::ipc::Beroring;
 use crate::sim::{Puff, Sim, Sp, Varelse, faltlager};
 use crate::strand::Backplats;
@@ -38,8 +38,8 @@ fn stationerna_stammer_med_terrangen_och_e_ar_en_handling() {
             let y = s.med(0, p, |o| o.mark(p));
             assert!((y - p.y).abs() < 0.02, "{p:?} / {y}");
         }
-        // En ny spelare kan alltid åka upp, men ingen resa till djupet
-        // före ett eget folkval.
+        // A new player can always ride up, but cannot travel to the deep
+        // before choosing a people of their own.
         s.lagg_till(spelare(by, false));
         hall(&mut s, knapp::ANVAND, 12);
         if ar_under(mal.y) {
@@ -96,7 +96,7 @@ fn valvet_ar_slutet_tills_gapet_oppnar() {
     let mut s = Sim::ny(1);
     let hem = hissar()[1].1;
     s.lagg_till(spelare(hem, true));
-    // Kontrollera överlappningen mellan segment på alla höjder.
+    // Check the overlap between segments at every height.
     for i in 0..360 {
         let a = (i as f32).to_radians();
         let d = vec3(a.sin(), 0., -a.cos());

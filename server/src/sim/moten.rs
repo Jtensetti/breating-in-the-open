@@ -1,5 +1,5 @@
-//! Samarbete i avgränsade rum. Vid varje steg prövar rummets ägare
-//! att varje hand fortfarande tillhör en levande kropp inom räckhåll.
+//! Cooperation in enclosed rooms. At each step the owner of the room checks
+//! that every hand still belongs to a living body within reach.
 use super::*;
 
 pub(super) struct Lagereld {
@@ -21,8 +21,8 @@ impl Lagereld {
 }
 
 impl Sim {
-    /// Bara en människa kan nå en ny eld åt gruppen. Elden säkras
-    /// först när allt fram till och med dess avdelning är avklarat.
+    /// Only a human can reach a new fire for the group. The fire is secured
+    /// only when everything up to and including its section is cleared.
     pub(super) fn sakra_eld(&mut self, rum: u32, kvar: &[bool; 16]) {
         let r = self.rum.get_mut(&rum).unwrap();
         let fore = r.sista_eld;
@@ -49,15 +49,15 @@ impl Sim {
 
     pub(super) fn strale(&mut self, e: &Varelse, a: &Attack, r: f32, skada: f32) {
         let p = e.k.pos;
-        // En höjd sköld vänder strålen som en spegel. Vinkeln avgör vart, aldrig rollen.
+        // A raised shield turns the beam like a mirror. The angle decides where, never the role.
         let mut fran = p + Vec3::Y * 1.4;
         let mut dir = vec3(e.yaw.sin(), 0.0, e.yaw.cos());
         let (mut kvar, mut sist) = (r, e.id);
         let mut tagna: Vec<u64> = vec![];
         for _ in 0..3 {
             let mut slut = kvar;
-            // fri_sikt provar bara *mellan* två punkter. Vid korta
-            // delsträckor måste även den främsta punkten prövas.
+            // fri_sikt tests only *between* two points. Over short
+            // stretches the foremost point must be tested too.
             let mut hinder = vec![];
             for i in 1..=(kvar / 0.3).ceil() as i32 {
                 let t = (i as f32 * 0.3).min(kvar);
@@ -130,13 +130,13 @@ impl Sim {
         }
         true
     }
-    /// Skada får en andpelares väktare på knä. Bara luft gör den fri.
+    /// Damage brings the guardian of a Breath Pillar to its knees. Only air sets it free.
     pub(super) fn knaboj(&mut self, e: &mut Varelse) -> bool {
         if !e.sort.boss() {
             return false;
         }
-        // Räkna de arbetslag som gav lasten när rummet öppnades.
-        // Fallna lagkamrater sänker inte kravet mitt i försöket.
+        // Count the crews that gave the load when the room was opened.
+        // Fallen teammates do not lower the demand in the middle of an attempt.
         let Some(r) = self.rum.get_mut(&e.rum) else {
             return false;
         };
@@ -236,7 +236,7 @@ impl Sim {
             }
         }
     }
-    /// Levande följeslagare, närmast först: avstånd, id, plats, namn.
+    /// Living companions, nearest first: distance, id, place, name.
     fn foljare(&self, rum: u32, p: Vec3) -> Vec<(f32, u64, Vec3, String)> {
         let mut v: Vec<_> = self
             .syn
@@ -378,7 +378,7 @@ mod prov {
         for i in 0..8 {
             in_i(&mut s, 10 + i, m.plats[i as usize % 2]);
         }
-        // Slag varje steg, och en brand som ensam skulle döda
+        // Blows at every step, and a fire that would kill by itself
         for _ in 0..900 {
             if let Some(e) = s.v.iter_mut().find(|e| e.id == b) {
                 e.st.brand = 5.0;
@@ -513,7 +513,7 @@ mod prov {
         let f = s.v.iter_mut().find(|e| e.sort == Sort::Foljare).unwrap();
         f.k.pos = p;
         let id = f.id;
-        // Isolera ordern från fiender. Kollisionskartan är oförändrad.
+        // Isolate the order from enemies. The collision map is unchanged.
         for e in s.v.iter_mut().filter(|e| e.sort.def().lag == Lag::Kvav) {
             e.st.stel = 45.;
         }
@@ -530,5 +530,55 @@ mod prov {
         assert_eq!(s.rum[&7].mote.unwrap().haller(id), Some(0));
         s.ge_order(7, p, yaw);
         assert_eq!(s.rum[&7].mote.unwrap().haller(id), None);
+    }
+
+    /// Each of the four halls ends with one named leader. The shield answers
+    /// to its own element, comes back, and the chest waits for the leader.
+    #[test]
+    fn a_hall_ends_with_its_leader() {
+        for (mall, l) in karna::instans::LEADERS.iter().enumerate() {
+            let mut s = Sim::ny(0);
+            s.oppna_rum(7, mall, 1, 0, 0, 0);
+            let id = s.v.iter().find(|e| e.stat.namn == l.name).expect(l.name).id;
+            let life = |s: &Sim| s.v.iter().find(|e| e.id == id).map_or(0., |e| e.hp);
+            // Everybody else has already fallen.
+            s.v.retain(|e| e.id == id || e.sort == Sort::Kista);
+            s.ix = s.v.iter().enumerate().map(|(i, e)| (e.id, i)).collect();
+            let at = s.v.iter().find(|e| e.id == id).unwrap().k.pos;
+            in_i(&mut s, 10, at + Vec3::X * 6.);
+            s.bygg_syn();
+            let hit = |s: &mut Sim, el: Option<El>, skada: f32| {
+                let from = s.v.iter().find(|e| e.id == 10).unwrap().clone();
+                let mut f = Effekt::ny(id, &from);
+                // An ordinary blow. A heavy one shatters ice, here as everywhere.
+                (f.el, f.skada, f.tyngd) = (el, skada, 1.);
+                s.eff.push(f);
+                s.steg();
+            };
+            let shield = |s: &Sim| s.v.iter().find(|e| e.id == id).and_then(|e| e.sparr);
+            let full = life(&s);
+            hit(&mut s, None, 40.);
+            assert!(shield(&s).is_some() && life(&s) > full - 8., "{} shrugs off a bare blow: {:?}, {} of {full}", l.name, shield(&s), life(&s));
+            hit(&mut s, Some([El::Eld, El::Vatten, El::Vatten, El::Blixt][l.shield as usize]), 0.);
+            if l.shield == 2 { hit(&mut s, None, 20.); }
+            assert_eq!(shield(&s), None, "{} is open", l.name);
+            let before = life(&s);
+            hit(&mut s, None, 40.);
+            assert!(life(&s) < before - 12., "{} takes the blow", l.name);
+            for _ in 0..(11.5 * karna::HZ as f32) as usize { s.steg(); }
+            assert_eq!(shield(&s), Some(l.shield), "{} closes again", l.name);
+
+            let chest = s.v.iter().find(|e| e.sort == Sort::Kista).unwrap().id;
+            let open = |s: &mut Sim| {
+                s.bygg_syn();
+                let me = s.v.iter().find(|e| e.id == 10).unwrap().clone();
+                s.oppna_kista(&me, chest);
+                s.rum[&7].klar
+            };
+            if let Some(m) = s.rum.get_mut(&7).unwrap().mote.as_mut() { m.klar = true; }
+            assert!(!open(&mut s), "{} still guards the chest", l.name);
+            s.v.iter_mut().find(|e| e.id == id).unwrap().hp = 0.;
+            assert!(open(&mut s), "{} has fallen", l.name);
+        }
     }
 }

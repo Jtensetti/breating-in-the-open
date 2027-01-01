@@ -1,5 +1,5 @@
-//! Två vanliga nätklienter. Samma start, indata, sparning och omstart som
-//! vid spel på en egen dator. Inga testkommandon eller satta spelarpositioner.
+//! Two ordinary network clients. The same start, input, saving and restart as
+//! when playing on your own computer. No test commands or set player positions.
 use karna::back::Grepp;
 use karna::kropp::{Indata, knapp};
 use karna::session::Session;
@@ -156,8 +156,8 @@ fn tva_spelare_ser_samma_sten_och_samma_slag() {
     let g = s.back.unwrap().grepp(id, s.jag.kropp.pos);
     let Some(Grepp::Ta(n @ 0..=2)) = g else { panic!("fel grepp {g:?} vid {:?}", s.jag.kropp.pos) };
     v.steg(Vec2::ZERO, knapp::ANVAND);
-    // Samma grepp efter ett avbrott längre än den gamla periodiska
-    // nollställningen. Inget andra grepp får släppa stenen.
+    // The same grip after a break longer than the old periodic
+    // reset. No second grip may let go of the stone.
     std::thread::sleep(Duration::from_millis(780));
     for _ in 0..8 { v.steg(Vec2::ZERO, knapp::ANVAND); }
     v.tills(3., |p| p.iter().all(|s| s.back.unwrap().bar_sten(id)));
@@ -190,8 +190,8 @@ fn tva_spelare_ser_samma_sten_och_samma_slag() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
-/// Vänta tills vinden stannar, häng en av strandens tunga stenar i linan.
-/// Enda indata är rörelse och två tryck på Använd. Ingen bälg eller annan utrustning.
+/// Wait for the wind to stop and hang one of the heavy stones of the shore on the line.
+/// The only input is movement and two presses on Use. No bellows or other equipment.
 #[test]
 fn klockan_ringer_med_bara_sten_och_lina() {
     let dir = test_dir("rope");
@@ -204,7 +204,7 @@ fn klockan_ringer_med_bara_sten_och_lina() {
     v.steg(Vec2::ZERO, knapp::ANVAND);
     v.tills(3., |p| p.iter().all(|s| s.back.unwrap().bar_sten(id)));
     v.ga(vec2(116.3, 298.3));
-    // Precis när skålen börjar visa en ny riktning. Ingen vind i pendeln.
+    // Just as the bowl begins to show a new direction. No wind in the pendulum.
     v.tills(35., |p| {
         let signal = karna::varld::vindvarsel(p[0].tid()).abs();
         (0.12..0.24).contains(&signal)
@@ -226,8 +226,8 @@ fn klockan_ringer_med_bara_sten_och_lina() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
-/// En skvätt från bäcken, två spelare på samma gräsplätt. Båda skickar
-/// sin begäran i samma klientsteg. Servern avgör vem som når vattnet först.
+/// One splash from the brook, two players on the same patch of grass. Both send
+/// their request in the same client step. The server settles who reaches the water first.
 #[test]
 fn tva_flaskor_delar_en_skvatt() {
     use karna::kemi::{El, Falt, RUTA};
@@ -244,7 +244,7 @@ fn tva_flaskor_delar_en_skvatt() {
     v.tills(3., |p| vatten(&p[0]) == 2 && blott(&p[0]).len() == 1 && blott(&p[0]) == blott(&p[1]));
     let (x, z) = blott(&v.par[0])[0];
     let mitt = vec2(x as f32 + 0.5, z as f32 + 0.5) * RUTA;
-    // Var sin sida i samma ruta, långt från varje annan vattenkälla.
+    // One side each in the same tile, far from every other source of water.
     v.ga(mitt + vec2(0.55, 0.));
     v.par.swap(0, 1);
     v.ga(mitt - vec2(0.55, 0.));
@@ -266,8 +266,8 @@ fn tva_flaskor_delar_en_skvatt() {
     std::fs::remove_dir_all(dir).unwrap();
 }
 
-/// Två olika händer och tre redskap. Båda deltagarna ska se vattnet
-/// bli ånga och plymen lämna den gamla rutan när bälgen flyttar den.
+/// Two different hands and three tools. Both must see the water
+/// turn to steam and the plume leave the old tile when the bellows move it.
 #[test]
 fn vatten_och_glod_fran_olika_spelare_ger_flyttbar_anga() {
     use karna::kemi::{El, Falt};

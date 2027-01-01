@@ -150,6 +150,10 @@ Take the stable road west from Crow’s Rest. Look for a red mitten hanging from
 
 You can also start on the high shoulder of White Fleece in the Bellwether Downs, or beside the glowing salt seam in Green Lid. Listen to Mara Selvedge and Hobb Flint again after you’ve seen all three places.
 
+## Taking the raft
+
+Each port on the outer coast has a landing stage below its two quay lamps. Read the board at the end of the stage to see when the next raft leaves for each neighbouring port. Step aboard while it lies still. It waits 45 seconds, then the cloth rotor hauls it along a chain on the sea bed. Stand, walk or talk on deck. If you fall in, swim to the nearest shore. Another raft will come.
+
 ## Following the rivers
 
 Open **M → Coast**. Use **Zoom in** or scroll up over the chart. At a span of 2,400 m or less, you can pick smaller settlements, springs and river mouths from the list. Arrows point downstream. A short gold bar across the water marks a bridge.

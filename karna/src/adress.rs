@@ -1,19 +1,19 @@
-//! Platsadress enligt T-01 och gemensamma kanter enligt T-02.
+//! Place addresses under T-01 and shared edges under T-02.
 //!
-//! Positiv x pekar österut och positiv z söderut. Varje axel delas i områden
-//! om 1 024 m: området är ett tecknat 64-bitars heltal, läget inom det hela
-//! millimeter. All flytt är kontrollerad. `None` betyder att inget har ändrats,
-//! och att anroparens tidigare adress fortfarande gäller.
+//! Positive x points east and positive z south. Each axis is divided into areas
+//! of 1,024 m. The area is a signed 64-bit integer and the position inside it whole
+//! millimetres. Every move is checked. `None` means that nothing changed
+//! and that the caller's earlier address still holds.
 //!
-//! Flyttal används bara nära ett gemensamt origo, efter subtraktionen.
+//! Floats are used only near a shared origin, after the subtraction.
 use crate::Vec3;
 use serde::{Deserialize, Serialize};
 use std::num::NonZeroU32;
 
-/// Ett områdes sida i millimeter.
+/// The side of an area in millimetres.
 pub const OMRADE_MM: u32 = 1_024_000;
 
-/// Euklidiskt steg i en axel med `sida` lägen per område.
+/// Euclidean step on an axis with `sida` positions per area.
 fn hopp(omrade: i64, lokal: u32, steg: i64, sida: u32) -> Option<(i64, u32)> {
     if lokal >= sida {
         return None;
@@ -26,8 +26,8 @@ fn hopp(omrade: i64, lokal: u32, steg: i64, sida: u32) -> Option<(i64, u32)> {
     ))
 }
 
-/// Läge längs en axel. Fälten är privata så att varje plats har exakt en
-/// skrivning, även när adressen kommer från nät eller fil.
+/// Position along an axis. The fields are private so that each place has exactly one
+/// spelling, even when the address comes from the network or a file.
 #[derive(
     Clone, Copy, Debug, Default, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize,
 )]
@@ -50,7 +50,7 @@ impl Axel {
     pub fn steg(self, mm: i64) -> Option<Self> {
         hopp(self.omrade, self.mm, mm, OMRADE_MM).map(|(omrade, mm)| Self { omrade, mm })
     }
-    /// Avstånd i mm. 128 bitar rymmer hela vägen mellan de yttersta områdena.
+    /// Distance in mm. 128 bits hold the whole way between the outermost areas.
     pub fn minus(self, fran: Self) -> i128 {
         (i128::from(self.omrade) - i128::from(fran.omrade)) * i128::from(OMRADE_MM)
             + i128::from(self.mm)
@@ -69,8 +69,8 @@ impl From<Axel> for (i64, u32) {
     }
 }
 
-/// Lagret är en egen uppgift och räknas aldrig fram ur höjden. Ett hopp förbi
-/// en höjdgräns byter alltså inte skydd. Ordningen är sparformat: ändra den inte.
+/// The layer is its own piece of data and is never derived from height. A jump past
+/// a height limit does not change protection. The order is a save format. Do not change it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[repr(u8)]
 pub enum Hojdlager {
@@ -79,10 +79,10 @@ pub enum Hojdlager {
     Underfold = 2,
 }
 
-/// Instansens nummer. `None` är den öppna världen, dagens rum 0.
+/// The instance number. `None` is the open world, today's room 0.
 pub type Rum = Option<NonZeroU32>;
 
-/// En plats i världen. `y_mm` räknas från samma nollhöjd i alla tre lager.
+/// A place in the world. `y_mm` counts from the same datum in all three layers.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct Adress {
     pub rum: Rum,
@@ -92,13 +92,13 @@ pub struct Adress {
     pub y_mm: i32,
 }
 
-/// Det som blev över under en millimeter, per axel (x, y, z). Hör ihop med en
-/// viss adress och ska sparas med den om rörelsen ska kunna spelas upp igen.
+/// What was left over below a millimetre, per axis (x, y, z). It belongs to one
+/// address and must be saved with it if the movement is to be replayed.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
 pub struct Rest([f64; 3]);
 
 impl Adress {
-    /// Världens nollpunkt i ett givet rum och lager.
+    /// The world's origin in a given room and layer.
     pub fn noll(rum: Rum, lager: Hojdlager) -> Self {
         Self {
             rum,
@@ -108,7 +108,7 @@ impl Adress {
             y_mm: 0,
         }
     }
-    /// Flytta (x, y, z) hela millimeter. Alla axlar lyckas, eller ingen.
+    /// Move (x, y, z) whole millimetres. Every axis succeeds, or none.
     pub fn flytta_mm(self, [x, y, z]: [i64; 3]) -> Option<Self> {
         Some(Self {
             x: self.x.steg(x)?,
@@ -117,14 +117,14 @@ impl Adress {
             ..self
         })
     }
-    /// Flytta ett steg i meter. Skicka in föregående rest så att långsam
-    /// rörelse inte avrundas bort, eller `Rest::default()` för en fristående flytt.
+    /// Move a step in metres. Pass in the previous remainder so that slow
+    /// movement is not rounded away, or `Rest::default()` for a single move.
     pub fn flytta(self, meter: Vec3, rest: Rest) -> Option<(Self, Rest)> {
         let (mut hela, mut ny) = ([0i64; 3], [0f64; 3]);
         for (i, m) in meter.to_array().into_iter().enumerate() {
             let mm = f64::from(m) * 1000. + rest.0[i];
             let hel = mm.round();
-            // Falskt även för NaN. Annars skulle `as` tyst klippa steget.
+            // False for NaN too. Otherwise `as` would silently clip the step.
             if !(rest.0[i].abs() <= 0.5 && hel.abs() < i64::MAX as f64) {
                 return None;
             }
@@ -133,7 +133,7 @@ impl Adress {
         }
         Some((self.flytta_mm(hela)?, Rest(ny)))
     }
-    /// Skillnad (x, y, z) i mm. Skilda rum saknar gemensamt avstånd.
+    /// Difference (x, y, z) in mm. Separate rooms share no distance.
     pub fn mm_fran(self, origo: Self) -> Option<[i128; 3]> {
         (self.rum == origo.rum).then(|| {
             [
@@ -143,13 +143,13 @@ impl Adress {
             ]
         })
     }
-    /// Lokala meter för kropp och bild. Lagren får skilja sig, så att en ö kan
-    /// ritas från marken. Millimetern syns bara nära origo: flytta det i tid.
+    /// Local metres for body and picture. The layers may differ, so that an island can
+    /// be drawn from the ground. A millimetre shows only near the origin. Move it in time.
     pub fn relativ(self, origo: Self) -> Option<Vec3> {
         self.mm_fran(origo)
             .map(|d| Vec3::from_array(d.map(|v| (v as f64 / 1000.) as f32)))
     }
-    /// Områdets hörn på nollhöjd. Origo flyttas mellan sådana hela områden.
+    /// The corner of the area at zero height. The origin moves between such whole areas.
     pub fn omradesorigo(self) -> Self {
         self.ruta::<OMRADE_MM>().ursprung(0)
     }
@@ -170,8 +170,8 @@ impl Adress {
     }
 }
 
-/// En kvadratisk ruta med sidan `MM`. Index räknas inom området, eftersom ett
-/// globalt rutnummer inte ryms i 64 bitar längst ut.
+/// A square tile with side `MM`. The index counts inside the area, since a
+/// global tile number does not fit in 64 bits at the far edge.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(try_from = "RaRuta", into = "RaRuta")]
 pub struct Ruta<const MM: u32> {
@@ -182,11 +182,11 @@ pub struct Ruta<const MM: u32> {
 }
 type RaRuta = (Rum, Hojdlager, (i64, u8), (i64, u8));
 
-/// 64 m, 16 per områdessida. Ägs av en process.
+/// 64 m, 16 to a side of the area. Owned by one process.
 pub type Agarcell = Ruta<64_000>;
-/// 32 m, 32 per områdessida.
+/// 32 m, 32 to a side of the area.
 pub type Terrangbit = Ruta<32_000>;
-/// 1 024 m. Samma kantregler för större terrängdrag.
+/// 1,024 m. The same edge rules for larger landforms.
 pub type Omrade = Ruta<OMRADE_MM>;
 
 impl<const MM: u32> Ruta<MM> {
@@ -200,14 +200,14 @@ impl<const MM: u32> Ruta<MM> {
     pub fn lager(self) -> Hojdlager {
         self.lager
     }
-    /// (område, index inom området)
+    /// (area, index inside the area)
     pub fn x(self) -> (i64, u8) {
         self.x
     }
     pub fn z(self) -> (i64, u8) {
         self.z
     }
-    /// Rutan `dx` steg österut och `dz` söderut i samma rum och lager.
+    /// The tile `dx` steps east and `dz` south in the same room and layer.
     pub fn granne(self, dx: i64, dz: i64) -> Option<Self> {
         let steg = |(o, nr): (i64, u8), d| {
             hopp(o, u32::from(nr), d, Self::ANTAL).map(|(o, nr)| (o, nr as u8))
@@ -218,7 +218,7 @@ impl<const MM: u32> Ruta<MM> {
             ..self
         })
     }
-    /// Rutans nordvästra hörn på given höjd.
+    /// The tile's north-west corner at a given height.
     pub fn ursprung(self, y_mm: i32) -> Adress {
         let axel = |(omrade, nr): (i64, u8)| Axel {
             omrade,
@@ -232,8 +232,8 @@ impl<const MM: u32> Ruta<MM> {
             y_mm,
         }
     }
-    /// Fast byteföljd för databas och frö: sida, rum, lager, x, z. Bytevis
-    /// jämförelse ger samma ordning som `Ord`. Formatet beror inte på Rusts `Hash`.
+    /// Fixed byte order for database and seed: side, room, layer, x, z. Comparing
+    /// bytes gives the same order as `Ord`. The format does not depend on Rust's `Hash`.
     pub fn nyckel(self) -> [u8; 27] {
         let mut n = [0; 27];
         n[..4].copy_from_slice(&MM.to_be_bytes());
@@ -262,8 +262,8 @@ impl<const MM: u32> From<Ruta<MM>> for RaRuta {
     }
 }
 
-/// Kanten mellan två grannrutor som det ordnade paret. Båda sidor får samma
-/// kant, samma nyckel och samma provpunkter oavsett vem som frågar först.
+/// The edge between two neighbouring tiles as the ordered pair. Both sides get the same
+/// edge, key and sample points whoever asks first.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Kant<const MM: u32> {
     forsta: Ruta<MM>,
@@ -271,7 +271,7 @@ pub struct Kant<const MM: u32> {
 }
 
 impl<const MM: u32> Kant<MM> {
-    /// `None` om rutorna inte delar en hel sida i samma rum och lager.
+    /// `None` if the tiles do not share a whole side in the same room and layer.
     pub fn mellan(a: Ruta<MM>, b: Ruta<MM>) -> Option<Self> {
         let (forsta, andra) = (a.min(b), a.max(b));
         [(1, 0), (0, 1)]
@@ -285,14 +285,14 @@ impl<const MM: u32> Kant<MM> {
     pub fn nyckel(self) -> [[u8; 27]; 2] {
         [self.forsta.nyckel(), self.andra.nyckel()]
     }
-    /// Punkt på kanten, räknad från dess norra eller västra ände. `langs_mm`
-    /// går från 0 till och med `MM`. Ändpunkten är hörnet som fyra rutor delar.
+    /// A point on the edge, counted from its northern or western end. `langs_mm`
+    /// runs from 0 to `MM` inclusive. The end point is the corner that four tiles share.
     pub fn punkt(self, langs_mm: u32, y_mm: i32) -> Option<Adress> {
         if langs_mm > MM {
             return None;
         }
         let d = i64::from(langs_mm);
-        // Den andra rutans nordvästra hörn ligger alltid på den delade kanten.
+        // The other tile's north-west corner always lies on the shared edge.
         self.andra
             .ursprung(y_mm)
             .flytta_mm(if self.forsta.x != self.andra.x {
@@ -329,7 +329,7 @@ mod tests {
         let sist = plats(ax(i64::MAX, 1_023_999), ax(3, 4));
         let fore = sist;
         assert_eq!(sist.x.steg(1), None);
-        // En misslyckad axel får inte släppa igenom de andra.
+        // A failed axis must not let the others through.
         assert_eq!(sist.flytta_mm([1, 5, 5]), None);
         assert_eq!(sist, fore);
     }
@@ -357,7 +357,7 @@ mod tests {
             assert_eq!(b.relativ(a), Some(vec3(0.001, -0.002, -0.003)));
             assert_eq!(a.omradesorigo(), plats(ax(o, 0), ax(o, 0)));
         }
-        // Över områdesgränsen, och mellan världens yttersta punkter.
+        // Across the area boundary, and between the outermost points of the world.
         assert_eq!(
             plats(ax(0, 0), ax(0, 0)).relativ(plats(ax(-1, 1_023_999), ax(0, 0))),
             Some(vec3(0.001, 0., 0.))
@@ -366,7 +366,7 @@ mod tests {
             ax(i64::MAX, 1_023_999).minus(ax(i64::MIN, 0)),
             (1i128 << 64) * 1_024_000 - 1
         );
-        // Lager delar karta, rum gör det inte.
+        // Layers share a map. Rooms do not.
         let mark = Adress::noll(None, Reach);
         assert!(Adress::noll(None, HighDrift).relativ(mark).is_some());
         assert_eq!(Adress::noll(NonZeroU32::new(1), Reach).relativ(mark), None);
@@ -392,7 +392,7 @@ mod tests {
         assert_eq!((a.bit().x(), a.bit().z()), ((-1, 31), (0, 2)));
         assert_eq!(plats(ax(0, 63_999), ax(0, 31_999)).cell().x(), (0, 0));
         assert_eq!((HighDrift as u8, Reach as u8, Underfold as u8), (0, 1, 2));
-        // Lager, rum och sida ger skilda nycklar på samma kartpunkt.
+        // Layer, room and side give separate keys at the same map point.
         let nycklar = [
             a.cell().nyckel(),
             a.bit().nyckel(),
@@ -414,7 +414,7 @@ mod tests {
                 assert_ne!(nycklar[i], nycklar[j]);
             }
         }
-        // Byteordningen följer kartan, även över noll och ytterst.
+        // The byte order follows the map, across zero and at the far edge too.
         let rad: Vec<_> = [
             (i64::MIN, 0),
             (-1, 0),
@@ -429,7 +429,7 @@ mod tests {
             rad.windows(2)
                 .all(|p| p[0] < p[1] && p[0].nyckel() < p[1].nyckel())
         );
-        // Fast facit. Ändras det har sparade nycklar bytt betydelse.
+        // Fixed answers. If they change, saved keys have changed meaning.
         assert_eq!(
             a.cell().nyckel(),
             [
@@ -450,7 +450,7 @@ mod tests {
                 let a = plats(x, z).ruta::<MM>();
                 assert_eq!(Kant::mellan(a, a), None);
                 for (dx, dz) in [(1, 0), (-1, 0), (0, 1), (0, -1)] {
-                    // Saknad granne är tillåten bara vid talområdets yttersta kant.
+                    // A missing neighbour is allowed only at the outermost edge of the number range.
                     let Some(b) = a.granne(dx, dz) else {
                         let (o, d) = if dx != 0 {
                             (x.omrade(), dx)
@@ -467,7 +467,7 @@ mod tests {
                     for langs in [0, 1, MM - 1] {
                         let p = fram.punkt(langs, 5).unwrap();
                         assert_eq!(ater.punkt(langs, 5), Some(p));
-                        // Punkten hör till ena sidan, millimetern före till den andra.
+                        // The point belongs to one side and the millimetre before it to the other.
                         let bak = if dx != 0 { [-1, 0, 0] } else { [0, 0, -1] };
                         assert_eq!(p.ruta::<MM>(), fram.par().1);
                         assert_eq!(p.flytta_mm(bak).unwrap().ruta::<MM>(), fram.par().0);
@@ -531,7 +531,7 @@ mod tests {
         assert_eq!(las(&postcard::to_allocvec(&a).unwrap()), a);
         let fel = postcard::to_allocvec(&(0i64, OMRADE_MM)).unwrap();
         assert!(postcard::from_bytes::<Axel>(&fel).is_err());
-        // Index 16 finns bland 32 terrängbitar men inte bland 16 ägarceller.
+        // Index 16 exists among 32 terrain tiles but not among 16 owner cells.
         let ra: RaRuta = (None, Reach, (0, 16), (0, 0));
         let b = postcard::to_allocvec(&ra).unwrap();
         assert!(postcard::from_bytes::<Agarcell>(&b).is_err());

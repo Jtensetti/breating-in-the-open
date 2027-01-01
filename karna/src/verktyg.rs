@@ -1,14 +1,14 @@
-//! Fast fältutrustning. Bara handen och de fyra behållarna har tillstånd.
-//! Servern bestämmer källa och åtgång. Ingen påfyllning genom väntan.
+//! Fixed field equipment. Only the hand and the four containers have state.
+//! The server decides source and use. Nothing refills by waiting.
 use crate::kemi::El;
 use glam::Vec3;
 use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Faltkit {
-    /// 0: fri hand, sedan bälg, glödtång, flaska, isskopa, kondensator.
+    /// 0: free hand, then bellows, ember tongs, bottle, ice scoop, capacitor.
     pub valt: u8,
-    /// Index enligt El. Bälgen har inget magasin.
+    /// Index as in El. The bellows have no magazine.
     pub mangd: [u8; 5],
     pub kapacitet: u8,
     pub vila: f32,
@@ -38,8 +38,8 @@ impl Faltkit {
         el == El::Luft || self.mangd[el as usize] > 0
     }
 
-    /// En skvätt från en markruta kan aldrig fylla flera flaskor.
-    /// Full behållare får väljas utan att förstöra källan.
+    /// A splash from a ground tile can never fill several bottles.
+    /// A full container can be chosen without spoiling the source.
     pub fn fyll(&mut self, el: El, liten: bool) -> bool {
         if el == El::Luft {
             return false;
@@ -53,7 +53,7 @@ impl Faltkit {
         true
     }
 
-    /// En bälg behöver ett helt pumpslag. Övriga verktyg töms var för sig.
+    /// Bellows need a whole stroke. The other tools are emptied one by one.
     pub fn bruka(&mut self, handlag: f32) -> Option<El> {
         let el = self.i_hand()?;
         if self.vila > 0. || !self.har(el) {
@@ -73,7 +73,7 @@ impl Faltkit {
     }
 }
 
-/// Verktygens räckvidd följer ryttarens sadelhöjd.
+/// The reach of the tools follows the rider's saddle height.
 pub fn kroppsbas(p: Vec3, rider: Option<crate::data::Sort>) -> Vec3 {
     match rider.and_then(|s| s.def().rid) {
         Some(r) => p + Vec3::Y * (r.sits - 0.82),
@@ -81,14 +81,14 @@ pub fn kroppsbas(p: Vec3, rider: Option<crate::data::Sort>) -> Vec3 {
     }
 }
 
-/// Verktygsspets vid framsträckt hand. Samma mått som figurens grepp.
+/// The tool's tip with the hand held out. The same measure as the figure's grip.
 pub fn grepp(p: Vec3, sikte: Vec3) -> Vec3 {
     let fram = Vec3::new(sikte.x, 0., sikte.z).normalize_or_zero();
     p + Vec3::Y * 1.14 + fram * 0.68 + fram.cross(Vec3::Y) * 0.328
 }
 
-/// Utgångsfart (m/s) och längst tillåtna tid. Kontaktstiftets korta
-/// urladdning och bälgens luftström har inga ballistiska projektiler.
+/// Starting speed (m/s) and longest time allowed. The short discharge of the
+/// contact pin and the air from the bellows have no ballistic projectiles.
 pub fn bana(el: El, rackvidd: f32) -> (f32, f32) {
     match el {
         El::Luft => (15., 0.34),

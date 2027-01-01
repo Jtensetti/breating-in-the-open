@@ -1,5 +1,5 @@
 extends RefCounted
-## Bildarken följer ordningen i karna/src/data.rs. Dela textur mellan alla rader.
+## The picture sheet follows the order in karna/src/data.rs. Share one texture among all rows.
 const VAROR := preload("res://bilder/varor.webp")
 const UTRUSTNING := preload("res://bilder/utrustning.webp")
 const FOLK := preload("res://bilder/folk.webp")
@@ -29,7 +29,7 @@ static func sak(id: int) -> Control:
 	var nummer := id - 100
 	var ikon := bild(ruta(UTRUSTNING, 3, floori(nummer / 3.0)), 34)
 	var grad := nummer % 3
-	# Antal streck och metallfärg visar nivån även på små skärmar.
+	# The number of lines and the colour of the metal show the tier on small screens too.
 	for i in range(grad + 1):
 		var streck := ColorRect.new()
 		streck.color = [Color("c68e65"), Color("c8d0de"), Color("ffe08a")][grad]

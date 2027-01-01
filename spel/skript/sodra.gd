@@ -1,11 +1,11 @@
 extends Node3D
-## De södra platserna: Old Kettle, Leth, ingången till The Bellfoundry och Mount Orrek utifrån.
+## The southern places: Old Kettle, Leth, the entrance to The Bellfoundry and Mount Orrek from outside.
 ##
-## Rust äger hus, torn, portar, pelare och kollision. Här kläs samma föremål på plats.
-## Tunga former håller sig innanför det som redan bär eller hänger ovanför huvudhöjd.
-## Det som ligger på gångbar mark är lågt. Skriptet skapar ingen kollision och inga lampor.
+## Rust owns houses, towers, gates, pillars and collision. Here the same objects are dressed in place.
+## Heavy forms stay inside what already bears or hang above head height.
+## Whatever lies on walkable ground is low. The script makes no collision and no lamps.
 ##
-## Allt upprepat ritas med MultiMesh: en per form, plats och lager. Bygget sker en gång.
+## Everything repeated is drawn with MultiMesh: one per form, place and layer. It is built once.
 
 const STEN := 0
 const TRA := 1
@@ -17,9 +17,9 @@ const BLAD := 6
 const VIMPEL := 7
 const VATTEN := 8
 
-const FJARR := 0   # silhuetter, syns på alla avstånd
-const NARA := 1    # detaljer med skugga
-const GOLV := 2    # detaljer utan skugga
+const FJARR := 0   # outlines, shown at every distance
+const NARA := 1    # details with a shadow
+const GOLV := 2    # details without a shadow
 
 const KETTLE := Vector2(0.0, 570.0)
 const LETH := Vector2(400.0, 400.0)
@@ -182,7 +182,7 @@ void light() {
 }
 """
 
-# Livslängderna i RÖK delar 3600 sekunder jämnt. Då syns inget hopp när TIME börjar om.
+# The lifetimes in RÖK divide 3600 seconds evenly. No jump then shows when TIME starts over.
 const ROK := """
 shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled, skip_vertex_transform;
@@ -224,13 +224,13 @@ var _tyg_mat: ShaderMaterial
 var _brand_mat: ShaderMaterial
 var _rok_mat: ShaderMaterial
 var _former := {}
-var _hog := {}               # "form:lager" -> [transformer, färger, egna tal]
+var _hog := {}               # "form:layer" -> [transforms, colours, own numbers]
 var _puffar: Array[Array] = []
 var _plats: Node3D
 var _ram := Transform3D.IDENTITY
 var _lager := FJARR
 var _s := RandomNumberGenerator.new()
-# Hörn för den yta som byggs just nu
+# Corners of the surface being built right now
 var _pv := PackedVector3Array()
 var _pn := PackedVector3Array()
 var _pu := PackedVector2Array()
@@ -310,7 +310,7 @@ func bygg(v: Varldsvy) -> void:
 	_orreks_klyfta()
 	_square_alarm()
 
-# ---- Old Kettle: sotiga ugnshus, en kluven gryta och vattnet från berget ----
+# ---- Old Kettle: sooty oven houses, a split kettle and the water from the mountain ----
 func _old_kettle() -> void:
 	_borja("OldKettle")
 	var m := _mark(KETTLE)
@@ -320,7 +320,7 @@ func _old_kettle() -> void:
 		var p := _mark(KETTLE + Vector2(cos(a), sin(a)) * 27.0)
 		_ram = Transform3D(Basis(Vector3.UP, a), p)
 		if n == 4:
-			continue   # stallet får behålla sina öppna sidor
+			continue   # the stable may keep its open sides
 		if n == 0:
 			_lager = NARA
 			_taktegel(3.12, 2.82, 0.75, 4.05, 6, Color("b8432c"))
@@ -337,7 +337,7 @@ func _old_kettle() -> void:
 		_puff(_ram * Vector3(1.3, 3.1 + hog, 0), Color(0.55, 0.5, 0.5, 0.42) if n % 2 == 0 else Color(0.8, 0.77, 0.74, 0.4), 8, 15.0 + n, 3.4, 15.0, 0.35)
 		_lager = NARA
 		_klatterblom(n)
-		# Linor från taken till grytans stativ, högt över gården
+		# Lines from the roofs to the kettle's stand, high above the yard
 		_ram = Transform3D.IDENTITY
 		_lager = NARA
 		_vimpellina(p + Vector3.UP * 5.2, m + Vector3(cos(a) * 0.4, 7.7, sin(a) * 0.4), 1.4, 17, [Color("c54227"), Color("efc070"), Color("68283a")], n % 2 == 0)
@@ -346,7 +346,7 @@ func _old_kettle() -> void:
 	_akvedukt()
 	_ram = Transform3D.IDENTITY
 	_lager = GOLV
-	# Mjölet dras från bageriet mot luftschaktet. Det syns som ett ljust stråk i stenläggningen.
+	# Flour is drawn from the bakery towards the air shaft. It shows as a pale streak in the paving.
 	var bageri := KETTLE + Vector2(cos(0.35 + 8.0 / 9.0 * TAU), sin(0.35 + 8.0 / 9.0 * TAU)) * 23.0
 	var schakt := Vector2(12.0, 562.0)
 	var hallfarg := func(p: Vector2, _r: float) -> Color:
@@ -365,7 +365,7 @@ func _old_kettle() -> void:
 		_rekvisita("RedLantern", Transform3D(Basis(Vector3.UP, a), p) * Vector3(-2.95, 2.36, 1.0), a, true)
 	_ut(210.0)
 
-## Hyddans runda vägg får stenskift. Dörr, lykta, fönster och ugnslucka lämnas fria.
+## The round wall of the hut gets courses of stone. Door, lantern, windows and oven hatch are left clear.
 func _murade_vaggar(farg: Color, sot: float, ugn: bool) -> void:
 	for rad in 4:
 		for k in 16:
@@ -388,7 +388,7 @@ func _taktegel(r0: float, y0: float, r1: float, y1: float, rader: int, farg: Col
 			var w := (k + 0.5 * (i % 2)) * TAU / antal
 			var ut := Vector3(cos(w), 0, sin(w))
 			var normal := (ut * dy + Vector3.UP * dr).normalized()
-			# Nederkanten ligger över raden under, så att pannorna aldrig delar plan
+			# The lower edge lies over the row below, so that the tiles never share a plane
 			var upp := ((-ut * dr + Vector3.UP * dy).normalized() - normal * 0.13).normalized()
 			var x := Vector3(sin(w), 0, -cos(w))
 			var z := x.cross(upp)
@@ -436,7 +436,7 @@ static func _leg_point(ray: Vector3, height: float) -> Vector3:
 func _grytan() -> void:
 	_lager = FJARR
 	var koppar := Color("c36f3f")
-	# Benen står mellan de fyra vägarna genom gården
+	# The legs stand between the four roads through the yard
 	for g in [-57.0, 33.0, 119.0, 210.0]:
 		var w := deg_to_rad(g)
 		var ray := Vector3(cos(w), 0.0, sin(w))
@@ -450,7 +450,7 @@ func _grytan() -> void:
 		_lagg("klot", Transform3D(Basis.from_scale(Vector3.ONE * 0.17), knee), Color("b9834a"), BRONS)
 		_s.state = prior
 	_lagg("ring", Transform3D(Basis.from_scale(Vector3(0.62, 1.4, 0.62)), Vector3(0, 7.55, 0)), Color("d79c55"), BRONS)
-	# Sprickan vetter mot vägen från norr. Insidan är räfflad som en klockform.
+	# The crack faces the road from the north. The inside is fluted like a bell mould.
 	var gryta := Transform3D(Basis(Vector3.UP, PI * 0.5), Vector3(0, 3.1, 0))
 	_lagg("gryta", gryta, koppar, BRONS)
 	for k in 18:
@@ -566,7 +566,7 @@ func _square_alarm() -> void:
 	_ut(132.0)
 	_alarm_tick(base, 0.0, null, true)
 
-## Vattnet till odlarna bärs av de torn som redan står runt byn.
+## The water for the growers is carried by the towers that already stand around the village.
 func _akvedukt() -> void:
 	_ram = Transform3D.IDENTITY
 	var torn: Array[Vector3] = []
@@ -597,7 +597,7 @@ func _akvedukt() -> void:
 			var stor := 0.17 + _s.randf() * 0.22
 			var farg := Color("f8dfd6").lerp(Color("e9909c"), _s.randf()) if k % 4 != 0 else Color("71904f")
 			_lagg("klump", Transform3D(Basis(Vector3.UP, t * 40.0).scaled(Vector3(stor, stor, stor)), p.lerp(q, t) + sid * s * 0.92 + Vector3.UP * (7.15 - fall)), farg, BLAD)
-	# Cistern i ena änden, fritt fall i den andra
+	# A cistern at one end, free fall at the other
 	_lager = FJARR
 	var c := torn[0]
 	_stang(c + Vector3.UP * 6.3, c + Vector3.UP * 8.1, 1.5, sten, STEN, "rund", 16.0)
@@ -870,7 +870,7 @@ func _vagen(nav: Vector3, r: float) -> void:
 	_vattenskal(mitt - ar - Vector3.UP * 2.2, 0.95, true)
 	_vattenskal(mitt + ar - Vector3.UP * 2.2, 0.95, false)
 
-# ---- The Bellfoundry: sex valv bär klockorna, den största hänger över porten ----
+# ---- The Bellfoundry: six vaults carry the bells, the largest hangs over the gate ----
 func _bellfoundry() -> void:
 	_borja("Bellfoundry")
 	var m := _mark(FOUNDRY)
@@ -885,7 +885,7 @@ func _bellfoundry() -> void:
 		pelare.append(p)
 		_ram = Transform3D(Basis(Vector3.UP, -w), p)
 		_lager = FJARR
-		# Fyra smala kolonner runt obelisken. Dess tecken syns mellan dem.
+		# Four slender columns around the obelisk. Its signs show between them.
 		for x in [-1.0, 1.0]:
 			for z in [-1.0, 1.0]:
 				_stang(Vector3(x * 0.41, 0, z * 0.41), Vector3(x * 0.41, 3.8, z * 0.41), 0.12, ljus, STEN)
@@ -894,12 +894,12 @@ func _bellfoundry() -> void:
 			_lagg("lada", Transform3D(Basis.from_scale(Vector3(float(d[2]), float(d[1]), float(d[2]))), Vector3(0, float(d[0]), 0)), rod.lerp(ljus, _s.randf() * 0.5), STEN)
 		for y in [5.9, 8.9]:
 			_lagg("lada", Transform3D(Basis.from_scale(Vector3(1.95, 0.14, 1.95)), Vector3(0, y, 0)), Color("c68a48"), BRONS)
-		# Polerad skiva som kastar ljus vidare in mot gården
+		# A polished disc that throws light on into the yard
 		_stang(Vector3(-0.9, 7.3, 0), Vector3(-1.06, 7.32, 0), 0.72, Color("f0c274"), BRONS)
 		if i == 1 or i == 3:
 			_skorsten(Vector3(0, 10.0, 0), 0.85, 5.0, rod.darkened(0.12), 12.0)
 			_puff(_ram * Vector3(0, 15.4, 0), Color(0.42, 0.37, 0.37, 0.48), 10, 22.0, 4.6, 20.0, 0.6)
-		# Revben upp mot navet
+		# The ribs up to the hub
 		_ram = Transform3D.IDENTITY
 		_lager = FJARR
 		var a0 := p + Vector3.UP * 9.9
@@ -930,10 +930,10 @@ func _bellfoundry() -> void:
 	for k in 3:
 		_lank(m + Vector3.UP * (14.95 + k * 0.42), Vector3.UP, 0.32, k)
 	_klocka(m + Vector3.UP * 11.1, 2.55, 0.4)
-	# Glöden inne i den stora klockan syns först när man står under den
+	# The glow inside the large bell shows only when you stand under it
 	_lagg("rund", Transform3D(Basis.from_scale(Vector3(1.6, 0.1, 1.6)), m + Vector3.UP * 12.6), Color("ff8b35"), GLOD, 0.0, 1.0)
 	_puff(m + Vector3.UP * 17.0, Color(0.93, 0.88, 0.8, 0.34), 8, 16.0, 4.0, 15.0, 0.0)
-	# Den brända fanan sitter på pelaren som möter vägen
+	# The burnt banner sits on the pillar that meets the road
 	var w5 := 5.0 / 6.0 * TAU + 0.5
 	var ut5 := Vector3(cos(w5), 0, sin(w5))
 	var sid5 := Vector3.UP.cross(ut5)
@@ -942,7 +942,7 @@ func _bellfoundry() -> void:
 	var fana := func(u: float, w: float) -> Vector3:
 		return fast + sid5 * (w - 0.5) * 2.0 - Vector3.UP * u * 5.0 + ut5 * (0.08 + 0.12 * sin(w * PI * 2.0 + u * 2.0) * u)
 	_duk(fana, 16, 8, Color("a8283a"), _brand_mat, 0.6, 0.0)
-	# Nedsänkta gjutformar, i nivå med marken och svalnade
+	# Sunken casting moulds, level with the ground and cold
 	_lager = GOLV
 	var riktning := Vector2(cos(2.1), sin(2.1))
 	for k in 5:
@@ -1072,23 +1072,23 @@ func _blaregn(a: Vector3, b: Vector3, y: float, fro: int) -> void:
 			var r := 0.21 * (1.0 - 0.75 * j / langd)
 			_lagg("klump", Transform3D(Basis(Vector3.UP, j * 2.4).scaled(Vector3(r, 0.2, r)), p - Vector3.UP * (0.35 + j * 0.29)), Color("8c62c0").lerp(Color("cfa9e4"), float(j) / langd * 0.6 + _s.randf() * 0.3), BLAD)
 
-# ---- Mount Orrek: andpelaren har blivit bergets kluvna krön ----
+# ---- Mount Orrek: the Breath Pillar has become the mountain's split crown ----
 func _orrek() -> void:
 	_borja("MountOrrek")
 	var m := _mark(ORREK)
 	var svart := Color("3d3638")
 	_ram = Transform3D(Basis.IDENTITY, m)
 	_lager = FJARR
-	# Pelarens verkliga stöd är sex meter i radie. Basalten fyller samma mått.
+	# The pillar's real support is six metres in radius. The basalt fills the same measure.
 	for k in 30:
 		var w := k * TAU / 30.0
-		if k % 5 == 4: continue   # springorna släpper fram de gamla ljusslingorna
+		if k % 5 == 4: continue   # the cracks let the old loops of light through
 		var h := 7.0 + 25.0 * absf(sin(k * 2.17)) * (0.55 + 0.45 * _s.randf())
 		var r := 5.2 + 0.1 * (k % 3)
 		_lagg("hex", Transform3D(Basis(Vector3.UP, _s.randf()).scaled(Vector3(0.62, h + 1.5, 0.62)), Vector3(cos(w) * r, (h - 1.5) * 0.5, sin(w) * r)), svart.lightened(_s.randf() * 0.13), BASALT, 0.0, 0.55)
 	for y in [2.6, 13.0, 25.0]:
 		_lagg("ring", Transform3D(Basis.from_scale(Vector3(6.25, 7.0, 6.25)), Vector3(0, y, 0)), Color("a8713d"), BRONS)
-	# Två horn med springan mot vägen. Det östra är avbrutet och lagat.
+	# Two horns with the gap towards the road. The eastern one is broken and mended.
 	_horn(PackedVector3Array([Vector3(-5.4, 31, 0), Vector3(-13.5, 43, 1), Vector3(-15, 62, 0), Vector3(-3.5, 78, -1)]), 3.1, 15, svart)
 	_horn(PackedVector3Array([Vector3(5.4, 31, 0), Vector3(12.5, 41, -1), Vector3(15.0, 54, 0), Vector3(9.5, 65, 1)]), 2.9, 12, svart)
 	for k in 9:
@@ -1098,7 +1098,7 @@ func _orrek() -> void:
 		var h := 6.0 + 7.0 * _s.randf()
 		_stang(ut * 6.2 + Vector3.UP * 31.5, ut * 9.5 + Vector3.UP * (33.0 + h), 1.35, svart, BASALT, "spets", 0.0, 1.0)
 	_lagg("ok", Transform3D(Basis(Vector3.FORWARD, 0.07).scaled(Vector3(11.5, 11.5, 11.5)), Vector3(0, 41.5, 0)), Color("bd8145"), BRONS)
-	# Fyra kedjor spänner oket mot kraterväggen, högt ovanför golvet
+	# Four chains hold the yoke to the crater wall, high above the floor
 	for k in 4:
 		var w := (k + 0.5) * TAU / 4.0
 		var ut := Vector2(cos(w), sin(w))
@@ -1106,7 +1106,7 @@ func _orrek() -> void:
 		var b := _mark(ORREK + ut * 180.0) - m + Vector3.UP * 0.6
 		_kedja(a, b, 7.0, 1.15)
 		_lagg("ok", Transform3D(_axel(Vector3(-ut.y, 0, ut.x)) * Basis.from_scale(Vector3.ONE * 3.0), b), Color("8e6238"), BRONS)
-	# Ånga ur krönet, synlig redan från Old Kettle
+	# Steam from the crown, seen all the way from Old Kettle
 	_puff(_ram * Vector3(0, 37, 0), Color(0.95, 0.93, 0.91, 0.62), 30, 125.0, 27.0, 30.0, 0.5)
 	_puff(_ram * Vector3(2, 35, 1), Color(0.42, 0.36, 0.36, 0.4), 12, 70.0, 14.0, 24.0, 1.1)
 	for k in 12:
@@ -1114,7 +1114,7 @@ func _orrek() -> void:
 		if absf(angle_difference(w, -PI * 0.5)) < 0.25: continue
 		var r := 188.0 + _s.randf() * 26.0
 		_puff(_mark(ORREK + Vector2(cos(w), sin(w)) * r), Color(0.78, 0.72, 0.7, 0.32), 5, 26.0 + _s.randf() * 18.0, 8.0, 20.0, 0.35)
-	# En liten försöksränna: vattnet rinner ännu, formen intill har spruckit
+	# A small trial channel: the water still runs, the mould beside it has cracked
 	_lager = NARA
 	for z: float in [-0.32, 0.32]:
 		_bjalk(Vector3(8.2, 0.16, -9.0 + z), Vector3(13.6, 0.28, -10.6 + z), 0.09, 0.3, Color("a8713d"), BRONS)
@@ -1139,7 +1139,7 @@ func _horn(k: PackedVector3Array, r: float, n: int, farg: Color) -> void:
 			_lagg("ring", Transform3D(_axel(nasta - forra) * Basis.from_scale(Vector3(tjock, tjock * 1.8, tjock) * 0.98), nasta), Color("b87d43"), BRONS)
 		forra = nasta
 
-## Bruksvägen genom kraterväggen. Oken bottnar i sluttningarna, aldrig i vägen.
+## The works road through the crater wall. The yokes stand in the slopes, never in the road.
 func _orreks_klyfta() -> void:
 	_borja("OrreksKlyfta")
 	_ram = Transform3D.IDENTITY
@@ -1162,7 +1162,7 @@ func _orreks_klyfta() -> void:
 		for k in 6:
 			_lank(topp - Vector3.UP * (0.9 + k * 0.62), Vector3.UP, 0.46, k)
 		_klocka(topp - Vector3.UP * (4.5 + 1.42 * 1.5), 1.5, 0.0)
-	# Tunna glödande sömmar i de branta sidorna. Inget ser ut som flytande lava på gångbar väg.
+	# Thin glowing seams in the steep sides. Nothing looks like flowing lava on a walkable road.
 	_lager = GOLV
 	for sida in [-1.0, 1.0]:
 		for k in 7:
@@ -1183,13 +1183,13 @@ func _orreks_klyfta() -> void:
 func _mark(p: Vector2) -> Vector3:
 	return Vector3(p.x, _v.hojd(p.x, p.y), p.y)
 
-## Bas med y längs riktningen. För en vågrät balk pekar x åt sidan och z lodrätt.
+## A basis with y along the direction. For a level beam x points sideways and z upright.
 func _axel(d: Vector3) -> Basis:
 	var y := d.normalized()
 	var x := (Vector3.RIGHT if absf(y.y) > 0.995 else Vector3.UP).cross(y).normalized()
 	return Basis(x, y, x.cross(y))
 
-## x pekar ut från mitten, y upp och z längs omkretsen.
+## x points out from the middle, y up and z along the circumference.
 func _radial(w: float, r: float, y: float, s: Vector3) -> Transform3D:
 	var b := Basis(Vector3.UP, -w)
 	return Transform3D(Basis(b.x * s.x, b.y * s.y, b.z * s.z), Vector3(cos(w) * r, y, sin(w) * r))
@@ -1209,7 +1209,7 @@ func _stang(a: Vector3, b: Vector3, r: float, farg: Color, typ: int, form := "ru
 func _valv(a: Vector3, b: Vector3, stig: float, hojd_over_mark: float, tjock: float, bredd: float, n: int, farg: Color) -> void:
 	var mark := a.y
 	var f := func(t: float) -> Vector3: return a.lerp(b, t) + Vector3.UP * stig * sqrt(maxf(0.0, 1.0 - pow(2.0 * t - 1.0, 2.0)))
-	# Mät från marken eftersom fästet a ligger ovanför den.
+	# Measure from the ground, since the mount a lies above it.
 	var grund := _v.hojd(a.x, a.z)
 	for i in n:
 		var p: Vector3 = f.call(float(i) / n)
@@ -1256,7 +1256,7 @@ func _vimpellina(a: Vector3, b: Vector3, hang: float, antal: int, farger: Array[
 			_lagg("klot", Transform3D(Basis.from_scale(Vector3(0.17, 0.23, 0.17)), p - Vector3.UP * 0.32), Color("ffc46a"), GLOD, 0.0, 1.15)
 			_stang(p - Vector3.UP * 0.13, p - Vector3.UP * 0.06, 0.1, Color("a5733f"), BRONS)
 
-## Ringar av låga hällar. En genomskinlig färg betyder att platsen ska lämnas fri.
+## Rings of low slabs. A transparent colour means that the spot is to be left free.
 func _stenlaggning(mitt: Vector2, r0: float, r1: float, steg: float, farg: Callable, typ := STEN, glod := 0.0) -> void:
 	var r := r0
 	var rad := 0
@@ -1303,7 +1303,7 @@ func _duk(f: Callable, nu: int, nw: int, farg: Color, mat: ShaderMaterial, rorli
 func _puff(p: Vector3, farg: Color, antal: int, hog: float, r: float, liv: float, under: float) -> void:
 	_puffar.append([p, farg, antal, hog, r, liv, under])
 
-## Ett färdigt föremål ur verkstaden. Måtten läses ur modellen: foten eller fästet hamnar på p.
+## A finished object from the workshop. Sizes are read from the model: the foot or mount ends up at p.
 func _rekvisita(namn: String, p: Vector3, yaw: float, hangande: bool) -> void:
 	var fil := "res://verkstad/%s.glb" % namn
 	if not ResourceLoader.exists(fil): return
@@ -1331,7 +1331,7 @@ func _rekvisita(namn: String, p: Vector3, yaw: float, hangande: bool) -> void:
 	hall.add_child(nod)
 	_plats.add_child(hall)
 
-# ---- Samla och rita ----
+# ---- Gather and draw ----
 func _borja(namn: String) -> void:
 	_plats = Node3D.new()
 	_plats.name = namn
@@ -1371,7 +1371,7 @@ func _ut(grans: float) -> void:
 
 func _ut_rok() -> void:
 	if _puffar.is_empty(): return
-	var andel: float = [0.45, 0.75, 1.0][clampi(int(Val.v.grafik), 0, 2)]   # världsvyn får sitt grafikval först efter bygget
+	var andel: float = [0.45, 0.75, 1.0][clampi(int(Val.v.grafik), 0, 2)]   # the world view gets its graphics setting only after the build
 	var antal := 0
 	for d in _puffar: antal += maxi(3, int(d[2] * andel))
 	var mm := _multimesh(_former["kvad"], antal)
@@ -1392,7 +1392,7 @@ func _ut_rok() -> void:
 	var nod := MultiMeshInstance3D.new()
 	nod.multimesh = mm
 	nod.material_override = _rok_mat
-	nod.custom_aabb = ruta   # skuggaren flyttar molnen långt från sina rötter
+	nod.custom_aabb = ruta   # the shader moves the clouds far from their roots
 	nod.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_plats.add_child(nod)
 
@@ -1412,7 +1412,7 @@ func _material(kod: String) -> ShaderMaterial:
 	m.shader = s
 	return m
 
-# ---- Grundformer, alla i storlek ett ----
+# ---- Basic forms, all in size one ----
 func _gor_former() -> void:
 	_former["lada"] = _grundform(BoxMesh.new())
 	for d: Array in [["rund", 1.0, 12], ["kona", 0.8, 12], ["spets", 0.0, 10]]:
@@ -1440,7 +1440,7 @@ func _gor_former() -> void:
 	_former["skal"] = _svarv(PackedVector2Array([Vector2(0, 0), Vector2(0.5, 0.06), Vector2(0.85, 0.28), Vector2(1.0, 0.6), Vector2(1.06, 0.64), Vector2(0.94, 0.62), Vector2(0.8, 0.32), Vector2(0.45, 0.12), Vector2(0, 0.08)]), 16, false)
 	_former["klump"] = _klumpform()
 
-## Färgen fylls i så att instansens färg aldrig multipliceras med ett tomt fält.
+## The colour is filled in so that the instance's colour is never multiplied by an empty field.
 func _grundform(m: PrimitiveMesh) -> ArrayMesh:
 	var a := m.get_mesh_arrays()
 	var horn: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
@@ -1452,7 +1452,7 @@ func _grundform(m: PrimitiveMesh) -> ArrayMesh:
 	ut.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
 	return ut
 
-## Svarvad profil. Utsidan följer kurvan nerifrån och upp, insidan uppifrån och ner.
+## A turned profile. The outside follows the curve from the bottom up, the inside from the top down.
 func _svarv(prof: PackedVector2Array, n: int, kantig: bool, fran := 0.0, till := TAU) -> ArrayMesh:
 	_rensa_yta()
 	for i in n:
@@ -1508,7 +1508,7 @@ func _rensa_yta() -> void:
 	_pu = PackedVector2Array()
 	_pc = PackedColorArray()
 
-## Hörn: [plats, normal, uv, färg]. Godot ritar framsidan medurs, så ordningen väljs efter normalen.
+## Corners: [place, normal, uv, colour]. Godot draws the front clockwise, so the order is chosen by the normal.
 func _trekant(a: Array, b: Array, c: Array) -> void:
 	var pa: Vector3 = a[0]
 	var pb: Vector3 = b[0]

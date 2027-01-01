@@ -44,6 +44,12 @@ The [host](../server/src/sim/coppice.rs) waits if a walker, rider, creature or a
 - [Wind](../spel/skuggor/figur.gdshader) bends the crowns above their rigid bases. Soft plants part around the player. A bloom moves with its stem. Pads, bracket fungi and mineral growth stay fixed.
 - A wet leaf bed reduces grip by up to 23 percent. Ferns and reeds reduce pace by up to 9 percent on foot and 4.5 percent mounted. The strongest patch wins. Packed tracks, ice and raised decks take precedence.
 
+## Fields and figs
+
+Around the towns of the wet west, [tillage](../karna/src/varld/ecology/tillage.rs) lays out blocks of 96 by 63 metres in strips of rye, beans, roots and fallow. A block is ploughed or left wild as a whole. Its hedges hold the only trees. The client draws crops with the grass buffer, in rows 1.25 metres apart.
+
+South of them, wet western air meets ash soil. Figs with buttressed feet and air roots stand over palms and bracken. Felled figs give timber and return after seven minutes.
+
 ## What to check after changes
 
 The initial crown envelope crossed 25 of 160 rays around the twenty passes. Low growth now takes the place of tall crowns along those views. All 160 rays passed on the next sweep. The [sight test](../karna/src/varld/expanse/prospect/tests.rs) checks the two approaches, both shelves, the hollow and the landmark on the way home. The existing relief test still checks the hidden foot of the hill.

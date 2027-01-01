@@ -1,6 +1,7 @@
 //! Fixed islands and rest stops in The High Drift. Each index persists.
 //! The chart suggests routes. Players can always leave them.
 mod downs;
+pub mod keel;
 mod landforms;
 mod loom;
 pub mod springs;
@@ -791,6 +792,8 @@ pub(crate) fn utrusta(v: &mut Vec<(bool, Obj)>) {
         }
         crate::island_life::dress(i, first, v);
     }
+    // Last, so every older object keeps its place in the list.
+    keel::light(v);
 }
 
 #[cfg(test)]

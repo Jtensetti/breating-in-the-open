@@ -1,4 +1,4 @@
-//! Platser som en kropp måste hålla i. Samma svar för människa, följeslagare och robot.
+//! Places that a body must hold on to. The same answer for human, companion and robot.
 use crate::instans::Instans;
 use crate::kemi::{El, Handelse, RANKA, TRA, Tillstand, paverka};
 use crate::kropp::knapp;
@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 
 pub const NARA: f32 = 1.9;
 const TAPPAR: f32 = 2.6;
-/// Händerna räcker till en sak i taget.
+/// Hands are enough for one thing at a time.
 pub const SLAPPER: u16 =
     knapp::SLAG | knapp::FYLL | knapp::BRUKA | knapp::PARERA | knapp::RULLA | knapp::HOPP;
 const MJUKT: f32 = 0.24;
@@ -149,7 +149,7 @@ impl Mote {
             Vec3::ZERO
         }
     }
-    /// Axelns plats, och om den behöver kylas nu.
+    /// The place of the axle, and whether it needs cooling now.
     pub fn axel(&self) -> Option<(Vec3, bool)> {
         if let Vad::Vagn(v) = self.vad {
             Some((
@@ -242,7 +242,7 @@ impl Mote {
             }
         }
     }
-    /// Platsen någon tittar mot.
+    /// The place someone is looking at.
     pub fn utpekad(&self, p: Vec3, yaw: f32) -> Option<usize> {
         let fram = Vec3::new(yaw.sin(), 0.0, yaw.cos());
         let mot = |k: usize| {
@@ -265,7 +265,7 @@ impl Mote {
             ..Hinder::lada(q.x, q.z, 0.9, 0.9, 0.0, q.y - 0.5, q.y + 1.6)
         })
     }
-    /// Samma kemi för puff och stråle: linan är växt, axeln är trä.
+    /// The same chemistry for puff and jet: the line is plant, the axle is wood.
     pub fn element(&mut self, a: Vec3, b: Vec3, r: f32, el: El) -> Option<(Vec3, Handelse)> {
         if self.klar {
             return None;
@@ -284,8 +284,8 @@ impl Mote {
             .distance(q)
         };
         let (lina, axel) = (v.lina(), v.axel());
-        // Mät längs repet, från knuten ända till vagnen. Ett tunt rep
-        // kan träffas mitt på, även när linan går över en spelares huvud.
+        // Measure along the rope, from the knot to the cart. A thin rope
+        // can be hit midway, even where the line passes over a player's head.
         let till_axel = avstand(axel);
         if v.rep
             && let Some(q) = (0..24)
@@ -307,7 +307,7 @@ impl Mote {
         }
         Some((axel, u.vad))
     }
-    /// Skada når bara hit. Resten är luft. `kroppar` = gruppen som gav rummet dess last.
+    /// Damage reaches only this far. The rest is air. `kroppar` = the group that gave the room its load.
     pub fn knaboj(&mut self, kroppar: usize) -> bool {
         if self.klar {
             return false;
@@ -368,7 +368,7 @@ fn vagnsteg(v: &mut Vagn, n: f32) -> Nytt {
     v.rep_st.ticka(DT);
     v.axel_st.ticka(DT);
     if v.rep {
-        // Linan brinner av efter en sekund. Vatten hinner rädda den.
+        // The line burns through after a second. Water has time to save it.
         if v.rep_st.brand > 0.0 && v.rep_st.brand < 2.0 {
             v.rep = false;
             return Nytt::Lossnade;
@@ -391,8 +391,8 @@ fn vagnsteg(v: &mut Vagn, n: f32) -> Nytt {
     if v.hetta >= 1.0 && v.axel_st.brand <= 0.0 {
         paverka(&TRA, &mut v.axel_st, El::Eld, false);
     }
-    // En för snabb vagn kan fastna längs hela sluttningen. Inget hopp
-    // till en skriptad punkt när ett överhettat hjul tappar greppet.
+    // A cart that goes too fast can catch anywhere on the slope. No jump
+    // to a scripted point when an overheated wheel loses its grip.
     if !v.kilad && v.lage >= 0.35 && v.fart > MJUKT {
         v.lage = v.lage.min(0.99);
         v.fart = 0.;

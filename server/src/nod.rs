@@ -1,4 +1,4 @@
-//! En process som äger en del av världen: spelarnas anslutningar, överlämningar och intressestyrning.
+//! A process that owns a part of the world: the players' connections, handovers and interest management.
 use crate::innehall::{Bo, befolkning, ny_bo};
 use crate::ipc::*;
 use crate::sim::{Meal, Sim, Sp, Stat, Varelse};
@@ -40,7 +40,7 @@ const SYN_R: f32 = 110.0;
 pub fn mesh_lyssna(tx: Sender<H>, host: &str) -> String {
     let l = TcpListener::bind((host, 0)).unwrap();
     let a = l.local_addr().unwrap().to_string();
-    // Skrivhalvan sparas: släpps den stängs förbindelsen
+    // Keep the write half: if it is dropped the connection closes
     std::thread::spawn(move || { let mut kvar: Vec<Ror> = vec![]; for s in l.incoming().flatten() {
         let vem = std::cell::Cell::new(u32::MAX);
         kvar.retain(|r| !r.dod());
@@ -116,8 +116,8 @@ impl Nod {
         if self.id == 0 { return; }
         self.indata();
         self.sim.steg();
-        // Bekräfta ankomst till en ny station före eventuell
-        // cellöverlämning. Vänta inte på nästa femsekundersprov.
+        // Confirm arrival at a new station before any
+        // cell handover. Do not wait for the next five-second check.
         for id in std::mem::take(&mut self.sim.spara_nu) {
             if let Some(&i) = self.sim.ix.get(&id) { self.punkt(&self.sim.v[i]); }
         }
@@ -139,7 +139,7 @@ impl Nod {
         self.sim.hande.clear(); self.sim.falt_nytt.clear(); self.sim.borta_nytt.clear(); self.sim.mounts.clear();
     }
 
-    // ---- Från hjärtat ----
+    // ---- From the heart ----
     fn fran_hjarta(&mut self, m: FranHjarta) {
         match m {
             FranHjarta::Coppice(changes) => self.receive_cuts(changes),
@@ -229,7 +229,7 @@ impl Nod {
         self.sim.lagg_till(e);
     }
 
-    // ---- Från andra processer ----
+    // ---- From other processes ----
     fn fran_mesh(&mut self, n: u32, m: Mesh) {
         match m {
             Mesh::Hej(_) => {}
@@ -254,12 +254,12 @@ impl Nod {
         let p = vec2(x as f32 * 2.0, z as f32 * 2.0);
         for k in self.klienter.values_mut() { if let Some(&i) = self.sim.ix.get(&k.id) { let e = &self.sim.v[i]; if crate::sim::faltlager(e.rum, e.k.pos) == l && vec2(e.k.pos.x, e.k.pos.z).distance(p) < 100.0 { if let Some(TillKlient::Falt(v)) = k.ut.last_mut() { v.push((x, z, f)); } else { k.ut.push(TillKlient::Falt(vec![(x, z, f)])); } } } }
     }
-    /// Alla som jag har något att göra med måste ha en ägare. Är det inte jag längre: lämna över.
+    /// Everyone I have anything to do with must have an owner. If that is no longer me: hand over.
     fn lamna_over(&mut self) {
         let mut flytt = vec![];
         let nu = self.nu();
         for e in &self.sim.v {
-            // Klienten måste ha hunnit hit innan vi skickar den vidare, annars tappar den tråden
+            // The client must have got here before we send it on, or it loses the thread
             if e.spelare() && self.token.get(&e.id).and_then(|t| self.klienter.get(t)).is_some_and(|k| k.adr.is_none() && nu < k.sedd_input + 3000) { continue; }
             if let Some(n) = self.agare(e.cell()) && n != self.id && self.roren.get(&n).is_some_and(|r| !r.1.dod()) { flytt.push((e.id, n)); } }
         for (id, n) in flytt {
@@ -313,7 +313,7 @@ impl Nod {
         if !self.sim.borta_nytt.is_empty() { let v: Vec<_> = self.sim.borta_nytt.iter().map(|&(id, t)| (id, t > 0.)).collect(); for k in self.klienter.values_mut() { k.ut.push(TillKlient::Fallda(v.clone())); } }
     }
 
-    // ---- Vad som bor i rutorna ----
+    // ---- What lives in the tiles ----
     fn befolka(&mut self) {
         let mut vaken: HashSet<Cell> = HashSet::new();
         for s in self.sim.syn.iter().filter(|s| s.s.rum == 0 && matches!(s.s.sort, Sort::Spelare | Sort::Vagn)) {
@@ -336,7 +336,7 @@ impl Nod {
         self.vaken = vaken;
         self.satt_ut_baser();
         self.sim.dod_till.retain(|_, t| *t > tid - 5.0);
-        // Städa rum som är tomma
+        // Clear rooms that are empty
         let tomma: Vec<u32> = self.sim.rum.iter().filter(|(_, r)| r.tom > if r.har_haft { 90.0 } else { 120.0 } * self.tempo as f32).map(|r| *r.0).collect();
         for r in tomma { self.sim.stang_rum(r); self.inst.remove(&r); }
     }
@@ -378,10 +378,10 @@ impl Nod {
     }
 
     fn egna_op(&mut self) {
-        // Skador på byggen sparas hos hjärtat
+        // Damage to buildings is saved with the heart
         if self.sim.tick % 15 == 0 { let mut v = vec![]; for e in self.sim.v.iter().filter(|e| e.sort.bygge()) { let g = self.bashp.entry(e.id).or_insert(e.hp); if (*g - e.hp).abs() > 0.5 { *g = e.hp; v.push(Op::ByggeHp { klan: e.stat.klanid, id: e.id, hp: e.hp.max(0.0), av: e.bidrag.last().map_or(0, |b| b.0 as u32) }); } } self.sim.op.extend(v); }
         for o in std::mem::take(&mut self.sim.op) {
-            // Följeslagare äger inget
+            // Companions own nothing
             let id = match &o { Op::Fynd { till, .. } => *till, Op::Minne { id, .. } | Op::At { id, .. } | Op::Suck { id, .. } | Op::Tamjd { id, .. } => *id, Op::Dod { offer, .. } => *offer, _ => 0 };
             if id >> 62 != 0 { continue; }
             self.opnr += 1;
@@ -420,7 +420,7 @@ impl Nod {
         for k in self.klienter.values_mut() {
             if k.bort.is_some() { continue; }
             let Some(&i) = self.sim.ix.get(&k.id) else { continue };
-            // Ett steg per tick, plus en liten buffert för ojämna nät. Att skicka fler steg ger ingen extra fart.
+            // One step per tick, plus a small buffer for uneven networks. Sending more steps gives no extra speed.
             k.kredit = (k.kredit + 1.0).min(10.0);
             let n = if k.ko.len() > 4 && k.kredit >= 2.0 { 2 } else { 1 };
             let mut ind: Option<Indata> = None;
@@ -434,9 +434,9 @@ impl Nod {
             let kvar = k.ko.len() as u32;
             match ind {
                 Some(x) => e.ind = x,
-                // En lucka mellan två paket är inte en knappuppgång.
-                // Avbryt rörelse vid tystnad men upprepa aldrig ett
-                // grepp, en hissresa eller en order på nästa hållna steg.
+                // A gap between two packets is not a released key.
+                // Stop movement on silence but never repeat a
+                // grip, a lift ride or an order on the next held step.
                 None if nu.saturating_sub(k.sedd_input) > 300 => {
                     e.ind.dir = vec2(0., 0.);
                     e.ind.knappar &= knapp::ANVAND | knapp::VISSLA | knapp::BYT | knapp::FYLL | knapp::BRUKA;
@@ -478,8 +478,8 @@ impl Nod {
                 return;
             }
         }
-        // Ett menyval kan komma efter att man vandrat vidare. Pröva avstånd,
-        // kropp och rätt person på nytt på noden som äger spelaren.
+        // A menu choice can arrive after you have walked on. Check distance,
+        // body and the right person again on the node that owns the player.
         if let Kmd::Arbete { nr, svar } = &c && *svar != karna::uppdrag::Svar::Avsta {
             let Some(a) = karna::uppdrag::arbete(*nr) else { return };
             let namn = a.servernamn();
@@ -551,7 +551,7 @@ impl Nod {
                         k.mote = Some(m);
                         k.ut.push(TillKlient::Mote(Box::new(m)));
                     }
-                    // Vad är värt att skicka just nu? Det nära ofta, det avlägsna mer sällan. Inget försvinner helt.
+                    // What is worth sending right now? The near often, the distant more seldom. Nothing disappears entirely.
                     let mut prio: Vec<(f32, u32)> = Vec::with_capacity(128);
                     let mut nya = 0;
                     let r = if e.rum != 0 { 140.0 } else { SYN_R };
@@ -566,7 +566,7 @@ impl Nod {
                         let ix = ((x as *const _ as usize - bas) / std::mem::size_of::<crate::sim::Syn>()) as u32;
                         let sort = x.s.sort;
                         let c = kand.get_mut(&x.s.id);
-                        // Fiende eller inte avgörs där den andre står, precis som skadan. Byter hen zon skickas svaret om.
+                        // Enemy or not is settled where the other stands, just like the damage. If they change zone the answer is sent again.
                         let zz = if matches!(x.s.stat.lag, Lag::Folk(_)) { karna::strid::zon(e.rum, x.s.pos) } else { Zon::Ytan };
                         let ver = x.s.stat.ver.wrapping_mul(8).wrapping_add(zz as _);
                         let look = if show_looks && sort == Sort::Spelare {
@@ -613,7 +613,7 @@ impl Nod {
                     k.ut.push(TillKlient::Hande(h));
                 } }
             }
-            // Ett besked väntar inte på spelarens tur: alla ska få samma nyhet samtidigt
+            // A notice does not wait for the player's turn: everyone should get the same news at once
             let besked = k.ut.iter().any(|m| matches!(m, TillKlient::Sag { .. }));
             if !k.ut.is_empty() && k.adr.is_some() { let v = std::mem::take(&mut k.ut); for d in v.chunks(200) { k.lank.skicka(&pack(&d.to_vec())); } }
             if let Some(a) = k.adr && (!lage.is_empty() || besked || (tick + k.id) % 3 == 1) { paket.clear(); k.lank.paket(nu, &lage, &mut paket); for p in &paket { self.byte_ut += p.len() as u64; let _ = self.udp.send_to(p, a); } }
@@ -627,7 +627,7 @@ impl Nod {
     fn varje_sekund(&mut self) {
         let sek = self.sim.tick / 30;
         for e in self.sim.v.iter().filter(|e| e.spelare() && e.id % 5 == sek % 5) { self.punkt(e); }
-        // Märkning går ut med tiden
+        // Marks run out with time
         if sek % 10 == 0 { let t = self.sim.tid; for e in self.sim.v.iter_mut().filter(|e| e.stat.part.is_some_and(|p| p.markt) && e.spelare()) { e.nystat(t); } }
         let mut celler: HashMap<Cell, u32> = HashMap::new(); let mut narvaro = [[0u32; 4]; 5]; let mut rum: HashMap<u32, u16> = self.sim.rum.keys().map(|r| (*r, 0)).collect(); let mut n = 0;
         for e in self.sim.v.iter().filter(|e| e.spelare()) {

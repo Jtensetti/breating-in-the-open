@@ -22,7 +22,7 @@ pub struct Ort {
 impl Ort {
     pub(super) fn outer_grade(&self) -> f32 { self.gard[1].2 }
     // The quay faces away from the path to the outer workplace.
-    fn hav(&self) -> Vec2 {
+    pub(super) fn hav(&self) -> Vec2 {
         let ut = self.mitt.normalize();
         (ut - ut.perp() * self.gard[1].1.signum() * 0.49).normalize()
     }

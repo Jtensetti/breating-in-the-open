@@ -1,4 +1,4 @@
-//! Klientens sida av nätet. Godot-klienten, robotarna och testerna använder exakt denna kod.
+//! The client's side of the network. The Godot client, the robots and the tests use exactly this code.
 use crate::brus::Slump;
 use crate::hjarna::{Sedd, Sinnen};
 use crate::instans::{Instans, Rum};
@@ -75,7 +75,7 @@ impl Session {
     }
     fn anslut(&mut self, adress: &str, token: u64) {
         let nu = self.ms();
-        // ":port" betyder samma maskin som inloggningen
+        // ":port" means the same machine as the login
         let adr = if let Some(p) = adress.strip_prefix(':') { SocketAddr::new(self.hjarta.ip(), p.parse().unwrap_or(0)) } else { match adress.to_socket_addrs().ok().and_then(|mut a| a.next()) { Some(a) => a, None => return } };
         for v in &mut self.vag { v.slut.get_or_insert(nu + 1500); }
         let mut l = Lank::ny(token, nu);
@@ -96,12 +96,12 @@ impl Session {
     }
     pub fn kmd(&mut self, k: Kmd) { let b = pack(&FranKlient::Kmd(k)); if let Some(v) = self.vag.last_mut() { v.lank.skicka(&b); } }
     pub fn importera(&mut self, data: Vec<u8>) { let b = pack(&FranKlient::ImportAt { version: VERSION, namn: self.namn.clone(), nyckel: self.nyckel.clone(), data }); if let Some(v) = self.vag.first_mut() { v.lank = Lank::ny(self.slump.nasta() | 1, 1); v.lank.skicka(&b); } }
-    /// Världens klocka, som driver andning, vandrande berg och väggar.
+    /// The world's clock, which drives breathing, walking mountains and walls.
     pub fn tid(&self) -> f64 { self.tid0 + (self.ms() - self.tidms) as f64 / 1000.0 * self.tempo }
     pub fn rtt(&self) -> f32 { self.vag.last().map_or(0.0, |v| v.lank.rtt) }
     pub fn tyst_ms(&self) -> u64 { self.ms() - self.senast_lage }
 
-    /// Läs allt som kommit.
+    /// Read everything that has arrived.
     pub fn las(&mut self) {
         let nu = self.ms();
         let mut buf = [0u8; 2048];
@@ -118,13 +118,13 @@ impl Session {
         // A handoff while processing this batch can start a new attempt on a later tick.
         let nu = self.ms();
         self.vag.retain(|v| v.slut.is_none_or(|s| nu < s));
-        // Tyst för länge: processen vi var på kan ha dött. Logga in igen, karaktären ligger kvar hos hjärtat.
+        // Silent for too long: the process we were on may have died. Log in again, the character is still with the heart.
         if self.fas == Fas::Inne { self.max_tyst = self.max_tyst.max(nu - self.senast_lage); }
         if (self.fas == Fas::Inne && nu - self.senast_lage > 2500) || (matches!(self.fas, Fas::Loggar | Fas::Kopplar) && nu - self.forsok > 4000) { self.omlogg += 1; self.senast_lage = nu; self.logga_in(); }
     }
     fn lage(&mut self, nu: u64, vi: usize, l: Lagesbild) {
         self.senast_lage = nu; self.tick = l.tick; self.fas = Fas::Inne; self.har = true;
-        let t = l.tid; // jämna ut klockan
+        let t = l.tid; // smooth the clock
         if self.tid0 == 0.0 || (self.tid() - t).abs() > 0.5 { self.tid0 = t; } else { self.tid0 = self.tid() + (t - self.tid()) * 0.1; }
         self.tidms = nu;
         self.ack = l.ack; self.jag = l.jag;
@@ -190,9 +190,9 @@ impl Session {
             x => self.ut.push(x),
         }
     }
-    /// Ett steg indata. Skickas direkt, tillsammans med de senaste som kan ha tappats.
+    /// One step of input. Sent at once, together with the latest ones that may have been lost.
     pub fn steg(&mut self, i: Indata) {
-        let i = avkvantisera(&kvantisera(&i)); // räkna på exakt det servern får
+        let i = avkvantisera(&kvantisera(&i)); // compute with exactly what the server gets
         self.seq += 1;
         self.historik.push_back(i);
         while self.historik.len() > 90 { self.historik.pop_front(); }
@@ -218,7 +218,7 @@ impl Session {
     }
     pub fn omgivning<'a>(&'a self, extra: &'a [Hinder], falt: &'a dyn Fn(i32, i32) -> Option<Falt>, borta: &'a dyn Fn(u32) -> bool) -> Omgivning<'a> { Omgivning { varld: &self.varld, rum: &self.rum, tid: self.tid(), extra, falt, borta } }
     pub fn hinder(&self) -> Vec<Hinder> { self.andra.values().filter(|g| g.r.hp > 0.0).filter_map(|g| hinder_av(g.ser.sort, g.r.pos, g.r.yaw)).chain(self.mote.and_then(|m| m.hinder())).collect() }
-    /// Var jag är just nu, enligt samma regler som servern men utan att vänta på svaret.
+    /// Where I am right now, by the same rules as the server but without waiting for the answer.
     pub fn forutsag(&self) -> JagLage {
         let mut j = self.jag;
         if j.fast != 0 || self.seq < self.ack { return j; }
@@ -232,7 +232,7 @@ impl Session {
         j
     }
     pub fn fiende(&self, s: &Ser) -> bool { s.fientlig }
-    /// Låt den gemensamma hjärnan tänka åt den här spelaren.
+    /// Let the shared brain think for this player.
     pub fn tank(&self, h: &mut crate::hjarna::Hjarna, dt: f32) -> Indata {
         let sedda: Vec<Sedd> = self.andra.values().map(|g| Sedd { id: g.ser.id, sort: g.ser.sort, fiende: g.ser.fientlig, van: matches!(g.ser.sort, crate::data::Sort::Spelare | crate::data::Sort::Foljare) && !g.ser.fientlig, r: g.r }).collect();
         let extra = self.hinder();

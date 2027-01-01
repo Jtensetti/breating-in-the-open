@@ -1,6 +1,6 @@
-//! Läs enbart de inbyggda, styvt ledade GLB-studierna. Ett enda nät per
-//! dräkt, redskap eller art går till samma MultiMesh-cache som äldre figurer.
-//! Inga filnamn eller geometrier kommer från en värld eller en sparfil.
+//! Read only the built-in, rigidly jointed GLB studies. A single mesh per
+//! outfit, tool or species goes to the same MultiMesh cache as older figures.
+//! No file names or geometry come from a world or a save file.
 use crate::bygg::{B, GLOD, M4, Nat, RAK, TYG};
 use karna::data::Sort;
 use karna::{Vec3, vec3};
@@ -84,9 +84,9 @@ pub fn nat(nyckel: u32) -> Option<Nat> {
     }
 }
 
-// Arkivets begränsade profil: en binärbuffert, lokala translationer,
-// triangellistor med u8/u16-index, flyttal för position, normal och färg.
-// Avvisa avvikande exporter i testerna, aldrig tyst förvanskad geometri.
+// The limited profile of the archive: one binary buffer, local translations,
+// triangle lists with u8/u16 indices, floats for position, normal and colour.
+// Reject deviating exports in the tests, never geometry that is silently distorted.
 struct Modell<'a> {
     json: Value,
     bytes: &'a [u8],
@@ -179,7 +179,7 @@ impl<'a> Modell<'a> {
                 let mat = &self.json["materials"][prim["material"].as_u64().unwrap() as usize];
                 let bas = &mat["pbrMetallicRoughness"]["baseColorFactor"];
                 let bas = if bas.is_null() { Vec3::ONE } else { punkt(bas) };
-                // GLB har moturs framsida, Godot vill ha medurs.
+                // GLB has its front anticlockwise, Godot wants it clockwise.
                 for tri in ix.chunks_exact(steg * 3) {
                     for j in [0, 2 * steg, steg] {
                         let k = if kort {
@@ -188,7 +188,7 @@ impl<'a> Modell<'a> {
                             u16::from_le_bytes([tri[j], tri[j + 1]]) as usize
                         };
                         let v = d.transform.p(xyz(p, k) + self.origo[i]);
-                        // Invers transponering vid t.ex. förlängd underarm.
+                        // Inverse transpose for a lengthened forearm, for example.
                         let v0 = xyz(n, k);
                         let M4 { x, y, z, .. } = d.transform;
                         let normal = (y.cross(z) * v0.x + z.cross(x) * v0.y + x.cross(y) * v0.z)
@@ -258,8 +258,8 @@ fn skala(k: f32) -> M4 {
     }
 }
 
-// Samma armbåge, hand och vapenfäste på alla klädval. Riggen skiljer över-
-// och underarm även när ett redskap korsar armbågens höjd i viloposen.
+// The same elbow, hand and weapon mount on all clothes. The rig tells upper
+// from lower arm even when a tool crosses the height of the elbow at rest.
 const AXEL: Vec3 = vec3(0.20, 1.332, 0.);
 const ARMBAGE: Vec3 = vec3(0.28, 1.078, 0.02);
 const GREPP: Vec3 = vec3(0.319, 0.87, 0.16);
@@ -285,8 +285,8 @@ fn ledad(m: &Modell, namn: &str, sk: f32, spelare: bool) -> Del {
                 d.kna = if spelare { ARMBAGE.y } else { e.y };
             }
             if spelare {
-                // Skjuva underarmen mot ett gemensamt fäste, lämna
-                // handen styv. Kläderna kan därför blandas fritt.
+                // Shear the forearm towards a shared mount and leave
+                // the hand rigid. The clothes can then be mixed freely.
                 let (p0, p1, q0, q1) = if arm {
                     (a, e, sida(AXEL, s), sida(ARMBAGE, s))
                 } else {
@@ -375,7 +375,7 @@ fn manniska(
         t.bygg(&mut b.nat, |namn, _| {
             (namn == "Head").then(|| ledad(&t, namn, 1., true))
         });
-        // Från spelkameran syns lockarna och den dubbelvikta halsduken först.
+        // From the game camera the curls and the folded scarf show first.
         b.ben(25, t.led("Head"), -99.);
         for i in 0..11 {
             let a = i as f32 * 0.57;
@@ -424,8 +424,8 @@ fn manniska(
             .mask(SJAL)
             .kon(vec3(0., 1.411, 0.), 0.121, 0.111, 0.049, 9);
     }
-    // Befintliga folkfärger sitter på armbindeln. Spännen visar graden
-    // även i monokromt ljus.
+    // The existing colours of the peoples sit on the armband. Buckles show the grade
+    // in monochrome light too.
     b.ben(23, AXEL, -99.);
     let p = AXEL + vec3(0.048, -0.127, 0.01);
     b.f(0xffffff).mask(TYG).kon(p, 0.103, 0.103, 0.059, 10);
@@ -534,8 +534,8 @@ fn granne(bytes: &[u8]) -> Nat {
     n
 }
 
-// Remmen går över vänster axel. När båda händerna är fria bär man
-// sitt utrustade vapen på ryggen. Ingen påhittad startkäpp i viloläge.
+// The strap goes over the left shoulder. When both hands are free you carry
+// the weapon you have equipped on your back. No invented starting stick at rest.
 fn pa_ryggen(roll: usize, niva: u32, avstand: u32) -> Nat {
     let mut m = redskap(roll, niva, avstand);
     for i in 0..m.p.len() {
@@ -617,7 +617,7 @@ fn redskap(roll: usize, niva: u32, avstand: u32) -> Nat {
         }
         return b.nat;
     }
-    // Windshot har i denna version ett spjut, inte bågen i formstudien.
+    // Windshot has a spear in this version, not the bow in the form study.
     if roll == 3 {
         b.f(0x714235)
             .ror(grepp - v * 0.68, grepp + v * 0.94, 0.02, 0.017, 7);
@@ -669,8 +669,8 @@ fn redskap(roll: usize, niva: u32, avstand: u32) -> Nat {
     b.nat
 }
 
-// Utgå från sätets modellmått. Ryttarens höjd avgörs av serverns Rid.
-// Bellowram har en hög ryggsadel, så ingen skalning av hornen krävs.
+// Start from the seat's model size. The rider's height is set by the server's Rid.
+// Bellowram has a high saddle, so the horns need no scaling.
 fn djur(fil: &[u8], sort: Sort) -> Nat {
     let sits = sort.def().rid.unwrap().sits;
     let m = Modell::ny(fil);
@@ -680,8 +680,8 @@ fn djur(fil: &[u8], sort: Sort) -> Nat {
         .as_str()
         .unwrap();
     let tr = match art {
-        // Fenans spets på Siltwhale är högre än ryggen. Låt ryttaren
-        // sitta mellan de två greppen på djuret, framför fenan.
+        // The tip of the fin on Siltwhale is higher than its back. Let the rider
+        // sit between the two grips on the animal, in front of the fin.
         "Siltwhale" => M4::flytt(Vec3::Z * -m.led("GripL").z),
         "Bellowram" => M4::ETT,
         "Orrumbel" => M4 {
@@ -845,8 +845,8 @@ fn pibble() -> Nat {
     m.bygg(&mut b.nat, |namn, p| {
         let mut d = Del::ny(60, p, M4::ETT);
         d.ben = match namn {
-            // Stenen i studien saknar identitet och får aldrig synas
-            // tillsammans med den riktiga sten som servern har flyttat.
+            // The stone in the study has no identity and must never show
+            // together with the real stone that the server has moved.
             "Stone" => return None,
             "FootL" => 61,
             "FootR" => 62,
@@ -863,8 +863,8 @@ fn pibble() -> Nat {
         };
         Some(d)
     });
-    // Tre oregelbundna lager päls med spetsar runt ryggen. Bevara nos,
-    // öron och de två tassarnas verkliga läge.
+    // Three uneven layers of fur with tips around the back. Keep the nose,
+    // ears and real position of the two paws.
     b.ben(60, Vec3::ZERO, -99.);
     for i in 0..3 {
         let y = 0.11 + 0.058 * i as f32;

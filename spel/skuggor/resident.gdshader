@@ -178,6 +178,7 @@ void vertex() {
 	float cloth = step(0.497, COLOR.a);
 	shine = (COLOR.a - 0.5 * cloth) * 2.0;
 	kind.x = cloth;
+	float loose = 0.0;
 	if (cloth > 0.5) {
 		vec3 c = COLOR.rgb;
 		vec3 axis = vec3(0.57735);
@@ -195,6 +196,8 @@ void vertex() {
 		float light = dot(COLOR.rgb, vec3(0.333)) / max(0.05, dot(hair, vec3(0.333)));
 		vec3 dyed = mix(hair_dye, vec3(0.80, 0.78, 0.76), greying) * clamp(light, 0.5, 1.5);
 		COLOR.rgb = mix(min(COLOR.rgb * tone, vec3(1.0)), min(dyed, vec3(1.0)), locks);
+		// Locks lift at their ends, farthest from the skull. They stay put at the brow.
+		loose = locks * smoothstep(0.07, 0.16, length(VERTEX - skull)) * (1.0 - smoothstep(-0.06, 0.04, VERTEX.z - skull.z));
 		// Skin and fur have one colour, gloves, hats and straps others.
 		kind.z = (1.0 - step(0.02, shine)) * (1.0 - locks) * (1.0 - smoothstep(0.12, hair_kind > 0.5 ? 0.20 : 0.32, distance(rested, skin_dye)));
 	}
@@ -257,6 +260,10 @@ void vertex() {
 		normal = bow_down * normal;
 	}
 	VERTEX = at + (dot(air, air) > 0.0004 && kind.y < 0.5 ? hanging(rest, cloth) : vec3(0.0));
+	if (loose > 0.0) {
+		float beat = TIME * 6.1 + rest.y * 21.0 + rest.x * 13.0 + dye.x * 20.0;
+		VERTEX += vec3(air.x, 0.25 * length(air), air.y) * loose * (0.028 + 0.014 * sin(beat)) * rorelse;
+	}
 	// A long skirt settles on the floor around a bench and on the slope it crosses.
 	VERTEX.y = max(VERTEX.y, dot(slope, at.xz) + 0.008);
 	NORMAL = normalize(normal);
@@ -328,6 +335,9 @@ void fragment() {
 	if (kind.x > 0.5) { dressed = worn(dressed); }
 	else if (fine) { dressed = marked(dressed); }
 	vec3 f = penslat(dressed, rest.xy * 0.62 + rest.z * 0.41, 0.30);
+	// Wind runs through a pelt in waves, lighter where it parts the hair.
+	float pelt = (1.0 - hair_kind) * kind.z * length(air) * rorelse;
+	f *= 1.0 + 0.16 * pelt * sin(TIME * 4.3 + rest.y * 26.0 + rest.x * 17.0 + 4.0 * blot(rest.xy * 12.0 + rest.z * 9.0));
 	// Hems, cuffs and boots gather the dust of the road.
 	f *= mix(0.86, 1.0, smoothstep(0.0, 0.55, rest.y));
 	// Rain darkens cloth from the shoulders down and leaves skin shining.

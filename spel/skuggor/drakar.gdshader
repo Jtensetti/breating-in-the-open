@@ -13,8 +13,8 @@ void vertex() {
 		float fart = clamp(length(vind),0.0,1.0);
 		vec3 upp = vec3(0.,1.,0.);
 		vec3 luft = vec3(vind.x,0.,vind.y);
-		// När vinden vänder sjunker tåget under bommen. Tvärslån
-		// behåller sin sida genom vändningen även i helt stilla luft.
+		// When the wind turns the train sinks below the boom. The crossbar
+		// keeps its side through the turn, in perfectly still air too.
 		vec3 radial = normalize(MODEL_MATRIX[3].xyz*vec3(1.,0.,1.));
 		float riktning = dot(luft,radial) < 0.0 ? -1.0 : 1.0;
 		vec3 lang = normalize(mix(radial,luft*riktning,smoothstep(0.0,0.55,fart)));
@@ -44,6 +44,6 @@ void fragment() {
 }
 
 void light() {
-	// Tunn duk släpper igenom solljuset från båda håll.
+	// Thin cloth lets sunlight through from both sides.
 	DIFFUSE_LIGHT += (0.54+0.45*abs(dot(NORMAL,LIGHT)))*LIGHT_COLOR*ATTENUATION/PI;
 }

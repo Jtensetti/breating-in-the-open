@@ -24,7 +24,7 @@ void fragment() {
     vec3 s=texture(penslar,q*0.31).rgb;
     float brush=s.b*1.55;
     vec3 f=ute(penslat(tint*0.93,q*0.23,0.16),world.xz);
-    // Mörka av kontakten med marken. En matt yta har en sval skuggsida.
+    // Darken the contact with the ground. A matt surface has a cool shaded side.
     float bas = smoothstep(329.92,330.75,world.y);
     f *= mix(vec3(0.84,0.86,0.89),vec3(1.),bas);
     float rim=1.-abs(dot(NORMAL,VIEW));

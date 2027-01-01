@@ -6,13 +6,13 @@ pub const HZ: f32 = 32000.0;
 
 struct Brus(u32);
 impl Brus { fn n(&mut self) -> f32 { self.0 ^= self.0 << 13; self.0 ^= self.0 >> 17; self.0 ^= self.0 << 5; self.0 as f32 / u32::MAX as f32 * 2.0 - 1.0 } }
-/// Tillståndsfilter: ger låg-, band- och högpass av samma signal.
+/// State filter: gives low, band and high pass of the same signal.
 #[derive(Default)]
 struct Filter { l: f32, b: f32 }
 impl Filter { fn steg(&mut self, x: f32, f: f32, q: f32) -> (f32, f32, f32) { let g = (2.0 * (std::f32::consts::PI * (f / HZ).min(0.16)).sin()).min(1.0); let h = x - self.l - q * self.b; self.b += g * h; self.l += g * self.b; (self.l, self.b, h) } }
 fn env(t: f32, a: f32, d: f32) -> f32 { if t < a { t / a } else { (-(t - a) / d).exp() } }
 
-/// Ett ljud beskrivs av lager: brus genom ett glidande filter, och toner som glider.
+/// A sound is described by layers: noise through a sliding filter, and tones that slide.
 struct Lager { start: f32, a: f32, d: f32, styrka: f32, sort: Sort }
 enum Sort { /** från Hz, till Hz, q */ Brus(f32, f32, f32), /** från Hz, till Hz, tid för glid, övertoner */ Ton(f32, f32, f32, f32), /** Klang: grundton och oharmoniska deltoner */ Klang(f32), Gnister(f32) }
 fn brus(start: f32, a: f32, d: f32, styrka: f32, f0: f32, f1: f32, q: f32) -> Lager { Lager { start, a, d, styrka, sort: Sort::Brus(f0, f1, q) } }
@@ -52,7 +52,7 @@ fn recept(namn: &str) -> Vec<Lager> {
             klang(0.,1.47,0.13,429.), klang(0.,0.82,0.14,689.),
         ],
         "klang" => {
-            // Inharmoniska deltoner, med den ljusa kanten först och långsammare avklingning i godset.
+            // Inharmonic partials, with the bright edge first and a slower decay in the metal.
             let mut v = vec![brus(0.0, 0.001, 0.055, 0.22, 4000., 900., 0.16)];
             for (f,l,a) in [(165.,3.8,0.26),(329.,3.0,0.33),(332.,2.6,0.16),(391.,2.1,0.10),(659.,1.8,0.11),(882.,0.9,0.07),(1398.,0.6,0.05)] {
                 v.push(ton(0.,0.003,l,a,f,f,0.,0.));
@@ -72,7 +72,7 @@ fn recept(namn: &str) -> Vec<Lager> {
         "ring" => vec![ton(0.0, 0.003, 0.5, 1.0, 95.0, 30.0, 0.25, 0.3), brus(0.0, 0.01, 0.6, 0.8, 900.0, 120.0, 0.5)],
         "jag_faller" => vec![ton(0.0, 0.03, 0.8, 0.6, 330.0, 110.0, 0.9, 0.2), ton(0.0, 0.03, 0.9, 0.5, 392.0, 130.0, 0.9, 0.2), brus(0.0, 0.1, 0.7, 0.4, 900.0, 200.0, 0.6)],
         "dog" => vec![brus(0.0, 0.05, 0.45, 0.7, 300.0, 2600.0, 0.6), klang(0.18, 0.7, 0.16, 880.0), klang(0.26, 0.7, 0.13, 1318.0)],
-        // Fjäder och spärr i verktygsbältet.
+        // Spring and catch in the tool belt.
         "fyll" => vec![brus(0.,0.002,0.07,0.4,870.,380.,0.64),klang(0.06,0.078,0.23,936.),klang(0.083,0.057,0.17,1575.)],
         "bruka" => vec![brus(0.,0.001,0.029,0.37,2100.,780.,0.4),klang(0.005,0.046,0.28,755.),klang(0.022,0.035,0.18,1940.)],
         "svep" => vec![brus(0.0, 0.07, 0.06, 0.55, 700.0, 2600.0, 0.35)],
@@ -140,23 +140,23 @@ fn synt(l: &[Lager]) -> Vec<f32> {
 }
 
 // ---- Musik ----
-/// Ett stycke: skala, ackord, puls och vilka stämmor som hörs. Musiken ska andas: långa bågar, mycket luft.
+/// One piece: scale, chords, pulse and which voices are heard. The music should breathe: long arcs, plenty of air.
 struct Stycke { grund: f32, skala: [i32; 7], ackord: &'static [i32], slag: f32, plock: f32, flojt: f32, matta: f32, trumma: u8, bas: f32, fro: u32, takter: usize }
 const DORISK: [i32; 7] = [0, 2, 3, 5, 7, 9, 10]; const LYDISK: [i32; 7] = [0, 2, 4, 6, 7, 9, 11]; const JONISK: [i32; 7] = [0, 2, 4, 5, 7, 9, 11]; const EOLISK: [i32; 7] = [0, 2, 3, 5, 7, 8, 10]; const FRYGISK: [i32; 7] = [0, 1, 3, 5, 7, 8, 10];
 fn stycke(n: i32) -> Stycke {
     let s = |grund, skala, ackord, slag, plock, flojt, matta, trumma, bas, fro| Stycke { grund, skala, ackord, slag, plock, flojt, matta, trumma, bas, fro, takter: 16 };
     match n {
         0 => s(146.8, DORISK, &[0, 0, 3, 0, 6, 3, 4, 0], 0.62, 0.75, 0.35, 0.5, 1, 0.7, 11),     // Askheden: varm, tung
-        1 => s(174.6, JONISK, &[0, 4, 5, 3, 0, 2, 3, 4], 0.54, 0.95, 0.5, 0.55, 0, 0.4, 23),      // Tusensjön: vågor av plock
-        2 => s(164.8, EOLISK, &[0, 5, 2, 6, 0, 3, 5, 4], 0.78, 0.4, 0.75, 0.8, 0, 0.35, 31),      // Rimfjäll: vitt och ensamt
-        3 => s(155.6, LYDISK, &[0, 1, 0, 4, 5, 1, 4, 0], 0.46, 0.85, 0.45, 0.45, 2, 0.6, 43),     // Dånslätten: rastlös
-        4 => s(196.0, JONISK, &[0, 3, 0, 4, 5, 3, 1, 4], 0.6, 0.7, 0.6, 0.55, 0, 0.45, 57),       // Slätten och Lä
+        1 => s(174.6, JONISK, &[0, 4, 5, 3, 0, 2, 3, 4], 0.54, 0.95, 0.5, 0.55, 0, 0.4, 23),      // Merrowen: waves of plucking
+        2 => s(164.8, EOLISK, &[0, 5, 2, 6, 0, 3, 5, 4], 0.78, 0.4, 0.75, 0.8, 0, 0.35, 31),      // Skeld: white and alone
+        3 => s(155.6, LYDISK, &[0, 1, 0, 4, 5, 1, 4, 0], 0.46, 0.85, 0.45, 0.45, 2, 0.6, 43),     // Tavara: restless
+        4 => s(196.0, JONISK, &[0, 3, 0, 4, 5, 3, 1, 4], 0.6, 0.7, 0.6, 0.55, 0, 0.45, 57),       // The Common and Leth
         5 => s(220.0, LYDISK, &[0, 1, 0, 1, 5, 1, 4, 0], 0.8, 0.45, 0.7, 0.85, 0, 0.2, 61),       // Himlen
         6 => s(110.0, FRYGISK, &[0, 0, 1, 0, 0, 5, 1, 0], 0.95, 0.25, 0.4, 1.0, 0, 0.8, 73),      // Underlandet
         7 => s(146.8, EOLISK, &[0, 0, 5, 6, 0, 3, 5, 4], 0.36, 0.7, 0.0, 0.4, 3, 1.0, 83),        // Strid
         8 => s(123.5, FRYGISK, &[0, 1, 0, 5, 0, 1, 6, 4], 0.33, 0.6, 0.35, 0.6, 4, 1.0, 97),      // Kolosser
         9 => s(138.6, DORISK, &[0, 0, 3, 3, 5, 4, 0, 0], 0.7, 0.5, 0.25, 0.6, 1, 0.5, 101),       // Dungeons
-        _ => s(174.6, JONISK, &[0, 4, 5, 3, 0, 4, 3, 0], 0.72, 0.8, 0.8, 0.8, 0, 0.5, 113),       // Menyn och utandningen
+        _ => s(174.6, JONISK, &[0, 4, 5, 3, 0, 4, 3, 0], 0.72, 0.8, 0.8, 0.8, 0, 0.5, 113),       // The menu and the exhalation
     }
 }
 #[cfg(test)] const MUSIK: i32 = 11;
@@ -164,29 +164,29 @@ pub fn musik(nr: i32) -> Vec<[f32; 2]> {
     let s = stycke(nr); let takt = s.slag * 4.0; let langd = (takt * s.takter as f32 * HZ) as usize;
     let mut ut = vec![[0.0f32; 2]; langd]; let mut b = Brus(s.fro * 7919);
     let hz = |steg: i32| { let o = steg.div_euclid(7); s.grund * 2f32.powf((s.skala[steg.rem_euclid(7) as usize] + o * 12) as f32 / 12.0) };
-    // Allt som klingar över slutet fortsätter i början: slingan har ingen skarv.
+    // Everything that rings past the end goes on at the beginning: the loop has no seam.
     let mut lagg = |t0: f32, dur: f32, pan: f32, f: &mut dyn FnMut(f32) -> f32| { let i0 = (t0 * HZ) as usize; for k in 0..(dur * HZ) as usize { let v = f(k as f32 / HZ); let u = &mut ut[(i0 + k) % langd]; u[0] += v * (1.0 - pan).min(1.0); u[1] += v * (1.0 + pan).min(1.0); } };
     for t in 0..s.takter {
         let ack = s.ackord[t % s.ackord.len()]; let t0 = t as f32 * takt;
-        // Mattan: långsamma, svagt ostämda stämmor som andas in och ut
+        // The bed: slow, slightly detuned voices that breathe in and out
         if s.matta > 0.0 { for (j, st) in [0, 2, 4, 7].iter().enumerate() { let f = hz(ack + st) * if j == 3 { 1.0 } else { 0.5 }; let d = takt * 1.6; for (dt, pan) in [(0.997, -0.5), (1.003, 0.5)] { let mut lp = 0.0; lagg(t0, d, pan, &mut |t| { let e = (t / d * std::f32::consts::PI).sin().powi(2); let v = (t * f * dt) .fract() * 2.0 - 1.0; lp += (v - lp) * (0.03 + 0.05 * e); lp * e * 0.11 * s.matta }); } } }
         if s.bas > 0.0 { let f = hz(ack) * 0.25 * if s.grund > 160.0 { 1.0 } else { 2.0 }; let n = if s.trumma >= 3 { 8 } else { 2 }; for k in 0..n { let d = takt / n as f32; lagg(t0 + k as f32 * d, d * 1.1, 0.0, &mut |t| (t * f * TAU).sin() * (1.0 + 0.3 * (t * f * 2.0 * TAU).sin()) * env(t, 0.01, d * 0.5) * 0.2 * s.bas); } }
-        // Plockad sträng (Karplus–Strong)
+        // Plucked string (Karplus–Strong)
         let mon = [0, 4, 7, 9, 11, 9, 7, 4];
         for k in 0..8 { let r = (b.n() + 1.0) * 0.5; if r > s.plock { continue; } let f = hz(ack + mon[(k + t % 3) % 8] - if k == 0 { 7 } else { 0 }); let n = (HZ / f) as usize; let mut buf: Vec<f32> = (0..n).map(|_| b.n()).collect(); for i in 1..n { buf[i] = buf[i] * 0.45 + buf[i - 1] * 0.55; } let mut i = 0; let styrka = 0.17 * if k % 4 == 0 { 1.15 } else { 0.8 + 0.2 * r }; lagg(t0 + k as f32 * takt / 8.0 + r * 0.012, 2.4, (k as f32 / 7.0 - 0.5) * 0.9, &mut |t| { let j = (i + 1) % n; let v = buf[i]; buf[i] = (buf[i] + buf[j]) * 0.4985; i = j; v * styrka * (1.0 - t / 2.4) }); }
-        // Flöjten svarar bara ibland, och aldrig två takter i rad utan andetag
+        // The flute answers only sometimes, and never two bars in a row without a breath
         if s.flojt > 0.0 && t % 4 != 3 && (b.n() + 1.0) * 0.5 < s.flojt { let mut t1 = t0 + if t % 2 == 0 { 0.0 } else { s.slag }; let mut st = ack + 7 + [0, 2, 4][((b.n() + 1.0) * 1.49) as usize % 3]; for k in 0..3 + (t % 2) { let d = s.slag * [1.5, 0.5, 1.0, 1.0][(k + t) % 4]; let f = hz(st); let mut h = Filter::default(); let mut q = Brus(s.fro + t as u32 * 31 + k as u32); lagg(t1, d * 1.15, 0.15, &mut |t| { let e = (t / 0.07).min(1.0) * ((d * 1.15 - t) / 0.12).clamp(0.0, 1.0); let vib = (t * 5.2 * TAU).sin() * 0.05 * (t / 0.3).min(1.0); let v = t * f * TAU + vib * 6.0 * 0.5; (v.sin() + 0.22 * (2.0 * v).sin() + 0.06 * (3.0 * v).sin() + h.steg(q.n(), f * 2.0, 0.3).1 * 0.12) * e * 0.13 }); t1 += d; st += [1, -1, 2, -2, -1][((b.n() + 1.0) * 2.49) as usize % 5]; } }
-        // Trummor: skinn och trä
+        // Drums: skin and wood
         let slagverk: &[(f32, u8)] = match s.trumma { 1 => &[(0.0, 0), (2.5, 1)], 2 => &[(0.0, 0), (1.5, 1), (2.0, 0), (3.0, 1), (3.5, 1)], 3 => &[(0.0, 0), (0.5, 1), (1.0, 1), (1.5, 0), (2.0, 0), (2.5, 1), (3.0, 0), (3.25, 1), (3.5, 1)], 4 => &[(0.0, 2), (0.75, 0), (1.5, 0), (2.0, 2), (2.5, 1), (3.0, 0), (3.5, 0), (3.75, 1)], _ => &[] };
         for &(sl, v) in slagverk { let (f0, f1, d, st) = [(120.0, 52.0, 0.16, 0.42), (330.0, 210.0, 0.05, 0.16), (80.0, 34.0, 0.4, 0.62)][v as usize]; let mut fas = 0.0; let mut h = Filter::default(); let mut q = Brus(sl.to_bits() + 3); lagg(t0 + sl * s.slag, d * 4.0, if v == 1 { 0.3 } else { 0.0 }, &mut |t| { fas += (f1 + (f0 - f1) * (-t / 0.03).exp()) / HZ; ((fas * TAU).sin() + h.steg(q.n(), 900.0, 0.8).1 * 0.35 * (-t / 0.02).exp()) * env(t, 0.002, d) * st }); }
     }
-    // Rumsklang: några ekon som korsar mellan sidorna
+    // Room: a few echoes that cross between the sides
     for (d, g) in [(0.093, 0.26), (0.171, 0.2), (0.297, 0.15), (0.443, 0.1)] { let n = (d * HZ) as usize; let k = ut.clone(); for i in 0..langd { let v = k[(i + langd - n) % langd]; ut[i][0] += v[1] * g; ut[i][1] += v[0] * g; } }
     let m = ut.iter().map(|v| v[0].abs().max(v[1].abs())).fold(0.0f32, f32::max).max(0.01);
     for v in &mut ut { for x in v { *x = *x / m * 0.8; } }
     ut
 }
-/// Vinden: en slinga utan skarv, filtrerad i byar.
+/// The wind: a loop without a seam, filtered in gusts.
 fn vind() -> Vec<f32> {
     let n = (8.0 * HZ) as usize; let o = HZ as usize; let mut b = Brus(5); let (mut f, mut g) = (Filter::default(), Filter::default());
     let v: Vec<f32> = (0..n + o).map(|i| { let t = i as f32 / HZ; let c = 420.0 + 240.0 * (t * TAU / 8.0).sin() + 120.0 * (t * TAU / 8.0 * 3.0).sin(); let x = b.n(); f.steg(x, c, 0.35).1 * 0.5 + g.steg(x, 150.0, 0.6).0 * 0.5 }).collect();
@@ -214,8 +214,8 @@ impl Ljudverk {
     #[func] fn ljud(namn: GString) -> PackedByteArray { pcm(synt(&recept(&namn.to_string())).into_iter()) }
     #[func] fn vind() -> PackedByteArray { pcm(vind().into_iter()) }
     #[func] fn river(kind: i32) -> PackedByteArray { pcm(river::ambience(kind).into_iter()) }
-    /// Stereo, 16 bitar, 32 kHz, sömlös slinga.
-    /// Görs i en egen tråd. Svarar tomt tills stycket är klart.
+    /// Stereo, 16 bits, 32 kHz, seamless loop.
+    /// Done in its own thread. Answers empty until the piece is ready.
     #[func] fn musik(&mut self, nr: i32) -> PackedByteArray {
         let t = self.gors.entry(nr).or_insert_with(|| Some(std::thread::spawn(move || musik(nr))));
         if t.as_ref().is_some_and(|t| t.is_finished()) { t.take().unwrap().join().map_or(PackedByteArray::new(), |v| pcm(v.into_iter().flatten())) } else { PackedByteArray::new() }

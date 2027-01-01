@@ -1,10 +1,10 @@
 extends Node
-## Inställningar och tangenter. Sparas i användarens mapp.
+## Settings and keys. Saved in the user's folder.
 
 signal andrat
 const FIL := "user://installningar.cfg"
 var v := {"volym": 0.8, "musik": 0.6, "kanslighet": 1.0, "vand_y": false, "grafik": 1, "sikt": 1, "helskarm": false, "vsync": true, "textstorlek": 1.0, "mindre_rorelse": false, "rorelseoskarpa": 0.0, "farger": false, "vaxla_spring": false, "vaxla_parera": false, "visa_natlage": false, "visa_rad": false, "sjal": 0, "sjalar": {}, "callings": {}, "ancestries": {}, "namn": "", "adress": "127.0.0.1:7777"}
-var kontroll := false   # senaste inmatningen kom från handkontroll
+var kontroll := false   # the latest input came from a gamepad
 
 const HANDLINGAR := ["fram", "bak", "vanster", "hoger", "hopp", "spring", "walk", "slag", "hamta", "bruka", "parera", "rulla", "anvand", "byt", "surf", "vissla", "ata", "vaska", "karta", "chatt", "meny", "titta_v", "titta_h", "titta_u", "titta_n"]
 # t = tangent, m = musknapp, k = kontrollknapp, a = kontrollaxel [axel, riktning]
@@ -28,7 +28,7 @@ func _ready() -> void:
 			if typeof(x) == typeof(v[k]) or (x is float and v[k] is int):
 				v[k] = x
 		for h in HANDLINGAR:
-			# Behåll även egna knappar från äldre inställningsfiler.
+			# Keep your own buttons from older settings files too.
 			var nyckel: String = h
 			if not c.has_section_key("tangenter", h):
 				nyckel = {"hamta": "in", "bruka": "ut"}.get(h, h)
@@ -52,8 +52,8 @@ func _menu_buttons() -> void:
 	InputMap.action_add_event("ui_accept", handelse(["k", JOY_BUTTON_A]))
 	InputMap.action_add_event("ui_cancel", handelse(["k", JOY_BUTTON_B]))
 
-# Färg är ett lokalt utseende. Samma namn, oavsett versaler, följer samma
-# färg på den här datorn. Ett val före namnet blir förval för nya resenärer.
+# Colour is a local look. The same name, whatever the capitals, follows the same
+# colour on this computer. A choice made before the name becomes the default for new travellers.
 func sjal() -> int:
 	return clampi(int(v.sjalar.get(v.namn.to_lower(), v.sjal)), 0, 3)
 
@@ -144,7 +144,7 @@ func _kartlagg() -> void:
 		InputMap.action_erase_events(h)
 		for b in bindningar[h]:
 			InputMap.action_add_event(h, handelse(b))
-## Gör om en inmatning till en bindning. [] = går inte att binda.
+## Turn an input into a binding. [] = cannot be bound.
 func tolka(e: InputEvent) -> Array:
 	if e is InputEventKey and e.pressed and not e.echo:
 		return ["t", e.physical_keycode if e.physical_keycode != 0 else e.keycode]
@@ -155,7 +155,7 @@ func tolka(e: InputEvent) -> Array:
 	if e is InputEventJoypadMotion and absf(e.axis_value) > 0.6:
 		return ["a", e.axis, int(signf(e.axis_value))]
 	return []
-## Binder om. Används knappen redan byter de två handlingarna plats. Svarar med den andras namn, eller "".
+## Rebinds. If the key is already used the two actions change places. Answers with the other's name, or "".
 func bind_om(h: String, b: Array) -> String:
 	var plats := 0 if b[0] in ["t", "m"] else 1
 	var annan := ""

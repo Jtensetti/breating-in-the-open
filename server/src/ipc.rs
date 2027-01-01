@@ -1,4 +1,4 @@
-//! Hur processerna talar med varandra: längdprefixade meddelanden över TCP.
+//! How the processes talk to each other: length-prefixed messages over TCP.
 use crate::sim::{Effekt, Spoke, Varelse};
 use karna::Vec3;
 use karna::data::Sak;
@@ -9,7 +9,7 @@ use std::io::{Read, Write};
 use std::net::TcpStream;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-/// Världen delas i rutor om 64 meter. En ruta ägs alltid av exakt en process.
+/// The world is divided into tiles of 64 metres. A tile is always owned by exactly one process.
 pub const CELL: f32 = 64.0;
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
 pub struct Cell { pub rum: u32, pub under: bool, pub x: i16, pub z: i16 }
@@ -27,11 +27,11 @@ pub struct Bygge { pub id: u64, pub sort: karna::data::Sort, pub pos: Vec3, pub 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct Bas { pub klan: u32, pub namn: String, pub folk: u8, pub pos: karna::Vec2, pub byggen: Vec<Bygge>, pub skydd: karna::samhalle::Basskydd }
 
-/// Var spelaren står när hen ber hjärtat om något. Noden vet, klienten får inte påstå.
+/// Where the player stands when asking the heart for something. The node knows, the client may not claim it.
 #[derive(Clone, Copy, Debug, Default, Serialize, Deserialize)]
 pub struct Plats { pub rum: u32, pub pos: Vec3, pub smedja: bool, pub lager: bool, pub strid: bool }
 
-/// Allt som ändrar vad någon äger eller är. Varje sådan sak har ett eget nummer och räknas en gång.
+/// Everything that changes what someone owns or is. Each such thing has its own number and counts once.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum Op {
     Unbolt { cycle: u32, slot: u8 },
@@ -82,20 +82,20 @@ pub enum FranHjarta {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub enum Mesh {
     Hej(u32),
-    /// Hela varelsen byter ägare. Efter detta finns den bara hos mottagaren.
+    /// The whole creature changes owner. After this it exists only at the receiver.
     Overlamna(Box<Varelse>),
     Spoken(Vec<Spoke>),
     Effekter(Vec<Effekt>),
     Falt(Vec<crate::sim::Faltdelta>),
     Fallda(Vec<(u32, f32)>),
-    /// Hjärtat trodde att spelaren fanns hos mig, men den har gått vidare till dig.
+    /// The heart thought the player was with me, but they have gone on to you.
     Vidare(u64, Box<FranHjarta>),
     Prat { rum: u32, pos: Vec3, fran: String, text: String },
     /// These owners have a new mount with me. Retire the old ones.
     Mounts(Vec<(u64, karna::data::Sort)>),
 }
 
-/// Skicka-sidan har en egen tråd, så att en långsam mottagare aldrig stannar simuleringen.
+/// The sending side has its own thread, so that a slow receiver never stops the simulation.
 #[derive(Clone)]
 pub struct Ror { tx: Sender<Vec<u8>>, dod: std::sync::Arc<std::sync::atomic::AtomicBool> }
 impl Ror {
@@ -107,11 +107,11 @@ impl Ror {
     }
     pub fn dod(&self) -> bool { self.dod.load(std::sync::atomic::Ordering::Relaxed) }
 }
-/// Starta läs- och skrivtråd. `f` gör om varje meddelande till händelser i en gemensam kö. `None` = bröts.
+/// Start a read and a write thread. `f` turns each message into events in a shared queue. `None` = broken off.
 pub fn koppla<T: DeserializeOwned, H: Send + 'static>(s: TcpStream, ko: Sender<H>, f: impl Fn(Option<T>) -> H + Send + 'static) -> Ror {
     koppla_anmald(s, ko, |_| None, f)
 }
-/// Som `koppla`, men `anmal` läggs i kön innan läsningen börjar. Då är förbindelsen alltid känd när dess första meddelande kommer.
+/// Like `koppla`, but `anmal` is put in the queue before reading starts. The connection is then always known when its first message arrives.
 pub fn koppla_anmald<T: DeserializeOwned, H: Send + 'static>(s: TcpStream, ko: Sender<H>, anmal: impl FnOnce(&Ror) -> Option<H>, f: impl Fn(Option<T>) -> H + Send + 'static) -> Ror {
     let _ = s.set_nodelay(true);
     let (tx, rx): (Sender<Vec<u8>>, Receiver<Vec<u8>>) = channel();
@@ -150,7 +150,7 @@ pub fn koppla_anmald<T: DeserializeOwned, H: Send + 'static>(s: TcpStream, ko: S
 #[cfg(test)]
 mod prov {
     use super::*;
-    /// Ett meddelande som redan ligger och väntar får aldrig komma före anmälan
+    /// A message that is already waiting must never come before the notice
     #[test]
     fn anmalan_kommer_alltid_forst() {
         let l = std::net::TcpListener::bind("127.0.0.1:0").unwrap();

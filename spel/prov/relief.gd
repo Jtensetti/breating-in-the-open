@@ -74,8 +74,8 @@ func _ready() -> void:
 	var original: Shader = game.varld.mark_mat.shader
 	check(game.varld.rain_cover() == null, "Offline survey sampled live weather")
 	check(game.varld.mark_mat.get_shader_parameter("rain_frame") == Vector3.ZERO, "Rain mask is not idle")
-	check(game.varld.ground_film() == Vector3.ZERO, "Weather persisted into the offline survey")
-	check(game.varld.mark_mat.get_shader_parameter("surface_film") == Vector3.ZERO, "Missing ground film")
+	check(game.varld.ground_film(false) == Vector4.ZERO and game.varld.ground_film(true) == Vector4.ZERO, "Weather persisted into the offline survey")
+	check(game.varld.mark_mat.get_shader_parameter("film_axes") == Vector4.ZERO, "Missing ground film")
 	var frame: Vector4 = game.varld.mark_mat.get_shader_parameter("pour_frame")
 	var button := game.menyer.find_child("TerrainSurvey",true,false) as Button
 	check(button != null, "Title button missing")

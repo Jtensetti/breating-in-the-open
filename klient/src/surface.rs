@@ -136,7 +136,7 @@ pub fn tread(o: &Omgivning, at: Vec3) -> (&'static str, Disturbance) {
     } else {
         bed
     };
-    gait::step(m, field, o.rain(at.with_y(floor)))
+    gait::step(m, field, o.standing(at.with_y(floor), m))
 }
 
 // Match the b–c diagonal used for both terrain triangles and collision.

@@ -5,7 +5,7 @@ uniform vec3 farg : source_color = vec3(1.0, 0.33, 0.18);
 varying vec4 c; varying vec2 place;
 void vertex() { c = COLOR; place = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xz; }
 void fragment() {
-	if (c.b > 0.5) { // bränd, blöt eller brinnande mark
+	if (c.b > 0.5) { // burnt, wet or burning ground
 		vec2 p = abs(c.rg - 0.5) * 2.0; float a = 1.0 - smoothstep(0.55, 1.0, max(p.x, p.y));
 		float edge = falt_edge(c.rg, c.b);
 		float n = falt_grain(place * 3.1) * 0.65 + falt_grain(place * 9.0) * 0.35;

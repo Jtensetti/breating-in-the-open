@@ -1,5 +1,5 @@
 extends Control
-## Alla menyer. Byggs av behållare så att de håller i alla skärmstorlekar och går att styra utan mus.
+## All menus. Built from containers so that they hold on every screen size and can be used without a mouse.
 
 const Bilder := preload("res://skript/bilder.gd")
 var spel: Node3D
@@ -7,11 +7,11 @@ var speaker := Vector3.INF
 var start_origin: int = 0  # Session choice for a new traveller. The server owns saved positions.
 var _calling_target := -1
 var _calling_bearing: Array = []
-var skarm := ""        # vilken meny som är öppen
+var skarm := ""        # which menu is open
 var flik := "vaska"
 var rot: Control
 var innehall: VBoxContainer
-var vantar_pa := []    # [handling, plats] när en ny tangent väljs
+var vantar_pa := []    # [action, slot] while a new key is being chosen
 var knapp_vantar: Button
 var bud := []
 var bud_laddade := false
@@ -28,7 +28,7 @@ var chattrad: LineEdit
 var kanal := "Nara"
 var viskar := ""
 var besked: Label
-var fraga := []        # inbjudningar: [nyckel, namn, tid]
+var fraga := []        # invitations: [key, name, time]
 var fragruta: PanelContainer
 var senaste_storlek := 0.0
 var senaste_mer := ""
@@ -81,8 +81,8 @@ func stang_allt() -> void:
 	speaker = Vector3.INF
 	skarm = ""; vantar_pa = []
 	if rot: rot.queue_free(); rot = null
-# En annons är märkt med ägarskap för just den inloggade resenären.
-# Chattfält och inbjudningar ligger också utanför den vanliga menypanelen.
+# A listing is marked as owned for the very traveller who is logged in.
+# The chat field and invitations also lie outside the ordinary menu panel.
 func rensa_session() -> void:
 	_calling_target = -1
 	_calling_bearing = []
@@ -175,7 +175,7 @@ func _fokus(n: Node) -> void:
 			return
 
 # ---- Huvudmeny ----
-# En kluven klockport, blad och lod. Linjerna skalar med textkolumnen.
+# A split bell gate, leaves and a plumb. The lines scale with the text column.
 class Sigill extends Control:
 	func _draw() -> void:
 		var guld := Color("eabd76")
@@ -199,7 +199,7 @@ func _startpanel(id: String) -> VBoxContainer:
 	var v := _panel(id, 410.0 + 130.0 * maxf(0.0, Val.v.textstorlek - 1.0), "", 0, true)
 	v.get_parent().add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	v.add_theme_constant_override("separation", 12)
-	# Den högra delen av bilden visar den verkliga ön.
+	# The right side of the picture shows the real island.
 	var skugga := TextureRect.new()
 	var ton := GradientTexture1D.new()
 	ton.gradient = Gradient.new()
@@ -353,7 +353,7 @@ func visa_huvud() -> void:
 		b.flat = true
 		b.add_theme_font_size_override("font_size", _storlek(14))
 		r.add_child(b)
-	# Ett A-tryck från den förra skärmen får inte starta en server.
+	# A press on A from the previous screen must not start a server.
 	namn.grab_focus()
 	namn.select_all()
 
@@ -611,13 +611,30 @@ func _utseende_klart() -> void:
 	Val.spara()
 	visa_huvud()
 
-func visa_laddar() -> void:
-	var v := _panel("laddar", 420)
+func _sky() -> TextureRect:
 	var vy := Bilder.bild(preload("res://bilder/himmel.webp"), 0)
-	rot.add_child(vy)
-	rot.move_child(vy, 0)
 	vy.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	vy.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	return vy
+
+## Keep the sky up until there is ground to stand on. It never takes a click,
+## and a slow computer gets to see the world after five seconds anyway.
+func curtain() -> void:
+	var vy := _sky()
+	vy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(vy)
+	var until := Time.get_ticks_msec() + 5000
+	while spel.inne and spel.varld.hall() < 0 and Time.get_ticks_msec() < until:
+		var net: Dictionary = spel.varld.natlage()
+		if net.terrain_tiles > 0 and (net.missing_at < 0.0 or net.missing_at > 250.0): break
+		await get_tree().process_frame
+	create_tween().tween_property(vy, "modulate:a", 0.0, 0.0 if Val.v.mindre_rorelse else 0.35).finished.connect(vy.queue_free)
+
+func visa_laddar() -> void:
+	var v := _panel("laddar", 420)
+	var vy := _sky()
+	rot.add_child(vy)
+	rot.move_child(vy, 0)
 	v.add_child(_text(Text.t("startar"), 26, LJUS, true))
 	v.add_child(_text(Text.t("loggar_in"), 15, Color(LJUS, 0.7)))
 	v.add_child(_knapp(Text.t("avbryt"), func(): spel.lamna_varlden()))
@@ -673,7 +690,7 @@ func visa_bok(sida: int) -> void:
 	v.add_child(_hrad([bak, _text("%d / 4" % (boksida + 1), 16, TURKOS), fram, _knapp(Text.t("tillbaka"), visa_paus)]))
 	fram.grab_focus()
 
-# ---- Inställningar ----
+# ---- Settings ----
 func visa_installningar() -> void:
 	var v := _panel("installningar", 620, Text.t("installningar"))
 	var l := _rulle(420); v.add_child(l.get_meta("rulle"))
@@ -738,7 +755,7 @@ func _input(e: InputEvent) -> void:
 	visa_kontroller()
 	if annan != "": besked.text = Text.t("krock", [Text.t("a_" + annan)])
 
-# ---- Under spelet ----
+# ---- During play ----
 func _unhandled_input(e: InputEvent) -> void:
 	if not spel.inne: 
 		if e.is_action_pressed("ui_cancel") and skarm != "huvud" and skarm != "laddar": _bakat()
@@ -1091,6 +1108,11 @@ var _keeper := {}
 func ask_counter(who: Dictionary, line: String) -> void:
 	_keeper = {"who": who, "line": line, "rows": []}
 	spel.kmd({"Counter": {"seed": who.bench[0], "floor": who.bench[1]}})
+## They know the traveller. Say that in place of the small talk.
+func remembered(who: int, line: String) -> void:
+	if _keeper.is_empty() or _keeper.who.id != who: return
+	_keeper.line = line
+	if skarm == "counter": (rot.find_child("Word", true, false) as Label).text = line
 func counter(h: Dictionary) -> void:
 	if _keeper.is_empty() or _keeper.who.bench != [h.seed, h.floor]: return
 	_keeper.rows = h.rows
@@ -1098,7 +1120,9 @@ func counter(h: Dictionary) -> void:
 	elif skarm == "": _show_counter()
 func _show_counter() -> void:
 	var v := _panel("counter", maxf(640, _storlek(560)), _keeper.who.name)
-	v.add_child(_text(_keeper.line, 19, LJUS, true))
+	var word := _text(_keeper.line, 19, LJUS, true)
+	word.name = "Word"
+	v.add_child(word)
 	var purse := _text("", 15, TURKOS)
 	purse.name = "Purse"
 	v.add_child(purse)
@@ -1599,8 +1623,8 @@ func _flik_handel() -> void:
 	innehall.add_child(budlista.get_meta("rulle"))
 	_visa_bud()
 
-# Saldo och annonser kan komma i olika bildrutor. Bevara pris och antal
-# under tiden, även när en annan spelare köper en vara.
+# Balance and listings can arrive in different frames. Keep price and number
+# meanwhile, also when another player buys an item.
 func _uppdatera_varor() -> void:
 	saldo.text = "%s: %d" % [Text.t("bris"), antal(0)]
 	var valt := varuval.get_selected_id()
@@ -1664,7 +1688,7 @@ func byte(b) -> void:
 		if int(a.text) > 0: ny.append([o.get_selected_id(), int(a.text)])
 		spel.kmd({"BytLagg": ny}))]))
 	v.add_child(_hrad([_knapp(Text.t("godkann"), func(): spel.kmd("BytKlar")), _knapp(Text.t("avbryt"), func(): spel.kmd("BytAvbryt"); stang_allt())])); _fokus(v)
-## Frågor från andra visas i ett hörn och stör inte striden.
+## Questions from others show in a corner and do not disturb a fight.
 func inbjudan(n: String, namn: String) -> void:
 	fraga = fraga.filter(func(f): return f[0] != n); fraga.append([n, namn, 30.0]); _visa_fraga()
 func _visa_fraga() -> void:

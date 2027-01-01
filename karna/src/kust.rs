@@ -1,10 +1,10 @@
-//! Provvärld för T-02 och W-11. En fråga läser bara frö och adress.
-//! Inga kartblad, besökta områden eller slumptillstånd behålls.
+//! Test world for T-02 and W-11. A query reads only seed and address.
+//! No map sheets, visited areas or random states are kept.
 //!
-//! Höjden i The Reach är botten eller mark, relativt havets nollplan.
-//! Övriga lager ger referenshöjder för framtida öar och hålrum, inte en
-//! garanti att det finns en ö eller grotta vid varje punkt. Den befintliga
-//! spelvärldens handlagda platser ingår inte i den här generatorn.
+//! The height in The Reach is bed or ground, relative to the datum of the sea.
+//! The other layers give reference heights for future islands and hollows, not a
+//! guarantee that an island or cave exists at each point. The hand-placed sites of
+//! the existing world are not part of this generator.
 use crate::adress::{Adress, Axel, Hojdlager, Kant, OMRADE_MM};
 
 pub const VERSION: u32 = 1;
@@ -17,13 +17,13 @@ pub struct Kust {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Prov {
     pub hojd_mm: i32,
-    /// Onormaliserad normal. Y är 1 000, längden av differensens bas i mm.
+    /// Unnormalised normal. Y is 1,000, the length of the base of the difference in mm.
     pub normal: [i32; 3],
     pub hav: bool,
 }
 
-// SplitMix64:s slutblandning. Alla bitar i ett rutnummer ska påverka,
-// även för rutor mindre än ett område vid i64::MIN och i64::MAX.
+// The final mix of SplitMix64. Every bit of a tile number must matter,
+// even for tiles smaller than an area at i64::MIN and i64::MAX.
 fn blanda(mut x: u64) -> u64 {
     x = (x ^ (x >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
     x = (x ^ (x >> 27)).wrapping_mul(0x94d049bb133111eb);
@@ -39,8 +39,8 @@ fn mm(a: Axel) -> i128 {
     i128::from(a.omrade()) * i128::from(OMRADE_MM) + i128::from(a.mm())
 }
 
-// Fast punkt med 24 bråkbitar. Även det grövsta nätet har upplösning
-// under 1 mm. Runda först vid interpolation, undvik ett flyttalsorigo.
+// Fixed point with 24 fraction bits. Even the coarsest net resolves
+// below 1 mm. Round only when interpolating and avoid a float origin.
 const ETT: i64 = 1 << 24;
 
 fn mellan(a: i64, b: i64, t: i64) -> i64 {
@@ -50,7 +50,7 @@ fn mellan(a: i64, b: i64, t: i64) -> i64 {
 fn relief(fro: u64, x: i128, z: i128, sida: i128, amplitud: i64) -> i32 {
     let del = |u: i128| {
         let t = (u.rem_euclid(sida) * i128::from(ETT) / sida) as i64;
-        // Kubisk utjämning med vågrät tangent i vardera änden.
+        // Cubic smoothing with a level tangent at each end.
         let w = (((t * t) >> 24) * (3 * ETT - 2 * t)) >> 24;
         (u.div_euclid(sida), w)
     };
@@ -62,8 +62,8 @@ fn relief(fro: u64, x: i128, z: i128, sida: i128, amplitud: i64) -> i32 {
 }
 
 impl Kust {
-    /// Spara både frö och version. En okänd kust får aldrig byta läge
-    /// genom att en ny algoritm tyst väljs vid inläsning.
+    /// Save both seed and version. An unknown coast must never move
+    /// because a new algorithm is chosen silently on loading.
     pub fn ny(fro: u64, version: u32) -> Option<Self> {
         match version {
             1 => Some(Self {
@@ -77,8 +77,8 @@ impl Kust {
         blanda(self.fro ^ u64::from(p.rum.map_or(0, |r| r.get())))
     }
 
-    // Beräkna också på andra sidan en adressgräns. Mellanvärdena
-    // är högst 85 bitar. Ingen återgång till kartans motsatta kant.
+    // Compute on the far side of an address boundary too. The intermediate values
+    // are 85 bits at most. No wrap to the opposite edge of the map.
     fn y(fro: u64, x: i128, z: i128, lager: Hojdlager) -> i32 {
         let land = relief(fro, x, z, 6_144_000, 126_000);
         let vik = relief(fro ^ 1, x + 354_000, z - 967_000, 1_536_000, 57_000);
@@ -107,9 +107,9 @@ impl Kust {
         }
     }
 
-    /// Samma passage från båda sidor, i alla lager. Sök en flack korsning
-    /// 32 m på ömse sidor om kanten. Föredra land, annars en möjlig sjöled.
-    /// En reserverad punkt, ännu ingen garanti om en farbar led inom området.
+    /// The same passage from both sides, in every layer. Look for a level crossing
+    /// 32 m on either side of the edge. Prefer land, otherwise a possible sea lane.
+    /// A reserved point, not yet a promise of a passable way inside the area.
     pub fn passage(self, kant: Kant<OMRADE_MM>) -> Adress {
         let (a, b) = kant.par();
         let punkt = b.ursprung(0);
@@ -117,8 +117,8 @@ impl Kust {
         let ost = a.x() != b.x();
         let (dx, dz) = if ost { (32_000, 0) } else { (0, 32_000) };
         let val = nyckel(fro ^ if ost { 31 } else { 41 }, mm(punkt.x), mm(punkt.z));
-        // Fyra åtskilda band, inga hörn. Även yttersta området har alltid
-        // alla fyra punkter. Lika kostnad avgörs från norr eller väster.
+        // Four separate bands, no corners. Even the outermost area always has
+        // all four points. Equal cost is settled from the north or west.
         let mut bast = (i32::MAX, punkt);
         for i in 0..4 {
             let lucka = ((val >> (16 * i)) & 0xffff) as u32;
@@ -193,7 +193,7 @@ mod tests {
     #[test]
     fn samma_kust_over_alla_sommar() {
         let k = Kust::ny(42, VERSION).unwrap();
-        // Referensprovet behöver en halv meter även efter sista hörnet.
+        // The reference sample needs half a metre after the last corner too.
         for x in [
             i64::MIN + 1,
             -1_000_000_000,

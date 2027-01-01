@@ -3,7 +3,7 @@
 use super::*;
 
 fn wet_at(o: &Omgivning, q: Vec3, bed: Mark) -> bool {
-    bed.wet_film(None, o.rain(q.with_y(o.mark(q))))
+    bed.wet_film(None, o.standing(q.with_y(o.mark(q)), bed))
 }
 
 /// The floor, rather than a release gesture, completes the circuit. At a
@@ -96,7 +96,6 @@ impl Sim {
     pub(super) fn rain_suppresses(&self, room: u32, at: Vec3) -> bool {
         room == 0
             && !ar_under(at.y)
-            && kropp::ground::rain(at, self.tid) >= 0.55
             && self.med(room, at, |o| wet_at(o, at, o.marktyp(at)))
     }
 

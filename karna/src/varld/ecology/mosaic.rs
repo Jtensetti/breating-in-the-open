@@ -57,8 +57,14 @@ impl Patch {
             // The sawn fruit rows still trap bird-sown bramble.
             return self.fills(0.18).then_some(Bramble);
         }
+        if super::tillage::strip(q, varld::vag_avst(q), m).is_some() {
+            return None;
+        }
         let stand = super::stand(q, y, m)?;
         match stand {
+            Stand::Jungle if self.fills(0.12) => {
+                Some(if self.mix > 0.3 { Bracken } else { Willowherb })
+            }
             Stand::Bog => {
                 self.fills(0.16)
                     .then_some(if self.mix > 0.42 { CottonGrass } else { Sedge })
