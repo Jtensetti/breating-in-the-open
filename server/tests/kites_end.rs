@@ -175,7 +175,10 @@ fn tva_spelare_ser_samma_sten_och_samma_slag() {
     std::thread::sleep(Duration::from_millis(780));
     for _ in 0..8 { v.steg(Vec2::ZERO, knapp::BYT); }
     v.tills(3., |p| p[0].jag.kit.valt == 1 && p[1].andra.values().any(|g| g.ser.id == id && g.r.verktyg() == 1 && g.r.sparr().is_none()));
-    v.steg(Vec2::ZERO, knapp::BRUKA);
+    // The bell hangs well overhead on its brow. Aim up at the clapper.
+    let p = v.par[0].forutsag().kropp.pos;
+    let aim = karna::back::AXEL - karna::Vec3::Y * (karna::back::ARM + 1.14) - p;
+    v.steg_par([Indata { knappar: knapp::BRUKA, yaw: std::f32::consts::PI, pitch: aim.y.atan2(-aim.z), ..Default::default() }, Indata::default()]);
     v.tills(3., |p| p.iter().all(|s| s.back.unwrap().slag > fore));
     let slag = v.par[0].back.unwrap();
     assert_eq!(slag.tid_slag, v.par[1].back.unwrap().tid_slag);

@@ -506,12 +506,16 @@ fn ring_bell(clients: &mut [Session]) {
     // Stand upwind of the clapper. The nozzle is slightly to the right of the player.
     let south = karna::varld::vind(AXEL, clients[0].tid() + 2.).y >= 0.;
     let sign = if south { 1. } else { -1. };
-    walk(clients, vec3(AXEL.x + sign * 0.328, 330., AXEL.z - sign * 4.7));
+    let (x, z) = (AXEL.x + sign * 0.328, AXEL.z - sign * 4.7);
+    let stand = vec3(x, karna::back::floor(x, z), z);
+    walk(clients, stand);
+    // The bell hangs well overhead on its brow. Aim up at the clapper.
+    let aim = AXEL - Vec3::Y * karna::back::ARM - stand - Vec3::Y * 1.14;
     tick(
         clients,
         Indata {
             knappar: knapp::BRUKA,
-            pitch: 0.08,
+            pitch: aim.y.atan2(aim.z.abs()),
             yaw: if south { 0. } else { std::f32::consts::PI },
             ..Default::default()
         },

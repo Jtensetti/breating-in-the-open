@@ -157,6 +157,7 @@ func bilder() -> void:
 	if val.has("quality"): Val.v.grafik = int(val.quality)
 	if val.has("calm"): Val.v.mindre_rorelse = val.calm == "1"
 	spel.hold_detail = not val.has("scale")
+	spel.detail.step = int(val.get("step", 0))
 	spel.review_rain = float(val.get("rain", "0"))
 	spel._val()
 	var rum := -2
@@ -320,6 +321,7 @@ func _portraits(count: int) -> void:
 			if not is_instance_valid(next): break
 			var back := float(val.get("back", "2.0"))
 			var face := next.position + Vector3(0, next.model.height * next.build.y * (0.78 if back < 2.5 else 0.5), 0)
+			spel.kam.fov = float(val.get("fov", "38"))   # the view of a conversation
 			spel.fast_kamera = [face + next.basis.z.normalized().rotated(Vector3.UP, 0.35 if back < 2.5 else 0.9) * back + Vector3(0, 0.1, 0), face]
 			await get_tree().process_frame
 		if is_instance_valid(next):
@@ -1740,3 +1742,7 @@ func _detail_steps() -> void:
 	krav("detail does not hurry back after setbacks", d.step == d.STEPS.size() - 1)
 	run.call(12.0, 1200.0)
 	krav("a cool computer gets full detail again", d.step == 0)
+	for i in 2700: d.feed(1.0 / 30.0 if i % 3 == 0 else 1.0 / 60.0)
+	krav("a 60 Hz screen that misses every third beat keeps full detail", d.step == 0)
+	for i in 2700: d.feed(0.045 if i % 9 == 0 else 0.016)
+	krav("uneven frames cost the far shapes but never the shadows", d.step == d.EVEN)

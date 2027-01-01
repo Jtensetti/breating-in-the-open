@@ -2,7 +2,7 @@
 use crate::ipc::Beroring;
 use crate::sim::{Puff, Sim, Sp, Varelse, faltlager};
 use crate::strand::Backplats;
-use karna::back::{AXEL, Grepp, LINA, Strand};
+use karna::back::{ARM, AXEL, Grepp, LINA, Strand};
 use karna::data::Sort;
 use karna::kemi::{El, Falt, Mark};
 use karna::kropp::{Lage, knapp};
@@ -172,7 +172,7 @@ fn en_luftpuff_i_simuleringen_ger_en_stot() {
     let mut s = Sim::ny(1);
     let mut b = Backplats::ny(Strand::default(), 0.);
     s.puffar.push(Puff {
-        nr: 1, rum: 0, pos: AXEL - Vec3::Y * 1.5 - Vec3::Z * 6., vel: Vec3::Z * 15., kvar: 1.,
+        nr: 1, rum: 0, pos: AXEL - Vec3::Y * ARM - Vec3::Z * 6., vel: Vec3::Z * 15., kvar: 1.,
         el: Some(El::Luft), av: 7, part: None, sort: Sort::Spelare, skada: 0., kraft: 1., lakning: 1., fien: false,
     });
     let mut n = 0;

@@ -119,7 +119,7 @@ impl Omgivning<'_> {
     pub fn vatten(&self, p: Vec3) -> f32 {
         match self.rum {
             Rum::Instans(i) => i.vatten(p.x, p.z),
-            Rum::Varld if crate::back::i_backen(p) => 330.12,
+            Rum::Varld if let Some(level) = crate::back::water(p) => level,
             Rum::Varld if ar_under(p.y) => deep_water(p).map_or(-1e6, |level| {
                 if distant(p) { ground::lifted(level, ground::high_water(p, self.tid)) } else { level }
             }),
@@ -147,7 +147,7 @@ impl Omgivning<'_> {
         match self.rum {
             Rum::Varld if p.y > 120. && distant(p) && let Some(m) = expanse::sky::footing(p) => m,
             Rum::Varld if let Some((i,q))=skargard::fot(p) => {
-                if i==0 && crate::back::i_backen(vec3(p.x,OAR[i].2,p.z)) {Mark::Vatten}
+                if i==0 && crate::back::water(vec3(p.x,OAR[i].2,p.z)).is_some() {Mark::Vatten}
                 else if island_spring(i).is_some_and(|s| s.crossing(q) && p.y >= OAR[i].2+s.deck()-0.05) { Mark::Tra }
                 else {o_marktyp(i,q)}
             }
@@ -246,7 +246,7 @@ impl Omgivning<'_> {
                         // A sight line samples the profile at the intersection.
                         let h = klippdjup(rr, i);
                         let radie = cliff_radius(i,q, (y - p.y - hojd) / h);
-                        if q.length_squared() < (radie+r).powi(2) { ut.push(Hinder::cyl(x, z, radie, y - h, y)); }
+                        if q.length_squared() < (radie+r).powi(2) { ut.push(Hinder::cyl(x, z, radie, y - h, y - skargard::dip(i, q))); }
                     });
                 }
                 else if !self.varld.gap_oppet.get() && !ar_under(p.y) && vec2(p.x, p.z).length() < GAP_R + r { ut.push(Hinder::cyl(0.0, 0.0, GAP_R, 8.0, 12.9)); }

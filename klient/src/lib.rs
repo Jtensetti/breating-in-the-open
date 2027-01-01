@@ -388,6 +388,14 @@ impl Varldsvy {
     #[func] fn gard(&self) -> VarArray {
         karna::gard::PLATS.iter().map(|&(art,x,z,a,s)| varray![art,x,z,a,s].to_variant()).collect()
     }
+    /// Kite's End: each paved walk as points on the ground, and its width in slabs.
+    #[func] fn garden_paths(&self) -> VarArray {
+        karna::gard::paths().iter().map(|(row, width)| {
+            let row: PackedVector3Array = row.iter().map(|p| Vector3::new(p.x, karna::back::floor(p.x, p.y), p.y)).collect();
+            varray![&row, *width].to_variant()
+        }).collect()
+    }
+    #[func] fn garden_floor(&self, x: f32, z: f32) -> f32 { karna::back::floor(x, z) }
     #[func] fn stationer(&self) -> VarArray {
         hissar().into_iter().flat_map(|(a,b,_)| [v3(a).to_variant(),v3(b).to_variant()])
             .chain(regional_lifts().iter().chain(outer_lifts()).flat_map(|lift| [v3(lift.top).to_variant(),v3(lift.bottom).to_variant()])).collect()
@@ -1549,25 +1557,15 @@ impl Varldsvy {
 }
 
 
-// The same five walking lines as in gard.gd. Measure at right angles to the curved
-// path so that a row of tufts can grow right up to each road edge.
+// Tufts grow right up to the edge of the walks that gard.gd paves.
 fn bar_stig(q: Vec2) -> bool {
     if (q.y - 7.).abs() < 1.76 || (q.x + 5.).hypot(q.y - 10.) < 2.45
-        || (q.x + 5.).hypot(q.y + 3.) < 3.2 { return true; }
-    for (a, b, bredd) in [
-        (vec2(-8.,30.), vec2(-10.2,8.6), 4.),
-        (vec2(-10.,5.3), vec2(-4.,-5.), 4.),
-        (vec2(-5.,-3.), vec2(7.,-5.), 3.),
-        (vec2(-8.,17.), vec2(8.,5.), 2.),
-        (vec2(-5.,-3.), vec2(0.,-22.), 3.),
-    ] {
-        let v = b - a;
-        let t = ((q - a).dot(v) / v.length_squared()).clamp(0., 1.);
-        let svang = (t * (v.length()/0.62).round() * 0.23).sin() * 0.48;
-        let mitt = a + v * t - v.normalize().perp() * svang;
-        if mitt.distance(q) < bredd*0.405 + 0.08 { return true; }
-    }
-    false
+        || (q.x + 5.).hypot(q.y + 3.) < 2.4 { return true; }
+    let p = q + vec2(OAR[0].0, OAR[0].1);
+    karna::gard::paths().iter().any(|(row, width)| {
+        let reach = *width as f32 * 0.405 + 0.12;
+        row.iter().any(|a| a.distance_squared(p) < reach * reach)
+    })
 }
 
 fn kartblad(n: i32, relief: fn(usize) -> Vec<u8>) -> Option<Gd<Image>> {

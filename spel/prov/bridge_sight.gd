@@ -24,6 +24,8 @@ func check(ok: bool, message: String) -> void:
 func _ready() -> void:
 	var yard := Survey.new()
 	yard.rand.seed = 5729
+	yard.varld = Varldsvy.new()
+	add_child(yard.varld)
 	add_child(yard)
 	yard._strand()
 	var dial := yard.get_node("BrookSight") as MultiMeshInstance3D

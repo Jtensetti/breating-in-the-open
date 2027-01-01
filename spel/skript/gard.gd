@@ -319,6 +319,13 @@ func hus() -> void:
 	for a in [0.425,1.19,4.4,5.75]:
 		_kvarnranka(a,3.17,f(1.16,2.35),IVORY if a>3.0 else accent)
 
+# The gate is drawn in its own metres and stands this much larger on the brow.
+# The axle, the pull line and the obstacles in karna follow the same size.
+const GATE := 1.5
+
+func _floor(x: float, z: float) -> Vector3:
+	return Vector3(x,varld.garden_floor(x,z),z)
+
 # Sweep a hewn cross section along the fork. The same mesh is turned half
 # round for the other side. Obstacles and the axle of the bell stay where they are.
 func _klockbage() -> ArrayMesh:
@@ -374,7 +381,7 @@ func _klockbeslag(p: Vector3, b: Basis, r: float) -> void:
 		bit("sten",q,Vector3.ONE*0.043,Color("ebbf6f"),b,2)
 
 func _faste() -> void:
-	plats(Vector3(115,330,297))
+	plats(_floor(115,297),0.0,GATE)
 	former["klockbage"] = _klockbage()
 	for s in [-1,1]:
 		var fot: Vector3 = X*s*2.0
@@ -421,7 +428,7 @@ func _faste() -> void:
 	brons.vertex_color_use_as_albedo = true
 	brons.vertex_color_is_srgb = true
 	husk.material_override = brons
-	husk.position = ort.origin
+	husk.transform = ort
 	add_child(husk)
 	for v in [Vector2(1.61,1.05),Vector2(1.79,0.98),Vector2(3.15,0.71),Vector2(3.28,0.70)]: ring(Y*v.x,v.y)
 	for i in 12:
@@ -431,7 +438,8 @@ func _faste() -> void:
 	stav(Vector3(1.5,1.17,0),Vector3(1.5,4.39,0),0.039,SHADE)
 	ring(Vector3(1.5,1,0),0.2,BRASS,Basis(X,PI/2))
 	add_child(klapp)
-	klapp.position = ort.origin+Y*2.9
+	klapp.position = ort*(Y*2.9)
+	klapp.scale = Vector3.ONE*GATE
 	for i in 2:
 		var nod := MeshInstance3D.new()
 		klapp.add_child(nod)
@@ -440,9 +448,9 @@ func _faste() -> void:
 		nod.position = -Y*(0.75 if i==0 else 1.5)
 		nod.material_override = _metall(Color("6e3523") if i==0 else BRASS,0.3,0.57)
 	add_child(sken)
-	sken.position = ort.origin+Y*1.42
+	sken.position = ort*(Y*1.42)
 	sken.light_color = Color("ffc167")
-	sken.omni_range = 5.2
+	sken.omni_range = 5.2*GATE
 	sken.light_energy = 0.0
 	for i in 6:
 		var n := MeshInstance3D.new()
@@ -603,18 +611,18 @@ func _vagren(p: Vector3, ut: Vector3) -> void:
 			for j in 4:
 				bit("sten",topp-Y*j*0.034+radie(j*2.4)*0.024,Vector3(0.032,0.045,0.032),Color("bc98dc"))
 
-func _stig(a: Vector3,b: Vector3,bredd: int) -> void:
+func _stig(row: PackedVector3Array, bredd: int) -> void:
 	if not former.has("gatsten"):
 		former["gatsten"] = _gatsten()
 		former["solblad"] = _solblad()
-	var d := (b-a).normalized()
-	var sida := Y.cross(d)
-	var n := roundi(a.distance_to(b)/0.62)
-	var steg := a.distance_to(b)/n
+	var steg := 0.64
 	var halv := bredd*0.405
-	var bas := Basis(sida,Y,d)
-	for i in n:
-		var p := a.lerp(b,float(i)/n)+sida*(0.48*sin(i*0.23))
+	for i in row.size():
+		var p := row[i]
+		# The slabs turn and tilt with the ground between their neighbours.
+		var d := (row[mini(i+1,row.size()-1)]-row[maxi(i-1,0)]).normalized()
+		var sida := Y.cross(d).normalized()
+		var bas := Basis(sida,d.cross(sida),d)
 		if absf(p.z-307.)<1.78: continue
 		# Packed sand shows between the slabs. The bearing ground heights are unchanged.
 		bit("box",p+Y*f(0.006,0.012),Vector3(2.0*halv-0.18,0.042,steg+0.16),Color("bc9874"),bas)
@@ -629,8 +637,8 @@ func _stig(a: Vector3,b: Vector3,bredd: int) -> void:
 			var q := p+sida*mitt+d*(0.071*sin(vag))+Y*f(0.056,0.071)
 			var vrid := bas*Basis(Y,-0.12*cos(vag)+f(-0.038,0.038)+(PI if (i+j)%3==0 else 0.0))
 			var kant := (j==0 or j==antal-1)
-			var c := Color("f5debb").lerp(Color("b98976"),f(0.03,0.58))
-			if kant: c = c.lerp(Color("9e806e"),f(0.05,0.32))
+			var c := Color("f7e3bd").lerp(Color("cda276"),f(0.03,0.58))
+			if kant: c = c.lerp(Color("a98a68"),f(0.05,0.32))
 			bit("gatsten",q,Vector3(hoger-vanster+0.019,1.0,steg+0.023),c,vrid)
 			if kant:
 				var rikt := sida*(-1.0 if j==0 else 1.0)
@@ -643,6 +651,56 @@ func _stig(a: Vector3,b: Vector3,bredd: int) -> void:
 					var lov := Color("df4420").lerp(Color("ffce32"),f(0.,1.0))
 					bit("solblad",hog+radie(k*2.4)*f(0.,0.19)+Y*0.002*k,Vector3.ONE*r,lov,Basis(Y,f(0.0,TAU)))
 			vanster = hoger
+
+# A weathered boulder, broad at the foot and level on top where its collider
+# ends. Moss holds on the faces that look up.
+func _boulder() -> ArrayMesh:
+	var ball := SphereMesh.new()
+	ball.radial_segments = 11
+	ball.rings = 5
+	ball.radius = 1.0
+	ball.height = 2.0
+	var m := SurfaceTool.new()
+	m.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var points := ball.get_faces()
+	for i in points.size():
+		var p := points[i]
+		p *= 1.0+0.10*sin(p.x*5.1+p.z*3.3)+0.07*sin(p.z*7.3-p.y*4.0)
+		points[i] = Vector3(p.x,clampf(p.y*0.8,-0.5,0.60+0.10*p.x-0.07*sin(p.z*4.0+p.x*2.0)),p.z*0.86)
+	for i in range(0,points.size(),3):
+		var n := (points[i+2]-points[i]).cross(points[i+1]-points[i]).normalized()
+		var tone := Color(1.0,0.90,0.68).darkened(0.16*absf(sin(i*1.7)))   # warm stone, or blue shade turns it violet
+		for k in 3:
+			var p := points[i+k]
+			var moss := smoothstep(0.35,0.75,n.y)*smoothstep(0.35,0.62,0.5+0.3*sin(p.x*4.1+1.0)+0.3*sin(p.z*5.3-p.x*2.0))
+			m.set_color(tone.lerp(Color(0.72,0.90,0.34),moss*0.85))
+			m.add_vertex(p)
+	m.generate_normals()
+	m.index()
+	return m.commit()
+
+# What grows in the lee of a boulder: a red or gold sun-leaf shrub and a few
+# spikes of lavender.
+func _bed(nr: int) -> void:
+	var tone := Color("d8402a") if nr%3==0 else (Color("f2a32e") if nr%3==1 else Color("e8662b"))
+	for s in 2:
+		var at := ort.origin+radie(nr*2.1+s*1.9)*(1.25*ort.basis.y.length())
+		at = _floor(at.x,at.z)
+		if at.y<329.99 or absf(at.z-307)<1.9: continue
+		var keep := ort
+		plats(at)
+		for j in 60:
+			var a := j*2.4
+			var h := f(0.08,1.0)
+			var q := radie(a)*sqrt(1.0-h*h*0.8)*0.50+Y*(0.06+h*0.50)
+			bit("solblad",q,Vector3.ONE*f(0.11,0.19),tone.lerp(Color("ffd257"),f(0.0,0.5)*h),Basis(Y,-a)*Basis(Z,f(0.2,1.1)),1,0.03)
+		for j in 7:
+			var foot := radie(j*0.9+nr)*f(0.68,0.95)
+			var tip := foot+Vector3(f(-0.06,0.06),f(0.42,0.66),f(-0.06,0.06))
+			stav(foot,tip,0.011,Color("6d8442"),"stav",1)
+			for k in 5:
+				bit("sten",foot.lerp(tip,0.55+k*0.1),Vector3(0.042-k*0.005,0.046,0.042-k*0.005),Color("8d6fd0").lerp(Color("c9a5ee"),k*0.2),Basis(Y,k),1,0.05)
+		ort = keep
 
 # Flat slabs with worn edges. The top is level so that the footing of the four
 # bearing stones agrees with the server close to the edge too.
@@ -794,11 +852,19 @@ func _strand() -> void:
 			for j in 3: ring(p+Y*(0.58+j*0.035),0.106,Color("ddb679"))
 		stav(Vector3(110.+s*0.95,330.11,305.0),Vector3(110.+s*0.95,330.11,309.0),0.088,SHADE)
 		stav(Vector3(110.+s*1.19,330.76,305.1),Vector3(110.+s*1.19,330.76,308.9),0.063,SHADE)
-	_stig(Vector3(112,330,330),Vector3(109.8,330,308.6),4)
-	_stig(Vector3(110,330,305.3),Vector3(116,330,295),4)
-	_stig(Vector3(115,330,297),Vector3(127,330,295),3)
-	_stig(Vector3(112,330,317),Vector3(128,330,305),2)
-	_stig(Vector3(115,330,297),Vector3(120,330,278),3)
+	for walk: Array in varld.garden_paths():
+		_stig(walk[0],walk[1])
+	# A row of worn slabs holds the brook back above the pool.
+	for i in 11:
+		var x := 116.3+i*0.71
+		if absf(x-118.1)<0.5 or absf(x-120.9)<0.7: continue
+		bit("hall",Vector3(x,329.82,308.72+0.1*sin(i*2.3)),Vector3(0.52,f(0.28,0.42),f(0.30,0.40)),Color("8d7a72").lerp(STONE,f(0.2,0.8)),Basis(Y,f(-0.4,0.4)))
+	# Pale pebbles and a few larger stones make the bed readable through the water.
+	for i in 420:
+		var p := Vector3(120,0,312.2)+radie(f(0,TAU))*Vector3(5.2,0,3.2)*sqrt(f(0,1))
+		if p.z<309.1: continue
+		var r := f(0.06,0.17) if i%9 else f(0.24,0.42)
+		bit("sten",_floor(p.x,p.z)+Y*0.02,Vector3(r,r*0.55,r*0.78),Color("7f8f86").lerp(Color("e9d3ab"),f(0,1)),Basis(Y,f(0,6)))
 	bygg_del("Vad")
 	former["Sight"] = _bridge_sight()
 	bit("Sight",Vector3(110,330.32,307),Vector3.ONE,Color.WHITE,Basis.IDENTITY,2)
@@ -808,7 +874,8 @@ func _strand() -> void:
 		var a := f(0,TAU)
 		var p := Vector3(120,330,300)+radie(a)*sqrt(f(0,1))*31.5
 		if i<95: p = Vector3(f(98,134),330,307+(-1 if i%2==0 else 1)*f(1.93,2.89))
-		if absf(p.z-307)<1.9 or p.distance_to(Vector3(115,330,310))<2.1: continue
+		p = _floor(p.x,p.z)
+		if absf(p.z-307)<1.9 or p.distance_to(Vector3(115,330,310))<2.1 or p.y<329.99: continue
 		for j in 5:
 			var q := p+radie(j*2.4)*f(0.15,0.54)
 			var h := f(0.15,0.38)
@@ -820,8 +887,8 @@ func _strand() -> void:
 				bit("lov",q+Y*h+radie(bladvinkel)*0.055,Vector3(0.076,0.031,0.063),c,Basis(Y,-bladvinkel)*Basis(Z,0.31),1,0.06)
 			bit("sten",q+Y*(h+0.017),Vector3(0.044,0.038,0.044),BRASS,Basis.IDENTITY,1,0.06)
 	for i in 380:
-		var p := Vector3(f(104,123),330.082,f(292,323))
-		if absf(p.z-307)>1.65: bit("lov",p,Vector3(0.068,0.014,0.037),BRASS.lerp(TILE,f(0,1)),Basis(Y,f(0,6)))
+		var p := _floor(f(104,123),f(292,323))+Y*0.082
+		if absf(p.z-307)>1.65 and p.y>330.05: bit("lov",p,Vector3(0.068,0.014,0.037),BRASS.lerp(TILE,f(0,1)),Basis(Y,f(0,6)))
 	bygg_del("Blommor",68,false)
 
 # L-02. The same bowl by the brook and by the lifts. A moulded edge in
@@ -1025,9 +1092,10 @@ func bygg(v: Varldsvy) -> void:
 	_faste()
 	bygg_del("Klocka",400)
 	_strand()
+	former["boulder"] = _boulder()
 	var nr := 0
 	for rad in v.gard():
-		plats(Vector3(rad[1],330,rad[2]),rad[3],rad[4])
+		plats(_floor(rad[1],rad[2]),rad[3],rad[4])
 		match rad[0]:
 			"orchard": trad(nr)
 			"mill": hus()
@@ -1037,6 +1105,9 @@ func bygg(v: Varldsvy) -> void:
 			"sail":
 				stav(O,Y*3.54,0.097,SHADE)
 				last("WindSail",Y*0.74)
+			"boulder":
+				bit("boulder",Y*-0.14,Vector3.ONE,Color("d9c8a4").lerp(Color("b5a58e"),f(0.0,0.8)))
+				_bed(nr)
 		nr += 1
 	bygg_del("Gard",490)
 	_schakt()
@@ -1089,6 +1160,6 @@ func steg(dt: float, inne: bool, p: Vector3, tid: float, vind: Vector2) -> void:
 		return
 	klapp.rotation.x = -data.vinkel
 	if slag >= 0 and data.slag > slag and absf(tid-data.tid_slag) < 1.0:
-		Ljud.spela("klang",klapp.position-Y*1.3,0.32+0.62*data.styrka)
+		Ljud.spela("klang",klapp.position-Y*1.3*GATE,0.32+0.62*data.styrka)
 		if not Val.v.mindre_rorelse: sken.light_energy = data.styrka*1.37
 	slag = data.slag

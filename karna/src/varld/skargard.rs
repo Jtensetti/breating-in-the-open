@@ -362,8 +362,8 @@ pub fn strandradie(i: usize, q: Vec2) -> f32 {
 /// ground. Rise behind them in broken ridges, keeping their feet level.
 fn orchard_ridges(q: Vec2) -> f32 {
     let knoll = |x, z, width| mjuk(width, 0., q.distance(vec2(x, z)));
-    let mut h = knoll(-13., -23., 13.) * 5.2
-        + knoll(-25., -12., 10.) * 3.8
+    // Nothing rises behind the bell. It stands against the open sky.
+    let mut h = knoll(-25., -12., 10.) * 3.8
         + knoll(19., -20., 13.) * 5.7
         + knoll(25., 14., 10.) * 4.1
         + knoll(11., 25., 10.) * 2.8;
@@ -389,7 +389,8 @@ fn orchard_ridges(q: Vec2) -> f32 {
 /// landing. The same profile serves footsteps, sight lines and drawing.
 pub fn o_relief(i: usize, q: Vec2) -> f32 {
     let r = OAR[i].3;
-    if q.length_squared() <= 49. { return 0.; }
+    let shaped = if i == 0 { crate::back::garden(q) } else { 0. };
+    if q.length_squared() <= 49. { return shaped; }
     let a = q / r;
     let d = q.length();
     let rim = strandradie(i, q) - d;
@@ -438,7 +439,7 @@ pub fn o_relief(i: usize, q: Vec2) -> f32 {
     if let Some(s) = springs::island_spring(i) {
         land = s.carve(q, land) * mjuk(7., 8., d) * mjuk(0., 1.35, rim);
     }
-    land
+    land + shaped
 }
 
 pub fn o_normal(i: usize, q: Vec2) -> Vec3 {
@@ -450,6 +451,7 @@ pub fn o_normal(i: usize, q: Vec2) -> Vec3 {
 /// follows the coast below, with sheltered greenery at rest stops.
 pub fn o_marktyp(i: usize, q: Vec2) -> Mark {
     let (x, z, _, r) = OAR[i];
+    if i == 0 && crate::back::pool_bank(q) < 0.45 { return Mark::Grus; }
     if let Some(s) = springs::island_spring(i) {
         if s.wet(q) { return Mark::Vatten; }
         if s.crossing(q) { return Mark::Sten; }
@@ -531,6 +533,12 @@ pub(crate) fn nara(p: Vec3, marginal: f32, mut f: impl FnMut(usize)) {
     }
 }
 
+/// How far below the lawn the solid island starts. The pool on Kite's End is
+/// the one bed dug into it.
+pub(crate) fn dip(i: usize, q: Vec2) -> f32 {
+    if i == 0 && crate::back::pool_bank(q) < 0.5 { 1.2 } else { 0. }
+}
+
 pub(crate) fn fot(p: Vec3) -> Option<(usize, Vec2)> {
     if p.y < 150. {
         return None;
@@ -539,7 +547,7 @@ pub(crate) fn fot(p: Vec3) -> Option<(usize, Vec2)> {
     nara(p, 0., |i| {
         let (x, z, y, r) = OAR[i];
         let q = vec2(p.x - x, p.z - z);
-        if p.y >= y - 0.5
+        if p.y >= y - 0.5 - dip(i, q)
             && q.length_squared() < r * r
             && q.length_squared() < strandradie(i, q).powi(2)
         {
@@ -809,7 +817,8 @@ mod prov {
     pub(super) fn landning(i: usize) -> Vec3 {
         let (x, z, y, r) = OAR[i];
         let (dx, dz) = match i {
-            0 => (0., -11.),
+            // Clear of the bell gate, ten metres tall on its brow.
+            0 => (0., -20.),
             11 => (8., 5.),
             12 | 13 => (0., 7.),
             _ => (0.05 * r, 0.42 * r),

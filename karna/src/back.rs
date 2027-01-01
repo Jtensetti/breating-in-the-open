@@ -1,11 +1,14 @@
 //! Kite's End. Each stone exists once in the world's row. A grip moves
 //! that very stone. None of the actions creates an item in a bag.
-use crate::{DT, Vec2, Vec3, vec2, vec3};
+use crate::{DT, Vec2, Vec3, brus::mjuk, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
-pub const AXEL: Vec3 = Vec3::new(115., 332.9, 297.);
-pub const LINA: Vec3 = Vec3::new(116.5, 331., 297.);
-const ARM: f32 = 1.5;
+pub const AXEL: Vec3 = Vec3::new(115., 335.85, 297.);
+pub const LINA: Vec3 = Vec3::new(117.25, 332.5, 297.);
+/// From the axle to the striking ball. The rod carries most of the mass, so
+/// the clapper swings like the shorter pendulum PULL.
+pub const ARM: f32 = 2.25;
+const PULL: f32 = 1.5;
 const VAGG: f32 = 0.56;
 const STRAND: Vec3 = Vec3::new(115., 330., 310.);
 const H: f32 = 0.09;
@@ -39,7 +42,40 @@ pub struct Back {
 fn bo(i: usize) -> Vec3 {
     STRAND + vec3((i % 3) as f32 * 0.63 - 0.63, H, if i < 3 { 0.5 } else { -0.5 })
 }
-fn fot(p: Vec3) -> Vec3 { vec3(p.x, STRAND.y + H, p.z) }
+fn fot(p: Vec3) -> Vec3 { vec3(p.x, floor(p.x, p.z) + H, p.z) }
+
+/// The bell gate stands on a brow above the lawn, and the brook spills into a
+/// clear pool a hand below it. Heights count from the lawn, in island XZ.
+pub const BROW: f32 = 1.5;
+const POOL: Vec2 = vec2(0., 12.2);
+const POOL_HALF: Vec2 = vec2(5., 3.);
+pub const POOL_LEVEL: f32 = -0.14;
+
+/// Metres from the pool's shoreline. Negative over the water.
+pub fn pool_bank(q: Vec2) -> f32 {
+    let d = q - POOL;
+    let far = d.length();
+    if far < 0.01 { return -POOL_HALF.y; }
+    let a = d.y.atan2(d.x);
+    let edge = far / (d / POOL_HALF).length() * (1. + 0.05 * (3. * a + 0.7).sin() + 0.03 * (5. * a).cos());
+    far - edge
+}
+pub fn garden(q: Vec2) -> f32 {
+    let bank = pool_bank(q);
+    BROW * mjuk(8.2, 2.9, q.distance(vec2(-5., -3.4)))
+        + POOL_LEVEL * mjuk(0.4, 0., bank) - 0.92 * mjuk(0., -1.5, bank)
+}
+/// Ground height on the garden side of the island, in world coordinates.
+pub fn floor(x: f32, z: f32) -> f32 {
+    let (ox, oz, y, _) = crate::varld::OAR[0];
+    y + garden(vec2(x - ox, z - oz))
+}
+/// The surface of the brook or the pool below it.
+pub fn water(p: Vec3) -> Option<f32> {
+    if i_backen(p) { return Some(330.12); }
+    let (x, z, y, _) = crate::varld::OAR[0];
+    ((y - 1.5..y + 2.).contains(&p.y) && pool_bank(vec2(p.x - x, p.z - z)) < 0.).then_some(y + POOL_LEVEL)
+}
 fn pa_on(p: Vec3) -> bool {
     let (x, z, y, r) = crate::varld::OAR[0];
     (p.x - x).hypot(p.z - z) < r - 1. && (p.y - y).abs() < 3.
@@ -146,6 +182,7 @@ impl Back {
         if avst > stopp + 0.02 {
             let fart = if self.bar.is_some() { 1.1 } else { 1.8 };
             self.pibble += d / avst * (avst - stopp).min(fart * DT);
+            self.pibble.y = floor(self.pibble.x, self.pibble.z);
         } else if let Some(i) = self.bar.take() {
             self.stenar[i as usize] = mal;
         } else if let Some(i) = hamta {
@@ -202,7 +239,7 @@ impl Strand {
 // never on the name of the object. Tell metal contact from a braking body.
 fn pendel(fart: &mut f32, v: f32, massa: f32, vind: f32, hinder: impl Fn(Vec3) -> bool) -> (f32, Option<f32>) {
     let g = crate::kropp::G;
-    let moment = -g / ARM * v.sin() + 3.7 * vind * vind.abs() + g * massa * 0.55 / (2. * ARM * ARM);
+    let moment = -g / PULL * v.sin() + 3.7 * vind * vind.abs() + g * massa * 0.55 / (2. * PULL * PULL);
     *fart = (*fart + moment * DT).clamp(-5., 5.) * (-1.25 * DT).exp();
     let ny = v + *fart * DT;
     let kant = ny.clamp(-VAGG, VAGG);
@@ -272,6 +309,38 @@ mod prov {
                 assert!(crate::varld::o_hojd(at(end + 0.001)).is_none());
             }
         }
+    }
+
+    #[test]
+    fn the_gate_stands_on_a_brow_above_a_pool_you_can_wade() {
+        let ground = |x: f32, z: f32| crate::varld::o_yta(x, z).unwrap();
+        assert!((ground(AXEL.x, AXEL.z) - 330. - BROW).abs() < 0.01);
+        assert_eq!(LINA.y - ground(LINA.x, LINA.z), 1.);
+        // The stone path up is a walk, and the brook keeps its level bed.
+        for i in 0..40 {
+            let z = 297. + i as f32 * 0.2;
+            assert!((ground(115., z) - ground(115., z + 0.2)).abs() < 0.2 * 0.45, "{z}");
+        }
+        for i in 0..60 { assert_eq!(ground(90. + i as f32, 308.5), 330.); }
+        let mid = vec3(120., ground(120., 312.), 312.);
+        let depth = water(mid).unwrap() - mid.y;
+        assert!((0.7..1.).contains(&depth), "{depth}");
+        assert_eq!(water(vec3(120., 330., 317.)), None);
+        assert_eq!(water(STRAND), None, "the bell pull swings back to dry grass");
+        assert_eq!(water(mid - Vec3::Y * 300.), None);
+        // Walk in between the boulders and out by the brook, on the bed all the way.
+        use crate::{instans::Rum, kropp::{Indata, Kropp, MANNISKA, Omgivning, steg}, varld::Varld};
+        let world = Varld::ny();
+        let mut k = Kropp { pos: vec3(119.6, 330., 317.), ork: MANNISKA.maxork, ..Default::default() };
+        let mut deepest = 0_f32;
+        for i in 0..30 * 12 {
+            let o = Omgivning { varld: &world, rum: &Rum::Varld, tid: 40. + i as f64 / 30., extra: &[], falt: &|_, _| None, borta: &|_| false };
+            steg(&mut k, &MANNISKA, &Indata { dir: vec2(0., -1.), ..Default::default() }, &o, false, DT);
+            assert!((k.pos.y - floor(k.pos.x, k.pos.z)).abs() < 0.2, "{k:?}");
+            deepest = deepest.min(k.pos.y - 330.);
+            if k.pos.z < 308.7 { break; }
+        }
+        assert!(deepest < -0.9 && k.pos.z < 308.7, "{deepest} {k:?}");
     }
 
     fn kor(s: &mut Strand, n: usize, t: f64) {

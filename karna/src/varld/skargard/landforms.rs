@@ -186,7 +186,9 @@ mod tests {
                 profile[k] = (edge / r * 100.).round() as u8;
                 for n in 1..16 {
                     let h = o_relief(i, a * edge * (n as f32 / 16.));
-                    assert!(h.is_finite() && h >= -0.001, "height {i}/{k}: {h}");
+                    // Only the pool on Kite's End lies below its island's lawn.
+                    let pool = i == 0 && crate::back::pool_bank(a * edge * (n as f32 / 16.)) < 0.4;
+                    assert!(h.is_finite() && h >= if pool { -1.1 } else { -0.001 }, "height {i}/{k}: {h}");
                     summit = summit.max(h);
                 }
             }

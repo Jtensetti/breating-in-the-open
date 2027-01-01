@@ -301,6 +301,41 @@ fn water(i: usize, s: Spring, far: bool) -> Run {
     run
 }
 
+/// The pool below the brook on Kite's End, and the two sheets that spill into it.
+/// Colours follow vatten.gdshader: depth over 7 m, then the kind of water.
+pub(super) fn pool() -> Run {
+    use karna::back::{POOL_LEVEL, garden, pool_bank};
+    const SPOKES: i32 = 48;
+    let mut run = Run::default();
+    let mid = vec2(0., 12.2);
+    let add = |run: &mut Run, q: Vec2, y: f32, kind: f32| {
+        run.p.push(vec3(q.x, y, q.y));
+        run.f.push([(y - garden(q)).max(0.02) / 7., kind, 0.5, 0.5]);
+    };
+    add(&mut run, mid, POOL_LEVEL, 0.28);
+    for ring in 1..=4 {
+        for j in 0..SPOKES {
+            let a = j as f32 * std::f32::consts::TAU / SPOKES as f32;
+            let d = vec2(a.cos(), a.sin());
+            // The shore lies on a ray from the middle, so one step lands on it.
+            let edge = 1. - pool_bank(mid + d);
+            add(&mut run, mid + d * (edge + 0.12) * ring as f32 / 4., POOL_LEVEL, 0.28);
+            let next = (j + 1) % SPOKES;
+            let (a, b) = (1 + (ring - 1) * SPOKES + j, 1 + (ring - 1) * SPOKES + next);
+            if ring == 1 { run.ix.extend([0, a, b]); }
+            else { run.ix.extend([a - SPOKES, a, b, a - SPOKES, b, b - SPOKES]); }
+        }
+    }
+    for (x, half) in [(-1.9, 0.55), (0.9, 0.8)] {
+        let first = run.p.len() as i32;
+        for (z, y) in [(8.3, 0.125), (8.62, 0.11), (8.85, -0.03), (9.35, POOL_LEVEL + 0.01)] {
+            for s in [-1., 1.] { add(&mut run, vec2(x + s * half, z), y, 0.60); }
+        }
+        for k in 0..3 { let a = first + k * 2; run.ix.extend([a, a + 1, a + 3, a, a + 3, a + 2]); }
+    }
+    run
+}
+
 pub(super) fn append(o: &mut Himmelo, i: usize, s: Spring, far: bool) -> usize {
     let rings = super::base_rings(OAR[i].3, far);
     let turf = 3 * SEGMENT * (2 * rings - 1);

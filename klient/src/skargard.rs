@@ -67,6 +67,7 @@ pub fn bygg(order: Order) -> Vec<Himmelo> {
 // Everything after it belongs to cliffs, bridges and bank props.
 fn mesh(i: usize, far: bool) -> (Himmelo, usize) {
     let mut island = form(i, far);
+    if i == 0 { island.spring = Some(springs::pool()); }
     let mut turf = if let Some(s) = island_spring(i) {
         springs::append(&mut island, i, s, far)
     } else {
@@ -178,7 +179,8 @@ fn ang(i: usize) -> Vec<f32> {
         if !matches!(mark, Mark::Gras | Mark::Ljung | Mark::Moss) {
             continue;
         }
-        let hojd = (0.34 + 0.73 * s(4)) * (0.76 + 0.56 * tat);
+        // The garden is kept short, so its walks and flowers show.
+        let hojd = (0.34 + 0.73 * s(4)) * (0.76 + 0.56 * tat) * if i == 0 { 0.6 } else { 1. };
         plats(&mut b, vec3(q.x, o_relief(i, q) + 0.03, q.y), a * 9., hojd);
         let l = 0.96 + s(5) * 0.23;
         let f = markfarg(mark, p.x, p.y);
@@ -212,10 +214,12 @@ impl Varldsvy {
         }
         rot.add_child(&m);
         if let Some(run) = o.spring {
-            let material = self.spring_mat.get_or_insert_with(springs::material);
+            // The garden pool is clear enough to read its real bed, like the rivers.
+            let clear = self.vatten_mat.clone().filter(|_| p.y == OAR[0].2 && p.x == OAR[0].0);
+            let material = clear.unwrap_or_else(|| self.spring_mat.get_or_insert_with(springs::material).clone());
             let mut water = MeshInstance3D::new_alloc();
             water.set_mesh(&rita::yta(&run.p, None, &run.f, Some(&run.ix)));
-            water.set_material_override(&*material);
+            water.set_material_override(&material);
             water.set_layer_mask(1 | (1 << 14));
             water.set_position(v3(p));
             water.set_cast_shadows_setting(ShadowCastingSetting::OFF);
