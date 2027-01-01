@@ -1,0 +1,38 @@
+{
+  "id": "V102",
+  "source_sha256": "ef8fb73ba0c6075db8056b605920bc432f5932e15c7165ffc99c8cf93265db0c",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "checks": 20675,
+  "failures": 0,
+  "tail_bones_live_owned": 11,
+  "valve_glove_coolant_shell_clothing_shoe_bones_animator_owned": 17,
+  "stale_hash_rejected": true,
+  "strict_begin_end": true,
+  "reset_restored_exact_local_rotations": true,
+  "wet_freeze_thaw": {
+    "dry_peak_sum_degrees": 0.174646953236501,
+    "wet_peak_sum_degrees": 0.158258724741009,
+    "wet_attenuated": true,
+    "freeze_max_relative_drift_degrees": 0.0,
+    "thaw_max_relative_change_degrees": 0.0559529096807445
+  },
+  "negative_controls": {
+    "hitch_seconds": 1.0,
+    "hitch_rejected": true,
+    "forced_guard_cases": 1188,
+    "forced_guard_rejections": 31,
+    "collapsed_probe_cases": 14,
+    "collapsed_probe_rejections": 14
+  },
+  "triangle_primitive_controls": {
+    "coplanar_separate_rejected": true,
+    "transverse_intersection_detected": true,
+    "boundary_contact_detected": true,
+    "parallel_separation_rejected": true
+  },
+  "limits": [
+    "This lifecycle test exercises the isolated imported skeleton and guard, not game-client integration.",
+    "Peak dry/wet values are sampled responses; they are not force or fabric measurements.",
+    "Forced and collapsed cases are deliberately nonrepresentative negative controls."
+  ]
+}

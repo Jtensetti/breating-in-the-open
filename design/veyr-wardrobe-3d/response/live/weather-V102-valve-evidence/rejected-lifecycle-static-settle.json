@@ -1,0 +1,18 @@
+{
+  "id": "V102",
+  "status": "rejected_test_method",
+  "reason": "The first lifecycle check sampled only the final settled offset. The fitted guard correctly returned the tail to zero after the transient, so final-only sampling falsely reported no dry/wet response.",
+  "observed": {
+    "checks": 20675,
+    "failures": 3,
+    "dry_final_sum_degrees": 0.0,
+    "wet_final_sum_degrees": 0.0,
+    "freeze_max_relative_drift_degrees": 0.0,
+    "thaw_final_change_degrees": 0.0395646811852521,
+    "forced_guard_cases": 1188,
+    "forced_guard_rejections": 31,
+    "collapsed_probe_cases": 14,
+    "collapsed_probe_rejections": 14
+  },
+  "correction": "The accepted lifecycle test records per-section maxima across each 120-frame stage. No guard threshold, probe distance, ownership boundary or controller limit was weakened."
+}

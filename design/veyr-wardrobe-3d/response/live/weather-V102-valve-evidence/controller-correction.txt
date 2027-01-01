@@ -1,0 +1,5 @@
+Rejected controls retained. The final controller keeps the original 0.15-degree whole-tail bound and all fitted 75% clearance guards.
+
+1. A final-only lifecycle read incorrectly called the transient response zero; the accepted test records maxima across each 120-frame stage without changing controller or guard behavior.
+2. The unguarded 10-degree overdrive is retained as a deliberately rejected control. It produced 9.17 mm peak movement and changed 131 sampled triangle-pair overlap sets against the already-contacting hip harness. It is not a production setting.
+3. The ordinary unguarded control uses the same 0.15-degree bound as production. It introduced no new sampled section-pair intersection, so the guard is not credited with preventing an event that the control did not produce.

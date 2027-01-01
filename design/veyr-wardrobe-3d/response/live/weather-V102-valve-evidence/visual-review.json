@@ -1,0 +1,21 @@
+{
+  "id": "V102",
+  "review_date": "2027-01-01",
+  "reviewer": "Codex manual image review",
+  "artifact": "authored-live-montage.jpg",
+  "sample": ["action_V102_regulate", 71, 2, 0, 0],
+  "layout": "Six authored/live matched pairs: front, quarter, left profile, rear, valve-reach close-up, tail/coolant close-up.",
+  "observations": [
+    "The upper brass Flow wheel is visibly under the left exposed-finger glove in the work pose; the dark collar grille is spatially separate.",
+    "The lower Return wheel remains on the rigid brass riser and is not confused with the operated Flow wheel in the close-up.",
+    "The authored/live full-body silhouettes remain matched; the bounded tail response does not alter the valve, arms, clothing, trousers, coolant assemblies or cooling shells.",
+    "The rear and close rear views show the curled tail between the orange coolant trousers without visible clipping into the cooling-shell silhouettes.",
+    "No new visible authored/live clipping, detached section, frame mismatch, or camera mismatch was observed in the rendered pairs."
+  ],
+  "accepted": true,
+  "limits": [
+    "The montage is a Blender proxy of Godot CPU-skinned geometry with approximated source materials, not a Godot GPU capture.",
+    "The 0.14 mm bounded response is intentionally subtle and may be below visual discrimination at full-body scale; numeric paired-pose evidence is authoritative for movement.",
+    "Manual review covers one matched action pose and does not replace the 809-pose BVH audit."
+  ]
+}
