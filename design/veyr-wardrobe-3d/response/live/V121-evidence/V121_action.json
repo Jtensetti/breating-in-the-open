@@ -1,0 +1,115 @@
+{
+  "id": "V121",
+  "source_head": "4f632245ca5c8b34b76c283f2a8523125fcec7a1",
+  "glb_sha256": "f9f1c9f839a1cc9fcae50c0e43916c383847135e501c69ac4e0ba272371d5d37",
+  "clip": "action_V121_switch_lead",
+  "sample_rate_hz": 60,
+  "duration_seconds": 1.7066668192545573,
+  "sample_count": 103,
+  "named_section_count": 32,
+  "moving_sections": [
+    "Elbow pivot",
+    "Left forearm",
+    "Left digits",
+    "Left palm",
+    "Left open upper pocket",
+    "Left pocket lid",
+    "Lead coil",
+    "Cowl",
+    "Ivory shell",
+    "Sight strip"
+  ],
+  "moving_vs_all_unique_pair_count": 265,
+  "pair_pose_bvh_checks": 27295,
+  "triangle_count": 16993,
+  "authored_contact_frames": {
+    "Cowl / Left shoulder": 103,
+    "Cowl / Reinforced crossing": 103,
+    "Cowl / Rib knit": 103,
+    "Cowl / Right shoulder": 103,
+    "Elbow pivot / Left forearm": 103,
+    "Elbow pivot / Left shoulder": 103,
+    "Ivory shell / Nape and speckled head": 103,
+    "Ivory shell / Sight strip": 103,
+    "Ivory shell / Visor gasket": 103,
+    "Lead coil / Rib knit": 103,
+    "Lead coil / Right culotte": 103,
+    "Lead coil / Seat": 103,
+    "Left digits / Left open upper pocket": 2,
+    "Left digits / Left palm": 103,
+    "Left forearm / Left palm": 103,
+    "Left forearm / Left shoulder": 103,
+    "Left lens / Sight strip": 103,
+    "Left open upper pocket / Left pocket lid": 47,
+    "Right lens / Sight strip": 103,
+    "Sight strip / Visor gasket": 103
+  },
+  "authored_contact_pair_count": 20,
+  "critical_clearance": {
+    "Elbow pivot / Lead coil": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 70.768148,
+      "maximum_surface_gap_mm": 269.62769
+    },
+    "Left forearm / Lead coil": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 75.043574,
+      "maximum_surface_gap_mm": 244.413406
+    },
+    "Left digits / Lead coil": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 64.634934,
+      "maximum_surface_gap_mm": 284.562707
+    },
+    "Left palm / Lead coil": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 58.490299,
+      "maximum_surface_gap_mm": 258.351862
+    },
+    "Left digits / Left open upper pocket": {
+      "intersection_frames": 2,
+      "minimum_surface_gap_mm": 0.0,
+      "maximum_surface_gap_mm": 74.067615
+    },
+    "Left palm / Left open upper pocket": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 31.399358,
+      "maximum_surface_gap_mm": 99.575773
+    },
+    "Sight strip / Cowl": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 90.411246,
+      "maximum_surface_gap_mm": 109.27245
+    },
+    "Ivory shell / Cowl": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 48.467077,
+      "maximum_surface_gap_mm": 58.445007
+    }
+  },
+  "critical_intersection_frame_total": 0,
+  "gaze_yaw_degrees": [
+    -179.648551,
+    179.912141
+  ],
+  "gaze_pitch_degrees": [
+    0.0,
+    0.0
+  ],
+  "gaze_direction_excursion_degrees": [
+    0.0,
+    29.994564
+  ],
+  "gaze_max_sample_step_degrees": 0.43924,
+  "gaze_marker_position_span_mm": 61.423101,
+  "negative_control": {
+    "description": "At the first authored pose, a temporary copy of the lead coil was swept in 65 steps from its authored centroid to the elbow-pivot centroid; no source or output pose was modified.",
+    "detected": true,
+    "intersection_trials": 36,
+    "trial_count": 65
+  },
+  "live_owned_bones": 0,
+  "failures": [],
+  "passed": true,
+  "scope": "Exact authored GLB action sampled at 60 Hz with evaluated named-section BVHs. No live chain is installed; discrete BVH is not continuous collision detection."
+}

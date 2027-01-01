@@ -1,0 +1,29 @@
+{
+  "id": "V121",
+  "live_pose": false,
+  "same_source_glb": true,
+  "inputs": {
+    "concept": {
+      "path": "design/veyr-wardrobe/images/skeld-watch/V121.png",
+      "sha256": "969015bc48962fb3251aab1745bf38a45611268635d33d600ba3b4e9b3344621"
+    },
+    "render": {
+      "path": "design/veyr-wardrobe-3d/renders/V121.png",
+      "sha256": "7e0367ec8ecb1f8db64303f58dc43a35f1af9fe43b2f4e38785b4851995b711e"
+    },
+    "authored_pose": {
+      "path": "design/veyr-wardrobe-3d/production/poses/V121.png",
+      "sha256": "d503746706fef518a3c3b14aa7d51cd433c2e30bc2d5a5e679f588df4c9aa100"
+    }
+  },
+  "outputs": [
+    "V121_concept_comparison.jpg",
+    "V121_authored_failclosed_montage.jpg"
+  ],
+  "review": [
+    "The exact model preserves the Shadowfolk man's bright blue eyes behind an ivory slit mask, folded grey cowl, dark ribbed vest, thick waist lead, jointed silver arm, orange pocketed culottes, dark stockings, and boots.",
+    "Compared with the concept, the production source is substantially more cartoon-like and simplified in anatomy, face and mask construction, cowl folds, ribbing, cable routing, pocket structure, metal-arm segmentation, boot construction, surface wear, and material response.",
+    "The existing authored switch-lead sheet is retained as motion evidence. No authored/live matching-camera pair is produced because every visibly weighted candidate is animator-owned; fabricating one would mislabel authored motion as live response."
+  ],
+  "limits": "Existing offline source evidence only; no new live pose, Godot GPU render, continuous collision, hardware performance, or global acceptance claim."
+}
