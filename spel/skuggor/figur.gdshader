@@ -15,6 +15,7 @@ varying vec2 plats;
 varying float materialtyp;
 varying float bar;                  // 1 placed model, 2 plant, 0 town mesh or living figure
 varying float ute_i_det;            // 1 for somebody under open sky
+varying vec3 shelter;                // daylight that reaches this spot, set in fragment
 varying vec3 farg; varying float glod; varying float blixt; varying float is_;
 mat2 r2(float a) { float s = sin(a), c = cos(a); return mat2(vec2(c, s), vec2(-s, c)); }
 void vridx(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.yz = m * (p.yz - o.yz) + o.yz; n.yz = m * n.yz; }  // positive = forward for what hangs down
@@ -462,7 +463,14 @@ void fragment() {
 		float up = (INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).y;
 		f = mix(f, nedfall.rgb, nedfall.a * smoothstep(0.50, 0.78, up + 0.35 * texture(penslar, pensel.xz * 1.9).g - 0.14));
 	}
+#ifdef FAR
 	f = ute(f, plats);
+#else
+	// A lamp-lit room keeps its colours after dark.
+	shelter = indoors((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz, mat3(INV_VIEW_MATRIX) * NORMAL);
+	if (shelter == vec3(1.0)) { f = ute(f, plats); }
+	AO = min(1.0, dot(shelter, vec3(0.3, 0.5, 0.2)));
+#endif
 	ALBEDO = f; ROUGHNESS = mix(0.95, 0.15, is_); SPECULAR = is_ * 0.6;
 	if (abs(materialtyp-7.0) < 0.5) {
 		ROUGHNESS = 0.31;
@@ -509,7 +517,7 @@ void fragment() {
 }
 #ifndef FAR
 void light() {
-	DIFFUSE_LIGHT += malat(NORMAL, LIGHT, ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX);
+	DIFFUSE_LIGHT += malat(NORMAL, LIGHT, ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX) * (LIGHT_IS_DIRECTIONAL ? mix(shelter, vec3(1.0), ATTENUATION) : vec3(1.0));
 	if (abs(materialtyp-14.0) < 0.5) {
 		float sheen = pow(max(0.0,dot(NORMAL,normalize(LIGHT+VIEW))),60.0);
 		SPECULAR_LIGHT += vec3(0.84,0.94,1.0)*sheen*ATTENUATION*LIGHT_COLOR*0.52;

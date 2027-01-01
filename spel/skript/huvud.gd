@@ -34,6 +34,7 @@ var hav := MeshInstance3D.new()
 var molnmat := ShaderMaterial.new()
 var atmosphere := preload("res://skript/atmosphere.gd").new()
 var detail := preload("res://skript/detail.gd").new()
+var review_rain := 0.0    # rain=1 in the pilot, where no server sends weather
 var hold_detail := false   # the pilot's pictures always show full detail
 var residents := preload("res://skript/residents.gd").new()
 var contact := preload("res://skript/contact.gd").new()
@@ -113,10 +114,12 @@ func _ready() -> void:
 	add_child(hav)
 	miljo.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	miljo.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
-	miljo.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	# Bright paths, snow and fire roll off toward cream instead of clipping.
+	miljo.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	miljo.tonemap_white = 4.0
 	miljo.adjustment_enabled = true
-	miljo.adjustment_saturation = 1.045
-	miljo.adjustment_contrast = 1.02
+	miljo.adjustment_saturation = 1.17
+	miljo.adjustment_contrast = 1.06
 	miljo.fog_enabled = true
 	miljo.fog_sky_affect = 0.0
 	var we := WorldEnvironment.new()
@@ -239,6 +242,7 @@ func _val() -> void:
 	get_viewport().msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][g]
 	get_viewport().scaling_3d_scale = [0.75, 1.0, 1.0][g] * give.scale
 	sol.shadow_enabled = g > 0 and give.reach > 0.0
+	RenderingServer.directional_shadow_atlas_set_size(give.map, true)
 	atmosphere.quality(g)
 	RenderingServer.global_shader_parameter_set("rorelse", 0.35 if Val.v.mindre_rorelse else 1.0)
 
@@ -717,13 +721,16 @@ func _ljussatt(dt: float) -> void:
 	if not under and mall<0:
 		sf = sf.lerp(Color("ffb365"),gryn*0.68)
 		amb = amb.lerp(Color("b6baff"),gryn*0.35)
-		miljo.adjustment_contrast = lerpf(1.02,1.075,gryn)
+		miljo.adjustment_contrast = lerpf(1.06,1.10,gryn)
+		miljo.tonemap_exposure = lerpf(0.98, 1.24, dag)
 		# The painted shade in ljus.gdshaderinc carries most of the old flat fill.
 		ae *= lerpf(0.86, 0.56, dag)
 		ens *= lerpf(1.0, 1.48, dag)
-	else: miljo.adjustment_contrast = 1.02
+	else:
+		miljo.adjustment_contrast = 1.06
+		miljo.tonemap_exposure = 1.2
 	# A shower takes the blue out of the sky and the edge off the sun.
-	var shower := varld.shower() if inne else 0.0
+	var shower := varld.shower() if inne else review_rain
 	if shower > 0.0:
 		var slate := Color("8b96a3") * lerpf(0.16, 1.0, dag)
 		topp = topp.lerp(slate.darkened(0.25), 0.9 * shower)

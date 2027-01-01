@@ -157,6 +157,7 @@ func bilder() -> void:
 	if val.has("quality"): Val.v.grafik = int(val.quality)
 	if val.has("calm"): Val.v.mindre_rorelse = val.calm == "1"
 	spel.hold_detail = not val.has("scale")
+	spel.review_rain = float(val.get("rain", "0"))
 	spel._val()
 	var rum := -2
 	for r in FileAccess.get_file_as_string(val.lista).split("\n", false):

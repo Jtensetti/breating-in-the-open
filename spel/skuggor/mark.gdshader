@@ -39,6 +39,15 @@ void vertex() {
 	}
 	vec2 offset_m = varld.xz - pour_frame.xy;
 	pour_m = vec2(dot(offset_m, pour_frame.zw), dot(offset_m, vec2(-pour_frame.w, pour_frame.z)));
+#ifdef FAR
+	// The engine hazes by the position it is given. Islands overhead would sink
+	// into one flat pale tone, so they are drawn in place but hazed as if nearer.
+	POSITION = PROJECTION_MATRIX * (MODELVIEW_MATRIX * vec4(VERTEX, 1.0));
+	if (varld.y > 150.0) {
+		vec3 eye = CAMERA_POSITION_WORLD - MODEL_MATRIX[3].xyz;
+		VERTEX = eye + (VERTEX - eye) * (420.0 / (420.0 + length(VERTEX - eye)));
+	}
+#endif
 }
 
 // Same boundary as foundry::slag. Soften into the metal, never out over
@@ -147,6 +156,36 @@ float ribbon(vec2 p, vec2 flow, float cycle) {
 	return smoothstep(0.46, 0.75, core * 0.5 + edge * 0.25);
 }
 
+// Two beds meet in the grain of the ground instead of a two metre fade.
+// Reads the corner colours a hand's breadth away, along their own slope.
+vec3 ragged(vec3 c, vec3 cx, vec3 cy, vec2 px, vec2 py, vec2 step_m) {
+	float area = px.x * py.y - px.y * py.x;
+	if (abs(area) < 1e-9) { return c; }
+	vec2 s = vec2(step_m.x * py.y - step_m.y * py.x, step_m.y * px.x - step_m.x * px.y) / area;
+	return clamp(c + clamp(cx * s.x + cy * s.y, vec3(-0.22), vec3(0.22)), vec3(0.0), vec3(1.0));
+}
+// Shingle kicked out of the ruts, with turf creeping back between the stones.
+vec3 verge(vec3 c, float wear, vec2 p, float broad) {
+	float edge = 4.0 * wear * (1.0 - wear);
+	if (edge < 0.02) { return c; }
+	vec2 q = p * 5.2, cell = floor(q);
+	float near = 9.0, lot = 0.0;
+	for (int j = -1; j <= 1; j++) { for (int i = -1; i <= 1; i++) {
+		vec2 at = cell + vec2(float(i), float(j));
+		float r = h2(at + 17.0);
+		vec2 gap = at + vec2(0.2) + 0.6 * vec2(h2(at), h2(at + 5.0)) - q;
+		float far_off = length(gap * vec2(1.0, 1.25)) / (0.22 + 0.36 * r);
+		if (far_off < near) { near = far_off; lot = r; }
+	} }
+	float stone = (1.0 - smoothstep(0.78, 1.0, near)) * step(1.0 - 0.72 * edge, h2(vec2(lot * 91.0, lot * 7.0)));
+	float gap = smoothstep(0.78, 1.0, near) * (1.0 - smoothstep(1.0, 1.5, near)) * edge;
+	float turf = smoothstep(0.50, 0.68, brus(p * 2.6) * 0.6 + broad * 0.4) * (1.0 - smoothstep(0.35, 0.8, wear)) * edge;
+	c = mix(c, c * vec3(0.72, 0.78, 0.55), turf);
+	c *= 1.0 - 0.22 * gap;
+	vec3 chip = mix(c, vec3(0.60, 0.57, 0.53), 0.62) * (0.84 + 0.42 * lot);
+	return mix(c, chip * (1.08 - 0.26 * near), stone);
+}
+
 void fragment() {
 	float d = length(varld - CAMERA_POSITION_WORLD);
 	float nara = 1.0 - smoothstep(25.0, 110.0, d);
@@ -156,6 +195,12 @@ void fragment() {
 	vec3 nv = normalize((INV_VIEW_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	float brant = 1.0 - smoothstep(0.62, 0.8, nv.y);
 	vec3 f = COLOR.rgb;
+	vec3 cx = dFdx(f), cy = dFdy(f);
+	vec2 jx = dFdx(jord), jy = dFdy(jord);
+	if (nara > 0.0) {
+		vec2 torn = vec2(brus(jord * 2.1 + 4.0) + brus(jord * 6.7), brus(jord.yx * 2.3 + 9.0) + brus(jord.yx * 7.1)) - 1.0;
+		f = ragged(f, cx, cy, jx, jy, torn * 0.85 * nara);
+	}
 	// Only grass-green ground is repainted. Road, sand, snow, heather and stone keep their colour.
 	float gront = gronska(f) * (1.0 - brant);
 	if (gront > 0.001) {
@@ -168,6 +213,8 @@ void fragment() {
 		a *= mix(vec3(0.86, 0.77, 0.68), vec3(1.0), smoothstep(0.2, 0.5, stor));
 		f = mix(f, a, gront * 0.78);
 	}
+	float close = 1.0 - smoothstep(14.0, 38.0, d);
+	if (UV2.x > 0.0 && close > 0.0) { f = mix(f, verge(f, clamp(UV2.x, 0.0, 1.0), jord, stor), close * (1.0 - brant)); }
 	f *= 0.93 + stor * 0.14 + (n - 0.5) * 0.17 * nara;
 	// Split the exposed rock along sloping beds. Project in world space so
 	// the seams hold still as an island changes detail or the wing banks.
@@ -233,6 +280,8 @@ void fragment() {
 	ROUGHNESS = 1.0 - 0.67 * shine; SPECULAR = 0.48 * shine;
 #ifdef FAR
 	ALBEDO = ALBEDO * (malat(NORMAL, mat3(VIEW_MATRIX) * sunward, 1.0, sunlight * PI, true, VIEW_MATRIX) + skylight) + EMISSION;
+	float overhead = smoothstep(0.06, 0.42, (varld.y - CAMERA_POSITION_WORLD.y) / max(d, 1.0)) * step(150.0, varld.y);
+	ALBEDO *= mix(vec3(1.0), vec3(0.62, 0.68, 0.84), overhead);
 	EMISSION = vec3(0.0);
 #endif
 }

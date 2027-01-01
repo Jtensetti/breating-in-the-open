@@ -25,7 +25,7 @@ mod bygg; mod effekter; mod modeller; mod rita; mod terrang;
 use crate::effekter::{Moln, elfarg};
 use crate::rita::*;
 use crate::terrang::{Fabrik, Nyckel, Order};
-use godot::classes::{ArrayMesh, Image, Material, MeshInstance3D, MultiMeshInstance3D, OmniLight3D, image};
+use godot::classes::{ArrayMesh, Image, Material, MeshInstance3D, MultiMeshInstance3D, OmniLight3D, RenderingServer, image};
 use godot::prelude::*;
 use karna::brus::{hash, mjuk};
 use karna::data::{Form, Lag, Sak, Sort};
@@ -131,7 +131,7 @@ pub struct Varldsvy {
     pibble_steg: Option<(Vec3, f32, f32)>,
     skyline: horizon::Skyline,
     #[export] rackvidd: f32,
-    grupper: HashMap<u32, Grupp>, obj_mesh: HashMap<(u8, u8), Gd<ArrayMesh>>, visade: HashMap<u64, Visad>, moln: Moln, partiklar: Option<(Grupp, Grupp)>, lampor: Vec<Gd<OmniLight3D>>,
+    grupper: HashMap<u32, Grupp>, obj_mesh: HashMap<(u8, u8), Gd<ArrayMesh>>, visade: HashMap<u64, Visad>, moln: Moln, partiklar: Option<(Grupp, Grupp)>, lampor: Vec<Gd<OmniLight3D>>, room: (u32, u8, Option<Vec3>),
     varning: Option<Gd<MeshInstance3D>>, faltyta: Option<Gd<MeshInstance3D>>, isyta: Option<Gd<MeshInstance3D>>, falt_sum: u64, rainfall: f32, cover: surface::Cover, rumsrot: Option<Gd<Node3D>>, rumsmall: i32, vaggar: Vec<(Gd<Node3D>, i32, i32, f32)>, statiska: Vec<Gd<Node3D>>,
     ack: f32, forra: Vec3, nu: Vec3, mjukfel: Vec3, jag: JagLage, sista_yaw: f32, hander: VarArray, mer_json: GString, varld_json: GString, mer_ny: bool, varld_ny: bool, varld_forra: Option<VarldMer>,
     feet: contact::Feet,
@@ -155,7 +155,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
         Varldsvy { base, feet: Default::default(), s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), behind: [-1.; 2], mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, tree_mat: None, mark_far: None, figur_far: None, tree_far: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
-            grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
+            grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], room: (0, u8::MAX, None), varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), tapped: 0, forra_lage: Lage::Mark }
     }
     fn ready(&mut self) {
@@ -630,12 +630,13 @@ impl Varldsvy {
     /// Everything that stands on the ground near the eye, for skript/contact.gd.
     /// `people` are the townsfolk, whose figures live in the scene.
     #[func] fn contacts(&mut self, eye: Vector3, dt: f32, people: PackedVector3Array) -> PackedFloat32Array {
-        let mut walkers: Vec<(Vec3, f32)> = people.as_slice().iter().map(|&p| (g3(p), 0.34)).collect();
-        walkers.extend(self.herds.seen.iter().map(|w| (w.1, 0.30)));
-        walkers.extend(self.visade.values().filter(|v| !v.dold).map(|v| (v.pos, if v.stor { 1.5 } else { 0.38 })));
+        let mut walkers: Vec<(Vec3, f32)> = people.as_slice().iter().map(|&p| (g3(p), 0.20)).collect();
+        walkers.extend(self.herds.seen.iter().map(|w| (w.1, 0.20)));
+        let me = self.s.as_ref().map_or(0, |s| s.id);
+        walkers.extend(self.visade.iter().filter(|(id, v)| **id != me && !v.dold).map(|(_, v)| (v.pos, if v.stor { 1.3 } else { 0.24 })));
         let field = |_: i32, _: i32| None;
         let rows = if let Some(s) = &self.s {
-            if s.har { walkers.push((self.nu, 0.34)); }
+            if s.har { walkers.push((self.nu, 0.20)); }
             let gone = |id: u32| s.borta.contains(&id);
             self.feet.buffer(&s.omgivning(&[], &field, &gone), g3(eye), dt, &walkers)
         } else if self.rumsmall < 0 {
@@ -1422,6 +1423,7 @@ impl Varldsvy {
     fn near_lights(&mut self, lights: &mut [(f32, Vec3, u32, f32)], enclosed: bool) {
         use godot::classes::light_3d::Param;
         lights.sort_by(|a, b| a.0.total_cmp(&b.0));
+        let dark = towns::people::dark(self.tid());
         for (i, l) in self.lampor.iter_mut().enumerate() {
             let Some(&(d, q, c, r)) = lights.get(i).filter(|light| light.0 < 60.) else {
                 l.set_visible(false);
@@ -1430,6 +1432,9 @@ impl Varldsvy {
             let f = farg(c);
             let power = if r == streets::SIGN_RANGE {
                 2.85 * ((14. - d) / 5.).clamp(0.,1.)
+            } else if r == streets::LAMP_RANGE {
+                // Turned down by day, when the windows do the work.
+                if dark { 3.8 } else { 1.1 }
             } else {
                 (2.2 + (self.tid * 9.0 + i as f32 * 2.0).sin() * 0.25) * if enclosed { 1.4 } else { 1.0 }
             };
@@ -1438,6 +1443,24 @@ impl Varldsvy {
             l.set_color(Color::from_rgb(f[0], f[1], f[2]));
             l.set_param(Param::RANGE, r);
             l.set_param(Param::ENERGY, power);
+        }
+    }
+
+    /// One room at a time is darker away from its windows, and its lamp lights it.
+    fn roomlight(&mut self, house: Option<&towns::Building>, p: Vec3, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
+        let mut server = RenderingServer::singleton();
+        let Some(h) = house else {
+            server.global_shader_parameter_set("room_size", &Vector4::ZERO.to_variant());
+            return;
+        };
+        server.global_shader_parameter_set("room_at", &Vector4::new(h.pos.x, h.pos.y, h.pos.z, h.yaw).to_variant());
+        server.global_shader_parameter_set("room_size", &Vector4::new(h.hx, h.hz, h.floors as f32 * towns::STOREY, 1.).to_variant());
+        let floor = ((p.y - h.pos.y + 0.3) / towns::STOREY).clamp(0., h.floors.saturating_sub(1) as f32) as u8;
+        if (self.room.0, self.room.1) != (h.seed, floor) {
+            self.room = (h.seed, floor, modeller::towns::lamplight(h, floor));
+        }
+        if let Some(q) = self.room.2 {
+            lights.push((p.distance(q), q, 0xffb35e, streets::LAMP_RANGE));
         }
     }
 
@@ -1490,6 +1513,7 @@ impl Varldsvy {
         for ((x, z), v) in rutor { let m = vec3(x as f32 * RUTA + 1.0, p.y, z as f32 * RUTA + 1.0); let d = vec2(m.x - p.x, m.z - p.z).length(); if d > 65.0 || !matches!(v, Falt::Eld | Falt::Anga | Falt::Kvav) { continue; } let y = if sky { let Some(y)=o_yta(m.x,m.z) else {continue}; y } else {o.mark(m)}; let q = vec3(m.x, y.max(o.vatten(m)), m.z); let t = self.moln.s.f(); match v { Falt::Eld => { if t < dt * 22.0 * tat { self.moln.eld(q, 0.9); } ljus.push((d + 3.0, q + Vec3::Y, 0xff7a2a, 11.0)); } Falt::Anga => if t < dt * 7.0 * tat { self.moln.anga(q, 1.0); }, _ => if t < dt * 4.0 * tat { self.moln.kvav(q); } } }
 
         if !i_rum && !under { streets::spill(p, &mut ljus); }
+        self.roomlight(if i_rum { None } else { streets::room(p) }, p, &mut ljus);
         if !i_rum { self.hearthlight(kam, dt, &mut ljus); }
         self.near_lights(&mut ljus, i_rum || under);
         // Outside the eaves the rain stays visible even when the traveller

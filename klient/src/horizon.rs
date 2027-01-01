@@ -26,6 +26,7 @@ const LIMIT: usize = 96;
 const SHADER: &str = r#"
 shader_type spatial;
 render_mode fog_disabled, shadows_disabled, specular_disabled;
+global uniform vec4 horisont;
 varying float air;
 void vertex() {
     vec3 ray = (MODELVIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -40,8 +41,10 @@ void fragment() {
         ALBEDO = vec3(0.0);
         EMISSION = vec3(mix(0.21 + 0.21 * COLOR.r, 0.56, air));
     } else {
-        ALBEDO = mix(vec3(0.18, 0.28, 0.44) * (0.62 + 0.62 * COLOR.r),
-                     vec3(0.50, 0.66, 0.83), air);
+        // Cool rock that gives way to the colour of the air, hour by hour.
+        float haze = mix(0.60, 0.88, air);
+        ALBEDO = vec3(0.34, 0.38, 0.52) * (0.55 + 0.7 * COLOR.r) * (1.0 - haze);
+        EMISSION = horisont.rgb * haze;
     }
 }
 "#;

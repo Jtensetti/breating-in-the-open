@@ -60,7 +60,7 @@ void fragment() {
 		+ vec3(tilt.x, 0.0, tilt.y) * stream.z);
 	vec3 titt = normalize(CAMERA_POSITION_WORLD - varld);
 	float fres = pow(1.0 - clamp(dot(n, titt), 0.0, 1.0), 3.0);
-	vec3 grund = lin(vec3(0.36, 0.80, 0.74)), djupt = lin(vec3(0.05, 0.30, 0.47));
+	vec3 grund = lin(vec3(0.27, 0.70, 0.66)), djupt = lin(vec3(0.05, 0.32, 0.46));
 	vec3 f = mix(grund, djupt, 1.0 - exp(-column * 0.42));
 	// Long strokes of colour lie across the swell and travel with it.
 	vec3 strokes = texture(penslar, p * vec2(0.055, 0.085) + v * t * 0.10).rgb - 0.5;
@@ -82,7 +82,7 @@ void fragment() {
 		float rapids = smoothstep(0.3, 1.55, speed + length(tilt) * 0.7);
 		float detail_range = 1.0 - smoothstep(45.0, 155.0, length(CAMERA_POSITION_WORLD - varld));
 		float flecks = smoothstep(0.72 - rapids * 0.10, 0.89, streak);
-		skum = max(skum, flecks * (0.32 + rapids * 0.53) * stream.z * detail_range);
+		skum = max(skum, flecks * (0.14 + rapids * 0.71) * stream.z * detail_range);
 		f = mix(f, lin(vec3(0.21, 0.63, 0.58)), stream.z * (0.21 + 0.17 * rapids));
 	}
 	vec3 mineral = mix(lin(vec3(0.25,0.72,0.65)), lin(vec3(0.035,0.12,0.21)), smoothstep(0.0,0.84,djup));
@@ -96,8 +96,8 @@ void fragment() {
 	f = mix(f, lin(vec3(0.31, 0.88, 0.73)), vent * (0.43 + 0.17 * a));
 	// Level water mirrors the pale horizon, tilted faces the blue above it.
 	float up = clamp(reflect(-titt, n).y, 0.0, 1.0);
-	vec3 mirrored = mix(lin(himmel) * 0.82, lin(zenit), pow(up, 0.55));
-	f = mix(f, mix(mirrored, lin(vec3(0.11,0.24,0.28)), below), clamp(0.10 + fres * 0.74 * (1.0 + strokes.r * 0.4), 0.0, 1.0));
+	vec3 mirrored = mix(lin(himmel) * 0.64, lin(zenit) * 0.9, pow(up, 0.45));
+	f = mix(f, mix(mirrored, lin(vec3(0.11,0.24,0.28)), below), clamp(0.08 + fres * 0.60 * (1.0 + strokes.r * 0.4), 0.0, 1.0));
 	EMISSION = mineral * below * (0.17 + 0.04 * a) + vent * vec3(0.014, 0.07, 0.04);
 	f = mix(f, vec3(0.9), skum * 0.75);
 	// Solglitter

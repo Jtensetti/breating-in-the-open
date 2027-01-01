@@ -348,9 +348,39 @@ pub fn spill(p: Vec3, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
     }
 }
 
+pub const LAMP_RANGE: f32 = 7.6;
+/// The town house the traveller stands in or beside, and how far off it is.
+pub fn room(p: Vec3) -> Option<&'static towns::Building> {
+    let off = |h: &towns::Building| {
+        let q = h.local(p);
+        vec2(q.x.abs() - h.hx, q.z.abs() - h.hz).max(Vec2::ZERO).length()
+    };
+    towns::parcel(p)?
+        .houses()
+        .map(|h| (off(h), h))
+        .filter(|(d, _)| *d < 12.)
+        .min_by(|a, b| a.0.total_cmp(&b.0))
+        .map(|(_, h)| h)
+}
+
 #[cfg(test)]
 mod checks {
     use super::*;
+    #[test]
+    fn a_room_lamp_hangs_inside_the_house_it_lights() {
+        let mut lit = 0;
+        for h in towns::all().iter().flat_map(|t| &t.buildings).take(400) {
+            for floor in 0..h.floors {
+                let Some(q) = modeller::towns::lamplight(h, floor) else { continue };
+                let v = h.local(q) - Vec3::Y * (floor as f32 * towns::STOREY);
+                assert!(v.x.abs() < h.hx && v.z.abs() < h.hz && (1.9..3.0).contains(&v.y), "{v}");
+                lit += 1;
+            }
+            let door = h.world(vec3(0., 1., 0.));
+            assert_eq!(room(door).map(|r| r.seed), Some(h.seed));
+        }
+        assert!(lit > 200, "{lit} lamps");
+    }
     #[test]
     fn only_panes_leave_the_opaque_batch() {
         let mut panes = Nat::default();

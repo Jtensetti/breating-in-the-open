@@ -30,6 +30,8 @@ void fragment() {
 	float away = form.z > 0.0 ? length(q) - form.z : length(max(over, 0.0)) + min(max(over.x, over.y), 0.0);
 	float near = 1.0 - clamp(away / form.w, 0.0, 1.0);
 	float low = 1.0 - smoothstep(0.05, 0.75, abs(h));
-	float a = near * near * low * lie.z * (1.0 - smoothstep(26.0, 40.0, -seen.z));
-	ALBEDO = mix(vec3(1.0), vec3(0.34, 0.31, 0.46), a);
+	vec3 across = dFdx(seen), down = dFdy(seen);
+	float face = dot(normalize(cross(down, across)), upward);
+	float a = near * near * low * smoothstep(-0.35, 0.1, face) * lie.z * (1.0 - smoothstep(26.0, 40.0, -seen.z));
+	ALBEDO = mix(vec3(1.0), vec3(0.50, 0.46, 0.60), a);
 }

@@ -70,13 +70,32 @@ fn hash(seed: u32, floor: u8, wall: usize, slot: i32) -> u32 {
     q ^ q >> 13
 }
 
-pub fn draw(b: &mut B, h: &Building) {
-    if matches!(
+/// The houses that are lived in from wall to wall.
+fn dressed(h: &Building) -> bool {
+    !matches!(
         h.kind,
         Use::Ruin | Use::Monument | Use::Dungeon | Use::Barn | Use::Stable | Use::Tent
-    ) {
-        return;
+    )
+}
+
+/// Where the cord of a storey's lamp meets the ceiling, in the house's own
+/// measure. The forge and the inn hang their own.
+fn hook(h: &Building, floor: u8, solids: &[Solid]) -> Option<Vec3> {
+    let at = Y * (floor as f32 * STOREY + STOREY - 0.2);
+    let (lo, hi) = (at - vec3(0.5, 1.2, 0.5), at + vec3(0.5, -0.1, 0.5));
+    let free = !solids.iter().any(|s| s.meets(lo, hi));
+    (!matches!(h.kind, Use::Forge | Use::Inn) && free).then_some(at)
+}
+
+/// The glass of that lamp in the world, for the light it throws.
+pub(crate) fn lamplight(h: &Building, floor: u8) -> Option<Vec3> {
+    if !dressed(h) || floor >= h.floors {
+        return None;
     }
+    hook(h, floor, &solids(h)).map(|at| h.world(at - Y * 0.9))
+}
+
+fn solids(h: &Building) -> Vec<Solid> {
     let mut solids = vec![];
     parts(h, |p| {
         let half = if p.yaw.sin().abs() > 0.7 {
@@ -90,6 +109,14 @@ pub fn draw(b: &mut B, h: &Building) {
             tag: p.tag,
         });
     });
+    solids
+}
+
+pub fn draw(b: &mut B, h: &Building) {
+    if !dressed(h) {
+        return;
+    }
+    let solids = solids(h);
     let mut p = paints(h);
     ports::paint(h, &mut p);
     let ton = std::mem::replace(&mut b.ton, 0.034);
@@ -162,10 +189,7 @@ pub fn draw(b: &mut B, h: &Building) {
                 });
             }
         }
-        // One lamp for the room. The forge and the inn hang their own.
-        let lamp = Y * (y + STOREY - 0.2);
-        let (lo, hi) = (lamp - vec3(0.5, 1.2, 0.5), lamp + vec3(0.5, -0.1, 0.5));
-        if !matches!(h.kind, Use::Forge | Use::Inn) && !solids.iter().any(|s| s.meets(lo, hi)) {
+        if let Some(lamp) = hook(h, floor, &solids) {
             furnishings::pendant(b, &p, lamp);
         }
     }

@@ -51,3 +51,22 @@ vec3 penslat(vec3 f, vec2 q, float strength) {
 	f *= 1.0 + s.r * strength;
 	return f * mix(vec3(1.0), vec3(1.10, 1.0, 0.84), s.b * strength * 1.6);
 }
+
+// The town house nearest the traveller, set by roomlight() in lib.rs. Daylight
+// comes in at the walls, lies on the floor inside them and fades toward the
+// middle. A wall with a window in it is darker than what the window lights.
+global uniform vec4 room_at;        // middle of the ground floor, w its turn
+global uniform vec4 room_size;      // half width, half depth, height, w on or off
+vec3 indoors(vec3 p, vec3 n) {
+	vec3 q = p - room_at.xyz;
+	float s = sin(room_at.w), c = cos(room_at.w);
+	vec2 wall = room_size.xy - abs(vec2(c * q.x - s * q.z, c * q.z + s * q.x));
+	float away = min(wall.x, wall.y);
+	if (room_size.w < 0.5 || away < 0.16 || q.y < -0.3 || q.y > room_size.z + 0.3) { return vec3(1.0); }
+	float lit = exp(-max(away - 0.5, 0.0) * 0.42);
+	float upright = 1.0 - abs(n.y);
+	lit = mix(lit, 0.30 + 0.25 * lit, upright * step(away, 0.6));
+	lit *= 1.0 - 0.45 * clamp(-n.y, 0.0, 1.0);
+	lit *= 1.0 + 0.45 * clamp(n.y, 0.0, 1.0);
+	return mix(vec3(0.15, 0.17, 0.27), vec3(0.86, 0.98, 1.20), lit);
+}

@@ -1,9 +1,8 @@
 //! Helps to hand triangles and instances over to Godot.
 use crate::bygg::Nat;
-use godot::classes::mesh::{ArrayFormat, ArrayType, PrimitiveType};
+use godot::classes::mesh::{ArrayType, PrimitiveType};
 use godot::classes::multi_mesh::TransformFormat;
 use godot::classes::{ArrayMesh, Material, MultiMesh, MultiMeshInstance3D, Node3D};
-use godot::obj::EngineBitfield;
 use godot::prelude::*;
 use karna::{Vec2, Vec3};
 
@@ -44,7 +43,7 @@ pub fn nat_far(n: &Nat, far: Option<&Nat>) -> Gd<ArrayMesh> {
     // CUSTOM0 as four floats: format 7 at position 13
     let mut m = godot::classes::ImporterMesh::new_gd();
     if ix.len() > near && ix.len() - near < near {
-        let lods = vdict! { 0.06: &PackedInt32Array::from(&ix[near..]) };
+        let lods = vdict! { 0.06 => &PackedInt32Array::from(&ix[near..]) };
         m.add_surface_ex(PrimitiveType::TRIANGLES, &a).lods(&lods).flags(7 << 13).done();
     } else {
         m.add_surface_ex(PrimitiveType::TRIANGLES, &a).flags(7 << 13).done();

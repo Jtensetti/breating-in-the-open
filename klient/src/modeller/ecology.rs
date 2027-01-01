@@ -150,8 +150,8 @@ fn grove(b: &mut B, k: Kind, d: usize) {
             0.34,
         ),
         Pine => (
-            0x8c4c35,
-            0xbd764a,
+            0xa05a3d,
+            0xad6742,
             [0x1b4037, 0x346955, 0x6a9656],
             5.54,
             1.84,
@@ -159,8 +159,8 @@ fn grove(b: &mut B, k: Kind, d: usize) {
             -0.43,
         ),
         Alder => (
-            0x5a4136,
-            0x89604b,
+            0x70503f,
+            0x7b5645,
             [0xab4622, 0xe28224, 0xf8bb37],
             2.42,
             1.64,
@@ -168,8 +168,8 @@ fn grove(b: &mut B, k: Kind, d: usize) {
             0.62,
         ),
         Fig => (
-            0x6d5a4c,
-            0x9a836b,
+            0x826d5a,
+            0x8d7762,
             [0x17402f, 0x2c6a3a, 0x6f9a3c],
             7.1,
             2.9,
@@ -177,8 +177,8 @@ fn grove(b: &mut B, k: Kind, d: usize) {
             0.48,
         ),
         _ => (
-            0x54382d,
-            0x886047,
+            0x6c4938,
+            0x785340,
             [0x2d5533, 0x668632, 0xa0bc45],
             2.72,
             2.14,
@@ -507,7 +507,7 @@ fn understory(b: &mut B, kind: Kind, d: usize) {
         match kind {
             Fern => {
                 let tip = foot + (Y * (0.39 + 0.09 * (j % 3) as f32) + u * 0.83) * length;
-                b.f([0x759637, 0x437a38, 0x9dab37][j % 3]).mask(BLAD);
+                b.f([0x6a8c3c, 0x517f3b, 0x829742][j % 3]).mask(BLAD);
                 let ridge = foot.lerp(tip, 0.55) + Y * 0.23;
                 if d == 0 {
                     b.duk(foot, ridge + side * 0.063, tip, ridge - side * 0.063);

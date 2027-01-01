@@ -395,7 +395,9 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                     z = (z - s.across.y * s.row * 0.9).clamp(z0, z0 + 2.);
                 }
                 // Only test individual blades in cells close enough to touch a road.
-                if !under && ((vagar[cj*k+ci] < 9. && vag_avst(vec2(x, z)) < 3.4) || (0..4).any(|i| by(i).distance(vec2(x, z)) < 24.0) || LA.distance(vec2(x, z)) < 36.0) { continue; }
+                let track = if !under && vagar[cj*k+ci] < 9. { vag_avst(vec2(x, z)) } else { 9. };
+                // Tufts creep in over the shoulder of a road, thinner toward the ruts.
+                if !under && (track < 2.1 + 1.6 * s(7) || (0..4).any(|i| by(i).distance(vec2(x, z)) < 24.0) || LA.distance(vec2(x, z)) < 36.0) { continue; }
                 if harbour && expanse::landings::fixtures().iter().any(|s| s.solid.avst(x,z).0 < 0.25) { continue; }
                 if gallery.is_some_and(|track| track.wear(vec2(x, z)) > 0.12)
                     || apron.is_some_and(|a| a.wear(vec2(x,z)) > 0.12)
@@ -410,7 +412,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 let l = 1.02 + s(3) * 0.28; for q in 0..3 { f[q] = (f[q] * l).min(1.0); }
                 // Zero means no flower. Other values select the petal colour.
                 f[3] = if s(4) < if bloom { 0.32 } else if under { 0.12 } else { 0.05 } { 0.25 + (s(5) * 3.0).floor() * 0.25 } else { 0.0 };
-                let mut size = if bloom { 1.07+s(6)*1.12 } else { 0.65 + s(6) * 0.75 };
+                let mut size = if bloom { 1.07+s(6)*1.12 } else { 0.65 + s(6) * 0.75 } * if track < 3.6 { 0.62 } else { 1. };
                 let p = vec2(x, z);
                 use woodland::Stand::*;
                 match understory[cj*k+ci] {
