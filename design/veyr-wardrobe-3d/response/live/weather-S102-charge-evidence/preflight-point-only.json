@@ -1,0 +1,731 @@
+{
+  "id": "S102",
+  "scenario": "point-only",
+  "sha256": "d86b11dc4990e4da681cda2ce6e880548eac61e2ec146bbfcb693686a87dcb2b",
+  "hz": 60,
+  "profile": {
+    "hard_shell": {
+      "absorbency": 0.04,
+      "char_affinity": 0.06,
+      "contact_cue": "hard",
+      "corrosion_affinity": 0.0,
+      "damping": 0.45,
+      "dye_variation": 0.11,
+      "flexibility": 0.0,
+      "frost_affinity": 0.46,
+      "map": "ceramic",
+      "metallic": 0.0,
+      "normal_strength": 0.29,
+      "roughness": 0.52,
+      "tile_m": 0.12,
+      "water_film": 0.72
+    },
+    "leather": {
+      "absorbency": 0.32,
+      "char_affinity": 0.63,
+      "contact_cue": "leather",
+      "corrosion_affinity": 0.0,
+      "damping": 0.78,
+      "dye_variation": 0.28,
+      "flexibility": 0.34,
+      "frost_affinity": 0.48,
+      "map": "leather",
+      "metallic": 0.0,
+      "normal_strength": 0.63,
+      "roughness": 0.65,
+      "tile_m": 0.12,
+      "water_film": 0.6
+    },
+    "scale": {
+      "absorbency": 0.08,
+      "char_affinity": 0.13,
+      "contact_cue": "soft",
+      "corrosion_affinity": 0.0,
+      "damping": 0.62,
+      "dye_variation": 0.21,
+      "flexibility": 0.05,
+      "frost_affinity": 0.41,
+      "map": "scale",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.48,
+      "tile_m": 0.07,
+      "water_film": 0.7
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_S102_charge_coil": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Battery": {
+      "peak_mm": 0.5265042185783386,
+      "over_0_1mm": 799,
+      "phase_peak_mm": {
+        "0": 0.5265042185783386,
+        "2": 0.5064159035682678,
+        "6": 0.42741870880126953
+      }
+    },
+    "Pack charge": {
+      "peak_mm": 0.5009732842445374,
+      "over_0_1mm": 796,
+      "phase_peak_mm": {
+        "0": 0.5009732842445374,
+        "2": 0.48851478099823,
+        "6": 0.4172409474849701
+      }
+    }
+  },
+  "pairs": {
+    "Battery / Pack charge": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 713,
+      "peaks": [
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            0,
+            0
+          ],
+          "triangle_pair_count": 87
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            1,
+            0
+          ],
+          "triangle_pair_count": 87
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            2,
+            0
+          ],
+          "triangle_pair_count": 86
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            3,
+            0
+          ],
+          "triangle_pair_count": 85
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Battery / Cheek scales": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Cheek scales": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Goggle frames": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Goggle frames": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Grasping tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Grasping tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / High collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / High collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Jacket body": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 799,
+      "peaks": [
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            0,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            1,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            2,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            3,
+            0
+          ],
+          "triangle_pair_count": 50
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Pack charge / Jacket body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Left eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Left eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Left shoe clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Left shoe clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Left sleeve inset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Left sleeve inset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Left trouser inset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Left trouser inset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Power strip": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 74,
+      "peaks": [
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            0,
+            0
+          ],
+          "triangle_pair_count": 28
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            1,
+            0
+          ],
+          "triangle_pair_count": 28
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            2,
+            0
+          ],
+          "triangle_pair_count": 30
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            3,
+            0
+          ],
+          "triangle_pair_count": 30
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Pack charge / Power strip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Right eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Right eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Right shoe clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Right shoe clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Right sleeve inset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Right sleeve inset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Right trouser inset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Right trouser inset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Skull": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Skull": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Tail scutes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Tail scutes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Webbing": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 149,
+      "peaks": [
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            0,
+            0
+          ],
+          "triangle_pair_count": 69
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            1,
+            0
+          ],
+          "triangle_pair_count": 69
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            2,
+            0
+          ],
+          "triangle_pair_count": 69
+        },
+        {
+          "sample": [
+            "action_S102_charge_coil",
+            3,
+            0
+          ],
+          "triangle_pair_count": 69
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Pack charge / Webbing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Battery / Zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pack charge / Zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_S102_charge_coil": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 47731
+}

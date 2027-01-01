@@ -1,0 +1,74 @@
+{
+  "id": "S102",
+  "source_sha256": "d86b11dc4990e4da681cda2ce6e880548eac61e2ec146bbfcb693686a87dcb2b",
+  "source_blender_action": "action_S102_charge_coil_Knytling",
+  "godot_clip": "action_S102_charge_coil",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "authored_tail_ownership": {
+    "tail_bones": [
+      "tail_0",
+      "tail_1",
+      "tail_2",
+      "tail_3",
+      "tail_4",
+      "tail_5",
+      "tail_6",
+      "tail_7",
+      "tail_8",
+      "tail_9"
+    ],
+    "grasping_tail_authored_live_exact_match": true,
+    "tail_scutes_authored_live_exact_match": true,
+    "maximum_authored_to_live_tail_vertex_displacement_mm": 0.0
+  },
+  "full_coil": {
+    "minimum_tail_0_to_tail_9_distance": {
+      "value_mm": 210.74728393554688,
+      "frame": 44
+    },
+    "maximum_tail_0_to_tail_9_distance": {
+      "value_mm": 217.609375,
+      "frame": 110
+    },
+    "minimum_end_to_end_over_chain_length_ratio": {
+      "value_ratio": 0.5129415988922119,
+      "frame": 44
+    },
+    "chain_polyline_length_range_mm": [
+      410.860107421875,
+      410.8603210449219
+    ]
+  },
+  "pack_above_coil": {
+    "minimum_battery_to_grasping_tail_vertex_gap": {
+      "value_mm": 55.143253909562034,
+      "frame": 64
+    },
+    "minimum_pack_charge_to_grasping_tail_vertex_gap": {
+      "value_mm": 72.07097221220646,
+      "frame": 67
+    },
+    "minimum_vertical_battery_bottom_above_tail_top": {
+      "value_mm": 33.06639099121094,
+      "frame": 61
+    },
+    "maximum_vertical_battery_bottom_above_tail_top": {
+      "value_mm": 120.20504760742188,
+      "frame": 18
+    }
+  },
+  "live_pack_response": {
+    "maximum_battery_vertex_displacement": {
+      "value_mm": 0.5264915823936462,
+      "frame": 0
+    },
+    "maximum_battery_to_charge_centroid_vector_change_mm": 0.10941007733345032
+  },
+  "limits": [
+    "Tail coil is measured from the ten exported tail bone origins; it is not a semantic grasp-strength measure.",
+    "Nearest-vertex and vertical AABB gaps are discrete 60 Hz geometric proxies, not continuous collision proof.",
+    "The tail remains entirely animator-owned; only the battery attachment receives bounded additive response.",
+    "Pack charge is rigidly weighted to the battery bone; no electrical or battery simulation is claimed."
+  ]
+}
