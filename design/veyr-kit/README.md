@@ -1,5 +1,7 @@
 # Veyr · Modellarkiv 1.5.1
 
+[Animated field studies · 21 rigs and 48 clips](fauna/animated/README.md) · [Resident variations](../veyr-wardrobe-3d/crowd/README.md) · [Asset tools](asset-tools.md)
+
 [![Sexton djur i Veyr, renderade från GLB](renders/fauna.webp)](fauna/README.md)
 
 **39 nya modeller** i ett fristående Godot 4.8-projekt. Klicka på en bild för att gå till mått, delar, rörelser och källkod. Renderingar från Blender visar geometri och färg i studioljus. Kameran i det riktiga spelet, terrängen, atmosfären och skuggorna behöver egna prov.

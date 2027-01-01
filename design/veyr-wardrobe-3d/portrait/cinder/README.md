@@ -8,7 +8,7 @@ The same Blender lights, rest pose and camera apply to both columns. OpenCV fitt
 
 The breeze still comes from the original animation. Over 129 phases the individual leaf joints rotate up to 24.6–28.8° relative to their initial local orientation. The eleven hem joints peak at 1.7–2.8°. The embroidered trunk, bone hierarchy, sockets, morph targets and all ten clips retain their source data. The checks cover closed enamel edges, crown pivot and tip positions, weight assignments and unchanged accessors. Godot 4.8 sampled all ten clips, three loop seams and six switches. The motion inspector raised no review flags. No live wind, collision clearance or in-game performance is certified here.
 
-This detail pass adds 1,862 triangles to reach 19,703, with 57 primitive surfaces unchanged. Use for close inspection. The normal distance exports and production register stay unchanged.
+This detail pass adds 1,862 triangles to reach 19,703, with 57 primitive surfaces unchanged. For the complete dressed figure, the [17,949-triangle candidate](lean/README.md) keeps the leaf surfaces and drops occluded faces. Keep the full mesh for part swaps. The normal distance exports and production register stay unchanged.
 
 ## Reproduce
 

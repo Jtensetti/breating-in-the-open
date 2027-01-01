@@ -4,6 +4,17 @@ These 21 standalone GLBs contain 48 clips. Open a file in Blender or load it wit
 
 ![The 21 reimported models, each fitted to its own frame](studies.jpg)
 
+## Play the clips
+
+Launch the [standalone viewer](viewer.gd) from the repository root with Godot 4.8. The first menu selects a model. The second selects a clip. Drag the slider to pause and inspect a pose. Drag the model to orbit, scroll to zoom and press R to reset. For the Stifling, move to 0.45 s in Claw and look down the attack lane.
+
+```sh
+godot --path design/veyr-kit res://fauna/animated/viewer.tscn
+godot --headless --path design/veyr-kit res://fauna/animated/viewer.tscn -- --check
+```
+
+The second command checks model switching, seeking, bone movement and playback state. It does not evaluate display quality. The existing gallery scene remains the default. See [asset tools](../../asset-tools.md) for the authoring and review workflow.
+
 ## What moves
 
 All 21 have an Idle clip. The four newly modelled creatures are [Gallopenny](Gallopenny.glb), [Knellworm](Knellworm.glb), [Stifling](Stifling.glb) and [Orrek](Orrek.glb). The other seventeen use the gallery geometry or the [original Pibble](../../../veyr-study/Pibble.glb). Each kit model is now a single skinned mesh with a skeleton, vertex colours and the original attachment positions. Hard sections follow one bone. Selected flexible surfaces blend into their anchors. Pibble also has new folded fur, fingers and ear insets.
