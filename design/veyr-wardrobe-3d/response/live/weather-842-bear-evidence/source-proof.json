@@ -1,0 +1,20 @@
+{
+  "id": "842",
+  "branch": "design/veyr-kit-1.5.1",
+  "source_head": "bfe0ae44f9962e642142e4be35c9a1379f1427fe",
+  "sources": {
+    "design/veyr-wardrobe-3d/rigged/842.glb": {"git_blob": "f5fe1e514687c52af83cfe7cdc801c59c438e158", "sha256": "7d321b7674aa0a6ceddd362211e9c85c58a1a26ba35991c468e35a55ab89ad74", "size": 1463304},
+    "design/veyr-wardrobe-3d/src/m842.py": {"git_blob": "daa1e20b4d26e4150baf3870250bf6f740e2f065", "sha256": "f62696806a879a82fdbfb0c06dc77cb4c9625aa49ccc20d8dc19a67e3175283a"},
+    "design/veyr-wardrobe/plates/842.md": {"git_blob": "c54198eb01ad634669b0f0a4b5167465e5c0b0f4", "sha256": "12d0134d8400c1807c64ecadc490e9a56a99aa3a3c7ee685a3c13623a90da79e"},
+    "design/veyr-wardrobe/images/merefolk/842.png": {"git_blob": "5874bbdc9260059ef967c7ef722c50e1e4540e39", "sha256": "1703942912d48e2832bb61dc178a729755b8352e66fe5fc7eddd89ebddf4ddce"},
+    "design/veyr-wardrobe-3d/response/live/wardrobe_live_layer.gd": {"git_blob": "252f81015d79d3ece438ef236e7296a425b93fa0", "sha256": "68f89c58673f1844460fd22a8bd36e56fb7529e8caa9f917f033f5fc44006d82"},
+    "design/veyr-wardrobe-3d/response/live/courier_fit_342.gd": {"git_blob": "2fd99064e973bab3db2e0cff15522401fbcc784e", "sha256": "8db82a5cd2c634424bc3ef388e768d2f2c768996ff19cbe578efb71c72a46763"},
+    "design/veyr-wardrobe-3d/response/live/audit_hair_stress.py": {"git_blob": "2e49cca350daca8141ad607734e274b19de76ad0", "sha256": "23c93a18491828e6aeb652f4efedc4aa6c06e196ebba9c6d47140499447c4ee2"},
+    "design/veyr-wardrobe-3d/materials/library.gd": {"git_blob": "b11b9c48f6f57cc2641b617e84aba021a5bb329e", "sha256": "e92621fa32f8db16589533ad9880c6d2c2c5a13ad1ed99ad0d7f9e3c3ad27861"},
+    "design/veyr-wardrobe-3d/materials/profiles.json": {"git_blob": "909cd6378992e5e919c898dbb41aaa83ff791070", "sha256": "4e9f723e2d268c65372ad5f4afa74e5daac9536211447914942fe3dc337b8c16"},
+    "design/veyr-wardrobe-3d/materials/bindings/close-8.json": {"git_blob": "9a27fc843f4045c44ed4e633c5c400cc34bfd0ad", "sha256": "ba18319c84c3fd312bae14c7ad29fca8862f7a588b4ddf81ce28e11373b0b222"}
+  },
+  "tools": {"python": "3.12.16", "blender": "4.3.2", "godot": "4.8.stable.official.6b1d9928d"},
+  "unchanged_source_asset": true,
+  "note": "The GLB, source module, atlas page, atlas image, shared response driver and material registry were read-only inputs."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "842",
+  "source_sha256": "7d321b7674aa0a6ceddd362211e9c85c58a1a26ba35991c468e35a55ab89ad74",
+  "clip": "action_842_lever",
+  "samples": 129,
+  "lever_proxy": {
+    "moving_hand": "left",
+    "overhead_frame": 63,
+    "hip_frame": 0,
+    "left_hand_xyz_excursion_mm": [
+      165.23971557617188,
+      1097.8028564453125,
+      487.9828796386719
+    ],
+    "vertical_drop_mm": 487.9828796386719
+  },
+  "states": {
+    "authored": {
+      "left_sleeve_to_long_sash_mm": [
+        217.8302861150983,
+        418.2228876984578
+      ],
+      "left_sleeve_to_short_sash_mm": [
+        215.62914328354023,
+        409.95394448870576
+      ],
+      "left_sleeve_to_right_mantle_mm": [
+        73.97227854294312,
+        106.27090745518879
+      ],
+      "minimum_belt_end_gap_mm": 215.62914328354023
+    },
+    "live": {
+      "left_sleeve_to_long_sash_mm": [
+        217.83038345539478,
+        418.2230561501775
+      ],
+      "left_sleeve_to_short_sash_mm": [
+        215.62933924517733,
+        409.95433670847734
+      ],
+      "left_sleeve_to_right_mantle_mm": [
+        73.97227854294312,
+        106.27090745518879
+      ],
+      "minimum_belt_end_gap_mm": 215.62933924517733
+    }
+  },
+  "accepted": true,
+  "limits": [
+    "The accepted GLB has no lever mesh; the left-hand trajectory is only a motion proxy.",
+    "Elbow clearance uses the imported Left rolled sleeve as the visible elbow envelope.",
+    "Nearest sampled vertices are descriptive; the full named-pair triangle audit checks sampled intersections.",
+    "All measurements are discrete 60 Hz CPU-skinned samples and do not cover unsampled instants."
+  ]
+}
