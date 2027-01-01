@@ -1,0 +1,85 @@
+{
+  "id": "V205",
+  "verified": true,
+  "decision": "ACCEPT_BOUNDED_STRIPED_PLUME_RESPONSE",
+  "source_head": "6dbb8604877c4fd765c9135c92ee38d5dc2dfcfa",
+  "close_glb_sha256": "432e63951b8042f702e05b141c74373dae1c0eb6512f9b3b7944c4b21a2aa424",
+  "retained_limit_degrees": 25,
+  "guard_degrees_per_owned_joint": 11,
+  "guard_probe_count": 22,
+  "guard_targets": [
+    "Combed hair",
+    "Copper fall",
+    "High collar",
+    "Lariat",
+    "Left feather ferrule",
+    "Left horn",
+    "Left sleeve",
+    "Left sleeve roses",
+    "Left tapered ear",
+    "Right hand",
+    "Right horn"
+  ],
+  "positive_scenarios": {
+    "gust_peak_mm": 33.220001220703125,
+    "reverse_peak_mm": 24.007205963134766,
+    "still_peak_mm": 0.0003588674881029874,
+    "poses_each": 809,
+    "named_pairs_each": 37,
+    "pair_pose_checks_each": 29933,
+    "introduced_contacts": 0,
+    "guard_backoffs": {
+      "gust": 65,
+      "reverse": 89
+    }
+  },
+  "clean_supported_ladder": [
+    {
+      "degrees": 8,
+      "peak_mm": 18.467872619628906
+    },
+    {
+      "degrees": 16,
+      "peak_mm": 36.91231918334961
+    },
+    {
+      "degrees": 25,
+      "peak_mm": 57.5955924987793
+    }
+  ],
+  "negative_control": {
+    "degrees": 90,
+    "axis": "local X on shaft and barbs",
+    "introduced_pair_poses": 2497,
+    "pairs": {
+      "Left feather fan / Cheeks and nose bridge": 809,
+      "Left feather fan / Combed hair": 806,
+      "Left feather fan / Left temple wave": 809,
+      "Left feather fan / Right temple wave": 73
+    },
+    "peak_mm": 534.4891967773438,
+    "same_runtime_guard_rejected": true
+  },
+  "cast_action": {
+    "frames_60hz": 129,
+    "protected_transform_delta": 0,
+    "rope_horn_gap_m": [
+      0.083752,
+      0.728276
+    ],
+    "rope_feather_gap_m": [
+      0.215537,
+      0.960696
+    ],
+    "loop_spin_degrees": 360.0
+  },
+  "lifecycle": {
+    "checks": 27164,
+    "failures": 0,
+    "dry_degrees": 1.6495980999549484,
+    "wet_degrees": 8.633202016545207,
+    "frozen_drift_degrees": 0.0,
+    "thaw_change_degrees": 0.5128186070124909
+  },
+  "limits": "Exact discrete 60 Hz Blender BVH and fitted runtime point guards; no continuous collision, Godot GPU, client, LOD, crowd or hardware claim."
+}

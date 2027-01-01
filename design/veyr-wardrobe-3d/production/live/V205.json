@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "id": "V205",
+  "title": "The Lasso Thrower",
+  "close_sha256": "432e63951b8042f702e05b141c74373dae1c0eb6512f9b3b7944c4b21a2aa424",
+  "passed": true,
+  "decision": "Accept the bounded 25-degree post-animation response on the striped shaft-to-barbs plume chain. Horns, hair, ferrule, casting arm and lariat remain animator-owned.",
+  "tests": [
+    {
+      "name": "godot_lifecycle",
+      "passed": true,
+      "checks": 27164,
+      "failures": 0,
+      "forced_guard_cases": 72,
+      "forced_rotation_probe_rejections": 28,
+      "collision_x_90_guard_rejected": true,
+      "evidence": "response/live/V205-evidence/V205_lifecycle.json"
+    },
+    {
+      "name": "exact_mesh_bvh",
+      "passed": true,
+      "poses_per_scenario": 809,
+      "scenarios": 3,
+      "named_pairs_per_pose": 37,
+      "pair_pose_checks_per_scenario": 29933,
+      "introduced_contact_pair_poses": 0,
+      "peak_deformation_mm": 33.220001220703125,
+      "evidence": "response/live/V205-evidence/V205_verification.json"
+    },
+    {
+      "name": "negative_collision_control",
+      "passed": true,
+      "overdrive_degrees": 90.0,
+      "axis": "local X on shaft and barbs",
+      "peak_deformation_mm": 534.4891967773438,
+      "introduced_contact_pair_poses": 2497,
+      "contact_pairs": [
+        "Left feather fan / Cheeks and nose bridge",
+        "Left feather fan / Combed hair",
+        "Left feather fan / Left temple wave",
+        "Left feather fan / Right temple wave"
+      ],
+      "runtime_guard_rejected": true,
+      "evidence": "response/live/V205-evidence/V205_audit_collision_x90.json"
+    },
+    {
+      "name": "plate_action_preservation",
+      "passed": true,
+      "frames": 129,
+      "protected_transform_delta": 0.0,
+      "lariat_loop_degrees": 360.0,
+      "evidence": "response/live/V205-evidence/V205_action.json"
+    },
+    {
+      "name": "visual_response_review",
+      "passed": true,
+      "scope": "Response-only same-camera comparison; not visual approval of the source model.",
+      "evidence": "response/live/V205-evidence/V205_visual_review.json"
+    }
+  ],
+  "evidence": [
+    "response/live/V205_live_response.md",
+    "response/live/V205_manifest.json",
+    "response/live/V205-evidence/V205_verification.json",
+    "response/live/V205-evidence/V205_authored_live_montage.jpg",
+    "response/live/V205-evidence/V205_concept_comparison.jpg",
+    "response/live/V205-evidence/V205_lifecycle.json",
+    "response/live/V205-evidence/V205_audit_collision_x90.json",
+    "response/live/V205-evidence/V205_action.json"
+  ],
+  "limitations": [
+    "The source remains simpler than the concept in facial structure, curls, embroidery, trouser seams, feather count and material finish.",
+    "Testing uses discrete 60 Hz Blender BVH plus fitted runtime point guards, not continuous collision detection.",
+    "No physical cloth, shader, audio, Godot GPU, client, crowd, LOD or rendered hardware-performance approval is claimed.",
+    "The BVH audit used available Blender 4.3.2 rather than the production-preferred Blender 5.3.1."
+  ],
+  "reviewed_at": "2027-01-01"
+}

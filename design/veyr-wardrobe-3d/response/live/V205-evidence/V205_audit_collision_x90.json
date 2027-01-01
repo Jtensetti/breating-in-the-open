@@ -1,0 +1,2101 @@
+{
+  "id": "V205",
+  "scenario": "collision_x",
+  "sha256": "432e63951b8042f702e05b141c74373dae1c0eb6512f9b3b7944c4b21a2aa424",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V205_cast": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left feather fan": {
+      "peak_mm": 534.4891967773438,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    }
+  },
+  "pairs": {
+    "Left feather fan / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Button stand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V205_cast",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              44,
+              840
+            ],
+            [
+              45,
+              840
+            ],
+            [
+              47,
+              840
+            ],
+            [
+              50,
+              777
+            ],
+            [
+              50,
+              840
+            ],
+            [
+              116,
+              840
+            ],
+            [
+              117,
+              840
+            ],
+            [
+              118,
+              840
+            ],
+            [
+              119,
+              840
+            ],
+            [
+              120,
+              840
+            ],
+            [
+              121,
+              840
+            ],
+            [
+              122,
+              840
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              44,
+              840
+            ],
+            [
+              45,
+              840
+            ],
+            [
+              47,
+              777
+            ],
+            [
+              47,
+              840
+            ],
+            [
+              50,
+              777
+            ],
+            [
+              116,
+              840
+            ],
+            [
+              117,
+              840
+            ],
+            [
+              118,
+              840
+            ],
+            [
+              119,
+              840
+            ],
+            [
+              120,
+              840
+            ],
+            [
+              121,
+              840
+            ],
+            [
+              122,
+              840
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              44,
+              840
+            ],
+            [
+              45,
+              840
+            ],
+            [
+              47,
+              777
+            ],
+            [
+              47,
+              840
+            ],
+            [
+              50,
+              777
+            ],
+            [
+              116,
+              840
+            ],
+            [
+              117,
+              840
+            ],
+            [
+              118,
+              840
+            ],
+            [
+              119,
+              840
+            ],
+            [
+              120,
+              840
+            ],
+            [
+              121,
+              840
+            ],
+            [
+              122,
+              840
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              44,
+              840
+            ],
+            [
+              45,
+              840
+            ],
+            [
+              47,
+              777
+            ],
+            [
+              47,
+              840
+            ],
+            [
+              50,
+              777
+            ],
+            [
+              116,
+              840
+            ],
+            [
+              117,
+              840
+            ],
+            [
+              118,
+              840
+            ],
+            [
+              119,
+              840
+            ],
+            [
+              120,
+              840
+            ],
+            [
+              121,
+              840
+            ],
+            [
+              122,
+              840
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              44,
+              840
+            ],
+            [
+              45,
+              840
+            ],
+            [
+              47,
+              777
+            ],
+            [
+              47,
+              840
+            ],
+            [
+              50,
+              777
+            ],
+            [
+              116,
+              840
+            ],
+            [
+              117,
+              840
+            ],
+            [
+              118,
+              840
+            ],
+            [
+              119,
+              840
+            ],
+            [
+              120,
+              840
+            ],
+            [
+              121,
+              840
+            ],
+            [
+              122,
+              840
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feather fan / Combed hair": {
+      "authored": 0,
+      "candidate": 806,
+      "introduced": 806,
+      "changed_triangle_pairs": 806,
+      "examples": [
+        {
+          "sample": [
+            "action_V205_cast",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              94
+            ],
+            [
+              44,
+              94
+            ],
+            [
+              44,
+              136
+            ],
+            [
+              44,
+              137
+            ],
+            [
+              44,
+              138
+            ],
+            [
+              44,
+              139
+            ],
+            [
+              44,
+              181
+            ],
+            [
+              47,
+              180
+            ],
+            [
+              47,
+              181
+            ],
+            [
+              50,
+              180
+            ],
+            [
+              50,
+              224
+            ],
+            [
+              50,
+              225
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              94
+            ],
+            [
+              44,
+              94
+            ],
+            [
+              44,
+              136
+            ],
+            [
+              44,
+              137
+            ],
+            [
+              44,
+              138
+            ],
+            [
+              44,
+              139
+            ],
+            [
+              44,
+              181
+            ],
+            [
+              47,
+              180
+            ],
+            [
+              47,
+              181
+            ],
+            [
+              50,
+              180
+            ],
+            [
+              50,
+              224
+            ],
+            [
+              50,
+              225
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              94
+            ],
+            [
+              44,
+              94
+            ],
+            [
+              44,
+              136
+            ],
+            [
+              44,
+              137
+            ],
+            [
+              44,
+              138
+            ],
+            [
+              44,
+              139
+            ],
+            [
+              44,
+              181
+            ],
+            [
+              47,
+              180
+            ],
+            [
+              47,
+              181
+            ],
+            [
+              50,
+              180
+            ],
+            [
+              50,
+              224
+            ],
+            [
+              50,
+              225
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              94
+            ],
+            [
+              41,
+              139
+            ],
+            [
+              44,
+              136
+            ],
+            [
+              44,
+              137
+            ],
+            [
+              44,
+              138
+            ],
+            [
+              44,
+              139
+            ],
+            [
+              44,
+              181
+            ],
+            [
+              47,
+              180
+            ],
+            [
+              47,
+              181
+            ],
+            [
+              50,
+              180
+            ],
+            [
+              50,
+              224
+            ],
+            [
+              50,
+              225
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              94
+            ],
+            [
+              41,
+              139
+            ],
+            [
+              44,
+              136
+            ],
+            [
+              44,
+              137
+            ],
+            [
+              44,
+              138
+            ],
+            [
+              44,
+              139
+            ],
+            [
+              44,
+              181
+            ],
+            [
+              47,
+              180
+            ],
+            [
+              47,
+              181
+            ],
+            [
+              50,
+              180
+            ],
+            [
+              50,
+              224
+            ],
+            [
+              50,
+              225
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feather fan / Copper fall": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V205_cast",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              61,
+              1966
+            ],
+            [
+              203,
+              1966
+            ],
+            [
+              345,
+              1966
+            ],
+            [
+              487,
+              1966
+            ],
+            [
+              629,
+              1966
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              61,
+              1966
+            ],
+            [
+              203,
+              1966
+            ],
+            [
+              345,
+              1966
+            ],
+            [
+              487,
+              1966
+            ],
+            [
+              629,
+              1966
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              61,
+              1966
+            ],
+            [
+              203,
+              1966
+            ],
+            [
+              345,
+              1966
+            ],
+            [
+              487,
+              1966
+            ],
+            [
+              629,
+              1966
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              61,
+              1966
+            ],
+            [
+              203,
+              1966
+            ],
+            [
+              345,
+              1966
+            ],
+            [
+              487,
+              1966
+            ],
+            [
+              629,
+              1966
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              61,
+              1966
+            ],
+            [
+              203,
+              1966
+            ],
+            [
+              345,
+              1966
+            ],
+            [
+              487,
+              1966
+            ],
+            [
+              629,
+              1966
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feather fan / Fitted jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / High collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Lariat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left boot wheat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left feather ferrule": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V205_cast",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              45
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              7,
+              41
+            ],
+            [
+              7,
+              45
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              41
+            ],
+            [
+              10,
+              45
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              45
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              7,
+              41
+            ],
+            [
+              7,
+              45
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              41
+            ],
+            [
+              10,
+              45
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              45
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              7,
+              41
+            ],
+            [
+              7,
+              45
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              41
+            ],
+            [
+              10,
+              45
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              45
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              7,
+              41
+            ],
+            [
+              7,
+              45
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              41
+            ],
+            [
+              10,
+              45
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              10
+            ],
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              45
+            ],
+            [
+              7,
+              9
+            ],
+            [
+              7,
+              40
+            ],
+            [
+              7,
+              41
+            ],
+            [
+              7,
+              45
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              8,
+              10
+            ],
+            [
+              10,
+              9
+            ],
+            [
+              10,
+              41
+            ],
+            [
+              10,
+              45
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feather fan / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left horn": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V205_cast",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              21,
+              85
+            ],
+            [
+              21,
+              100
+            ],
+            [
+              21,
+              102
+            ],
+            [
+              21,
+              103
+            ],
+            [
+              24,
+              84
+            ],
+            [
+              24,
+              85
+            ],
+            [
+              26,
+              87
+            ],
+            [
+              27,
+              84
+            ],
+            [
+              27,
+              87
+            ],
+            [
+              44,
+              10
+            ],
+            [
+              44,
+              11
+            ],
+            [
+              44,
+              28
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              21,
+              85
+            ],
+            [
+              21,
+              100
+            ],
+            [
+              21,
+              102
+            ],
+            [
+              21,
+              103
+            ],
+            [
+              24,
+              84
+            ],
+            [
+              24,
+              85
+            ],
+            [
+              26,
+              87
+            ],
+            [
+              27,
+              84
+            ],
+            [
+              27,
+              87
+            ],
+            [
+              44,
+              10
+            ],
+            [
+              44,
+              11
+            ],
+            [
+              44,
+              28
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              21,
+              85
+            ],
+            [
+              21,
+              100
+            ],
+            [
+              21,
+              102
+            ],
+            [
+              21,
+              103
+            ],
+            [
+              24,
+              84
+            ],
+            [
+              24,
+              85
+            ],
+            [
+              26,
+              87
+            ],
+            [
+              27,
+              84
+            ],
+            [
+              27,
+              87
+            ],
+            [
+              44,
+              10
+            ],
+            [
+              44,
+              11
+            ],
+            [
+              44,
+              28
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              21,
+              85
+            ],
+            [
+              21,
+              100
+            ],
+            [
+              21,
+              102
+            ],
+            [
+              21,
+              103
+            ],
+            [
+              24,
+              84
+            ],
+            [
+              24,
+              85
+            ],
+            [
+              26,
+              87
+            ],
+            [
+              27,
+              84
+            ],
+            [
+              27,
+              87
+            ],
+            [
+              44,
+              10
+            ],
+            [
+              44,
+              11
+            ],
+            [
+              44,
+              28
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              21,
+              85
+            ],
+            [
+              21,
+              100
+            ],
+            [
+              21,
+              102
+            ],
+            [
+              21,
+              103
+            ],
+            [
+              24,
+              84
+            ],
+            [
+              24,
+              85
+            ],
+            [
+              26,
+              87
+            ],
+            [
+              27,
+              84
+            ],
+            [
+              27,
+              87
+            ],
+            [
+              44,
+              10
+            ],
+            [
+              44,
+              11
+            ],
+            [
+              44,
+              28
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feather fan / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left seat seams": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left sleeve roses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left tapered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left temple curl": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Left temple wave": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V205_cast",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              344
+            ],
+            [
+              41,
+              347
+            ],
+            [
+              44,
+              286
+            ],
+            [
+              44,
+              287
+            ],
+            [
+              44,
+              346
+            ],
+            [
+              44,
+              347
+            ],
+            [
+              45,
+              282
+            ],
+            [
+              45,
+              283
+            ],
+            [
+              45,
+              287
+            ],
+            [
+              45,
+              337
+            ],
+            [
+              45,
+              346
+            ],
+            [
+              46,
+              289
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              344
+            ],
+            [
+              41,
+              347
+            ],
+            [
+              44,
+              286
+            ],
+            [
+              44,
+              287
+            ],
+            [
+              44,
+              346
+            ],
+            [
+              44,
+              347
+            ],
+            [
+              45,
+              282
+            ],
+            [
+              45,
+              283
+            ],
+            [
+              45,
+              287
+            ],
+            [
+              45,
+              337
+            ],
+            [
+              45,
+              346
+            ],
+            [
+              46,
+              289
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              344
+            ],
+            [
+              41,
+              346
+            ],
+            [
+              41,
+              347
+            ],
+            [
+              44,
+              286
+            ],
+            [
+              44,
+              287
+            ],
+            [
+              44,
+              346
+            ],
+            [
+              45,
+              282
+            ],
+            [
+              45,
+              283
+            ],
+            [
+              45,
+              287
+            ],
+            [
+              45,
+              337
+            ],
+            [
+              45,
+              346
+            ],
+            [
+              46,
+              289
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              344
+            ],
+            [
+              41,
+              346
+            ],
+            [
+              41,
+              347
+            ],
+            [
+              44,
+              286
+            ],
+            [
+              44,
+              287
+            ],
+            [
+              44,
+              346
+            ],
+            [
+              45,
+              282
+            ],
+            [
+              45,
+              283
+            ],
+            [
+              45,
+              287
+            ],
+            [
+              45,
+              337
+            ],
+            [
+              45,
+              346
+            ],
+            [
+              46,
+              289
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              344
+            ],
+            [
+              41,
+              346
+            ],
+            [
+              41,
+              347
+            ],
+            [
+              44,
+              286
+            ],
+            [
+              44,
+              287
+            ],
+            [
+              44,
+              346
+            ],
+            [
+              45,
+              282
+            ],
+            [
+              45,
+              283
+            ],
+            [
+              45,
+              287
+            ],
+            [
+              45,
+              337
+            ],
+            [
+              45,
+              346
+            ],
+            [
+              46,
+              289
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feather fan / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Riding belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right boot wheat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right seat seams": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right sleeve roses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right tapered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right temple curl": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Right temple wave": {
+      "authored": 0,
+      "candidate": 73,
+      "introduced": 73,
+      "changed_triangle_pairs": 73,
+      "examples": [
+        {
+          "sample": [
+            "action_V205_cast",
+            66,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              129,
+              170
+            ],
+            [
+              129,
+              173
+            ],
+            [
+              140,
+              170
+            ],
+            [
+              140,
+              173
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            67,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              126,
+              173
+            ],
+            [
+              127,
+              173
+            ],
+            [
+              129,
+              170
+            ],
+            [
+              129,
+              173
+            ],
+            [
+              139,
+              173
+            ],
+            [
+              140,
+              170
+            ],
+            [
+              141,
+              170
+            ],
+            [
+              141,
+              173
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            68,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              53,
+              170
+            ],
+            [
+              126,
+              173
+            ],
+            [
+              127,
+              173
+            ],
+            [
+              128,
+              170
+            ],
+            [
+              129,
+              170
+            ],
+            [
+              129,
+              173
+            ],
+            [
+              131,
+              170
+            ],
+            [
+              139,
+              170
+            ],
+            [
+              139,
+              173
+            ],
+            [
+              140,
+              170
+            ],
+            [
+              141,
+              170
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            69,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              53,
+              170
+            ],
+            [
+              126,
+              173
+            ],
+            [
+              127,
+              173
+            ],
+            [
+              128,
+              170
+            ],
+            [
+              129,
+              170
+            ],
+            [
+              129,
+              173
+            ],
+            [
+              131,
+              170
+            ],
+            [
+              139,
+              170
+            ],
+            [
+              139,
+              173
+            ],
+            [
+              140,
+              170
+            ],
+            [
+              141,
+              170
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V205_cast",
+            70,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              52,
+              170
+            ],
+            [
+              53,
+              170
+            ],
+            [
+              55,
+              170
+            ],
+            [
+              126,
+              173
+            ],
+            [
+              127,
+              173
+            ],
+            [
+              128,
+              170
+            ],
+            [
+              129,
+              170
+            ],
+            [
+              129,
+              173
+            ],
+            [
+              131,
+              170
+            ],
+            [
+              134,
+              173
+            ],
+            [
+              135,
+              170
+            ],
+            [
+              135,
+              173
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feather fan / Seat yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feather fan / Shoulder roses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 1,
+  "all_named_sections": 38,
+  "section_pairs": 37,
+  "pair_pose_count": 29933,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}
