@@ -1,0 +1,27 @@
+{
+  "id": "V106",
+  "reviewed": true,
+  "review_asset": "authored-live-montage.jpg",
+  "layout": "Each row uses one shared camera. Left is authored and right is live. Rows: front, quarter, rear, camera/crest close-up.",
+  "sample": ["action_V106_thermal_scan", 24, 0, 0, 0],
+  "reference_review": {
+    "concept": "design/veyr-wardrobe/images/skeld-watch/V106.png",
+    "production_pose": "design/veyr-wardrobe-3d/production/poses/V106.png",
+    "observed_matches": [
+      "The brass left-eye thermal camera, hooked bill, high swept crest, plum collar, cropped vest, cargo trousers, long feathered wings and layered tail fan remain identifiable.",
+      "Front, quarter and rear silhouettes agree with the production pose sheet's section placement and authored scan stance.",
+      "The proxy colors simplify the concept's black/copper feather tipping; named-section geometry and silhouette, not shader fidelity, are reviewed here."
+    ]
+  },
+  "live_observations": [
+    "The accepted response is intentionally limited to the three tail feathers and swept crest; all wing primaries remain authored after the rejected broad trial.",
+    "No visible new tail-to-trouser, tail-to-wing, crest-to-camera, crest-to-bill or crest-to-collar clipping appears in the matched montage.",
+    "The brass camera and bill are pixel-matched between authored and live columns; the close-up shows no response-driven camera alignment change.",
+    "The one-degree response is subtle by design and clearest at the rear tail tips and crest extremities."
+  ],
+  "limitations": [
+    "This is a Blender proxy reconstructed from captured Godot CPU-skinned geometry, not a Godot GPU frame.",
+    "Proxy section colors do not reproduce the source shaders, copper feather tips or weather material state.",
+    "A single matched visual sample supplements, but does not replace, each scenario's 809-pose Blender BVH audit."
+  ]
+}

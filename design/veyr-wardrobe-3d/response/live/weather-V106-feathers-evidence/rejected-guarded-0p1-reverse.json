@@ -1,0 +1,3488 @@
+{
+  "id": "V106",
+  "scenario": "reverse",
+  "sha256": "cc26a23eaff10f9eb0844c7f64937ca78ebc4167e4d2ecd94a5c796c8f267db6",
+  "hz": 60,
+  "profile": {
+    "feather": {
+      "absorbency": 0.25,
+      "char_affinity": 0.75,
+      "contact_cue": "feather",
+      "corrosion_affinity": 0.0,
+      "damping": 0.47,
+      "dye_variation": 0.25,
+      "flexibility": 0.65,
+      "frost_affinity": 0.57,
+      "map": "feather",
+      "metallic": 0.0,
+      "normal_strength": 0.56,
+      "roughness": 0.71,
+      "tile_m": 0.11,
+      "water_film": 0.57
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_V106_thermal_scan": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 4,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left fan 0": {
+      "peak_mm": 0.4190867245197296,
+      "over_0_1mm": 789,
+      "phase_peak_mm": {
+        "0": 0.4190867245197296,
+        "2": 0.4083768427371979,
+        "6": 0.33990317583084106
+      }
+    },
+    "Left fan 1": {
+      "peak_mm": 0.4650578796863556,
+      "over_0_1mm": 802,
+      "phase_peak_mm": {
+        "0": 0.4650578796863556,
+        "2": 0.44983184337615967,
+        "6": 0.3720686137676239
+      }
+    },
+    "Left fan 2": {
+      "peak_mm": 0.5056548714637756,
+      "over_0_1mm": 791,
+      "phase_peak_mm": {
+        "0": 0.5056548714637756,
+        "2": 0.484478622674942,
+        "6": 0.4213513433933258
+      }
+    },
+    "Left fan 3": {
+      "peak_mm": 0.5612930059432983,
+      "over_0_1mm": 799,
+      "phase_peak_mm": {
+        "0": 0.5612930059432983,
+        "2": 0.5581408143043518,
+        "6": 0.48054784536361694
+      }
+    },
+    "Left fan 4": {
+      "peak_mm": 0.592526912689209,
+      "over_0_1mm": 804,
+      "phase_peak_mm": {
+        "0": 0.592526912689209,
+        "2": 0.5759559869766235,
+        "6": 0.51057368516922
+      }
+    },
+    "Right fan 0": {
+      "peak_mm": 0.41530776023864746,
+      "over_0_1mm": 790,
+      "phase_peak_mm": {
+        "0": 0.41530776023864746,
+        "2": 0.3683288097381592,
+        "6": 0.3497675359249115
+      }
+    },
+    "Right fan 1": {
+      "peak_mm": 0.4605061113834381,
+      "over_0_1mm": 804,
+      "phase_peak_mm": {
+        "0": 0.4605061113834381,
+        "2": 0.42373359203338623,
+        "6": 0.3899679481983185
+      }
+    },
+    "Right fan 2": {
+      "peak_mm": 0.50159752368927,
+      "over_0_1mm": 804,
+      "phase_peak_mm": {
+        "0": 0.50159752368927,
+        "2": 0.48094332218170166,
+        "6": 0.42554381489753723
+      }
+    },
+    "Right fan 3": {
+      "peak_mm": 0.5584390759468079,
+      "over_0_1mm": 807,
+      "phase_peak_mm": {
+        "0": 0.5584390759468079,
+        "2": 0.5473782420158386,
+        "6": 0.4874543845653534
+      }
+    },
+    "Right fan 4": {
+      "peak_mm": 0.5997626781463623,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 0.5997626781463623,
+        "2": 0.5661223530769348,
+        "6": 0.5001768469810486
+      }
+    },
+    "Tail fan -1": {
+      "peak_mm": 0.6650108695030212,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 0.6650108695030212,
+        "2": 0.650154173374176,
+        "6": 0.5616872906684875
+      }
+    },
+    "Tail fan 0": {
+      "peak_mm": 0.7054541110992432,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 0.7054541110992432,
+        "2": 0.6835150122642517,
+        "6": 0.5972031950950623
+      }
+    },
+    "Tail fan 1": {
+      "peak_mm": 0.6348565220832825,
+      "over_0_1mm": 806,
+      "phase_peak_mm": {
+        "0": 0.6348565220832825,
+        "2": 0.6236944198608398,
+        "6": 0.563420832157135
+      }
+    },
+    "Swept copper crest": {
+      "peak_mm": 0.3152001202106476,
+      "over_0_1mm": 787,
+      "phase_peak_mm": {
+        "0": 0.3152001202106476,
+        "2": 0.3082653880119324,
+        "6": 0.26526421308517456
+      }
+    }
+  },
+  "pairs": {
+    "Left fan 0 / Left fan 1": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 21,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Left fan 2": {
+      "authored": 246,
+      "candidate": 246,
+      "introduced": 3,
+      "changed_triangle_pairs": 3,
+      "introduced_samples": [
+        {
+          "sample": [
+            "run-loop",
+            39,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              51,
+              20
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            33,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              51,
+              20
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            34,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              51,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    "Left fan 0 / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left fan 2": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 62,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left fan 3": {
+      "authored": 172,
+      "candidate": 169,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Left fan 3": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 73,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Left fan 4": {
+      "authored": 142,
+      "candidate": 139,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Left fan 4": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 45,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right fan 1": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 36,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right fan 2": {
+      "authored": 188,
+      "candidate": 190,
+      "introduced": 4,
+      "changed_triangle_pairs": 9,
+      "introduced_samples": [
+        {
+          "sample": [
+            "action_V106_thermal_scan",
+            126,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              50,
+              21
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            138,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              50,
+              21
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            177,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              50,
+              21
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            178,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              50,
+              21
+            ]
+          ]
+        }
+      ]
+    },
+    "Right fan 0 / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right fan 2": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 87,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right fan 3": {
+      "authored": 97,
+      "candidate": 96,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Right fan 3": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 43,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Right fan 4": {
+      "authored": 86,
+      "candidate": 85,
+      "introduced": 0,
+      "changed_triangle_pairs": 3,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Right fan 4": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 47,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Tail fan 0": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 84,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Tail fan 1": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 126,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Swept copper crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 171,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Left coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 164,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 0 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 267,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 319,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 1 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 390,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Left coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 307,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 2 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 340,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Left coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 354,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 3 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 101,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Left coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 414,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fan 4 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 118,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 242,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 0 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 175,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 251,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 1 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 279,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Right coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 244,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 2 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 425,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Right coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 303,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 3 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 117,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Right coverts": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 323,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fan 4 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Hip harness": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 49,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan -1 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Hip harness": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 5,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 0 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Hip harness": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 39,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Tail fan 1 / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Beak rim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Downy throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Hip harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Left ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Left cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Plum storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Right ankle armour": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Right cargo pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Thermal camera": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Swept copper crest / Throat and head": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 251,
+      "introduced_samples": []
+    }
+  },
+  "local_guard": {
+    "action_V106_thermal_scan": {
+      "baseline_hits": 47,
+      "candidate_checks": 32437,
+      "point_rejections": 0,
+      "rejections": 1
+    },
+    "crossfade": {
+      "baseline_hits": 66,
+      "candidate_checks": 75837,
+      "point_rejections": 0,
+      "rejections": 3
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 40180,
+      "point_rejections": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 28,
+      "candidate_checks": 17052,
+      "point_rejections": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 26068,
+      "point_rejections": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 1,
+      "candidate_checks": 23618,
+      "point_rejections": 0,
+      "rejections": 0
+    }
+  },
+  "section_pairs": 455,
+  "pair_pose_count": 368095
+}

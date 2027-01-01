@@ -1,0 +1,46 @@
+{
+  "id": "V106",
+  "source_sha256": "cc26a23eaff10f9eb0844c7f64937ca78ebc4167e4d2ecd94a5c796c8f267db6",
+  "clip": "action_V106_thermal_scan",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "camera_axis_method": "Positive local Y axis of the dedicated imported camera bone. The pinned source builds the barrel on BORE and the camera bone is aligned to that barrel; the live layer does not own this bone.",
+  "bill_axis_method": "Least-variance principal axis of the imported Beak rim vertices, used as the upper-bill forward/normal proxy; sign-independent angle.",
+  "left_eye_proxy_method": "Minimum line distance from camera-bone optical axis to any imported Brow and gaze vertex; the camera-side minimum is the left-eye proxy.",
+  "camera_axis_to_bill": {
+    "minimum_degrees": 19.686562253218646,
+    "maximum_degrees": 19.686643564496187,
+    "range_degrees": 8.13112775404079e-05
+  },
+  "left_eye_proxy_to_camera_axis": {
+    "minimum_mm": 2.873761812224984,
+    "maximum_mm": 2.873817225918174
+  },
+  "head_relative_to_neck": {
+    "peak_scan_rotation_degrees": 24.081980977093217,
+    "peak_frame": 32,
+    "terminal_degrees": 0.03391152222542192
+  },
+  "sampled_minimum_vertex_gaps_mm": {
+    "Bill": 12.877472288378586,
+    "Beak rim": 26.563269447169805,
+    "Plum storm collar": 38.759276224435986,
+    "Brow and gaze": 1.9839817672018023
+  },
+  "camera_live_axis_max_drift_degrees": 0.0,
+  "authored_to_live_max_vertex_displacement_mm": {
+    "Thermal camera": 0.0,
+    "Bill": 0.0,
+    "Beak rim": 0.0,
+    "Plum storm collar": 0.0,
+    "Brow and gaze": 0.0
+  },
+  "camera_response_owned": false,
+  "accepted": true,
+  "limits": [
+    "The dedicated camera-bone axis is the imported optical-axis proxy; this is not physical lens calibration.",
+    "The Brow and gaze mesh contains both eyes; minimum distance selects camera-side topology as the left-eye proxy.",
+    "Vertex gaps and BVH contacts are discrete 60 Hz samples, not continuous collision proof.",
+    "No camera gameplay, field-of-view, GPU, hardware-performance, crowd, global-system or client claim is made."
+  ]
+}
