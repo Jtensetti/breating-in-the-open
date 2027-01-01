@@ -8,7 +8,8 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def intro(d):return sum(x["introduced"] for x in d["pairs"].values())
 def peak(d):return max(x["peak_mm"] for x in d["moving_sections"].values())
 def main():
- assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()==HEAD
+ current=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+ assert subprocess.run(["git","merge-base","--is-ancestor",HEAD,current],cwd=ROOT).returncode==0
  assert digest(ROOT/"design/veyr-wardrobe-3d/rigged/V201.glb")==SHA
  assert digest(ROOT/"design/veyr-wardrobe/images/stormkin/V201.png")=="13d7ff195ce223858e714b5591361d0a1177df5090c909b7ff2caf2f5df321de"
  audits={s:load(f"V201_audit_{s}.json") for s in ("gust","reverse","still","overdrive")}

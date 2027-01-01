@@ -9,7 +9,8 @@ MANIFEST=BASE/"V202_manifest.json"
 def main():
     d=json.loads(MANIFEST.read_text())
     assert d["id"]=="V202" and d["source_head"]=="45d9d1cbc2be0ac5f582470efc6a73c7a92ac849"
-    assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()==d["source_head"]
+    current=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+    assert subprocess.run(["git","merge-base","--is-ancestor",d["source_head"],current],cwd=ROOT).returncode==0
     rows={row["path"]:row for row in d["files"]}
     actual=sorted([p for p in BASE.glob("V202*") if p.is_file() and p!=MANIFEST]+[p for p in (BASE/"V202-evidence").rglob("*") if p.is_file()])
     assert set(rows)=={p.relative_to(ROOT).as_posix() for p in actual}

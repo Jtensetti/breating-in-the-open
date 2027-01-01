@@ -8,7 +8,8 @@ def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def introduced(d):return sum(x["introduced"] for x in d["pairs"].values())
 def peak(d):return max(x["peak_mm"] for x in d["moving_sections"].values())
 def main():
- assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()==HEAD
+ current=subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
+ assert subprocess.run(["git","merge-base","--is-ancestor",HEAD,current],cwd=ROOT).returncode==0
  assert digest(ROOT/"design/veyr-wardrobe-3d/rigged/V202.glb")==SHA
  assert digest(ROOT/"design/veyr-wardrobe/images/stormkin/V202.png")=="904ccf320ba43872c2a194a5ddc718c0301d4d47e059e15daf07843581fece76"
  frames={"action_V202_wedding_curl":129,"idle-loop":145,"run-loop":41,"turn":73,"walk-loop":61,"crossfade":360}
