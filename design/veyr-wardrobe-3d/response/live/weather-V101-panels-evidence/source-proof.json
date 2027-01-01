@@ -1,0 +1,12 @@
+{
+  "id": "V101",
+  "branch_head": "4e9161b47ad3482ef5b44a7fe0a068203f77a9cf",
+  "rigged_glb_sha256": "5afde9eddae4da71f4a435907c7e43c427da5126bc5b2956cb55468f927b9df6",
+  "model_source": "src/v101.py",
+  "model_source_sha256": "6480f2975d0d63b3ddcc99ce056f22a1b3339559f2bee51e557193996ec96826",
+  "concept_sha256": "a0f852d3324f98d92b9f25200f3052db1d7705e1b31e0bcef6e0703e485eb7da",
+  "rig": {"joints": 40, "weighted_joints": 30, "meshes": 44, "vertices": 18607},
+  "clips": ["action_V101_measure", "idle-loop", "run-loop", "turn", "walk-loop"],
+  "live_owned_bones": ["map", "crease", "cross"],
+  "animator_owned_grip_bones": ["hand.L", "GripL", "index", "middle", "ring", "little", "thumb"]
+}

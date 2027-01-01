@@ -1,0 +1,19 @@
+{
+  "id": "V101",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "sha256": "5afde9eddae4da71f4a435907c7e43c427da5126bc5b2956cb55468f927b9df6",
+  "checks": 20192,
+  "failures": 0,
+  "dry_sum_degrees": 0.0559529096807445,
+  "wet_sum_degrees": 0.0559529096807445,
+  "weather_note": "The fitted point guard limits dry and wet tests to the same 0.05595-degree safe plateau; wet never amplifies the response.",
+  "freeze_max_relative_drift_deg": 0.0,
+  "thaw_max_relative_change_deg": 0.068528041664785,
+  "forced_guard_cases": 324,
+  "forced_guard_rejections": 36,
+  "collapsed_probe_cases": 48,
+  "collapsed_probe_rejections": 48,
+  "map_fold_bones_live_owned": 3,
+  "body_grip_finger_foot_bones_animator_owned": 14,
+  "tested": ["stale hash rejection", "begin/end discipline", "exact unowned-bone restoration", "wet response", "frozen hold", "thaw response", "hitch rejection", "forced angular negatives", "collapsed weighted-probe negatives"]
+}
