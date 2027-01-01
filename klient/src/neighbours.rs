@@ -120,7 +120,7 @@ impl Neighbours {
         Some(fits[p.look as usize % fits.len()])
     }
 
-    /// Adds rows of serial, model, x, y, z, facing, clip, clip rate and `Person::own`.
+    /// Adds rows of serial, model, x, y, z, facing, clip, clip rate, `Person::own`, age and `Life::toil`.
     #[allow(clippy::too_many_arguments)]
     pub fn step(&mut self, world: &Varld, t: f64, eye: Vec3, me: Option<Vec3>, dt: f32, limit: usize, reach: f32, out: &mut Vec<f32>) {
         if self.pace.is_empty() {
@@ -216,7 +216,8 @@ impl Neighbours {
             // Easing knows a walk, so the basket comes after it.
             let clip = if clip == WALK && now.laden { CARRY } else { clip };
             let rate = if clip == WALK || clip == CARRY { s.life.person.speed() / self.pace[s.model] } else { 1. };
-            out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, s.life.person.own()]);
+            let p = &s.life.person;
+            out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, p.own(), p.age as f32, s.life.toil()]);
         }
     }
 

@@ -37,6 +37,16 @@ func _ready() -> void:
 		for fault in faults:
 			failures += 1
 			printerr("FAIL ", fault)
+	# The shader finds scars, beards and grey hair by these. V108 wears a sealed hood.
+	var haired := 0
+	for m: Array in index:
+		if m.size() != 9 or m[0] != "V108" and (m[6] < 0.05 or m[6] > 0.45 or m[7] == "000000"):
+			failures += 1
+			printerr("FAIL %s has no face in index.json" % m[0])
+		elif m[8] != "": haired += 1
+	if haired < 80:
+		failures += 1
+		printerr("FAIL only %d characters have hair to dye" % haired)
 	print("WARDROBE %s · %d characters · %d failures" % ["DONE" if failures == 0 else "FAILED", ids.size(), failures])
 	get_tree().quit(mini(failures, 1))
 

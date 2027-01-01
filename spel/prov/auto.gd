@@ -204,6 +204,7 @@ func bilder() -> void:
 ## times with the use key, then watch the same person for follow=1440 seconds.
 func resident() -> void:
 	await borja(val.get("name", "Reader"))
+	if val.has("portraits"): await _portraits(int(val.portraits)); return
 	var deadline := Time.get_ticks_msec() + 60000
 	while (spel.varld.anvand_nu() + [""])[0] != "greet":
 		if Time.get_ticks_msec() > deadline: await fel("nobody within reach of a greeting"); return
@@ -284,6 +285,32 @@ func resident() -> void:
 		print("WALKED ALONG with a ", who.trade, " · farthest behind %.1f m" % behind)
 		if not round.any(func(r: String) -> bool: return r.ends_with(":work")): await fel("no work seen"); return
 	print("FOLLOWED ", who.id, " ", who.name, " for ", int(length), " s · walked %.0f m · fastest %.2f m/s · undrawn %.1f s · " % [walked, fastest, unseen], round)
+	spel.avsluta()
+
+## Stand two metres in front of one resident after another, as somebody would
+## who stops to talk.
+func _portraits(count: int) -> void:
+	await vanta(6.0)
+	var seen := {}
+	var due := Time.get_ticks_msec() + 90000
+	while seen.size() < count:
+		if Time.get_ticks_msec() > due: break
+		var me: Vector3 = spel.varld.jag().pos
+		var next: ResidentFigure = null
+		for f: ResidentFigure in spel.residents._figures.values():
+			if seen.has(f) or f.basis.y.y < 0.9 or f._present < 1.0 or f.position.distance_to(me) > 28.0: continue
+			if next == null or f.position.distance_to(me) < next.position.distance_to(me): next = f
+		if next == null: await vanta(0.5); continue
+		seen[next] = true
+		for frame in 24:
+			if not is_instance_valid(next): break
+			var face := next.position + Vector3(0, next.model.height * next.build.y * 0.78, 0)
+			spel.fast_kamera = [face + next.basis.z.normalized().rotated(Vector3.UP, 0.35) * 2.0 + Vector3(0, 0.1, 0), face]
+			await get_tree().process_frame
+		if is_instance_valid(next):
+			print("PORTRAIT ", seen.size(), " ", next.model.id, " ", next.model.people)
+			await bild("portrait_%02d_%s" % [seen.size(), next.model.id])
+	print("PORTRAITS DONE: ", seen.size())
 	spel.avsluta()
 
 func _see(what: String, length: float) -> void:

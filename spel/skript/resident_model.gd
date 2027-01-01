@@ -32,3 +32,18 @@ extends Resource
 @export var bowl := Vector3.ZERO
 ## Joints of thigh, shin and foot on the left and right, then neck and head.
 @export var joints := PackedInt32Array()
+## Nose height and reach from the skull, skin, and hair or nothing. From index.json.
+var face := [0.05, 0.12, "000000", ""]
+
+## The bone rows for the shader. The third texel of the last row says how far
+## each joint follows a bent back: the legs stay, the arms and head go along.
+func texture() -> ImageTexture:
+	var row := bones.get_height() - 1
+	var hip := bones.get_pixel(joints[0] * 3 + 1, row).g
+	var neck := bones.get_pixel(joints[6] * 3 + 1, row).g
+	for j in bones.get_width() / 3:
+		var part := roundi(bones.get_pixel(j * 3, row).r)
+		var rest := bones.get_pixel(j * 3 + 1, row)
+		var up := 1.0 if part > 6 or absf(rest.r) > 0.13 and rest.g > hip - 0.02 else smoothstep(0.1, 0.8, (rest.g - hip) / (neck - hip))
+		bones.set_pixel(j * 3 + 2, row, Color(0.0 if part in range(1, 7) else up, 0.0, 0.0, 0.0))
+	return ImageTexture.create_from_image(bones)

@@ -12,9 +12,10 @@ const SPARE := 40
 ## Row value for somebody asleep. The others follow ResidentFigure.Clip.
 const LIE := -1
 ## Numbers per row. See residents::foot in the client library.
-const ROW := 11
+const ROW := 13
 
 var _files := PackedStringArray()
+var _faces := []
 var _models := {}      # index: [ResidentModel, Texture2D]
 var _loading := {}     # index: path
 var _figures := {}     # id: ResidentFigure
@@ -25,6 +26,7 @@ func setup(varld: Node) -> void:
 	var rows := PackedVector4Array()
 	for m: Array in index:
 		_files.append(FOLDER + m[0] + ".res")
+		_faces.append(m.slice(5))
 		rows.append(Vector4(m[1], m[2], m[3], m[4]))
 	varld.resident_cast(rows)
 
@@ -40,7 +42,9 @@ func _collect() -> void:
 		if ResourceLoader.load_threaded_get_status(_files[i]) == ResourceLoader.THREAD_LOAD_IN_PROGRESS: continue
 		var model: ResidentModel = ResourceLoader.load_threaded_get(_files[i])
 		_loading.erase(i)
-		if model: _models[i] = [model, ImageTexture.create_from_image(model.bones)]
+		if model:
+			model.face = _faces[i]
+			_models[i] = [model, model.texture()]
 
 func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) -> void:
 	_collect()
@@ -55,7 +59,7 @@ func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) ->
 			if got.is_empty(): continue
 			figure = ResidentFigure.new()
 			add_child(figure)
-			figure.dress(got[0], got[1], fposmod(id * 0.731, 7.0), rows[r + 8])
+			figure.dress(got[0], got[1], fposmod(id * 0.731, 7.0), rows[r + 8], rows[r + 9], rows[r + 10])
 			figure.set_meta("model", int(rows[r + 1]))
 			_figures[id] = figure
 		seen[id] = true
@@ -66,7 +70,7 @@ func step(varld: Node, hour: float, eye: Vector3, delta: float, quality: int) ->
 			figure.transform = Transform3D(Basis(head.cross(Vector3.UP), head, Vector3.UP), at - head * figure.model.height * 0.5 + Vector3.UP * 0.12).scaled_local(figure.build)
 			clip = 0
 		else:
-			figure.stand(at, rows[r + 5], Vector2(rows[r + 9], rows[r + 10]), eye, delta)
+			figure.stand(at, rows[r + 5], Vector2(rows[r + 11], rows[r + 12]), eye, delta)
 		figure.step(delta, clip, rows[r + 7], at.distance_to(eye) < CLOSE[quality], false)
 	for id: int in _figures.keys():
 		if not seen.has(id):

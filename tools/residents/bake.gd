@@ -20,6 +20,8 @@ const BODIES := ["Woman", "Man", "Child"]
 const PARTS := ["thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R", "neck", "head"]
 ## Height of the hip joint above the floor for somebody on a bench.
 const SEAT := 0.56
+## From the middle of the basket in resident_figure.gd to a hand under its rim.
+const RIM := 0.19
 const ARMS := ["upper_arm.L", "forearm.L", "hand.L", "upper_arm.R", "forearm.R", "hand.R"]
 const FLAGS := Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES \
 	| (Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT) \
@@ -74,6 +76,9 @@ func _bake(plate: Dictionary, from: String) -> bool:
 			model.near = mesh
 			model.height = mesh.get_aabb().end.y
 			_clips(model, scene, skeleton, body.skin)
+			# A basket rests against a round belly, not inside it.
+			for v: Vector3 in mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+				if absf(v.x) < 0.12 and absf(v.y - model.hold.y) < 0.12: model.hold.z = maxf(model.hold.z, v.z + 0.02)
 		else:
 			model.far = mesh
 		scene.free()
@@ -276,6 +281,13 @@ func _carrying(skeleton: Skeleton3D) -> void:
 		["forearm.L", Vector3.RIGHT, -1.15],
 		["forearm.R", Vector3.RIGHT, -1.15],
 	])
+	# Turn each forearm in until its hand meets the rim of the basket.
+	for side: Array in [["L", -1.0], ["R", 1.0]]:
+		var elbow := skeleton.get_bone_global_pose(skeleton.find_bone("forearm." + side[0])).origin
+		var reach := skeleton.get_bone_global_pose(skeleton.find_bone("hand." + side[0])).origin - elbow
+		var flat := Vector2(reach.x, reach.z)
+		var want := asin(clampf((-side[1] * RIM - elbow.x) / flat.length(), -1.0, 1.0))
+		_bend(skeleton, [["forearm." + side[0], Vector3.UP, want - atan2(flat.x, flat.y)]])
 
 func _hands(skeleton: Skeleton3D) -> Vector3:
 	var middle := Vector3.ZERO
@@ -319,12 +331,64 @@ func _seated(skeleton: Skeleton3D, bone: int) -> Transform3D:
 	return down
 
 ## Region, body, pace and race let the client plan a street without loading anyone.
+## Where the nose ends, up and ahead of the skull joint, then the colour of the
+## skin and of the hair. Hair is empty for peoples without any, and under hats.
+const COATED := ["Knytlings", "Birdfolk", "Foxfolk", "Bearfolk"]
+const HAIRED := ["Elves", "Wingfolk", "Hornfolk"]
+## Hats and bands the search takes for hair.
+const HATS := ["V213", "V220"]
+func _face(m: ResidentModel) -> Array:
+	var a := m.near.surface_get_arrays(0)
+	var row := m.bones.get_height() - 1
+	var at_skull := m.bones.get_pixel(m.joints[7] * 3 + 1, row)
+	var skull := Vector3(at_skull.r, at_skull.g, at_skull.b)
+	var nose := Vector3.ZERO
+	var skin := Color.BLACK
+	var head := []
+	for i: int in a[Mesh.ARRAY_VERTEX].size():
+		var lead := 0
+		for k in 4:
+			if a[Mesh.ARRAY_CUSTOM1][i * 4 + k] > a[Mesh.ARRAY_CUSTOM1][i * 4 + lead]: lead = k
+		if roundi(m.bones.get_pixel(a[Mesh.ARRAY_CUSTOM0][i * 4 + lead] * 3, row).r) != PARTS.size(): continue
+		var p: Vector3 = a[Mesh.ARRAY_VERTEX][i] - skull
+		var c: Color = a[Mesh.ARRAY_COLOR][i]
+		if c.a > 0.02: continue
+		head.append([p, c])
+		if absf(p.x) < 0.02 and p.y > 0.015 and p.y < 0.13 and p.z > nose.z:
+			nose = p
+			skin = c
+	# A nose is black and a beak is horn. Fur, feathers and scales show on the
+	# cheek, where Knytlings also have large amber eyes.
+	if m.people in COATED: skin = _most(head, func(p: Vector3, c: Color) -> bool: return absf(p.y - nose.y) < 0.06 and absf(p.x) > 0.04 and (m.people != "Knytlings" or c.g > c.r), skin)
+	# The most common colour behind the face that is not skin. Horns stand to the side.
+	var hair := Color.BLACK
+	if m.people in HAIRED and m.id not in HATS:
+		hair = _most(head, func(p: Vector3, c: Color) -> bool: return p.z < 0.03 and p.y > -0.03 and absf(p.x) < 0.085 and _far(c, skin) > 0.2, hair)
+	return [snappedf(nose.y, 0.001), snappedf(nose.z, 0.001), skin.to_html(false), "" if hair == Color.BLACK else hair.to_html(false)]
+
+## The mean of the most common shade among the head vertices that `fits` takes.
+func _most(head: Array, fits: Callable, otherwise: Color) -> Color:
+	var bins := {}
+	for h: Array in head:
+		if not fits.call(h[0], h[1]): continue
+		var key := Vector3i(h[1].r * 12.0, h[1].g * 12.0, h[1].b * 12.0)
+		if not bins.has(key): bins[key] = [0, Color(0, 0, 0)]
+		bins[key][0] += 1
+		bins[key][1] += h[1]
+	var best := [40, otherwise * 40.0]
+	for b: Array in bins.values():
+		if b[0] > best[0]: best = b
+	return best[1] / best[0]
+
+func _far(a: Color, b: Color) -> float:
+	return Vector3(a.r - b.r, a.g - b.g, a.b - b.b).length()
+
 func _index() -> void:
 	var rows := []
 	for file in DirAccess.get_files_at("res://residents"):
 		if file.get_extension() != "res": continue
 		var m: ResidentModel = load("res://residents/" + file)
-		rows.append([m.id, m.region, m.body, snappedf(m.pace, 0.001), RACES.find(m.people)])
+		rows.append([m.id, m.region, m.body, snappedf(m.pace, 0.001), RACES.find(m.people)] + _face(m))
 	var out := FileAccess.open("res://residents/index.json", FileAccess.WRITE)
 	out.store_string("[\n" + ",\n".join(rows.map(JSON.stringify)) + "\n]\n")
 	print("INDEX of %d characters" % rows.size())

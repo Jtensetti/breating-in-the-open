@@ -329,6 +329,19 @@ pub struct Life {
 const CUSTOM: [(f32, f32); 4] = [(-0.4, 0.40), (0.1, 0.30), (-0.8, 0.15), (0.8, 0.55)];
 
 impl Life {
+    /// How hard the day's work is on cloth, from 0 to 1. Ledgers pay for a new
+    /// coat, a forge burns holes in the old one.
+    pub fn toil(&self) -> f32 {
+        use RoomUse::*;
+        match self.work.map(|w| w.1) {
+            Some(CountingHouse | Archive) => 0.1,
+            Some(Market) => 0.3,
+            Some(Bakery | Dairy | SeedStore | WoolHouse) => 0.5,
+            Some(Laundry | CiderPress | NetLoft) => 0.7,
+            Some(Smithy | Cooperage) => 0.9,
+            Some(Home) | None => 0.45,
+        }
+    }
     /// Second of the day at which this person gets up.
     fn wake(&self) -> f32 {
         let p = &self.person;

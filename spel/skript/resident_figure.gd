@@ -13,6 +13,12 @@ const THINGS := {
 	Clip.EAT: [[0.0, 0.0, CLAY], [0.045, 0.0, CLAY], [0.082, 0.055, CLAY], [0.074, 0.055, CLAY], [0.066, 0.042, Color(0.80, 0.52, 0.22)], [0.0, 0.046, Color(0.86, 0.60, 0.28)]],
 	Clip.CARRY: [[0.0, 0.0, WICKER], [0.15, 0.0, WICKER], [0.20, 0.10, WICKER * 1.12], [0.21, 0.20, WICKER], [0.185, 0.20, WICKER * 0.7], [0.17, 0.17, Color(0.74, 0.24, 0.17)], [0.10, 0.24, Color(0.86, 0.55, 0.20)], [0.0, 0.26, Color(0.55, 0.62, 0.24)]],
 }
+## Hair from black to straw and rust.
+const HAIR := [Color("1d1716"), Color("3a2419"), Color("5a3722"), Color("84502b"), Color("b98a4c"), Color("8c3a1e")]
+## Paint of Kharoven, Merrowen, Skeld and Tavara, in the order of ResidentModel.region.
+const INK := [Color("c9552e"), Color("20586f"), Color("25233f"), Color("2f5d3a")]
+const FURRED := ["Foxfolk", "Bearfolk"]
+const COATED := ["Knytlings", "Birdfolk", "Foxfolk", "Bearfolk"]
 static var _things := {}
 
 var model: ResidentModel
@@ -33,11 +39,12 @@ var _spin := 0.0
 var _look := Vector2.ZERO
 var _own := 0.0
 var _slope := Vector2.ZERO
+var _stoop := 0.0
 var _held: MeshInstance3D
 
 ## `own` is one number from 0 to 1. Each trait reads it at its own stride, so
 ## tall people are not all stout or dressed in red.
-func dress(from: ResidentModel, bones: Texture2D, phase: float, own := -1.0) -> void:
+func dress(from: ResidentModel, bones: Texture2D, phase: float, own := -1.0, years := 30.0, toil := 0.4) -> void:
 	model = from
 	mesh = model.far
 	_time = phase
@@ -57,10 +64,46 @@ func dress(from: ResidentModel, bones: Texture2D, phase: float, own := -1.0) -> 
 		build = Vector3(girth, lerpf(0.95, 1.05, fposmod(own * 7.7, 1.0)), girth)
 		# A small turn of the dye keeps a region's colours its own.
 		mat.set_shader_parameter("dye", Vector3(lerpf(-0.5, 0.5, own), lerpf(0.72, 1.08, fposmod(own * 5.1, 1.0)), lerpf(0.78, 1.1, fposmod(own * 11.9, 1.0))))
-		mat.set_shader_parameter("tone", lerpf(0.84, 1.08, fposmod(own * 23.7, 1.0)))
+		_traits(mat, own, years, toil)
 	material_override = mat
 	# Reaching arms and long strides leave the box of the rest pose.
 	extra_cull_margin = 1.0
+
+## What sets one wearer apart from the next: face, frame, hair, marks, age and
+## the state of the clothes. `toil` is how hard their work is on cloth.
+func _traits(mat: ShaderMaterial, own: float, years: float, toil: float) -> void:
+	var r := func(k: int) -> float: return fposmod(sin(own * 913.7 + k * 57.31) * 43758.5453, 1.0)
+	var child := model.body == 2
+	var old := 0.0 if child else smoothstep(48.0, 76.0, years + 10.0 * r.call(0))
+	var warm := lerpf(-0.05, 0.05, r.call(1))
+	mat.set_shader_parameter("tone", Vector3(1.0 + warm, 1.0, 1.0 - warm) * lerpf(0.74, 1.10, r.call(2)))
+	mat.set_shader_parameter("nose", Vector2(model.face[0], maxf(0.05, model.face[1])))
+	mat.set_shader_parameter("frame", Vector3(lerpf(-0.012, 0.022, r.call(3)), lerpf(-0.01, 0.07, r.call(4) * r.call(4)) * (0.4 if child else 1.0), lerpf(-0.05, 0.05, r.call(5))))
+	mat.set_shader_parameter("features", Vector4(lerpf(-0.13, 0.16, r.call(6)), lerpf(-0.010, 0.016, r.call(7)), lerpf(-0.006, 0.016, r.call(8)), lerpf(-0.07, 0.09, r.call(9))))
+	_stoop = 0.24 * old + lerpf(-0.05, 0.07, r.call(10))
+	mat.set_shader_parameter("skin_dye", _rgb(Color(model.face[2])))
+	var haired: bool = model.face[3] != ""
+	if haired or model.people in FURRED: mat.set_shader_parameter("greying", old * lerpf(0.65, 1.0, r.call(24)))
+	if haired:
+		mat.set_shader_parameter("wrinkles", old)
+		var was := Color(model.face[3])
+		mat.set_shader_parameter("hair", _rgb(was))
+		mat.set_shader_parameter("hair_dye", _rgb(HAIR[int(r.call(11) * HAIR.size())] if r.call(12) < 0.6 else was))
+		mat.set_shader_parameter("hair_kind", 1.0)
+	if (haired or model.people in FURRED) and model.body == 1 and r.call(13) < 0.55:
+		mat.set_shader_parameter("beard", lerpf(0.006, 0.034, r.call(14)))
+	var marks := Vector4.ZERO
+	if r.call(15) < (0.5 if model.people == "Shadowfolk" else 0.16): marks.x = 1 + int(r.call(16) * 4.0)
+	if haired and not child and r.call(17) < 0.35: marks.y = 1 + model.region
+	if r.call(18) < (0.6 if model.people in COATED else 0.0): marks.z = 1 + int(r.call(19) * 2.0)
+	if not child and r.call(20) < 0.08 + 0.12 * toil: marks.w = -1.0 if r.call(21) < 0.5 else 1.0
+	mat.set_shader_parameter("marks", marks)
+	mat.set_shader_parameter("ink", _rgb(INK[model.region]))
+	mat.set_shader_parameter("wear", clampf(toil + lerpf(-0.25, 0.25, r.call(22)), 0.0, 1.0))
+	mat.set_shader_parameter("weave", int(r.call(23) * 4.0))
+
+static func _rgb(c: Color) -> Vector3:
+	return Vector3(c.r, c.g, c.b)
 
 func rows(clip: Clip, time: float) -> Vector3:
 	var span: Vector3 = [model.idle, model.walk, model.craft, model.sit, model.talk, model.turn, model.eat, model.carry][clip]
@@ -134,13 +177,17 @@ func step(delta: float, clip: Clip, rate: float, close: bool, leaving: bool) -> 
 	_blend = minf(1.0, _blend + delta * 3.5)
 	_present = move_toward(_present, 0.0 if leaving else 1.0, delta * 2.2)
 	var want := model.near if close else model.far
-	if mesh != want: mesh = want
+	if mesh != want:
+		mesh = want
+		(material_override as ShaderMaterial).set_shader_parameter("fine", close)
 	cast_shadow = SHADOW_CASTING_SETTING_ON if close else SHADOW_CASTING_SETTING_OFF
 	var mat: ShaderMaterial = material_override
 	mat.set_shader_parameter("to_rows", rows(_clip, _time))
 	mat.set_shader_parameter("blend", smoothstep(0.0, 1.0, _blend))
 	if _blend < 1.0: mat.set_shader_parameter("from_rows", rows(_old_clip, _old_time))
 	mat.set_shader_parameter("present", _present)
+	# Full hands and a workbench need the arms where the clip has them.
+	if close: mat.set_shader_parameter("stoop", _stoop if clip in [Clip.IDLE, Clip.WALK, Clip.TALK, Clip.TURN] else 0.0)
 
 ## Put the thing that belongs to a clip in the hands, or take it away.
 func _hold(clip: Clip) -> void:
