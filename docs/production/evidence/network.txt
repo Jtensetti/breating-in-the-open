@@ -1,0 +1,255 @@
+Network, 1 January 2027. Bots speak the game's protocol to real server processes on one Mac. No rendered clients, no real distance.
+
+## server robot prov --del delat
+delat:
+  ok  alla loggar in
+  ok  all three see each other where they stand, 0.03 m off at most
+  ok  133 residents stand within 0.01 m of the same spot for all three
+  ok  63 of 63 creatures are the same kind, place and health for a neighbour
+  ok  a jump reaches a neighbour in 110 ms, 95 of 100 within 177 ms (0 ms round trip, 0 % loss, 72 samples)
+  ok  a jump reaches a neighbour in 273 ms, 95 of 100 within 310 ms (100 ms round trip, 2 % loss, 72 samples)
+  ok  a lost client disappears for the others after 13 s
+  ok  the traveller returns to the same place, health and bag, and is seen again
+  ok  one strike leaves the same wound for all three ([Some(0.5568628), Some(0.5568628), Some(0.5568628)])
+  ok  bokföringen går jämnt ut (Ok((3, 4)))
+KLARAD 10 av 10 krav
+
+## server robot prov --del handel
+handel:
+  ok  alla loggar in
+  ok  ett byte flyttar exakt det som lades fram
+  ok  handel mellan folk höjer förtroendet
+  ok  fusk: byta ut varan efter att den andre sagt ja
+  ok  nekas: lägga fram mer än man har
+  ok  nekas: samma sak två gånger så att det blir för mycket
+  ok  nekas: påhittat föremål
+  ok  fusk: samma timmer i ett byte och på torget
+  ok  budet syns på torget
+  ok  köp på torget, med avgift
+  ok  fusk: köpa mer än som finns ger bara det som finns
+  ok  nekas: köpa samma bud igen
+  ok  nekas: köpa utan pengar
+  ok  nekas: sälja pengar
+  ok  nekas: sälja det man inte har
+  ok  nekas: handla på torget från en annan ort
+  ok  nekas: byta med någon långt bort
+  ok  nekas: smida utan smedja och material
+  ok  nekas: bära det man inte har
+  ok  alla loggar in
+  ok  allt finns kvar efter en hård krasch
+  ok  bokföringen går jämnt ut (Ok((8, 6)))
+KLARAD 22 av 22 krav
+
+## server robot prov --del klan
+klan:
+  ok  alla loggar in
+  ok  en klan grundas och kostar
+  ok  nekas: samma klannamn igen
+  ok  nekas: två klaner
+  ok  nekas: bjuda in någon från ett annat folk
+  ok  nekas: bjuda in utan att leda
+  ok  fusk: gå med utan inbjudan
+  ok  gå med efter inbjudan
+  ok  nekas: en vanlig medlem grundar bas
+  ok  basen står på kartan
+  ok  nekas: två baser
+  ok  nekas: bas tätt intill en annan
+  ok  muren syns för alla
+  ok  nekas: bygga utom räckhåll
+  ok  nekas: bygga i en mur
+  ok  nekas: bygga en boss
+  ok  nekas: bygga på en plats som inte är ett tal
+  ok  nekas: bygga i andras bas
+  ok  nekas: belägra en nybyggd bas
+  ok  fusk: riva muren utan belägring
+  ok  alla loggar in
+  ok  nekas: belägra egen bas
+  ok  belägringen är förannonserad till försvararnas timme
+  ok  nekas: två belägringar samtidigt
+  ok  nekas: flytta timmen när belägringen är utlyst
+  ok  alla loggar in
+  ok  fusk: börja före utsatt tid
+  ok  nekas: bygga under pågående belägring
+  ok  fusk: en tredje klan passar på
+  ok  angriparen kan riva muren när timmen är inne
+  ok  faller hjärtstenen faller basen
+  ok  ledarskapet går vidare när ledaren lämnar
+  ok  nekas: skenklan belägrar direkt
+  ok  bokföringen går jämnt ut (Ok((10, 5)))
+KLARAD 34 av 34 krav
+
+## server robot prov --del strid
+strid:
+  ok  alla loggar in
+  ok  samma folk kan inte skada varandra
+  ok  vaksamma folk kan inte skada varandra på Ytan
+  ok  ingen skadas i en fredad by
+  ok  fientliga folk kan slåss på Ytan
+  ok  skyddet dämpar slag mot svagare (3.9 skada)
+  ok  den som jagar nybörjare blir märkt inför hela världen
+  ok  den märkte är laglig för alla, även vaksamma
+  ok  den som stoppar den märkte får belöning
+  ok  belöningen tas ur den märktes ficka: inga nya pengar
+  ok  märkningen är sonad
+  ok  duell kräver ett ja
+  ok  duellen avgörs utan att någon förlorar något
+  ok  bokföringen går jämnt ut (Ok((12, 8)))
+KLARAD 14 av 14 krav
+
+## server robot prov --del krig
+krig:
+  ok  alla loggar in
+  ok  jämnt läge: ingen tar pelaren
+  ok  den som håller platsen tar pelaren
+  ok  alla får veta det
+  ok  erövringen höjer inte någons förtroende
+  ok  grupper kan blanda folk
+  ok  nekas: gå in i en dungeon långt ifrån porten
+  ok  bokföringen går jämnt ut (Ok((12, 4)))
+KLARAD 8 av 8 krav
+
+## server robot prov --del karavan
+karavan:
+  ok  alla loggar in
+  ok  nekas: skicka karavan utan insats
+  ok  nekas: skicka karavan till där man står
+  ok  nekas: skicka karavan mitt i vildmarken
+  ok  insatsen ligger i vagnen
+  ok  nekas: två karavaner samtidigt
+  ok  karavanen kommer längs vägen
+  ok  fusk: råna sitt eget folk
+  ok  en fientlig rånare får en del av lasten
+  ok  rån skapar aldrig pengar
+  ok  en karavan från hembyn
+  ok  alla loggar in
+  ok  försvinner vagnen i en krasch får ägaren tillbaka insatsen, varken mer eller mindre
+  ok  med eskort når karavanen fram och ger vinst
+  ok  bokföringen går jämnt ut (Ok((13, 10)))
+KLARAD 15 av 15 krav
+
+## server robot prov --del chatt
+chatt:
+  ok  alla loggar in
+  ok  nära: hörs bara i närheten
+  ok  folk: hörs bara av det egna folket
+  ok  världen: hörs av alla
+  ok  viskning: bara mottagaren
+  ok  grupp och klan hörs inte utanför
+  ok  nekas: viska till någon som inte finns
+  ok  den man blockerat hörs inte
+  ok  blockeringen går att häva
+  ok  långa och tomma rader stoppas
+  ok  den som skräpar ner bromsas (0 av 60 rader)
+  ok  rapporten sparas hos den som driver världen
+  ok  bokföringen går jämnt ut (Ok((4, 5)))
+KLARAD 13 av 13 krav
+
+## server robot prov --del fusk
+fusk:
+  ok  alla loggar in
+  ok  riktning 1e9: 10.0 m på 1,9 s
+  ok  riktning oändlig: 4.6 m på 1,9 s
+  ok  riktning inte ett tal: 1.7 m på 1,9 s
+  ok  tio gånger fler steg: 24.3 m på 4 s
+  ok  påstå att man är någon annanstans
+  ok  slå någon utom räckhåll
+  ok  slå tjugo gånger fortare: 18 skada på 2 s
+  ok  nekas: tillverka pengar
+  ok  nekas: tillverka påhittat
+  ok  inget föremål och inget folkbyte gick igenom
+  ok  vakna upp och gå ut fungerar inte som resa
+  ok  logga in som någon annan
+  ok  ändrad karaktärsfil ger inga saker (0 bris, styrka 0)
+  ok  ändrad karaktärsfil, import på: styrka 0 av högst 189, ingen klan och inget på kroppen
+  ok  en äkta karaktärsfil tar med sig sakerna (100 av 100 bris)
+  ok  en enda ändrad siffra i en äkta fil: 0 bris
+  ok  alla loggar in
+  ok  ändrad karaktärsfil nekas i en öppen värld
+  ok  20 000 skräppaket stör ingen
+coordinator: lost worker 2, 1 remaining
+  ok  skräp på den interna porten stör ingen
+  ok  bokföringen går jämnt ut (Ok((6, 7)))
+KLARAD 22 av 22 krav
+
+## cargo test --release -p server --test kites_end --test wayside
+test klockan_ringer_med_bara_sten_och_lina ... ok
+test tva_flaskor_delar_en_skvatt ... ok
+test tva_spelare_ser_samma_sten_och_samma_slag ... ok
+test vatten_och_glod_fran_olika_spelare_ger_flyttbar_anga ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 32.13s
+test appearance::callings_follow_the_traveller_across_reconnect_and_legacy_viewers ... ok
+test expanse::two_players_share_the_felled_birch_and_only_one_keeps_the_wood_after_reload ... ok
+test expanse::hooked_rift_cinder_road_survives_a_restart_in_both_directions ... ok
+test expanse::three_floors_at_one_distant_address_survive_a_real_walk_and_restart ... ok
+test expanse::split_quay_save_on_the_gangway_and_finish_on_the_far_bank ... ok
+test expanse::save_beside_a_bed_at_thimble_wood_and_walk_back_to_the_farm_lane_after_restart ... ok
+test joby_wren_remembers_discoveries_and_lights_turnspit_once ... ok
+test quays::freight_crowd_survives_unloading_and_restart ... ignored, real one-minute idle load per layout with independent client sockets
+test menu_close_keeps_sub_metre_movement ... ok
+test a_pre_journal_character_can_keep_two_jobs_through_restart ... ok
+test menu_close_keeps_the_last_walk_between_checkpoints ... ok
+test relay::rescue_marks_follow_the_reader_across_layers_and_a_restored_host ... ok
+test quays::shell_drain_releases_for_a_companion_and_remembers_the_lower_refuge ... ok
+test strait::swimmer_returns_on_dry_land_without_changing_the_previous_world ... ok
+test strait::the_previous_salt_pan_reopens_on_the_load_and_can_roll_back ... ok
+test windfall::the_net_is_shared_but_hettie_pays_only_the_witness ... ok
+test saddle::the_return_ride_can_finish_on_a_restored_host ... ok
+test inkwell::the_orange_line_survives_trade_and_host_restore ... ok
+test lost_receipt_recovers_once_and_a_late_neighbour_can_help ... ok
+test result: ok. 18 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 64.72s
+
+## server robot last --antal 1100 --strid 560 --noder 4 --tid 35
+nej: 37
+nej: 96
+nej: 123
+coordinator: lost worker 1, 3 remaining
+coordinator: lost worker 3, 2 remaining
+coordinator: lost worker 4, 1 remaining
+coordinator: lost worker 2, 0 remaining
+  process 1: 4.0 ms per steg (högst 8), tappade varv 0, 257 spelare, 937 varelser
+  process 2: 6.7 ms per steg (högst 13), tappade varv 0, 417 spelare, 689 varelser
+  process 3: 4.3 ms per steg (högst 10), tappade varv 0, 221 spelare, 696 varelser
+  process 4: 4.6 ms per steg (högst 10), tappade varv 0, 204 spelare, 572 varelser
+  robotar inne 1100 av 1100; i samma strid 413 (median), 87 (minst)
+  4634793 träffhändelser sedda av robotarna, 330 direktbyten, 871 torgbesök, 93.9 km gång, 1781 cellbyten mellan processer, 0 ominloggningar, längsta tystnad 565 ms
+  robotarnas egen tid 4.0 ms per varv, 107 kbit/s per robot
+  väskor: 1100 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((3540, 1305)) (före: (1100, 1101))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KLARAD last: 1100 robotar, 4 processer, 560 stridande, 0 dödade processer
+
+## server robot last --antal 600 --strid 260 --noder 3 --tid 45 --doda 5
+coordinator: lost worker 2, 2 remaining
+  process 0 dödad och ersatt
+coordinator: lost worker 3, 2 remaining
+  process 1 dödad och ersatt
+coordinator: lost worker 1, 2 remaining
+  process 2 dödad och ersatt
+coordinator: lost worker 4, 2 remaining
+  process 0 dödad och ersatt
+coordinator: lost worker 5, 2 remaining
+  process 1 dödad och ersatt
+nej: 22
+nej: 81
+coordinator: lost worker 8, 2 remaining
+coordinator: lost worker 6, 1 remaining
+coordinator: lost worker 7, 0 remaining
+  process 1: 3.8 ms per steg (högst 29), tappade varv 0, 178 spelare, 1103 varelser
+  process 3: 5.9 ms per steg (högst 20), tappade varv 0, 211 spelare, 633 varelser
+  process 4: 4.2 ms per steg (högst 39), tappade varv 0, 173 spelare, 943 varelser
+  process 5: 4.6 ms per steg (högst 63), tappade varv 0, 191 spelare, 1097 varelser
+  process 6: 4.8 ms per steg (högst 53), tappade varv 0, 194 spelare, 1000 varelser
+  process 7: 3.9 ms per steg (högst 9), tappade varv 0, 230 spelare, 663 varelser
+  process 8: 3.8 ms per steg (högst 5), tappade varv 0, 176 spelare, 504 varelser
+  robotar inne 483 av 600; i samma strid 154 (median), 104 (minst)
+  1565790 träffhändelser sedda av robotarna, 276 direktbyten, 675 torgbesök, 70.1 km gång, 3006 cellbyten mellan processer, 970 ominloggningar, längsta tystnad 2540 ms
+  robotarnas egen tid 4.0 ms per varv, 90 kbit/s per robot
+  väskor: 600 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((1962, 749)) (före: (600, 601))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KLARAD last: 600 robotar, 3 processer, 260 stridande, 5 dödade processer
+
+## server robot last --antal 1000 --strid 300 --noder 1, 2 and 4 --tid 22 --kapacitet
+KAPACITET noder 1 robotar 1000 HINNER ms 13.4 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+KAPACITET noder 2 robotar 1000 HINNER ms 9.6 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+KAPACITET noder 4 robotar 1000 HINNER ms 6.3 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6

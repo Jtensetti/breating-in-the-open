@@ -15,7 +15,7 @@ LABELS = {
     "klient-bygget": "Packaged client", "klient-kallan": "Source client",
     "texter": "English copy", "inget-tak": "Population limits", "prov-tak": "Population test",
     "prov-handel": "Trade", "prov-klan": "Clans", "prov-strid": "Combat", "prov-krig": "War",
-    "prov-karavan": "Caravans", "prov-chatt": "Chat", "prov-fusk": "Client restrictions",
+    "prov-karavan": "Caravans", "prov-chatt": "Chat", "prov-fusk": "Client restrictions", "prov-delat": "Shared view",
 }
 BATTLE = r"(?<=samma strid )\d+(?= \(median\))"
 TRANSFERS = r"\d+(?= cellbyten mellan processer)"
@@ -97,7 +97,7 @@ for noder, steg in ((1, (1000, 1400, 1800, 2200, 2600)), (2, (1800, 2400, 3000, 
 
 # 3. Run all remaining independent tests in parallel.
 F = [(m, 5) for m in range(4)] + [(m, n) for m in range(4, 9) for n in (8, 16)]
-DELAR = ["handel", "klan", "strid", "krig", "karavan", "chatt", "fusk", "tak"]
+DELAR = ["handel", "klan", "strid", "krig", "karavan", "chatt", "fusk", "tak", "delat"]
 xvfb = ["xvfb-run", "-a", "-s", "-screen 0 1280x960x24"]; bygge = ROT / "build/linux"; bilder = UT / "bilder"; bilder.mkdir()
 jobb = [("genomspelning", ["bash", str(ROT / "tools/utan_nat.sh"), *xvfb, SPEL, "--resolution", "1280x720", "--rendering-driver", "opengl3", "--audio-driver", "Dummy", "--", "genomspelning", f"ut={bilder}", "tempo=4"], dict(vikt=1.5, tid=1700, cwd=bygge, krav=[r"Nätkort i provet: \['lo'\]", r"THE FIRST BREATH IS FREE", r"PLAYTHROUGH COMPLETE"], forbud=GODOTFEL, visa=r"THE FIRST BREATH IS FREE|entered The Underfold|cleared The .*")),
         ("krasch", [SV, "robot", "last", "--antal", "600", "--strid", "260", "--noder", "3", "--tid", "45", "--doda", "5", "--port", "22000"], dict(vikt=1.0, krav=[r"^KLARAD", r" 0 ser något annat", r"revision: Ok"], visa=TRANSFERS + r"|väskor: .*|revision: Ok\S+ \S+")),
@@ -118,7 +118,7 @@ rader = [("A", ok("enhetsprov"), "All unit tests, including every chemistry rule
     ("D", ok("last-1100-4") and set(kapacitet) == {1, 2, 4} and all(k[0] >= 1000 for k in kapacitet.values()), f"1,100 bots on 4 workers. Median number in one battle: {tal('last-1100-4', BATTLE)}. Capacity by worker count: {kap or 'unavailable'}"),
     ("E", ok("krasch"), f"Ledger integrity after killing 5 workers during combat and trade. Transfers between workers: {tal('krasch', TRANSFERS)}"),
     ("F", ok(*[f"rum-{m}-{n}" for m, n in F]), "4 dungeons with 5 players, 5 raids with both 8 and 16 players, 100 ms latency and 2% packet loss"),
-    ("G", ok(*[f"prov-{d}" for d in DELAR[:6]]), "Faction meter, Windspire wars, PvP protection, marking, caravans, trade, clans, bases, sieges and chat, including abuse cases"),
+    ("G", ok("prov-delat", *[f"prov-{d}" for d in DELAR[:6]]), "One shared view of players, residents and creatures. Faction meter, Windspire wars, PvP protection, marking, caravans, trade, clans, bases, sieges and chat, including abuse cases"),
     ("H", ok("prov-fusk"), "Modified clients cannot teleport, create items or deal illegitimate damage"),
     ("I", ok("texter", "klient-bygget", "klient-kallan"), "English UI, keyboard, mouse and controller. Simulated events, no physical gamepad"),
     ("J", ok("bygg", "genomspelning", "klient-bygget") and resultat["filer"][0], "Windows and Linux builds. Only the Linux build is launched and played here")]

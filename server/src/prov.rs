@@ -251,6 +251,50 @@ fn fusk(port: u16) -> bool {
     p.slut()
 }
 /// Punkt C: hundratusen karaktärer i boken, och nästa person kommer ändå in. Utan --tak finns ingen gräns.
+/// Three clients in one world compare what they see, and time how long a step takes to reach a neighbour.
+fn delat(port: u16) -> bool {
+    let mut lives: Vec<_> = { let d = towns::people::district(0); d.town.buildings.iter().take(60).flat_map(|b| d.family(b, 0)).collect() };
+    let q = vec2(455.0, 235.0);
+    let mut p = Prov::ny("delat", port, &[Figur { utr: Some((0, 2)), fron: 40, ..figur("Alva", 0, q, 100) }, figur("Bo", 0, q + vec2(2.0, 0.0), 100), figur("Cia", 0, q + vec2(0.0, 2.0), 100)], "");
+    let seen = |r: &[Robot], by: usize, i: usize| r[by].s.andra.get(&(i as u64 + 1)).map_or(Vec3::INFINITY, |g| g.r.pos);
+    p.kor(1.0);
+    let off = (0..9).filter(|k| k / 3 != k % 3).map(|k| seen(&p.rs, k / 3, k % 3).distance(p.pos(k % 3))).fold(0.0, f32::max);
+    p.krav(&format!("all three see each other where they stand, {off:.2} m off at most"), off < 0.3);
+    let t: Vec<f64> = p.rs.iter().map(|r| r.s.tid()).collect();
+    let apart = lives.iter_mut().map(|l| { let a = l.at(t[0]).at.at; l.at(t[1]).at.at.distance(a).max(l.at(t[2]).at.at.distance(a)) }).fold(0.0, f32::max);
+    p.krav(&format!("{} residents stand within {apart:.2} m of the same spot for all three", lives.len()), lives.len() > 100 && apart < 0.3);
+    // The view ends about 110 m out and differs by where each one stands. Creatures keep moving between packets.
+    let wild = |p: &Prov, i: usize, reach: f32| p.rs[i].s.andra.values().filter(|g| g.ser.id > 3 && g.r.pos.distance(p.pos(i)) < reach).map(|g| (g.ser.id, (g.ser.sort, g.r.pos, g.r.hp))).collect::<std::collections::HashMap<_, _>>();
+    let (mut near, mut same) = (0, 0);
+    for (i, k) in [(0, 1), (1, 2), (2, 0)] { let all = wild(&p, k, f32::MAX); for (id, x) in wild(&p, i, 100.0) { near += 1; same += all.get(&id).is_some_and(|y| x.0 == y.0 && x.1.distance(y.1) < 1.0 && x.2 == y.2) as usize; } }
+    p.krav(&format!("{same} of {near} creatures are the same kind, place and health for a neighbour"), near > 9 && same == near);
+    // One traveller at a time jumps. Count from the key press until each neighbour sees the feet leave the ground.
+    for r in &mut p.rs { r.s.skicka_var = 1; } // As the game client sends
+    for (ms, loss) in [(0, 0.0), (100, 0.02)] {
+        if ms > 0 { for r in &mut p.rs { r.s.daligt_nat(ms / 2, loss); } p.kor(2.0); }
+        let mut lag = vec![];
+        for i in (0..3).cycle().take(36) {
+            let ground: Vec<f32> = (0..3).map(|k| seen(&p.rs, k, i).y).collect(); let mut when = [0.0; 3]; let t = std::time::Instant::now();
+            p.rs[i].hand = Some(Indata { knappar: knapp::HOPP, ..Default::default() });
+            p.tills(0.6, |r| { let now = t.elapsed().as_secs_f32() * 1000.0; if now > 150.0 { r[i].hand = Some(Indata::default()); } for k in 0..3 { if k != i && when[k] == 0.0 && seen(r, k, i).y > ground[k] + 0.05 { when[k] = now; } } false });
+            lag.extend((0..3).filter(|k| *k != i).map(|k| if when[k] > 0.0 { when[k] } else { f32::INFINITY }));
+        }
+        lag.sort_by(f32::total_cmp); let at = |f: usize| lag[lag.len() * f / 100];
+        p.krav(&format!("a jump reaches a neighbour in {:.0} ms, 95 of 100 within {:.0} ms ({ms} ms round trip, {:.0} % loss, {} samples)", at(50), at(95), loss * 100.0, lag.len()), at(95) < ms as f32 + 250.0);
+    }
+    // Leave and return: the neighbour sees both, and everything carried is still there.
+    p.kor(1.5); let (bag, hp) = (p.rs[2].s.mer.saker.clone(), p.rs[2].s.jag.hp); let at = p.pos(2); drop(p.rs.pop());
+    let t = std::time::Instant::now(); let gone = p.tills(40.0, |r| !r[1].s.andra.contains_key(&3)); p.krav(&format!("a lost client disappears for the others after {:.0} s", t.elapsed().as_secs_f32()), gone);
+    let mut r = Robot::ny(&format!("127.0.0.1:{port}"), "Cia", p.varld.clone(), 1); r.hand = Some(Indata::default()); p.rs.push(r);
+    let back = p.tills(10.0, |r| r[2].s.fas == Fas::Inne && r[1].s.andra.contains_key(&3)); p.kor(0.5);
+    p.krav("the traveller returns to the same place, health and bag, and is seen again", back && p.pos(2).distance(at) < 0.5 && p.rs[2].s.jag.hp >= hp - 0.1 && p.rs[2].s.mer.saker == bag);
+    // Combat: one strikes, the others see the same wound.
+    let target = p.rs[0].s.andra.values().filter(|g| g.ser.sort == Sort::Ragbock).min_by(|x, y| x.r.pos.distance(p.pos(0)).total_cmp(&y.r.pos.distance(p.pos(0)))).map_or(0, |g| g.ser.id);
+    let hit = p.sla(0, target, 40.0, |r| r[0].s.andra.get(&target).is_some_and(|g| g.r.hp < 0.95)); p.kor(0.3);
+    let hp: Vec<Option<f32>> = p.rs.iter().map(|r| r.s.andra.get(&target).map(|g| g.r.hp).filter(|h| *h > 0.0)).collect();
+    p.krav(&format!("one strike leaves the same wound for all three ({hp:?})"), hit && hp.iter().all(|h| *h == hp[0]));
+    p.slut()
+}
 fn tak(port: u16) -> bool {
     let fil = provfil("tak"); let v: Vec<Figur> = (0..100_000).map(|i| figur(&format!("Nr{i}"), (i % 4) as u8, LA, 1)).collect(); forbered(&fil, &v); drop(v);
     let mut p = Prov { tempo: 1, rs: vec![], fil, port, s: None, fel: 0, antal: 0, varld: Rc::new(Varld::ny()), namn: ["Nr0", "Nr50000", "Nr99999"].map(String::from).to_vec() };
@@ -281,5 +325,5 @@ pub fn scen(del: &str, port: u16, sek: f32) -> bool {
 }
 pub fn kor(del: &str, port: u16) -> bool {
     println!("{del}:");
-    match del { "tak" => tak(port), "handel" => handel(port), "klan" => klan(port), "strid" => strid(port), "krig" => krig(port), "karavan" => karavan(port), "chatt" => chatt(port), "fusk" => fusk(port), _ => false }
+    match del { "tak" => tak(port), "handel" => handel(port), "klan" => klan(port), "strid" => strid(port), "krig" => krig(port), "karavan" => karavan(port), "chatt" => chatt(port), "fusk" => fusk(port), "delat" => delat(port), _ => false }
 }

@@ -35,6 +35,12 @@ With one world process, the last passing run had 1,800 players and the first fai
 
 The server's CPU timer reads Linux files in `/proc`. Zero readings in the Mac log mean unavailable data. Load, individual dropped ticks and connection status remain visible separately. Running bots on the same machine prevents isolation of the first component to exhaust CPU time. Repeat on separate hardware over longer windows with real network distances and a mix of graphical clients before quoting operational capacity.
 
+## Shared view and delay, 1 January 2027
+
+[Log](production/evidence/network.txt). Three clients in one world compared what they saw. They agreed on each other's position within 0.03 m, on 133 residents within 0.02 m and on every creature within 100 m. All three read the same health from a wounded creature. A jump reached a neighbour's client in about 0.1 seconds. With 100 ms of added round trip and 2% loss it took about 0.3 seconds. A client that vanished without a goodbye stood in the world for 13 seconds before the others lost sight of it, then came back to the same place with the same bag.
+
+The load test from December gave 1,100 connected of 1,100, a median of 413 near the battle site, 6.7 ms per step in the busiest process and no dropped step. Each bot received 107 kbit/s. Killing five world processes under 600 bots left every bag equal to the ledger. One, two and four processes carried 1,000 bots at 13.4, 9.6 and 6.3 ms. The upper limits were not searched again.
+
 ## Reproduction
 
 Build the server with `cargo build --frozen --release -p server`. Run one test at a time in a separate temporary directory for test worlds. The second command terminates five of the test's own subprocesses. These commands retain the historical test identifiers.
@@ -43,6 +49,8 @@ Build the server with `cargo build --frozen --release -p server`. Run one test a
 target/release/server robot last --antal 1100 --strid 560 --noder 4 --tid 35 --port 21000
 target/release/server robot last --antal 600 --strid 260 --noder 3 --tid 45 --doda 5 --port 22000
 target/release/server robot last --antal 1000 --strid 300 --noder 1 --tid 22 --port 21200 --kapacitet
+target/release/server robot prov --del delat --port 23400
+python3 tools/soak.py target/release/server
 ```
 
 Vary the player and node counts according to the table. Follow [verifiera.py](../tools/verifiera.py) and stop each series when it falls behind. Runs with two and four processes at 1,000 bots are additional comparisons. The [bot code](../server/src/robot.rs) gives the exact conditions determining each result.
