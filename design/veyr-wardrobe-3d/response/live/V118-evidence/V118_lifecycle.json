@@ -1,0 +1,21 @@
+{
+  "checks": 111074,
+  "crossfades_exercised": 25,
+  "decision": "no live ownership accepted",
+  "environmental_samples": 1500,
+  "failure_messages": [],
+  "failures": 0,
+  "id": "V118",
+  "live_owned_bones": 0,
+  "max_animator_owned_pose_mutation_m": 0.0,
+  "scenarios": [
+    "dry-gust",
+    "reverse-gust",
+    "updraft-carrier",
+    "wet",
+    "frozen-thaw"
+  ],
+  "scope": "Godot 4.8 exact-import negative control; no live response, collision, cloth, hardware, crowd, global, or performance acceptance claim.",
+  "sha256": "ed6798914af44dd7c76b5416a92cc39a6c564e494a007b065a79313ac91edfcd",
+  "unsafe_control_animator_owned_ear_write_detected": true
+}

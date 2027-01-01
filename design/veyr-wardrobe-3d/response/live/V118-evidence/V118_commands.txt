@@ -1,0 +1,14 @@
+# Run from repository root at 620658874be15ef68cf60dece19c9588baa07e0f.
+python3 design/veyr-wardrobe-3d/response/live/V118_ownership_audit.py design/veyr-wardrobe-3d/rigged/V118.glb design/veyr-wardrobe/images/skeld-watch/V118.png design/veyr-wardrobe-3d/response/live/V118-evidence/V118_ownership.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P design/veyr-wardrobe-3d/response/live/V118_action_audit.py -- design/veyr-wardrobe-3d/rigged/V118.glb design/veyr-wardrobe-3d/response/live/V118-evidence/V118_action.json
+godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V118_test_ownership.gd -- design/veyr-wardrobe-3d/rigged/V118.glb design/veyr-wardrobe-3d/response/live/V118-evidence/V118_ownership.json design/veyr-wardrobe-3d/response/live/V118-evidence/V118_lifecycle.json
+python3 design/veyr-wardrobe-3d/src/validate_rig.py design/veyr-wardrobe-3d/rigged/V118.glb > design/veyr-wardrobe-3d/response/live/V118-evidence/V118_validate_rig.log 2>&1
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P design/veyr-wardrobe-3d/response/live/V118_visual.py -- design/veyr-wardrobe-3d/rigged/V118.glb /tmp/V118-visual
+cp /tmp/V118-visual/*.jpg /tmp/V118-visual/V118_visual.json design/veyr-wardrobe-3d/response/live/V118-evidence/
+python3 design/veyr-wardrobe-3d/response/live/V118_make_comparison.py design/veyr-wardrobe/images/skeld-watch/V118.png design/veyr-wardrobe-3d/response/live/V118-evidence design/veyr-wardrobe-3d/response/live/V118-evidence
+python3 design/veyr-wardrobe-3d/response/live/V118_verify.py . design/veyr-wardrobe-3d/response/live/V118-evidence design/veyr-wardrobe-3d/response/live/V118-evidence/V118_verification.json
+python3 design/veyr-wardrobe-3d/response/live/V118_build_manifest.py . design/veyr-wardrobe-3d/response/live/V118_manifest.json
+
+# No multi-megabyte per-frame trace is created. V118_action.json stores compact
+# aggregate BVH, triangle, spacing and contact metrics; /tmp contains render
+# intermediates only and is outside the manifest.
