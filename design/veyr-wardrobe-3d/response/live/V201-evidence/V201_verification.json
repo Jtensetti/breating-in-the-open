@@ -1,0 +1,27 @@
+{
+  "id": "V201",
+  "verified": true,
+  "decision": "ACCEPT_BOUNDED_TWO_RIBBON_RESPONSE",
+  "source_head": "45d9d1cbc2be0ac5f582470efc6a73c7a92ac849",
+  "close_glb_sha256": "30b1661620963890721179f429e2124362ebaa8abe201de0cea55db8f53dd74c",
+  "retained_limit_degrees_per_chain": 2.0,
+  "owned_bones": 4,
+  "normal": {
+    "poses_each": 809,
+    "named_pairs_each": 71,
+    "pair_pose_checks_each": 57439,
+    "gust_peak_mm": 12.176794052124023,
+    "reverse_peak_mm": 12.220621109008789,
+    "still_peak_mm": 0.00035793817369267344,
+    "introduced_contacts": 0
+  },
+  "negative_control": {
+    "degrees": 25,
+    "pair": "Right streaming ribbon / Ochre brim",
+    "introduced_pair_poses": 178,
+    "peak_mm": 151.53878784179688,
+    "runtime_guard_rejections": 189
+  },
+  "lifecycle_checks": 22649,
+  "limits": "Discrete exact-topology 60 Hz Blender BVH plus fitted Godot proxies; no continuous cloth, GPU, alpha-sort, LOD, crowd or hardware claim."
+}

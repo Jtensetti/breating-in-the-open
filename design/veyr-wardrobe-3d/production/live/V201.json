@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "V201",
+  "title": "The Race in Oruun",
+  "close_sha256": "30b1661620963890721179f429e2124362ebaa8abe201de0cea55db8f53dd74c",
+  "passed": true,
+  "decision": "Accept the bounded two-ribbon post-animation response at 2 degrees per independent chain. The mirrored right rest axis is corrected while the hat, jacket, scalloped yoke and side pockets remain animator-owned.",
+  "tests": [
+    {
+      "name": "godot_lifecycle",
+      "passed": true,
+      "checks": 22649,
+      "failures": 0,
+      "forced_guard_cases": 144,
+      "forced_rotation_probe_rejections": 36,
+      "collision_overdrive_guard_rejections": 189,
+      "evidence": "response/live/V201-evidence/V201_lifecycle.json"
+    },
+    {
+      "name": "exact_mesh_bvh",
+      "passed": true,
+      "poses_per_scenario": 809,
+      "scenarios": 3,
+      "named_pairs_per_pose": 71,
+      "pair_pose_checks_per_scenario": 57439,
+      "introduced_contact_pair_poses": 0,
+      "peak_deformation_mm": 12.220621109008789,
+      "evidence": "response/live/V201-evidence/V201_verification.json"
+    },
+    {
+      "name": "negative_collision_control",
+      "passed": true,
+      "overdrive_degrees": 25.0,
+      "peak_deformation_mm": 151.53878784179688,
+      "introduced_contact_pair_poses": 178,
+      "contact_pair": "Right streaming ribbon / Ochre brim",
+      "runtime_guard_rejections": 189,
+      "evidence": "response/live/V201-evidence/V201_audit_overdrive.json"
+    },
+    {
+      "name": "plate_action_preservation",
+      "passed": true,
+      "protected_transform_delta": 0.0,
+      "evidence": "response/live/V201-evidence/V201_action.json"
+    },
+    {
+      "name": "visual_response_review",
+      "passed": true,
+      "scope": "Response-only same-pose comparison; not visual approval of the source model.",
+      "evidence": "response/live/V201-evidence/V201_visual_review.json"
+    }
+  ],
+  "evidence": [
+    "response/live/V201_live_response.md",
+    "response/live/V201_manifest.json",
+    "response/live/V201-evidence/V201_verification.json",
+    "response/live/V201-evidence/V201_authored_live_montage.jpg",
+    "response/live/V201-evidence/V201_concept_comparison.jpg",
+    "response/live/V201-evidence/V201_lifecycle.json",
+    "response/live/V201-evidence/V201_audit_overdrive.json",
+    "response/live/V201-evidence/V201_action.json"
+  ],
+  "limitations": [
+    "The source remains simpler than the concept in anatomy, face, hat and jacket construction, embroidery, trouser tailoring, pocket depth, boots and material finish.",
+    "The conservative two-degree chain budget produces visible but subtle response and frequent guarded backoffs in forward gusts.",
+    "Testing uses discrete 60 Hz Blender BVH and Godot headless lifecycle probes, not continuous collision detection.",
+    "No physical cloth, shader, audio, client, crowd, LOD or rendered hardware-performance approval is claimed.",
+    "The BVH audit used available Blender 4.3.2 rather than the production-preferred Blender 5.3.1."
+  ],
+  "reviewed_at": "2027-01-01"
+}
