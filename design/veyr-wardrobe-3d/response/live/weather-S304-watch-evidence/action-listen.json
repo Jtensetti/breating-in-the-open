@@ -1,0 +1,133 @@
+{
+  "id": "S304",
+  "source_sha256": "5e06b2121c26f47518008c26deeb71e2555cc7bd49fadbcfac439b1593624ed5",
+  "clip": "action_S304_listen",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "stop_frame": 46,
+  "ownership": {
+    "live_owned_bones": [
+      "chain",
+      "coin"
+    ],
+    "animator_owned_rosette_bone": "hips",
+    "animator_owned_garment_bones": [
+      "panel.L",
+      "hem.L",
+      "panel.R",
+      "hem.R",
+      "rear",
+      "train",
+      "tails",
+      "fringe",
+      "cap.L",
+      "cap.R"
+    ],
+    "maximum_authored_to_live_rosette_vertex_displacement_mm": 0.0
+  },
+  "left_rosette": {
+    "hip_local_x_mm": {
+      "minimum": 109.4580307006836,
+      "maximum": 109.45823669433594,
+      "axis_range": 0.0002086162567138672
+    },
+    "side_interpretation": "positive local X is the wearer's left in the source-facing rig"
+  },
+  "pendant_stop": {
+    "authored_extrema": [
+      {
+        "frame": 48,
+        "offset_mm": -31.896543502807617,
+        "amplitude_mm": 31.896543502807617
+      },
+      {
+        "frame": 60,
+        "offset_mm": 14.492044448852539,
+        "amplitude_mm": 14.492044448852539
+      },
+      {
+        "frame": 74,
+        "offset_mm": -6.469855785369873,
+        "amplitude_mm": 6.469855785369873
+      },
+      {
+        "frame": 88,
+        "offset_mm": 2.8844006061553955,
+        "amplitude_mm": 2.8844006061553955
+      },
+      {
+        "frame": 102,
+        "offset_mm": -1.2854992151260376,
+        "amplitude_mm": 1.2854992151260376
+      },
+      {
+        "frame": 116,
+        "offset_mm": 0.5728316903114319,
+        "amplitude_mm": 0.5728316903114319
+      }
+    ],
+    "live_extrema": [
+      {
+        "frame": 48,
+        "offset_mm": -31.277551651000977,
+        "amplitude_mm": 31.277551651000977
+      },
+      {
+        "frame": 60,
+        "offset_mm": 14.491427421569824,
+        "amplitude_mm": 14.491427421569824
+      },
+      {
+        "frame": 74,
+        "offset_mm": -6.747880935668945,
+        "amplitude_mm": 6.747880935668945
+      },
+      {
+        "frame": 88,
+        "offset_mm": 2.613102912902832,
+        "amplitude_mm": 2.613102912902832
+      },
+      {
+        "frame": 102,
+        "offset_mm": -1.5918763875961304,
+        "amplitude_mm": 1.5918763875961304
+      },
+      {
+        "frame": 116,
+        "offset_mm": 0.31185951828956604,
+        "amplitude_mm": 0.31185951828956604
+      }
+    ],
+    "authored_amplitude_ratios": [
+      0.4543452944227926,
+      0.4464418949447914,
+      0.4458214683359435,
+      0.4456729111700866,
+      0.4456102995405316
+    ],
+    "live_amplitude_ratios": [
+      0.4633171925752716,
+      0.46564639489033594,
+      0.3872479283222244,
+      0.6091900857543164,
+      0.19590686859832163
+    ],
+    "maximum_authored_to_live_coin_origin_delta_mm": 2.1417648792266846,
+    "authored_final_offset_mm": -0.2054567188024521,
+    "live_final_offset_mm": -0.7922810912132263
+  },
+  "introduced_action_intersection_frames": {
+    "Bell pendant / Striped sash": [],
+    "Bell pendant / Rosette": [],
+    "Chains / Striped sash": [],
+    "Chains / Rosette": []
+  },
+  "accepted": true,
+  "limits": [
+    "Rosette side is measured in the rig's pelvis frame; it is a geometric proxy, not an image classifier.",
+    "The action's pendant damping is authored. The bounded live chain layer preserves it while allowing small environmental displacement.",
+    "BVH intersections are discrete 60 Hz CPU-skinned triangle tests, not continuous collision.",
+    "The chain assembly uses shared flexible-suspension coefficients; this does not change the mesh's metal material binding.",
+    "No Godot GPU image, hardware-performance, crowd, global-system, or game-client claim is made."
+  ]
+}
