@@ -1,0 +1,25 @@
+{
+  "id": "V112",
+  "concept_sha256": "59345aa7fee4b4f5d0bc755abc7830f893007f80b49b54de342b9c00d9f6ca0b",
+  "model_sha256": "da2c94ed01a74da317b7512bded53c69fe039197d2eb8e9172971caa9dbe79bb",
+  "comparison": "V112-concept-comparison.jpg",
+  "same_selected_action_pose": {
+    "clip": "action_V112_stairs",
+    "frame_60hz": 28,
+    "authored_live_camera_shared": true
+  },
+  "matches": [
+    "Ivory mask with red central/cheek marks and bright blue sockets",
+    "Pale hood/high collar over a speckled dark head",
+    "Short turquoise pocketed waistcoat over a long white split wrap",
+    "Diagonal rear rinse seams, long zipped openings, grey gauntlets and pale strapped boots"
+  ],
+  "deviations": [
+    "The close model uses more rigid, faceted coat panels and a much wider stair-action opening than the neutral concept turntable.",
+    "The turquoise vest is geometrically chunkier at shoulders and pockets than the thin layered concept garment.",
+    "The proxy renderer does not reproduce Godot alpha sorting; source material alphas are reported separately and the comparison must not be used as transparency proof.",
+    "Fine cloth grime, soft edge wear and illustrated stitch density are simplified into vertex colour, zipper teeth and hard-edged seams.",
+    "The live displacement is intentionally subtle (about 1.13 mm peak) and is most legible at the left gusset/zip close view, not at full-body scale."
+  ],
+  "review": "Visual comparison inspected: no obvious new live clipping at the selected action pose. The accepted layer does not alter mask, hood, vest, boots, right panels or authored zip action."
+}
