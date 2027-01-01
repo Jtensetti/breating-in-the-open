@@ -1,0 +1,19 @@
+{
+  "id": "822",
+  "disposition": "rejected",
+  "experiment": "expanded-controller",
+  "moving_mesh_count": 12,
+  "named_pair_count": 330,
+  "poses": 809,
+  "pair_pose_count": 266970,
+  "unsafe_base": 0,
+  "introduced_contact_count": 8,
+  "backoffs": 0,
+  "introduced_contacts": {
+    "Long sash fall / Left quilted saddle skirt": 3,
+    "Left quilted saddle skirt / Split undercoat": 1,
+    "Right quilted saddle skirt / Split undercoat": 4
+  },
+  "reason": "The first experiment also drove sash, tail and skirt chains that the plate action does not require. It introduced eight contacts and is not acceptance evidence.",
+  "correction": "The final controller owns only fleece.L, fleece.R, ear.L, ear.R and tassel. A vertex-exact moving-set audit proves that this affects exactly four meshes and leaves all other named geometry unchanged."
+}

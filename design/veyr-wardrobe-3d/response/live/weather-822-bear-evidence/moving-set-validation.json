@@ -1,0 +1,270 @@
+{
+  "all_affected_geometry_included": true,
+  "all_other_named_geometry_exactly_unchanged": true,
+  "complete_pair_count": 126,
+  "complete_pair_formula": "C(moving,2) + moving*unchanged",
+  "exact_unchanged_count": 30,
+  "exact_unchanged_meshes": [
+    "Belt knot",
+    "Eyes and brows",
+    "Left boot fastenings",
+    "Left cuff straps",
+    "Left paw",
+    "Left quilted saddle skirt",
+    "Left stitched moons",
+    "Left trousers",
+    "Left watch sleeve",
+    "Left welted boot",
+    "Long sash fall",
+    "Muzzle and lips",
+    "Nape and cheek ruff",
+    "Night cap",
+    "Nose",
+    "Quilted shoulders and body",
+    "Red loop closures",
+    "Right boot fastenings",
+    "Right cuff straps",
+    "Right paw",
+    "Right quilted saddle skirt",
+    "Right stitched moons",
+    "Right trousers",
+    "Right watch sleeve",
+    "Right welted boot",
+    "Round saddle tail",
+    "Seat",
+    "Short sash fall",
+    "Split undercoat",
+    "Wound belt"
+  ],
+  "expected_moving_meshes": [
+    "Rolled fleece collar",
+    "Cap cord and tassel",
+    "Left round ear",
+    "Right round ear"
+  ],
+  "expected_owned_bones": [
+    "fleece.L",
+    "fleece.R",
+    "ear.L",
+    "ear.R",
+    "tassel"
+  ],
+  "id": "822",
+  "interpretation": "The accepted controller owns only collar-side, ear and tassel bones. Every one of 34 named meshes was compared vertex-for-vertex at all 809 authored/live pose pairs. Exactly four meshes changed; the other 30 were bit-identical. Therefore 6 moving/moving plus 120 moving/unchanged pairs is the complete named-pair audit for the accepted controller.",
+  "mesh_results": {
+    "Belt knot": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Cap cord and tassel": {
+      "changed_poses_over_1e_6_mm": 809,
+      "changed_vertices_over_1e_6_mm": 207,
+      "exact_authored_live_identity": false,
+      "peak_vertex_delta_mm": 0.6638360619544983
+    },
+    "Eyes and brows": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Left boot fastenings": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Left cuff straps": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Left paw": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Left quilted saddle skirt": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Left round ear": {
+      "changed_poses_over_1e_6_mm": 809,
+      "changed_vertices_over_1e_6_mm": 264,
+      "exact_authored_live_identity": false,
+      "peak_vertex_delta_mm": 0.3323405981063843
+    },
+    "Left stitched moons": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Left trousers": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Left watch sleeve": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Left welted boot": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Long sash fall": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Muzzle and lips": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Nape and cheek ruff": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Night cap": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Nose": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Quilted shoulders and body": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Red loop closures": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Right boot fastenings": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Right cuff straps": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Right paw": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Right quilted saddle skirt": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Right round ear": {
+      "changed_poses_over_1e_6_mm": 809,
+      "changed_vertices_over_1e_6_mm": 264,
+      "exact_authored_live_identity": false,
+      "peak_vertex_delta_mm": 0.3398248255252838
+    },
+    "Right stitched moons": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Right trousers": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Right watch sleeve": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Right welted boot": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Rolled fleece collar": {
+      "changed_poses_over_1e_6_mm": 809,
+      "changed_vertices_over_1e_6_mm": 1220,
+      "exact_authored_live_identity": false,
+      "peak_vertex_delta_mm": 0.7693843245506287
+    },
+    "Round saddle tail": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Seat": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Short sash fall": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Split undercoat": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    },
+    "Wound belt": {
+      "changed_poses_over_1e_6_mm": 0,
+      "changed_vertices_over_1e_6_mm": 0,
+      "exact_authored_live_identity": true,
+      "peak_vertex_delta_mm": 0.0
+    }
+  },
+  "named_mesh_count": 34,
+  "observed_moving_meshes": [
+    "Rolled fleece collar",
+    "Cap cord and tassel",
+    "Left round ear",
+    "Right round ear"
+  ],
+  "poses": 809,
+  "scenario": "gust",
+  "sha256": "155dd28929477c4fdf963f151eb423964ea0153a969bf222ea674185a40f3a6e"
+}
