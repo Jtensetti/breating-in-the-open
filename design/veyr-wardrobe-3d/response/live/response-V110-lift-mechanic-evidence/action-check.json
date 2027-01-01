@@ -1,0 +1,214 @@
+{
+  "id": "V110",
+  "title": "The Lift Mechanic",
+  "sha256": "10dd2c987f918c8d8a709041153a8eea226fc5bc86f2b5efafff8498411cb30b",
+  "clip": "action_V110_land",
+  "capture_frames_60hz": 129,
+  "source_pose_report_sha256": "402a3706f997b1e68878f5f5314c49808f1f7428acb3ffce1b1d6260fb3b5f74",
+  "impact_and_coils": {
+    "first_sole_contact_frame_60hz": 29,
+    "spring_spans": {
+      "L": {
+        "minimum_mm": 155.5817413330078,
+        "maximum_mm": 169.4158172607422,
+        "minimum_frame_60hz": 48
+      },
+      "R": {
+        "minimum_mm": 155.49798583984375,
+        "maximum_mm": 169.38442993164062,
+        "minimum_frame_60hz": 48
+      }
+    },
+    "compression_after_contact_frames": {
+      "L": 19,
+      "R": 19
+    },
+    "coil_bvh": {
+      "Left": {
+        "self_intersection_frames": {
+          "authored": 0,
+          "live": 0
+        },
+        "external_intersection_frames": {
+          "Left trouser leg": {
+            "authored": 0,
+            "live": 0
+          },
+          "Left red toe boot": {
+            "authored": 0,
+            "live": 0
+          },
+          "Left piston": {
+            "authored": 0,
+            "live": 0
+          },
+          "Left upper stop": {
+            "authored": 0,
+            "live": 0
+          },
+          "Left lower stop": {
+            "authored": 0,
+            "live": 0
+          }
+        }
+      },
+      "Right": {
+        "self_intersection_frames": {
+          "authored": 0,
+          "live": 0
+        },
+        "external_intersection_frames": {
+          "Right trouser leg": {
+            "authored": 0,
+            "live": 0
+          },
+          "Right red toe boot": {
+            "authored": 0,
+            "live": 0
+          },
+          "Right piston": {
+            "authored": 0,
+            "live": 0
+          },
+          "Right upper stop": {
+            "authored": 0,
+            "live": 0
+          },
+          "Right lower stop": {
+            "authored": 0,
+            "live": 0
+          }
+        }
+      }
+    },
+    "source_30hz_minimum_axial_turn_margin_mm": {
+      "L": 13.3434,
+      "R": 13.3326
+    },
+    "source_30hz_minimum_span_frame": {
+      "L": 24,
+      "R": 24
+    },
+    "capture_vs_source_min_span_max_abs_delta_mm": 4.133300780040372e-05,
+    "sole_contact": {
+      "L": {
+        "first_contact_frame_60hz_1mm": 29,
+        "authored_range_mm": [
+          -0.39564818143844604,
+          65.71002197265625
+        ],
+        "live_range_mm": [
+          -0.39564818143844604,
+          65.71002197265625
+        ],
+        "authored_live_max_abs_delta_mm": 0.0
+      },
+      "R": {
+        "first_contact_frame_60hz_1mm": 29,
+        "authored_range_mm": [
+          -0.6336197257041931,
+          65.71002197265625
+        ],
+        "live_range_mm": [
+          -0.6336197257041931,
+          65.71002197265625
+        ],
+        "authored_live_max_abs_delta_mm": 0.0
+      }
+    }
+  },
+  "satchel_reach": {
+    "source_control_point_reach_mm": [
+      2.2984,
+      2.5876
+    ],
+    "source_control_point_minimum_frame_30hz": 54,
+    "captured_mesh_surface": {
+      "authored": {
+        "minimum_mm": 5.165415339223058,
+        "maximum_mm": 104.86295644294916,
+        "minimum_frame_60hz": 92
+      },
+      "live": {
+        "minimum_mm": 5.165415339223058,
+        "maximum_mm": 104.86295644294916,
+        "minimum_frame_60hz": 92
+      }
+    },
+    "interpretation": "The source control-point metric is the fingertip/buckle design check; the exact imported mesh-surface distance is an independent conservative reproduction."
+  },
+  "tail_clearance": {
+    "key_sections": {
+      "Left trouser leg": {
+        "authored": {
+          "minimum_mm": 29.113340492249325,
+          "minimum_frame_60hz": 82
+        },
+        "live": {
+          "minimum_mm": 29.112964572405357,
+          "minimum_frame_60hz": 82
+        }
+      },
+      "Right trouser leg": {
+        "authored": {
+          "minimum_mm": 26.572525633437575,
+          "minimum_frame_60hz": 88
+        },
+        "live": {
+          "minimum_mm": 26.57223892465995,
+          "minimum_frame_60hz": 88
+        }
+      },
+      "Left red toe boot": {
+        "authored": {
+          "minimum_mm": 207.4841132139934,
+          "minimum_frame_60hz": 48
+        },
+        "live": {
+          "minimum_mm": 207.48988777094567,
+          "minimum_frame_60hz": 48
+        }
+      },
+      "Right red toe boot": {
+        "authored": {
+          "minimum_mm": 208.94908255500516,
+          "minimum_frame_60hz": 50
+        },
+        "live": {
+          "minimum_mm": 208.94993198171085,
+          "minimum_frame_60hz": 50
+        }
+      },
+      "Vermilion tool satchel": {
+        "authored": {
+          "minimum_mm": 283.34791899780953,
+          "minimum_frame_60hz": 92
+        },
+        "live": {
+          "minimum_mm": 283.3513976477003,
+          "minimum_frame_60hz": 92
+        }
+      }
+    },
+    "floor_mm": {
+      "authored": [
+        274.2254638671875,
+        396.8193664550781
+      ],
+      "live": [
+        274.4428405761719,
+        396.9900817871094
+      ]
+    },
+    "intentional_root_junction": [
+      "Vent",
+      "Overalls and brass zip"
+    ]
+  },
+  "ownership": {
+    "live": "tail, curl..curl_08 only",
+    "animator": "landing, springs/pistons/stops, boots, satchel/straps, hands and metal arm",
+    "max_action_owned_vertex_delta_mm": 0.0
+  },
+  "scope": "Discrete exact-topology 60 Hz audit. It is not continuous collision detection and does not claim physical spring force."
+}

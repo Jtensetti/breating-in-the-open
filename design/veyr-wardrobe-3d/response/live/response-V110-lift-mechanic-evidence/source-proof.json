@@ -1,0 +1,20 @@
+{
+  "id": "V110",
+  "source_branch": "design/veyr-kit-1.5.1",
+  "source_head": "0ece7416080c6f9b654c5b8577f646d82be9e058",
+  "files": {
+    "design/veyr-wardrobe-3d/rigged/V110.glb": {"sha256": "10dd2c987f918c8d8a709041153a8eea226fc5bc86f2b5efafff8498411cb30b", "bytes": 2234984},
+    "design/veyr-wardrobe-3d/src/v110.py": {"sha256": "c1b4f680875a64981cb903e72ae44b9b2ae3b6a99cc6968bd16a898add4d7f8e", "bytes": 24250},
+    "design/veyr-wardrobe-3d/production/poses/V110.json": {"sha256": "402a3706f997b1e68878f5f5314c49808f1f7428acb3ffce1b1d6260fb3b5f74", "bytes": 7827},
+    "design/veyr-wardrobe-3d/production/poses/V110.png": {"sha256": "c60a3208400a6dfa05d6590859ba60b15a87faed8558e7f845744d0e173039c7", "bytes": 1315719},
+    "design/veyr-wardrobe-3d/production/poses/V110-reach.json": {"sha256": "6efaddf57dcba4b18e3107c39f1db852061456f8599dfca78b3fb64dcf329613", "bytes": 3975},
+    "design/veyr-wardrobe-3d/production/poses/V110-reach.png": {"sha256": "0d38d93845e57be0105be3bfa49d2b778c321e855bd5e5fd2a45ffaee0d0c82c", "bytes": 1311827},
+    "design/veyr-wardrobe/images/skeld-watch/V110.png": {"sha256": "c46135583df0659a093106b737e7e4b1fc27d855c2ddfc3f8da8d6e41d579b3e", "bytes": 2646857},
+    "design/veyr-wardrobe/plates/V110.md": {"sha256": "caba20e89ed71f78b8b4619f625799392d1256872a83b2a4876c2e4e2a2a5531", "bytes": 2227},
+    "design/veyr-wardrobe-3d/materials/bindings/close-V.json": {"sha256": "50863ffb626d0d456d18518e26016a77035f21ea6b7b0176f0fb674881ae3422", "bytes": 247368},
+    "design/veyr-wardrobe-3d/response/live/wardrobe_live_layer.gd": {"sha256": "68f89c58673f1844460fd22a8bd36e56fb7529e8caa9f917f033f5fc44006d82", "bytes": 9006}
+  },
+  "material_binding": {"mesh": "Prehensile tail", "surface": "Dyed surfaces", "profile": "scale", "tier": 64, "mode": "semantic"},
+  "import": {"triangles": 16739, "vertices": 28777, "surfaces": 48, "materials": 2, "joints": 39, "clips": ["action_V110_land", "idle-loop", "run-loop", "turn", "walk-loop"]},
+  "scope": "Read-only identity proof. No source model, production status, registry, client, branch, or other ID is changed by this package."
+}

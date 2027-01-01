@@ -1,0 +1,429 @@
+{
+  "id": "V110",
+  "scenario": "reverse",
+  "sha256": "10dd2c987f918c8d8a709041153a8eea226fc5bc86f2b5efafff8498411cb30b",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V110_land": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Prehensile tail": {
+      "peak_mm": 0.7003246545791626,
+      "over_0_1mm": 781,
+      "over_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.6938379406929016,
+        "2": 0.7003246545791626,
+        "6": 0.6725757718086243
+      }
+    }
+  },
+  "pairs": {
+    "Prehensile tail / Belt and keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Cross-body webbing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Facial scales and crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Head and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Leather goggle harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left forearm and digits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left high strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left low strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left lower stop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left piston": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left red toe boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left return spring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left shoulder and elbow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Left upper stop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Overalls and brass zip": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 6,
+      "examples": [
+        {
+          "sample": [
+            "turn",
+            18,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              16,
+              154
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            55,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              22,
+              154
+            ],
+            [
+              23,
+              154
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            38,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              16
+            ],
+            [
+              7,
+              16
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            103,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              154
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            197,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              16,
+              154
+            ]
+          ]
+        }
+      ]
+    },
+    "Prehensile tail / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Right high strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Right low strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Right lower stop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Right piston": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Right red toe boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Right return spring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Right trouser leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Right upper stop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Shoulder yoke and pockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Smile and eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Storm collar and neckerchief": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Twin inspection lenses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Prehensile tail / Vent": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 142,
+      "examples": [
+        {
+          "sample": [
+            "action_V110_land",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              34,
+              212
+            ],
+            [
+              34,
+              213
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V110_land",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              34,
+              220
+            ],
+            [
+              34,
+              222
+            ],
+            [
+              34,
+              223
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V110_land",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              34,
+              220
+            ],
+            [
+              34,
+              222
+            ],
+            [
+              34,
+              223
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V110_land",
+            10,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              19,
+              213
+            ],
+            [
+              19,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V110_land",
+            16,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              34,
+              206
+            ]
+          ]
+        }
+      ]
+    },
+    "Prehensile tail / Vermilion tool satchel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 1,
+  "all_named_sections": 33,
+  "section_pairs": 32,
+  "pair_pose_count": 25888,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}
