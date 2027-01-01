@@ -1,0 +1,29 @@
+{
+  "id": "V119",
+  "live_pose": false,
+  "same_source_glb": true,
+  "inputs": {
+    "concept": {
+      "path": "design/veyr-wardrobe/images/skeld-watch/V119.png",
+      "sha256": "2b3ee0bd0ed357f8633f6128622273be9fdb7332a22d3cee9fd9beebb29d5b9a"
+    },
+    "render": {
+      "path": "design/veyr-wardrobe-3d/renders/V119.png",
+      "sha256": "b01454bae37dff6901a1564019011adeb8494b00acf167e1bd873260b8bb0800"
+    },
+    "authored_pose": {
+      "path": "design/veyr-wardrobe-3d/production/poses/V119.png",
+      "sha256": "a7a41371b25bb38230f882787e20a5e781b6cb0390d44ddd4beb72826c64dd48"
+    }
+  },
+  "outputs": [
+    "V119_concept_comparison.jpg",
+    "V119_authored_motion_montage.jpg"
+  ],
+  "review": [
+    "The exact model preserves the Wingfolk woman's dark hair and long plait, antennae, translucent amber wings, black halter with orange ties, paired red pouches, white shorts, thigh straps, knee brace, and shoes.",
+    "Compared with the concept, the source is substantially more cartoon-like and simplified in anatomy, face, hair and plait, antennae, wing membrane and vein detail, halter construction, pouches, shorts, straps, brace, shoes, and material wear.",
+    "The existing authored sheet is retained as the exact-source motion reference. No authored/live identical-camera pair is produced because no legitimate live-owned chain exists; fabricating one would mislabel animator-owned motion as live response."
+  ],
+  "limits": "Existing offline source evidence only; no new live pose, Godot GPU, continuous collision, hardware performance, or global acceptance claim."
+}

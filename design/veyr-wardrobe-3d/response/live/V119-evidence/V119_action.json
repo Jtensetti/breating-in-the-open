@@ -1,0 +1,82 @@
+{
+  "id": "V119",
+  "source_head": "620658874be15ef68cf60dece19c9588baa07e0f",
+  "glb_sha256": "93ba4e767a4924a0a116f919ce04b02cbcc9ae6e8a47985bd90a17e0b443ae50",
+  "clip": "action_V119_spread_to_tuck",
+  "sample_rate_hz": 60,
+  "duration_seconds": 2.1333335240681968,
+  "sample_count": 129,
+  "moving_sections": [
+    "Plait",
+    "Left feelers",
+    "Right feelers",
+    "Left long wing",
+    "Left lesser wing",
+    "Right long wing",
+    "Right lesser wing",
+    "Left pouch",
+    "Right pouch"
+  ],
+  "named_section_count": 30,
+  "moving_vs_all_unique_pair_count": 225,
+  "pair_pose_checks": 29025,
+  "authored_contact_frames": {
+    "Cheeks and nose bridge / Left feelers": 129,
+    "Cheeks and nose bridge / Plait": 129,
+    "Cheeks and nose bridge / Right feelers": 129,
+    "Combed hair / Left feelers": 129,
+    "Combed hair / Plait": 129,
+    "Combed hair / Right feelers": 129,
+    "Crown / Plait": 129,
+    "Joined seat and folded trousers / Left pouch": 129,
+    "Joined seat and folded trousers / Plait": 22,
+    "Joined seat and folded trousers / Right pouch": 129,
+    "Left lesser wing / Wing sockets": 129,
+    "Left long wing / Wing sockets": 129,
+    "Left pouch / Load straps": 129,
+    "Load straps / Right pouch": 129,
+    "Right knee brace / Right pouch": 115,
+    "Right lesser wing / Wing sockets": 129,
+    "Right long wing / Wing sockets": 129
+  },
+  "authored_contact_pair_count": 17,
+  "critical_plait_wing_clearance": {
+    "Plait / Wing sockets": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 3.084522,
+      "maximum_surface_gap_mm": 14.790237
+    },
+    "Plait / Left long wing": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 52.124087,
+      "maximum_surface_gap_mm": 75.690858
+    },
+    "Plait / Left lesser wing": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 20.308798,
+      "maximum_surface_gap_mm": 47.577627
+    },
+    "Plait / Right long wing": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 54.902148,
+      "maximum_surface_gap_mm": 75.881317
+    },
+    "Plait / Right lesser wing": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 25.987633,
+      "maximum_surface_gap_mm": 42.228565
+    }
+  },
+  "critical_intersection_frame_total": 0,
+  "pouch_center_height_delta_mm": [
+    0.038064,
+    0.132472
+  ],
+  "pouch_relative_delta_from_first_mm": [
+    -0.094355,
+    5.3e-05
+  ],
+  "passed": true,
+  "failures": [],
+  "scope": "Exact imported authored action sampled at 60 Hz; pouch heights are descriptive; discrete BVH is not continuous collision detection and does not establish a live-response pass."
+}
