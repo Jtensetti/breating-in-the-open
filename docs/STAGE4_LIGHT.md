@@ -55,7 +55,7 @@ The five great creatures gather and strike in eleven different ways, each with i
 - [make_textures.gd](../tools/paint/make_textures.gd) paints `paint.png` and `clouds.png` from fixed seeds. No outside image is involved. Repaint them with `godot --headless --path spel --script "$PWD/tools/paint/make_textures.gd"`.
 - [critters.rs](../klient/src/critters.rs) places the herds and [fauna.rs](../klient/src/fauna.rs) builds the bodies. [ranges.rs](../klient/src/horizon/ranges.rs) colours the far ridges.
 - [residents.rs](../klient/src/residents.rs) decides who is out and where. [residents.gd](../spel/skript/residents.gd) loads and draws them.
-- [bake.gd](../tools/residents/bake.gd) turns the wardrobe GLB files into the 42 MB in `spel/residents/`. Run it again when the design branch changes a character, then once with `index`. The index also holds each character's nose, skin and hair colour, which [resident.gdshader](../spel/skuggor/resident.gdshader) needs to place scars, beards and grey hair.
+- [bake.gd](../tools/residents/bake.gd) turns the wardrobe GLB files into the 51 MB in `spel/residents/`. Bodies come from the 40 m mesh. That mesh has lost most eyes and mouths, so heads come from `rigged/`. Run it again when the design branch changes a character, then once with `index`. The index also holds each character's nose, skin and hair colour, which [resident.gdshader](../spel/skuggor/resident.gdshader) needs to place scars, beards and grey hair.
 - [reach.rs](../server/src/innehall/reach.rs) places outer mobs, mounts and great creatures.
 - `max_lights_per_object` rises from 8 to 12 to leave room for the window lights.
 

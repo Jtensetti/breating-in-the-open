@@ -6,7 +6,8 @@ extends SceneTree
 ##
 ## Run it once more with `index` alone to list what has been baked.
 ##
-## The sources are the skinned 40 m and 120 m meshes of the design branch.
+## The sources are the skinned 40 m and 120 m meshes of the design branch. The
+## 40 m mesh has lost most eyes and mouths, so heads come from the full model.
 ## Textures become vertex colours. Each clip is sampled to a few rows of bone
 ## matrices, so a crowd needs neither skeletons nor animation players.
 
@@ -71,7 +72,14 @@ func _bake(plate: Dictionary, from: String) -> bool:
 		var scene: Node = got[1]
 		var body: Node = scene.find_children("*", "MeshInstance3D", true, false)[0]
 		var skeleton: Skeleton3D = scene.find_children("*", "Skeleton3D", true, false)[0]
-		var mesh := _mesh((got[0] as GLTFState).meshes, _bare(skeleton, body.skin), body_colours)
+		var full := _open("%s/rigged/%s.glb" % [from, plate.id]) if tier == "40m" else [null, null]
+		if full.is_empty():
+			printerr(plate.id, " has no full model")
+			return false
+		var heads: Array[GLTFMesh] = []
+		if full[0]: heads = (full[0] as GLTFState).meshes
+		var mesh := _mesh((got[0] as GLTFState).meshes, _bare(skeleton, body.skin), body_colours, heads, _joint(skeleton, body.skin, "head"))
+		if full[1]: full[1].free()
 		if tier == "40m":
 			model.near = mesh
 			model.height = mesh.get_aabb().end.y
@@ -91,7 +99,8 @@ func _bake(plate: Dictionary, from: String) -> bool:
 ## `bare` marks the joints of head, hands, wings and tail. Colours found there
 ## are skin, fur, hair or a hat and keep their hue. All others are cloth. The far mesh reuses the
 ## `body` colours of the near one, so nobody changes clothes with distance.
-func _mesh(sources: Array[GLTFMesh], bare: Array[bool], body: Dictionary) -> ArrayMesh:
+## With `heads`, what follows the `head` joint is taken from those meshes.
+func _mesh(sources: Array[GLTFMesh], bare: Array[bool], body: Dictionary, heads: Array[GLTFMesh], head: int) -> ArrayMesh:
 	var out := []
 	out.resize(Mesh.ARRAY_MAX)
 	var at := PackedVector3Array()
@@ -100,8 +109,10 @@ func _mesh(sources: Array[GLTFMesh], bare: Array[bool], body: Dictionary) -> Arr
 	var joints := PackedByteArray()
 	var weights := PackedByteArray()
 	var index := PackedInt32Array()
-	for part in sources:
-		var source := part.mesh
+	var split := 0
+	for part in sources.size() + heads.size():
+		if part == sources.size(): split = at.size()
+		var source := (sources[part] if part < sources.size() else heads[part - sources.size()]).mesh
 		for s in source.get_surface_count():
 			var a := source.get_surface_arrays(s)
 			var mat := source.get_surface_material(s) as BaseMaterial3D
@@ -141,24 +152,46 @@ func _mesh(sources: Array[GLTFMesh], bare: Array[bool], body: Dictionary) -> Arr
 					weights.append(v)
 					left -= v
 				weights[weights.size() - 4] += left
+	if heads.is_empty(): split = at.size()
+	var leads := PackedInt32Array()
 	for i in at.size():
 		var lead := 0
 		for k in 4:
 			if weights[i * 4 + k] > weights[i * 4 + lead]: lead = k
-		if bare[joints[i * 4 + lead]]: body[colour[i].to_rgba32() & 0xf8f8f800] = true
+		leads.append(joints[i * 4 + lead])
+		if i < split and bare[joints[i * 4 + lead]]: body[colour[i].to_rgba32() & 0xf8f8f800] = true
 	for i in at.size():
 		var c := colour[i]
-		var cloth := c.a < 0.3 and not body.has(c.to_rgba32() & 0xf8f8f800)
+		var cloth := i < split and c.a < 0.3 and not body.has(c.to_rgba32() & 0xf8f8f800)
 		colour[i].a = c.a * 0.49 + (0.5 if cloth else 0.0)
-	out[Mesh.ARRAY_VERTEX] = at
-	out[Mesh.ARRAY_NORMAL] = normal
-	out[Mesh.ARRAY_COLOR] = colour
-	out[Mesh.ARRAY_CUSTOM0] = joints
-	out[Mesh.ARRAY_CUSTOM1] = weights
-	out[Mesh.ARRAY_INDEX] = index
+	# Both versions keep the ring of triangles between head and neck, so no gap opens.
+	var place := {}
+	var kept := PackedInt32Array()
+	for t in range(0, index.size(), 3):
+		var inside := 0
+		for k in 3: inside += int(leads[index[t + k]] == head)
+		if not heads.is_empty() and (inside == 3 if index[t] < split else inside == 0): continue
+		for k in 3: kept.append(place.get_or_add(index[t + k], place.size()))
+	var order := PackedInt32Array(place.keys())
+	out[Mesh.ARRAY_VERTEX] = PackedVector3Array(Array(order).map(func(i: int) -> Vector3: return at[i]))
+	out[Mesh.ARRAY_NORMAL] = PackedVector3Array(Array(order).map(func(i: int) -> Vector3: return normal[i]))
+	out[Mesh.ARRAY_COLOR] = PackedColorArray(Array(order).map(func(i: int) -> Color: return colour[i]))
+	var held := PackedByteArray()
+	var pull := PackedByteArray()
+	for i in order:
+		held.append_array(joints.slice(i * 4, i * 4 + 4))
+		pull.append_array(weights.slice(i * 4, i * 4 + 4))
+	out[Mesh.ARRAY_CUSTOM0] = held
+	out[Mesh.ARRAY_CUSTOM1] = pull
+	out[Mesh.ARRAY_INDEX] = kept
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out, [], {}, FLAGS)
 	return mesh
+
+func _joint(skeleton: Skeleton3D, skin: Skin, name: String) -> int:
+	for j in skin.get_bind_count():
+		if skin.get_bind_bone(j) == skeleton.find_bone(name) or skin.get_bind_name(j) == name: return j
+	return -1
 
 func _bare(skeleton: Skeleton3D, skin: Skin) -> Array[bool]:
 	var bare: Array[bool] = []
@@ -335,8 +368,8 @@ func _seated(skeleton: Skeleton3D, bone: int) -> Transform3D:
 ## skin and of the hair. Hair is empty for peoples without any, and under hats.
 const COATED := ["Knytlings", "Birdfolk", "Foxfolk", "Bearfolk"]
 const HAIRED := ["Elves", "Wingfolk", "Hornfolk"]
-## Hats and bands the search takes for hair.
-const HATS := ["V213", "V220"]
+## Hats, bands and horns the search takes for hair.
+const HATS := ["V213", "V218", "V220", "512"]
 func _face(m: ResidentModel) -> Array:
 	var a := m.near.surface_get_arrays(0)
 	var row := m.bones.get_height() - 1

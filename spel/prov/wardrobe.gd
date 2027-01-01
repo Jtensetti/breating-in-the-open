@@ -77,14 +77,19 @@ func _inspect(i: int) -> void:
 		for c: Color in a[Mesh.ARRAY_COLOR]:
 			hues[c.to_rgba32() & 0xf0f0f000] = true
 			if c.a > 0.497: dyed += 1.0
-		cloth.append(dyed / at.size())
 		if hues.size() < 4: say.call("has only %d colours" % hues.size())
+		# Heads wear no cloth and come from a finer model, so they do not count.
+		var body := 0
 		for v in at.size():
 			var sum := 0
+			var lead := 0
 			for k in 4:
 				sum += weights[v * 4 + k]
+				if weights[v * 4 + k] > weights[v * 4 + lead]: lead = k
 				if weights[v * 4 + k] > 0 and joints[v * 4 + k] >= count: say.call("follows a missing joint"); break
 			if sum != 255: say.call("has weights that add up to %d" % sum); break
+			if joints[v * 4 + lead] != m.joints[7]: body += 1
+		cloth.append(dyed / maxi(body, 1))
 		if tris.size() == 2: continue
 		# Every fifth triangle, spread over the whole body, is enough to find a
 		# torn sleeve or a foot in the floor.
@@ -123,7 +128,7 @@ func _inspect(i: int) -> void:
 			# longest, 0.49 m. Anything beyond that is a broken pose.
 			if clip in ["sit", "eat"] and low < -0.5: say.call("sits %.2f m through the floor" % -low)
 	# V108 wears one sealed suit whose colours all reach its hood and gloves.
-	if cloth[0] < 0.05 and m.id != "V108": say.call("has no cloth marked for dye")
+	if minf(cloth[0], cloth[1]) < 0.05 and m.id != "V108": say.call("has no cloth marked for dye")
 	if tris[1] >= tris[0]: say.call("is no lighter from afar")
 	var near := m.near.get_aabb()
 	var far := m.far.get_aabb()
