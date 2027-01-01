@@ -1,0 +1,18 @@
+{
+  "id": "V109",
+  "preserved": [
+    {
+      "candidate": "rotation-only guard negative control",
+      "result": "rejected",
+      "reason": "The first fitted probes were allowed to land on head- or shin-owned vertices inside moving section meshes, so 144 large rotations produced zero guard rejections. The lifecycle had failures=1 and was not accepted.",
+      "evidence": ["rejected-rotation-only-negative-control.json", "rejected-rotation-only-negative-control.txt"]
+    },
+    {
+      "candidate": "static-vertex topology probes plus rotation/translation negative control",
+      "result": "rejected",
+      "reason": "The probe topology still did not require a live-owned vertex. Even 216 excursions produced zero guard rejections. The fit was replaced, not relabeled as passing.",
+      "evidence": ["rejected-static-vertex-probes.json", "rejected-static-probe-negative-control.json", "rejected-static-probe-negative-control.txt"]
+    }
+  ],
+  "accepted_replacement": "Probe candidates are now restricted to vertices with nonzero locks, ends, tie.L or tie.R weight. The accepted lifecycle rejects 20 of 216 out-of-budget excursions and restores the authored pose exactly."
+}

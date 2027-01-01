@@ -1,0 +1,134 @@
+{
+  "id": "V109",
+  "sha256": "b58114118f0135357f5fda2d690761d3d1f524e5240756b60e5b54e7cc800c54",
+  "clip": "action_V109_cable_step",
+  "hz": 60,
+  "frames": 129,
+  "scope": "Discrete CPU-skinned authored/live pairs; no continuous collision, cloth, or hardware-render claim.",
+  "tattoo_skin": {
+    "live_response_induced_drift_m": 0.0,
+    "nearest_surface_median_range_m": [
+      0.003131187055259943,
+      0.0031798823038116097
+    ],
+    "nearest_surface_median_span_m": 4.8695248551666737e-05,
+    "fixed_vertex_pair_max_change_m": 0.003778707538762402,
+    "fixed_vertex_pair_median_change_max_m": 5.03450510895842e-05,
+    "interpretation": "The live layer does not own tattoo or skin. Median tattoo-to-skin attachment remains stable while the authored harness moves tangentially."
+  },
+  "harness_relation": {
+    "relative_chest_rotation_range_deg": [
+      0.0,
+      4.194254042391064
+    ],
+    "relative_chest_translation_max_m": 9.355385837216896e-08,
+    "fixed_harness_to_tattoo_pair_median_range_m": [
+      0.019111743196845055,
+      0.024954110383987427
+    ],
+    "fixed_harness_to_tattoo_pair_max_change_m": 0.022849976219533677,
+    "interpretation": "The authored harness relation changes across the tattooed torso; the response layer adds no harness transform."
+  },
+  "cable_support": {
+    "geometry": "analytic cylinder with +X axis",
+    "axis_y_m": -0.01641050130367279,
+    "axis_z_m": 0.22,
+    "radius_m": 0.012312459759414196,
+    "flat_floor_used": false,
+    "support_selection": "lower shoe sole selects the load-bearing claw for each discrete frame",
+    "support_gap_range_m": [
+      0.000339592806994915,
+      0.00034493301063776016
+    ],
+    "support_contact_frames_0_2_to_0_5_mm": 129,
+    "support_penetration_frames": 0,
+    "support_side_counts": {
+      "Left": 67,
+      "Right": 62
+    },
+    "raw_minimum_side_switches": 34,
+    "load_transfer_events_1mm_deadband": 2,
+    "non_support_gap_range_m": [
+      -0.009763234294950962,
+      0.09950198978185654
+    ],
+    "inactive_claw_penetration": {
+      "Left": {
+        "frames": [
+          23,
+          24,
+          25,
+          26,
+          52,
+          53,
+          54,
+          55
+        ],
+        "frame_ranges": [
+          [
+            23,
+            26
+          ],
+          [
+            52,
+            55
+          ]
+        ],
+        "count": 8,
+        "maximum_depth_m": 0.009763116016983986
+      },
+      "Right": {
+        "frames": [
+          73,
+          74,
+          75,
+          76,
+          102,
+          103,
+          104,
+          105
+        ],
+        "frame_ranges": [
+          [
+            73,
+            76
+          ],
+          [
+            102,
+            105
+          ]
+        ],
+        "count": 8,
+        "maximum_depth_m": 0.009763234294950962
+      }
+    },
+    "inactive_penetration_frame_side_events": 16,
+    "global_zero_claw_penetration_claim": false,
+    "source_pose_work_check_wire_crossings_range": [
+      0,
+      0
+    ],
+    "independent_volume_check_note": "The source work-check's zero wire-crossing range is narrower than this vertex-to-cylinder volume test and does not disprove the inactive-claw penetration measured here.",
+    "source_action_defect": "The animator-owned inactive claw enters the analytic cable volume during four release/acquisition windows. The live layer neither owns nor changes either claw.",
+    "root_sideways_travel_m": 0.18897554278373718,
+    "interpretation": "Every sampled sideways-step frame retains a 0.2-0.5 mm load-bearing claw gap to the cable cylinder. Separately, the inactive claw has a preserved source-action penetration defect; therefore this report does not claim global zero claw/cable penetration."
+  },
+  "protected_live_deltas": {
+    "tattoo_max_live_delta_m": 0.0,
+    "skin_max_live_delta_m": 0.0,
+    "harness_max_live_delta_m": 0.0,
+    "left_claw_max_live_delta_m": 0.0,
+    "right_claw_max_live_delta_m": 0.0
+  },
+  "checks": {
+    "tattoo_and_skin_not_live_owned": true,
+    "harness_not_live_owned": true,
+    "claws_not_live_owned": true,
+    "tattoo_skin_median_stable_below_0_2_mm": true,
+    "authored_harness_relation_changes": true,
+    "all_frames_have_cable_support_contact": true,
+    "no_support_claw_penetration": true,
+    "inactive_source_penetration_detected_and_not_live_owned": true,
+    "cable_is_not_flat_floor": true
+  }
+}

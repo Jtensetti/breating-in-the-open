@@ -1,0 +1,28 @@
+{
+  "id": "V109",
+  "source_sha256": "b58114118f0135357f5fda2d690761d3d1f524e5240756b60e5b54e7cc800c54",
+  "sample": [
+    "action_V109_cable_step",
+    17,
+    0,
+    0,
+    0
+  ],
+  "same_pose": true,
+  "camera": "shared orthographic framing per authored/live pair",
+  "views": [
+    "front",
+    "quarter",
+    "rear",
+    "tattoo-harness-close",
+    "claw-cable-close"
+  ],
+  "analytic_cable": {
+    "axis": "Godot +X",
+    "axis_y_m": -0.01641050130367279,
+    "axis_z_m": 0.22,
+    "radius_m": 0.012312459759414196,
+    "source": "V109 cable close-up plus action-check derivation; not source GLB geometry"
+  },
+  "material_note": "Blender proxy uses captured source vertex colour plus source metallic/roughness. No Godot shader, GPU renderer, alpha sorting, or hardware-performance claim."
+}
