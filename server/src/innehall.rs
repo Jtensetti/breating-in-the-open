@@ -87,6 +87,9 @@ pub fn befolkning(c: Cell) -> Vec<Bo> {
         homes.retain(|b| {
             let d = b.sort.def();
             if d.lag != Lag::Kvav { return true; }
+            // The first fight outside every starting village is against Stiflings alone.
+            let first_walk = BY_FRED + 60.;
+            if !c.under && b.sort != Sort::Kvaving && (0..4).any(|i| by(i).distance(vec2(b.pos.x, b.pos.z)) < first_walk) { return false; }
             if tryckficka(b.pos) || freight_quay(b.pos) { return false; }
             let clearance = FICKA_R + 10. + d.r;
             regional_lifts().iter().chain(outer_lifts()).all(|lift| {
@@ -226,6 +229,30 @@ mod test {
                 let count = homes.iter().filter(|b| b.sort == Sort::Ledare && b.nr == nr as u16).count();
                 assert_eq!(count, if under { 1 } else { 0 });
             }
+        }
+    }
+    /// A new traveller finds the same first lessons around each of the four homes.
+    #[test]
+    fn four_homes_offer_the_same_first_lessons() {
+        for i in 0..4 {
+            let home = by(i);
+            let near = |p: Vec3| home.distance(vec2(p.x, p.z));
+            let (cx, cz) = ((home.x / CELL).floor() as i16, (home.y / CELL).floor() as i16);
+            let all: Vec<Bo> = (-8..=8).flat_map(|x| (-8..=8).flat_map(move |z| befolkning(Cell { rum: 0, under: false, x: cx + x, z: cz + z }))).collect();
+            let nearest = |f: &dyn Fn(&Bo) -> bool| all.iter().filter(|b| f(b)).map(|b| near(b.pos)).fold(f32::INFINITY, f32::min);
+            let foe = nearest(&|b| b.sort == Sort::Kvaving);
+            let heavy = nearest(&|b| b.sort.def().lag == Lag::Kvav && b.sort != Sort::Kvaving);
+            let mount = nearest(&|b| b.sort == [Sort::Stenbagge, Sort::Flotare, Sort::Vindlopare, Sort::Ragbock][i]);
+            let sigh = nearest(&|b| b.sort == Sort::Fro);
+            let around = |r: f32| (0..72).map(move |k| home + Vec2::from_angle(k as f32 * std::f32::consts::TAU / 72.) * r);
+            let rise = (1..60).map(|k| k as f32 * 10.).find(|&r| around(r).any(|q| hojd(q.x, q.y) > hojd(home.x, home.y) + 15.));
+            let water = (1..100).map(|k| k as f32 * 10.).find(|&r| around(r).any(|q| hojd(q.x, q.y) < -1.5));
+            assert!((BY_FRED..260.).contains(&foe) && mount < 80. && sigh < 200., "home {i}: foe {foe}, mount {mount}, Sigh {sigh}");
+            assert!(rise.is_some_and(|r| r <= 450.) && water.is_some_and(|r| r <= 650.), "home {i}: rise {rise:?}, water {water:?}");
+            let at = all.iter().filter(|b| b.sort == Sort::Kvaving).min_by(|a, b| near(a.pos).total_cmp(&near(b.pos))).unwrap().pos;
+            let party = all.iter().filter(|b| b.sort == Sort::Kvaving && b.pos.distance(at) < 30.).count();
+            assert!(party <= 3 && heavy > BY_FRED + 60., "home {i}: {party} in the first party, heavy foe at {heavy}");
+            println!("HOME {i} · first foe {foe:.0} m at {at:.0}, {party} together · heavy foe {heavy:.0} m · mount {mount:.0} m · Sigh {sigh:.0} m · 15 m rise {rise:?} · deep water {water:?}");
         }
     }
     #[test]

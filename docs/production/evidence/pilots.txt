@@ -655,3 +655,111 @@ FACES any_shipbreakers 12 pictures, 8 outfits
 FACES any_scales 12 pictures, 11 outfits
 FACES any_drying 7 pictures, 6 outfits
 FACES frame time 1280x720, medium quality, median of three interleaved runs before and after: wick_street 27.2 and 26.2 ms, lantern_night 24.5 and 25.1, market_room 16.4 and 16.8, sunseed 12.8 and 12.8
+
+First day at the four homes, 1 January 2027, protocol 14, 1280x720 window. origins practice=1 first_day=1 home=1..4
+-- home 1
+  ok  arrival near Nella Voss
+  ok  unpledged with no assigned errand
+  ok  a neighbour greets you without a prompt to accept
+  ok  advice without auto tracking
+  ok  local challenge needs a real solution
+  ok  arrival alone does not count
+  ok  supper cooked at the village fire
+  ok  water alone cannot solve the problem
+  ok  the right change reaches the journal
+  ok  resident settles the debt
+  ok  no advice box unless asked for
+  ok  all four peoples stand open at every home
+  ok  joins the people of this village
+  ok  a wall can be climbed by walking into it, and the roof holds
+SCREENSHOT roof_0
+[  59 s] roof at 3.7 m
+  ok  the wing carries you from the roof to a landing
+[  63 s] glided 52.8 m · landed 0.0 m up · state 0 · 3145 ms
+  ok  the village itself is safe
+  ok  first foes wait outside the safe ground
+  ok  a new traveller can win the first fight
+[ 133 s] met 1 foes · health 100 to 82 at the lowest
+  ok  returning traveller keeps their identity
+  ok  birthplace cannot move an existing character
+ORIGINS DONE: 20 of 20 checks
+-- home 2
+  ok  arrival near Edda Quill
+  ok  unpledged with no assigned errand
+  ok  a neighbour greets you without a prompt to accept
+  ok  advice without auto tracking
+  ok  local challenge needs a real solution
+  ok  arrival alone does not count
+  ok  water alone cannot solve the problem
+  ok  the right change reaches the journal
+  ok  resident settles the debt
+  ok  no advice box unless asked for
+  ok  all four peoples stand open at every home
+  ok  joins the people of this village
+  ok  a wall can be climbed by walking into it, and the roof holds
+SCREENSHOT roof_1
+[  58 s] roof at 3.7 m
+  ok  the wing carries you from the roof to a landing
+[  62 s] glided 42.5 m · landed 0.0 m up · state 0 · 2763 ms
+  ok  the village itself is safe
+  ok  first foes wait outside the safe ground
+  ok  a new traveller can win the first fight
+[ 154 s] met 3 foes · health 100 to 73 at the lowest
+  ok  returning traveller keeps their identity
+  ok  birthplace cannot move an existing character
+ORIGINS DONE: 19 of 19 checks
+-- home 3
+  ok  arrival near Tallis Reed
+  ok  unpledged with no assigned errand
+  ok  a neighbour greets you without a prompt to accept
+  ok  advice without auto tracking
+  ok  local challenge needs a real solution
+  ok  arrival alone does not count
+  ok  water alone cannot solve the problem
+  ok  the right change reaches the journal
+  ok  resident settles the debt
+  ok  no advice box unless asked for
+  ok  all four peoples stand open at every home
+  ok  joins the people of this village
+  ok  a wall can be climbed by walking into it, and the roof holds
+SCREENSHOT roof_2
+[  57 s] roof at 3.7 m
+  ok  the wing carries you from the roof to a landing
+[  61 s] glided 36.7 m · landed 0.0 m up · state 0 · 2810 ms
+  ok  the village itself is safe
+  ok  first foes wait outside the safe ground
+  ok  a new traveller can win the first fight
+[ 121 s] met 1 foes · health 100 to 100 at the lowest
+  ok  returning traveller keeps their identity
+  ok  birthplace cannot move an existing character
+ORIGINS DONE: 19 of 19 checks
+-- home 4
+  ok  arrival near Toma Rill
+  ok  unpledged with no assigned errand
+  ok  a neighbour greets you without a prompt to accept
+  ok  advice without auto tracking
+  ok  local challenge needs a real solution
+  ok  arrival alone does not count
+  ok  water alone cannot solve the problem
+  ok  the right change reaches the journal
+  ok  resident settles the debt
+  ok  no advice box unless asked for
+  ok  all four peoples stand open at every home
+  ok  joins the people of this village
+  ok  a wall can be climbed by walking into it, and the roof holds
+SCREENSHOT roof_3
+[  63 s] roof at 3.7 m
+  ok  the wing carries you from the roof to a landing
+[  68 s] glided 38.6 m · landed 0.0 m up · state 0 · 2734 ms
+  ok  the village itself is safe
+  ok  first foes wait outside the safe ground
+  ok  a new traveller can win the first fight
+[ 156 s] met 2 foes · health 100 to 91 at the lowest
+  ok  returning traveller keeps their identity
+  ok  birthplace cannot move an existing character
+ORIGINS DONE: 19 of 19 checks
+
+Regressions after the first-day changes
+TOOLS DONE: 9 of 9 checks
+JOURNEY DONE: 13 of 13 checks
+ORIGINS DONE: 39 of 39 checks

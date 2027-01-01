@@ -120,7 +120,14 @@ pub fn giltigt_namn(s: &str) -> bool { let n = s.chars().count(); (2..=16).conta
 // En publik värld följer fortfarande klockan, även efter serveromstart.
 fn bastid(nu: f64, sparad: Option<f64>, start: Option<f64>, privat: bool) -> f64 {
     if privat && start.is_none() {
-        sparad.unwrap_or_else(|| (nu / 1440.).floor() * 1440. + 45.)
+        sparad.unwrap_or_else(|| {
+            // The newest morning whose first minutes stay dry on Kite's End.
+            // Rain would put out the first fire a new traveller lights.
+            let today = (nu / 1440.).floor() * 1440. + 45.;
+            (0..30).map(|days| today - days as f64 * 1440.)
+                .find(|t| (0..30).all(|k| karna::kropp::ground::rain(karna::varld::START, t + k as f64 * 10.) < 0.55))
+                .unwrap_or(today)
+        })
     } else {
         start.unwrap_or(nu).max(sparad.unwrap_or_default())
     }
@@ -1340,6 +1347,11 @@ mod test {
     #[test]
     fn egen_tid_for_den_lokala_varlden() {
         let nu = 1_800_000_123.25;
+        let opens = |day: i32| bastid(nu + day as f64 * 1440., None, None, true);
+        let wet = |t: f64| (0..30).any(|k| karna::kropp::ground::rain(karna::varld::START, t + k as f64 * 10.) >= 0.55);
+        let rainy = (0..60).filter(|d| wet(((nu / 1440.).floor() + *d as f64) * 1440. + 45.)).count();
+        println!("{rainy} of 60 mornings open wet");
+        assert!(rainy > 0 && (0..60).all(|d| !wet(opens(d))));
         let ny = bastid(nu, None, None, true);
         assert_eq!(ny.rem_euclid(1440.), 45.);
         assert_eq!(bastid(nu + 86_400., Some(ny + 3.5), None, true), ny + 3.5);

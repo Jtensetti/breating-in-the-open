@@ -50,6 +50,10 @@ The four villages are open to everyone. Choosing where you first arrive leaves y
 
 Under **Appearance**, choose **People and craft**. Ramfolk smiths begin at Old Kettle, Finfolk divers at Brindlewick, Owlkin scouts at Crow’s Rest and Jackalfolk riders at Reedle. You can pick a different starting point. Open your journal to find a local teacher and, later, a specialist. You decide which work to take.
 
+Each village is safe out to 190 metres. The first 60 metres beyond that hold only Stiflings, a few at a time. Stronger creatures wait farther out. To climb a house, walk into its wall and keep going. Jump from the roof and press jump again to open the wing.
+
+A new world of your own opens on a dry morning, so the first fire you light will catch. Rain comes later and puts fires out.
+
 Your appearance is saved with your name on this computer. When you, your friends and the host use the same updated build, you can see each other’s chosen silhouettes and equipment. Your scarf colour stays private. Older version 7 builds show the standard traveller with the same equipment.
 
 Approach someone and press **E** to talk. You can ask what happened and leave without taking a job. **Q** gathers a material at its source, **Tab** cycles through your tools, and **right-click** uses the one in hand. Aim at the surface you mean to change. You can work with another traveller.

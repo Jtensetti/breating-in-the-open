@@ -21,8 +21,10 @@ global uniform float rorelse;
 varying vec3 tint;
 varying vec3 point;
 varying float kind;
+varying float flat_lay;
 void vertex() {
     tint = COLOR.rgb;
+    flat_lay = abs(normalize(MODEL_NORMAL_MATRIX * NORMAL).y);
     kind = INSTANCE_CUSTOM.x;
     // Radial boards meet along their entire edge, even on the inside ring.
     VERTEX.x *= 1.0 + VERTEX.z * INSTANCE_CUSTOM.y;
@@ -38,8 +40,9 @@ void fragment() {
     ROUGHNESS = 0.86;
     SPECULAR = 0.12;
     if (kind < 0.5) {
-        float grain = point.y * 83.0 + 1.8 * sin((point.x + point.z) * 5.0);
-        c *= 1.0 + 0.075 * sin(grain) * (1.0 - smoothstep(0.5, 2.0, fwidth(grain)));
+        // Boards also serve as paving, snow and banners. Brush them like the rest
+        // of the land, and stretch the strokes along the grain on upright boards.
+        c = penslat(c, flat_lay > 0.35 ? point.xz * 0.23 : vec2((point.x + point.z) * 0.11, point.y * 0.9), 0.24);
     } else if (kind < 1.5) {
         ROUGHNESS = 0.35;
         SPECULAR = 0.52;
@@ -59,8 +62,7 @@ void fragment() {
     } else if (kind < 4.5) {
         bright = 1.55;
     } else {
-        float warp = sin(point.x * 23.0 + point.y * 41.0) * sin(point.z * 36.0 + point.y * 5.0);
-        c *= 1.0 + 0.08 * warp * (1.0 - smoothstep(0.06, 0.18, length(fwidth(point))));
+        c = penslat(c, flat_lay > 0.35 ? point.xz * 0.4 : vec2(point.x + point.z, point.y) * 0.4, 0.2);
         bright = 0.12;
     }
     ALBEDO = lin(c);

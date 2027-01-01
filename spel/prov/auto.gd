@@ -1019,7 +1019,10 @@ func origins() -> void:
 	var people := ["Juniper","Linseed","Beryl","Quince"]
 	var centres := [Vector3(0,10,570),Vector3(-570,10,0),Vector3(0,10,-570),Vector3(570,10,0)]
 	var first_id := 0
-	for i in range(4):
+	# home=1..4 plays one village, so four runs can share the clock.
+	var homes: Array = [int(val.home) - 1] if val.has("home") else range(4)
+	var first: int = homes[0]
+	for i: int in homes:
 		await _choose_origin(i + 1)
 		await borja(people[i])
 		await vanta(2.0)
@@ -1027,7 +1030,7 @@ func origins() -> void:
 		var spawn := home + Vector3(4,0,8)
 		var elder := home + Vector3(4,0,3)
 		var here: Vector3 = spel.varld.pos()
-		if i == 0: first_id = int(spel.forut.id)
+		if i == first: first_id = int(spel.forut.id)
 		logg("%s at %s" % [_jobb(i).ort, here])
 		krav("arrival near " + _jobb(i).namn, here.distance_to(spawn)<1.5)
 		krav("unpledged with no assigned errand", not spel.mer.valt and not _jobb(i).aktiv and not _jobb(i).kand)
@@ -1054,12 +1057,13 @@ func origins() -> void:
 		krav("arrival alone does not count", not _jobb(i).redo and not spel.varld.worksite_done(i))
 		await bild("worksite_%d" % i)
 		if val.has("practice"): await _solve_home(i,home,elder)
+		if val.has("first_day"): await load("res://prov/first_day.gd").run(self, i, home)
 		spel.lamna_varlden()
-	await _choose_origin(3)
-	await borja(people[0])
+	await _choose_origin((first + 2) % 4 + 1)
+	await borja(people[first])
 	await vanta(1.6)
-	krav("returning traveller keeps their identity", int(spel.forut.id) == first_id and not spel.mer.valt)
-	krav("birthplace cannot move an existing character", platt(spel.varld.pos(),centres[0])<24 and (_jobb(0).klar if val.has("practice") else _jobb(0).aktiv) and not _jobb(2).aktiv)
+	krav("returning traveller keeps their identity", int(spel.forut.id) == first_id and bool(spel.mer.valt) == val.has("first_day"))
+	krav("birthplace cannot move an existing character", platt(spel.varld.pos(),centres[first])<(260 if val.has("first_day") else 24) and (_jobb(first).klar if val.has("practice") else _jobb(first).aktiv) and not _jobb((first + 2) % 4).aktiv)
 	print("ORIGINS %s: %d of %d checks" % ["DONE" if antal_fel == 0 else "FAILED",antal_krav-antal_fel,antal_krav])
 	if val.has("harbours") and antal_fel == 0:
 		spel.lamna_varlden()
