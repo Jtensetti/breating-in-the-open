@@ -1,0 +1,107 @@
+{
+  "id": "V122",
+  "source_head": "4f632245ca5c8b34b76c283f2a8523125fcec7a1",
+  "glb_sha256": "2d23e0691426b4ef7b314fd439b2f82be5ee7cba69eff1b49bdcb863da9e2d08",
+  "clip": "action_V122_step",
+  "sample_rate_hz": 60,
+  "duration_seconds": 2.1333335240681968,
+  "sample_count": 129,
+  "named_section_count": 46,
+  "evaluated_triangle_count": 15746,
+  "moving_sections": [
+    "Left amber vial",
+    "Right amber vial",
+    "Left suspension",
+    "Right suspension",
+    "Left seed drops",
+    "Right seed drops",
+    "Front tails",
+    "Left rear tail",
+    "Right rear tail"
+  ],
+  "moving_vs_all_unique_pair_count": 369,
+  "pair_pose_bvh_checks": 47601,
+  "authored_contact_frames": {
+    "Belt / Front tails": 129,
+    "Belt / Left rear tail": 129,
+    "Belt / Left suspension": 129,
+    "Belt / Right rear tail": 129,
+    "Belt / Right suspension": 129,
+    "Fitted jacket / Left rear tail": 69,
+    "Fitted jacket / Right rear tail": 129,
+    "Front tails / Pointed lapels": 129,
+    "Left amber vial / Left suspension": 129,
+    "Left seed drops / Left tapered ear": 129,
+    "Right amber vial / Right suspension": 129,
+    "Right seed drops / Right tapered ear": 129
+  },
+  "authored_contact_pair_count": 12,
+  "critical_vial_coat_leg_clearance": {
+    "Left amber vial / Left leg": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 32.998398,
+      "maximum_surface_gap_mm": 68.133652
+    },
+    "Left amber vial / Front tails": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 206.407502,
+      "maximum_surface_gap_mm": 339.510381
+    },
+    "Left amber vial / Left rear tail": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 173.775882,
+      "maximum_surface_gap_mm": 256.700546
+    },
+    "Right amber vial / Right leg": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 50.487205,
+      "maximum_surface_gap_mm": 85.451365
+    },
+    "Right amber vial / Front tails": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 240.742266,
+      "maximum_surface_gap_mm": 344.927967
+    },
+    "Right amber vial / Right rear tail": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 153.298959,
+      "maximum_surface_gap_mm": 214.660257
+    },
+    "Left suspension / Front tails": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 45.988113,
+      "maximum_surface_gap_mm": 46.066903
+    },
+    "Left suspension / Left rear tail": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 84.370404,
+      "maximum_surface_gap_mm": 84.435113
+    },
+    "Right suspension / Front tails": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 39.995875,
+      "maximum_surface_gap_mm": 40.047836
+    },
+    "Right suspension / Right rear tail": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 84.360935,
+      "maximum_surface_gap_mm": 84.383234
+    }
+  },
+  "critical_intersection_frame_total": 0,
+  "vial_authored_travel": {
+    "Left amber vial": {
+      "maximum_center_travel_from_first_mm": 88.109825,
+      "vertical_range_mm": 17.758034,
+      "lateral_xy_range_mm": 87.223267
+    },
+    "Right amber vial": {
+      "maximum_center_travel_from_first_mm": 111.990664,
+      "vertical_range_mm": 7.614085,
+      "lateral_xy_range_mm": 111.9068
+    }
+  },
+  "passed": true,
+  "failures": [],
+  "scope": "Exact imported authored action sampled at 60 Hz. Contacts and vial travel are source measurements, not live physics acceptance; discrete BVH is not continuous collision detection."
+}

@@ -1,0 +1,29 @@
+{
+  "id": "V122",
+  "live_pose": false,
+  "same_source_glb": true,
+  "inputs": {
+    "concept": {
+      "path": "design/veyr-wardrobe/images/skeld-watch/V122.png",
+      "sha256": "cef1e8e9f5dbc14f93c871edb828991bb3a02a68dd1d140eb932962c16c1fde1"
+    },
+    "render": {
+      "path": "design/veyr-wardrobe-3d/renders/V122.png",
+      "sha256": "29e9db41a2dd989cdcbcb4ce6a85011af1a5547f9a7451a06bc1b17d325c5bfa"
+    },
+    "authored_pose": {
+      "path": "design/veyr-wardrobe-3d/production/poses/V122.png",
+      "sha256": "53487fd561ba0808e609810780cdc0d3222762a5d74ded2f9deb59693e38acf2"
+    }
+  },
+  "outputs": [
+    "V122_concept_comparison.jpg",
+    "V122_authored_motion_montage.jpg"
+  ],
+  "review": [
+    "The exact model preserves the Hornfolk woman's small antlers, orange leaves, seed goggles, dark locks with greenery, ivory coat, green scarf, paired amber vials, dark trousers, and split rear coat panels.",
+    "Compared with the concept, the source is substantially more cartoon-like and simplified in anatomy and face, goggles, antlers and leaf clusters, hair mass and greenery, coat tailoring and folds, vial construction, trouser folds, footwear, seams, surface breakup, and material wear.",
+    "The existing authored high-step sheet is retained as exact-source motion evidence. It is not labelled live: every visible weighted joint is animator-owned in all five clips, so a live comparison would be fabricated."
+  ],
+  "limits": "Existing offline source evidence only; no new live pose, Godot GPU, continuous collision, hardware performance, or global acceptance claim."
+}

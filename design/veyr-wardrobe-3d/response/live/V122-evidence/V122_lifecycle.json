@@ -1,0 +1,29 @@
+{
+  "candidate_leaf_outer0_L_rejected": true,
+  "checks": 121851,
+  "collision_guard": "fail-closed-no-pose-write",
+  "crossfade_samples": 125,
+  "crossfades": [
+    "idle-loop>walk-loop",
+    "walk-loop>run-loop",
+    "run-loop>turn",
+    "turn>action_V122_step",
+    "action_V122_step>idle-loop"
+  ],
+  "decision": "no live ownership accepted",
+  "environmental_samples": 1200,
+  "failure_messages": [],
+  "failures": 0,
+  "id": "V122",
+  "live_owned_bones": 0,
+  "max_animator_owned_pose_mutation_m": 0.0,
+  "scenarios": [
+    "signed-gust-updraft",
+    "reverse-downflow",
+    "carrier-still",
+    "wet-frozen-thaw"
+  ],
+  "scope": "Godot 4.8 exact-import negative control; no live response, collision simulation, cloth, hardware, crowd, or global acceptance claim.",
+  "sha256": "2d23e0691426b4ef7b314fd439b2f82be5ee7cba69eff1b49bdcb863da9e2d08",
+  "unsafe_animator_owned_takeover_candidates_rejected": 45
+}
