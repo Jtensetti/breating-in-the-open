@@ -253,3 +253,23 @@ KLARAD last: 600 robotar, 3 processer, 260 stridande, 5 dödade processer
 KAPACITET noder 1 robotar 1000 HINNER ms 13.4 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
 KAPACITET noder 2 robotar 1000 HINNER ms 9.6 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
 KAPACITET noder 4 robotar 1000 HINNER ms 6.3 tappade 0 server 0.00 robotar 0.00 hjarta 0.00 karnor 6
+
+== 1,100 robots on four processes, 7f5ad9a5
+nej: 96
+nej: 52
+nej: 50
+coordinator: lost worker 1, 3 remaining
+coordinator: lost worker 2, 2 remaining
+coordinator: lost worker 3, 1 remaining
+coordinator: lost worker 4, 0 remaining
+  process 1: 4.1 ms per steg (högst 14), tappade varv 0, 265 spelare, 944 varelser
+  process 2: 6.7 ms per steg (högst 15), tappade varv 0, 399 spelare, 663 varelser
+  process 3: 4.3 ms per steg (högst 10), tappade varv 0, 218 spelare, 725 varelser
+  process 4: 4.5 ms per steg (högst 9), tappade varv 0, 218 spelare, 573 varelser
+  robotar inne 1100 av 1100; i samma strid 409 (median), 89 (minst)
+  4207083 träffhändelser sedda av robotarna, 330 direktbyten, 821 torgbesök, 93.6 km gång, 1813 cellbyten mellan processer, 0 ominloggningar, längsta tystnad 301 ms
+  robotarnas egen tid 3.6 ms per varv, 107 kbit/s per robot
+  väskor: 1100 spelare ser exakt det boken säger, 0 ser något annat
+  revision: Ok((3369, 1279)) (före: (1100, 1101))
+  processorkärnor i snitt: världsprocesser 0.00, hjärtat 0.00, robotarna 0.00, av 6 på maskinen
+KLARAD last: 1100 robotar, 4 processer, 560 stridande, 0 dödade processer

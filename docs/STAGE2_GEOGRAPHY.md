@@ -102,7 +102,7 @@ These routes use [ES-15](ENVIRONMENTAL_STORYTELLING.md#es-15--beyond-the-last-kn
 | Ovenbird Harbour · volcanic coast | A broken axle lies below the broad bends. Higher up, damp hems hang on wheeled racks at two cracks. Watch the steam change sides before jumping into the lift. | Varnhold can supply replacement ironwork. Inspectors below widen the path over low seams of fractured basalt. |
 | The Split Quay · wet reef | Follow the matched ironwork across the 26 m timber gangway or take the longer bend around the inlet. If you fall off the seaward edge, follow the shingle up either bank. | The quay needs replacement beams. Long timbers from Larkwood scour the centre of the silt track. |
 
-In normal play the two Ovenbird columns alternate with the world pressure cycle and fall quiet at the pauses. Each column has a limited radius and height. The gangway is fixed at low water for this pass. Tidal access, ferry service, moving the gear and world changes after a player's intervention remain open.
+In normal play the two Ovenbird columns alternate with the world pressure cycle and fall quiet at the pauses. Each column has a limited radius and height. The gangway is fixed at low water for this pass. Rafts now sail between the twelve ports on a fixed timetable. Tidal access, moving the gear and world changes after a player's intervention remain open.
 
 ### Underfold roads
 

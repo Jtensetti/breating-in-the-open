@@ -40,7 +40,7 @@ Every light has a source in the world: sun, moon, sky, ground, a window or an in
 
 These are screenshots from the running client. The review tool stood the great creatures at their real server positions. We have not yet photographed them in a live session.
 
-**What the crowd cannot do.** Wildlife and townsfolk are drawn by the client. They have no dialogue, collision, drops or saved state, and nobody follows them home. The great creatures share one body in four materials and use the attacks of the existing raid bosses.
+**What the crowd cannot do.** Wildlife is drawn by the client and has no drops or saved state. Townsfolk in the 20 outer towns keep a home, a trade and a day. They talk, trade and remember a traveller. They still have no collision, and passers-by in the older towns are drawn without a home. The great creatures share one body in four materials and use the attacks of the existing raid bosses.
 
 ## Inside the nine halls
 

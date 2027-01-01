@@ -459,6 +459,8 @@ func _verktygstryck(h: String, job := -1) -> void:
 	elif h == "hamta":
 		var source: int = spel.varld.material_nu()
 		if source > 0: expected = source + 1
+	# A real key arrives before the frame is counted, never after it is drawn.
+	await get_tree().process_frame
 	tryck(h, true)
 	Input.flush_buffered_events()
 	await get_tree().process_frame
@@ -1223,8 +1225,17 @@ func spela_mot(mal: String, plats: Vector3, klart: Callable, max_s: float, kort 
 			for g in spel.varld.skyltar(spel.varld.pos(), 26):
 				if g.boss and g.pos.distance_to(spel.varld.pos()) < 9.0:   # the whole boss and the group in one picture
 					bosskort = true; slapp()
-					var bort: Vector3 = spel.varld.pos() - g.pos; bort.y = 0.0
-					spel.fast_kamera = [g.pos * Vector3(1, 0, 1) + (bort.normalized() if bort.length() > 0.5 else Vector3.FORWARD) * 12.0 + Vector3.UP * 7.0, g.pos * Vector3(1, 0, 1) + Vector3.UP * (6.0 if mall_stor() else 2.6)]
+					# Stand where no wall comes between the lens and the leader.
+					var target: Vector3 = g.pos * Vector3(1, 0, 1) + Vector3.UP * (6.0 if mall_stor() else 1.6)
+					var away: Vector3 = (spel.varld.pos() - g.pos) * Vector3(1, 0, 1)
+					away = away.normalized() if away.length() > 0.5 else Vector3.FORWARD
+					var best := Vector3.ZERO
+					var open := -1.0
+					for turn in [0, 1, -1, 2, -2, 3, -3, 4]:
+						var eye: Vector3 = target + away.rotated(Vector3.UP, turn * PI / 4.0) * (12.0 if mall_stor() else 6.5) + Vector3.UP * 2.4
+						var free: float = spel.varld.kamera_fri(target, eye)
+						if free > open + 0.01: open = free; best = target.lerp(eye, minf(free, 1.0))
+					spel.fast_kamera = [best, target]
 					await bild(kort + "_boss"); spel.fast_kamera = []; RenderingServer.render_loop_enabled = false
 					break
 		if kort != "" and nr < 3 and Time.get_ticks_msec() > kort_t and j.strid:

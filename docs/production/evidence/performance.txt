@@ -1,0 +1,129 @@
+== What the game costs, 1 January 2027
+MacBook with Apple A18 Pro (6 cores, no fan, 8 GB shared), macOS 27.0.1. Godot 4.8, Compatibility
+renderer over OpenGL 4.1. Window 1280 x 720, vsync off, no frame limit, graphics Medium, view
+distance Medium. The client and its own server ran on the same computer, with other programs open.
+Real frames between two draws, taken by spel/prov/meter.gd. CPU, memory and GPU every other
+second from ps and ioreg.
+
+How to read it
+- "worst" and most of "over 50 ms" on a short leg are the pilot's own screenshots, about 0.3 s each.
+- "missing ground" is the nearest tile that was not there yet. On foot and in the air none came nearer
+  than 448 m. "interiors" says 0 m because that pilot logs in again at each house: ground then takes up
+  to 3.7 s, and the joining screen stays until the nearest 250 m stand or 5 s have passed.
+- A leg without a median had no frames: another window covered the game, and macOS stops drawing then.
+
+== road_city · 2.4 km on foot out of a large town · the build before 7f5ad9a5
+client cpu % of one core 38 (top 220) · client MB 510 (top 786) · server cpu % 1 (top 17) · server MB 13 (top 59) · gpu % 84 (top 100)
+METER loaded · the world answered after 428 ms · all ground stood 3403 ms later
+METER The Ropewalks · 6220 frames · median 29.0 ms · p95 74.9 ms · p99 80.7 ms · worst 308 ms · 2596 over 50 ms · 1430 draws · 2.70 M triangles · 330 MB video · 168 MB engine · 6148 nodes · 28 people · 8 creatures · 376 tiles · missing ground 1236 m away, 309 ms at most · coarse ground 120 m away, 230 ms at most
+METER the rest · 5 frames · median 39.0 ms · p95 300.7 ms · p99 300.7 ms · worst 301 ms · 2 over 50 ms · 1231 draws · 1.62 M triangles · 215 MB video · 161 MB engine · 5881 nodes · 3 people · 7 creatures · 366 tiles · missing ground none · coarse ground none
+
+== road_snow · 2.4 km on foot in snow · the build before 7f5ad9a5
+client cpu % of one core 40 (top 192) · client MB 500 (top 734) · server cpu % 0 (top 1) · server MB 16 (top 75) · gpu % 84 (top 90)
+METER loaded · the world answered after 353 ms · all ground stood 3257 ms later
+METER The White Scales · 15248 frames · median 18.3 ms · p95 23.6 ms · p99 26.4 ms · worst 278 ms · 14 over 50 ms · 981 draws · 2.10 M triangles · 357 MB video · 147 MB engine · 3651 nodes · 28 people · 6 creatures · 376 tiles · missing ground 1299 m away, 93 ms at most · coarse ground 118 m away, 104 ms at most
+METER the rest · 5 frames · median 18.5 ms · p95 262.0 ms · p99 262.0 ms · worst 262 ms · 2 over 50 ms · 661 draws · 0.80 M triangles · 173 MB video · 142 MB engine · 3583 nodes · 4 people · 3 creatures · 367 tiles · missing ground none · coarse ground none
+
+== road_hills · 2.4 km on foot in hills · the build before 7f5ad9a5
+client cpu % of one core 37 (top 211) · client MB 494 (top 708) · server cpu % 0 (top 15) · server MB 19 (top 75) · gpu % 85 (top 90)
+METER loaded · the world answered after 410 ms · all ground stood 3343 ms later
+METER Tuning Fork Vale · 13674 frames · median 19.9 ms · p95 25.2 ms · p99 29.1 ms · worst 268 ms · 7 over 50 ms · 913 draws · 1.55 M triangles · 186 MB video · 150 MB engine · 4525 nodes · 28 people · 11 creatures · 378 tiles · missing ground 1299 m away, 84 ms at most · coarse ground 121 m away, 62 ms at most
+METER the rest · 5 frames · median 18.0 ms · p95 237.8 ms · p99 237.8 ms · worst 238 ms · 2 over 50 ms · 499 draws · 0.76 M triangles · 147 MB video · 141 MB engine · 3410 nodes · 11 people · 2 creatures · 372 tiles · missing ground 1312 m away, 0 ms at most · coarse ground none
+
+== flight · gliding between islands · the build before 7f5ad9a5
+client cpu % of one core 37 (top 209) · client MB 551 (top 606) · server cpu % 1 (top 2) · server MB 15 (top 33) · gpu % 80 (top 88)
+METER loaded · the world answered after 337 ms · all ground stood 3350 ms later
+METER the rest · 3853 frames · median 24.0 ms · p95 28.7 ms · p99 33.5 ms · worst 322 ms · 12 over 50 ms · 1460 draws · 3.73 M triangles · 126 MB video · 218 MB engine · 5205 nodes · 0 people · 27 creatures · 376 tiles · missing ground 987 m away, 3319 ms at most · coarse ground 0 m away, 247 ms at most
+
+== river · walk to a spring, stopped by the time limit before the river · the build before 7f5ad9a5
+client cpu % of one core 31 (top 209) · client MB 401 (top 666) · server cpu % 3 (top 10) · server MB 9 (top 29) · gpu % 87 (top 96)
+METER loaded · the world answered after 357 ms · all ground stood 1830 ms later
+
+== interiors · through doors and rooms in a town · the build before 7f5ad9a5
+client cpu % of one core 53 (top 233) · client MB 897 (top 1051) · server cpu % 0 (top 41) · server MB 75 (top 76) · gpu % 78 (top 88)
+METER loaded · the world answered after 375 ms · all ground stood 3299 ms later
+METER leg 1 · 1274 frames · median 21.7 ms · p95 29.6 ms · p99 36.5 ms · worst 398 ms · 6 over 50 ms · 1509 draws · 3.94 M triangles · 323 MB video · 235 MB engine · 6817 nodes · 28 people · 21 creatures · 375 tiles · missing ground 0 m away, 3446 ms at most · coarse ground none
+METER the rest · 678 frames · median 25.2 ms · p95 34.1 ms · p99 38.9 ms · worst 290 ms · 2 over 50 ms · 1599 draws · 3.00 M triangles · 308 MB video · 235 MB engine · 6436 nodes · 28 people · 6 creatures · 373 tiles · missing ground 0 m away, 3659 ms at most · coarse ground none
+
+== combat · errands, two dungeons and the walks between, legs of about 100 s · the build before 7f5ad9a5
+client cpu % of one core 35 (top 200) · client MB 384 (top 744) · server cpu % 1 (top 4) · server MB 8 (top 34) · gpu % 84 (top 93)
+METER loaded · the world answered after 343 ms · all ground stood 2067 ms later
+METER leg 1 · 4202 frames · median 23.0 ms · p95 27.3 ms · p99 33.9 ms · worst 328 ms · 11 over 50 ms · 1405 draws · 3.06 M triangles · 136 MB video · 237 MB engine · 5024 nodes · 0 people · 56 creatures · 376 tiles · missing ground 798 m away, 2041 ms at most · coarse ground 0 m away, 1330 ms at most
+METER leg 2 · 6512 frames · median 13.3 ms · p95 24.5 ms · p99 27.8 ms · worst 345 ms · 4 over 50 ms · 895 draws · 2.35 M triangles · 140 MB video · 203 MB engine · 4854 nodes · 0 people · 49 creatures · 376 tiles · missing ground 1299 m away, 40 ms at most · coarse ground 116 m away, 29 ms at most
+METER leg 3 · 7266 frames · median 10.7 ms · p95 28.0 ms · p99 93.9 ms · worst 308 ms · 136 over 50 ms · 1291 draws · 3.63 M triangles · 140 MB video · 208 MB engine · 4876 nodes · 0 people · 49 creatures · 376 tiles · missing ground 565 m away, 1359 ms at most · coarse ground 0 m away, 100 ms at most
+METER leg 4 · 1142 frames · median 88.6 ms · p95 93.6 ms · p99 95.8 ms · worst 354 ms · 1142 over 50 ms · 1394 draws · 3.10 M triangles · 138 MB video · 214 MB engine · 4980 nodes · 0 people · 55 creatures · 375 tiles · missing ground 1299 m away, 439 ms at most · coarse ground 109 m away, 185 ms at most
+METER leg 5 · 1313 frames · median 74.9 ms · p95 88.6 ms · p99 91.2 ms · worst 125 ms · 1313 over 50 ms · 1344 draws · 3.02 M triangles · 138 MB video · 213 MB engine · 4971 nodes · 0 people · 56 creatures · 376 tiles · missing ground 1299 m away, 226 ms at most · coarse ground 113 m away, 273 ms at most
+METER leg 6 · 5432 frames · median 10.8 ms · p95 23.5 ms · p99 70.8 ms · worst 304 ms · 231 over 50 ms · 1106 draws · 2.05 M triangles · 132 MB video · 177 MB engine · 4673 nodes · 0 people · 42 creatures · 378 tiles · missing ground 448 m away, 1070 ms at most · coarse ground 0 m away, 73 ms at most
+
+== slow · one place on the road to Old Kettle at twelve hours of the day · 7f5ad9a5
+client cpu % of one core 36 (top 149) · client MB 352 (top 677) · server cpu % 2 (top 29) · server MB 33 (top 34) · gpu % 48 (top 88)
+METER loaded · the world answered after 346 ms · all ground stood 3162 ms later
+METER road_0 · rain 0.00 · 161 frames · median 24.3 ms · p95 27.8 ms · p99 29.2 ms · worst 30 ms · 0 over 50 ms · 1159 draws · 2.55 M triangles · 116 MB video · 175 MB engine · 4687 nodes · 0 people · 29 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_120 · rain 0.00 · 167 frames · median 23.7 ms · p95 26.8 ms · p99 27.7 ms · worst 28 ms · 0 over 50 ms · 1160 draws · 2.61 M triangles · 119 MB video · 175 MB engine · 4687 nodes · 0 people · 28 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_240 · rain 0.00 · 161 frames · median 24.3 ms · p95 27.7 ms · p99 28.5 ms · worst 29 ms · 0 over 50 ms · 1149 draws · 2.51 M triangles · 119 MB video · 175 MB engine · 4687 nodes · 0 people · 29 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_360 · rain 0.13 · 161 frames · median 24.4 ms · p95 27.0 ms · p99 27.6 ms · worst 28 ms · 0 over 50 ms · 1155 draws · 2.56 M triangles · 119 MB video · 175 MB engine · 4687 nodes · 0 people · 28 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_480 · rain 0.00 · 137 frames · median 24.8 ms · p95 51.3 ms · p99 60.4 ms · worst 378 ms · 7 over 50 ms · 1167 draws · 2.57 M triangles · 119 MB video · 175 MB engine · 4687 nodes · 0 people · 29 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_600 · rain 0.00 · 160 frames · median 24.5 ms · p95 27.6 ms · p99 28.1 ms · worst 28 ms · 0 over 50 ms · 1174 draws · 2.58 M triangles · 119 MB video · 175 MB engine · 4687 nodes · 0 people · 29 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_720 · rain 0.00 · 62 frames · median 24.2 ms · p95 28.6 ms · p99 30.1 ms · worst 30 ms · 0 over 50 ms · 1153 draws · 2.55 M triangles · 119 MB video · 175 MB engine · 4687 nodes · 0 people · 29 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_840 · rain 0.00 · 1153 draws · 2.55 M triangles · 119 MB video · 174 MB engine · 4687 nodes · 0 people · 28 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_960 · rain 0.00 · 1150 draws · 2.53 M triangles · 119 MB video · 174 MB engine · 4687 nodes · 0 people · 29 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_1080 · rain 0.52 · 1157 draws · 2.59 M triangles · 119 MB video · 174 MB engine · 4687 nodes · 0 people · 28 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_1200 · rain 0.00 · 1162 draws · 2.56 M triangles · 119 MB video · 174 MB engine · 4687 nodes · 0 people · 29 creatures · 369 tiles · missing ground none · coarse ground none
+METER road_1320 · rain 0.00 · 1161 draws · 2.58 M triangles · 119 MB video · 174 MB engine · 4687 nodes · 0 people · 28 creatures · 369 tiles · missing ground none · coarse ground none
+METER the rest · 3 frames · median 348.1 ms · p95 357.6 ms · p99 357.6 ms · worst 358 ms · 3 over 50 ms · 1163 draws · 2.58 M triangles · 119 MB video · 175 MB engine · 4687 nodes · 0 people · 28 creatures · 369 tiles · missing ground none · coarse ground none
+
+== after_hall · dungeons and the walks between, legs of 25 s, computer warm from the run before · 7f5ad9a5
+client cpu % of one core 37 (top 100) · client MB 328 (top 607) · server cpu % 4 (top 10) · server MB 8 (top 34) · gpu % 82 (top 91)
+METER loaded · the world answered after 324 ms · all ground stood 3240 ms later
+METER leg 1 · 900 frames · median 22.9 ms · p95 28.1 ms · p99 104.0 ms · worst 285 ms · 9 over 50 ms · 1453 draws · 3.61 M triangles · 133 MB video · 210 MB engine · 5152 nodes · 0 people · 59 creatures · 377 tiles · missing ground 987 m away, 3214 ms at most · coarse ground 0 m away, 227 ms at most
+METER leg 2 · 1111 frames · median 22.4 ms · p95 25.6 ms · p99 27.7 ms · worst 74 ms · 1 over 50 ms · 929 draws · 2.75 M triangles · 133 MB video · 197 MB engine · 4911 nodes · 0 people · 51 creatures · 376 tiles · missing ground 1299 m away, 54 ms at most · coarse ground 109 m away, 52 ms at most
+METER leg 3 · 2071 frames · median 10.9 ms · p95 20.0 ms · p99 22.5 ms · worst 309 ms · 6 over 50 ms · 880 draws · 2.30 M triangles · 145 MB video · 203 MB engine · 4871 nodes · 0 people · 48 creatures · 372 tiles · missing ground none · coarse ground none
+METER leg 4 · 1395 frames · median 20.7 ms · p95 26.1 ms · p99 28.6 ms · worst 149 ms · 1 over 50 ms · 982 draws · 3.11 M triangles · 145 MB video · 204 MB engine · 4983 nodes · 0 people · 49 creatures · 375 tiles · missing ground 1299 m away, 67 ms at most · coarse ground 109 m away, 76 ms at most
+METER leg 5 · 1046 frames · median 23.3 ms · p95 26.8 ms · p99 29.5 ms · worst 142 ms · 3 over 50 ms · 1233 draws · 3.37 M triangles · 148 MB video · 231 MB engine · 5179 nodes · 0 people · 58 creatures · 376 tiles · missing ground 1299 m away, 145 ms at most · coarse ground 110 m away, 71 ms at most
+METER leg 6 · 1038 frames · median 23.8 ms · p95 27.1 ms · p99 29.0 ms · worst 41 ms · 0 over 50 ms · 1186 draws · 3.40 M triangles · 156 MB video · 255 MB engine · 5418 nodes · 0 people · 40 creatures · 377 tiles · missing ground 1299 m away, 139 ms at most · coarse ground 118 m away, 72 ms at most
+METER leg 7 · 1021 frames · median 24.2 ms · p95 27.3 ms · p99 28.8 ms · worst 31 ms · 0 over 50 ms · 1152 draws · 3.47 M triangles · 159 MB video · 252 MB engine · 5442 nodes · 0 people · 45 creatures · 376 tiles · missing ground 1299 m away, 79 ms at most · coarse ground 115 m away, 58 ms at most
+METER leg 8 · 441 frames · median 66.1 ms · p95 90.5 ms · p99 92.9 ms · worst 113 ms · 236 over 50 ms · 1138 draws · 3.59 M triangles · 158 MB video · 251 MB engine · 5430 nodes · 0 people · 54 creatures · 376 tiles · missing ground 1298 m away, 322 ms at most · coarse ground 118 m away, 355 ms at most
+METER leg 9 · 355 frames · median 69.0 ms · p95 85.8 ms · p99 87.5 ms · worst 89 ms · 354 over 50 ms · 1140 draws · 3.10 M triangles · 158 MB video · 234 MB engine · 5290 nodes · 0 people · 53 creatures · 377 tiles · missing ground 1297 m away, 339 ms at most · coarse ground 110 m away, 87 ms at most
+METER leg 10 · 698 frames · median 24.9 ms · p95 75.5 ms · p99 77.6 ms · worst 229 ms · 213 over 50 ms · 1130 draws · 2.68 M triangles · 168 MB video · 215 MB engine · 5147 nodes · 0 people · 40 creatures · 376 tiles · missing ground 1298 m away, 224 ms at most · coarse ground 108 m away, 295 ms at most
+METER leg 11 · 1494 frames · median 14.1 ms · p95 26.8 ms · p99 27.7 ms · worst 264 ms · 3 over 50 ms · 1390 draws · 3.59 M triangles · 169 MB video · 216 MB engine · 5157 nodes · 0 people · 45 creatures · 375 tiles · missing ground 1299 m away, 76 ms at most · coarse ground 109 m away, 28 ms at most
+
+== heat · the same route again after a pause, legs of 15 s · 7f5ad9a5
+client cpu % of one core 37 (top 98) · client MB 314 (top 639) · server cpu % 4 (top 12) · server MB 8 (top 33) · gpu % 82 (top 91)
+METER loaded · the world answered after 311 ms · all ground stood 3295 ms later
+METER leg 1 · 530 frames · median 22.2 ms · p95 28.0 ms · p99 111.5 ms · worst 236 ms · 7 over 50 ms · 1453 draws · 3.56 M triangles · 132 MB video · 211 MB engine · 5188 nodes · 0 people · 24 creatures · 376 tiles · missing ground 987 m away, 3268 ms at most · coarse ground 142 m away, 97 ms at most
+METER leg 2 · 648 frames · median 22.4 ms · p95 25.8 ms · p99 28.5 ms · worst 254 ms · 2 over 50 ms · 1062 draws · 2.98 M triangles · 138 MB video · 201 MB engine · 4933 nodes · 0 people · 59 creatures · 376 tiles · missing ground 1293 m away, 278 ms at most · coarse ground 0 m away, 200 ms at most
+METER leg 3 · 667 frames · median 22.3 ms · p95 25.6 ms · p99 27.2 ms · worst 29 ms · 0 over 50 ms · 896 draws · 2.51 M triangles · 137 MB video · 192 MB engine · 4911 nodes · 0 people · 42 creatures · 375 tiles · missing ground 1299 m away, 69 ms at most · coarse ground 109 m away, 71 ms at most
+METER leg 4 · 1021 frames · median 11.8 ms · p95 24.4 ms · p99 28.1 ms · worst 323 ms · 4 over 50 ms · 879 draws · 2.56 M triangles · 149 MB video · 203 MB engine · 4889 nodes · 0 people · 50 creatures · 376 tiles · missing ground 1299 m away, 26 ms at most · coarse ground 118 m away, 48 ms at most
+METER leg 5 · 1262 frames · median 10.5 ms · p95 17.7 ms · p99 21.3 ms · worst 319 ms · 3 over 50 ms · 256 draws · 0.71 M triangles · 150 MB video · 203 MB engine · 4873 nodes · 0 people · 19 creatures · 372 tiles · missing ground none · coarse ground none
+METER leg 6 · 1022 frames · median 12.1 ms · p95 24.7 ms · p99 26.8 ms · worst 140 ms · 2 over 50 ms · 967 draws · 3.11 M triangles · 150 MB video · 204 MB engine · 4933 nodes · 0 people · 49 creatures · 374 tiles · missing ground 1299 m away, 27 ms at most · coarse ground 113 m away, 24 ms at most
+METER leg 7 · 653 frames · median 23.0 ms · p95 26.4 ms · p99 27.9 ms · worst 30 ms · 0 over 50 ms · 1002 draws · 2.73 M triangles · 148 MB video · 209 MB engine · 5011 nodes · 0 people · 45 creatures · 375 tiles · missing ground 1299 m away, 75 ms at most · coarse ground 109 m away, 73 ms at most
+METER leg 8 · 622 frames · median 23.5 ms · p95 27.6 ms · p99 30.1 ms · worst 134 ms · 2 over 50 ms · 1236 draws · 3.43 M triangles · 154 MB video · 236 MB engine · 5192 nodes · 0 people · 59 creatures · 376 tiles · missing ground 1299 m away, 89 ms at most · coarse ground 110 m away, 79 ms at most
+METER leg 9 · 588 frames · median 24.5 ms · p95 33.0 ms · p99 39.1 ms · worst 141 ms · 1 over 50 ms · 1179 draws · 3.47 M triangles · 157 MB video · 249 MB engine · 5307 nodes · 0 people · 42 creatures · 376 tiles · missing ground 1299 m away, 135 ms at most · coarse ground 122 m away, 62 ms at most
+METER leg 10 · 443 frames · median 25.4 ms · p95 28.1 ms · p99 29.4 ms · worst 31 ms · 0 over 50 ms · 1174 draws · 3.69 M triangles · 159 MB video · 248 MB engine · 5376 nodes · 0 people · 40 creatures · 376 tiles · missing ground 1299 m away, 74 ms at most · coarse ground 128 m away, 61 ms at most
+METER leg 11 · 1096 draws · 3.17 M triangles · 158 MB video · 244 MB engine · 5379 nodes · 0 people · 34 creatures · 375 tiles · missing ground 1299 m away, 46 ms at most · coarse ground 118 m away, 30 ms at most
+METER leg 12 · 1096 draws · 3.17 M triangles · 161 MB video · 245 MB engine · 5432 nodes · 0 people · 47 creatures · 376 tiles · missing ground 1299 m away, 43 ms at most · coarse ground 122 m away, 29 ms at most
+METER leg 13 · 360 frames · median 22.8 ms · p95 29.4 ms · p99 33.9 ms · worst 135 ms · 1 over 50 ms · 1134 draws · 3.17 M triangles · 161 MB video · 243 MB engine · 5372 nodes · 0 people · 52 creatures · 376 tiles · missing ground 1299 m away, 101 ms at most · coarse ground 122 m away, 42 ms at most
+METER leg 14 · 653 frames · median 22.8 ms · p95 27.0 ms · p99 28.7 ms · worst 33 ms · 0 over 50 ms · 1121 draws · 2.69 M triangles · 162 MB video · 233 MB engine · 5293 nodes · 0 people · 53 creatures · 375 tiles · missing ground 1299 m away, 26 ms at most · coarse ground 112 m away, 49 ms at most
+METER leg 15 · 653 frames · median 22.7 ms · p95 27.0 ms · p99 28.2 ms · worst 33 ms · 0 over 50 ms · 1040 draws · 2.04 M triangles · 158 MB video · 223 MB engine · 5220 nodes · 0 people · 35 creatures · 377 tiles · missing ground 1299 m away, 60 ms at most · coarse ground 109 m away, 31 ms at most
+METER leg 16 · 706 frames · median 22.0 ms · p95 27.5 ms · p99 31.0 ms · worst 198 ms · 2 over 50 ms · 1073 draws · 2.22 M triangles · 172 MB video · 216 MB engine · 5150 nodes · 0 people · 39 creatures · 376 tiles · missing ground 1299 m away, 73 ms at most · coarse ground 118 m away, 98 ms at most
+METER leg 17 · 1131 frames · median 11.5 ms · p95 22.6 ms · p99 25.1 ms · worst 256 ms · 1 over 50 ms · 266 draws · 1.12 M triangles · 172 MB video · 215 MB engine · 5133 nodes · 0 people · 20 creatures · 372 tiles · missing ground none · coarse ground none
+METER leg 18 · 1080 frames · median 12.0 ms · p95 22.8 ms · p99 25.0 ms · worst 245 ms · 2 over 50 ms · 263 draws · 1.14 M triangles · 173 MB video · 215 MB engine · 5136 nodes · 0 people · 17 creatures · 372 tiles · missing ground none · coarse ground none
+METER leg 19 · 853 frames · median 16.0 ms · p95 27.1 ms · p99 31.1 ms · worst 293 ms · 3 over 50 ms · 1324 draws · 3.32 M triangles · 173 MB video · 216 MB engine · 5153 nodes · 0 people · 46 creatures · 373 tiles · missing ground 449 m away, 1447 ms at most · coarse ground 0 m away, 26 ms at most
+METER leg 20 · 450 frames · median 25.5 ms · p95 86.6 ms · p99 88.4 ms · worst 92 ms · 63 over 50 ms · 1268 draws · 3.59 M triangles · 160 MB video · 217 MB engine · 5213 nodes · 0 people · 45 creatures · 376 tiles · missing ground 1299 m away, 252 ms at most · coarse ground 109 m away, 241 ms at most
+METER leg 21 · 160 frames · median 96.3 ms · p95 102.3 ms · p99 107.4 ms · worst 125 ms · 160 over 50 ms · 1346 draws · 3.51 M triangles · 165 MB video · 233 MB engine · 5303 nodes · 0 people · 53 creatures · 376 tiles · missing ground 1298 m away, 407 ms at most · coarse ground 108 m away, 389 ms at most
+
+== Why some legs are three times slower
+Seen first in "combat", legs 4 and 5: median 75 to 89 ms where the same road had taken 23 ms.
+1. Not the weather and not the hour. "slow" stands on that road at seven measured hours, one of them with
+   rain 0.13. Median 23.7 to 24.8 ms at every one.
+2. Not the place. "after_hall" and "heat" are the same pilot on the same route with the same clock and
+   build. 180 to 195 s into the run the first gave median 66 ms and the second 22.8 ms.
+3. What differed was the computer. "after_hall" began straight after another measurement. In "heat"
+   the window was covered from 150 to 190 s, and the GPU rested at 6 to 49 %. The slow stretch then came at 305 s
+   instead, somewhere else on the road.
+Draws and triangles are the same in slow and fast legs, the GPU stays at 90 % and the client's CPU falls.
+That fits a fanless computer that lowers its GPU clock after three to five minutes at full load.
+Not proved: the clock itself cannot be read without administrator rights, and macOS reported the same
+pressure level, 1, throughout. Two attempts to start the game anew on a hot computer gave no answer,
+because another window covered the game.
+A player on this computer meets the same limit. Graphics Low draws at 75 % and has no shadows.

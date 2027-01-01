@@ -2,7 +2,8 @@ extends RefCounted
 ## Buys ore over a counter in one town and sells it in another, through the
 ## same greeting and buttons a player uses. The save is edited between towns:
 ## that carries the traveller the 470 km, sets the clock to working hours and puts
-## 100 Breeze in the purse. The server settles every unit.
+## 100 Breeze in the purse. The server settles every unit. The last visit is three
+## days after the first, to the same bench.
 ## Run with: godot --path spel -- trade ut=<folder>
 const CLOCK := 3.0 * 1440.0 + 200.0
 static var p: Node
@@ -36,6 +37,12 @@ static func run(pilot: Node) -> void:
 	for i in 5: await _press("Sell%d" % ore)
 	p.krav("the round paid · 100, then %d Breeze" % p.spel.menyer.antal(0), p.spel.menyer.antal(ore) == 0 and p.spel.menyer.antal(0) > 100)
 	await p.bild("counter_sold")
+	# Three days later Tansy knows who bought the ore.
+	await _at(Vector3(95055.875, 14.376, 382116.0), Vector2(-0.9455, -0.3256), "", CLOCK + 3.0 * 1440.0)
+	var again := await _open()
+	var words: String = p.spel.menyer._keeper.line
+	p.krav("a keeper remembers a customer · " + words, again == first and words in [Text.t("folk_again_deals", [10]), Text.t("folk_again_deals", [5])])
+	await p.bild("remembered")
 	print("TRADE DONE")
 	p.spel.avsluta()
 

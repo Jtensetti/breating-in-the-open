@@ -402,7 +402,8 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                     || trunks.iter().any(|road| road.wear(vec2(x, z)) > 0.12) { continue; }
                 let (u, v) = ((x - x0) / 2.0, (z - z0) / 2.0); let (a, b, c, d) = (hh(ci, cj), hh(ci + 1, cj), hh(ci, cj + 1), hh(ci + 1, cj + 1));
                 let y = if u + v < 1.0 { a + (b - a) * u + (c - a) * v } else { d + (c - d) * (1.0 - u) + (b - d) * (1.0 - v) };
-                if built && towns::reserved(vec3(x,y,z),0.18) { continue; }
+                // A plough turns two paces short of a wall or a path.
+                if built && towns::reserved(vec3(x,y,z),if crop.is_some() { 2.2 } else { 0.18 }) { continue; }
                 let mut f = jordfarg(under, m, x, z);
                 let bloom = !under && m == Mark::Ljung && vec2(x,z).distance_squared(REGION[0].mitt) < 405.*405.;
                 if bloom { f[0] = (f[0]+0.18).min(1.); f[1] *= 0.92; }

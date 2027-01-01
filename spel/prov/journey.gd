@@ -38,7 +38,7 @@ static func _ride(p: Node, nr: int, name: String, way: Array[Vector2]) -> void:
 		await p.get_tree().process_frame
 	p.krav("%s · in the saddle" % name, game.forut.rider >= 0)
 	await p.bild("%02d_a" % nr)
-	var meter: Node = p.find_children("*", "Node", false, false).filter(func(n): return n.has_method("mark")).front()
+	var meter: Node = p.find_children("*", "Node", false, false).filter(func(n): return n.has_method("mark")).pop_back()
 	if meter: meter._clear()
 	var t0 := Time.get_ticks_msec(); var metres := 0.0; var breaks := []; var stuck := 0; var told := 0
 	var seen := t0
