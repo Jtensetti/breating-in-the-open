@@ -27,6 +27,7 @@ var fartmat := ShaderMaterial.new()
 var senaste := Vector2.ZERO
 var varld: Varldsvy
 var kam := Camera3D.new()
+var _soft: MeshInstance3D
 var sol := DirectionalLight3D.new()
 var miljo := Environment.new()
 var himmel := ShaderMaterial.new()
@@ -599,9 +600,27 @@ func _frame_speaker(p: Vector3, actor: Vector3) -> bool:
 		if varld.kamera_fri(eye,actor+Vector3.UP*1.48) < 0.99: continue
 		kam.position = eye
 		kam.look_at(focus)
-		kam.fov = 46.0
+		kam.fov = 38.0
+		soften(eye.distance_to(actor))
 		return true
 	return false
+
+## Blur what lies well behind somebody `metres` away. Zero shows everything sharp.
+func soften(metres: float) -> void:
+	if _soft == null:
+		if metres <= 0.0: return
+		_soft = MeshInstance3D.new()
+		_soft.mesh = QuadMesh.new()
+		_soft.mesh.size = Vector2(2, 2)
+		_soft.extra_cull_margin = 16384.0
+		_soft.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var mat := ShaderMaterial.new()
+		mat.shader = preload("res://skuggor/soft.gdshader")
+		mat.render_priority = Material.RENDER_PRIORITY_MAX
+		_soft.material_override = mat
+		kam.add_child(_soft)
+	_soft.visible = metres > 0.0
+	_soft.material_override.set_shader_parameter("focus", metres)
 
 func _kamera(dt: float) -> void:
 	skak = maxf(skak - dt, 0.0)
@@ -610,6 +629,7 @@ func _kamera(dt: float) -> void:
 		kam.look_at(fast_kamera[1])
 		return
 	if meny_kamera:
+		soften(0.0)
 		var t := 0.0 if Val.v.mindre_rorelse else sin(Time.get_ticks_msec() * 0.00018)
 		kam.position = Vector3(110.3+t*0.49,332.17+t*0.11,312.35)
 		kam.fov = 52.0
@@ -621,6 +641,7 @@ func _kamera(dt: float) -> void:
 	var p: Vector3 = varld.pos()
 	if menyer.speaker.is_finite() and not j.strid and j.nere <= 0.0 and not Val.v.mindre_rorelse and j.rider < 0:
 		if _frame_speaker(p,menyer.speaker): return
+	soften(0.0)
 	var sikte := Vector3(sin(yaw) * cos(pitch), sin(pitch), cos(yaw) * cos(pitch))
 	var hoger := Vector3(-cos(yaw), 0, sin(yaw))
 	var rider: bool = j.rider >= 0

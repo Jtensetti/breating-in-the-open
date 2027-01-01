@@ -10,7 +10,7 @@ The models are made on `design/veyr-kit-1.5.1` by another agent. This branch onl
 | Distance models | `lod/40m/<id>.glb` and `lod/120m/<id>.glb`, same skeleton | `bake.gd`, bodies |
 | Who it is | `design/veyr-wardrobe/catalog.json`: `id`, `title`, `people`, `region`, `role`, `motion_check` | `bake.gd` |
 | Baked character | `spel/residents/<id>.res`, a [ResidentModel](../../spel/skript/resident_model.gd) | client |
-| Index | `spel/residents/index.json`: id, region, body, pace, people, nose height and reach, skin, hair | `klient/src/residents.rs`, `klient/src/neighbours.rs` |
+| Index | `spel/residents/index.json`: id, region, body, pace, people, nose height and reach, skin, hair, joints of each arm with how far it can sink | `klient/src/residents.rs`, `klient/src/neighbours.rs` |
 
 People and region stay apart in both lists. The model says who wears the clothes, the region says whose clothes they are. Nothing in the game derives one from the other.
 

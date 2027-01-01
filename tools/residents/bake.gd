@@ -4,7 +4,7 @@ extends SceneTree
 ##   godot --headless --path spel --script ../tools/residents/bake.gd -- \
 ##     from=<design/veyr-wardrobe-3d> catalog=<design/veyr-wardrobe/catalog.json> [part=0/3] [only=111]
 ##
-## Run it once more with `index` alone to list what has been baked.
+## Run it once more with `index from=<design/veyr-wardrobe-3d>` to list what has been baked.
 ##
 ## The sources are the skinned 40 m and 120 m meshes of the design branch. The
 ## 40 m mesh has lost most eyes and mouths, so heads come from the full model.
@@ -35,7 +35,7 @@ func _process(_delta: float) -> bool:
 		var p := a.split("=", true, 1)
 		arg[p[0]] = p[1] if p.size() > 1 else ""
 	if arg.has("index"):
-		_index()
+		_index(arg.from)
 		quit()
 		return true
 	var plates: Array = JSON.parse_string(FileAccess.get_file_as_string(arg.catalog)).plates
@@ -416,12 +416,51 @@ func _most(head: Array, fits: Callable, otherwise: Color) -> Color:
 func _far(a: Color, b: Color) -> float:
 	return Vector3(a.r - b.r, a.g - b.g, a.b - b.b).length()
 
-func _index() -> void:
+## The joints of each arm, shoulder first, and the radians by which it can sink
+## before the hand meets the body. The clips of the models hold it well out.
+func _arms(m: ResidentModel, from: String) -> Array:
+	var scene: Node = _open("%s/lod/40m/%s.glb" % [from, m.id])[1]
+	var skin: Skin = scene.find_children("*", "MeshInstance3D", true, false)[0].skin
+	var skeleton: Skeleton3D = scene.find_children("*", "Skeleton3D", true, false)[0]
+	var name_of := {}
+	for j in skin.get_bind_count():
+		var bone := skin.get_bind_bone(j)
+		name_of[j] = bone if bone >= 0 else skeleton.find_bone(skin.get_bind_name(j))
+	var out := []
+	var taken := {}
+	for side: String in ["L", "R"]:
+		var top := skeleton.find_bone("upper_arm." + side)
+		var joints := [name_of.find_key(top)]
+		for j: int in name_of:
+			var bone: int = name_of[j]
+			while bone >= 0 and bone != top: bone = skeleton.get_bone_parent(bone)
+			if bone == top: taken[j] = true
+			if bone == top and j != joints[0]: joints.append(j)
+		out.append([joints, m.posed(name_of.find_key(skeleton.find_bone("hand." + side)), 0)])
+	scene.free()
+	var a := m.near.surface_get_arrays(0)
+	for arm: Array in out:
+		var shoulder := m.posed(arm[0][0], 0)
+		var hand: Vector3 = arm[1]
+		var wide := 0.0
+		for i: int in a[Mesh.ARRAY_VERTEX].size():
+			var p: Vector3 = a[Mesh.ARRAY_VERTEX][i]
+			if p.x * shoulder.x <= 0.0 or absf(p.y - hand.y) > 0.12 or absf(p.z - hand.z) > 0.12: continue
+			var lead := 0
+			for k in 4:
+				if a[Mesh.ARRAY_CUSTOM1][i * 4 + k] > a[Mesh.ARRAY_CUSTOM1][i * 4 + lead]: lead = k
+			if not taken.has(int(a[Mesh.ARRAY_CUSTOM0][i * 4 + lead])): wide = maxf(wide, absf(p.x))
+		var reach := Vector2(absf(hand.x) - absf(shoulder.x), shoulder.y - hand.y)
+		var least := asin(clampf((wide + 0.045 - absf(shoulder.x)) / reach.length(), 0.07, 1.0))
+		arm[1] = snappedf(maxf(0.0, atan2(reach.x, reach.y) - least), 0.01)
+	return out
+
+func _index(from: String) -> void:
 	var rows := []
 	for file in DirAccess.get_files_at("res://residents"):
 		if file.get_extension() != "res": continue
 		var m: ResidentModel = load("res://residents/" + file)
-		rows.append([m.id, m.region, m.body, snappedf(m.pace, 0.001), RACES.find(m.people)] + _face(m))
+		rows.append([m.id, m.region, m.body, snappedf(m.pace, 0.001), RACES.find(m.people)] + _face(m) + [_arms(m, from)])
 	var out := FileAccess.open("res://residents/index.json", FileAccess.WRITE)
 	out.store_string("[\n" + ",\n".join(rows.map(JSON.stringify)) + "\n]\n")
 	print("INDEX of %d characters" % rows.size())

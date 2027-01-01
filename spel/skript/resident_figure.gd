@@ -68,8 +68,8 @@ func dress(from: ResidentModel, bones: Texture2D, phase: float, own := -1.0, yea
 	if own >= 0.0:
 		var girth := lerpf(0.94, 1.09, fposmod(own * 17.3, 1.0))
 		build = Vector3(girth, lerpf(0.95, 1.05, fposmod(own * 7.7, 1.0)), girth)
-		# A small turn of the dye keeps a region's colours its own.
-		mat.set_shader_parameter("dye", Vector3(lerpf(-0.5, 0.5, own), lerpf(0.72, 1.08, fposmod(own * 5.1, 1.0)), lerpf(0.78, 1.1, fposmod(own * 11.9, 1.0))))
+		# One bath of dye never matches the next, but orange stays orange.
+		mat.set_shader_parameter("dye", Vector3(lerpf(-0.13, 0.13, own), lerpf(0.86, 1.08, fposmod(own * 5.1, 1.0)), lerpf(0.90, 1.10, fposmod(own * 11.9, 1.0))))
 		_traits(mat, own, years, toil)
 	material_override = mat
 	# Reaching arms and long strides leave the box of the rest pose.

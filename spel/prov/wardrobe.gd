@@ -27,6 +27,9 @@ func _ready() -> void:
 	for id in ids:
 		var m: ResidentModel = load(FOLDER + id + ".res")
 		models.append(m)
+		if m:
+			m.face = index[models.size() - 1].slice(5)
+			m.texture()   # also lets the arms hang
 		surfaces.append([m.near.surface_get_arrays(0), m.far.surface_get_arrays(0)] if m else [])
 	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(_inspect, ids.size()))
 	var failures := 0
@@ -40,7 +43,7 @@ func _ready() -> void:
 	# The shader finds scars, beards and grey hair by these. V108 wears a sealed hood.
 	var haired := 0
 	for m: Array in index:
-		if m.size() != 9 or m[0] != "V108" and (m[6] < 0.05 or m[6] > 0.45 or m[7] == "000000"):
+		if m.size() != 10 or m[0] != "V108" and (m[6] < 0.05 or m[6] > 0.45 or m[7] == "000000"):
 			failures += 1
 			printerr("FAIL %s has no face in index.json" % m[0])
 		elif m[8] != "": haired += 1
@@ -175,9 +178,10 @@ func _sheets(folder: String) -> void:
 		var labels: Array[Label3D] = []
 		for i in range(page * 27, mini(ids.size(), page * 27 + 27)):
 			var m: ResidentModel = load(FOLDER + ids[i] + ".res")
+			m.face = index[i].slice(5)
 			var figure := ResidentFigure.new()
 			add_child(figure)
-			figure.dress(m, ImageTexture.create_from_image(m.bones), 0.0)
+			figure.dress(m, m.texture(), 0.0)
 			figure.position = Vector3((i % 9 - 4) * 1.48, 1.35 - (i / 9 % 3) * 2.5, 0)
 			figures.append(figure)
 			var label := Label3D.new()

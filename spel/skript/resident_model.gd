@@ -32,12 +32,14 @@ extends Resource
 @export var bowl := Vector3.ZERO
 ## Joints of thigh, shin and foot on the left and right, then neck and head.
 @export var joints := PackedInt32Array()
-## Nose height and reach from the skull, skin, and hair or nothing. From index.json.
-var face := [0.05, 0.12, "000000", ""]
+## Nose height and reach from the skull, skin, and hair or nothing. Then for each
+## arm its joints, shoulder first, and how far it can sink. From index.json.
+var face := [0.05, 0.12, "000000", "", []]
 
 ## The bone rows for the shader. The third texel of the last row says how far
 ## each joint follows a bent back: the legs stay, the arms and head go along.
 func texture() -> ImageTexture:
+	_relax()
 	var row := bones.get_height() - 1
 	var hip := bones.get_pixel(joints[0] * 3 + 1, row).g
 	var neck := bones.get_pixel(joints[6] * 3 + 1, row).g
@@ -47,3 +49,34 @@ func texture() -> ImageTexture:
 		var up := 1.0 if part > 6 or absf(rest.r) > 0.13 and rest.g > hip - 0.02 else smoothstep(0.1, 0.8, (rest.g - hip) / (neck - hip))
 		bones.set_pixel(j * 3 + 2, row, Color(0.0 if part in range(1, 7) else up, 0.0, 0.0, 0.0))
 	return ImageTexture.create_from_image(bones)
+
+## Where a joint is in one row of the clips.
+func posed(j: int, row: int) -> Vector3:
+	var rest := bones.get_pixel(j * 3 + 1, bones.get_height() - 1)
+	var at := Vector3.ZERO
+	for k in 3:
+		var c := bones.get_pixel(j * 3 + k, row)
+		at[k] = c.r * rest.r + c.g * rest.g + c.b * rest.b + c.a
+	return at
+
+## The clips hold both arms well out from the body. Let them hang while somebody
+## stands, turns, walks or talks. Full hands and a trade keep their own reach.
+func _relax() -> void:
+	for arm: Array in face[4]:
+		for clip: Vector3 in [idle, turn, walk, talk]:
+			for row in range(int(clip.x), int(clip.x + clip.y)):
+				var s := posed(int(arm[0][0]), row)
+				var a := -signf(s.x) * float(arm[1])
+				var co := cos(a)
+				var si := sin(a)
+				for j: int in arm[0]:
+					var x := bones.get_pixel(j * 3, row)
+					var y := bones.get_pixel(j * 3 + 1, row)
+					x.a -= s.x
+					y.a -= s.y
+					var turned := x * co - y * si
+					var risen := x * si + y * co
+					turned.a += s.x
+					risen.a += s.y
+					bones.set_pixel(j * 3, row, turned)
+					bones.set_pixel(j * 3 + 1, row, risen)

@@ -35,6 +35,8 @@ struct Shown {
     life: Life,
     serial: u32,
     model: usize,
+    /// The outfit in view. It differs from `model` beside somebody in the same one.
+    worn: usize,
     /// When this person can next be in view.
     due: f64,
     stance: Stance,
@@ -113,6 +115,16 @@ fn register(ask: Receiver<(Layer, Vec2, f64)>, tell: Sender<Vec<Life>>) {
     }
 }
 
+/// `own`, or the nearest thing to it that nobody within a street's width wears:
+/// first from the same region, then from the others.
+fn unlike(wardrobe: &HashMap<(u8, u8, u8), Vec<usize>>, (race, region, body): (u8, u8, u8), own: usize, at: Vec3, seen: &[(usize, Vec3)]) -> usize {
+    let free = |m: &usize| seen.iter().all(|(worn, p)| worn != m || p.distance(at) > 24.);
+    std::iter::once(own)
+        .chain((0..4).flat_map(|k| wardrobe.get(&(race, (region + k) % 4, body)).into_iter().flatten().copied()))
+        .find(free)
+        .unwrap_or(own)
+}
+
 impl Neighbours {
     /// Region, body, pace and race of each baked character, in index order.
     pub fn cast(&mut self, rows: impl Iterator<Item = [f32; 4]>) {
@@ -158,7 +170,7 @@ impl Neighbours {
             }
             self.serial = (self.serial + 1) % SERIAL;
             let serial = SERIAL + self.serial;
-            self.lives.entry(life.person.id()).or_insert(Shown { life, serial, model, due: 0., stance: Stance::default(), greeted: f64::MIN });
+            self.lives.entry(life.person.id()).or_insert(Shown { life, serial, model, worn: model, due: 0., stance: Stance::default(), greeted: f64::MIN });
         }
 
         self.close = None;
@@ -197,6 +209,13 @@ impl Neighbours {
             let turn = (t / LINE) as u64;
             ([a, b][turn as usize % 2], (a ^ (b >> 8)).wrapping_add(turn / 4) % TOPICS, turn % 4)
         });
+        // Whoever steps into view beside a double changes before anybody sees them.
+        let mut seen: Vec<(usize, Vec3)> = near.iter().take(limit).filter(|(_, _, s)| s.stance != Stance::default()).map(|(_, now, s)| (s.worn, now.at.at)).collect();
+        for (_, now, s) in near.iter_mut().take(limit).filter(|(_, _, s)| s.stance == Stance::default()) {
+            let p = &s.life.person;
+            s.worn = unlike(&self.wardrobe, (p.race as u8, p.faction, p.body as u8), s.model, now.at.at, &seen);
+            seen.push((s.worn, now.at.at));
+        }
         for (i, (d, now, s)) in near.into_iter().enumerate() {
             if i >= limit {
                 s.stance = Stance::default();
@@ -234,9 +253,9 @@ impl Neighbours {
             let clip = if clip == IDLE && (0. ..ANSWER).contains(&(t - s.greeted)) { TALK } else { clip };
             // Easing knows a walk, so the basket comes after it.
             let clip = if clip == WALK && now.laden { CARRY } else { clip };
-            let rate = if clip == WALK || clip == CARRY { s.life.person.speed() / self.pace[s.model] } else { 1. };
+            let rate = if clip == WALK || clip == CARRY { s.life.person.speed() / self.pace[s.worn] } else { 1. };
             let p = &s.life.person;
-            out.extend([s.serial as f32, s.model as f32, pos.x, pos.y, pos.z, yaw, clip, rate, p.own(), p.age as f32, s.life.toil(), if now.indoors { -1. } else { rain(pos, t) }]);
+            out.extend([s.serial as f32, s.worn as f32, pos.x, pos.y, pos.z, yaw, clip, rate, p.own(), p.age as f32, s.life.toil(), if now.indoors { -1. } else { rain(pos, t) }]);
         }
     }
 
@@ -285,6 +304,19 @@ mod tests {
     use super::*;
     use people::Body;
     use std::collections::HashSet;
+
+    #[test]
+    fn nobody_steps_into_view_beside_a_double() {
+        let wardrobe = HashMap::from([((1, 2, 0), vec![10, 11]), ((1, 3, 0), vec![12])]);
+        let mut seen = vec![];
+        for x in 0..3 {
+            let at = Vec3::X * x as f32;
+            seen.push((unlike(&wardrobe, (1, 2, 0), 10, at, &seen), at));
+        }
+        assert_eq!(seen.iter().map(|s| s.0).collect::<Vec<_>>(), [10, 11, 12]);
+        assert_eq!(unlike(&wardrobe, (1, 2, 0), 10, Vec3::X, &seen), 10, "a bare wardrobe still dresses them");
+        assert_eq!(unlike(&wardrobe, (1, 2, 0), 10, Vec3::X * 90., &seen), 10);
+    }
 
     /// Walk into a district, out of it and back. The same people are home.
     #[test]
