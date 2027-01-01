@@ -1,0 +1,19 @@
+{
+  "id": "V104",
+  "reviewed_file": "authored-live-montage.jpg",
+  "layout": "Each row is authored on the left and live on the right: front, quarter, rear, shell close.",
+  "sample": ["action_V104_signal", 18, 0],
+  "manual_findings": [
+    "The pale mask, both lenses, raised front collar and cerise center opening remain readable in the matched front and quarter views.",
+    "The live layer changes the lower shell corner and rear hem silhouette without moving the mask, collar, sleeves, hands, body or boots.",
+    "No live-only seam opening, disconnected panel, mask occlusion or gross silhouette collapse is visible in the matched cameras.",
+    "The response reads as broad stiff-panel corner folding rather than fine silk rippling; the numeric profile comparison is recorded in action-check.json."
+  ],
+  "limits": [
+    "The montage is a Blender CPU-skinned material approximation, not a Godot 4.8 GPU frame.",
+    "The proxy intentionally renders the rain shell opaque, so it cannot validate alpha transmission, ordering, refraction or the final cerise-through-shell composite.",
+    "Cerise preservation is supported only by the authored geometry proxy range 0.964602 to 1.0 and the center opening visible in these opaque proxy views.",
+    "No hardware render timing or crowd-performance claim is made."
+  ],
+  "accepted_for_isolated_response_trial": true
+}

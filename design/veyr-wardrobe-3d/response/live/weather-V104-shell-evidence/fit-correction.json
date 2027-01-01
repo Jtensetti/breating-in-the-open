@@ -1,0 +1,23 @@
+{
+  "id": "V104",
+  "preserved_failure": {
+    "test": "initial thaw lifecycle assertion",
+    "observed": "thaw_max_relative_change_deg was 0.0 and the assertion failed",
+    "cause": "the first harness reused the same reversed flow target before and after the frozen stage, so thaw had no different target to approach",
+    "production_effect": "none; the failure was in test staging, not in the live layer or source asset"
+  },
+  "correction": {
+    "change": "thaw now removes air and carrier flow so the frozen offset has a distinct neutral target",
+    "guard_changes": "none",
+    "probe_changes": "none",
+    "accepted_thaw_max_relative_change_deg": 1.19615832946135
+  },
+  "useful_rejected_controls": {
+    "natural_reverse_guard_backoffs": 3,
+    "collapsed_weighted_probe_cases": 6,
+    "collapsed_weighted_probe_rejections": 6,
+    "forced_angular_sweep_cases": 864,
+    "forced_angular_sweep_rejections": 0,
+    "interpretation": "The topology-derived weighted coincidence control is the useful deterministic negative. The broad angular sweep did not cross a fitted point budget and is retained rather than misreported as a rejection."
+  }
+}

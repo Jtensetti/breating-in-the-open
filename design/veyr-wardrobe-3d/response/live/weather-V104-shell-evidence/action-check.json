@@ -1,0 +1,170 @@
+{
+  "id": "V104",
+  "title": "The Signal in the Fog",
+  "source": {
+    "source_head": "17d3e3069f931eb0e1583908a080d3dc44941dd4",
+    "rigged_glb_sha256": "077b3750d2900c73f576044292c9f5f1fec306b83e87b9a82507725c7a9a0be3",
+    "model_source_sha256": "cda957805c5e8d560ebfd360549a983ea898064848ca21200496295bf8d7bce5",
+    "concept_sha256": "6032ad836744467a8cc8b3f3dbc5ccecd224a629c9068b17cdd8d1046dc4019e",
+    "pose_record_sha256": "e0afff862b7de01c117074512444dd3a7e9bc5ed000942ec37dbe2866fed36ce",
+    "pose_sheet_sha256": "1e1a6bc144efd4904856330f47e9709c084f0ea458ebedcf246340ebd7a92184"
+  },
+  "clip": "action_V104_signal",
+  "capture_frames_60hz": 129,
+  "authored_work_frames_30hz": 65,
+  "ownership": {
+    "live_owned_bones": [
+      "panel.L",
+      "hem.L",
+      "panel.R",
+      "hem.R",
+      "rear.L",
+      "edge.L",
+      "rear.R",
+      "edge.R"
+    ],
+    "all_owned_present": true,
+    "animator_owned_bones_checked": [
+      "hips",
+      "spine",
+      "chest",
+      "collar",
+      "neck",
+      "head",
+      "hand.L",
+      "hand.R"
+    ],
+    "collar_and_mask_excluded_from_live_layer": true,
+    "moving_named_sections": [
+      "Left seam",
+      "Left translucent shell",
+      "Right seam",
+      "Right translucent shell"
+    ],
+    "other_named_sections_in_bvh_audit": [
+      "Brow ridges",
+      "Cerise skirt",
+      "Cross wrap",
+      "Face lining",
+      "Fastening 0",
+      "Fastening 1",
+      "Fastening 2",
+      "Fitted jacket",
+      "Folding collar",
+      "Freckles",
+      "Head band",
+      "Left boot",
+      "Left crescent",
+      "Left cuff",
+      "Left earpiece",
+      "Left greaves",
+      "Left hand",
+      "Left heel",
+      "Left leg",
+      "Left lens",
+      "Left shoe",
+      "Left shoulder",
+      "Left sleeve",
+      "Left small ear",
+      "Left storm sleeve",
+      "Nape",
+      "Night crown",
+      "Porcelain",
+      "Right boot",
+      "Right crescent",
+      "Right cuff",
+      "Right earpiece",
+      "Right greaves",
+      "Right hand",
+      "Right heel",
+      "Right leg",
+      "Right lens",
+      "Right shoe",
+      "Right shoulder",
+      "Right sleeve",
+      "Right small ear",
+      "Right storm sleeve",
+      "Signal blaze",
+      "Storm hood",
+      "Waist yoke",
+      "Wrap seam"
+    ]
+  },
+  "plate_specific": {
+    "front_collar_rise_m": [
+      0.0,
+      0.090674
+    ],
+    "head_down_degrees": [
+      -0.964297,
+      19.27869
+    ],
+    "left_mask_sightline_obstructed_range": [
+      0,
+      0
+    ],
+    "right_mask_sightline_obstructed_range": [
+      0,
+      0
+    ],
+    "left_collar_gap_mm": [
+      47.919999999999995,
+      108.72800000000001
+    ],
+    "right_collar_gap_mm": [
+      48.772000000000006,
+      108.932
+    ],
+    "authored_shell_fold_degrees": [
+      0.0,
+      2.199702
+    ],
+    "rear_cerise_behind_shell_fraction": [
+      0.964602,
+      1.0
+    ],
+    "live_additive_named_section_displacement": {
+      "Left seam": {
+        "maximum_mm": 20.613380432128906,
+        "peak_capture_frame": 18,
+        "frames_over_1mm": 129
+      },
+      "Left translucent shell": {
+        "maximum_mm": 20.405508041381836,
+        "peak_capture_frame": 18,
+        "frames_over_1mm": 129
+      },
+      "Right seam": {
+        "maximum_mm": 20.44587516784668,
+        "peak_capture_frame": 17,
+        "frames_over_1mm": 129
+      },
+      "Right translucent shell": {
+        "maximum_mm": 20.21148109436035,
+        "peak_capture_frame": 17,
+        "frames_over_1mm": 129
+      }
+    }
+  },
+  "stiff_corner_vs_silk": {
+    "rain_shell_profile": {
+      "map": "leather",
+      "flexibility": 0.34,
+      "damping": 0.78
+    },
+    "silk_reference_profile": {
+      "map": "silk",
+      "flexibility": 0.93,
+      "damping": 0.33
+    },
+    "flexibility_ratio_shell_to_silk": 0.3655913978494624,
+    "interpretation": "The shell uses the bounded leather/stiff-panel response (four two-joint corner chains), not the silk profile. This is a response-coefficient distinction, not a physical textile measurement."
+  },
+  "accepted": true,
+  "limits": [
+    "Sightline, collar-gap, shell-fold and cerise-behind-shell values are authored discrete work-check metrics from the exact pinned pose record.",
+    "The Blender audit establishes sampled triangle overlap state, not continuous collision.",
+    "The cerise fraction is a geometry visibility proxy; it does not validate alpha compositing or order-independent transparency.",
+    "The live capture is CPU-skinned at 60 Hz and is not a GPU render or hardware-performance measurement."
+  ]
+}
