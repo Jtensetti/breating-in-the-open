@@ -1,0 +1,15 @@
+Source head: a349a8bae863f961dd6313e99aa0a9bb261db8bf
+Target branch: design/veyr-kit-1.5.1
+
+python3 design/veyr-wardrobe-3d/src/validate_rig.py design/veyr-wardrobe-3d/rigged/V114.glb
+godot --headless --path design/veyr-wardrobe-3d --script rig_smoke.gd -- <isolated-folder-containing-only-V114.glb>
+godot --headless --path design/veyr-wardrobe-3d/response/live --script V114_weather_stress.gd -- ../../rigged/V114.glb <capture-prefix> <gust|reverse|still|unguarded>
+blender --background --python design/veyr-wardrobe-3d/response/live/V114_audit_weather.py -- <capture.json> <audit.json>
+godot --headless --path design/veyr-wardrobe-3d/response/live --script V114_test_lifecycle.gd -- ../../rigged/V114.glb <lifecycle.json>
+blender --background --python design/veyr-wardrobe-3d/response/live/V114_measure_action.py -- <gust.json> design/veyr-wardrobe-3d/production/poses/V114.json <action.json>
+blender --background --python design/veyr-wardrobe-3d/response/live/V114_visual.py -- <gust.json> <visual-folder>
+python3 design/veyr-wardrobe-3d/response/live/V114_make_montage.py design/veyr-wardrobe/images/skeld-watch/V114.png <visual-folder> <output-folder>
+python3 design/veyr-wardrobe-3d/response/live/V114_verify.py
+python3 design/veyr-wardrobe-3d/response/live/V114_build_manifest.py
+
+No command modifies the source GLB, model, rig, material, LOD, portrait, status, registry or client.

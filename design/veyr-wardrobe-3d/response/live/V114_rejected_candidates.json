@@ -1,0 +1,43 @@
+{
+  "id": "V114",
+  "candidates": [
+    {
+      "candidate": "0.80 degree crest response with fitted point probes only",
+      "decision": "rejected",
+      "peak_mm": 3.010650396,
+      "introduced_pose_pairs": 4,
+      "reason": "Full named-section BVH found newly introduced Swept crest / Shield collar intersections."
+    },
+    {
+      "candidate": "0.35 degree crest response with fitted point probes only",
+      "decision": "rejected",
+      "peak_mm": 1.31727469,
+      "introduced_pose_pairs": 3,
+      "reason": "Reduced amplitude still introduced Swept crest / Shield collar intersections."
+    },
+    {
+      "candidate": "0.10 degree crest response with fitted point probes only",
+      "decision": "rejected",
+      "peak_mm": 0.376462907,
+      "introduced_pose_pairs": 2,
+      "reason": "Point distance alone missed two thin triangle crossings in crossfade frames 140 and 180. The final candidate retains 0.10 degrees and adds exact narrow-phase checks for the rejected triangle pairs."
+    },
+    {
+      "candidate": "1.18 multiplier on crest/collar point thresholds",
+      "decision": "rejected",
+      "unsafe_authored_baselines": 22,
+      "reason": "The coarse threshold began rejecting authored contacts; it was removed rather than weakening or masking the authored baseline."
+    },
+    {
+      "candidate": "live ownership of wings, tail fans, coat panels/corners or battery",
+      "decision": "rejected",
+      "reason": "Those bones are keyed in all five clips and define the plate action, silhouette and equipment placement. They remain strictly animator-owned."
+    },
+    {
+      "candidate": "unguarded bounded crest response",
+      "decision": "retained only as a negative control",
+      "introduced_pose_pairs": 2,
+      "reason": "It reproduces the two crest/collar crossings that the final exact triangle guard rejects."
+    }
+  ]
+}
