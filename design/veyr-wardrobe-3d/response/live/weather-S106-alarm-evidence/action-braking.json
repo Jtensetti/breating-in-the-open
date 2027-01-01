@@ -1,0 +1,111 @@
+{
+  "id": "S106",
+  "source_sha256": "01f3c4bad652654507ec13b8903eeb46d5fce18a81f94beb58a5bf30fb00ccb3",
+  "clip": "action_S106_braking_stroke",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "authored_braking": {
+    "minimum_wing_span": {
+      "frame": 0,
+      "value_mm": 1358.54345703125
+    },
+    "maximum_wing_span": {
+      "frame": 56,
+      "value_mm": 2186.01611328125
+    },
+    "wing_span_excursion_mm": 827.47265625
+  },
+  "level_cases": {
+    "maximum_left_right_centroid_height_difference": {
+      "frame": 9,
+      "value_mm": 0.14579296112060547
+    },
+    "minimum_left_case_to_tail_fan_gap": {
+      "frame": 124,
+      "value_mm": 177.0679324163921
+    },
+    "minimum_right_case_to_tail_fan_gap": {
+      "frame": 124,
+      "value_mm": 177.0679324163921
+    }
+  },
+  "ownership": {
+    "animator_owned_meshes": [
+      "Left fan 0",
+      "Left fan 1",
+      "Left fan 2",
+      "Left fan 3",
+      "Left fan 4",
+      "Left coverts",
+      "Right fan 0",
+      "Right fan 1",
+      "Right fan 2",
+      "Right fan 3",
+      "Right fan 4",
+      "Right coverts",
+      "Left rescue case",
+      "Right rescue case",
+      "Tail fan 0",
+      "Tail fan 1",
+      "Tail fan -1"
+    ],
+    "maximum_authored_to_live_displacement_mm": {
+      "Left fan 0": 0.0,
+      "Left fan 1": 0.0,
+      "Left fan 2": 0.0,
+      "Left fan 3": 0.0,
+      "Left fan 4": 0.0,
+      "Left coverts": 0.0,
+      "Right fan 0": 0.0,
+      "Right fan 1": 0.0,
+      "Right fan 2": 0.0,
+      "Right fan 3": 0.0,
+      "Right fan 4": 0.0,
+      "Right coverts": 0.0,
+      "Left rescue case": 0.0,
+      "Right rescue case": 0.0,
+      "Tail fan 0": 0.0,
+      "Tail fan 1": 0.0,
+      "Tail fan -1": 0.0
+    },
+    "all_exact": true,
+    "crest_live_peak_mm": 9.773695945739746
+  },
+  "rescue_light_materials": {
+    "Cyan rescue lights": {
+      "emission_enabled": true,
+      "emission_rgb": [
+        [
+          0.17184410989284515,
+          0.9309245944023132,
+          1.0
+        ]
+      ]
+    },
+    "Left Cyan rescue lights": {
+      "emission_enabled": true,
+      "emission_rgb": [
+        [
+          0.17184410989284515,
+          0.9309245944023132,
+          1.0
+        ]
+      ]
+    },
+    "Right Cyan rescue lights": {
+      "emission_enabled": true,
+      "emission_rgb": [
+        [
+          0.17184410989284515,
+          0.9309245944023132,
+          1.0
+        ]
+      ]
+    }
+  },
+  "limits": [
+    "Wing span, case-level difference and nearest-vertex gaps are discrete geometric proxies, not aerodynamic force or continuous collision.",
+    "The named cyan sections retain imported emissive material data; this does not establish GPU brightness, bloom or visibility under every camera and exposure.",
+    "All wing, tail and case joints remain animator-owned; only the crest receives bounded additive response."
+  ]
+}
