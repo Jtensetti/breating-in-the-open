@@ -10,7 +10,7 @@ Checked with git on 1 January 2027. The commands are given so that anyone can re
 | --- | --- | --- |
 | `development/veyr-stage-4-light` | see `git log` | All work on this record. First pushed on 1 January 2027, when the owner asked for it |
 | `development/veyr-stage-2` | 6e918d78 | Base of stage 4. Fully contained in it |
-| `design/veyr-kit-1.5.1` | 5217ce73 | Character models, wardrobe, motion contract. Owned by another agent, read only. The game uses dd2e19a1. The commits after it add trials and evidence, and change no model |
+| `design/veyr-kit-1.5.1` | 4e9161b4 | Character models, wardrobe, motion contract. Owned by another agent, read only. The game uses dd2e19a1. The commits after it add trials and evidence, and change no model |
 | `design/veyr-vision-stage-1` | 00e6cf18 | Vision plates |
 | `docs/wow-botw-spatial-references` | c334cd73 | Field study of two reference games |
 | `development/veyr-pass-05-commons`, `veyr-pass-06` | 2b80724e, 6aa9c75d | Older passes, contained in this branch |

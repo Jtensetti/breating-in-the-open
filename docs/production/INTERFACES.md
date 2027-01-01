@@ -42,7 +42,7 @@ People and region stay apart in both lists. The model says who wears the clothes
 
 ## Faults sent back
 
-Reproduced on 1 January 2027 against `dd2e19a1`. Reviewed again the same day at `5217ce73`: 411 new files of trials and evidence, and no changed GLB, material or client file. All three faults stand. No model has been edited here.
+Reproduced on 1 January 2027 against `dd2e19a1`. Reviewed again the same day at `4e9161b4`: 474 new files of trials and evidence, and no changed GLB, material or client file. All three faults stand. No model has been edited here.
 
 | Fault | How to see it | What it stops | Wanted |
 | --- | --- | --- | --- |
