@@ -1,0 +1,192 @@
+{
+  "id": "V107",
+  "title": "The Shortcut through the Tunnel",
+  "sha256": "c693c8e4f464bb1428d18ab5cc4e55cd76095020ca6bfd78e97a849523f568f5",
+  "source_support_sha256": "f78be13ca633f24297a5f5edd1892d4c3e6b3acc8ca67b22e4da1110aa519a0a",
+  "clip": "action_V107_deploy",
+  "capture_frames_60hz": 129,
+  "support_frames_30hz": 65,
+  "banked_support": {
+    "authored_range_mm": {
+      "bank: shoe": [
+        -0.0028,
+        153.0461
+      ],
+      "bank: studs": [
+        -0.0031,
+        145.003
+      ],
+      "stored stud relative to boot": [
+        3.978,
+        3.9782
+      ],
+      "extended stud relative to boot": [
+        -12.022,
+        -12.0218
+      ]
+    },
+    "live_range_mm": {
+      "bank: shoe": [
+        -0.0028,
+        153.0461
+      ],
+      "bank: studs": [
+        -0.0031,
+        145.003
+      ],
+      "stored stud relative to boot": [
+        3.978,
+        3.9782
+      ],
+      "extended stud relative to boot": [
+        -12.022,
+        -12.0218
+      ]
+    },
+    "authored_contacts": {
+      "stored Left": 8,
+      "stored Right": 8,
+      "extended Left": 17,
+      "extended Right": 16
+    },
+    "live_contacts": {
+      "stored Left": 8,
+      "stored Right": 8,
+      "extended Left": 17,
+      "extended Right": 16
+    },
+    "production_reference": {
+      "id": "V107",
+      "frames": 65,
+      "range_mm": {
+        "bank: shoe": [
+          -0.0029,
+          153.0459
+        ],
+        "bank: studs": [
+          -0.0032,
+          145.0031
+        ],
+        "stored stud relative to boot": [
+          3.978,
+          3.9782
+        ],
+        "extended stud relative to boot": [
+          -12.022,
+          -12.0218
+        ]
+      },
+      "contacts": {
+        "stored Left": 8,
+        "stored Right": 8,
+        "extended Left": 17,
+        "extended Right": 16
+      }
+    },
+    "max_abs_reference_delta_mm": 0.0002000000000066393,
+    "matches_reference": true,
+    "support_plane": "Frame-local plane reconstructed from yaw, bank, hips and IK compensation; not the flat studio Z datum."
+  },
+  "flat_datum_note": {
+    "pose_lowest_sole_m": [
+      -0.0076,
+      0.0253
+    ],
+    "interpretation": "The negative left flat-datum value is expected on this banked turn and is not classified as penetration. Acceptance uses the moving plane above."
+  },
+  "brush_panel_hinge": [
+    {
+      "pair": "White tipped brush / Left hinged silk 0",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Left hinged silk 1",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Left hinged silk 2",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Left hinged silk 3",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Left hinged silk 4",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Left hinged silk 5",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Right hinged silk 0",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Right hinged silk 1",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Right hinged silk 2",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Right hinged silk 3",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Right hinged silk 4",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Right hinged silk 5",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    },
+    {
+      "pair": "White tipped brush / Orange hinge plates",
+      "authored_overlap_frames": 0,
+      "live_overlap_frames": 0
+    }
+  ],
+  "orange_hinge_rear_silhouette": {
+    "authored": {
+      "rear_projected_width_mm": 100.0872403383255,
+      "rear_projected_height_mm": 104.45946455001831,
+      "centroid_mm": [
+        -115.78448305201346,
+        85.30657848479895,
+        979.2282001392261
+      ]
+    },
+    "live": {
+      "rear_projected_width_mm": 100.0872403383255,
+      "rear_projected_height_mm": 104.45946455001831,
+      "centroid_mm": [
+        -115.78448305201346,
+        85.30657848479895,
+        979.2282001392261
+      ]
+    },
+    "candidate_vertex_delta_mm": 0.0,
+    "interpretation": "The hips-owned orange plates remain authored while the outer silk and brush receive bounded additive motion."
+  },
+  "ownership": {
+    "studs_boots_support_action": "animator-owned",
+    "paws": "animator-owned",
+    "live": "brush_00..brush_06 and pleat2..5 L/R",
+    "excluded_inner_pleats": "pleat0/1 L/R remain animator-owned after rejected overlap trial"
+  }
+}
