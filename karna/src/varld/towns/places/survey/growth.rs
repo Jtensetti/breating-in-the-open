@@ -168,6 +168,15 @@ impl Survey {
             rise: 0.,
             foundation: 0.,
         };
+        // No house is a copy of one built just before it on the same corner.
+        let cut = |h: &Building| (h.style, h.floors, h.hx.round() as i32, h.hz.round() as i32);
+        for _ in 0..3 {
+            let near = self.town.buildings.iter().rev().take(6);
+            if !rural && near.into_iter().any(|h| cut(h) == cut(&b)) {
+                let low = if form == HAMLET { 1 } else { 2 };
+                b.floors = low + (b.floors + 1 - low) % 3;
+            }
+        }
         let lot = Space::lot(&b);
         if self.stone.touches(lot)
             || self.lanes.touches(lot)
@@ -186,6 +195,53 @@ impl Survey {
         self.stone.add(lot);
         self.town.buildings.push(b);
         true
+    }
+    /// Is there level, dry ground for houses along most of this stretch?
+    fn buildable(&mut self, u: Vec2, v: Vec2) -> bool {
+        let side = (v - u).normalize().perp();
+        let n = (u.distance(v) / 7.).ceil() as i32;
+        let mut good = 0;
+        for i in 0..n {
+            let p = u.lerp(v, (i as f32 + 0.5) / n as f32);
+            for s in [-1., 1.] {
+                let h = [5., 11., 18.].map(|d| self.g.bed(p + side * s * d));
+                if let [Some(a), Some(b), Some(c)] = h
+                    && a.max(b).max(c) - a.min(b).min(c) < 1.3
+                {
+                    good += 1;
+                }
+            }
+        }
+        good * 4 >= n * 6
+    }
+    /// Gables stand side by side, two metres apart, and step a little in and
+    /// out of line. Court quarters stand tall and hamlet lanes stay low.
+    /// A missing plot now and then is a passage or a yard gate.
+    fn rows(&mut self, u: Vec2, v: Vec2, w: f32, form: u32, key: i32) {
+        let along = (v - u).normalize();
+        for s in 0..2 {
+            let out = along.perp() * (1. - 2. * s as f32);
+            let (mut d, mut k) = (1.5, 0);
+            loop {
+                let ticket = key.wrapping_mul(151).wrapping_add(43 * s + k);
+                let q = |i| hash(ticket, i);
+                let half = 5.2 + 1.98 * q(52) + 1.35;
+                if k > 24 || d + 2. * half > u.distance(v) + 1.5 {
+                    break;
+                }
+                let kind = match q(3) {
+                    n if n < 0.23 => Use::Hall,
+                    n if n < 0.57 => Use::Shop,
+                    _ => Use::House,
+                };
+                let lean = Vec2::from_angle((q(1) - 0.5) * 0.06).rotate(out);
+                let setback = w + 3.75 + 0.9 * q(2);
+                let at = u + along * (d + half);
+                let built = q(6) > 0.07 && self.house(at, lean, setback, form, ticket, kind);
+                d += if built { 2. * half } else { 3. };
+                k += 1;
+            }
+        }
     }
     // Families built against one side of a lane before its workshops filled
     // the opposite bank. A few back courts retain a separate, crooked neck.
@@ -372,9 +428,13 @@ fn grow(id: usize, target: usize) -> (Town, Vec<u32>) {
         });
     }
     let mut cursor = 0;
-    while cursor < forks.len() && s.town.buildings.len() < target && cursor < target * 3 {
+    while cursor < forks.len() && s.town.buildings.len() < target && cursor < target * 40 {
         let f = forks[cursor];
         cursor += 1;
+        // Hemmed in on every side. Try each corner again with new bearings.
+        if cursor == forks.len() {
+            forks.extend_from_within(..);
+        }
         let key = (id as i32 * 1_000_000 + cursor as i32).wrapping_mul(9973);
         let r = |n| hash(key, n);
         let mut made = 0;
@@ -392,8 +452,8 @@ fn grow(id: usize, target: usize) -> (Town, Vec<u32>) {
             let city =
                 matches!(id, 0..=3 | 9 | 13) && f.p.distance(old.centre) < 910. + q(2) * 410.;
             let form = match q(3) {
-                n if city && n < 0.44 => COURT,
-                n if city && n < 0.91 => MARKET,
+                n if city && n < 0.34 => COURT,
+                n if city && n < 0.84 => MARKET,
                 n if !city && n < 0.35 => STEAD,
                 n if !city && n < 0.48 => CROFT,
                 n if !city && n < 0.61 => MARKET,
@@ -402,14 +462,14 @@ fn grow(id: usize, target: usize) -> (Town, Vec<u32>) {
             let side = if r(33) < 0.5 { 1. } else { -1. };
             let dir = Vec2::from_angle(turn * side + (q(1) - 0.5) * 0.75).rotate(f.dir);
             let len = if city {
-                50. + 34. * q(4)
+                84. + 56. * q(4)
             } else {
                 78. + 86. * q(4)
             };
             let knee = f.p + dir * (len * (0.32 + 0.27 * q(5)));
             let exit = Vec2::from_angle((q(6) - 0.5) * 1.1).rotate(dir);
             let end = knee + exit * (len - knee.distance(f.p));
-            let clearance = if city { 21. } else { 33. };
+            let clearance = if city { 27. } else { 33. };
             let node = Space {
                 p: end,
                 x: Vec2::X,
@@ -419,19 +479,24 @@ fn grow(id: usize, target: usize) -> (Town, Vec<u32>) {
                 continue;
             }
             let w = if city {
-                1.49 + q(9) * 0.88
+                1.9 + q(9) * 0.9
             } else {
                 1.12 + q(9) * 0.67
             };
+            if city && !(s.buildable(f.p, knee) && s.buildable(knee, end)) {
+                continue;
+            }
             let Some(first) = s.path(f.p, knee, w) else {
                 continue;
             };
-            let Some(last) = s.path(knee, end, if form == MARKET { w } else { 1.19 }) else {
+            let Some(last) = s.path(knee, end, if city || form == MARKET { w } else { 1.19 })
+            else {
                 continue;
             };
             nodes.add(node);
             s.keep(first);
             s.keep(last);
+            let mut streets = vec![];
             // Join older paths when they can be reached over dry ground.
             // A second exit need not point at the centre of the district.
             if q(16) < 0.64 {
@@ -444,13 +509,26 @@ fn grow(id: usize, target: usize) -> (Town, Vec<u32>) {
                             .total_cmp(&knee.distance_squared(b))
                     });
                 if let Some(p) = nearest
-                    && let Some(link) = s.path(knee, p, 1.08)
+                    && (!city || s.buildable(knee, p))
+                    && let Some(link) = s.path(knee, p, if city { w } else { 1.08 })
                 {
                     s.keep(link);
+                    streets.push((knee, p));
                 }
             }
             corners.push(knee);
-            s.populate(f.p, knee, end, form, ticket);
+            if city {
+                streets.extend([(f.p, knee), (knee, end)]);
+                for (k, (u, v)) in streets.into_iter().enumerate() {
+                    s.rows(u, v, w, form, ticket.wrapping_add(7919 * k as i32));
+                }
+                // A court or a hamlet closes the far end where there is room.
+                if form != MARKET {
+                    s.populate(f.p, knee, end, form, ticket);
+                }
+            } else {
+                s.populate(f.p, knee, end, form, ticket);
+            }
             forks.push(Fork {
                 p: if form == MARKET || q(8) < 0.45 {
                     end
@@ -460,9 +538,9 @@ fn grow(id: usize, target: usize) -> (Town, Vec<u32>) {
                 dir: exit,
                 depth: f.depth + 1,
             });
-            if form != MARKET && q(7) < 0.59 {
+            if city || form != MARKET && q(7) < 0.59 {
                 forks.push(Fork {
-                    p: end,
+                    p: if city { knee } else { end },
                     dir: exit,
                     depth: f.depth + 1,
                 });
@@ -554,33 +632,37 @@ fn write(out: &mut Vec<u8>, id: usize, t: Town) {
 #[ignore = "Regenerate the second survey book after changing the outer districts"]
 fn write_growth() {
     let mut out = b"VYR1".to_vec();
-    let mut gardens = vec![];
+    // Only the ports are surveyed again. The six country wards need no new
+    // streets, so every home there keeps its plot and number.
     let runs = [
         (0, 4900),
         (1, 5200),
         (2, 4400),
         (3, 4700),
         (9, 3800),
-        (11, 3250),
         (13, 3050),
-        (15, 2600),
-        (8, 2100),
-        (19, 2700),
-        (14, 1800),
-        (12, 1800),
     ];
-    for batch in runs.chunks(4) {
-        std::thread::scope(|scope| {
-            let workers: Vec<_> = batch
-                .iter()
-                .map(|&(i, n)| (i, scope.spawn(move || grow(i, n))))
-                .collect();
-            for (i, handle) in workers {
-                let (town, accepted) = handle.join().unwrap();
-                gardens.extend(accepted);
-                write(&mut out, i, town);
-            }
-        });
+    let port = |seed: u32| runs.iter().any(|r| r.0 == seed as usize / 1_000_000 % 100);
+    let mut gardens: Vec<u32> = include_bytes!("../gardens.bin")
+        .chunks_exact(4)
+        .map(|w| u32::from_le_bytes(w.try_into().unwrap()))
+        .filter(|&seed| !port(seed))
+        .collect();
+    let mut towns = std::collections::HashMap::new();
+    std::thread::scope(|scope| {
+        let workers: Vec<_> = runs
+            .iter()
+            .map(|&(i, n)| (i, scope.spawn(move || grow(i, n))))
+            .collect();
+        for (i, handle) in workers {
+            let (town, accepted) = handle.join().unwrap();
+            gardens.extend(accepted);
+            towns.insert(i, town);
+        }
+    });
+    for t in crate::varld::towns::outer() {
+        let id = t.buildings[0].seed as usize / 1_000_000 % 100;
+        write(&mut out, id, towns.remove(&id).unwrap_or_else(|| t.clone()));
     }
     gardens.sort_unstable();
     eprintln!("{} kitchen plots", gardens.len());

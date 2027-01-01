@@ -100,3 +100,13 @@ A separate server can run world rules, load tests and builds. The local client s
 ## 31 December 2026 · A street shared by the client and the host
 
 Keep a reviewed survey of sites and dimensions. Run the siting tool when a plan or the ground changes. Each peer reads the same book and derives the same solid parts. Protocol 11 keeps an earlier client from walking through a wall that only the host knows about. The survey camera can move between examples without moving a saved traveller. The town register, limits and tests are in [Streets and thresholds](STAGE2_SETTLEMENTS.md).
+
+## 1 January 2027 · Mounts keep their speeds
+
+The owner decided that mounts keep the speeds they have in the game. This settles MOV-010, MOV-011 and MOV-012, whose reference figures are lower. An ordinary bonded mount travels at 16–26 km/h and gallops at 26–45. The Bellowram travels at 23 and rushes at 39. The three large temporary rides travel at 12–15 km/h and rush at 25. The Reach is 800 km wide, and these speeds already set the travel times in [Time on the road](STAGE2_ROADS.md#time-on-the-road). The [movement test](../karna/tests/travel.rs) holds every figure.
+
+## 1 January 2027 · Port wards get real streets
+
+Only 8 to 13 percent of the street sides in the six port wards had a house beside them, so a ward of 5,000 houses looked like a field of loose cottages. The six wards were surveyed again. Houses now stand in rows along both sides of a paved street, two to three metres apart. A court or a hamlet closes the far end where there is room. Streets only run where the ground can carry houses.
+
+The other six wards are countryside. Every home there keeps its plot and number. House numbers in the ports have changed. Protocol 14 keeps an older client away from walls it cannot see. A traveller caught in new masonry is moved to a clear floor or the entrance, as before.

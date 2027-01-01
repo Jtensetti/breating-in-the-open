@@ -7,7 +7,7 @@ use glam::{Vec2, Vec3, vec2, vec3};
 use serde::{Deserialize, Serialize};
 
 // Town walls, roof profiles and steps must agree on both peers.
-pub const VERSION: u16 = 13;
+pub const VERSION: u16 = 14;
 
 /// An optional visual profile. The server keeps armour, names and pledges
 /// separate. Wire tags are stable even if the order in a menu changes.

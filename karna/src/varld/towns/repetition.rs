@@ -1,7 +1,12 @@
 //! Measures how alike neighbouring houses are and how strictly streets follow
 //! one grid. The limits were set before the first measurement.
 use super::*;
+use glam::{Vec2, ivec2};
 use std::collections::{HashMap, HashSet};
+
+fn xz(p: Vec3) -> Vec2 {
+    Vec2::new(p.x, p.z)
+}
 
 /// Share of houses whose nearest neighbours include their own twin.
 const TWINS: f32 = 0.02;
@@ -118,5 +123,80 @@ fn neighbours_differ_and_streets_leave_the_grid() {
     assert!(twins as f32 <= TWINS * houses as f32, "{twins} of {houses}");
     // Three market tents of one cut at Larkwood's Roots. No house has two.
     assert!(triplets <= 1, "{triplets}");
+    assert!(bad.is_empty(), "{bad:?}");
+}
+
+/// A street has houses along it. Both limits were set before the first
+/// measurement: a wall within 10 m of the middle of the lane on at least half
+/// of its sides, inside 600 m of the centre of a port ward.
+const REACH: f32 = 10.;
+const FRONTED: f32 = 0.5;
+
+/// Sides of the lane with a wall, both sides with a wall, and all sides.
+fn fronted(t: &Town) -> (usize, usize, usize) {
+    let key = |p: Vec2| (p / 20.).floor().as_ivec2();
+    let mut near = HashMap::<_, Vec<&Building>>::new();
+    let mut doors = HashMap::<_, Vec<Vec2>>::new();
+    for b in &t.buildings {
+        near.entry(key(xz(b.pos))).or_default().push(b);
+        let stop = xz(b.world(vec3(0., 0., b.hz + 2.35)));
+        doors.entry(key(stop)).or_default().push(stop);
+    }
+    let around = |p: Vec2| {
+        let k = key(p);
+        (-1..=1).flat_map(move |x| (-1..=1).map(move |y| k + ivec2(x, y)))
+    };
+    let (mut walls, mut both, mut sides) = (0, 0, 0);
+    for &(a, c, _) in &t.lanes {
+        let (a, c) = (xz(a), xz(c));
+        let l = a.distance(c);
+        let path = around(c)
+            .filter_map(|k| doors.get(&k))
+            .flatten()
+            .any(|d| d.distance(c) < 0.5);
+        if path || l < 4. || a.lerp(c, 0.5).distance(t.centre) > 600. {
+            continue;
+        }
+        let side = (c - a).perp() / l;
+        for i in 0..(l / 4.) as usize {
+            let p = a.lerp(c, (i as f32 + 0.5) * 4. / l);
+            let wall = |s: f32| {
+                (4..=(REACH * 2.) as usize).any(|d| {
+                    let q = p + side * s * d as f32 * 0.5;
+                    around(q).filter_map(|k| near.get(&k)).flatten().any(|b| {
+                        let m = b.local(vec3(q.x, b.pos.y, q.y));
+                        m.x.abs() <= b.hx && m.z.abs() <= b.hz
+                    })
+                })
+            };
+            let (left, right) = (wall(-1.), wall(1.));
+            walls += left as usize + right as usize;
+            both += (left && right) as usize;
+            sides += 2;
+        }
+    }
+    (walls, both, sides)
+}
+
+#[test]
+fn port_wards_have_houses_along_their_streets() {
+    let mut bad = vec![];
+    for t in outer() {
+        let (walls, both, sides) = fronted(t);
+        let port = all()[..4]
+            .iter()
+            .chain([&all()[9], &all()[13]])
+            .any(|p| p.centre == t.centre);
+        println!(
+            "STREETS {:20} port {port:5} walled sides {:3}% both {:3}% of {} m",
+            t.name,
+            walls * 100 / sides.max(1),
+            both * 200 / sides.max(1),
+            sides * 2
+        );
+        if port && (walls as f32) < FRONTED * sides as f32 {
+            bad.push(t.name);
+        }
+    }
     assert!(bad.is_empty(), "{bad:?}");
 }

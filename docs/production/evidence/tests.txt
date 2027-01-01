@@ -1711,3 +1711,45 @@ Thimble Wood             Reach houses  3251 twins   49 triplets   0 shells   730
 Three Bobbins            Under houses     5 twins    0 triplets   0 shells     5 grid 100% lanes 32
 Tuning Fork Vale         Reach houses  2101 twins   12 triplets   0 shells   359 grid  12% lanes 4857
 Wispwater Fen            Reach houses     9 twins    0 triplets   0 shells     9 grid  45% lanes 113
+
+== 1 January 2027, port wards surveyed again, protocol 14
+test modeller::hometowns::tests::four_squares_face_the_fire_and_stay_under_the_vertex_budget ... ok
+test modeller::towns::dress::hangings_stay_on_the_wall_and_out_of_the_way ... ok
+test modeller::towns::outlying::fittings_stay_out_of_openings ... ok
+test modeller::towns::tests::streets_have_open_thresholds_and_stable_silhouettes ... ok
+test residents::tests::townsfolk_keep_out_of_walls_and_water ... ok
+test varld::towns::architecture::tests::approach_every_fixture ... ok
+test varld::towns::architecture::tests::walk_all_outer_thresholds ... ok
+test varld::towns::architecture::tests::walk_every_surveyed_threshold ... ok
+test varld::towns::errands::a_shift_has_individual_beds_and_benches ... ok
+test varld::towns::errands::each_new_home_can_reach_a_trade ... ok
+test varld::towns::people::tests::a_day_has_no_gaps ... ok
+test varld::towns::people::tests::a_family_can_be_told_apart ... ok
+test varld::towns::people::tests::a_free_day_can_be_spent_in_the_older_town ... ok
+test varld::towns::people::tests::every_bed_is_somebody ... ok
+test varld::towns::people::tests::every_trade_has_its_own_bench ... ok
+test varld::towns::repetition::neighbours_differ_and_streets_leave_the_grid ... ok
+test varld::towns::repetition::port_wards_have_houses_along_their_streets ... ok
+STREETS The Ropewalks        port true  walled sides  60% both  40% of 2100 m
+STREETS Sunseed Ward         port true  walled sides  60% both  44% of 2856 m
+STREETS The Drying Hills     port true  walled sides  58% both  45% of 1532 m
+STREETS The Shipbreakers     port true  walled sides  56% both  37% of 2372 m
+STREETS The Calipers         port true  walled sides  58% both  43% of 8300 m
+STREETS Thimble Wood         port false walled sides   4% both   0% of 13632 m
+263395 residents, least common kind 1384
+STREETS The White Scales     port true  walled sides  55% both  37% of 3560 m
+STREETS The Sedge Parishes   port false walled sides   3% both   0% of 11064 m
+STREETS Tuning Fork Vale     port false walled sides   2% both   0% of 15960 m
+STREETS The Graftlands       port false walled sides   2% both   0% of 15980 m
+STREETS Flue Country         port false walled sides   3% both   0% of 16608 m
+STREETS The Last Switchback  port false walled sides   0% both   0% of 5476 m
+REPETITION 40159 houses, 4300 shells, 332 beside a twin, 1 beside two, grid median 18% worst 67%, over the limit []
+145735 of 194459 grown residents hold one of 255768 benches
+40159 structures, mean triangles [2877, 248, 21]
+38563 doors, 263395 beds, 208728 within 100 m. Nearest work in metres, p50 68.1, p90 133.3, p95 197.8, p99 286.6, max 686.2
+232500 distinct pairs, 30895 spare beds, 123155 within 100 m. Walking metres, p50 93.7, p90 328.4, p95 383.8, p99 422.8, max 429.997
+1572 walks to the highest floor and back, 19 Bellowram visits
+test actual_ground_speeds_include_every_mount ... ok
+test result: ok. 311 passed; 0 failed; 30 ignored; 0 measured; 0 filtered out; finished in 7.59s
+test result: ok. 148 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.24s
+test result: ok. 209 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 11.25s

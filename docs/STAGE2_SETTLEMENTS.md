@@ -1,31 +1,31 @@
 # Veyr · Streets and thresholds
 
-31 December 2026 · Stage 2.7.2 · The second survey · Protocol 13
+1 January 2027 · Stage 2.7.3 · Streets in the port wards · Protocol 14
 
 ## From a winter loft to the last graft
 
 Press **F8**, **B**, then **J**. The first nine views keep their original order. Continue to Rescue Line and walk under the crossing. Stairs on both sides reach the passage. At Thimble Wood Gardens the drying frame faces the planted rows. At A Last Graft a pulley hangs from the roof above a kitchen plot. At Winter Grain the loading hatch spans two deeds. At Water Above the Stalls a copper outlet marks a shared reservoir. The Relay Loft closes the circuit at dusk. There are 18 views. **N** changes the light and **Space** visits the floors.
 
-Eleven individually built passages cut 22 upper doors into the original port streets. Seven have roofs. Look for the storm shutter left down on the lee side, the repairs where the boatyard reused a keel, and the conduit over the lamp shops. Away from the old streets there are 2,624 more structures above side alleys. Two facing walls determine the angle and taper of each addition. Old corbels support 1,084 granaries, 267 flues, 978 cisterns and 295 drying lofts. These are solid extensions with space to pass beneath. Only the eleven passages carry a route between staircases.
+Eleven individually built passages cut 22 upper doors into the original port streets. Seven have roofs. Look for the storm shutter left down on the lee side, the repairs where the boatyard reused a keel, and the conduit over the lamp shops. Away from the old streets there are 4,242 more structures above side alleys. Two facing walls determine the angle and taper of each addition. Old corbels support 1,664 granaries, 388 flues, 1,728 cisterns and 462 drying lofts. These are solid extensions with space to pass beneath. Only the eleven passages carry a route between staircases.
 
 ## Land and work
 
-The 64 original sites retain their addresses. Twelve new surface districts extend from existing paving across 2,258 km of routes including approaches. Their 38,566 buildings bring the atlas to 40,162. The new survey follows turning lanes, side branches, returns to older paths, courts with unequal wings, scattered farmsteads and single roofs. Soil, grade, water, protected sightlines, existing fields and the space to enter a building all affect the result. The four local climate weights influence finishes, roofing and trades. The planted rows of 5,595 new kitchen plots follow the actual terrain.
+The 64 original sites retain their addresses. Twelve new surface districts extend from existing paving across 2,121 km of routes including approaches. Their 38,563 buildings bring the atlas to 40,159. In the six port wards, houses stand in rows along paved streets. Within 600 m of the centre, 55 to 60 percent of the street sides have a house beside them. The [street test](../karna/src/varld/towns/repetition.rs) requires at least half. The new survey follows turning lanes, side branches, returns to older paths, courts with unequal wings, scattered farmsteads and single roofs. Soil, grade, water, protected sightlines, existing fields and the space to enter a building all affect the result. The four local climate weights influence finishes, roofing and trades. The planted rows of 5,716 new kitchen plots follow the actual terrain.
 
 | New setting | Domestic floors | Beds |
 |---|---:|---:|
-| Market streets and rooms over shops | 20,113 | 100,441 |
-| Courtyard wings | 7,910 | 39,526 |
-| Farmsteads | 7,973 | 39,811 |
-| Hamlets | 15,012 | 75,028 |
-| Crofts | 1,465 | 7,345 |
-| **Total** | **52,473** | **262,151** |
+| Market streets and rooms over shops | 20,131 | 100,452 |
+| Courtyard wings | 6,130 | 30,607 |
+| Farmsteads | 8,099 | 40,517 |
+| Hamlets | 16,857 | 84,485 |
+| Crofts | 1,453 | 7,334 |
+| **Total** | **52,670** | **263,395** |
 
-A household has a hearth, a table and three to six individual beds. The survey counts only the new furnished premises. A counting house, laundry, net loft, bakery, dairy, seed store or one of six other trades occupies each of the 32,303 working floors. The 258,424 work positions exclude 42,414 visitor positions. These are capacities. Population, ownership, daily schedules, user-operated tools and transactions still belong to later passes.
+A household has a hearth, a table and three to six individual beds. The survey counts only the new furnished premises. A counting house, laundry, net loft, bakery, dairy, seed store or one of six other trades occupies each of the 31,971 working floors. The 255,768 work positions exclude 42,182 visitor positions. These are capacities. Population, ownership, daily schedules, user-operated tools and transactions still belong to later passes.
 
 Use [towns::atlas](../karna/src/varld/towns.rs) for streaming, or `outer()` for the new leases. The stable address is the building seed, floor and slot. The [station layout](../karna/src/varld/towns/architecture/households.rs) supplies both the actual piece of furniture and a place to stand beside it. From the centre of a floor, move along local Z first, then X. Resolve a saved key with `destination`. The client and host must be updated together. The original island and underground registers retain their ordinals.
 
-[The shift planner](../karna/src/varld/towns/errands.rs) operates on one district at a time. `commutes` finds the nearest job, which several neighbours may prefer. `pair_workplaces` reserves each station at most once in a proposed shift. The latter produced 235,522 distinct pairs, 118,849 within 100 m. Median distance was 99.1 m and the longest was just under 430 m. Distances include indoor approaches, stairs, entrances and surveyed route segments. This is a network calculation. Walking every commute with a simulated resident remains open.
+[The shift planner](../karna/src/varld/towns/errands.rs) operates on one district at a time. `commutes` finds the nearest job, which several neighbours may prefer. `pair_workplaces` reserves each station at most once in a proposed shift. The latter produced 232,500 distinct pairs, 123,155 within 100 m. Median distance was 93.7 m and the longest was just under 430 m. Distances include indoor approaches, stairs, entrances and surveyed route segments. This is a network calculation. Walking every commute with a simulated resident remains open.
 
 ## Repeating the survey
 
