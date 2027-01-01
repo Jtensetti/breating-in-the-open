@@ -1,0 +1,32 @@
+{
+  "id": "S202",
+  "branch_head_read_before_work": "7e3b88939a0febde4c5de042de67b0edfeca389a",
+  "plate": "design/veyr-wardrobe/plates/S202.md",
+  "plate_sha256": "a66cbc5c4fdf24ec3923571c14fce8ee57d3374d1a740969323a39f37b59bb2a",
+  "concept_image": "design/veyr-wardrobe/images/stormkin/S202.png",
+  "concept_image_sha256": "01fb1732f310b5faa5c862c17e516b4eaddac3d5ceeb1095c76e8a91f98b32c2",
+  "model_source": "design/veyr-wardrobe-3d/src/s202.py",
+  "model_source_sha256": "ba0ab0aa32fdf4f10a2697db1d1766968ad29e471fcca0b0bacd76cb772b2850",
+  "base_glb_sha256": "ca7d3cc44e460a18a094a1b94fd3bce4ba5c040dbf9e4b8bf89230aeadc580e4",
+  "rigged_glb_sha256": "bdb27bef4cae18f5248694a7e658fd789dd55e9e1ac82ba7754b3ae0338c255a",
+  "actual_import": {
+    "mesh_sections": 40,
+    "skeleton_bones": 59,
+    "clips": [
+      "action_S202_reach_below_ribbons",
+      "idle-loop",
+      "run-loop",
+      "turn",
+      "walk-loop"
+    ]
+  },
+  "motion_check": "Test a backward tail reach below the two red ribbons. Check that the blue drops swing independently along the fan's outer edges.",
+  "live_owned_bones": [
+    "tail_0", "tail_1", "tail_2", "tail_3", "tail_4",
+    "tail_5", "tail_6", "tail_7", "tail_8", "tail_9",
+    "drop0.L", "drop1.L", "drop2.L", "drop0.R", "drop1.R", "drop2.R"
+  ],
+  "animator_owned_bones": ["ribbon.L", "ribbon_tip.L", "ribbon.R", "ribbon_tip.R"],
+  "source_files_changed": false,
+  "global_quality_counts_changed": false
+}
