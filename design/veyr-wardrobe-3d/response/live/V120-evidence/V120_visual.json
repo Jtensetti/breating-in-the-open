@@ -1,0 +1,20 @@
+{
+  "id": "V120",
+  "glb_sha256": "f16d746e7d05b8d2ca303214a6fd0ed6b411eabe491ab8c2d2a2eac007384287",
+  "views": [
+    "rest-front",
+    "rest-quarter",
+    "rest-rear",
+    "crosswind-front-authored",
+    "crosswind-front-failclosed",
+    "crosswind-quarter",
+    "crosswind-points-close"
+  ],
+  "authored_action": "action_V120_crosswind",
+  "authored_frame": 32,
+  "same_source": true,
+  "same_camera_authored_failclosed": true,
+  "identical_authored_failclosed_pixels": true,
+  "live_pose": false,
+  "note": "Exact imported GLB in Blender Workbench with embedded base colors. The fail-closed view is a byte-identical no-op, not accepted live response or hardware evidence."
+}

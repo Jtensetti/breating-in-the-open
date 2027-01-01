@@ -1,0 +1,234 @@
+{
+  "id": "V120",
+  "source_head": "4f632245ca5c8b34b76c283f2a8523125fcec7a1",
+  "glb_sha256": "f16d746e7d05b8d2ca303214a6fd0ed6b411eabe491ab8c2d2a2eac007384287",
+  "clip": "action_V120_crosswind",
+  "sample_rate_hz": 60,
+  "duration_seconds": 1.7066668192545573,
+  "sample_count": 103,
+  "named_section_count": 41,
+  "triangle_count": 16950,
+  "moving_sections": [
+    "Right point 0",
+    "Right point 1",
+    "Right point 2",
+    "Left point 0",
+    "Left point 1",
+    "Left point 2"
+  ],
+  "moving_vs_all_pair_count": 225,
+  "pair_pose_bvh_checks": 23175,
+  "critical_pair_count": 26,
+  "critical_pair_pose_checks": 2678,
+  "authored_contact_frames": {
+    "Closed cape / Left point 0": 103,
+    "Closed cape / Left point 1": 103,
+    "Closed cape / Left point 2": 103,
+    "Closed cape / Right point 0": 103,
+    "Closed cape / Right point 1": 103,
+    "Closed cape / Right point 2": 103,
+    "Left mantle sleeve / Left point 0": 103,
+    "Left point 0 / Left sleeve": 103,
+    "Left point 1 / Left point 2": 73,
+    "Right mantle sleeve / Right point 0": 103,
+    "Right point 0 / Right sleeve": 103,
+    "Right point 1 / Right point 2": 74
+  },
+  "authored_contact_pair_count": 12,
+  "critical_clearance": {
+    "Right point 0 / Right hand": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 147.25399,
+      "maximum_gap_mm": 311.756402
+    },
+    "Right point 0 / Right leg": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 128.479123,
+      "maximum_gap_mm": 194.905758
+    },
+    "Right point 0 / Right shoe": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 666.948378,
+      "maximum_gap_mm": 866.930723
+    },
+    "Right point 1 / Right hand": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 160.179079,
+      "maximum_gap_mm": 269.166529
+    },
+    "Right point 1 / Right leg": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 70.667282,
+      "maximum_gap_mm": 114.699811
+    },
+    "Right point 1 / Right shoe": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 418.79493,
+      "maximum_gap_mm": 696.901262
+    },
+    "Right point 2 / Right hand": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 163.679898,
+      "maximum_gap_mm": 220.867395
+    },
+    "Right point 2 / Right leg": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 36.575954,
+      "maximum_gap_mm": 42.514604
+    },
+    "Right point 2 / Right shoe": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 326.568276,
+      "maximum_gap_mm": 538.066387
+    },
+    "Left point 0 / Left hand": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 146.141037,
+      "maximum_gap_mm": 312.639832
+    },
+    "Left point 0 / Left leg": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 128.687933,
+      "maximum_gap_mm": 194.803789
+    },
+    "Left point 0 / Left shoe": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 660.25877,
+      "maximum_gap_mm": 867.085218
+    },
+    "Left point 1 / Left hand": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 156.078801,
+      "maximum_gap_mm": 271.982849
+    },
+    "Left point 1 / Left leg": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 71.174674,
+      "maximum_gap_mm": 113.662235
+    },
+    "Left point 1 / Left shoe": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 404.756635,
+      "maximum_gap_mm": 699.276388
+    },
+    "Left point 2 / Left hand": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 160.75407,
+      "maximum_gap_mm": 226.431832
+    },
+    "Left point 2 / Left leg": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 38.128622,
+      "maximum_gap_mm": 42.77458
+    },
+    "Left point 2 / Left shoe": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 317.037791,
+      "maximum_gap_mm": 544.478714
+    },
+    "Closed cape / Left hand": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 145.862997,
+      "maximum_gap_mm": 176.336005
+    },
+    "Closed cape / Left leg": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 42.059433,
+      "maximum_gap_mm": 45.020208
+    },
+    "Closed cape / Left shoe": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 132.314697,
+      "maximum_gap_mm": 137.064308
+    },
+    "Closed cape / Right hand": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 147.869751,
+      "maximum_gap_mm": 176.180452
+    },
+    "Closed cape / Right leg": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 41.854706,
+      "maximum_gap_mm": 44.866759
+    },
+    "Closed cape / Right shoe": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 240.539998,
+      "maximum_gap_mm": 252.538353
+    },
+    "Storm collar / Left horn": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 78.063838,
+      "maximum_gap_mm": 81.775062
+    },
+    "Storm collar / Right horn": {
+      "intersection_frames": 0,
+      "minimum_gap_mm": 69.446698,
+      "maximum_gap_mm": 82.529902
+    }
+  },
+  "critical_intersection_frame_total": 0,
+  "point_centroid_peak_lifts": {
+    "Right point 0": {
+      "sample": 37,
+      "frame": 18.5,
+      "time_s": 0.6166666666666667,
+      "centroid_z_lift_mm": 88.064718
+    },
+    "Right point 1": {
+      "sample": 42,
+      "frame": 21.0,
+      "time_s": 0.7,
+      "centroid_z_lift_mm": 102.329962
+    },
+    "Right point 2": {
+      "sample": 50,
+      "frame": 25.0,
+      "time_s": 0.8333333333333334,
+      "centroid_z_lift_mm": 87.303615
+    },
+    "Left point 0": {
+      "sample": 51,
+      "frame": 25.5,
+      "time_s": 0.85,
+      "centroid_z_lift_mm": 88.545961
+    },
+    "Left point 1": {
+      "sample": 59,
+      "frame": 29.5,
+      "time_s": 0.9833333333333333,
+      "centroid_z_lift_mm": 102.873925
+    },
+    "Left point 2": {
+      "sample": 66,
+      "frame": 33.0,
+      "time_s": 1.1,
+      "centroid_z_lift_mm": 92.948733
+    }
+  },
+  "expected_sequential_order": [
+    "Right point 0",
+    "Right point 1",
+    "Right point 2",
+    "Left point 0",
+    "Left point 1",
+    "Left point 2"
+  ],
+  "sequential_outer_point_lift": true,
+  "closed_cape_connected_components": 9,
+  "closed_cape_world_x_span_m": [
+    0.528555572,
+    0.528555572
+  ],
+  "inner_flank_closure": {
+    "criterion": "unchanged authored Closed cape topology plus zero exact triangle intersections against hands, legs, and shoes; attached point/cape root contacts are inventoried separately",
+    "authored_component_count": 9,
+    "maintained": true
+  },
+  "live_owned_bones": 0,
+  "new_contact_pairs_from_response": [],
+  "new_contact_pair_count": 0,
+  "passed": true,
+  "failures": [],
+  "scope": "Exact authored GLB action sampled at 60 Hz with evaluated named-section triangle BVHs. No live chain is installed; discrete BVH is not continuous collision detection."
+}
