@@ -1,0 +1,37 @@
+{
+  "id": "V123",
+  "verified": true,
+  "production_live_accepted": false,
+  "decision": "partial bounded distal-tail response; not production/live accepted because fitted guard has no demonstrated geometric rejection",
+  "source_head": "ab1c10284d62625e7b0269adbfca33ebc8e1c482",
+  "glb_sha256": "6f6109d752cf3fb1f6ad486b520a77f4dc5bdcecb9e7533d4c749fa5c427dbca",
+  "final_total_budget_degrees": 3.0,
+  "owned_bones": [
+    "tail_14",
+    "tail_15",
+    "tail_16",
+    "tail_17",
+    "tail_18",
+    "tail_19",
+    "tail_20"
+  ],
+  "poses_per_scenario": 809,
+  "final_scenarios": 4,
+  "named_pairs_per_pose": 59,
+  "pair_pose_checks_per_scenario": 47731,
+  "introduced_named_pair_pose_count": 0,
+  "peak_deformation_mm": {
+    "gust": 0.532906174659729,
+    "reverse": 0.5843585729598999,
+    "still": 8.940696716308594e-05,
+    "unguarded": 0.532906174659729
+  },
+  "overdrive_peak_mm": 4.449284553527832,
+  "overdrive_negative_control": "FAIL by validated deformation envelope only: 25-degree calibration exceeds 4 mm; no named-mesh crossing was observed",
+  "tank_hands_suit_max_delta_mm": 0.0,
+  "lifecycle_checks": 33873,
+  "lifecycle_failures": 0,
+  "fitted_guard_backoffs": 0,
+  "fitted_guard_forced_rejections": 0,
+  "limits": "Discrete exact-topology 60 Hz Blender 4.3.2 BVH and skeleton-space guards; analytic review-pipe centreline guard; no continuous collision, shader, client, crowd or hardware claim."
+}
