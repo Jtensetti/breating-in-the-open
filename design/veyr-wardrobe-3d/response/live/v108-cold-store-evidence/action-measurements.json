@@ -1,0 +1,88 @@
+{
+  "id": "V108",
+  "source_sha256": "ade488ddd6d578c43c29f7fbf481e3341d60975fcc2ff0b4614b25e532f83eea",
+  "clip": "action_v108_reach",
+  "capture_frames": 129,
+  "relaxed_capture_frame": 0,
+  "folded_capture_frame": 67,
+  "folded_source_time_seconds": 1.675,
+  "elbow_flex_degrees": {
+    "relaxed_axis_angle": 13.801668968684995,
+    "folded_axis_angle": 89.06809912882937,
+    "relative_forearm_rotation_from_relaxed": 92.0000142107156,
+    "live_owned_bones_excluded": [
+      "upper_arm.R",
+      "elbow.R",
+      "forearm.R",
+      "hand.R"
+    ]
+  },
+  "upper_sleeve_convex_hull_volume_m3": {
+    "relaxed_authored": 0.013184813560686556,
+    "relaxed_live": 0.013184813560686556,
+    "folded_authored": 0.012241770681801569,
+    "folded_live": 0.012241770681801569,
+    "folded_to_relaxed_ratio_authored": 0.9284750690979144,
+    "folded_to_relaxed_ratio_live": 0.9284750690979144,
+    "maximum_authored_live_delta_m3": 0.0
+  },
+  "upper_sleeve_sampled_vertex_clearance_mm": {
+    "torso": {
+      "relaxed_authored_mm": 11.792859879513976,
+      "relaxed_live_mm": 11.792859879513976,
+      "folded_authored_mm": 9.668048966425715,
+      "folded_live_mm": 9.668048966425715
+    },
+    "collar": {
+      "relaxed_authored_mm": 35.64162776604999,
+      "relaxed_live_mm": 35.64162776604999,
+      "folded_authored_mm": 4.296837159542543,
+      "folded_live_mm": 4.296837159542543
+    }
+  },
+  "paw_case_reach": [
+    {
+      "state": "relaxed_authored",
+      "nearest_case": "case_side.R",
+      "sampled_paw_case_gap_mm": 127.06349174070603,
+      "paw_centroid_mm": [
+        -492.62701416015625,
+        971.5980224609375,
+        142.56321716308594
+      ]
+    },
+    {
+      "state": "relaxed_live",
+      "nearest_case": "case_side.R",
+      "sampled_paw_case_gap_mm": 127.06349174070603,
+      "paw_centroid_mm": [
+        -492.62701416015625,
+        971.5980224609375,
+        142.56321716308594
+      ]
+    },
+    {
+      "state": "folded_authored",
+      "nearest_case": "case_front",
+      "sampled_paw_case_gap_mm": 47.908696808732884,
+      "paw_centroid_mm": [
+        5.1521782875061035,
+        1337.8526611328125,
+        393.4419860839844
+      ]
+    },
+    {
+      "state": "folded_live",
+      "nearest_case": "case_front",
+      "sampled_paw_case_gap_mm": 47.908696808732884,
+      "paw_centroid_mm": [
+        5.1521782875061035,
+        1337.8526611328125,
+        393.4419860839844
+      ]
+    }
+  ],
+  "bellows_authored_live_max_vertex_delta_mm": 0.0,
+  "case_authored_live_max_vertex_delta_mm": 0.0,
+  "interpretation": "The black bellows compress through authored arm animation while the inflated upper sleeve retains most of its convex-hull volume. Live response owns only the rear storm flap; therefore sleeve, bellows, paw and all cases must be bit-identical between authored/live at matched poses. Clearances are sampled vertex distances, not continuous surface distances."
+}
