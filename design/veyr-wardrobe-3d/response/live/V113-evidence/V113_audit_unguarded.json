@@ -1,0 +1,720 @@
+{
+  "id": "V113",
+  "scenario": "unguarded",
+  "sha256": "321d8bb7c3402d9fe0f375b06df11f49831b3b00e738ca2f1bb189c059314e9d",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V113_rail_lift": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Long central plait": {
+      "peak_mm": 0.9431390166282654,
+      "over_0_1mm": 785,
+      "over_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.9431390166282654,
+        "2": 0.9395450949668884,
+        "6": 0.9002231359481812
+      }
+    }
+  },
+  "pairs": {
+    "Long central plait / Eyes and bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Head": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 23,
+      "examples": [
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            18,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              63
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            20,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              299,
+              1
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            28,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              285,
+              1045
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            33,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              285,
+              60
+            ],
+            [
+              285,
+              61
+            ],
+            [
+              285,
+              1021
+            ],
+            [
+              285,
+              1037
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            84,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              285,
+              60
+            ],
+            [
+              285,
+              61
+            ],
+            [
+              285,
+              1021
+            ],
+            [
+              285,
+              1037
+            ]
+          ]
+        }
+      ]
+    },
+    "Long central plait / Jaw whiskers": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 247,
+      "examples": [
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              153,
+              69
+            ],
+            [
+              164,
+              69
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              16,
+              480
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              17,
+              423
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              17,
+              423
+            ],
+            [
+              152,
+              87
+            ],
+            [
+              313,
+              33
+            ],
+            [
+              313,
+              297
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              17,
+              423
+            ],
+            [
+              153,
+              87
+            ],
+            [
+              164,
+              87
+            ]
+          ]
+        }
+      ]
+    },
+    "Long central plait / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left arm flecks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left battery pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left gauntlet scales": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left knee guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left side plait": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 7,
+      "examples": [
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            9,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              19,
+              164
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            64,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              7,
+              163
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            84,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              7,
+              163
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            10,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              19,
+              164
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              19,
+              164
+            ]
+          ]
+        }
+      ]
+    },
+    "Long central plait / Left toe cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left vest buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Left wrist pivot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Mouth and whiskers": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Nape": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right arm flecks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right battery pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right gauntlet scales": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right knee guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right side plait": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 6,
+      "examples": [
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            24,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              283,
+              28
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            35,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              414,
+              144
+            ],
+            [
+              414,
+              147
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            65,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              414,
+              144
+            ],
+            [
+              414,
+              147
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            11,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              283,
+              28
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            38,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              414,
+              144
+            ],
+            [
+              414,
+              147
+            ]
+          ]
+        }
+      ]
+    },
+    "Long central plait / Right toe cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right vest buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Right wrist pivot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Scalp flecks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Striped work vest": {
+      "authored": 550,
+      "candidate": 542,
+      "introduced": 0,
+      "changed_triangle_pairs": 280,
+      "examples": [
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              424,
+              1007
+            ],
+            [
+              425,
+              1006
+            ],
+            [
+              425,
+              1007
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              424,
+              937
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              422,
+              1006
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              422,
+              1006
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V113_rail_lift",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              423,
+              1006
+            ],
+            [
+              443,
+              1007
+            ],
+            [
+              517,
+              937
+            ]
+          ]
+        }
+      ]
+    },
+    "Long central plait / Trouser seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Long central plait / Web belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 1,
+  "all_named_sections": 40,
+  "section_pairs": 39,
+  "pair_pose_count": 31551,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}

@@ -1,0 +1,12 @@
+# Working directory: repository root at ec781b6cf148a1a5f0625707515ba97013403bf9
+# Exact command templates used for the retained final package.
+
+/usr/local/bin/godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V113_weather_stress.gd -- design/veyr-wardrobe-3d/rigged/V113.glb work/V113/capture/gust gust
+/usr/local/bin/godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V113_weather_stress.gd -- design/veyr-wardrobe-3d/rigged/V113.glb work/V113/capture/reverse reverse
+/usr/local/bin/godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V113_weather_stress.gd -- design/veyr-wardrobe-3d/rigged/V113.glb work/V113/capture/still still
+/usr/local/bin/godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V113_weather_stress.gd -- design/veyr-wardrobe-3d/rigged/V113.glb work/V113/capture/unguarded unguarded
+/usr/local/bin/godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V113_test_lifecycle.gd -- design/veyr-wardrobe-3d/rigged/V113.glb design/veyr-wardrobe-3d/response/live/V113-evidence/V113_lifecycle.json
+/usr/bin/blender -b --python design/veyr-wardrobe-3d/response/live/V113_audit_weather.py -- work/V113/capture/SCENARIO.json design/veyr-wardrobe-3d/response/live/V113-evidence/V113_audit_SCENARIO.json
+/usr/bin/blender -b --python design/veyr-wardrobe-3d/response/live/V113_measure_action.py -- work/V113/capture/gust.json design/veyr-wardrobe-3d/production/poses/V113.json design/veyr-wardrobe-3d/response/live/V113-evidence/V113_action.json
+/usr/bin/blender -b --python design/veyr-wardrobe-3d/response/live/V113_visual.py -- work/V113/capture/gust.json work/V113/visual
+python3 design/veyr-wardrobe-3d/response/live/V113_verify.py

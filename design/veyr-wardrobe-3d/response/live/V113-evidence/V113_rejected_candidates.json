@@ -1,0 +1,35 @@
+{
+  "id": "V113",
+  "reason": "The central plait is close to the striped vest during the rail-lift. Larger additive bends were rejected after exact-topology, all-named-section sampled BVH audits.",
+  "candidates": [
+    {
+      "limit_degrees_total": 8.0,
+      "result": "rejected",
+      "peak_displacement_mm": 31.425,
+      "introduced_pair_pose_counts": {"gust": 7, "reverse": 43, "unguarded": 3},
+      "pair": "Long central plait / Striped work vest"
+    },
+    {
+      "limit_degrees_total": 1.0,
+      "result": "rejected",
+      "peak_displacement_mm": 3.944,
+      "introduced_pair_pose_counts": {"gust": 0, "reverse": 14, "unguarded": 0},
+      "pair": "Long central plait / Striped work vest"
+    },
+    {
+      "limit_degrees_total": 0.25,
+      "result": "rejected",
+      "peak_displacement_mm": 0.986,
+      "introduced_pair_pose_counts": {"reverse": 4},
+      "pair": "Long central plait / Striped work vest"
+    },
+    {
+      "limit_degrees_total": 0.24,
+      "negative_model_x_wind_suppressed": true,
+      "result": "accepted",
+      "peak_displacement_mm": {"gust": 0.943139, "reverse": 0.946563, "still": 0.000358},
+      "introduced_pair_pose_counts": {"gust": 0, "reverse": 0, "still": 0, "unguarded": 0}
+    }
+  ],
+  "note": "Counts are sampled pose-pair findings from fitting iterations. Only the final 0.24-degree fit has a complete retained final audit package."
+}

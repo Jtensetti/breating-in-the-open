@@ -1,0 +1,297 @@
+{
+  "id": "V113",
+  "title": "The Rail Breaker",
+  "clip": "action_V113_rail_lift",
+  "sha256": "321d8bb7c3402d9fe0f375b06df11f49831b3b00e738ca2f1bb189c059314e9d",
+  "capture_frames_60hz": 129,
+  "source_pose_report_sha256": "767c339642b78645219dde4ad5750fdbc0588d4889704719fc9d326947d97979",
+  "wrist_and_grip": {
+    "captured": {
+      "L": {
+        "grip_height_m": [
+          0.7419140934944153,
+          1.3604278564453125
+        ],
+        "bearing_to_hand_origin_mm": [
+          0.0,
+          0.0
+        ]
+      },
+      "R": {
+        "grip_height_m": [
+          0.7410098314285278,
+          1.3604271411895752
+        ],
+        "bearing_to_hand_origin_mm": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "grip_span_m": [
+      0.542082667350769,
+      0.927426278591156
+    ],
+    "grip_height_difference_m": [
+      0.0,
+      0.005922973155975342
+    ],
+    "source_30hz_work_check": {
+      "work_frame_count": 65,
+      "ranges_m": {
+        "wrist_axis_error": [
+          0.0,
+          0.0
+        ],
+        "grip_height": [
+          0.741462,
+          1.360428
+        ],
+        "grip_height_difference": [
+          0.0,
+          0.005923
+        ],
+        "grip_span": [
+          0.542084,
+          0.927427
+        ],
+        "cuff_gap": [
+          0.053403,
+          0.329075
+        ]
+      },
+      "samples_m": {
+        "0": {
+          "wrist_axis_error": 0.0,
+          "grip_height": 0.92394,
+          "grip_height_difference": 0.00038,
+          "grip_span": 0.92743,
+          "cuff_gap": 0.11046
+        },
+        "8": {
+          "wrist_axis_error": 0.0,
+          "grip_height": 0.85094,
+          "grip_height_difference": 0.00587,
+          "grip_span": 0.85436,
+          "cuff_gap": 0.08402
+        },
+        "16": {
+          "wrist_axis_error": 0.0,
+          "grip_height": 0.75464,
+          "grip_height_difference": 0.00177,
+          "grip_span": 0.63741,
+          "cuff_gap": 0.05427
+        },
+        "24": {
+          "wrist_axis_error": 0.0,
+          "grip_height": 0.74565,
+          "grip_height_difference": 0.00106,
+          "grip_span": 0.54208,
+          "cuff_gap": 0.05987
+        },
+        "32": {
+          "wrist_axis_error": 0.0,
+          "grip_height": 0.84596,
+          "grip_height_difference": 0.0,
+          "grip_span": 0.54208,
+          "cuff_gap": 0.13165
+        },
+        "40": {
+          "wrist_axis_error": 0.0,
+          "grip_height": 1.09645,
+          "grip_height_difference": 0.00035,
+          "grip_span": 0.54208,
+          "cuff_gap": 0.23252
+        },
+        "48": {
+          "wrist_axis_error": 0.0,
+          "grip_height": 1.32065,
+          "grip_height_difference": 1e-05,
+          "grip_span": 0.54208,
+          "cuff_gap": 0.30626
+        },
+        "56": {
+          "wrist_axis_error": 0.0,
+          "grip_height": 1.35929,
+          "grip_height_difference": 1e-05,
+          "grip_span": 0.54208,
+          "cuff_gap": 0.32898
+        },
+        "64": {
+          "wrist_axis_error": 0.0,
+          "grip_height": 1.35127,
+          "grip_height_difference": 0.0,
+          "grip_span": 0.54208,
+          "cuff_gap": 0.32798
+        }
+      }
+    }
+  },
+  "cuff_to_battery_pocket": {
+    "surface_clearance": {
+      "Left cuff / Left battery pocket": {
+        "authored_minimum_mm": 53.03153072630594,
+        "live_minimum_mm": 53.03153072630594,
+        "authored_minimum_frame_60hz": 27,
+        "live_minimum_frame_60hz": 27
+      },
+      "Left hand / Left battery pocket": {
+        "authored_minimum_mm": 39.6758068756225,
+        "live_minimum_mm": 39.6758068756225,
+        "authored_minimum_frame_60hz": 24,
+        "live_minimum_frame_60hz": 24
+      },
+      "Left gauntlet scales / Left battery pocket": {
+        "authored_minimum_mm": 91.87929087672711,
+        "live_minimum_mm": 91.87929087672711,
+        "authored_minimum_frame_60hz": 26,
+        "live_minimum_frame_60hz": 26
+      },
+      "Right cuff / Right battery pocket": {
+        "authored_minimum_mm": 57.76724147786564,
+        "live_minimum_mm": 57.76724147786564,
+        "authored_minimum_frame_60hz": 36,
+        "live_minimum_frame_60hz": 36
+      },
+      "Right hand / Right battery pocket": {
+        "authored_minimum_mm": 55.37223153504482,
+        "live_minimum_mm": 55.37223153504482,
+        "authored_minimum_frame_60hz": 30,
+        "live_minimum_frame_60hz": 30
+      },
+      "Right gauntlet scales / Right battery pocket": {
+        "authored_minimum_mm": 110.47371785771993,
+        "live_minimum_mm": 110.47371785771993,
+        "authored_minimum_frame_60hz": 22,
+        "live_minimum_frame_60hz": 22
+      }
+    },
+    "bvh_intersections": {
+      "Left cuff / Left battery pocket": {
+        "authored_intersection_frames": 0,
+        "live_intersection_frames": 0
+      },
+      "Left hand / Left battery pocket": {
+        "authored_intersection_frames": 0,
+        "live_intersection_frames": 0
+      },
+      "Left gauntlet scales / Left battery pocket": {
+        "authored_intersection_frames": 0,
+        "live_intersection_frames": 0
+      },
+      "Right cuff / Right battery pocket": {
+        "authored_intersection_frames": 0,
+        "live_intersection_frames": 0
+      },
+      "Right hand / Right battery pocket": {
+        "authored_intersection_frames": 0,
+        "live_intersection_frames": 0
+      },
+      "Right gauntlet scales / Right battery pocket": {
+        "authored_intersection_frames": 0,
+        "live_intersection_frames": 0
+      }
+    }
+  },
+  "plait_clearance": {
+    "Left cuff": {
+      "authored": {
+        "minimum_mm": 241.3739083454328,
+        "minimum_frame_60hz": 128
+      },
+      "live": {
+        "minimum_mm": 241.1596266925022,
+        "minimum_frame_60hz": 128
+      }
+    },
+    "Right cuff": {
+      "authored": {
+        "minimum_mm": 234.43884746865334,
+        "minimum_frame_60hz": 104
+      },
+      "live": {
+        "minimum_mm": 234.43884746865334,
+        "minimum_frame_60hz": 104
+      }
+    },
+    "Left gauntlet scales": {
+      "authored": {
+        "minimum_mm": 335.15428574281026,
+        "minimum_frame_60hz": 126
+      },
+      "live": {
+        "minimum_mm": 334.98054604871925,
+        "minimum_frame_60hz": 127
+      }
+    },
+    "Right gauntlet scales": {
+      "authored": {
+        "minimum_mm": 324.0776219103665,
+        "minimum_frame_60hz": 98
+      },
+      "live": {
+        "minimum_mm": 323.96633224592085,
+        "minimum_frame_60hz": 98
+      }
+    },
+    "Left hand": {
+      "authored": {
+        "minimum_mm": 270.790743187008,
+        "minimum_frame_60hz": 128
+      },
+      "live": {
+        "minimum_mm": 270.59561239260086,
+        "minimum_frame_60hz": 128
+      }
+    },
+    "Right hand": {
+      "authored": {
+        "minimum_mm": 263.2016345142117,
+        "minimum_frame_60hz": 104
+      },
+      "live": {
+        "minimum_mm": 263.17012682481595,
+        "minimum_frame_60hz": 102
+      }
+    },
+    "Left battery pocket": {
+      "authored": {
+        "minimum_mm": 453.3926137749896,
+        "minimum_frame_60hz": 40
+      },
+      "live": {
+        "minimum_mm": 453.3926137749896,
+        "minimum_frame_60hz": 40
+      }
+    },
+    "Right battery pocket": {
+      "authored": {
+        "minimum_mm": 466.433289669703,
+        "minimum_frame_60hz": 42
+      },
+      "live": {
+        "minimum_mm": 466.43347864061775,
+        "minimum_frame_60hz": 42
+      }
+    },
+    "Striped work vest": {
+      "authored": {
+        "minimum_mm": 5.163375062527162,
+        "minimum_frame_60hz": 64
+      },
+      "live": {
+        "minimum_mm": 5.1129084013076005,
+        "minimum_frame_60hz": 63
+      }
+    }
+  },
+  "ownership": {
+    "live": [
+      "plait",
+      "beard_tip"
+    ],
+    "animator": "rail lift, wrists/bearings, cuffs, battery pockets, gauntlets, hands, torso and legs",
+    "max_action_owned_vertex_delta_mm": 0.0
+  },
+  "scope": "Exact imported topology at 60 Hz. Sampled discrete BVH; no continuous collision, load, force, or hardware claim."
+}

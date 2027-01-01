@@ -1,0 +1,27 @@
+{
+  "id": "V113",
+  "title": "The Rail Breaker",
+  "concept_sha256": "1243f22fac13f2792a2f434e02e3fcd731f59d8f0f0c5e9c8dea114844dec0aa",
+  "close_glb_sha256": "321d8bb7c3402d9fe0f375b06df11f49831b3b00e738ca2f1bb189c059314e9d",
+  "same_pose_review": {
+    "sample": ["action_V113_rail_lift", 55, 0],
+    "views": ["front", "quarter", "rear", "beard-close", "gauntlet-close", "pocket-clearance"],
+    "authored_live_camera_match": true,
+    "observable_result": "The accepted response is intentionally sub-millimetre and is barely visible at full-character scale; the beard close-up preserves the authored silhouette and shows no obvious vest penetration."
+  },
+  "concept_matches": [
+    "adult Hornfolk man with large ridged horns",
+    "white bound three-plait beard silhouette",
+    "orange sleeveless top with pale diagonal stripes",
+    "paired metal gauntlets and circular wrist pivots",
+    "dark hip battery pockets",
+    "heavy knee guards and thick boots"
+  ],
+  "concept_deviations": [
+    "The close model is deliberately low-poly: horn ridges, beard fibres, skin mottling, seams and metal weathering are simplified.",
+    "The vest and trousers are flatter and more angular than the painterly concept, and the concept's fabric folds are not reproduced.",
+    "The concept's gauntlet construction has more plates, fasteners and patina than the close model.",
+    "The accepted live amplitude is under 1 mm because the central plait is authored only about 5.16 mm from the vest during the lift; a larger response introduced sampled BVH overlap."
+  ],
+  "render_scope": "Blender proxy render from exact Godot-imported CPU-skinned topology and captured transforms. No Godot GPU, alpha-sorting, continuous collision, or hardware-performance claim."
+}
