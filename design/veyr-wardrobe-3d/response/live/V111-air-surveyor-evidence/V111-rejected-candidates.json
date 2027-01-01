@@ -1,0 +1,25 @@
+{
+  "id": "V111",
+  "candidates": [
+    {
+      "candidate": "live response on fore/hind wing roots, mids or tips",
+      "decision": "rejected",
+      "reason": "Every wing joint is keyed in all five clips and the ascent action already drives a 596.015–1535.041 mm span. A second live owner would violate strict animation ownership."
+    },
+    {
+      "candidate": "live response on wing sockets, vented collar, brow instrument, hair base, jacket or chart pouch",
+      "decision": "rejected",
+      "reason": "These are rigid, fitted or action-owned anchors. They are guard obstacles, never response joints."
+    },
+    {
+      "candidate": "forced angular overdrive of crest and feelers",
+      "decision": "rejected in 96 of 144 sampled cases",
+      "reason": "The topology-fitted guard rejected candidates that violated the sampled separation budget. Exact examples are retained in V111-lifecycle.json."
+    },
+    {
+      "candidate": "bounded unguarded wind control",
+      "decision": "retained only as a negative control, not production",
+      "reason": "At the production amplitude it introduced zero new collision frames, but it lacks a production guard and cannot be installed by the production fit."
+    }
+  ]
+}
