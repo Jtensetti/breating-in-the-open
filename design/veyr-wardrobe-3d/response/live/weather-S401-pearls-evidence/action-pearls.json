@@ -1,0 +1,56 @@
+{
+  "id": "S401",
+  "source_sha256": "e8caafdcd2c58caa686c06cfaa01f6bf20a7a31ae7f1aa4d3bdf49b93a2d8efb",
+  "clip": "action_S401_pearl_turn",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "ownership": {
+    "live_owned_bones": [
+      "pearl_1",
+      "pearl_2",
+      "pearl_3",
+      "pearl_4",
+      "pearl_5",
+      "pearl_6",
+      "pearl_7",
+      "shawl"
+    ],
+    "animator_owned": [
+      "panel.L",
+      "hem.L",
+      "panel.R",
+      "hem.R",
+      "rear",
+      "train",
+      "foot.L",
+      "foot.R",
+      "toe.L",
+      "toe.R"
+    ]
+  },
+  "settling": {
+    "fabric_settle_frame": 117,
+    "pearl_settle_frame": 119,
+    "pearl_lag_frames": 2,
+    "terminal_envelope_mm": 4.0
+  },
+  "turn_path": {
+    "pearl_centroid_path_length_mm": 988.7416381835938,
+    "minimum_sampled_pearl_to_shoe_vertex_gap_mm": 188.14098952296163,
+    "minimum_outside_shoe_x_margin_mm": 156.04591369628906,
+    "sampled_pearl_shoe_intersection_frames": []
+  },
+  "maximum_authored_to_live_vertex_displacement_mm": {
+    "Long pearls": 0.18759241700172424,
+    "String": 0.18468937277793884,
+    "Jewel mantle": 3.350677490234375,
+    "Mantle pearls": 3.442455291748047
+  },
+  "accepted": true,
+  "limits": [
+    "The 4 mm terminal envelope is a transparent geometric proxy for readable settling, not a force or tension measurement.",
+    "Outside-shoe X margin is diagnostic only because a rotating body can change its world-axis sign; vertex gap and triangle BVH are authoritative.",
+    "All results are discrete 60 Hz CPU-skinned samples, not continuous collision.",
+    "No GPU image, hardware-performance, crowd, global-system or game-client claim is made."
+  ]
+}
