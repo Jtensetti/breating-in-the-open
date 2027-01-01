@@ -8,7 +8,7 @@ Checked with git on 1 January 2027. The commands are given so that anyone can re
 
 | Branch | Latest commit | Use |
 | --- | --- | --- |
-| `development/veyr-stage-4-light` | see `git log` | All work on this record. Local, never pushed |
+| `development/veyr-stage-4-light` | see `git log` | All work on this record. First pushed on 1 January 2027, when the owner asked for it |
 | `development/veyr-stage-2` | 6e918d78 | Base of stage 4. Fully contained in it |
 | `design/veyr-kit-1.5.1` | 5217ce73 | Character models, wardrobe, motion contract. Owned by another agent, read only. The game uses dd2e19a1. The commits after it add trials and evidence, and change no model |
 | `design/veyr-vision-stage-1` | 00e6cf18 | Vision plates |
@@ -16,7 +16,7 @@ Checked with git on 1 January 2027. The commands are given so that anyone can re
 | `development/veyr-pass-05-commons`, `veyr-pass-06` | 2b80724e, 6aa9c75d | Older passes, contained in this branch |
 | `claude/gracious-wright-ldrwl5`, `claude/admiring-galileo-4fwe4l` | 06b1b830, 79840349 | Other agents' branches. The first holds two commits and a merge that are not here. Left untouched |
 
-* The reflog holds no reset and no forced update. Nothing has been pushed from this branch.
+* The reflog holds no reset and no forced update. The branch goes to the remote with an ordinary push and only when the owner asks.
 * `git diff --diff-filter=D --stat origin/development/veyr-stage-2 HEAD` prints nothing. No file from stage 2 has been deleted.
 * Commits to the design branch: none. Faults in its models are logged as defects on the rows that meet them (CHR-015, ANM-021, ANM-022).
 

@@ -7,7 +7,7 @@
 
 Evidence is a list of repository paths. "path#text" also requires that text in the file.
 """
-import json, pathlib, re, subprocess, sys
+import functools, json, pathlib, re, subprocess, sys
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -26,6 +26,7 @@ def known_commit(sha):
     return subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"], cwd=ROOT, capture_output=True).returncode == 0
 
 
+@functools.cache
 def evidence_fault(item):
     path, _, text = item.partition("#")
     file = (ROOT / path).resolve()
