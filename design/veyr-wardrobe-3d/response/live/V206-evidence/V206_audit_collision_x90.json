@@ -1,0 +1,9303 @@
+{
+  "id": "V206",
+  "scenario": "collision_x",
+  "sha256": "82ebecce7bd648a6bd1d1ac17a3dc852f9864e97053b6cf67ab14a2312626e88",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V206_rider_turn": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Turquoise crown": {
+      "peak_mm": 382.2943115234375,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    },
+    "Crescent": {
+      "peak_mm": 493.63153076171875,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    },
+    "Left riding skirt": {
+      "peak_mm": 1490.1527099609375,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    },
+    "Left jacket vent": {
+      "peak_mm": 311.3841247558594,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    },
+    "Right riding skirt": {
+      "peak_mm": 1490.3909912109375,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    },
+    "Right jacket vent": {
+      "peak_mm": 216.0619659423828,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    },
+    "Left ruby drop": {
+      "peak_mm": 276.24639892578125,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    },
+    "Right ruby drop": {
+      "peak_mm": 276.13525390625,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    }
+  },
+  "pairs": {
+    "Turquoise crown / Crescent": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 552,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              977,
+              56
+            ],
+            [
+              982,
+              50
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              981,
+              60
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              981,
+              60
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              984,
+              52
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              978,
+              62
+            ]
+          ]
+        }
+      ]
+    },
+    "Turquoise crown / Left riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left jacket vent": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right jacket vent": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left ruby drop": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              10,
+              70
+            ],
+            [
+              10,
+              71
+            ],
+            [
+              10,
+              73
+            ],
+            [
+              10,
+              85
+            ],
+            [
+              11,
+              85
+            ],
+            [
+              12,
+              58
+            ],
+            [
+              12,
+              59
+            ],
+            [
+              12,
+              72
+            ],
+            [
+              13,
+              72
+            ],
+            [
+              13,
+              73
+            ],
+            [
+              14,
+              44
+            ],
+            [
+              14,
+              45
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              10,
+              70
+            ],
+            [
+              10,
+              71
+            ],
+            [
+              10,
+              73
+            ],
+            [
+              10,
+              85
+            ],
+            [
+              11,
+              85
+            ],
+            [
+              12,
+              58
+            ],
+            [
+              12,
+              59
+            ],
+            [
+              12,
+              72
+            ],
+            [
+              13,
+              72
+            ],
+            [
+              13,
+              73
+            ],
+            [
+              14,
+              44
+            ],
+            [
+              14,
+              45
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              10,
+              70
+            ],
+            [
+              10,
+              71
+            ],
+            [
+              10,
+              73
+            ],
+            [
+              10,
+              85
+            ],
+            [
+              11,
+              85
+            ],
+            [
+              12,
+              58
+            ],
+            [
+              12,
+              59
+            ],
+            [
+              12,
+              72
+            ],
+            [
+              13,
+              72
+            ],
+            [
+              13,
+              73
+            ],
+            [
+              14,
+              44
+            ],
+            [
+              14,
+              45
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              10,
+              70
+            ],
+            [
+              10,
+              71
+            ],
+            [
+              10,
+              73
+            ],
+            [
+              10,
+              85
+            ],
+            [
+              11,
+              85
+            ],
+            [
+              12,
+              58
+            ],
+            [
+              12,
+              59
+            ],
+            [
+              12,
+              72
+            ],
+            [
+              13,
+              72
+            ],
+            [
+              13,
+              73
+            ],
+            [
+              14,
+              44
+            ],
+            [
+              14,
+              45
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              10,
+              70
+            ],
+            [
+              10,
+              71
+            ],
+            [
+              10,
+              73
+            ],
+            [
+              10,
+              85
+            ],
+            [
+              11,
+              85
+            ],
+            [
+              12,
+              58
+            ],
+            [
+              12,
+              59
+            ],
+            [
+              12,
+              72
+            ],
+            [
+              13,
+              72
+            ],
+            [
+              13,
+              73
+            ],
+            [
+              14,
+              44
+            ],
+            [
+              14,
+              45
+            ]
+          ]
+        }
+      ]
+    },
+    "Turquoise crown / Right ruby drop": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              40,
+              32
+            ],
+            [
+              40,
+              33
+            ],
+            [
+              40,
+              46
+            ],
+            [
+              40,
+              74
+            ],
+            [
+              41,
+              74
+            ],
+            [
+              41,
+              76
+            ],
+            [
+              41,
+              78
+            ],
+            [
+              41,
+              88
+            ],
+            [
+              41,
+              89
+            ],
+            [
+              41,
+              90
+            ],
+            [
+              41,
+              91
+            ],
+            [
+              41,
+              100
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              40,
+              32
+            ],
+            [
+              40,
+              33
+            ],
+            [
+              40,
+              46
+            ],
+            [
+              40,
+              74
+            ],
+            [
+              41,
+              74
+            ],
+            [
+              41,
+              76
+            ],
+            [
+              41,
+              78
+            ],
+            [
+              41,
+              88
+            ],
+            [
+              41,
+              89
+            ],
+            [
+              41,
+              90
+            ],
+            [
+              41,
+              91
+            ],
+            [
+              41,
+              100
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              40,
+              32
+            ],
+            [
+              40,
+              33
+            ],
+            [
+              40,
+              46
+            ],
+            [
+              40,
+              74
+            ],
+            [
+              41,
+              74
+            ],
+            [
+              41,
+              76
+            ],
+            [
+              41,
+              78
+            ],
+            [
+              41,
+              88
+            ],
+            [
+              41,
+              89
+            ],
+            [
+              41,
+              90
+            ],
+            [
+              41,
+              91
+            ],
+            [
+              41,
+              100
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              40,
+              32
+            ],
+            [
+              40,
+              33
+            ],
+            [
+              40,
+              46
+            ],
+            [
+              40,
+              74
+            ],
+            [
+              41,
+              74
+            ],
+            [
+              41,
+              76
+            ],
+            [
+              41,
+              78
+            ],
+            [
+              41,
+              88
+            ],
+            [
+              41,
+              89
+            ],
+            [
+              41,
+              90
+            ],
+            [
+              41,
+              91
+            ],
+            [
+              41,
+              100
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              40,
+              32
+            ],
+            [
+              40,
+              33
+            ],
+            [
+              40,
+              46
+            ],
+            [
+              40,
+              74
+            ],
+            [
+              41,
+              74
+            ],
+            [
+              41,
+              76
+            ],
+            [
+              41,
+              78
+            ],
+            [
+              41,
+              88
+            ],
+            [
+              41,
+              89
+            ],
+            [
+              41,
+              90
+            ],
+            [
+              41,
+              91
+            ],
+            [
+              41,
+              100
+            ]
+          ]
+        }
+      ]
+    },
+    "Crescent / Left riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left jacket vent": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right jacket vent": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left jacket vent": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              157
+            ],
+            [
+              33,
+              124
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              34,
+              124
+            ],
+            [
+              34,
+              125
+            ],
+            [
+              34,
+              157
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              36,
+              93
+            ],
+            [
+              36,
+              94
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              157
+            ],
+            [
+              33,
+              124
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              34,
+              124
+            ],
+            [
+              34,
+              125
+            ],
+            [
+              34,
+              157
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              36,
+              93
+            ],
+            [
+              36,
+              94
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              157
+            ],
+            [
+              33,
+              124
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              34,
+              124
+            ],
+            [
+              34,
+              125
+            ],
+            [
+              34,
+              157
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              36,
+              93
+            ],
+            [
+              36,
+              94
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              157
+            ],
+            [
+              33,
+              124
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              34,
+              124
+            ],
+            [
+              34,
+              125
+            ],
+            [
+              34,
+              157
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              36,
+              93
+            ],
+            [
+              36,
+              94
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              157
+            ],
+            [
+              33,
+              124
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              34,
+              124
+            ],
+            [
+              34,
+              125
+            ],
+            [
+              34,
+              157
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              36,
+              93
+            ],
+            [
+              36,
+              94
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Right riding skirt": {
+      "authored": 0,
+      "candidate": 572,
+      "introduced": 572,
+      "changed_triangle_pairs": 572,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              586,
+              538
+            ],
+            [
+              586,
+              539
+            ],
+            [
+              587,
+              497
+            ],
+            [
+              587,
+              538
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              586,
+              538
+            ],
+            [
+              586,
+              539
+            ],
+            [
+              587,
+              497
+            ],
+            [
+              587,
+              538
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              586,
+              538
+            ],
+            [
+              586,
+              539
+            ],
+            [
+              587,
+              496
+            ],
+            [
+              587,
+              497
+            ],
+            [
+              587,
+              538
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              586,
+              538
+            ],
+            [
+              586,
+              539
+            ],
+            [
+              587,
+              496
+            ],
+            [
+              587,
+              497
+            ],
+            [
+              587,
+              499
+            ],
+            [
+              587,
+              538
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              418,
+              419
+            ],
+            [
+              419,
+              419
+            ],
+            [
+              461,
+              419
+            ],
+            [
+              544,
+              499
+            ],
+            [
+              545,
+              499
+            ],
+            [
+              586,
+              538
+            ],
+            [
+              586,
+              539
+            ],
+            [
+              587,
+              499
+            ],
+            [
+              587,
+              538
+            ],
+            [
+              587,
+              540
+            ],
+            [
+              587,
+              541
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Right jacket vent": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right jacket vent": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right jacket vent": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              125
+            ],
+            [
+              33,
+              125
+            ],
+            [
+              33,
+              156
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              35,
+              124
+            ],
+            [
+              36,
+              63
+            ],
+            [
+              37,
+              63
+            ],
+            [
+              37,
+              92
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              125
+            ],
+            [
+              33,
+              125
+            ],
+            [
+              33,
+              156
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              35,
+              124
+            ],
+            [
+              36,
+              63
+            ],
+            [
+              37,
+              63
+            ],
+            [
+              37,
+              92
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              125
+            ],
+            [
+              33,
+              125
+            ],
+            [
+              33,
+              156
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              35,
+              124
+            ],
+            [
+              36,
+              63
+            ],
+            [
+              37,
+              63
+            ],
+            [
+              37,
+              92
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              125
+            ],
+            [
+              33,
+              125
+            ],
+            [
+              33,
+              156
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              35,
+              124
+            ],
+            [
+              36,
+              63
+            ],
+            [
+              37,
+              63
+            ],
+            [
+              37,
+              92
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              124
+            ],
+            [
+              32,
+              125
+            ],
+            [
+              33,
+              125
+            ],
+            [
+              33,
+              156
+            ],
+            [
+              33,
+              157
+            ],
+            [
+              34,
+              92
+            ],
+            [
+              35,
+              92
+            ],
+            [
+              35,
+              93
+            ],
+            [
+              35,
+              124
+            ],
+            [
+              36,
+              63
+            ],
+            [
+              37,
+              63
+            ],
+            [
+              37,
+              92
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Left ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right ruby drop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Bill": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              224,
+              176
+            ],
+            [
+              225,
+              176
+            ],
+            [
+              225,
+              179
+            ],
+            [
+              227,
+              176
+            ],
+            [
+              276,
+              179
+            ],
+            [
+              277,
+              21
+            ],
+            [
+              277,
+              174
+            ],
+            [
+              277,
+              178
+            ],
+            [
+              277,
+              179
+            ],
+            [
+              278,
+              179
+            ],
+            [
+              279,
+              179
+            ],
+            [
+              282,
+              8
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              224,
+              176
+            ],
+            [
+              225,
+              176
+            ],
+            [
+              225,
+              179
+            ],
+            [
+              227,
+              176
+            ],
+            [
+              276,
+              179
+            ],
+            [
+              277,
+              21
+            ],
+            [
+              277,
+              174
+            ],
+            [
+              277,
+              178
+            ],
+            [
+              277,
+              179
+            ],
+            [
+              278,
+              179
+            ],
+            [
+              279,
+              179
+            ],
+            [
+              282,
+              9
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              224,
+              176
+            ],
+            [
+              225,
+              176
+            ],
+            [
+              225,
+              179
+            ],
+            [
+              227,
+              176
+            ],
+            [
+              276,
+              179
+            ],
+            [
+              277,
+              21
+            ],
+            [
+              277,
+              174
+            ],
+            [
+              277,
+              178
+            ],
+            [
+              277,
+              179
+            ],
+            [
+              278,
+              179
+            ],
+            [
+              279,
+              179
+            ],
+            [
+              282,
+              9
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              225,
+              179
+            ],
+            [
+              276,
+              179
+            ],
+            [
+              277,
+              21
+            ],
+            [
+              277,
+              174
+            ],
+            [
+              277,
+              178
+            ],
+            [
+              277,
+              179
+            ],
+            [
+              278,
+              179
+            ],
+            [
+              279,
+              179
+            ],
+            [
+              280,
+              176
+            ],
+            [
+              280,
+              179
+            ],
+            [
+              282,
+              9
+            ],
+            [
+              282,
+              171
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              225,
+              179
+            ],
+            [
+              276,
+              179
+            ],
+            [
+              277,
+              21
+            ],
+            [
+              277,
+              174
+            ],
+            [
+              277,
+              178
+            ],
+            [
+              277,
+              179
+            ],
+            [
+              278,
+              179
+            ],
+            [
+              279,
+              179
+            ],
+            [
+              280,
+              176
+            ],
+            [
+              280,
+              179
+            ],
+            [
+              282,
+              9
+            ],
+            [
+              282,
+              171
+            ]
+          ]
+        }
+      ]
+    },
+    "Turquoise crown / Brow and gaze": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              812
+            ],
+            [
+              4,
+              813
+            ],
+            [
+              4,
+              815
+            ],
+            [
+              6,
+              813
+            ],
+            [
+              7,
+              813
+            ],
+            [
+              48,
+              364
+            ],
+            [
+              48,
+              365
+            ],
+            [
+              50,
+              365
+            ],
+            [
+              50,
+              374
+            ],
+            [
+              51,
+              365
+            ],
+            [
+              228,
+              470
+            ],
+            [
+              229,
+              453
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              812
+            ],
+            [
+              4,
+              813
+            ],
+            [
+              4,
+              815
+            ],
+            [
+              6,
+              813
+            ],
+            [
+              7,
+              813
+            ],
+            [
+              48,
+              364
+            ],
+            [
+              48,
+              365
+            ],
+            [
+              50,
+              365
+            ],
+            [
+              50,
+              374
+            ],
+            [
+              51,
+              365
+            ],
+            [
+              228,
+              470
+            ],
+            [
+              229,
+              453
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              812
+            ],
+            [
+              4,
+              813
+            ],
+            [
+              4,
+              815
+            ],
+            [
+              6,
+              813
+            ],
+            [
+              7,
+              813
+            ],
+            [
+              48,
+              364
+            ],
+            [
+              48,
+              365
+            ],
+            [
+              50,
+              365
+            ],
+            [
+              50,
+              374
+            ],
+            [
+              51,
+              365
+            ],
+            [
+              228,
+              470
+            ],
+            [
+              229,
+              453
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              812
+            ],
+            [
+              4,
+              813
+            ],
+            [
+              4,
+              815
+            ],
+            [
+              6,
+              813
+            ],
+            [
+              7,
+              813
+            ],
+            [
+              48,
+              364
+            ],
+            [
+              48,
+              365
+            ],
+            [
+              50,
+              365
+            ],
+            [
+              50,
+              374
+            ],
+            [
+              51,
+              365
+            ],
+            [
+              228,
+              470
+            ],
+            [
+              229,
+              453
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              812
+            ],
+            [
+              4,
+              813
+            ],
+            [
+              4,
+              815
+            ],
+            [
+              6,
+              813
+            ],
+            [
+              7,
+              813
+            ],
+            [
+              48,
+              364
+            ],
+            [
+              48,
+              365
+            ],
+            [
+              50,
+              365
+            ],
+            [
+              50,
+              374
+            ],
+            [
+              51,
+              365
+            ],
+            [
+              228,
+              470
+            ],
+            [
+              229,
+              453
+            ]
+          ]
+        }
+      ]
+    },
+    "Turquoise crown / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Night jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Signal yellow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Turquoise crown / Throat and head": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              400
+            ],
+            [
+              4,
+              401
+            ],
+            [
+              7,
+              400
+            ],
+            [
+              7,
+              403
+            ],
+            [
+              48,
+              432
+            ],
+            [
+              48,
+              433
+            ],
+            [
+              48,
+              435
+            ],
+            [
+              49,
+              433
+            ],
+            [
+              50,
+              435
+            ],
+            [
+              51,
+              435
+            ],
+            [
+              62,
+              402
+            ],
+            [
+              62,
+              403
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              400
+            ],
+            [
+              4,
+              401
+            ],
+            [
+              7,
+              400
+            ],
+            [
+              7,
+              403
+            ],
+            [
+              48,
+              432
+            ],
+            [
+              48,
+              433
+            ],
+            [
+              48,
+              435
+            ],
+            [
+              49,
+              433
+            ],
+            [
+              50,
+              435
+            ],
+            [
+              51,
+              435
+            ],
+            [
+              62,
+              402
+            ],
+            [
+              62,
+              403
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              400
+            ],
+            [
+              4,
+              401
+            ],
+            [
+              7,
+              400
+            ],
+            [
+              7,
+              403
+            ],
+            [
+              48,
+              432
+            ],
+            [
+              48,
+              433
+            ],
+            [
+              48,
+              435
+            ],
+            [
+              49,
+              433
+            ],
+            [
+              50,
+              435
+            ],
+            [
+              51,
+              435
+            ],
+            [
+              62,
+              402
+            ],
+            [
+              62,
+              403
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              400
+            ],
+            [
+              4,
+              401
+            ],
+            [
+              7,
+              400
+            ],
+            [
+              7,
+              403
+            ],
+            [
+              48,
+              432
+            ],
+            [
+              48,
+              433
+            ],
+            [
+              48,
+              435
+            ],
+            [
+              49,
+              433
+            ],
+            [
+              50,
+              435
+            ],
+            [
+              51,
+              435
+            ],
+            [
+              62,
+              402
+            ],
+            [
+              62,
+              403
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              400
+            ],
+            [
+              4,
+              401
+            ],
+            [
+              7,
+              400
+            ],
+            [
+              7,
+              403
+            ],
+            [
+              48,
+              432
+            ],
+            [
+              48,
+              433
+            ],
+            [
+              48,
+              435
+            ],
+            [
+              49,
+              433
+            ],
+            [
+              50,
+              435
+            ],
+            [
+              51,
+              435
+            ],
+            [
+              62,
+              402
+            ],
+            [
+              62,
+              403
+            ]
+          ]
+        }
+      ]
+    },
+    "Crescent / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Night jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Signal yellow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Crescent / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              33,
+              38
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              35,
+              38
+            ],
+            [
+              35,
+              41
+            ],
+            [
+              36,
+              41
+            ],
+            [
+              37,
+              40
+            ],
+            [
+              37,
+              41
+            ],
+            [
+              38,
+              40
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              39,
+              43
+            ],
+            [
+              40,
+              42
+            ],
+            [
+              40,
+              43
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              33,
+              38
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              35,
+              38
+            ],
+            [
+              35,
+              41
+            ],
+            [
+              36,
+              41
+            ],
+            [
+              37,
+              40
+            ],
+            [
+              37,
+              41
+            ],
+            [
+              38,
+              40
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              39,
+              43
+            ],
+            [
+              40,
+              42
+            ],
+            [
+              40,
+              43
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              33,
+              38
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              35,
+              38
+            ],
+            [
+              35,
+              41
+            ],
+            [
+              36,
+              41
+            ],
+            [
+              37,
+              40
+            ],
+            [
+              37,
+              41
+            ],
+            [
+              38,
+              40
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              39,
+              43
+            ],
+            [
+              40,
+              42
+            ],
+            [
+              40,
+              43
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              33,
+              38
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              35,
+              38
+            ],
+            [
+              35,
+              41
+            ],
+            [
+              36,
+              41
+            ],
+            [
+              37,
+              40
+            ],
+            [
+              37,
+              41
+            ],
+            [
+              38,
+              40
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              39,
+              43
+            ],
+            [
+              40,
+              42
+            ],
+            [
+              40,
+              43
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              33,
+              38
+            ],
+            [
+              34,
+              38
+            ],
+            [
+              35,
+              38
+            ],
+            [
+              35,
+              41
+            ],
+            [
+              36,
+              41
+            ],
+            [
+              37,
+              40
+            ],
+            [
+              37,
+              41
+            ],
+            [
+              38,
+              40
+            ],
+            [
+              39,
+              40
+            ],
+            [
+              39,
+              43
+            ],
+            [
+              40,
+              42
+            ],
+            [
+              40,
+              43
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 186,
+      "introduced": 186,
+      "changed_triangle_pairs": 186,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            24,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              164
+            ],
+            [
+              41,
+              165
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            25,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              164
+            ],
+            [
+              41,
+              165
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            26,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              164
+            ],
+            [
+              41,
+              165
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            27,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              164
+            ],
+            [
+              41,
+              165
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            28,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              41,
+              162
+            ],
+            [
+              41,
+              164
+            ],
+            [
+              41,
+              165
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Left coverts": {
+      "authored": 0,
+      "candidate": 174,
+      "introduced": 174,
+      "changed_triangle_pairs": 174,
+      "examples": [
+        {
+          "sample": [
+            "idle-loop",
+            26,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              297
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            27,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              297
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            28,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              296
+            ],
+            [
+              570,
+              297
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            29,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              293
+            ],
+            [
+              570,
+              296
+            ],
+            [
+              570,
+              297
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            30,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              293
+            ],
+            [
+              570,
+              296
+            ],
+            [
+              570,
+              297
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Left fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left raised shoulder": {
+      "authored": 0,
+      "candidate": 129,
+      "introduced": 129,
+      "changed_triangle_pairs": 129,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            25,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              65
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            26,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              64
+            ],
+            [
+              570,
+              65
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            27,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              33
+            ],
+            [
+              570,
+              64
+            ],
+            [
+              570,
+              65
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            28,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              32
+            ],
+            [
+              570,
+              33
+            ],
+            [
+              570,
+              64
+            ],
+            [
+              570,
+              65
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            29,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              32
+            ],
+            [
+              570,
+              33
+            ],
+            [
+              570,
+              35
+            ],
+            [
+              571,
+              33
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Left standing collar": {
+      "authored": 0,
+      "candidate": 420,
+      "introduced": 420,
+      "changed_triangle_pairs": 420,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            11,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              582,
+              118
+            ],
+            [
+              582,
+              119
+            ],
+            [
+              582,
+              143
+            ],
+            [
+              583,
+              119
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            12,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              582,
+              118
+            ],
+            [
+              582,
+              119
+            ],
+            [
+              582,
+              143
+            ],
+            [
+              582,
+              254
+            ],
+            [
+              582,
+              255
+            ],
+            [
+              582,
+              257
+            ],
+            [
+              583,
+              94
+            ],
+            [
+              583,
+              95
+            ],
+            [
+              583,
+              119
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            13,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              580,
+              255
+            ],
+            [
+              580,
+              262
+            ],
+            [
+              581,
+              254
+            ],
+            [
+              581,
+              255
+            ],
+            [
+              582,
+              118
+            ],
+            [
+              582,
+              119
+            ],
+            [
+              582,
+              142
+            ],
+            [
+              582,
+              143
+            ],
+            [
+              582,
+              254
+            ],
+            [
+              582,
+              257
+            ],
+            [
+              583,
+              70
+            ],
+            [
+              583,
+              71
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            14,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              540,
+              71
+            ],
+            [
+              541,
+              46
+            ],
+            [
+              541,
+              71
+            ],
+            [
+              542,
+              46
+            ],
+            [
+              542,
+              47
+            ],
+            [
+              580,
+              254
+            ],
+            [
+              580,
+              255
+            ],
+            [
+              580,
+              262
+            ],
+            [
+              580,
+              263
+            ],
+            [
+              581,
+              254
+            ],
+            [
+              581,
+              257
+            ],
+            [
+              582,
+              118
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            15,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              540,
+              46
+            ],
+            [
+              540,
+              71
+            ],
+            [
+              541,
+              46
+            ],
+            [
+              541,
+              47
+            ],
+            [
+              542,
+              47
+            ],
+            [
+              580,
+              142
+            ],
+            [
+              580,
+              254
+            ],
+            [
+              580,
+              255
+            ],
+            [
+              580,
+              257
+            ],
+            [
+              580,
+              262
+            ],
+            [
+              580,
+              263
+            ],
+            [
+              581,
+              142
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Nape feathers": {
+      "authored": 0,
+      "candidate": 226,
+      "introduced": 226,
+      "changed_triangle_pairs": 226,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            20,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              584,
+              220
+            ],
+            [
+              584,
+              221
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            21,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              584,
+              221
+            ],
+            [
+              584,
+              222
+            ],
+            [
+              584,
+              223
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            22,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              584,
+              221
+            ],
+            [
+              584,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            46,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              578,
+              212
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            47,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              578,
+              212
+            ],
+            [
+              579,
+              212
+            ],
+            [
+              580,
+              212
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Night jacket": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              8
+            ],
+            [
+              80,
+              9
+            ],
+            [
+              80,
+              44
+            ],
+            [
+              80,
+              46
+            ],
+            [
+              80,
+              47
+            ],
+            [
+              80,
+              259
+            ],
+            [
+              81,
+              8
+            ],
+            [
+              81,
+              114
+            ],
+            [
+              81,
+              259
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              120
+            ],
+            [
+              82,
+              259
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              8
+            ],
+            [
+              80,
+              9
+            ],
+            [
+              80,
+              44
+            ],
+            [
+              80,
+              46
+            ],
+            [
+              80,
+              47
+            ],
+            [
+              80,
+              259
+            ],
+            [
+              81,
+              8
+            ],
+            [
+              81,
+              114
+            ],
+            [
+              81,
+              259
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              120
+            ],
+            [
+              82,
+              259
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              9
+            ],
+            [
+              80,
+              44
+            ],
+            [
+              80,
+              46
+            ],
+            [
+              80,
+              47
+            ],
+            [
+              80,
+              259
+            ],
+            [
+              81,
+              8
+            ],
+            [
+              81,
+              9
+            ],
+            [
+              81,
+              114
+            ],
+            [
+              81,
+              259
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              120
+            ],
+            [
+              82,
+              259
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              9
+            ],
+            [
+              80,
+              44
+            ],
+            [
+              80,
+              46
+            ],
+            [
+              80,
+              47
+            ],
+            [
+              80,
+              259
+            ],
+            [
+              81,
+              8
+            ],
+            [
+              81,
+              9
+            ],
+            [
+              81,
+              114
+            ],
+            [
+              81,
+              259
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              120
+            ],
+            [
+              82,
+              259
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              9
+            ],
+            [
+              80,
+              44
+            ],
+            [
+              80,
+              46
+            ],
+            [
+              80,
+              47
+            ],
+            [
+              80,
+              259
+            ],
+            [
+              81,
+              8
+            ],
+            [
+              81,
+              9
+            ],
+            [
+              81,
+              114
+            ],
+            [
+              81,
+              259
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              120
+            ],
+            [
+              82,
+              259
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right standing collar": {
+      "authored": 0,
+      "candidate": 271,
+      "introduced": 271,
+      "changed_triangle_pairs": 271,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            9,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              582,
+              119
+            ],
+            [
+              583,
+              119
+            ],
+            [
+              584,
+              92
+            ],
+            [
+              584,
+              93
+            ],
+            [
+              584,
+              95
+            ],
+            [
+              584,
+              116
+            ],
+            [
+              584,
+              118
+            ],
+            [
+              584,
+              119
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            10,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              582,
+              118
+            ],
+            [
+              582,
+              119
+            ],
+            [
+              582,
+              142
+            ],
+            [
+              583,
+              118
+            ],
+            [
+              584,
+              92
+            ],
+            [
+              584,
+              93
+            ],
+            [
+              584,
+              95
+            ],
+            [
+              584,
+              118
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            11,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              582,
+              118
+            ],
+            [
+              583,
+              94
+            ],
+            [
+              583,
+              95
+            ],
+            [
+              583,
+              118
+            ],
+            [
+              584,
+              71
+            ],
+            [
+              584,
+              94
+            ],
+            [
+              585,
+              68
+            ],
+            [
+              585,
+              69
+            ],
+            [
+              585,
+              71
+            ],
+            [
+              585,
+              92
+            ],
+            [
+              586,
+              92
+            ],
+            [
+              586,
+              93
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            12,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              583,
+              94
+            ],
+            [
+              584,
+              71
+            ],
+            [
+              584,
+              94
+            ],
+            [
+              585,
+              68
+            ],
+            [
+              585,
+              69
+            ],
+            [
+              585,
+              71
+            ],
+            [
+              586,
+              69
+            ],
+            [
+              586,
+              90
+            ],
+            [
+              586,
+              92
+            ],
+            [
+              586,
+              93
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            13,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              583,
+              70
+            ],
+            [
+              584,
+              70
+            ],
+            [
+              585,
+              44
+            ],
+            [
+              585,
+              45
+            ],
+            [
+              585,
+              47
+            ],
+            [
+              585,
+              68
+            ],
+            [
+              585,
+              70
+            ],
+            [
+              586,
+              66
+            ],
+            [
+              586,
+              67
+            ],
+            [
+              586,
+              68
+            ],
+            [
+              586,
+              69
+            ],
+            [
+              586,
+              90
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Signal yellow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Tail fan 1": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              146
+            ],
+            [
+              80,
+              162
+            ],
+            [
+              81,
+              98
+            ],
+            [
+              81,
+              146
+            ],
+            [
+              81,
+              147
+            ],
+            [
+              81,
+              162
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              98
+            ],
+            [
+              82,
+              99
+            ],
+            [
+              82,
+              112
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              115
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              146
+            ],
+            [
+              80,
+              162
+            ],
+            [
+              81,
+              146
+            ],
+            [
+              81,
+              147
+            ],
+            [
+              81,
+              162
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              98
+            ],
+            [
+              82,
+              99
+            ],
+            [
+              82,
+              112
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              115
+            ],
+            [
+              82,
+              144
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              146
+            ],
+            [
+              80,
+              162
+            ],
+            [
+              81,
+              146
+            ],
+            [
+              81,
+              147
+            ],
+            [
+              81,
+              162
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              98
+            ],
+            [
+              82,
+              99
+            ],
+            [
+              82,
+              112
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              115
+            ],
+            [
+              82,
+              144
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              146
+            ],
+            [
+              80,
+              162
+            ],
+            [
+              81,
+              146
+            ],
+            [
+              81,
+              147
+            ],
+            [
+              81,
+              162
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              98
+            ],
+            [
+              82,
+              99
+            ],
+            [
+              82,
+              112
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              115
+            ],
+            [
+              82,
+              144
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              146
+            ],
+            [
+              80,
+              162
+            ],
+            [
+              81,
+              146
+            ],
+            [
+              81,
+              147
+            ],
+            [
+              81,
+              162
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              98
+            ],
+            [
+              82,
+              99
+            ],
+            [
+              82,
+              112
+            ],
+            [
+              82,
+              114
+            ],
+            [
+              82,
+              115
+            ],
+            [
+              82,
+              144
+            ]
+          ]
+        }
+      ]
+    },
+    "Left riding skirt / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left riding skirt / Throat and head": {
+      "authored": 0,
+      "candidate": 239,
+      "introduced": 239,
+      "changed_triangle_pairs": 239,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            30,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              583,
+              22
+            ],
+            [
+              583,
+              23
+            ],
+            [
+              583,
+              25
+            ],
+            [
+              583,
+              66
+            ],
+            [
+              583,
+              68
+            ],
+            [
+              583,
+              69
+            ],
+            [
+              584,
+              25
+            ],
+            [
+              584,
+              68
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            31,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              582,
+              66
+            ],
+            [
+              582,
+              69
+            ],
+            [
+              583,
+              22
+            ],
+            [
+              583,
+              23
+            ],
+            [
+              583,
+              25
+            ],
+            [
+              583,
+              66
+            ],
+            [
+              583,
+              68
+            ],
+            [
+              583,
+              69
+            ],
+            [
+              584,
+              25
+            ],
+            [
+              584,
+              68
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            32,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              582,
+              66
+            ],
+            [
+              582,
+              68
+            ],
+            [
+              582,
+              69
+            ],
+            [
+              583,
+              22
+            ],
+            [
+              583,
+              23
+            ],
+            [
+              583,
+              25
+            ],
+            [
+              583,
+              66
+            ],
+            [
+              583,
+              68
+            ],
+            [
+              584,
+              24
+            ],
+            [
+              584,
+              25
+            ],
+            [
+              584,
+              27
+            ],
+            [
+              584,
+              68
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            33,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              540,
+              22
+            ],
+            [
+              540,
+              25
+            ],
+            [
+              582,
+              23
+            ],
+            [
+              582,
+              66
+            ],
+            [
+              582,
+              68
+            ],
+            [
+              582,
+              69
+            ],
+            [
+              583,
+              22
+            ],
+            [
+              583,
+              23
+            ],
+            [
+              583,
+              25
+            ],
+            [
+              583,
+              68
+            ],
+            [
+              583,
+              71
+            ],
+            [
+              584,
+              24
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            34,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              540,
+              22
+            ],
+            [
+              540,
+              25
+            ],
+            [
+              582,
+              23
+            ],
+            [
+              582,
+              66
+            ],
+            [
+              582,
+              68
+            ],
+            [
+              582,
+              69
+            ],
+            [
+              582,
+              71
+            ],
+            [
+              583,
+              22
+            ],
+            [
+              583,
+              23
+            ],
+            [
+              583,
+              24
+            ],
+            [
+              583,
+              25
+            ],
+            [
+              583,
+              71
+            ]
+          ]
+        }
+      ]
+    },
+    "Left jacket vent / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              26,
+              38
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              52,
+              35
+            ],
+            [
+              53,
+              34
+            ],
+            [
+              53,
+              35
+            ],
+            [
+              54,
+              34
+            ],
+            [
+              54,
+              37
+            ],
+            [
+              55,
+              36
+            ],
+            [
+              55,
+              37
+            ],
+            [
+              56,
+              36
+            ],
+            [
+              57,
+              36
+            ],
+            [
+              57,
+              39
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              26,
+              38
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              52,
+              35
+            ],
+            [
+              53,
+              34
+            ],
+            [
+              53,
+              35
+            ],
+            [
+              54,
+              34
+            ],
+            [
+              54,
+              37
+            ],
+            [
+              55,
+              36
+            ],
+            [
+              55,
+              37
+            ],
+            [
+              56,
+              36
+            ],
+            [
+              57,
+              36
+            ],
+            [
+              57,
+              39
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              26,
+              38
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              52,
+              35
+            ],
+            [
+              53,
+              34
+            ],
+            [
+              53,
+              35
+            ],
+            [
+              54,
+              34
+            ],
+            [
+              54,
+              37
+            ],
+            [
+              55,
+              36
+            ],
+            [
+              55,
+              37
+            ],
+            [
+              56,
+              36
+            ],
+            [
+              57,
+              36
+            ],
+            [
+              57,
+              39
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              26,
+              38
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              52,
+              35
+            ],
+            [
+              53,
+              34
+            ],
+            [
+              53,
+              35
+            ],
+            [
+              54,
+              34
+            ],
+            [
+              54,
+              37
+            ],
+            [
+              55,
+              36
+            ],
+            [
+              55,
+              37
+            ],
+            [
+              56,
+              36
+            ],
+            [
+              57,
+              36
+            ],
+            [
+              57,
+              39
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              26,
+              38
+            ],
+            [
+              28,
+              38
+            ],
+            [
+              52,
+              35
+            ],
+            [
+              53,
+              34
+            ],
+            [
+              53,
+              35
+            ],
+            [
+              54,
+              34
+            ],
+            [
+              54,
+              37
+            ],
+            [
+              55,
+              36
+            ],
+            [
+              55,
+              37
+            ],
+            [
+              56,
+              36
+            ],
+            [
+              57,
+              36
+            ],
+            [
+              57,
+              39
+            ]
+          ]
+        }
+      ]
+    },
+    "Left jacket vent / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Night jacket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              466
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              466
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              466
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              466
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              5,
+              466
+            ]
+          ]
+        }
+      ]
+    },
+    "Left jacket vent / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Signal yellow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Tail fan 1": {
+      "authored": 0,
+      "candidate": 29,
+      "introduced": 29,
+      "changed_triangle_pairs": 29,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            60,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              223,
+              146
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            61,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              223,
+              146
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            62,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              223,
+              146
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            63,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              223,
+              146
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            64,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              223,
+              146
+            ]
+          ]
+        }
+      ]
+    },
+    "Left jacket vent / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left jacket vent / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              52
+            ],
+            [
+              34,
+              50
+            ],
+            [
+              34,
+              52
+            ],
+            [
+              34,
+              53
+            ],
+            [
+              35,
+              52
+            ],
+            [
+              36,
+              50
+            ],
+            [
+              37,
+              50
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              38,
+              51
+            ],
+            [
+              39,
+              50
+            ],
+            [
+              39,
+              51
+            ],
+            [
+              40,
+              48
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              52
+            ],
+            [
+              34,
+              50
+            ],
+            [
+              34,
+              52
+            ],
+            [
+              34,
+              53
+            ],
+            [
+              35,
+              52
+            ],
+            [
+              36,
+              50
+            ],
+            [
+              37,
+              50
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              38,
+              51
+            ],
+            [
+              39,
+              50
+            ],
+            [
+              39,
+              51
+            ],
+            [
+              40,
+              48
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              52
+            ],
+            [
+              34,
+              50
+            ],
+            [
+              34,
+              52
+            ],
+            [
+              34,
+              53
+            ],
+            [
+              35,
+              52
+            ],
+            [
+              36,
+              50
+            ],
+            [
+              37,
+              50
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              38,
+              51
+            ],
+            [
+              39,
+              50
+            ],
+            [
+              39,
+              51
+            ],
+            [
+              40,
+              48
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              52
+            ],
+            [
+              34,
+              50
+            ],
+            [
+              34,
+              52
+            ],
+            [
+              34,
+              53
+            ],
+            [
+              35,
+              52
+            ],
+            [
+              36,
+              50
+            ],
+            [
+              37,
+              50
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              38,
+              51
+            ],
+            [
+              39,
+              50
+            ],
+            [
+              39,
+              51
+            ],
+            [
+              40,
+              48
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              32,
+              52
+            ],
+            [
+              34,
+              50
+            ],
+            [
+              34,
+              52
+            ],
+            [
+              34,
+              53
+            ],
+            [
+              35,
+              52
+            ],
+            [
+              36,
+              50
+            ],
+            [
+              37,
+              50
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              38,
+              51
+            ],
+            [
+              39,
+              50
+            ],
+            [
+              39,
+              51
+            ],
+            [
+              40,
+              48
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 100,
+      "introduced": 100,
+      "changed_triangle_pairs": 100,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            62,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              38,
+              170
+            ],
+            [
+              38,
+              173
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            63,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              38,
+              170
+            ],
+            [
+              38,
+              173
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            64,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              38,
+              170
+            ],
+            [
+              38,
+              173
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            65,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              38,
+              170
+            ],
+            [
+              38,
+              173
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            66,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              38,
+              170
+            ],
+            [
+              38,
+              173
+            ],
+            [
+              40,
+              170
+            ],
+            [
+              40,
+              171
+            ],
+            [
+              41,
+              170
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left standing collar": {
+      "authored": 0,
+      "candidate": 175,
+      "introduced": 175,
+      "changed_triangle_pairs": 175,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              586,
+              19
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              542,
+              23
+            ],
+            [
+              586,
+              18
+            ],
+            [
+              586,
+              19
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              542,
+              23
+            ],
+            [
+              543,
+              23
+            ],
+            [
+              545,
+              20
+            ],
+            [
+              545,
+              21
+            ],
+            [
+              586,
+              18
+            ],
+            [
+              586,
+              19
+            ],
+            [
+              586,
+              20
+            ],
+            [
+              586,
+              42
+            ],
+            [
+              586,
+              43
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            9,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              542,
+              22
+            ],
+            [
+              543,
+              22
+            ],
+            [
+              543,
+              47
+            ],
+            [
+              545,
+              20
+            ],
+            [
+              545,
+              21
+            ],
+            [
+              545,
+              22
+            ],
+            [
+              586,
+              18
+            ],
+            [
+              586,
+              19
+            ],
+            [
+              586,
+              20
+            ],
+            [
+              586,
+              42
+            ],
+            [
+              586,
+              43
+            ],
+            [
+              587,
+              42
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            10,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              542,
+              21
+            ],
+            [
+              542,
+              22
+            ],
+            [
+              543,
+              22
+            ],
+            [
+              543,
+              47
+            ],
+            [
+              545,
+              20
+            ],
+            [
+              545,
+              21
+            ],
+            [
+              584,
+              47
+            ],
+            [
+              586,
+              20
+            ],
+            [
+              586,
+              43
+            ],
+            [
+              586,
+              44
+            ],
+            [
+              586,
+              45
+            ],
+            [
+              587,
+              42
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Nape feathers": {
+      "authored": 0,
+      "candidate": 148,
+      "introduced": 148,
+      "changed_triangle_pairs": 148,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            86,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              580,
+              447
+            ],
+            [
+              583,
+              440
+            ],
+            [
+              583,
+              445
+            ],
+            [
+              583,
+              446
+            ],
+            [
+              583,
+              447
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            87,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              580,
+              447
+            ],
+            [
+              583,
+              440
+            ],
+            [
+              583,
+              445
+            ],
+            [
+              583,
+              446
+            ],
+            [
+              583,
+              447
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            88,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              580,
+              440
+            ],
+            [
+              580,
+              441
+            ],
+            [
+              580,
+              442
+            ],
+            [
+              580,
+              445
+            ],
+            [
+              580,
+              446
+            ],
+            [
+              580,
+              447
+            ],
+            [
+              581,
+              441
+            ],
+            [
+              581,
+              442
+            ],
+            [
+              581,
+              443
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            89,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              580,
+              441
+            ],
+            [
+              580,
+              442
+            ],
+            [
+              581,
+              441
+            ],
+            [
+              581,
+              442
+            ],
+            [
+              581,
+              443
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            90,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              581,
+              441
+            ],
+            [
+              581,
+              442
+            ],
+            [
+              581,
+              443
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Night jacket": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              26
+            ],
+            [
+              80,
+              27
+            ],
+            [
+              80,
+              110
+            ],
+            [
+              80,
+              118
+            ],
+            [
+              81,
+              27
+            ],
+            [
+              81,
+              60
+            ],
+            [
+              81,
+              61
+            ],
+            [
+              81,
+              62
+            ],
+            [
+              81,
+              63
+            ],
+            [
+              82,
+              122
+            ],
+            [
+              83,
+              118
+            ],
+            [
+              83,
+              122
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              26
+            ],
+            [
+              80,
+              27
+            ],
+            [
+              80,
+              110
+            ],
+            [
+              80,
+              118
+            ],
+            [
+              81,
+              27
+            ],
+            [
+              81,
+              60
+            ],
+            [
+              81,
+              61
+            ],
+            [
+              81,
+              62
+            ],
+            [
+              81,
+              63
+            ],
+            [
+              82,
+              122
+            ],
+            [
+              83,
+              118
+            ],
+            [
+              83,
+              122
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              26
+            ],
+            [
+              80,
+              27
+            ],
+            [
+              80,
+              110
+            ],
+            [
+              80,
+              118
+            ],
+            [
+              81,
+              27
+            ],
+            [
+              81,
+              60
+            ],
+            [
+              81,
+              61
+            ],
+            [
+              81,
+              62
+            ],
+            [
+              81,
+              63
+            ],
+            [
+              82,
+              122
+            ],
+            [
+              83,
+              118
+            ],
+            [
+              83,
+              122
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              26
+            ],
+            [
+              80,
+              27
+            ],
+            [
+              80,
+              110
+            ],
+            [
+              80,
+              118
+            ],
+            [
+              81,
+              27
+            ],
+            [
+              81,
+              60
+            ],
+            [
+              81,
+              61
+            ],
+            [
+              81,
+              62
+            ],
+            [
+              81,
+              63
+            ],
+            [
+              82,
+              118
+            ],
+            [
+              82,
+              122
+            ],
+            [
+              83,
+              118
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              26
+            ],
+            [
+              80,
+              27
+            ],
+            [
+              80,
+              110
+            ],
+            [
+              80,
+              118
+            ],
+            [
+              81,
+              27
+            ],
+            [
+              81,
+              60
+            ],
+            [
+              81,
+              61
+            ],
+            [
+              81,
+              62
+            ],
+            [
+              81,
+              63
+            ],
+            [
+              82,
+              118
+            ],
+            [
+              82,
+              122
+            ],
+            [
+              83,
+              118
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Right coverts": {
+      "authored": 0,
+      "candidate": 109,
+      "introduced": 109,
+      "changed_triangle_pairs": 109,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            116,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              571,
+              292
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            117,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              571,
+              292
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            118,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              571,
+              292
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            119,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              571,
+              292
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            120,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              571,
+              292
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right raised shoulder": {
+      "authored": 0,
+      "candidate": 135,
+      "introduced": 135,
+      "changed_triangle_pairs": 135,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            69,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              571,
+              294
+            ],
+            [
+              571,
+              296
+            ],
+            [
+              571,
+              297
+            ],
+            [
+              571,
+              408
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            70,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              571,
+              294
+            ],
+            [
+              571,
+              296
+            ],
+            [
+              571,
+              297
+            ],
+            [
+              571,
+              408
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            71,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              571,
+              294
+            ],
+            [
+              571,
+              296
+            ],
+            [
+              571,
+              297
+            ],
+            [
+              571,
+              408
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            72,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              571,
+              294
+            ],
+            [
+              571,
+              296
+            ],
+            [
+              571,
+              297
+            ],
+            [
+              571,
+              408
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            73,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              570,
+              288
+            ],
+            [
+              570,
+              289
+            ],
+            [
+              570,
+              296
+            ],
+            [
+              570,
+              410
+            ],
+            [
+              571,
+              294
+            ],
+            [
+              571,
+              296
+            ],
+            [
+              571,
+              297
+            ],
+            [
+              571,
+              408
+            ],
+            [
+              571,
+              410
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Right standing collar": {
+      "authored": 0,
+      "candidate": 290,
+      "introduced": 290,
+      "changed_triangle_pairs": 290,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              538,
+              92
+            ],
+            [
+              538,
+              93
+            ],
+            [
+              539,
+              93
+            ],
+            [
+              540,
+              20
+            ],
+            [
+              540,
+              21
+            ],
+            [
+              540,
+              44
+            ],
+            [
+              540,
+              45
+            ],
+            [
+              541,
+              45
+            ],
+            [
+              541,
+              68
+            ],
+            [
+              541,
+              69
+            ],
+            [
+              541,
+              92
+            ],
+            [
+              580,
+              93
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              540,
+              20
+            ],
+            [
+              540,
+              21
+            ],
+            [
+              540,
+              44
+            ],
+            [
+              541,
+              44
+            ],
+            [
+              541,
+              45
+            ],
+            [
+              541,
+              68
+            ],
+            [
+              541,
+              69
+            ],
+            [
+              541,
+              92
+            ],
+            [
+              580,
+              93
+            ],
+            [
+              580,
+              116
+            ],
+            [
+              580,
+              117
+            ],
+            [
+              580,
+              140
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              540,
+              20
+            ],
+            [
+              540,
+              21
+            ],
+            [
+              540,
+              44
+            ],
+            [
+              541,
+              44
+            ],
+            [
+              541,
+              45
+            ],
+            [
+              541,
+              68
+            ],
+            [
+              541,
+              69
+            ],
+            [
+              541,
+              92
+            ],
+            [
+              580,
+              93
+            ],
+            [
+              580,
+              116
+            ],
+            [
+              580,
+              117
+            ],
+            [
+              580,
+              140
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              540,
+              20
+            ],
+            [
+              540,
+              21
+            ],
+            [
+              540,
+              23
+            ],
+            [
+              540,
+              44
+            ],
+            [
+              541,
+              44
+            ],
+            [
+              541,
+              45
+            ],
+            [
+              541,
+              68
+            ],
+            [
+              541,
+              69
+            ],
+            [
+              541,
+              92
+            ],
+            [
+              543,
+              22
+            ],
+            [
+              543,
+              23
+            ],
+            [
+              580,
+              116
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              540,
+              23
+            ],
+            [
+              540,
+              44
+            ],
+            [
+              540,
+              46
+            ],
+            [
+              540,
+              47
+            ],
+            [
+              541,
+              44
+            ],
+            [
+              541,
+              45
+            ],
+            [
+              541,
+              68
+            ],
+            [
+              541,
+              69
+            ],
+            [
+              541,
+              92
+            ],
+            [
+              543,
+              22
+            ],
+            [
+              543,
+              23
+            ],
+            [
+              580,
+              116
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Signal yellow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right riding skirt / Tail fan -1": {
+      "authored": 0,
+      "candidate": 809,
+      "introduced": 809,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              0
+            ],
+            [
+              80,
+              1
+            ],
+            [
+              80,
+              16
+            ],
+            [
+              81,
+              1
+            ],
+            [
+              81,
+              16
+            ],
+            [
+              81,
+              17
+            ],
+            [
+              82,
+              2
+            ],
+            [
+              82,
+              48
+            ],
+            [
+              82,
+              50
+            ],
+            [
+              82,
+              51
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              96
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              0
+            ],
+            [
+              80,
+              1
+            ],
+            [
+              80,
+              16
+            ],
+            [
+              81,
+              1
+            ],
+            [
+              81,
+              16
+            ],
+            [
+              81,
+              17
+            ],
+            [
+              82,
+              2
+            ],
+            [
+              82,
+              48
+            ],
+            [
+              82,
+              50
+            ],
+            [
+              82,
+              51
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              96
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              0
+            ],
+            [
+              80,
+              1
+            ],
+            [
+              80,
+              16
+            ],
+            [
+              81,
+              1
+            ],
+            [
+              81,
+              16
+            ],
+            [
+              81,
+              17
+            ],
+            [
+              82,
+              2
+            ],
+            [
+              82,
+              48
+            ],
+            [
+              82,
+              50
+            ],
+            [
+              82,
+              51
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              96
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              0
+            ],
+            [
+              80,
+              1
+            ],
+            [
+              80,
+              16
+            ],
+            [
+              81,
+              1
+            ],
+            [
+              81,
+              16
+            ],
+            [
+              81,
+              17
+            ],
+            [
+              82,
+              2
+            ],
+            [
+              82,
+              48
+            ],
+            [
+              82,
+              50
+            ],
+            [
+              82,
+              51
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              96
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              80,
+              0
+            ],
+            [
+              80,
+              1
+            ],
+            [
+              80,
+              16
+            ],
+            [
+              81,
+              1
+            ],
+            [
+              81,
+              16
+            ],
+            [
+              81,
+              17
+            ],
+            [
+              82,
+              2
+            ],
+            [
+              82,
+              48
+            ],
+            [
+              82,
+              50
+            ],
+            [
+              82,
+              51
+            ],
+            [
+              82,
+              66
+            ],
+            [
+              82,
+              96
+            ]
+          ]
+        }
+      ]
+    },
+    "Right riding skirt / Throat and head": {
+      "authored": 0,
+      "candidate": 147,
+      "introduced": 147,
+      "changed_triangle_pairs": 147,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              584,
+              18
+            ],
+            [
+              584,
+              19
+            ],
+            [
+              584,
+              21
+            ],
+            [
+              585,
+              21
+            ],
+            [
+              585,
+              64
+            ],
+            [
+              585,
+              65
+            ],
+            [
+              587,
+              19
+            ],
+            [
+              587,
+              62
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            92,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              582,
+              16
+            ],
+            [
+              582,
+              17
+            ],
+            [
+              582,
+              18
+            ],
+            [
+              582,
+              19
+            ],
+            [
+              582,
+              21
+            ],
+            [
+              582,
+              60
+            ],
+            [
+              583,
+              21
+            ],
+            [
+              583,
+              60
+            ],
+            [
+              583,
+              62
+            ],
+            [
+              583,
+              63
+            ],
+            [
+              583,
+              64
+            ],
+            [
+              583,
+              65
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            93,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              538,
+              21
+            ],
+            [
+              539,
+              21
+            ],
+            [
+              541,
+              18
+            ],
+            [
+              541,
+              21
+            ],
+            [
+              580,
+              21
+            ],
+            [
+              580,
+              62
+            ],
+            [
+              580,
+              64
+            ],
+            [
+              580,
+              65
+            ],
+            [
+              582,
+              18
+            ],
+            [
+              582,
+              19
+            ],
+            [
+              582,
+              60
+            ],
+            [
+              583,
+              60
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            94,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              538,
+              20
+            ],
+            [
+              538,
+              21
+            ],
+            [
+              539,
+              21
+            ],
+            [
+              540,
+              18
+            ],
+            [
+              540,
+              20
+            ],
+            [
+              540,
+              21
+            ],
+            [
+              541,
+              20
+            ],
+            [
+              543,
+              18
+            ],
+            [
+              543,
+              19
+            ],
+            [
+              580,
+              21
+            ],
+            [
+              580,
+              62
+            ],
+            [
+              580,
+              63
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            95,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              538,
+              20
+            ],
+            [
+              539,
+              20
+            ],
+            [
+              539,
+              21
+            ],
+            [
+              539,
+              64
+            ],
+            [
+              540,
+              20
+            ],
+            [
+              540,
+              621
+            ],
+            [
+              540,
+              629
+            ],
+            [
+              540,
+              630
+            ],
+            [
+              540,
+              633
+            ],
+            [
+              540,
+              634
+            ],
+            [
+              540,
+              635
+            ],
+            [
+              541,
+              20
+            ]
+          ]
+        }
+      ]
+    },
+    "Right jacket vent / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Joined chest and wing roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              11,
+              62
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              52,
+              56
+            ],
+            [
+              52,
+              57
+            ],
+            [
+              53,
+              56
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              54,
+              57
+            ],
+            [
+              55,
+              57
+            ],
+            [
+              56,
+              52
+            ],
+            [
+              56,
+              55
+            ],
+            [
+              322,
+              54
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              11,
+              62
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              52,
+              56
+            ],
+            [
+              52,
+              57
+            ],
+            [
+              53,
+              56
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              54,
+              57
+            ],
+            [
+              55,
+              57
+            ],
+            [
+              56,
+              52
+            ],
+            [
+              56,
+              55
+            ],
+            [
+              322,
+              54
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              11,
+              62
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              52,
+              56
+            ],
+            [
+              52,
+              57
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              54,
+              57
+            ],
+            [
+              55,
+              57
+            ],
+            [
+              56,
+              52
+            ],
+            [
+              56,
+              55
+            ],
+            [
+              322,
+              54
+            ],
+            [
+              324,
+              54
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              11,
+              62
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              52,
+              56
+            ],
+            [
+              52,
+              57
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              55,
+              54
+            ],
+            [
+              55,
+              57
+            ],
+            [
+              56,
+              52
+            ],
+            [
+              56,
+              55
+            ],
+            [
+              322,
+              54
+            ],
+            [
+              324,
+              54
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              11,
+              62
+            ],
+            [
+              27,
+              52
+            ],
+            [
+              52,
+              56
+            ],
+            [
+              52,
+              57
+            ],
+            [
+              54,
+              54
+            ],
+            [
+              54,
+              55
+            ],
+            [
+              55,
+              54
+            ],
+            [
+              55,
+              57
+            ],
+            [
+              56,
+              52
+            ],
+            [
+              56,
+              55
+            ],
+            [
+              322,
+              54
+            ],
+            [
+              324,
+              54
+            ]
+          ]
+        }
+      ]
+    },
+    "Right jacket vent / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Night jacket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "examples": [
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              336
+            ],
+            [
+              4,
+              338
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              336
+            ],
+            [
+              4,
+              338
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              336
+            ],
+            [
+              4,
+              338
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              336
+            ],
+            [
+              4,
+              338
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V206_rider_turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              4,
+              336
+            ],
+            [
+              4,
+              338
+            ]
+          ]
+        }
+      ]
+    },
+    "Right jacket vent / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Signal yellow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right jacket vent / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Brow and gaze": {
+      "authored": 809,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Night jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Signal yellow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left ruby drop / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Brow and gaze": {
+      "authored": 809,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Nape feathers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Night jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right raised shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right standing collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Signal yellow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right ruby drop / Throat and head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 8,
+  "all_named_sections": 43,
+  "section_pairs": 308,
+  "pair_pose_count": 249172,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}
