@@ -1352,7 +1352,8 @@ func rusta(by: Vector3) -> void:
 	logg("has %d Timber" % spel.menyer.antal(1))
 	await ga_till(by, "home again", 12.0)
 	var s: Vector3 = spel.varld.narmast(-1)
-	await ga_till(s, "the smithy", 5.5)
+	# The server lets a smith work within 8 m of the middle. The wall itself stands at 5.2.
+	await ga_till(s, "the smithy", 7.0)
 	for grad in 3:
 		for plats in 2:
 			var sak: int = spel.tabeller.recept[3 + plats * 3 + grad].sak

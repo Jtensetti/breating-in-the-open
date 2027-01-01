@@ -107,6 +107,19 @@ pub fn terrain(p: &[Vec3], n: Option<&[Vec3]>, f: &[[f32; 4]], ix: Option<&[i32]
     if !p.is_empty() { m.add_surface_from_arrays(PrimitiveType::TRIANGLES, &a); }
     m
 }
+/// The air of a hall. UV2 is how far a corner stands out from an axis that the shader turns to the eye.
+pub fn air(m: &crate::halls::air::Air) -> Gd<ArrayMesh> {
+    let two = |v: &[[f32; 2]]| v.iter().map(|q| Vector2::new(q[0], q[1])).collect::<PackedVector2Array>();
+    let mut a = tom();
+    a.set(ArrayType::VERTEX.ord() as usize, &pv(&m.p).to_variant());
+    a.set(ArrayType::NORMAL.ord() as usize, &pv(&m.n).to_variant());
+    a.set(ArrayType::COLOR.ord() as usize, &pf(&m.f).to_variant());
+    a.set(ArrayType::TEX_UV.ord() as usize, &two(&m.uv).to_variant());
+    a.set(ArrayType::TEX_UV2.ord() as usize, &two(&m.wide).to_variant());
+    let mut mesh = ArrayMesh::new_gd();
+    if !m.p.is_empty() { mesh.add_surface_from_arrays(PrimitiveType::TRIANGLES, &a); }
+    mesh
+}
 /// Direction (yaw), size and place as twelve numbers.
 pub fn plats(b: &mut Vec<f32>, p: Vec3, yaw: f32, s: f32) { let (si, c) = yaw.sin_cos(); b.extend([c * s, 0.0, si * s, p.x, 0.0, s, 0.0, p.y, -si * s, 0.0, c * s, p.z]); }
 

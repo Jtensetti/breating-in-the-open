@@ -10,6 +10,7 @@ mod woodland;
 pub(crate) mod ecology;
 mod hearth;
 pub(crate) mod ferry;
+pub mod leaders;
 mod luftgard;
 pub(crate) mod lodges;
 mod island_trades;
@@ -207,39 +208,11 @@ fn kvav(b: &mut B, skala: f32, sort: Sort) {
         }
     });
 }
-fn boss(b: &mut B, sort: Sort) {
-    let (kropp, sten, glo) = match sort { Sort::Slaggfadern => (0x2d2623, 0x5a4a42, 0xff6a1e), Sort::Gnistmodern => (0x2e2f52, 0x5d5a96, 0xd58bff), Sort::Isfadern => (0x5f86a8, 0xb9dcf2, 0x9ff0ff), _ => (0x7a2a1c, 0xb5502c, 0xffd04a) };
-    for (i, s) in [(1, -1.0f32), (2, 1.0)] { b.ben(i, vec3(0.95 * s, 2.2, 0.0), 1.15); b.f(kropp).ror(vec3(0.95 * s, 2.4, 0.0), vec3(1.0 * s, 0.3, 0.1), 0.62, 0.5, 7); b.f(sten).tapp(vec3(1.0 * s, 0.0, 0.3), (0.6, 0.85), (0.42, 0.5), 0.5).klot(vec3(1.0 * s, 1.2, 0.45), vec3(0.4, 0.45, 0.3), 1, 0.12); }
-    for (i, s) in [(3, -1.0f32), (4, 1.0)] { b.ben(i, vec3(1.9 * s, 4.5, 0.0), 3.0); b.f(kropp).ror(vec3(1.7 * s, 4.7, 0.0), vec3(2.35 * s, 3.0, 0.1), 0.6, 0.42, 7).ror(vec3(2.35 * s, 3.1, 0.1), vec3(2.4 * s, 1.5, 0.5), 0.5, 0.66, 7); b.f(sten).klot(vec3(2.4 * s, 1.25, 0.55), vec3(0.72, 0.62, 0.72), 1, 0.12).klot(vec3(1.95 * s, 4.95, 0.0), vec3(0.85, 0.6, 0.8), 1, 0.15); b.f(glo).mask(GLOD).hjul(vec3(2.35 * s, 2.6, 0.2), 0.62, 0.08, 0.1, 8); }
-    b.kropp(); b.f(kropp).klot(vec3(0.0, 3.5, 0.0), vec3(1.85, 1.95, 1.35), 2, 0.07); b.f(sten).tapp(vec3(0.0, 3.3, 0.6), (1.1, 0.75), (1.55, 0.85), 1.5);
-    b.f(glo).mask(GLOD).klot(vec3(0.0, 3.95, 1.4), vec3(0.45, 0.55, 0.25), 1, 0.05); for k in 0..4 { let a = k as f32 * 1.57 + 0.78; b.med(M4::flytt(vec3(a.cos() * 0.85, 3.95 + a.sin() * 0.75, 1.42)).mul(&M4::rz(a)), |b| { b.lada(Vec3::ZERO, 0.42, 0.04, 0.05); }); }
-    b.ben(5, vec3(0.0, 5.1, 0.4), UTAN); b.f(sten).klot(vec3(0.0, 5.45, 0.6), vec3(0.72, 0.68, 0.72), 1, 0.08); b.f(kropp).tapp(vec3(0.0, 4.95, 0.95), (0.42, 0.25), (0.5, 0.3), 0.35); ogon(b, 5.55, 1.22, 0.28, 0.12, glo);
-    match sort {
-        Sort::Slaggfadern => { b.f(sten); for s in [-1.0f32, 1.0] { b.ror(vec3(0.5 * s, 5.8, 0.4), vec3(1.5 * s, 6.3, 0.9), 0.28, 0.16, 6).ror(vec3(1.5 * s, 6.3, 0.9), vec3(1.6 * s, 7.0, 1.4), 0.17, 0.0, 6); } b.kropp(); for k in 0..3 { b.f(sten).kon(vec3(-0.7 + 0.7 * k as f32, 5.0, -0.9), 0.32, 0.24, 1.1 + 0.4 * (k % 2) as f32, 7); b.f(glo).mask(GLOD).kon(vec3(-0.7 + 0.7 * k as f32, 6.0 + 0.4 * (k % 2) as f32, -0.9), 0.2, 0.2, 0.13, 7); } }
-        Sort::Gnistmodern => { b.f(sten); for k in 0..7 { let a = (k as f32 - 3.0) * 0.38; b.ror(vec3(a.sin() * 0.6, 5.9, 0.3), vec3(a.sin() * 1.9, 6.0 + a.cos() * 1.7, 0.0), 0.13, 0.05, 5); } for k in 0..7 { let a = (k as f32 - 3.0) * 0.38; b.f(glo).mask(GLOD).klot(vec3(a.sin() * 1.9, 6.0 + a.cos() * 1.7, 0.0), Vec3::splat(0.17), 1, 0.0); } }
-        Sort::Isfadern => { b.f(0xe4f6ff); for k in 0..7 { let a = (k as f32 - 3.0) * 0.33; b.ror(vec3(a.sin() * 0.6, 5.9, 0.5), vec3(a.sin() * 1.3, 6.6 + a.cos() * (0.5 + 0.4 * (k % 2) as f32), 0.4), 0.2, 0.0, 4); } for k in 0..6 { b.ror(vec3(-0.4 + 0.16 * k as f32, 5.05, 1.1), vec3(-0.45 + 0.18 * k as f32, 4.2 - 0.3 * (k % 2) as f32, 1.35), 0.12, 0.0, 4); } b.kropp(); for k in 0..5 { b.f(0xcdeeff).ror(vec3(-1.2 + 0.6 * k as f32, 4.8, -0.8), vec3(-1.7 + 0.85 * k as f32, 6.2, -1.5), 0.3, 0.0, 5); } }
-        _ => { b.f(glo).mask(GLOD); for k in 0..9 { let a = (k as f32 - 4.0) * 0.32; b.ror(vec3(a.sin() * 0.6, 5.9, 0.35), vec3(a.sin() * 1.1, 6.5 + a.cos() * 0.6 + 0.3 * (k % 2) as f32, -0.2), 0.2, 0.0, 4); } b.kropp(); for k in 0..5 { b.ror(vec3(-1.0 + 0.5 * k as f32, 4.9, -0.9), vec3(-1.4 + 0.7 * k as f32, 5.9 + 0.4 * (k % 2) as f32, -1.4), 0.26, 0.0, 4); } }
-    }
-}
-/// The First Breath: the world's first breath, caught in stone. Mossy, sorrowful, enormous.
-fn urandan(b: &mut B) {
-    let (sten, mossa, ljus) = (0x5d6470, 0x5f7a58, 0x8e96a3);
-    for (i, s) in [(1, -1.0f32), (2, 1.0)] { b.ben(i, vec3(2.0 * s, 4.6, 0.0), 2.5); b.f(sten).ror(vec3(1.9 * s, 5.0, 0.0), vec3(2.2 * s, 0.8, 0.2), 1.35, 1.1, 8); b.f(ljus).tapp(vec3(2.2 * s, 0.0, 0.7), (1.35, 1.9), (0.95, 1.1), 1.1); b.f(mossa).klot(vec3(2.1 * s, 2.7, 0.9), vec3(0.9, 0.9, 0.6), 1, 0.15); }
-    for (i, s) in [(3, -1.0f32), (4, 1.0)] { b.ben(i, vec3(4.0 * s, 9.6, 0.0), 6.2); b.f(sten).ror(vec3(3.6 * s, 9.9, 0.0), vec3(4.9 * s, 6.2, 0.4), 1.25, 0.95, 8).ror(vec3(4.9 * s, 6.4, 0.4), vec3(5.1 * s, 3.0, 1.3), 1.05, 1.35, 8); b.f(ljus).klot(vec3(5.1 * s, 2.5, 1.5), vec3(1.5, 1.3, 1.5), 1, 0.1); b.f(mossa).klot(vec3(4.1 * s, 10.5, -0.1), vec3(1.7, 1.0, 1.6), 1, 0.14); }
-    b.kropp(); b.f(sten).klot(vec3(0.0, 7.6, 0.0), vec3(3.9, 4.0, 2.8), 2, 0.07); b.f(ljus).klot(vec3(0.0, 7.0, 1.3), vec3(2.5, 2.8, 1.9), 2, 0.05); b.f(mossa).klot(vec3(0.0, 9.9, -1.5), vec3(3.2, 1.8, 1.8), 1, 0.13);
-    // The band that chokes the breath
-    b.f(0x2b2535).med(M4::flytt(vec3(0.0, 10.6, 0.5)).mul(&M4::rx(1.3)), |b| { b.hjul(Vec3::ZERO, 2.3, 0.5, 0.35, 12); });
-    b.f(0x7fe8d8).mask(GLOD).klot(vec3(0.0, 7.6, 2.75), vec3(0.9, 1.3, 0.5), 1, 0.05); for k in 0..6 { let a = k as f32 * 1.047; b.med(M4::flytt(vec3(a.cos() * 1.6, 7.6 + a.sin() * 1.9, 2.75)).mul(&M4::rz(a)), |b| { b.lada(Vec3::ZERO, 0.55, 0.06, 0.08); }); }
-    b.ben(5, vec3(0.0, 11.0, 0.6), UTAN); b.f(ljus).klot(vec3(0.0, 12.1, 1.2), vec3(1.6, 1.5, 1.6), 2, 0.06); b.f(sten).tapp(vec3(0.0, 12.6, 2.1), (1.35, 0.5), (1.1, 0.4), 0.4).tapp(vec3(0.0, 11.0, 1.9), (0.95, 0.6), (1.1, 0.7), 0.6); ogon(b, 12.25, 2.6, 0.62, 0.24, 0x7fe8d8);
-    b.f(mossa).klot(vec3(0.0, 13.3, 0.8), vec3(1.4, 0.5, 1.3), 1, 0.2); b.f(0x6b4a35); for s in [-1.0f32, 1.0] { b.ror(vec3(0.9 * s, 13.0, 0.8), vec3(2.3 * s, 14.4, 0.3), 0.3, 0.17, 6).ror(vec3(2.3 * s, 14.4, 0.3), vec3(2.5 * s, 15.9, 0.7), 0.17, 0.0, 5).ror(vec3(2.0 * s, 14.1, 0.4), vec3(3.2 * s, 14.5, 1.1), 0.13, 0.0, 5); }
-}
-
 pub fn varelse(s: Sort) -> Nat {
     let mut b = B::ny();
     match s {
         Sort::Kvaving | Sort::Blasare | Sort::Skuggvakt | Sort::Stralare | Sort::Buse => kvav(&mut b, 1.0, s),
-        Sort::Slaggfadern | Sort::Gnistmodern | Sort::Isfadern | Sort::Glodfodd => boss(&mut b, s),
-        Sort::Urandan => urandan(&mut b),
+        Sort::Slaggfadern | Sort::Gnistmodern | Sort::Isfadern | Sort::Glodfodd | Sort::Urandan => leaders::raid(&mut b, s as u32 - Sort::Slaggfadern as u32),
         Sort::Ragbock | Sort::Jattebock => {
             let k = if s == Sort::Jattebock { 2.05 } else { 1.0 };
             let (pals, buk, horn) = if s == Sort::Jattebock { (0x6b5648, 0x9c8672, 0xe0d2b0) } else { (0xc9a45c, 0xf0dcae, 0x6b4a35) };

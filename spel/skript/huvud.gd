@@ -97,7 +97,7 @@ func _ready() -> void:
 		s.shader.code = "#define FAR\n" + near.shader.code
 		return s
 	varld.mark_far = far.call(ground); varld.figur_far = far.call(varld.figur_mat); varld.tree_far = far.call(varld.tree_mat)
-	varld.moln_mat = m.call("partikel_moln"); varld.ljus_mat = m.call("partikel_ljus"); varld.varning_mat = m.call("varning"); varld.is_mat = m.call("is")
+	varld.moln_mat = m.call("partikel_moln"); varld.ljus_mat = m.call("partikel_ljus"); varld.varning_mat = m.call("varning"); varld.is_mat = m.call("is"); varld.hall_air = m.call("hall_air")
 	varld.gras_mesh = _grasmesh()
 	add_child(varld)
 	himmel.shader = load("res://skuggor/himmel.gdshader")
@@ -674,12 +674,12 @@ const HALLS := [
 	["fff0d8", 0.80, "c4c4d4", 0.50, "f2c79a", "4f92d4", 0.003, 1.0],
 	["fff6e4", 0.80, "c4ccd8", 0.52, "c4e4ee", "4a97d6", 0.003, 1.0],
 	["d8cce0", 0.56, "b4a8b4", 0.80, "4a3c62", "1c1a38", 0.006, 0.0],
-	["e0dcb8", 0.62, "a8b8ac", 0.84, "8a9f96", "4a6060", 0.014, 0.75],
-	["ffd9b0", 0.78, "a898a8", 0.62, "d88a5c", "4a3448", 0.004, 0.7],
+	["e4e6c4", 0.72, "98b2bc", 0.84, "98b0b6", "5a7680", 0.019, 0.6],
+	["ffe2c0", 1.1, "a4a6bc", 0.95, "75687a", "2c2a3c", 0.0026, 0.7],
 	["fff6e0", 0.80, "c0d0d8", 0.52, "bce4ec", "3f93cc", 0.003, 1.0],
-	["f0f4ff", 0.56, "bcc8e0", 0.50, "c8d8ee", "6488c0", 0.005, 1.0],
-	["ffe8c4", 0.80, "a8a0c8", 0.55, "e8b0a0", "4c4684", 0.003, 0.85],
-	["a8d4e0", 0.60, "8c94bc", 0.86, "2c3c54", "181c38", 0.004, 0.3],
+	["f6f8ff", 0.85, "a4b8e4", 0.48, "a4bee6", "5c80bc", 0.0018, 1.0],
+	["ffdda4", 0.95, "a69ed0", 0.54, "f0bc9c", "4c4684", 0.003, 0.85],
+	["ffeccc", 1.1, "90a2cc", 1.0, "4c6690", "1c2650", 0.0034, 0.3],
 ]
 
 func _ljussatt(dt: float) -> void:
@@ -770,11 +770,14 @@ func _ljussatt(dt: float) -> void:
 		var hall: Array = HALLS[mall]
 		sf = Color(hall[0]); ens = hall[1]; amb = Color(hall[2]); ae = hall[3]
 		kant = Color(hall[4]); topp = Color(hall[5]); dis = hall[6]; dag = hall[7]; moln = 0.6
-		sd = Vector3(0.45, 0.85, -0.3).normalized()
+		# Under a roof the day comes almost straight down through the opening. The same as HIGH in rise.rs.
+		sd = (Vector3(0.2, 0.97, -0.13) if mall in [4, 6, 8] else Vector3(0.45, 0.85, -0.3)).normalized()
 	var k := 1.0 - exp(-dt * 1.6)
 	if skarm_ljus > 0.99: k = 1.0; skarm_ljus = 0.0
 	sol.light_color = sol.light_color.lerp(sf, k)
 	sol.light_energy = lerpf(sol.light_energy, ens, k)
+	# A roof forty metres up must still shade the floor right in front of the camera.
+	sol.directional_shadow_pancake_size = 60.0 if mall in [4, 6, 8] else 20.0
 	sol.look_at_from_position(Vector3.ZERO, -sd, Vector3.UP if absf(sd.y) < 0.98 else Vector3.RIGHT)
 	miljo.ambient_light_color = miljo.ambient_light_color.lerp(amb, k)
 	miljo.ambient_light_energy = lerpf(miljo.ambient_light_energy, ae, k)

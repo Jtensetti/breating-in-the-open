@@ -216,7 +216,7 @@ impl<'a> Modell<'a> {
 }
 
 const SJAL: f32 = 6.0;
-pub(super) const BRONS: f32 = 7.0;
+pub(crate) const BRONS: f32 = 7.0;
 pub(super) const VAV: f32 = 8.0;
 pub(super) const PALS: f32 = 9.0;
 struct Del {

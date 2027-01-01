@@ -1,6 +1,9 @@
 //! What the nine halls are made of, after K1 to K4 and M1 to M3 in docs/plates.
 //! Nothing here can be walked into. It hangs above four metres or stays within
 //! a hand's breadth or two of a wall that is already solid.
+pub mod air;
+mod rise;
+use air::Air;
 use crate::bygg::{B, GLOD, M4};
 use karna::{
     Vec3,
@@ -19,7 +22,7 @@ pub const STONE: [(u32, u32, u32); 9] = [
     (0x587794, 0x7a5238, 0x9c7e5e),
     (0x6f6478, 0x8a7c88, 0x8d8488),
     (0x3c3a34, 0x4d4b40, 0x646a54),
-    (0x6e5a56, 0x8a726a, 0x7c6c68),
+    (0x57535e, 0x79727a, 0x706c72),
     (0x7d6450, 0x98785a, 0x97907e),
     (0x8b9cb8, 0xc3cfdf, 0x9fafc4),
     (0x857a94, 0xa79bae, 0x968e8a),
@@ -30,10 +33,12 @@ pub const STONE: [(u32, u32, u32); 9] = [
 pub fn height(mall: usize, u: f32) -> f32 {
     match mall {
         1 | 2 | 5 => 7.4,
+        4 => 6.2,
         6 => 10.5,
         3 => 6.5 + u,
-        7 => 3.8 + u * u * 6.,
-        _ => 8.4 + u * 2.4,
+        7 => 3.8 + u * u * 2.2,
+        8 => 8.4,
+        _ => 7.4 + u * 1.2,
     }
 }
 
@@ -70,8 +75,18 @@ fn bowls(i: &Instans) -> impl Iterator<Item = Vec3> + '_ {
         [c + vec3(-x, 5.2, 0.), c + vec3(x, 5.2, 0.)]
     })
 }
-/// Lights that hang in the hall, for the nearest few real lamps.
-pub fn lamps(i: &Instans) -> impl Iterator<Item = Vec3> + '_ { bowls(i).map(|p| p - Vec3::Y * 0.4) }
+/// The lights of a hall itself, for the nearest few real lamps: place, colour and reach.
+pub fn lamps(i: &Instans) -> Vec<(Vec3, u32, f32)> {
+    let mut all: Vec<_> = bowls(i).map(|p| (p - Vec3::Y * 0.4, 0xffc070, 9.)).collect();
+    let pool = |c| rise::basins(i, c).into_iter().map(|p| p.0);
+    match i.mall {
+        0 => all.extend(faces(i).filter(|f| f.2 % 9 == 4).map(|(at, out, _)| (at + out * 1.2 + Vec3::Y * 1.4, 0xff8a3c, 9.))),
+        4 => all.extend(pool(b'l').map(|p| (p.with_y(2.6), 0xff7a2a, 16.))),
+        8 => all.extend(pool(b'~').map(|p| (p.with_y(2.2), 0x58dce8, 14.))),
+        _ => {}
+    }
+    all
+}
 
 /// A cord through points that sag and swell.
 fn cord(b: &mut B, points: &[Vec3], r0: f32, r1: f32, n: usize) {
@@ -106,8 +121,8 @@ fn vine(b: &mut B, id: i32, top: f32, long: f32, leaf: u32, bloom: u32) {
     }
 }
 
-pub fn dress(b: &mut B, i: &Instans) {
-    b.kropp();
+pub fn dress(b: &mut B, air: &mut Air, i: &Instans) {
+    rise::raise(b, air, i);
     for (at, out, id) in faces(i) {
         let turn = M4::flytt(at).mul(&M4::ry(out.x.atan2(out.z)));
         b.med(turn, |b| face(b, i.mall, id));
@@ -116,9 +131,6 @@ pub fn dress(b: &mut B, i: &Instans) {
         1 => for (c, half, _) in spans(i, 4) { b.vid(c, |b| truss(b, half + T)); },
         2 => for (c, half, n) in spans(i, 3) { b.vid(c, |b| perch(b, half, n)); },
         3 => for (c, half, n) in spans(i, 3) { b.vid(c, |b| boughs(b, half, n as i32)); },
-        5 => for (c, half, n) in spans(i, 4) { b.vid(c, |b| rib(b, half, n)); },
-        6 => for (c, half, _) in spans(i, 3) { b.vid(c, |b| vault(b, half)); },
-        8 => for (c, half, n) in spans(i, 4) { b.vid(c, |b| roots(b, half, n as i32)); },
         _ => {}
     }
     for p in bowls(i) { b.vid(p, |b| bowl(b, if i.mall == 1 { 2.4 } else { 1.7 })); }
@@ -213,6 +225,18 @@ fn face(b: &mut B, mall: usize, id: i32) {
                 for y in [2.6, 3.9, 5.2, 6.45] { b.lada(vec3(0., y, 0.), 0.72, 0.035, 0.115); }
             }
             for k in 0..3 { let u = hash(id, k + 9); b.f(0xe9f3fc).tapp(vec3((u - 0.5) * 2.4, -0.05, 0.), (0.4 + u * 0.3, 0.22), (0.12, 0.05), 0.16 + u * 0.25); }
+        }
+        4 => {
+            // Courses of basalt round a blind arch. Some still hold a fire.
+            for k in 0..5 { let u = hash(id, k); b.f([0x56535f, 0x4b4854, 0x625e68][(k + id) as usize % 3]).lada(vec3((u - 0.5) * 0.3, 0.45 + k as f32 * 1.18, 0.), 1.42, 0.5, 0.06); }
+            b.f(0x403c48).lada(vec3(-1.5, 3., 0.), 0.28, 3., 0.3).lada(vec3(0., 5.85, 0.), 1.5, 0.3, 0.3);
+            let fire = id % 4 == 0;
+            b.f(if fire { 0xff7a24 } else { 0x1f171b }).mask(if fire { GLOD } else { 0. });
+            let p: Vec<_> = (0..9).map(|k| { let t = k as f32 / 8. * std::f32::consts::PI; vec3(-t.cos() * 0.85, 2.9 + t.sin() * 0.95, 0.1) }).collect();
+            for q in p.windows(2) { b.fyr(q[0].with_y(0.3), q[1].with_y(0.3), q[1], q[0]); }
+            b.f(0x7c757c);
+            cord(b, &p, 0.14, 0.14, 4);
+            if fire { b.f(0x2f2528); for k in 0..4 { b.ror(vec3(k as f32 * 0.42 - 0.63, 0.3, 0.16), vec3(k as f32 * 0.42 - 0.63, 3.5, 0.16), 0.045, 0.045, 4); } }
         }
         7 => {
             for k in 0..3 { let u = hash(id, k); b.f([0x8a7b98, 0x685b7e, 0xa394ac][k as usize]).lada(vec3((u - 0.5) * 1.3, 0.7 + k as f32 * 1.2, 0.), 0.4 + u * 0.4, 0.2 + u * 0.18, 0.08); }
@@ -310,65 +334,27 @@ fn boughs(b: &mut B, half: f32, n: i32) {
         for k in 1..6 { b.f(0x35402f).klot(p[k] + Vec3::Y * 0.7, vec3(1.7, 0.6, 1.5), 1, 0.35); }
     }
 }
-/// A ship's rib over the harbour, with the chains that hold up the sky.
-fn rib(b: &mut B, half: f32, n: usize) {
-    let p: Vec<_> = (0..11).map(|k| { let a = k as f32 * std::f32::consts::PI / 10.; vec3(-a.cos() * (half + 0.2), 4.6 + a.sin() * 6., 0.) }).collect();
-    b.f(if n % 2 == 0 { 0x6a4c36 } else { 0x5b4232 });
-    cord(b, &p, 0.3, 0.3, 6);
-    b.lada(vec3(0., 10.55, 0.), 0.22, 0.2, T * 2.);
-    for s in [-1., 1.] {
-        for k in 0..19 {
-            // Links, turned every other one.
-            let t = k as f32 / 19.;
-            let q = vec3(s * half * (0.15 + 0.6 * t), 10. - 4.6 * t - (t * std::f32::consts::PI).sin() * 0.7, 0.);
-            b.f(0x4c4a50).med(M4::flytt(q).mul(&M4::rz(s * 1.05)), |b| { b.lada(Vec3::ZERO, if k % 2 == 0 { 0.2 } else { 0.07 }, 0.36, if k % 2 == 0 { 0.07 } else { 0.2 }); });
-        }
-    }
-}
-fn vault(b: &mut B, half: f32) {
-    for s in [-1., 1.] {
-        let p: Vec<_> = (0..6).map(|k| { let t = k as f32 / 5.; vec3(s * half * (1. - t), 8.6 + 5.2 * (1. - (1. - t) * (1. - t)).sqrt(), 0.) }).collect();
-        b.f(0xdbe8f6);
-        cord(b, &p, 0.24, 0.17, 6);
-        for (k, q) in p.iter().enumerate().skip(1) { b.f(0xb9dcf7).ror(*q, *q - Vec3::Y * (0.5 + 0.7 * hash(k as i32, (half * 3.) as i32)), 0.1, 0.004, 5); }
-    }
-    b.f(0xc3d6ea).lada(vec3(0., 13.85, 0.), 0.16, 0.16, T * 1.5);
-}
-/// Roots of the pillars above, grown through the roof of the deep.
-fn roots(b: &mut B, half: f32, n: i32) {
-    for s in [-1f32, 1.] {
-        let p: Vec<_> = (0..8).map(|k| { let t = k as f32 / 7.; vec3(s * half * (1.05 - t), 7. + (t * 1.7).sin() * 6.5, (t * 6. + n as f32).sin() * 1.1) }).collect();
-        b.f(0x453f60);
-        cord(b, &p, 0.62, 0.3, 8);
-        b.f(0x5fe0d0).mask(GLOD);
-        let vein: Vec<_> = p.iter().map(|q| *q - vec3(0., 0.46, 0.)).collect();
-        cord(b, &vein[1..7], 0.05, 0.03, 5);
-        for k in 2..7 {
-            let l = 0.9 + 1.8 * hash(k, n);
-            b.f(0x3b3654).ror(p[k as usize], p[k as usize] - vec3(0.2 * s, l, 0.), 0.13, 0.015, 5);
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     /// Whatever dresses a hall leaves the room that people fight in free.
     #[test]
     fn dressing_never_stands_in_the_way() {
+        // Every hall is looked at before the verdict, so one run names them all.
+        let mut wrong = vec![];
         for mall in 0..9 {
             let i = Instans::ny(mall);
             let mut b = B::ny();
-            dress(&mut b, &i);
-            assert!(b.nat.p.len() < 400_000, "{mall}: {} corners", b.nat.p.len());
-            for p in &b.nat.p {
-                assert!(p.is_finite());
-                if p.y < FLOOR + 0.35 || p.y > FLOOR + 3.2 { continue; }
-                let wall = |x: f32, z: f32| { let (k, j) = i.vid(x, z); i.ruta(k, j) == b'#' };
-                let near = [-0.52, 0., 0.52].iter().any(|x| [-0.52, 0., 0.52].iter().any(|z| wall(p.x + x, p.z + z)));
-                assert!(near, "hall {mall}: {p} stands in the room");
-            }
-            println!("hall {mall}: {} triangles", b.nat.p.len() / 3);
+            dress(&mut b, &mut Air::default(), &i);
+            let n = b.nat.p.len();
+            if n >= 400_000 { wrong.push(format!("hall {mall}: {n} corners")); }
+            let wall = |x: f32, z: f32| { let (k, j) = i.vid(x, z); i.ruta(k, j) == b'#' };
+            let in_the_way = |p: &&Vec3| !p.is_finite() || (p.y >= FLOOR + 0.35 && p.y <= FLOOR + 3.2
+                && ![-0.52, 0., 0.52].iter().any(|x| [-0.52, 0., 0.52].iter().any(|z| wall(p.x + x, p.z + z))));
+            let bad: Vec<_> = b.nat.p.iter().filter(in_the_way).collect();
+            if let Some(p) = bad.first() { wrong.push(format!("hall {mall}: {} corners stand in the room, first at {p}", bad.len())); }
+            println!("hall {mall}: {} triangles", n / 3);
         }
+        assert!(wrong.is_empty(), "{}", wrong.join("\n"));
     }
 }

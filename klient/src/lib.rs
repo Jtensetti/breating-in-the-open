@@ -87,7 +87,15 @@ struct Tillagg;
 unsafe impl ExtensionLibrary for Tillagg {}
 
 /// A dungeon leader or the old one in a pack. Nothing else of their size bears a name.
-fn hall_leader(s: &Ser) -> bool { s.lag == Lag::Kvav && !s.sort.boss() && !s.namn.is_empty() }
+/// Campfires, thunder plants and the lamps and hearths a hall was built with.
+fn hall_lights(i: &karna::instans::Instans, p: Vec3, fires: &mut Vec<(Vec3, f32)>, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
+    for (el, q) in i.kallor() { if el == El::Eld { fires.push((q, 0.4)); } else { lights.push((q.distance(p), q + Vec3::Y * 1.6, 0xb08aff, 7.0)); } }
+    lights.extend(halls::lamps(i).into_iter().map(|(q, c, r)| (q.distance(p) + 2., q, c, r)));
+}
+/// A creature with a name of its own: a hall's leader or one of the wilds.
+fn named_foe(s: &Ser) -> bool { s.lag == Lag::Kvav && !s.sort.boss() && !s.namn.is_empty() }
+/// Which of the four dungeon leaders this is, if any.
+fn hall_leader(s: &Ser) -> Option<u32> { karna::instans::LEADERS.iter().position(|l| l.sort == s.sort && l.name == s.namn).map(|k| k as u32) }
 
 pub const FOLKFARG: [u32; 5] = [0xd9502e, 0x2f93b8, 0x8fb4f0, 0x9a62d0, 0xc9a24a];
 struct Visad { pos: Vec3, yaw: f32, fas: f32, gang: f32, traffad: f32, stor: bool, arbete: f32, bruk: bool, redskap: u8, slag: f32, sista_attack: Option<usize>, dold: bool, wardrobe: Option<(u32, f32)> }
@@ -115,7 +123,7 @@ pub struct Varldsvy {
     #[export] mark_mat: Option<Gd<Material>>, #[export] vatten_mat: Option<Gd<Material>>, #[export] gras_mat: Option<Gd<Material>>, #[export] court_glass: Option<Gd<Material>>, #[export] figur_mat: Option<Gd<Material>>, #[export] tree_mat: Option<Gd<Material>>,
     /// The same three for tiles past the reach of the shadows, drawn in one pass.
     #[export] mark_far: Option<Gd<Material>>, #[export] figur_far: Option<Gd<Material>>, #[export] tree_far: Option<Gd<Material>>,
-    #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
+    #[export] moln_mat: Option<Gd<Material>>, #[export] ljus_mat: Option<Gd<Material>>, #[export] varning_mat: Option<Gd<Material>>, #[export] hall_air: Option<Gd<Material>>, #[export] is_mat: Option<Gd<Material>>, #[export] gras_mesh: Option<Gd<ArrayMesh>>,
     /// 0 low, 1 medium, 2 high
     #[export] kvalitet: i32,
     #[export] reduced_motion: bool,
@@ -154,7 +162,7 @@ fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Valu
 #[godot_api]
 impl INode3D for Varldsvy {
     fn init(base: Base<Node3D>) -> Self {
-        Varldsvy { base, feet: Default::default(), s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), behind: [-1.; 2], mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, tree_mat: None, mark_far: None, figur_far: None, tree_far: None, moln_mat: None, ljus_mat: None, varning_mat: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
+        Varldsvy { base, feet: Default::default(), s: None, skyline: Default::default(), varld: Rc::new(Varld::ny()), fabrik: None, brickor: HashMap::new(), bestallda: HashMap::new(), forest: Default::default(), removed: Default::default(), behind: [-1.; 2], mark_mat: None, vatten_mat: None, spring_mat: None, gras_mat: None, court_glass: None, figur_mat: None, tree_mat: None, mark_far: None, figur_far: None, tree_far: None, moln_mat: None, ljus_mat: None, varning_mat: None, hall_air: None, is_mat: None, gras_mesh: None, kvalitet: 1, reduced_motion: false, herds: Default::default(), streets_folk: Default::default(), neighbours: Default::default(), review: None, sjal: 0, calling: -1, craft: -1, pibble_steg: None, rackvidd: 1700.0,
             grupper: HashMap::new(), obj_mesh: HashMap::new(), visade: HashMap::new(), moln: Moln::default(), partiklar: None, lampor: vec![], room: (0, u8::MAX, None), varning: None, faltyta: None, isyta: None, falt_sum: 0, rainfall: 0., cover: Default::default(), rumsrot: None, rumsmall: -1, vaggar: vec![], statiska: vec![],
             ack: 0.0, forra: START, nu: START, mjukfel: Vec3::ZERO, jag: Default::default(), sista_yaw: 0.0, hander: VarArray::new(), mer_json: GString::new(), varld_json: GString::new(), mer_ny: false, varld_ny: false, varld_forra: None, hjarna: None, tid: 0.0, dark: false, steg_ljud: 0.0, antal_figurer: 0, sista_ind: Default::default(), tapped: 0, forra_lage: Lage::Mark }
     }
@@ -223,7 +231,13 @@ impl Varldsvy {
             let mut lights = vec![];
             streets::spill(p, &mut lights);
             self.hearthlight(p, dt, &mut lights);
-            self.near_lights(&mut lights, false);
+            if self.rumsmall >= 0 {
+                let mut fires = vec![];
+                lights.clear();
+                hall_lights(&karna::instans::Instans::ny(self.rumsmall as usize), p, &mut fires, &mut lights);
+                self.flames(&fires, p, dt, &mut lights);
+            }
+            self.near_lights(&mut lights, self.rumsmall >= 0);
             self.wildlife(self.tid as f64, p, None, dt);
             if let Some((key, at, yaw)) = self.review {
                 let f = farg(FOLKFARG[0]);
@@ -539,7 +553,7 @@ impl Varldsvy {
     #[func] fn skyltar(&self, kam: Vector3, max: i32) -> VarArray {
         let Some(s) = &self.s else { return VarArray::new() }; let k = g3(kam); let mut v: Vec<(f32, u64)> = s.andra.iter().filter(|(_, g)| g.r.hp > 0.0 && (!g.ser.namn.is_empty() || g.ser.fientlig || g.r.hp < 1.0) && !g.ser.sort.knut() && !matches!(g.ser.sort, Sort::Dorr | Sort::Kista | Sort::Fro)).map(|(i, g)| (g.r.pos.distance(k) - if g.ser.sort.boss() { 100.0 } else { 0.0 }, *i)).filter(|x| x.0 < 42.0).collect();
         v.sort_by(|a, b| a.0.total_cmp(&b.0)); v.truncate(max as usize);
-        v.into_iter().filter_map(|(_, i)| { let g = &s.andra[&i]; let p = self.visade.get(&i)?.pos; Some(vdict! { "id" => i as i64, "namn" => g.ser.namn.as_str(), "klan" => g.ser.klan.as_str(), "sort" => g.ser.sort as i32, "hp" => g.r.hp, "fiende" => g.ser.fientlig, "markt" => g.ser.markt, "grupp" => g.ser.grupp != 0 && g.ser.grupp == s.mer.gruppid, "folk" => match g.ser.lag { Lag::Folk(f) => f as i32, _ => -1 }, "boss" => g.ser.sort.boss() || hall_leader(&g.ser), "sparr" => g.r.sparr().map_or(-1, |s| s as i32), "pa_kna" => g.r.flaggor & flagga::STEL != 0, "pos" => v3(p + Vec3::Y * (g.ser.sort.def().h + if g.ser.rider.is_some() { 1.6 } else { 0.35 })) }.to_variant()) }).collect()
+        v.into_iter().filter_map(|(_, i)| { let g = &s.andra[&i]; let p = self.visade.get(&i)?.pos; Some(vdict! { "id" => i as i64, "namn" => g.ser.namn.as_str(), "klan" => g.ser.klan.as_str(), "sort" => g.ser.sort as i32, "hp" => g.r.hp, "fiende" => g.ser.fientlig, "markt" => g.ser.markt, "grupp" => g.ser.grupp != 0 && g.ser.grupp == s.mer.gruppid, "folk" => match g.ser.lag { Lag::Folk(f) => f as i32, _ => -1 }, "boss" => g.ser.sort.boss() || named_foe(&g.ser), "sparr" => g.r.sparr().map_or(-1, |s| s as i32), "pa_kna" => g.r.flaggor & flagga::STEL != 0, "pos" => v3(p + Vec3::Y * (g.ser.sort.def().h + if g.ser.rider.is_some() { 1.6 } else { 0.35 })) }.to_variant()) }).collect()
     }
     #[func] fn narliggande(&self) -> VarArray { let Some(s) = &self.s else { return VarArray::new() }; let p = self.jag.kropp.pos; let mut v: Vec<_> = s.andra.values().filter(|g| g.ser.sort == Sort::Spelare).map(|g| (g.r.pos.distance(p), g.ser.namn.as_str())).collect(); v.sort_by(|a, b| a.0.total_cmp(&b.0)); v.truncate(12); v.into_iter().map(|x| x.1.to_variant()).collect() }
     #[func] fn survey_relief(&self, n: i32) -> Option<Gd<Image>> { kartblad(n, terrang::world_relief) }
@@ -625,7 +639,7 @@ impl Varldsvy {
     #[func] fn wild_names() -> PackedStringArray {
         fauna::Wild::ALL.iter().map(|w| GString::from(format!("{w:?}").as_str())).collect()
     }
-    /// A still comparison with K1 and L4. Never use it in a game session.
+    /// A still hall with its leader in place. Never use it in a game session.
     #[func] fn gallerirum(&mut self, mall: i32) {
         if self.s.is_some() { return; }
         self.rensa_rum();
@@ -633,6 +647,11 @@ impl Varldsvy {
             let i = karna::instans::Instans::ny(mall as usize);
             self.rumsgolv(&i, 0.);
             if matches!(mall, 0 | 4) { self.visa_grepp(&i); }
+            for f in i.fynd().iter().filter(|f| mall != 4 && (f.leader || f.sort.boss())) {
+                let (key, size) = if f.leader { (340 + mall as u32, 1.35) } else { (300 + f.sort as u32, 1.) };
+                let c = farg(FOLKFARG[4]);
+                self.grupp(key).lagg(f.pos, std::f32::consts::PI, size, [c[0], c[1], c[2], 0.5], [0.; 4]);
+            }
         }
         for g in self.grupper.values_mut() { g.skicka(); }
     }
@@ -1049,7 +1068,7 @@ impl Varldsvy {
                 let y = i.golv(m.x, m.z);
                 if c != b'#' {
                     let mk = i.mark(m.x, m.z);
-                    for a in 0..2 { for d in 0..2 { let q = |u: f32, v: f32| { let (px, pz) = (x + (a as f32 + u) * T / 2.0, z + (d as f32 + v) * T / 2.0); vec3(px, y, pz) }; for (u, v) in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0), (0.0, 1.0), (1.0, 0.0)] { let p = q(u, v); gp.push(p); gn.push(Vec3::Y); let mut f = if mk == Mark::Sten { let h = hash((k * 2 + a) * 13, (j * 2 + d) * 7) * 0.13 + 0.92; let f = farg(golv); [f[0] * h, f[1] * h, f[2] * h, 0.0] } else { terrang::markfarg(mk, p.x, p.z) }; if mk == Mark::Sno { f = [f[0] * 0.62, f[1] * 0.68, f[2] * 0.76, f[3]]; } if mk == Mark::Vatten { f = [0.35, 0.42, 0.42, 0.0]; } gf.push(f); } } }
+                    for a in 0..2 { for d in 0..2 { let q = |u: f32, v: f32| { let (px, pz) = (x + (a as f32 + u) * T / 2.0, z + (d as f32 + v) * T / 2.0); vec3(px, y, pz) }; for (u, v) in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0), (0.0, 1.0), (1.0, 0.0)] { let p = q(u, v); gp.push(p); gn.push(Vec3::Y); let mut f = if mk == Mark::Sten { let h = hash((k * 2 + a) * 13, (j * 2 + d) * 7) * 0.13 + 0.92; let f = farg(golv); [f[0] * h * 0.6, f[1] * h * 0.6, f[2] * h * 0.62, 0.0] } else { terrang::markfarg(mk, p.x, p.z) }; if mk == Mark::Sno { f = [f[0] * 0.62, f[1] * 0.68, f[2] * 0.76, f[3]]; } if mk == Mark::Vatten { f = [0.35, 0.42, 0.42, 0.0]; } gf.push(f); } } }
                     for (dx, dz) in [(1, 0), (-1, 0), (0, 1), (0, -1)] { let (g, r) = (i.golv(m.x + dx as f32 * T, m.z + dz as f32 * T), i.ruta(k + dx, j + dz)); if g > y + 0.05 && r != b'#' { let n = vec3(-dx as f32, 0.0, -dz as f32); let t = vec3(dz as f32, 0.0, -dx as f32); let e = m + vec3(dx as f32, 0.0, dz as f32) * T / 2.0; let q = [e - t * T / 2.0 + Vec3::Y * y, e + t * T / 2.0 + Vec3::Y * y, e + t * T / 2.0 + Vec3::Y * g, e - t * T / 2.0 + Vec3::Y * g]; for ix in [0, 1, 2, 0, 2, 3, 2, 1, 0, 3, 2, 0] { gp.push(q[ix]); gn.push(n); let f = farg(vagg); gf.push([f[0] * 0.8, f[1] * 0.8, f[2] * 0.8, 0.0]); } } }
                     if c == b'~' { for (u, v) in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0), (0.0, 1.0), (1.0, 0.0)] { vp.push(vec3(x + u * T, 0.15, z + v * T)); vf.push([0.45, 0.0, 0.0, 1.0]); } }
                 }
@@ -1065,7 +1084,9 @@ impl Varldsvy {
                     let mut g = Grupp::ny(&mut rot, &rita::nat(&v.nat), self.figur_mat.as_ref().unwrap(), true); g.lagg(Vec3::ZERO, 0.0, 1.0, [1.0, 1.0, 1.0, 0.3], [0.0, 0.0, 200.0, 0.0]); g.skicka(); let mut n = g.nod.clone().upcast::<Node3D>(); n.set_position(v3(m)); self.vaggar.push((n, k, j, 0.0)); }
             } }
             smedja::inred(&mut b, i);
-            halls::dress(&mut b, i);
+            let mut air = halls::air::Air::default();
+            halls::dress(&mut b, &mut air, i);
+            let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::air(&air)); m.set_material_override(self.hall_air.as_ref().unwrap()); rot.add_child(&m);
             for (el, p) in i.kallor() { let o = if el == El::Eld { Objekt::Lager } else { Objekt::Askvaxt }; let n = modeller::objekt(o, 1); for q in 0..n.p.len() { b.nat.p.push(n.p[q] * 0.85 + p); b.nat.n.push(n.n[q]); b.nat.f.push(n.f[q]); b.nat.uv.push(n.uv[q]); b.nat.led.push(n.led[q]); } }
             let mut g = Grupp::ny(&mut rot, &rita::nat(&b.nat), self.figur_mat.as_ref().unwrap(), true); g.lagg(Vec3::ZERO, 0.0, 1.0, [1.0, 1.0, 1.0, 0.3], [0.0, 0.0, 200.0, 0.0]); g.skicka();
             let mut m = MeshInstance3D::new_alloc(); m.set_mesh(&rita::yta(&gp, Some(&gn), &gf, None)); m.set_material_override(self.mark_mat.as_ref().unwrap()); rot.add_child(&m);
@@ -1081,7 +1102,7 @@ impl Varldsvy {
             let n = fauna::nat(nyckel).or_else(|| kit::nat(nyckel)).or_else(|| verktyg::nat(nyckel)).or_else(|| smedja::nat(nyckel)).unwrap_or_else(|| {
                 let niva = nyckel / 1000;
                 let nyckel = nyckel % 1000;
-                match nyckel { 0..=99 => modeller::manniska(nyckel as usize / 3, nyckel as usize % 3), 100..=199 => modeller::vapen((nyckel - 100) as usize / 3, (nyckel - 100) as usize % 3), 200 => modeller::vinge(niva), 201 => modeller::surfskold(), 202 => modeller::berg(), 203 => modeller::rocka(), 204 => modeller::ferry::raft(), 205 => modeller::ferry::stage(), 206 => modeller::ferry::rotor(), _ => modeller::varelse(Sort::fran((nyckel - 300) as u8)) }
+                match nyckel { 0..=99 => modeller::manniska(nyckel as usize / 3, nyckel as usize % 3), 100..=199 => modeller::vapen((nyckel - 100) as usize / 3, (nyckel - 100) as usize % 3), 200 => modeller::vinge(niva), 201 => modeller::surfskold(), 202 => modeller::berg(), 203 => modeller::rocka(), 204 => modeller::ferry::raft(), 205 => modeller::ferry::stage(), 206 => modeller::ferry::rotor(), 340..=343 => modeller::leaders::hall(nyckel - 340), _ => modeller::varelse(Sort::fran((nyckel - 300) as u8)) }
             });
             let mut rot = self.rot(); let casts = !matches!(nyckel, 956..=957 | 960..=963 | 966..=972);
             let g = Grupp::ny(&mut rot, &rita::nat(&n), self.figur_mat.as_ref().unwrap(), casts); self.grupper.insert(nyckel, g);
@@ -1316,7 +1337,7 @@ impl Varldsvy {
                     let lod = if self.fjarr(p) == 2000 { 2000 } else { 0 };
                     self.grupp(lod + key).lagg(p, yaw, langd, [f[0], f[1], f[2], slump], [fas, gang, egen, fl]);
                 }
-                _ => { let f = if let Lag::Folk(f) = g.ser.lag { farg(FOLKFARG[f as usize % 5]) } else { farg(FOLKFARG[4]) }; let v = 0.92 + (id % 17) as f32 * 0.01; let c = if vild { [v, v, v, 0.5] } else { [f[0], f[1], f[2], 0.5] }; let yaw = if matches!(so, Sort::Byggmur | Sort::Byggport | Sort::Byggtorn | Sort::Byggsmedja | Sort::Hjartsten) { -g.r.yaw } else { yaw }; let slope = self.slope(p, lage); let size = if hall_leader(&g.ser) { 1.35 } else { 1. }; let beast = self.grupp(300 + so as u32); beast.lagg(p, yaw, size, c, [fas, gang, egen, fl]); beast.on_slope(slope); }
+                _ => { let f = if let Lag::Folk(f) = g.ser.lag { farg(FOLKFARG[f as usize % 5]) } else { farg(FOLKFARG[4]) }; let v = 0.92 + (id % 17) as f32 * 0.01; let c = if vild { [v, v, v, 0.5] } else { [f[0], f[1], f[2], 0.5] }; let yaw = if matches!(so, Sort::Byggmur | Sort::Byggport | Sort::Byggtorn | Sort::Byggsmedja | Sort::Hjartsten) { -g.r.yaw } else { yaw }; let slope = self.slope(p, lage); let size = if named_foe(&g.ser) { 1.35 } else { 1. }; let beast = self.grupp(hall_leader(&g.ser).map_or(300 + so as u32, |k| 340 + k)); beast.lagg(p, yaw, size, c, [fas, gang, egen, fl]); beast.on_slope(slope); }
             }
             // What burns, freezes and chokes shows in the air around it
             if p.distance(mitt) < 60.0 { let h = so.def().h; if g.r.flaggor & flagga::BRAND != 0 { self.moln.eld(p + Vec3::Y * h * 0.4, so.def().r * 0.8); } if g.r.flaggor & flagga::BLOT != 0 && self.moln.s.f() < dt * 6.0 { self.moln.small(p + Vec3::Y * h * 0.5, 0x6fcaf0, 1, 1.0, 4.0, 0.07); } if matches!(so.def().lag, Lag::Kvav) && !so.boss() && self.moln.s.f() < dt * 3.0 { self.moln.kvav(p); } if so == Sort::Fro && self.moln.s.f() < dt * 8.0 { self.moln.stoft(p + Vec3::Y, 0xc8fff0, 0.7); } }
@@ -1495,6 +1516,9 @@ impl Varldsvy {
             }
         }
     }
+    fn flames(&mut self, fires: &[(Vec3, f32)], p: Vec3, dt: f32, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
+        for (q, r) in fires { let d = q.distance(p); if d < 60.0 && self.moln.s.f() < dt * if d < 25.0 { 26.0 } else { 10.0 } { self.moln.eld(*q + Vec3::Y * 0.15, *r); } lights.push((d, *q + Vec3::Y * 1.0, 0xff9a4a, 15.0)); }
+    }
     /// Fires, steam clouds, lamps, updrafts and whatever floats in the air.
     fn omgivning(&mut self, s: &Session, p: Vec3, kam: Vec3, dt: f32) {
         let mut ljus: Vec<(f32, Vec3, u32, f32)> = vec![];
@@ -1502,8 +1526,7 @@ impl Varldsvy {
         let mut eldar: Vec<(Vec3, f32)> = vec![]; let mut vind = vec![];
         let a = karna::varld::andning(s.tid());
         match &s.rum {
-            Rum::Instans(i) => { for (el, q) in i.kallor() { if el == El::Eld { eldar.push((q, 0.4)); } else { ljus.push((q.distance(p), q + Vec3::Y * 1.6, 0xb08aff, 7.0)); } }
-                for q in halls::lamps(i) { ljus.push((q.distance(p) + 2., q, 0xffc070, 9.0)); } }
+            Rum::Instans(i) => hall_lights(i, p, &mut eldar, &mut ljus),
             Rum::Varld => self.varld.objekt_nara(p, 70.0, |x| { let d = x.pos.distance(p); match x.sort {
                 Objekt::Lager => {
                     eldar.push((x.pos, 0.4 * x.s));
@@ -1526,7 +1549,7 @@ impl Varldsvy {
                 }
             }
         }
-        for (q, r) in &eldar { let d = q.distance(p); if d < 60.0 && self.moln.s.f() < dt * if d < 25.0 { 26.0 } else { 10.0 } { self.moln.eld(*q + Vec3::Y * 0.15, *r); } ljus.push((d, *q + Vec3::Y * 1.0, 0xff9a4a, 15.0)); }
+        self.flames(&eldar, p, dt, &mut ljus);
         for (q, r, k) in vind { if q.distance(p) < 55.0 && self.moln.s.f() < dt * 22.0 { self.moln.uppvind(q, r, k); } }
         let sky = !i_rum && karna::kropp::ground::sky_field(p);
         let rutor: Vec<((i32, i32), Falt)> = s.falt.iter().map(|x| (*x.0, *x.1)).collect(); let tat = (240.0 / rutor.len().max(1) as f32).min(1.0);
