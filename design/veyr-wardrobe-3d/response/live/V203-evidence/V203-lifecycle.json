@@ -1,0 +1,54 @@
+{
+  "animator_owned_checked": [
+    "feel.L",
+    "feel.R",
+    "plait",
+    "fore_root.L",
+    "fore_mid.L",
+    "fore_tip.L",
+    "fore_root.R",
+    "fore_mid.R",
+    "fore_tip.R",
+    "hind_root.L",
+    "hind_mid.L",
+    "hind_tip.L",
+    "hind_root.R",
+    "hind_mid.R",
+    "hind_tip.R",
+    "head"
+  ],
+  "carrier_peak_deg": 19.21766955065258,
+  "checks": 28829,
+  "collision_amplitudes_rejected": [
+    {
+      "degrees": 12.0,
+      "runtime_guard_rejected": true
+    },
+    {
+      "degrees": 24.0,
+      "runtime_guard_rejected": true
+    }
+  ],
+  "down_peak_deg": 0.0,
+  "dry_peak_deg": 19.21766955065258,
+  "failures": 0,
+  "fitted_guard_degrees": 9.0,
+  "freeze_max_relative_drift_deg": 17.573639602335927,
+  "hitch_rejected": true,
+  "id": "V203",
+  "live_owned": [
+    "streamer.L",
+    "streamer.R"
+  ],
+  "negative_control_link": "The separate exact-BVH audits establish real Left cap streamer / Crest collisions at 12 and 24 degrees; these same amplitudes are rejected here by the installed runtime guard.",
+  "normal_limit_degrees": 8.0,
+  "probe_clearance_safety": 1.0,
+  "reverse_peak_deg": 0.0,
+  "sha256": "0f2fc7af48306280296225c859f2d543ce2d8d0a7159258de98f8487facb7986",
+  "stale_hash_rejected": true,
+  "strict_ownership_checked": true,
+  "thaw_relative_change_deg": 0.0,
+  "up_peak_deg": 18.52476905746959,
+  "wet_frozen_thaw_checked": true,
+  "wet_reverse_peak_deg": 0.0
+}

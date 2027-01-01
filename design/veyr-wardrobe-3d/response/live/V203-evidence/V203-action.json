@@ -1,0 +1,48 @@
+{
+  "id": "V203",
+  "clip": "action_V203_crosswind",
+  "frames_60hz": 129,
+  "sha256": "0f2fc7af48306280296225c859f2d543ce2d8d0a7159258de98f8487facb7986",
+  "ownership": {
+    "live": [
+      "streamer.L",
+      "streamer.R"
+    ],
+    "animator": [
+      "feel.L",
+      "feel.R",
+      "plait",
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L",
+      "fore_root.R",
+      "fore_mid.R",
+      "fore_tip.R",
+      "hind_root.L",
+      "hind_mid.L",
+      "hind_tip.L",
+      "hind_root.R",
+      "hind_mid.R",
+      "hind_tip.R",
+      "head"
+    ],
+    "max_protected_transform_component_delta": 0.0
+  },
+  "streamer_motion": {
+    "Left cap streamer": {
+      "peak_mm": 35.81840896606445,
+      "frames_over_1mm": 129
+    },
+    "Right cap streamer": {
+      "peak_mm": 36.24947738647461,
+      "frames_over_1mm": 129
+    }
+  },
+  "vertical_clearance_mm": {
+    "streamer_low_over_highest_wing_socket": 163.67757320404053,
+    "streamer_low_over_highest_forewing": 199.78678226470947
+  },
+  "feeler_distinction": "Forward feeler joints and both feeler mesh sections are animator-owned and byte-identical across every authored/live action pair; only separately named rear cap streamer joints move.",
+  "preservation": "Exact wing chains, forward feelers, black plait and head remain byte-identical in the paired 60 Hz samples.",
+  "scope": "Discrete exact CPU skinning at 60 Hz; vertical clearance is section Y-extents, while exact triangle clearance is reported by the BVH audits."
+}
