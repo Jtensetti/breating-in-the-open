@@ -1,0 +1,3371 @@
+{
+  "id": "823",
+  "scenario": "reverse",
+  "sha256": "ff093b3dcc52419c61073211da898122944eca615c1c19e0a4d49a19983ae8be",
+  "hz": 60,
+  "profile": {
+    "bear_fur": {
+      "absorbency": 0.82,
+      "char_affinity": 0.82,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.72,
+      "dye_variation": 0.32,
+      "flexibility": 0.57,
+      "frost_affinity": 0.9,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.78,
+      "roughness": 0.92,
+      "tile_m": 0.12,
+      "water_film": 0.18
+    },
+    "canvas": {
+      "absorbency": 0.72,
+      "char_affinity": 0.87,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.8,
+      "dye_variation": 0.29,
+      "flexibility": 0.37,
+      "frost_affinity": 0.74,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.64,
+      "roughness": 0.83,
+      "tile_m": 0.1,
+      "water_film": 0.22
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_823_lean": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Short tawny tail": {
+      "peak_mm": 0.7251812815666199,
+      "over_0_1mm": 797,
+      "phase_peak_mm": {
+        "0": 0.7251812815666199,
+        "2": 0.7084428668022156,
+        "6": 0.4847293794155121
+      }
+    },
+    "Left cup ear": {
+      "peak_mm": 0.3815165162086487,
+      "over_0_1mm": 781,
+      "phase_peak_mm": {
+        "0": 0.3815165162086487,
+        "2": 0.3510722517967224,
+        "6": 0.23126114904880524
+      }
+    },
+    "Right cup ear": {
+      "peak_mm": 0.3703213632106781,
+      "over_0_1mm": 779,
+      "phase_peak_mm": {
+        "0": 0.3703213632106781,
+        "2": 0.35364991426467896,
+        "6": 0.21931655704975128
+      }
+    },
+    "Left riding skirt": {
+      "peak_mm": 1.2401049137115479,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 1.2401049137115479,
+        "2": 1.2000662088394165,
+        "6": 0.9358736276626587
+      }
+    },
+    "Right riding skirt": {
+      "peak_mm": 1.3344411849975586,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 1.3344411849975586,
+        "2": 1.2943439483642578,
+        "6": 0.954857587814331
+      }
+    },
+    "Left red horse": {
+      "peak_mm": 1.0756841897964478,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 1.0756841897964478,
+        "2": 1.0428053140640259,
+        "6": 0.7450137138366699
+      }
+    },
+    "Right red horse": {
+      "peak_mm": 1.0661691427230835,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 1.0661691427230835,
+        "2": 1.0222443342208862,
+        "6": 0.7524474263191223
+      }
+    },
+    "Long tie": {
+      "peak_mm": 1.0420877933502197,
+      "over_0_1mm": 790,
+      "phase_peak_mm": {
+        "0": 1.0420877933502197,
+        "2": 0.9979298114776611,
+        "6": 0.7961950302124023
+      }
+    },
+    "Short tie": {
+      "peak_mm": 0.5877844095230103,
+      "over_0_1mm": 752,
+      "phase_peak_mm": {
+        "0": 0.5877844095230103,
+        "2": 0.5875270962715149,
+        "6": 0.3610599935054779
+      }
+    },
+    "Dark coat underlap": {
+      "peak_mm": 1.1959964036941528,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 1.1959964036941528,
+        "2": 1.1677013635635376,
+        "6": 0.9013463854789734
+      }
+    },
+    "Riding pocket": {
+      "peak_mm": 0.8420014977455139,
+      "over_0_1mm": 804,
+      "phase_peak_mm": {
+        "0": 0.8420014977455139,
+        "2": 0.8194522261619568,
+        "6": 0.6357245445251465
+      }
+    }
+  },
+  "pairs": {
+    "Short tawny tail / Left cup ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Right cup ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Left riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Right riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Left red horse": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Right red horse": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Dark coat underlap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 396,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 54
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 54
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 54
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 54
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Riding pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right cup ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left red horse": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right red horse": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Dark coat underlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Riding pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right riding skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left red horse": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right red horse": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Dark coat underlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Riding pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Right riding skirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 200,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 36
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 36
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 36
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 36
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Left red horse": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 89
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 89
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 89
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 89
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Right red horse": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Dark coat underlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Riding pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Left red horse": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Right red horse": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 91
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 91
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 91
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 91
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Dark coat underlap": {
+      "authored": 111,
+      "candidate": 111,
+      "introduced": 0,
+      "changed_triangle_pairs": 24,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            0,
+            0
+          ],
+          "triangle_pair_count": 76
+        },
+        {
+          "sample": [
+            "run-loop",
+            1,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "run-loop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 68
+        },
+        {
+          "sample": [
+            "run-loop",
+            3,
+            0
+          ],
+          "triangle_pair_count": 74
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Riding pocket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 85,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 133
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left red horse / Right red horse": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Dark coat underlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Riding pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Dark coat underlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Riding pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Short tie": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 694,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 57
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 58
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 58
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 57
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Long tie / Dark coat underlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Riding pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Dark coat underlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Riding pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Riding pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Cheeks and crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 388,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 49
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 49
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 49
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 49
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right cup ear / Cheeks and crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 309,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 47
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 47
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 47
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 47
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Cloth girdle": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 114
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 114
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 114
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 114
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Cloth girdle": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 93
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 93
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 93
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 93
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left red horse / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Cloth riding cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Cloth riding cap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 336,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 65
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right cup ear / Cloth riding cap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 330,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 67
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Cloth riding cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Cloth riding cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Cloth riding cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Cloth riding cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Cloth riding cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Cloth riding cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Cloth riding cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Cloth riding cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Coat body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Coat body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Coat body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Coat body": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 14,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 189
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 189
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 189
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 189
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Coat body": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 10,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 198
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 198
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 198
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 198
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left red horse / Coat body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Coat body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Coat body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Coat body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Coat body": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 404,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 54
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 54
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 54
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 54
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Riding pocket / Coat body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Folded lapels": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Left cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Linen collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Oak toggle 495": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Oak toggle 563": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Oak toggle 635": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Right cuff strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Short peak": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tawny tail / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left riding skirt / Side knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 41
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 41
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 41
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 41
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right riding skirt / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left red horse / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right red horse / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Side knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 257,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 158
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 158
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 158
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 158
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short tie / Side knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 138,
+      "peaks": [
+        {
+          "sample": [
+            "action_823_lean",
+            0,
+            0
+          ],
+          "triangle_pair_count": 137
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            1,
+            0
+          ],
+          "triangle_pair_count": 137
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            2,
+            0
+          ],
+          "triangle_pair_count": 137
+        },
+        {
+          "sample": [
+            "action_823_lean",
+            3,
+            0
+          ],
+          "triangle_pair_count": 133
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Dark coat underlap / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Riding pocket / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_823_lean": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 258071
+}

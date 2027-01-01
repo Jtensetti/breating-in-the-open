@@ -1,0 +1,18 @@
+{
+  "id": "823",
+  "status": "rejected_diagnostic_only",
+  "failure": "Dark coat underlap was initially classified as a static obstacle and failed the authored/live equality assertion.",
+  "cause": "The first pass enumerated nine obvious weather-driven sections but did not yet include every mesh influenced by the controlled panel and vent bones.",
+  "correction": {
+    "evidence": "Direct skin-weight inspection of every named mesh in 823.glb",
+    "added_controlled_sections": [
+      "Dark coat underlap",
+      "Riding pocket"
+    ],
+    "accepted_moving_section_count": 11,
+    "accepted_static_obstacle_count": 24,
+    "accepted_pair_count": 319
+  },
+  "capture_policy": "No partial producer output was accepted. After correcting classification, all five JSON/F32 traces were regenerated to completion and size-checked before the accepted audits ran.",
+  "accepted_result": "Four complete 809-pose audits report zero unsafe authored bases and zero introduced contact pair-poses."
+}

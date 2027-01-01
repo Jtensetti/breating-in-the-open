@@ -1,0 +1,123 @@
+{
+  "id": "823",
+  "source_sha256": "ff093b3dcc52419c61073211da898122944eca615c1c19e0a4d49a19983ae8be",
+  "clip": "action_823_lean",
+  "frames": 129,
+  "girdle_compression": {
+    "waistfold_weighted_vertex_count": 142,
+    "compression_axis_extent_mm_at_start": 85.20060729980469,
+    "minimum_compression_axis_extent_mm": 76.9592514038086,
+    "minimum_depth_frame": 63,
+    "maximum_extent_reduction_from_start_mm": 8.241355895996094,
+    "maximum_weighted_vertex_displacement_from_start_mm": 15.373200416564941,
+    "maximum_mean_weighted_vertex_displacement_from_start_mm": 5.267796039581299,
+    "waistfold_relative_principal_scale_min": 0.6100000143051147,
+    "waistfold_relative_principal_scale_max": 1.0,
+    "additive_vertex_delta_mm": 0.0
+  },
+  "side_knot": {
+    "minimum_lateral_centroid_offset_from_hips_mm": 120.64114379882812,
+    "toggle_clearance": {
+      "Oak toggle 495": {
+        "minimum_mm": 29.720546766406173,
+        "frame": 29
+      },
+      "Oak toggle 563": {
+        "minimum_mm": 41.596050805505655,
+        "frame": 44
+      },
+      "Oak toggle 635": {
+        "minimum_mm": 83.51342533403697,
+        "frame": 46
+      }
+    },
+    "additive_vertex_delta_mm": 0.0
+  },
+  "tie_to_toggle_clearance": {
+    "Oak toggle 495": {
+      "Long tie": {
+        "authored": {
+          "minimum_mm": 52.9242781247562,
+          "frame": 82
+        },
+        "live": {
+          "minimum_mm": 52.92435051298885,
+          "frame": 82
+        }
+      },
+      "Short tie": {
+        "authored": {
+          "minimum_mm": 52.07052972390961,
+          "frame": 84
+        },
+        "live": {
+          "minimum_mm": 52.07027809563318,
+          "frame": 84
+        }
+      }
+    },
+    "Oak toggle 563": {
+      "Long tie": {
+        "authored": {
+          "minimum_mm": 74.07332901370735,
+          "frame": 46
+        },
+        "live": {
+          "minimum_mm": 74.07202293401195,
+          "frame": 46
+        }
+      },
+      "Short tie": {
+        "authored": {
+          "minimum_mm": 76.71970540734692,
+          "frame": 46
+        },
+        "live": {
+          "minimum_mm": 76.71960043766123,
+          "frame": 46
+        }
+      }
+    },
+    "Oak toggle 635": {
+      "Long tie": {
+        "authored": {
+          "minimum_mm": 117.61259465899012,
+          "frame": 46
+        },
+        "live": {
+          "minimum_mm": 117.61208119943662,
+          "frame": 46
+        }
+      },
+      "Short tie": {
+        "authored": {
+          "minimum_mm": 121.58088297607753,
+          "frame": 46
+        },
+        "live": {
+          "minimum_mm": 121.58042618365793,
+          "frame": 46
+        }
+      }
+    }
+  },
+  "tail_opening": {
+    "minimum_mm": 21.26185425564791,
+    "frame": 104,
+    "comparison": "live tail vertices against both riding skirts and both decorative red-horse meshes"
+  },
+  "mount_geometry": {
+    "physical_horse_mesh": false,
+    "saddle_mesh": false,
+    "rein_mesh": false,
+    "decorative_red_horse_meshes": [
+      "Left red horse",
+      "Right red horse"
+    ]
+  },
+  "limits": [
+    "The GLB contains no physical horse, saddle or reins; seated support/contact is not verified.",
+    "Girdle compression is authored WaistFold deformation, not pressure simulation.",
+    "Clearances are discrete 60 Hz vertex samples, not continuous collision."
+  ]
+}
