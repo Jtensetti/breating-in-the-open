@@ -1,0 +1,26 @@
+{
+  "id": "S303",
+  "initial_scenario": "gust",
+  "initial_result": "rejected",
+  "initial_introduced_pair_poses": 2,
+  "observations": [
+    {
+      "pair": "Left long wing / Left lesser wing",
+      "clip": "action_S303_reach_trunk",
+      "frame": 126,
+      "introduced_triangle_pairs": 7,
+      "runtime_patch_triangles": [6, 9]
+    },
+    {
+      "pair": "Right long wing / Right lesser wing",
+      "clip": "action_S303_reach_trunk",
+      "frame": 124,
+      "introduced_triangle_pairs": 11,
+      "runtime_patch_triangles": [9, 12]
+    }
+  ],
+  "correction": "Observed triangles and one-ring neighbours became exact local runtime guards; acceptance rules and point thresholds were unchanged.",
+  "final_gust_introduced_pair_poses": 0,
+  "final_reverse_introduced_pair_poses": 0,
+  "final_still_introduced_pair_poses": 0
+}

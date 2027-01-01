@@ -1,0 +1,122 @@
+{
+  "id": "S303",
+  "source_sha256": "5fdbdb19474369e5a4e686e68cac64345d2d7a473534ad33e0c99723373e0082",
+  "clip": "action_S303_reach_trunk",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "ownership": {
+    "live_owned_bones": [
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L",
+      "hind_root.L",
+      "hind_mid.L",
+      "hind_tip.L",
+      "fore_root.R",
+      "fore_mid.R",
+      "fore_tip.R",
+      "hind_root.R",
+      "hind_mid.R",
+      "hind_tip.R"
+    ],
+    "animator_owned_regions": [
+      "sleeves",
+      "cuffs",
+      "hands",
+      "rosette",
+      "feelers"
+    ],
+    "maximum_sleeve_live_vertex_drift_mm": 0.0
+  },
+  "authored_reach": {
+    "Left": {
+      "centroid_path_mm": 1662.3509521484375,
+      "centroid_excursion_mm": 730.7618408203125,
+      "coordinate_ranges_mm": {
+        "x": 147.54580688476562,
+        "y": 573.3280639648438,
+        "z": 445.9342956542969
+      },
+      "cuff_majority_vertices": 388,
+      "maximum_cuff_live_drift_mm": 0.0
+    },
+    "Right": {
+      "centroid_path_mm": 1664.693603515625,
+      "centroid_excursion_mm": 729.9354858398438,
+      "coordinate_ranges_mm": {
+        "x": 142.70675659179688,
+        "y": 575.9996337890625,
+        "z": 445.2192687988281
+      },
+      "cuff_majority_vertices": 391,
+      "maximum_cuff_live_drift_mm": 0.0
+    }
+  },
+  "wing_response": {
+    "Left long wing": {
+      "maximum_live_vertex_mm": 33.60089111328125,
+      "mean_live_vertex_mm": 9.929034233093262
+    },
+    "Right long wing": {
+      "maximum_live_vertex_mm": 34.857112884521484,
+      "mean_live_vertex_mm": 10.075472831726074
+    },
+    "Left lesser wing": {
+      "maximum_live_vertex_mm": 22.099458694458008,
+      "mean_live_vertex_mm": 8.268707275390625
+    },
+    "Right lesser wing": {
+      "maximum_live_vertex_mm": 22.64056968688965,
+      "mean_live_vertex_mm": 8.344132423400879
+    }
+  },
+  "wing_to_sleeve": {
+    "Left long wing": {
+      "minimum_sampled_vertex_gap_mm": 50.507365264775544,
+      "note": "nearest-vertex proxy; not continuous triangle distance"
+    },
+    "Right long wing": {
+      "minimum_sampled_vertex_gap_mm": 50.559620711916544,
+      "note": "nearest-vertex proxy; not continuous triangle distance"
+    },
+    "Left lesser wing": {
+      "minimum_sampled_vertex_gap_mm": 69.1575842276699,
+      "note": "nearest-vertex proxy; not continuous triangle distance"
+    },
+    "Right lesser wing": {
+      "minimum_sampled_vertex_gap_mm": 69.25726149663507,
+      "note": "nearest-vertex proxy; not continuous triangle distance"
+    }
+  },
+  "sampled_contacts": {
+    "Left long wing": {
+      "authored_contact_frames": [],
+      "introduced_live_contact_frames": []
+    },
+    "Right long wing": {
+      "authored_contact_frames": [],
+      "introduced_live_contact_frames": []
+    },
+    "Left lesser wing": {
+      "authored_contact_frames": [],
+      "introduced_live_contact_frames": []
+    },
+    "Right lesser wing": {
+      "authored_contact_frames": [],
+      "introduced_live_contact_frames": []
+    }
+  },
+  "environment_requirement": {
+    "ladder_mesh_present": false,
+    "trunk_or_bark_mesh_present": false,
+    "cuff_to_bark_result": "not testable from the character asset; requires a gameplay ladder/trunk fixture",
+    "accepted": false
+  },
+  "accepted_character_only": true,
+  "limits": [
+    "The authored character contains no ladder, trunk, bark or rung mesh.",
+    "BVH overlap is sampled at 60 Hz and is not continuous collision.",
+    "Nearest vertex gap is not exact triangle distance.",
+    "No GPU, hardware-performance, crowd, global roster or client claim is made."
+  ]
+}
