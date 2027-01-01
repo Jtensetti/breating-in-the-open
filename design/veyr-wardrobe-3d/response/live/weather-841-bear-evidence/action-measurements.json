@@ -1,0 +1,46 @@
+{
+  "id": "841",
+  "source_sha256": "3c80e6b50bc51c212b37ce9b1d9ba9ef615ddf02f6f27c127daf58995681fb2f",
+  "clip": "action_841_address",
+  "samples": 129,
+  "sample_rate_hz": 60,
+  "chest_reach": {
+    "reaching_hand": "left",
+    "closest_to_midline_frame": 71,
+    "left_hand_xyz_excursion_mm": [
+      453.5483703613281,
+      312.63543701171875,
+      332.37664794921875
+    ],
+    "right_hand_xyz_excursion_mm": [
+      22.01482582092285,
+      4.750967025756836,
+      32.51955795288086
+    ]
+  },
+  "states": {
+    "authored": {
+      "bell_to_head_min_mm": 156.11610873739824,
+      "bell_to_chest_min_mm": 28.825149482708188,
+      "bell_to_left_collar_min_mm": 125.76151466182588,
+      "clapper_to_head_min_mm": 177.22854901398372,
+      "reaching_paw_to_bell_min_mm": 44.66377376322781
+    },
+    "live": {
+      "bell_to_head_min_mm": 156.16894568358518,
+      "bell_to_chest_min_mm": 28.82596192122202,
+      "bell_to_left_collar_min_mm": 125.76308686360993,
+      "clapper_to_head_min_mm": 177.26063564002376,
+      "reaching_paw_to_bell_min_mm": 44.68446151120786
+    }
+  },
+  "maximum_live_bell_vertex_delta_mm": 0.2261025458574295,
+  "maximum_live_clapper_vertex_delta_mm": 0.3782254457473755,
+  "accepted": true,
+  "limits": [
+    "Nearest-vertex gaps do not prove continuous surface clearance between 60 Hz samples.",
+    "The clapper and bell intentionally overlap in the authored assembly; the BVH audit treats authored contacts as baseline rather than inventing separation.",
+    "The rigid bell joint uses bounded additive rotation; the metal mesh is not deformed and no acoustic response is claimed.",
+    "The full-pair audit, not these descriptive distances, is authoritative for introduced sampled intersections."
+  ]
+}
