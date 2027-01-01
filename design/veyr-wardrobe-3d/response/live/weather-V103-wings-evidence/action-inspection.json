@@ -1,0 +1,108 @@
+{
+  "id": "V103",
+  "source_sha256": "c42ef678bf8945ee9477df6daefd12bd4381d641927e46a3124307420ee69ec0",
+  "clip": "action_V103_overhead_inspect",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "head_turn_toward_overhead_beam_proxy": {
+    "peak_relative_turn_degrees": 24.110143334413443,
+    "peak_frame": 82,
+    "terminal_relative_turn_degrees": 0.0
+  },
+  "rope_bun_to_three_collar_edges": {
+    "Upper storm collar": {
+      "authored_minimum_vertex_gap_mm": 19.450541821309635,
+      "live_minimum_vertex_gap_mm": 19.450541821309635,
+      "live_minimum_frame": 52
+    },
+    "Middle storm collar": {
+      "authored_minimum_vertex_gap_mm": 83.61572966562453,
+      "live_minimum_vertex_gap_mm": 83.61572966562453,
+      "live_minimum_frame": 50
+    },
+    "Lower storm collar": {
+      "authored_minimum_vertex_gap_mm": 105.07364592293207,
+      "live_minimum_vertex_gap_mm": 105.07364592293207,
+      "live_minimum_frame": 50
+    }
+  },
+  "four_independent_wing_paths": {
+    "Left fore wing": {
+      "root_bone": "fore_root.L",
+      "root_rotation_excursion_degrees": 41.0057421284106,
+      "relative_centroid_path_length_mm": 550.2379150390625,
+      "maximum_authored_to_live_vertex_displacement_mm": 15.002744674682617,
+      "minimum_sampled_vertex_gap_to_authored_socket_mm": 5.364238048580037,
+      "socket_relation": "Authored root/opening attachment; triangle contact exists in every authored frame and is compared as a baseline relation, not treated as free-space clearance."
+    },
+    "Right fore wing": {
+      "root_bone": "fore_root.R",
+      "root_rotation_excursion_degrees": 41.00357207133701,
+      "relative_centroid_path_length_mm": 551.1688842773438,
+      "maximum_authored_to_live_vertex_displacement_mm": 14.967733383178711,
+      "minimum_sampled_vertex_gap_to_authored_socket_mm": 5.358793072396309,
+      "socket_relation": "Authored root/opening attachment; triangle contact exists in every authored frame and is compared as a baseline relation, not treated as free-space clearance."
+    },
+    "Left hind wing": {
+      "root_bone": "hind_root.L",
+      "root_rotation_excursion_degrees": 29.12200216170761,
+      "relative_centroid_path_length_mm": 399.5685119628906,
+      "maximum_authored_to_live_vertex_displacement_mm": 13.583542823791504,
+      "minimum_sampled_vertex_gap_to_authored_socket_mm": 5.138428464364603,
+      "socket_relation": "Authored root/opening attachment; triangle contact exists in every authored frame and is compared as a baseline relation, not treated as free-space clearance."
+    },
+    "Right hind wing": {
+      "root_bone": "hind_root.R",
+      "root_rotation_excursion_degrees": 29.12200200014568,
+      "relative_centroid_path_length_mm": 386.4739990234375,
+      "maximum_authored_to_live_vertex_displacement_mm": 13.644715309143066,
+      "minimum_sampled_vertex_gap_to_authored_socket_mm": 5.9167352366146515,
+      "socket_relation": "Authored root/opening attachment; triangle contact exists in every authored frame and is compared as a baseline relation, not treated as free-space clearance."
+    }
+  },
+  "pairwise_root_excursion_difference_degrees": {
+    "Left fore wing / Right fore wing": 23.23319540520162,
+    "Left fore wing / Left hind wing": 11.894775054771674,
+    "Left fore wing / Right hind wing": 26.466287172824856,
+    "Right fore wing / Left hind wing": 14.578981897558485,
+    "Right fore wing / Right hind wing": 11.89318035281261,
+    "Left hind wing / Right hind wing": 16.47927052863908
+  },
+  "wing_opening_full_bvh_baseline_relations": {
+    "Left fore wing": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "introduced_samples": []
+    },
+    "Right fore wing": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 191,
+      "introduced_samples": []
+    },
+    "Left hind wing": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 3,
+      "introduced_samples": []
+    },
+    "Right hind wing": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "introduced_samples": []
+    }
+  },
+  "accepted": true,
+  "limits": [
+    "The beam direction is not encoded in the GLB; relative head rotation is the measurable proxy for the plate instruction.",
+    "Wing sockets intentionally intersect/contain their wing roots in every authored frame. Acceptance therefore requires no newly introduced contact state, while changed triangle membership inside that authored attachment is reported.",
+    "Vertex gaps and BVH contacts are discrete 60 Hz samples, not continuous collision proof.",
+    "No force, aerodynamic, GPU, hardware-performance, crowd, global-system, or game-client claim is made."
+  ]
+}

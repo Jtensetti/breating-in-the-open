@@ -1,0 +1,1105 @@
+{
+  "id": "V103",
+  "scenario": "unguarded",
+  "sha256": "c42ef678bf8945ee9477df6daefd12bd4381d641927e46a3124307420ee69ec0",
+  "hz": 60,
+  "profile": {
+    "wing_membrane": {
+      "absorbency": 0.05,
+      "char_affinity": 0.31,
+      "contact_cue": "membrane",
+      "corrosion_affinity": 0.0,
+      "damping": 0.36,
+      "dye_variation": 0.0,
+      "flexibility": 0.8,
+      "frost_affinity": 0.46,
+      "map": "neutral",
+      "metallic": 0.0,
+      "normal_strength": 0.0,
+      "roughness": 0.41,
+      "tile_m": 0.1,
+      "water_film": 0.68
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_V103_overhead_inspect": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left fore wing": {
+      "peak_mm": 15.178509712219238,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 15.178509712219238,
+        "2": 14.954195022583008,
+        "6": 14.616005897521973
+      }
+    },
+    "Right fore wing": {
+      "peak_mm": 15.208170890808105,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 15.208170890808105,
+        "2": 14.850773811340332,
+        "6": 14.421991348266602
+      }
+    },
+    "Left hind wing": {
+      "peak_mm": 13.740044593811035,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 13.740044593811035,
+        "2": 13.280557632446289,
+        "6": 13.296683311462402
+      }
+    },
+    "Right hind wing": {
+      "peak_mm": 13.676738739013672,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 13.676738739013672,
+        "2": 13.302801132202148,
+        "6": 13.189067840576172
+      }
+    }
+  },
+  "pairs": {
+    "Left fore wing / Right fore wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Collar stand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left wing socket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "introduced_samples": []
+    },
+    "Left fore wing / Lower storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Middle storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right patch pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Rope bun": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Runway tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Slider": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Smoke glasses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Swept locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Upper storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Collar stand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Lower storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Middle storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right patch pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right wing socket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 191,
+      "introduced_samples": []
+    },
+    "Right fore wing / Rope bun": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Runway tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Slider": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Smoke glasses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Swept locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Upper storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Collar stand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left wing socket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 3,
+      "introduced_samples": []
+    },
+    "Left hind wing / Lower storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Middle storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right patch pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Rope bun": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Runway tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Slider": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Smoke glasses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Swept locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Upper storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Collar stand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Lower storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Middle storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right patch pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right wing socket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "introduced_samples": []
+    },
+    "Right hind wing / Rope bun": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Runway tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Slider": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Smoke glasses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Swept locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Upper storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    }
+  },
+  "local_guard": {},
+  "section_pairs": 146,
+  "pair_pose_count": 118114
+}
