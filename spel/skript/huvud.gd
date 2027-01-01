@@ -36,6 +36,7 @@ var molnmat := ShaderMaterial.new()
 var atmosphere := preload("res://skript/atmosphere.gd").new()
 var detail := preload("res://skript/detail.gd").new()
 var review_rain := 0.0    # rain=1 in the pilot, where no server sends weather
+var review_deep := 0.0   # metres of water over a picture taken without a world
 var hold_detail := false   # the pilot's pictures always show full detail
 var residents := preload("res://skript/residents.gd").new()
 var contact := preload("res://skript/contact.gd").new()
@@ -822,7 +823,7 @@ func _ljussatt(dt: float) -> void:
 	miljo.fog_height_density = lerpf(miljo.fog_height_density, 0.0 if under or mall >= 0 else 0.011 if p.y > 125.0 else 0.012 + 0.03 * gryn, k)
 	miljo.fog_sun_scatter = lerpf(miljo.fog_sun_scatter, 0.0 if under or mall >= 0 else (0.10 + 0.22 * gryn) * dag, k)
 	miljo.fog_density = lerpf(miljo.fog_density, dis, k)
-	var deep := varld.submerged(kam.position) if inne else 0.0
+	var deep := varld.submerged(kam.position) if inne else review_deep
 	if deep > 0.05:
 		# Water takes the red first, and everything beyond a few metres.
 		_dry_air = [miljo.fog_light_color, miljo.fog_density]

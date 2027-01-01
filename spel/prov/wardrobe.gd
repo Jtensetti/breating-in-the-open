@@ -17,6 +17,10 @@ func _ready() -> void:
 	index = JSON.parse_string(FileAccess.get_file_as_string(FOLDER + "index.json"))
 	for m: Array in index: ids.append(m[0])
 	for a in OS.get_cmdline_user_args():
+		if a.begins_with("stairs="):
+			await _stairs(a.trim_prefix("stairs="))
+			get_tree().quit()
+			return
 		if a.begins_with("sheet="):
 			await _sheets(a.trim_prefix("sheet="))
 			get_tree().quit()
@@ -156,18 +160,7 @@ func _posed(m: ResidentModel, at: PackedVector3Array, joints: PackedByteArray, w
 	return out
 
 func _sheets(folder: String) -> void:
-	var sun := DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-42, 28, 0)
-	add_child(sun)
-	var world := WorldEnvironment.new()
-	world.environment = Environment.new()
-	world.environment.background_mode = Environment.BG_COLOR
-	world.environment.background_color = Color("8d9aa3")
-	world.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	world.environment.ambient_light_color = Color.WHITE
-	world.environment.ambient_light_energy = 0.5
-	add_child(world)
-	RenderingServer.global_shader_parameter_set("himmelsken", Vector3(0.13, 0.11, 0.18))
+	_studio()
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 7.6
@@ -203,3 +196,51 @@ func _sheets(folder: String) -> void:
 		for n in figures: n.queue_free()
 		for n in labels: n.queue_free()
 	print("SHEETS saved")
+
+## stairs=<folder>: four people climb the flight that every house has, seen from
+## the side. The body follows the slope of the route and the feet find the treads.
+func _stairs(folder: String) -> void:
+	_studio()
+	const TREAD := 6.0 / 22.0
+	for n in 22:
+		var block := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(TREAD, ResidentFigure.RISE, 1.4)
+		block.mesh = box
+		block.position = Vector3((n + 0.5) * TREAD, (n + 0.5) * ResidentFigure.RISE, 0)
+		add_child(block)
+	var camera := Camera3D.new()
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 3.4
+	camera.position = Vector3(3, 1.9, 12)
+	add_child(camera)
+	var folk: Array[ResidentFigure] = []
+	for id in [ids[3], ids[40], ids[85], ids[130]]:
+		var m: ResidentModel = load(FOLDER + id + ".res")
+		m.face = index[ids.find(id)].slice(5)
+		var figure := ResidentFigure.new()
+		add_child(figure)
+		figure.dress(m, m.texture(), 0.0)
+		folk.append(figure)
+	for frame in 150:
+		for n in 4:
+			var x := 0.2 + n * 1.35 + frame / 60.0 * 0.62
+			folk[n].stand(Vector3(x, x / TREAD * ResidentFigure.RISE, 0.45 if n % 2 else 0.0), PI / 2, Vector2.ZERO, Vector3(0, 99, 0), 1.0 / 60.0)
+			folk[n].step(1.0 / 60.0, ResidentFigure.Clip.WALK, 1.0, true, false)
+		await RenderingServer.frame_post_draw
+		if frame > 60 and frame % 15 == 0: get_viewport().get_texture().get_image().save_jpg("%s/stairs_%03d.jpg" % [folder, frame], 0.86)
+	print("STAIRS saved")
+
+func _studio() -> void:
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-42, 28, 0)
+	add_child(sun)
+	var world := WorldEnvironment.new()
+	world.environment = Environment.new()
+	world.environment.background_mode = Environment.BG_COLOR
+	world.environment.background_color = Color("8d9aa3")
+	world.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	world.environment.ambient_light_color = Color.WHITE
+	world.environment.ambient_light_energy = 0.5
+	add_child(world)
+	RenderingServer.global_shader_parameter_set("himmelsken", Vector3(0.13, 0.11, 0.18))

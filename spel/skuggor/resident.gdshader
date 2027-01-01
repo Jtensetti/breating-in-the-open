@@ -354,10 +354,11 @@ void fragment() {
 	f *= 1.0 - 0.42 * soaked * kind.x - 0.12 * soaked;
 	f = mix(f, nedfall.rgb, damp.y * smoothstep(0.45, 0.75, up + 0.3 * blot(rest.xz * 30.0) - 0.1) * step(0.35, rest.y));
 	vec3 world = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	f = ute(f, world.xz - nollpunkt);
+	// Cloud shade and the blue of night stay out of doors.
+	if (!within(world, 0.0)) { f = ute(f, world.xz - nollpunkt); }
 	ALBEDO = lin(f);
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
-	EMISSION = (himmelsken * (weave == 3 ? 0.55 + 0.9 * kind.x : 0.55) + shine * himmelsken * 0.8) * rim * (0.4 + ALBEDO) + himmelsken * soaked * 0.5 * (rim + 0.25 * smoothstep(0.6, 1.0, up));
+	EMISSION = (himmelsken * (weave == 3 ? 0.55 + 0.9 * kind.x : 0.55) + shine * himmelsken * 0.8) * rim * (0.4 + ALBEDO) + himmelsken * soaked * 0.5 * (rim + 0.25 * smoothstep(0.6, 1.0, up)) + ALBEDO * bounce(world);
 	ROUGHNESS = 1.0 - 0.5 * max(shine, soaked);
 }
 void light() {

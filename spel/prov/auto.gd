@@ -169,6 +169,7 @@ func bilder() -> void:
 		spel.skarm_ljus = 1.0
 		var fr := Vector3(f[0], f[1], f[2])
 		var ti := Vector3(f[3], f[4], f[5])
+		spel.review_deep = -fr.y if fr.y < 0.0 and fr.y > -300.0 and d.size() < 9 else 0.0
 		var motiv := int(d[8].trim_prefix("rum=")) if d.size() > 8 and d[8].begins_with("rum=") else -1
 		if motiv != rum and val.has("galleri"):
 			if motiv >= 0:
@@ -240,7 +241,7 @@ func resident() -> void:
 		spel.menyer.stang_allt()
 		if i == 0: await bild("greeting")
 	if said.size() != 3: await fel("three greetings gave %d different answers" % said.size()); return
-	# With see=EAT or see=CARRY the camera waits for that and stays with it.
+	# With see=EAT, CARRY or STAIR the camera waits for that and stays with it.
 	if val.has("see"): await _see(val.see, float(val.get("follow", "20"))); return
 	# With trade=1 the traveller walks behind somebody in the house who has a
 	# trade, in their own footsteps. Otherwise only the camera follows.
@@ -340,13 +341,14 @@ func _see(what: String, length: float) -> void:
 	while found == null:
 		if Time.get_ticks_msec() > due: await fel("nobody seen with " + what); return
 		for f: ResidentFigure in spel.residents._figures.values():
-			if f._clip == ResidentFigure.Clip[what]: found = f; break
+			if f._stair and f.position.distance_to(spel.varld.pos()) < 9.0 and absf(fposmod(f.position.y - spel.varld.pos().y, 3.4) - 1.5) < 0.4 if what == "STAIR" else f._clip == ResidentFigure.Clip[what]: found = f; break
 		await get_tree().process_frame
 	print("SEEN ", what, " ", found.model.title, " after ", Time.get_ticks_msec() / 1000, " s")
 	due = Time.get_ticks_msec() + int(length * 1000)
 	while is_instance_valid(found) and Time.get_ticks_msec() < due:
 		var at := found.position
 		spel.fast_kamera = [at + found.basis.z.normalized() * 2.4 + Vector3(0.9, 1.7, 0.9), at + Vector3(0, 0.95, 0)]
+		if what == "STAIR": spel.fast_kamera = [at - found.basis.z.normalized() * 1.9 + Vector3(0, 1.2, 0), at + Vector3(0, 0.35, 0)]
 		if absf(Time.get_ticks_msec() - due + length * 500) < 9 and hort.get("shot") == null:
 			hort.shot = true
 			await bild("see_" + what.to_lower())

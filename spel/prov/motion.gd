@@ -13,6 +13,8 @@ static func run(p: Node) -> void:
 	p.tempo = 1.0
 	if p.val.has("home"): await p._choose_origin(int(p.val.home))
 	await p.borja("Marlow")
+	if p.val.has("waking"):
+		await _wake(p); return
 	await p.vanta(2.0)
 	var side: float = p.spel.yaw
 	await _part(p, "idle", side, 0, 0, 7.0)
@@ -48,6 +50,26 @@ static func run(p: Node) -> void:
 	p.krav("a roll carries the body along", rolled and p.platt(before, p.spel.varld.pos()) > 1.5)
 	await _part(p, "rest", side, 0, 0, 0.8)
 	p.logg("MOTION guard"); p.tryck("parera", true); await p.vanta(1.2); p.tryck("parera", false); await p.vanta(0.8)
+	print("MOTION %s: %d of %d checks" % ["DONE" if p.antal_fel == 0 else "FAILED", p.antal_krav - p.antal_fel, p.antal_krav])
+	p.spel.avsluta(0 if p.antal_fel == 0 else 1)
+
+# waking=1: the first morning only. The eyes open at the ground, rise to the
+# ordinary view and hand over without a jump. Any key cuts it short.
+static func _wake(p: Node) -> void:
+	p.spel.open_eyes()
+	await p.get_tree().process_frame
+	var far: Vector3 = p.spel.kam.position
+	p.krav("the first view lies at the ground", far.y < p.spel.varld.pos().y + 0.6)
+	var step := 0.0
+	var last := far
+	var until := Time.get_ticks_msec() + 9000
+	while Time.get_ticks_msec() < until:
+		await p.get_tree().process_frame
+		step = maxf(step, p.spel.kam.position.distance_to(last)); last = p.spel.kam.position
+	p.krav("it rises to the ordinary view without a jump", last.distance_to(far) > 1.5 and step < 0.4)
+	p.spel.open_eyes()
+	p.tryck("hopp", true); await p.vanta(0.5); p.tryck("hopp", false)
+	p.krav("a key wakes the traveller at once", p.spel._waking >= 1.0)
 	print("MOTION %s: %d of %d checks" % ["DONE" if p.antal_fel == 0 else "FAILED", p.antal_krav - p.antal_fel, p.antal_krav])
 	p.spel.avsluta(0 if p.antal_fel == 0 else 1)
 

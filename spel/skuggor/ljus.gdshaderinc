@@ -63,6 +63,15 @@ vec3 penslat(vec3 f, vec2 q, float strength) {
 // middle. A wall with a window in it is darker than what the window lights.
 global uniform vec4 room_at;        // middle of the ground floor, w its turn
 global uniform vec4 room_size;      // half width, half depth, height, w on or off
+global uniform float lampor;        // how far the lamps behind the windows are lit
+bool within(vec3 p, float slack) {
+	vec3 q = p - room_at.xyz;
+	float s = sin(room_at.w), c = cos(room_at.w);
+	vec2 wall = room_size.xy + slack - abs(vec2(c * q.x - s * q.z, c * q.z + s * q.x));
+	return room_size.w > 0.5 && min(wall.x, wall.y) > 0.0 && q.y > -0.3 && q.y < room_size.z + 0.3;
+}
+// What the walls throw back of the evening lamp, so nobody in the room is a black shape.
+vec3 bounce(vec3 p) { return within(p, 0.0) ? vec3(0.30, 0.205, 0.135) * lampor : vec3(0.0); }
 vec3 indoors(vec3 p, vec3 n) {
 	vec3 q = p - room_at.xyz;
 	float s = sin(room_at.w), c = cos(room_at.w);

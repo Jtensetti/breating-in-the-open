@@ -8,7 +8,6 @@ global uniform vec2 vind; global uniform float rorelse;
 global uniform vec3 spelare;
 // Snow or ash lying on trees and roofs, set by skript/atmosphere.gd. Colour and strength.
 global uniform vec4 nedfall;
-global uniform float lampor;         // how far the lamps behind the windows are lit
 // Untouched model coordinates keep the weave still against the moving body.
 varying vec3 pensel;
 varying vec2 plats;
@@ -519,7 +518,7 @@ void fragment() {
 		SPECULAR = 0.40;
 	}
 	float rim = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
-	EMISSION = farg * glod * 1.7 + vec3(1.0, 0.95, 0.85) * blixt * 0.55 + f * rim * 0.12;
+	EMISSION = farg * glod * 1.7 + vec3(1.0, 0.95, 0.85) * blixt * 0.55 + f * rim * 0.12 + f * bounce((INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz);
 	if (abs(materialtyp - 13.0) < 0.5) {
 		// Gas tubes keep the saturated colour of the sign even in sunlight.
 		ALBEDO = farg * 0.23;
@@ -540,7 +539,9 @@ void fragment() {
 		}
 		if (materialtyp > 15.5) {
 			// Lamplight gathers low on the paper and fades toward the head.
-			float lamp = smoothstep(0.35, 0.8, lampor);
+			// Seen from its own room the pane is dark. The light is on this side of it.
+			vec3 pane = (INV_VIEW_MATRIX * vec4(VERTEX, 1.0)).xyz;
+			float lamp = within(CAMERA_POSITION_WORLD, 0.0) && within(pane, 0.5) ? 0.0 : smoothstep(0.35, 0.8, lampor);
 			if (materialtyp > 16.2 && materialtyp < 16.45) { lamp = max(lamp, 0.72); }
 			float paper = 0.80 + 0.45 * (texture(penslar, vec2(pensel.x + pensel.z, pensel.y) * 0.37).b - 0.2);
 			ALBEDO = mix(ALBEDO, farg * 0.30, lamp);

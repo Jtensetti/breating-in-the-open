@@ -1491,7 +1491,7 @@ impl Varldsvy {
                 2.85 * ((14. - d) / 5.).clamp(0.,1.)
             } else if r == streets::LAMP_RANGE {
                 // Turned down by day, when the windows do the work.
-                if dark { 3.8 } else { 1.1 }
+                if dark { 2.3 } else { 1.1 }
             } else {
                 (2.2 + (self.tid * 9.0 + i as f32 * 2.0).sin() * 0.25) * if enclosed { 1.4 } else if dark { 2.1 } else { 1.0 }
             };
@@ -1517,7 +1517,7 @@ impl Varldsvy {
             self.room = (h.seed, floor, modeller::towns::lamplight(h, floor));
         }
         if let Some(q) = self.room.2 {
-            lights.push((p.distance(q), q, 0xffb35e, streets::LAMP_RANGE));
+            lights.push((p.distance(q), q, 0xffdcb6, streets::LAMP_RANGE));
         }
     }
 

@@ -125,5 +125,14 @@ void fragment() {
 	float near_pool = below * (1.0 - smoothstep(25.0, 68.0, length(CAMERA_POSITION_WORLD - varld)));
 	ALPHA = mix(opacity, min(opacity, 0.40 + 0.48 * fres + skum), near_pool);
 	ALPHA *= mix(1.0, smoothstep(0.0, 0.045, COLOR.r + (streak - 0.5) * 0.03), fall * smoothstep(0.5, 1.2, length(tilt)));
+	if (titt.y < -0.02 && fall < 0.5) {
+		// From below the surface is a round window of sky overhead. Further
+		// out it mirrors the water under it.
+		float window = smoothstep(0.50, 0.74, -titt.y + (streak - 0.5) * 0.10 + n.x * 0.5);
+		float noon = dot(lin(himmel), vec3(0.3, 0.59, 0.11));
+		ALBEDO = vec3(0.0);
+		EMISSION = mix(vec3(0.03, 0.16, 0.19) * (0.25 + noon), mix(lin(himmel), lin(zenit), 0.4) * 0.9 + g * 0.3, window);
+		ALPHA = mix(0.97, 0.55, window);
+	}
 	ROUGHNESS = 0.12; SPECULAR = 0.6;
 }
