@@ -252,6 +252,7 @@ impl Omgivning<'_> {
                 else if !self.varld.gap_oppet.get() && !ar_under(p.y) && vec2(p.x, p.z).length() < GAP_R + r { ut.push(Hinder::cyl(0.0, 0.0, GAP_R, 8.0, 12.9)); }
                 crate::gard::hinder(p, r, ut);
                 crate::varld::wards::obstacles(p, r, self.borta, ut);
+                crate::varld::villages::obstacles(p, r, ut);
                 // The moving-landmark query returns the whole cluster within 30 m.
                 // Match the footprint filtering used by static obstacles so a
                 // distant vine cannot stop a hand or ray at the same elevation.

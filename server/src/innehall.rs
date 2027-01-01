@@ -54,7 +54,7 @@ fn vakter(v: &mut Vec<(Sort, Vec2, Option<u8>, u16)>) {
     for i in 0..4u8 {
         let b = by(i as usize);
         v.push((Sort::Ledare, b + vec2(4.0, 3.0), Some(i), i as u16));
-        for k in 0..8 { let a = k as f32 * 0.785 + 0.4; v.push((Sort::Folk, b + vec2(a.cos(), a.sin()) * (11.0 + (k % 3) as f32 * 4.0), Some(i), i as u16)); }
+        for k in 0..8 { v.push((Sort::Folk, karna::varld::villages::neighbour(i as usize, k), Some(i), i as u16)); }
         for k in 0..6 { let a = k as f32 * 1.047; v.push((Sort::Vakt, b + vec2(a.cos(), a.sin()) * 47.0, Some(i), 0)); }
         // The people's own mount grazes by the stable
         for k in 0..4 { let a = k as f32 * 1.57 + 0.9; v.push(([Sort::Stenbagge, Sort::Flotare, Sort::Vindlopare, Sort::Ragbock][i as usize], b + vec2(a.cos(), a.sin()) * 62.0, None, 0)); }

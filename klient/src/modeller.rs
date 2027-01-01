@@ -421,6 +421,8 @@ fn vindgaller(b: &mut B, nara: bool) {
 }
 
 /// Things in the landscape. detalj 1 = near, 0 = far.
+/// An orchard tree in flower. The odd number is the near model.
+pub const BLOSSOM: u32 = 236;
 pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     use Objekt::*;
     let mut b = B::ny();
@@ -460,6 +462,15 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
         }
         // The islands' trees that can be felled. The same instance and root at both detail levels.
         Lov if d == 240 || d == 241 => ember_tree::build(&mut b, d == 241),
+        Lov if d & !1 == BLOSSOM => {
+            // The islands' tree in flower. Light petals outside, rose in the folds.
+            b.nat = objekt(Lov, 2 + d % 2);
+            for (c, uv) in b.nat.f.iter_mut().zip(&b.nat.uv).filter(|(_, uv)| (5. ..5.9).contains(&uv[1])) {
+                let light = ((c[1] - 0.3) / 0.6).clamp(0., 1.);
+                let pink = if uv[1] == BLAD && c[1] < 0.42 { [0.82, 0.42, 0.52] } else { [0.93 + 0.07 * light, 0.56 + 0.3 * light, 0.66 + 0.24 * light] };
+                *c = [pink[0], pink[1], pink[2], c[3]];
+            }
+        }
         Lov if d >= 2 => {
             use karna::brus::hash;
             // The cross sections follow the bend all the way to the next fork.

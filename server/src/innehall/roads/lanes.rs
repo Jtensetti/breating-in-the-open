@@ -80,9 +80,8 @@ pub(super) fn extend(a: &mut Atlas) {
         // Keep clear of the practice kit and the village arrival. Walk
         // along the shopfronts between the forge, cottages and stables.
         for j in [0, 2, 3, 4, 6, 7, 8] {
-            let angle = (j as f32 + 0.5) * std::f32::consts::TAU / 9. + 0.35;
-            let d = vec2(angle.cos(), angle.sin());
-            a.lane(key + 32 + j, village + d * 28., d.perp(), i, Market);
+            let (at, along) = karna::varld::villages::errand(home, j);
+            a.lane(key + 32 + j, at, along, i, Market);
         }
         for (j, goal) in [dungeon(home), out * 150., REGION[home].mitt]
             .into_iter()

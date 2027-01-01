@@ -287,7 +287,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             }
             // Worn earth on roads and market squares
             let v = vagar[j * k + i] + (brus(x * 0.3, z * 0.3) - 0.5) * 2.2;
-            let torg = (0..4).map(|i| p.distance(by(i)) - 22.0).chain([p.distance(LA) - 34.0]).fold(1e9, f32::min) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
+            let torg = (0..4).filter(|&i| villages::plan(i).is_none()).map(|i| p.distance(by(i)) - 22.0).chain([villages::off_street(p) * 2.5]).chain([p.distance(LA) - 34.0]).fold(1e9, f32::min) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
             if y > 0.4 && !matches!(m, Mark::Lava | Mark::Vatten) {
                 let road = mjuk(3.6, 1.6, v);
                 if road > 0. {
@@ -397,7 +397,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 // Only test individual blades in cells close enough to touch a road.
                 let track = if !under && vagar[cj*k+ci] < 9. { vag_avst(vec2(x, z)) } else { 9. };
                 // Tufts creep in over the shoulder of a road, thinner toward the ruts.
-                if !under && (track < 2.1 + 1.6 * s(7) || (0..4).any(|i| by(i).distance(vec2(x, z)) < 24.0) || LA.distance(vec2(x, z)) < 36.0) { continue; }
+                if !under && (track < 2.1 + 1.6 * s(7) || villages::off_street(vec2(x, z)) < 0.9 || (0..4).any(|i| villages::plan(i).is_none() && by(i).distance(vec2(x, z)) < 24.0) || LA.distance(vec2(x, z)) < 36.0) { continue; }
                 if harbour && expanse::landings::fixtures().iter().any(|s| s.solid.avst(x,z).0 < 0.25) { continue; }
                 if gallery.is_some_and(|track| track.wear(vec2(x, z)) > 0.12)
                     || apron.is_some_and(|a| a.wear(vec2(x,z)) > 0.12)
@@ -413,6 +413,8 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 // Zero means no flower. Other values select the petal colour.
                 f[3] = if s(4) < if bloom { 0.32 } else if under { 0.12 } else { 0.05 } { 0.25 + (s(5) * 3.0).floor() * 0.25 } else { 0.0 };
                 let mut size = if bloom { 1.07+s(6)*1.12 } else { 0.65 + s(6) * 0.75 } * if track < 3.6 { 0.62 } else { 1. };
+                // People and goats keep the yards short.
+                if !under && villages::off_street(vec2(x, z)) < 14. { size *= 0.4; }
                 let p = vec2(x, z);
                 use woodland::Stand::*;
                 match understory[cj*k+ci] {

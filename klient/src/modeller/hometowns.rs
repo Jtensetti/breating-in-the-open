@@ -3,10 +3,12 @@
 //! Styles 0–9 belong to ordinary buildings, the islands and outer ports.
 use crate::bygg::{B, GLOD, M4, TYG};
 use crate::kit::BRONS;
+use karna::varld::villages::{self, House};
 use karna::varld::{Obj, Objekt, by};
 use karna::{Vec3, vec2, vec3};
 use std::f32::consts::{FRAC_PI_4, FRAC_PI_8, TAU};
 
+pub(crate) mod kettle;
 mod workshops;
 
 pub(crate) const FIRST: u8 = 10;
@@ -33,6 +35,14 @@ pub(crate) fn style(o: &Obj) -> Option<u8> {
         return None;
     }
     let p = vec2(o.pos.x, o.pos.z);
+    if let Some(town) = (KETTLE..=REEDLE).find(|&i| villages::plan(i).is_some() && p.distance_squared(by(i)) < 150. * 150.) {
+        // A planned house says what it is for. Its towers carry the aqueduct.
+        let first = FIRST + town as u8 * STRIDE;
+        if o.sort == Objekt::Torn {
+            return (0..).map_while(|n| villages::pier(town, n)).any(|q| q.distance_squared(p) < 0.25).then_some(first);
+        }
+        return Some(first + match villages::house(p)?.house { House::Inn => 4, House::Cottage => 2, _ => 0 });
+    }
     let town = (KETTLE..=REEDLE).find(|&i| p.distance_squared(by(i)) < 44. * 44.)?;
     let q = p - by(town);
     // The inn at the far end of the square and the north-east beacon
@@ -53,6 +63,9 @@ pub(crate) fn town(style: u8) -> usize {
 /// The object renderer uses Godot yaw. Face local +Z towards the actual
 /// fire, independent of which way the placement ring was enumerated.
 pub(crate) fn facing(style: u8, o: &Obj) -> f32 {
+    if let Some(h) = villages::house(vec2(o.pos.x, o.pos.z)) {
+        return h.yaw;
+    }
     let towards = by(town(style)) - vec2(o.pos.x, o.pos.z);
     towards.x.atan2(towards.y)
 }
@@ -62,6 +75,23 @@ pub(super) fn build(b: &mut B, sort: Objekt, detail: u32) {
     let home = town(id);
     let variant = (id - FIRST) % STRIDE / 2;
     let close = id & 1 != 0;
+    if villages::plan(home).is_some() {
+        if sort == Objekt::Torn {
+            return kettle::pier(b, close);
+        }
+        let house = match (sort, variant) {
+            (Objekt::Smedja, _) => House::Forge,
+            (Objekt::Stall, _) => House::Barn,
+            (_, 1) => House::Cottage,
+            (_, 2) => House::Inn,
+            _ => House::Oven,
+        };
+        // The plan gives one size to each kind, and the model is made in metres.
+        let s = villages::scale(house);
+        let shrink = M4 { x: Vec3::X / s, y: Vec3::Y / s, z: Vec3::Z / s, o: Vec3::ZERO };
+        b.med(shrink, |b| kettle::build(b, house, close));
+        return;
+    }
     if sort == Objekt::Torn {
         beacon(b, home, variant == 2, close);
         return;
@@ -660,10 +690,10 @@ mod tests {
     use karna::varld::{LA, Varld};
 
     #[test]
-    fn four_squares_face_the_fire_and_stay_under_the_vertex_budget() {
+    fn old_rings_face_the_fire_and_stay_under_the_vertex_budget() {
         let world = Varld::ny();
         let mut silhouettes = std::collections::BTreeSet::new();
-        for home in 0..4 {
+        for home in (0..4).filter(|&i| villages::plan(i).is_none()) {
             let at = by(home);
             let fire = vec3(at.x, 10., at.y);
             let mut work = [0; 5];
@@ -728,5 +758,39 @@ mod tests {
         }
         let leth = vec3(LA.x, 11., LA.y);
         world.objekt_nara(leth, 44., |o| assert!(style(o).is_none()));
+    }
+
+    /// The ring locked every door to the fire in the middle. In a planned
+    /// village the door belongs to the street in front of it instead.
+    #[test]
+    fn planned_houses_open_on_their_street_and_keep_their_outline() {
+        let world = Varld::ny();
+        for home in (0..4).filter(|&i| villages::plan(i).is_some()) {
+            let at = by(home);
+            let mut seen = [0; 2];
+            world.objekt_nara(vec3(at.x, 10., at.y), 150., |o| {
+                let Some(style) = style(o) else { return };
+                seen[(o.sort == Objekt::Torn) as usize] += 1;
+                if o.sort != Objekt::Torn && o.pos.distance(vec3(at.x, 10., at.y)) < 84. {
+                    let front = M4::ry(facing(style, o)).v(Vec3::Z) * (o.s * 2.6 + 2.);
+                    let door = vec2(o.pos.x + front.x, o.pos.z + front.z);
+                    assert!(villages::off_street(door) < 4.5, "{o:?}");
+                }
+                let bound = o.hinder().unwrap();
+                let mesh = |lod: u32| crate::modeller::objekt(o.sort, style as u32 + lod);
+                for (lod, most) in [(0, 1500), (1, 9000)] {
+                    let m = mesh(lod);
+                    assert!(m.p.len() / 3 < most, "{:?} {style} {lod}: {}", o.sort, m.p.len() / 3);
+                    assert!(m.n.iter().all(|n| n.is_normalized()));
+                    for p in m.p {
+                        assert!(
+                            o.pos.y + o.s * p.y <= bound.y1 + 0.12 && o.s * p.x.hypot(p.z) <= bound.r + 0.7,
+                            "{:?} {style} {lod} {}", o.sort, p * o.s
+                        );
+                    }
+                }
+            });
+            assert_eq!(seen, [villages::houses(home).unwrap().len(), (0..).map_while(|n| villages::pier(home, n)).count()]);
+        }
     }
 }

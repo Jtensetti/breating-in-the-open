@@ -7,6 +7,7 @@ mod paving;
 pub(crate) use lookouts::tour;
 mod spans;
 mod squares;
+pub(crate) mod village;
 use bygg::{B, M4, Nat};
 use towns::{Building, Layer, Use};
 
@@ -31,7 +32,8 @@ pub fn tile_layers((under, _, _): Nyckel) -> &'static [Layer] {
 /// Ground that carries laid stone, up to 8 cm above the bed. Water, ice and
 /// soot have to be drawn on top of it.
 pub fn paved(q: Vec2) -> bool {
-    (0..4).any(|i| karna::varld::by(i).distance_squared(q) < 25. * 25.)
+    (0..4).any(|i| karna::varld::villages::plan(i).is_none() && karna::varld::by(i).distance_squared(q) < 25. * 25.)
+        || karna::varld::villages::off_street(q) < 0.4
         || karna::varld::LA.distance_squared(q) < 36. * 36.
         || towns::all()
             .iter()
@@ -52,7 +54,7 @@ pub fn district(key: Nyckel) -> bool {
     let (_, tx, tz) = key;
     tile_layers(key).iter().any(|&layer| {
         (tx * 4..tx * 4 + 4)
-            .any(|x| (tz * 4..tz * 4 + 4).any(|z| towns::district(layer, x, z).is_some()))
+            .any(|x| (tz * 4..tz * 4 + 4).any(|z| towns::district(layer, x, z).is_some() || layer == Layer::Reach && village::here(x, z)))
     })
 }
 
@@ -62,6 +64,14 @@ pub fn build(order: Order, world: &Varld) -> Vec<Batch> {
     for &layer in tile_layers(order.nyckel) {
         for x in tx * 4..tx * 4 + 4 {
             for z in tz * 4..tz * 4 + 4 {
+                if layer == Layer::Reach && village::here(x, z) {
+                    let origin = vec3(x as f32 * BIT, 0., z as f32 * BIT);
+                    let mut b = B::ny();
+                    village::draw(&mut b, world, origin, x, z, order.lod);
+                    if !b.nat.tom() {
+                        batches.push(Batch { origin, layer, mesh: b.nat, transparent: false, inside: false });
+                    }
+                }
                 let Some(cell) = towns::district(layer, x, z) else {
                     continue;
                 };

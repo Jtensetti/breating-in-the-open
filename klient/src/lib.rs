@@ -298,6 +298,7 @@ impl Varldsvy {
     #[func] fn picnic_spots(&self) -> VarArray {
         [117, 133].into_iter().map(|i| v3(karna::uppdrag::oplats(i)).to_variant()).collect()
     }
+    #[func] fn village_flows(&self, i: i32) -> VarArray { streets::village::flows(i.max(0) as usize) }
     #[func] fn worksites(&self) -> VarArray {
         karna::uppdrag::worksites().iter().map(|row| {
             varray![v3(row[0]), v3(row[1]), v3(row[2])].to_variant()
@@ -928,7 +929,8 @@ impl Varldsvy {
         for o in obj {
             if self.removed.contains(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager | Objekt::Trade)) { continue; }
             let himmel = o.pos.y > 150. && (matches!(o.sort, Objekt::Lov | Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn) || o.ger()==Some(Sak::Malm));
-            let stil = if o.sort == Objekt::Lov && !himmel && o.pos.y > 0.
+            let stil = if karna::varld::villages::blossom(o) { modeller::BLOSSOM as u8 }
+                else if o.sort == Objekt::Lov && !himmel && o.pos.y > 0.
                 && vec2(o.pos.x, o.pos.z).distance_squared(REGION[0].mitt) < 380.*380. { 240 }
                 else if o.sort == Objekt::Spill { (o.id & 3) as u8 }
                 else if o.sort == Objekt::Waypost { karna::varld::roadside::cargo(o) as u8 } else if o.sort == Objekt::Trade { (o.id >> 8) as u8 } else if karna::varld::sky_houses::locked_beacon(o) { modeller::wick::STYLE }
@@ -952,6 +954,7 @@ impl Varldsvy {
                 let f = match sort {
                     Objekt::Fir | Objekt::Alder | Objekt::Windfall | Objekt::Litter | Objekt::Rush | Objekt::Stubbe |
                     Objekt::Trade | Objekt::Waypost | Objekt::Spill | Objekt::LostLoom => [1., 1., 1.],
+                    Objekt::Lov if stil as u32 == modeller::BLOSSOM => { let h = hash(o.id as i32, 7); [1., 0.88 + 0.16 * h, 0.94 + 0.08 * h] }
                     Objekt::Lov if stil == 240 => [1., 0.84 + 0.22 * hash(o.id as i32, 7), 0.92],
                     Objekt::Torn if matches!(stil, modeller::wick::STYLE | modeller::inkwell::STYLE) => [1., 1., 1.],
                     Objekt::Mur if (modeller::school::FIRST..=modeller::school::LAST).contains(&stil) => [1., 1., 1.],
@@ -1466,7 +1469,7 @@ impl Varldsvy {
 
     /// Flames and light from every hearth that somebody keeps.
     fn hearthlight(&mut self, eye: Vec3, dt: f32, lights: &mut Vec<(f32, Vec3, u32, f32)>) {
-        for &at in &self.neighbours.hearths {
+        for at in self.neighbours.hearths.iter().copied().chain(streets::village::ovens(eye)) {
             let d = at.distance(eye);
             // shortcut: no shadows, so the glow reaches a neighbour's wall. Give it a room box when rooms get reflection probes
             lights.push((d, at + Vec3::Y * 0.9, 0xff9a4a, 13.));

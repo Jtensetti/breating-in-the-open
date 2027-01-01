@@ -111,9 +111,12 @@ void fragment() {
 	} else if (typ == 7) {
 		f *= 0.88 + 0.2 * korn; glod = lin(f) * 0.06; ra = 0.95;
 	} else {
-		float v = abs(n.y) > 0.6 ? b3(vec3(vp.xz * 2.4, TIME * 1.3)) : b3(vec3(vp.x * 3.0, vp.y * 0.9 + TIME * 4.5, vp.z * 3.0));
+		bool falls = abs(n.y) < 0.6;
+		float v = falls ? b3(vec3(vp.x * 7.0, vp.y * 0.55 + TIME * 3.6, vp.z * 7.0)) * 0.7 + 0.3 * b3(vec3(vp.x * 17.0, vp.y * 1.6 + TIME * 7.0, vp.z * 17.0)) : b3(vec3(vp.xz * 2.4, TIME * 1.3));
 		f = mix(vec3(0.07, 0.36, 0.42), vec3(0.42, 0.85, 0.84), v);
 		f = mix(f, vec3(0.93, 1.0, 0.98), smoothstep(0.68, 0.84, v) * 0.8);
+		// Falling water is torn into white threads with blue between them.
+		if (falls) f = mix(vec3(0.38, 0.62, 0.76), vec3(0.95, 0.99, 1.0), smoothstep(0.3, 0.62, v));
 		glod = lin(f) * 0.07; ra = 0.16; bula = v * 0.03; spegling = 0.5;
 	}
 	float bx = dFdx(bula), by = dFdy(bula);
@@ -310,69 +313,54 @@ func bygg(v: Varldsvy) -> void:
 	_orreks_klyfta()
 	_square_alarm()
 
-# ---- Old Kettle: sooty oven houses, a split kettle and the water from the mountain ----
+# ---- Old Kettle: the split kettle, its smoke and the water from the mountain ----
+# Houses, walls, arches and paving stand in Rust, where the server reads them too.
 func _old_kettle() -> void:
 	_borja("OldKettle")
 	var m := _mark(KETTLE)
-	var sten := Color("8d7b72")
-	for n in 9:
-		var a := n / 9.0 * TAU + 0.35
-		var p := _mark(KETTLE + Vector2(cos(a), sin(a)) * 27.0)
-		_ram = Transform3D(Basis(Vector3.UP, a), p)
-		if n == 4:
-			continue   # the stable may keep its open sides
-		if n == 0:
-			_lager = NARA
-			_taktegel(3.12, 2.82, 0.75, 4.05, 6, Color("b8432c"))
-			_skorsten(Vector3(0, 4.4, -0.9), 0.5, 5.2, Color("6f6260"), 9.0)
-			_puff(_ram * Vector3(0, 9.9, -0.9), Color(0.36, 0.33, 0.35, 0.5), 9, 17.0, 3.6, 15.0, 0.5)
-			continue
-		_lager = NARA
-		_murade_vaggar(sten.lerp(Color("a38b78"), _s.randf()), 0.35, true)
-		_taktegel(3.36, 2.36, 1.72, 3.38, 4, Color("bd452d"))
-		_taktegel(1.78, 3.34, 0.3, 4.72, 4, Color("a93b2a"))
-		_ugn()
-		var hog := 5.2 + float((n * 3) % 5) * 0.85
-		_skorsten(Vector3(1.3, 2.6, 0), 0.82, hog, sten, 12.0)
-		_puff(_ram * Vector3(1.3, 3.1 + hog, 0), Color(0.55, 0.5, 0.5, 0.42) if n % 2 == 0 else Color(0.8, 0.77, 0.74, 0.4), 8, 15.0 + n, 3.4, 15.0, 0.35)
-		_lager = NARA
-		_klatterblom(n)
-		# Lines from the roofs to the kettle's stand, high above the yard
-		_ram = Transform3D.IDENTITY
-		_lager = NARA
-		_vimpellina(p + Vector3.UP * 5.2, m + Vector3(cos(a) * 0.4, 7.7, sin(a) * 0.4), 1.4, 17, [Color("c54227"), Color("efc070"), Color("68283a")], n % 2 == 0)
 	_ram = Transform3D(Basis.IDENTITY, m)
 	_grytan()
-	_akvedukt()
 	_ram = Transform3D.IDENTITY
+	var flows: Array = _v.village_flows(0)
+	var tops: PackedVector3Array = flows[0]
+	for n in tops.size():
+		var soot := Color(0.5, 0.46, 0.5, 0.42) if n % 3 == 0 else Color(0.86, 0.82, 0.78, 0.42)
+		_puff(tops[n], soot, 9, 15.0 + n % 4 * 2.0, 3.4, 15.0, 0.35)
+	_vattenled(flows[1])
+	# Flour lifts off the sacks where the bakers sieve, and the wind takes it.
+	for d: Vector2 in [Vector2(10.4, 7.2), Vector2(-11.3, -18.0)]:
+		_puff(_mark(KETTLE + d) + Vector3.UP * 1.0, Color(1.0, 0.93, 0.78, 0.5), 12, 1.4, 0.7, 4.0, 0.0)
+	# Lanterns hang over the two streets people use after dark.
+	_lager = NARA
+	for d: Array in [[Vector2(-2.2, 17.0), Vector2(7.4, 14.2)], [Vector2(-10.9, -21.6), Vector2(-0.6, -30.0)]]:
+		_vimpellina(_mark(KETTLE + d[0]) + Vector3.UP * 3.9, _mark(KETTLE + d[1]) + Vector3.UP * 3.9, 0.9, 0, [], true)
 	_lager = GOLV
-	# Flour is drawn from the bakery towards the air shaft. It shows as a pale streak in the paving.
-	var bageri := KETTLE + Vector2(cos(0.35 + 8.0 / 9.0 * TAU), sin(0.35 + 8.0 / 9.0 * TAU)) * 23.0
-	var schakt := Vector2(12.0, 562.0)
-	var hallfarg := func(p: Vector2, _r: float) -> Color:
-		if p.distance_to(schakt) < 3.6 or p.distance_to(Vector2(-12.0, 562.0)) < 3.6: return Color(0, 0, 0, 0)
-		var f := Color("a08b78").lerp(Color("776a67"), _s.randf())
-		var t := Geometry2D.get_closest_point_to_segment(p, bageri, schakt).distance_to(p)
-		if t < 2.0: f = f.lerp(Color("f0e6d2"), (1.0 - t / 2.0) * 0.75)
-		return f
-	_stenlaggning(KETTLE, 2.6, 22.6, 1.35, hallfarg)
-	for d: Array in [["LongTable", 1, 21.6, 0.0], ["FlourSack", 8, 23.6, 0.32], ["FlourSack", 8, 23.9, 0.36], ["FlourSack", 7, 23.8, -0.05], ["BrokenCart", 4, 33.0, 0.12]]:
-		var a := float(d[1]) / 9.0 * TAU + 0.35 + float(d[3]) * 0.5
-		_rekvisita(d[0], _mark(KETTLE + Vector2(cos(a), sin(a)) * float(d[2])), PI * 0.5 - a, false)
-	for n in [2, 5, 8]:
-		var a: float = n / 9.0 * TAU + 0.35
-		var p := _mark(KETTLE + Vector2(cos(a), sin(a)) * 27.0)
-		_rekvisita("RedLantern", Transform3D(Basis(Vector3.UP, a), p) * Vector3(-2.95, 2.36, 1.0), a, true)
+	for d: Array in [["LongTable", -6.8, 12.3, 0.9], ["FlourSack", 10.4, 7.2, 0.3], ["FlourSack", 11.0, 6.9, 1.2], ["FlourSack", -11.3, -18.0, 0.2], ["BrokenCart", 25.6, 15.2, 0.6]]:
+		_rekvisita(d[0], _mark(KETTLE + Vector2(d[1], d[2])), d[3], false)
 	_ut(210.0)
 
+## The channel runs level from the hill and falls into the basin by the square.
+func _vattenled(led: PackedVector3Array) -> void:
+	_lager = FJARR
+	for i in range(0, led.size() - 1, 2): _bjalk(led[i], led[i + 1], 1.3, 0.1, Color.WHITE, VATTEN)
+	var lip := led[led.size() - 2]
+	var pool := led[led.size() - 1]
+	var ut := ((pool - lip) * Vector3(1, 0, 1)).normalized()
+	var edge := pool + Vector3.UP * (lip.y - pool.y) - ut * 0.5
+	_bjalk(lip, edge, 1.3, 0.12, Color.WHITE, VATTEN)
+	_bjalk(lip + Vector3.DOWN * 0.14, edge + Vector3.DOWN * 0.14, 1.6, 0.16, Color("b9834a"), BRONS)
+	var side := Vector3.UP.cross(ut)
+	_lagg("lada", Transform3D(Basis(side * 0.85, edge - pool + ut * 0.5, ut * 0.12), (edge + pool) * 0.5 + ut * 0.1), Color.WHITE, VATTEN)
+	_lagg("rund", Transform3D(Basis.from_scale(Vector3(1.5, 0.08, 1.5)), pool), Color.WHITE, VATTEN)
+	_puff(pool + Vector3.UP * 0.2, Color(0.9, 0.97, 0.98, 0.35), 6, 1.6, 1.5, 5.0, 0.0)
+
 ## The round wall of the hut gets courses of stone. Door, lantern, windows and oven hatch are left clear.
-func _murade_vaggar(farg: Color, sot: float, ugn: bool) -> void:
+func _murade_vaggar(farg: Color, sot: float) -> void:
 	for rad in 4:
 		for k in 16:
 			var w := (k + 0.5 * (rad % 2)) * TAU / 16.0
 			if absf(angle_difference(w, PI)) < 0.54: continue
 			if rad >= 2 and (absf(angle_difference(w, 0.67)) < 0.34 or absf(angle_difference(w, 2.47)) < 0.34): continue
-			if ugn and rad < 3 and absf(angle_difference(w, 0.0)) < 0.4: continue
 			var ljus := farg.lightened(_s.randf() * 0.1).darkened(_s.randf() * 0.12)
 			_lagg("lada", _radial(w, 2.47 + _s.randf() * 0.05, 0.28 + rad * 0.5, Vector3(0.22, 0.47, 0.9 + _s.randf() * 0.06)), ljus, STEN, 0.0, sot * _s.randf())
 
@@ -406,26 +394,6 @@ func _skorsten(p: Vector3, r: float, h: float, farg: Color, varv: float) -> void
 	_stang(p + Vector3.UP * h * 0.62, p + Vector3.UP * (h * 0.62 + 0.12), r * 0.88, Color("b87840"), BRONS)
 	_stang(p + Vector3.UP * (h + 0.2), p + Vector3.UP * (h + 0.29), r * 0.68, Color("ff7a2a"), GLOD, "rund", 0.0, 0.9)
 	_lager = forra
-
-func _ugn() -> void:
-	_lagg("lada", _radial(0.0, 2.47, 0.8, Vector3(0.16, 0.9, 0.94)), Color("ff6f22"), GLOD, 0.0, 1.35)
-	for k in 9:
-		var t := PI * k / 8.0
-		var y := Vector3(0, sin(t), cos(t))
-		_lagg("lada", Transform3D(Basis(Vector3.RIGHT * 0.32, y * 0.3, Vector3.RIGHT.cross(y) * 0.24), Vector3(2.55, 0.86, 0) + y * 0.63), Color("a89a8c"), STEN)
-	_lagg("lada", _radial(0.0, 2.68, 0.3, Vector3(0.44, 0.14, 1.5)), Color("8f8279"), STEN)
-	_lagg("lada", _radial(0.0, 2.66, 1.82, Vector3(0.36, 0.07, 1.7)), Color("7d5636"), TRA)
-	for k in 5:
-		_lagg("klot", Transform3D(Basis.from_scale(Vector3(0.14, 0.11, 0.16)), Vector3(2.68, 1.92, -0.64 + k * 0.32)), Color("cf8b45").darkened(_s.randf() * 0.2), TEGEL)
-
-func _klatterblom(n: int) -> void:
-	for k in 26:
-		var w := 1.0 + _s.randf() * 1.15 if n % 2 == 0 else -1.7 + _s.randf() * 1.15
-		var y := _s.randf() * 2.5
-		var r := 2.6 + (0.55 if y > 2.2 else 0.05)
-		var stor := 0.1 + _s.randf() * 0.15
-		var farg := Color("f6d8d2").lerp(Color("e58c96"), _s.randf()) if k % 3 != 0 else Color("6f8f4c")
-		_lagg("klump", Transform3D(Basis(Vector3.UP, _s.randf() * TAU).scaled(Vector3(stor, stor * 0.85, stor)), Vector3(cos(w) * r, y, sin(w) * r)), farg, BLAD)
 
 # The four legs turn inward above the rolled lip. The alarm braces and the
 # kettle use the same feet and knees so neither end floats after a resize.
@@ -566,56 +534,6 @@ func _square_alarm() -> void:
 	_ut(132.0)
 	_alarm_tick(base, 0.0, null, true)
 
-## The water for the growers is carried by the towers that already stand around the village.
-func _akvedukt() -> void:
-	_ram = Transform3D.IDENTITY
-	var torn: Array[Vector3] = []
-	for i in [11, 12, 13, 0, 1, 2]:
-		var a: float = i / 14.0 * TAU + 0.22
-		torn.append(_mark(KETTLE + Vector2(cos(a), sin(a)) * 41.0))
-	var sten := Color("a59283")
-	for i in torn.size():
-		var p := torn[i]
-		var w := atan2(p.z - KETTLE.y, p.x - KETTLE.x)
-		_lager = FJARR
-		for d: Array in [[3.72, 0.3, 2.7], [5.0, 2.3, 2.35], [6.2, 0.26, 2.75]]:
-			_lagg("lada", Transform3D(Basis(Vector3.UP, -w).scaled(Vector3(float(d[2]), float(d[1]), float(d[2]))), p + Vector3.UP * float(d[0])), sten.darkened(_s.randf() * 0.1), STEN)
-		if i == torn.size() - 1: continue
-		var q := torn[i + 1]
-		var u := (q - p).normalized()
-		var sid := Vector3.UP.cross(u)
-		_valv(p + u * 1.2 + Vector3.UP * 4.5, q - u * 1.2 + Vector3.UP * 4.5, 1.55, 6.35, 0.5, 1.45, 15, sten)
-		_bjalk(p + Vector3.UP * 6.56, q + Vector3.UP * 6.56, 1.75, 0.42, sten.lightened(0.06), STEN)
-		for s in [-1.0, 1.0]:
-			_bjalk(p + sid * 0.76 * s + Vector3.UP * 6.98, q + sid * 0.76 * s + Vector3.UP * 6.98, 0.24, 0.5, sten.lightened(0.12), STEN)
-		_bjalk(p + Vector3.UP * 6.94, q + Vector3.UP * 6.94, 1.26, 0.14, Color.WHITE, VATTEN)
-		_lager = NARA
-		for k in 30:
-			var t := _s.randf()
-			var s := -1.0 if _s.randf() < 0.6 else 1.0
-			var fall := _s.randf() * _s.randf() * 1.7
-			var stor := 0.17 + _s.randf() * 0.22
-			var farg := Color("f8dfd6").lerp(Color("e9909c"), _s.randf()) if k % 4 != 0 else Color("71904f")
-			_lagg("klump", Transform3D(Basis(Vector3.UP, t * 40.0).scaled(Vector3(stor, stor, stor)), p.lerp(q, t) + sid * s * 0.92 + Vector3.UP * (7.15 - fall)), farg, BLAD)
-	# A cistern at one end, free fall at the other
-	_lager = FJARR
-	var c := torn[0]
-	_stang(c + Vector3.UP * 6.3, c + Vector3.UP * 8.1, 1.5, sten, STEN, "rund", 16.0)
-	_lagg("ring", Transform3D(Basis.from_scale(Vector3(1.6, 2.0, 1.6)), c + Vector3.UP * 7.6), Color("c08348"), BRONS)
-	_stang(c + Vector3.UP * 8.1, c + Vector3.UP * 9.8, 1.85, Color("b5432d"), TEGEL, "spets")
-	var e := torn[torn.size() - 1]
-	var ut := (e - torn[torn.size() - 2]).normalized()
-	_bjalk(e + Vector3.UP * 6.8, e + ut * 2.1 + Vector3.UP * 6.7, 1.3, 0.24, Color("b9834a"), BRONS)
-	var bas := _mark(Vector2(e.x + ut.x * 2.35, e.z + ut.z * 2.35))
-	var tvar := Vector3.UP.cross(ut)
-	_lagg("lada", Transform3D(Basis(tvar * 0.95, Vector3.UP * 6.75, tvar.cross(Vector3.UP) * 0.09), bas + Vector3.UP * 3.4), Color.WHITE, VATTEN)
-	_lagg("rund", Transform3D(Basis.from_scale(Vector3(1.65, 0.12, 1.65)), bas + Vector3.UP * 0.06), Color.WHITE, VATTEN)
-	_lager = NARA
-	for k in 13:
-		var w := k * TAU / 13.0
-		_lagg("klump", Transform3D(Basis(Vector3.UP, w * 3.0) * Basis.from_scale(Vector3(0.42, 0.24, 0.34)), bas + Vector3(cos(w) * 1.75, 0.08, sin(w) * 1.75)), sten, STEN)
-	_puff(bas + Vector3.UP * 0.3, Color(0.9, 0.97, 0.98, 0.35), 6, 1.6, 1.7, 5.0, 0.0)
-
 # ---- Leth. Two working cranes and a balance that never hangs level. ----
 func _leth() -> void:
 	_borja("Leth")
@@ -630,7 +548,7 @@ func _leth() -> void:
 		_lager = NARA
 		if n % 4 < 2:
 			var farg := Color("b9543a") if n % 4 == 0 else Color("3d7f83")
-			_murade_vaggar(kalk, 0.0, false)
+			_murade_vaggar(kalk, 0.0)
 			_taktegel(3.36, 2.36, 1.72, 3.38, 4, farg)
 			_taktegel(1.78, 3.34, 0.3, 4.72, 4, farg.darkened(0.12))
 			_markis(farg.lerp(Color("c98f3a"), 0.4))

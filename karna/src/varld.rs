@@ -31,6 +31,7 @@ mod soil;
 pub use soil::under_mark;
 pub mod vaults;
 pub mod wards;
+pub mod villages;
 pub mod rivers;
 pub mod woodland;
 pub mod strand;
@@ -236,6 +237,11 @@ pub fn road_links() -> Vec<(Vec2, Vec2)> {
     v
 }
 pub fn vagar() -> Vec<(Vec2, Vec2)> {
+    let mut links = surveyed();
+    villages::bend(&mut links);
+    links
+}
+fn surveyed() -> Vec<(Vec2, Vec2)> {
     let mut links = road_links();
     let i = links.iter().position(|&e| e == (by(0),dungeon(0))).unwrap();
     let path = foundry::LANE.into_iter().chain([dungeon(0)]);
@@ -318,7 +324,7 @@ fn surface(x: f32, z: f32, shaped: bool) -> f32 {
     if r0 >= HEM_R { return strand::form(p, if shaped { ytter::blockout(p, r0) } else { ytter::hojd(p, r0) }); }
     let mut h = 9.0 + (fbm(x * 0.006 + 40.0, z * 0.006 + 7.0, 4) - 0.5) * 44.0 + (brus(x * 0.05, z * 0.05) - 0.5) * 1.8;
     h = h.max(2.2 + (h - 2.2) * 0.15);
-    let vag = VAGAR.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(1e9, f32::min));
+    let vag = if shaped { &VAGAR } else { &GAMLA }.with(|v| v.iter().map(|&(a, b)| segavst(p, a, b)).fold(1e9, f32::min));
     let fri = rf(vag, 7.0, 40.0); // 0 on the road, 1 out in the terrain
     {
         // Skeld: the pillar on the summit, the road goes straight up
@@ -367,6 +373,7 @@ fn surface(x: f32, z: f32, shaped: bool) -> f32 {
     if shaped { h = vaults::carve(p, homeland::relief(p, h, r0, vag)); }
     let platt = |h: f32, m: Vec2, r: f32, y: f32| lerp(h, y, rf(p.distance(m), r + 26.0, r));
     for i in 0..4 { h = platt(h, by(i), 44.0, 10.0); h = platt(h, dungeon(i), 20.0, 12.0); }
+    if shaped { h = villages::relief(p, h); }
     h = platt(h, LA, 62.0, 11.0);
     for i in 0..VINDPELARE { h = platt(h, vindpelare(i), 16.0, 12.0); }
     h = lerp(h, 13.0, rf(r0, 90.0, GAP_R + 6.0));
@@ -391,7 +398,11 @@ pub fn hojd_under(x: f32, z: f32) -> f32 {
     let rim=lerp(inkwell::bed(p, h), UNDER + 70.0, mjuk(VARLD_R - 80.0, VARLD_R - 20.0, p.length()));
     expanse::deep::approach_grade(p,rim)
 }
-thread_local! { static VAGAR: Vec<(Vec2, Vec2)> = vagar(); }
+thread_local! {
+    static VAGAR: Vec<(Vec2, Vec2)> = vagar();
+    /// The roads before the villages were laid out. The bedrock below still follows them.
+    static GAMLA: Vec<(Vec2, Vec2)> = surveyed();
+}
 
 /// Distance to the nearest road.
 pub fn vag_avst(p: Vec2) -> f32 {
@@ -439,9 +450,10 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
     if w[0] > 0.5 {
         let reach = p.distance(REGION[0].mitt);
         if h < 5.4 && reach < 340. { return Mark::Lava; }
+        if villages::garden(p) { return Mark::Gras; }
         // The caldera stays bare. Fireweed colonises sheltered folds
         // towards the village. The cart lane is a real break in the fuel.
-        if reach > 135. && h >= 5.9 && p.distance_squared(by(0)) > 22.*22.
+        if reach > 135. && h >= 5.9 && villages::off_street(p) > 4. && p.distance_squared(by(0)) > 46.*46.
             && p.distance_squared(dungeon(0)) > 18.*18.
             && brus(x*0.037+11.,z*0.037)*0.63 + brus(x*0.106,z*0.106+7.)*0.37
                 > lerp(0.69,0.36,mjuk(135.,335.,reach))
@@ -483,6 +495,7 @@ impl Varld {
         underfold::add_stations(&mut objekt);
         inkwell::works(&mut objekt);
         school::place(&mut objekt);
+        villages::add_to(&mut objekt);
         for (i, (under, mut o)) in objekt.into_iter().enumerate() {
             if o.id == 0 { o.id = 0x8000_0000 | i as u32; }
             platser.entry((under, (o.pos.x / BIT).floor() as i32, (o.pos.z / BIT).floor() as i32)).or_default().push(o);
@@ -678,7 +691,7 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     if matches!(mark, Mark::Vatten | Mark::Lava | Mark::Sten) { return None; }
     let grove=woodland::survey(p,b.hojd(lx,lz),mark);
     if p.length_squared() > (HEM_R - 90.).powi(2) { return ytter::vaxt(p, s, t,grove); }
-    if (0..4).any(|i| p.distance(by(i)) < 52.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }
+    if (0..4).any(|i| p.distance(by(i)) < 52.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || villages::taken(p) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }
     if wards::home_lane(p) < 7. || foundry::clear(p) || ytter::stig(p) < 6. || VAGAR.with(|v| v.iter().any(|&(a, b)| segavst(p, a, b) < 6.0)) { return None; }
     if let Some(g)=grove {return woodland::plant(g,p,s,t);}
     if s < 0.13 { return Some(Objekt::Sten); }
@@ -697,12 +710,22 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
 /// Everything that stands in a set place: villages, pillars, gates, sources of elements.
 fn platsobjekt() -> Vec<(bool, Obj)> {
     let mut v = vec![];
-    let mut yta = |sort: Objekt, p: Vec2, s: f32, rot: f32| v.push((false, Obj { sort, pos: vec3(p.x, hojd(p.x, p.y), p.y), s, rot, id: 0 }));
+    let mut yta = |sort: Objekt, p: Vec2, s: f32, rot: f32| {
+        let y = if sort == Objekt::Torn && s == villages::PIER { villages::FOOT } else { hojd(p.x, p.y) };
+        v.push((false, Obj { sort, pos: vec3(p.x, y, p.y), s, rot, id: 0 }));
+    };
     let ring = |m: Vec2, n: usize, r: f32, fas: f32| (0..n).map(move |i| { let a = i as f32 / n as f32 * 6.2832 + fas; (m + vec2(a.cos(), a.sin()) * r, a) });
     for i in 0..4 {
         let b = by(i);
-        for (n, (p, a)) in ring(b, 9, 27.0, 0.35).enumerate() { yta(if n == 0 { Objekt::Smedja } else if n == 4 { Objekt::Stall } else { Objekt::Hydda }, p, 1.0, -a); }
-        for (p, a) in ring(b, 14, 41.0, 0.22) { if VAGAR.with(|v| v.iter().all(|&(x, y)| segavst(p, x, y) > 6.0)) { yta(Objekt::Torn, p, 0.45, a); } }
+        let houses = villages::houses(i);
+        for (n, (p, a)) in ring(b, 9, 27.0, 0.35).enumerate() { let (p, s, a) = houses.map_or((p, 1.0, a), |h| (h[n].at, h[n].s, -h[n].yaw)); yta(if n == 0 { Objekt::Smedja } else if n == 4 { Objekt::Stall } else { Objekt::Hydda }, p, s, -a); }
+        // The old roads decide how many towers there are, so that later ids stay.
+        let towers = ring(b, 14, 41.0, 0.22).filter(|&(p, _)| GAMLA.with(|v| v.iter().all(|&(x, y)| segavst(p, x, y) > 6.0)));
+        let towers: Vec<_> = towers.collect();
+        for (n, (p, a)) in towers.into_iter().enumerate() {
+            let Some(q) = villages::pier(i, n) else { yta(Objekt::Torn, p, 0.45, a); continue };
+            yta(Objekt::Torn, q, villages::PIER, a);
+        }
         yta(Objekt::Lager, b, 1.0, 0.0);
         let m = REGION[i].mitt;
         yta(Objekt::Pelare, m, 1.0, 0.0);

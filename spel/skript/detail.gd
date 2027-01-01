@@ -1,6 +1,6 @@
 extends RefCounted
-## Holds 30 frames a second on a hot or slow computer. It looks at the median of
-## the last 45 frames and gives up crisp shadow, far shapes and sharpness, in
+## Holds 30 frames a second on a hot or slow computer. It looks at the median and
+## the slowest twentieth of the last 45 frames and gives up crisp shadow, far shapes and sharpness, in
 ## that order. The player's own graphics setting is the best it ever goes back to.
 
 const STEPS := [
@@ -11,11 +11,13 @@ const STEPS := [
 	{"map": 1024, "reach": 0.0, "shape": 5.0, "scale": 0.6},
 ]
 const SLOW := 0.029   # seconds; leaves 4 ms for uneven frames under 33
+const LIMIT := 0.033  # the slowest twentieth may not pass this either
 const FAST := 0.019
 
 var step := 0
 var _times: Array[float] = []
 var _calm := 0.0
+var _rough := 0
 var _patience := 8.0
 
 ## Takes one frame in seconds. True when the step changed.
@@ -24,9 +26,11 @@ func feed(dt: float) -> bool:
 	if _times.size() < 45: return false
 	_times.sort()
 	var usual := _times[22]
+	_rough = _rough + 1 if _times[42] > LIMIT else 0   # a loading hitch can straddle two looks
 	_times.clear()
-	if usual > SLOW and step < STEPS.size() - 1:
+	if (usual > SLOW or _rough > 2) and step < STEPS.size() - 1:
 		step += 1
+		_rough = 0
 		_calm = 0.0
 		_patience = minf(_patience * 2.0, 240.0)   # each setback waits longer before trying again
 		return true

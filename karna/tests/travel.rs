@@ -282,6 +282,9 @@ fn ash_costs_more_off_the_cart_road_and_a_deck_spares_the_mount() {
                 let p = vec3(x, world.hojd(x, z, false), z);
                 (o.marktyp(p) == Mark::Aska
                     && o.normal(p).y > 0.94
+                    // The step goes along +Z. Past 0.18 a climb has its own cost,
+                    // and the road out of the village now climbs at the first sample.
+                    && o.normal(p).z > -0.17
                     && o.vatten(p) < p.y
                     && (vag_avst(vec2(x, z)) < 3.) == (x == 0.))
                     .then_some(p)

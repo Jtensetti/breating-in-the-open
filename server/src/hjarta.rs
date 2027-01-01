@@ -89,7 +89,7 @@ fn las_kar(s: &str) -> serde_json::Result<Data> {
     if let Some(deck) = o_hojd(p) {
         d.pos.y = p.y.max(deck);
     }
-    if far { d.pos = towns::restore(d.pos); }
+    d.pos = if far { towns::restore(d.pos) } else { karna::varld::villages::restore(d.pos) };
     Ok(d)
 }
 
