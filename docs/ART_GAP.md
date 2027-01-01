@@ -21,7 +21,9 @@ Brindlewick also has [E1](plates/E1.webp). Reedle has [G1](plates/G1.webp) and [
 
 ## What to close
 
-A row is `DONE` when a picture from the running game, taken with the normal player camera, stands beside its target and the named fault is gone. It stays `OPEN` if only the code or a test says so.
+A row goes from `OPEN` to `READY_FOR_REVIEW` when pictures from the running game, taken with the normal player camera, stand beside their target and the named fault is gone. It stays `OPEN` if only the code or a test says so. Only the owner's approval makes it `CLOSED`.
+
+AG-08 to AG-14 cover the whole world. One good place does not finish them. Show each in the wet west, snow, desert, ash, a town and a home village where it applies.
 
 | ID | Status | What the pictures show | What the code says | Done when |
 |---|---|---|---|---|
@@ -48,6 +50,9 @@ A row is `DONE` when a picture from the running game, taken with the normal play
 | AG-21 | OPEN | Stone, wood, metal and cloth look alike | Most surfaces share one dull finish | Brass, glass, iron, suede and stone differ at a glance, without their colour |
 | AG-22 | OPEN | Forms run together against the background | No outline exists | Try a thin, warm-dark line that fades with distance. Keep it only if the picture and the frame time are better for it |
 | AG-23 | OPEN | Not in the reviews | 10–29 ms per frame when cool and 66–96 ms when the owner's fanless MacBook is probably hot | The limit in the goal holds on that computer after fifteen minutes |
+| AG-24 | OPEN | Wild grass and grain stand in streets, on steps and against walls | Crops stop 2.2 m short since `f71df7d8`. Wild grass keeps only 0.18 m | No wild grass comes through a floor, step, street or wall in any town or village. Low weeds may grow in the joint along a wall |
+| AG-25 | OPEN | Ice and springs are flat sheets of one colour | Ice has one tint and a crack pattern. Springs use the common water | Ice shows depth and dark holes as in [F3](plates/F3.webp). Stepped springs fall from pool to pool as in [Q3](plates/Q3.webp) |
+| AG-26 | OPEN | Kite's End has the gate, the trees and the brook, without the picture's path, framing and depth | Not compared side by side yet | The first view at Kite's End matches [its image](art/kites-end.webp), [A4](plates/A4.webp) and [B4](plates/B4.webp) in layout, light and colour |
 
 ## Where the reviews are wrong
 
@@ -61,4 +66,7 @@ The reviewer had pictures and no code. These points change the work, not the ver
 
 ## What this says about the record
 
-Several rows were marked VERIFIED because the thing existed and a picture showed it. The pictures did not show that it was good. Review these against the table above and reopen those that fail: ARC-003, ARC-004, ARC-009, ARC-039, ARC-043, SET-003, VAR-016, VAR-022, VAR-041, REN-014, REN-020, LGT-008, LGT-012 to LGT-018, ATM-001, ATM-003, ATM-006, ATM-009, BOS-001, DNG-012, TST-ARC-004, TST-VIS-005, TST-VIS-013 to TST-VIS-016 and TST-VIS-022.
+Several rows were marked VERIFIED because the thing existed and a picture showed it. The pictures did not show that it was good. Each was held against the table above on 1 January 2027.
+
+- **Reopened, 20 rows:** SET-003, ARC-009, ARC-043, VAR-022, VAR-041, REN-014, REN-020, LGT-008, LGT-012, LGT-016, ATM-001, ATM-003, ATM-006, ATM-009, BOS-001, TST-VIS-005, TST-VIS-013, TST-VIS-014, TST-VIS-016 and TST-VIS-022.
+- **Kept, 12 rows:** ARC-003, ARC-004, ARC-039 and TST-ARC-004 concern the large towns, where streets were measured and walked. VAR-016 asks for varied dye, which is there, though AG-15 covers how it looks. LGT-013, LGT-014, LGT-015, LGT-017, LGT-018 and TST-VIS-015 show light that follows the hour, weather, land and lamp. DNG-012 rests on four dungeons played to the end.
