@@ -1,0 +1,2928 @@
+{
+  "id": "833",
+  "scenario": "gust",
+  "sha256": "e8dac18dd680d8d2e3e4923c8d1ad902433112517d405779909c9591ee315114",
+  "hz": 60,
+  "profile": {
+    "bear_fur": {
+      "absorbency": 0.82,
+      "char_affinity": 0.82,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.72,
+      "dye_variation": 0.32,
+      "flexibility": 0.57,
+      "frost_affinity": 0.9,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.78,
+      "roughness": 0.92,
+      "tile_m": 0.12,
+      "water_film": 0.18
+    },
+    "canvas": {
+      "absorbency": 0.72,
+      "char_affinity": 0.87,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.8,
+      "dye_variation": 0.29,
+      "flexibility": 0.37,
+      "frost_affinity": 0.74,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.64,
+      "roughness": 0.83,
+      "tile_m": 0.1,
+      "water_film": 0.22
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_833_pockets": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 19,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Cream brush": {
+      "peak_mm": 0.7193796634674072,
+      "over_0_1mm": 795,
+      "phase_peak_mm": {
+        "0": 0.7193796634674072,
+        "2": 0.700273871421814,
+        "6": 0.4801402688026428
+      }
+    },
+    "Left cup ear": {
+      "peak_mm": 0.4414937198162079,
+      "over_0_1mm": 797,
+      "phase_peak_mm": {
+        "0": 0.4414937198162079,
+        "2": 0.4291587769985199,
+        "6": 0.2890019714832306
+      }
+    },
+    "Right cup ear": {
+      "peak_mm": 0.44265851378440857,
+      "over_0_1mm": 794,
+      "phase_peak_mm": {
+        "0": 0.44265851378440857,
+        "2": 0.42327678203582764,
+        "6": 0.27591457962989807
+      }
+    },
+    "Left coin pocket": {
+      "peak_mm": 1.103013038635254,
+      "over_0_1mm": 806,
+      "phase_peak_mm": {
+        "0": 1.103013038635254,
+        "2": 1.067948818206787,
+        "6": 0.8028758764266968
+      }
+    },
+    "Right coin pocket": {
+      "peak_mm": 1.0580600500106812,
+      "over_0_1mm": 769,
+      "phase_peak_mm": {
+        "0": 1.0580600500106812,
+        "2": 0.983674168586731,
+        "6": 0.6615930795669556
+      }
+    },
+    "Market apron": {
+      "peak_mm": 1.4806694984436035,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 1.4806694984436035,
+        "2": 1.384202241897583,
+        "6": 1.0525838136672974
+      }
+    },
+    "Rear apron": {
+      "peak_mm": 0.869453489780426,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 0.869453489780426,
+        "2": 0.8129203915596008,
+        "6": 0.6052935719490051
+      }
+    },
+    "Long tie": {
+      "peak_mm": 0.32666629552841187,
+      "over_0_1mm": 662,
+      "phase_peak_mm": {
+        "0": 0.32666629552841187,
+        "2": 0.32099875807762146,
+        "6": 0.233133003115654
+      }
+    },
+    "Short tie": {
+      "peak_mm": 0.1526925265789032,
+      "over_0_1mm": 273,
+      "phase_peak_mm": {
+        "0": 0.1526925265789032,
+        "2": 0.14254578948020935,
+        "6": 0.09738929569721222
+      }
+    }
+  },
+  "pairs": {
+    "Cream brush / Left cup ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Right cup ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Left coin pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Right coin pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Market apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Rear apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right cup ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left coin pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right coin pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Market apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Rear apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left coin pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right coin pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Market apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Rear apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Right coin pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Market apron": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 5,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 256
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 256
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 256
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 256
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Rear apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Market apron": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 241
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 241
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 241
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 241
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Rear apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Rear apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Long tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Short tie": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Short tie": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 667,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 99
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 95
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 95
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 97
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Cream brush / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Cheeks and crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 469,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 53
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 53
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 51
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right cup ear / Cheeks and crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 375,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 53
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 53
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 53
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 53
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Cheeks and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Cloth girdle": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 192,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 19
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 19
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 19
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 19
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left cup ear / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Cloth girdle": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 14,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 18
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Rear apron / Cloth girdle": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 33,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 121
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 121
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 121
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 121
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Long tie / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Cloth girdle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Cropped apple jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Cropped apple jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Cropped apple jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Cropped apple jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Cropped apple jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Cropped apple jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Cropped apple jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Cropped apple jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Cropped apple jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Gathered shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Gathered shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Gathered shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Gathered shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Gathered shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Gathered shirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 50
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Rear apron / Gathered shirt": {
+      "authored": 716,
+      "candidate": 716,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 22
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Long tie / Gathered shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Gathered shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Gaze and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Left apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Left apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Left apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Left apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Left apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Left apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Left boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Left jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Left jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Left jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Left jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Left jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Left jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Left linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Left linen cuff": {
+      "authored": 5,
+      "candidate": 5,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            302,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "crossfade",
+            303,
+            0
+          ],
+          "triangle_pair_count": 55
+        },
+        {
+          "sample": [
+            "crossfade",
+            304,
+            0
+          ],
+          "triangle_pair_count": 39
+        },
+        {
+          "sample": [
+            "crossfade",
+            305,
+            0
+          ],
+          "triangle_pair_count": 6
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Left linen cuff": {
+      "authored": 2,
+      "candidate": 2,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            301,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "crossfade",
+            302,
+            0
+          ],
+          "triangle_pair_count": 59
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Market apron / Left linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Left linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left linen cuff": {
+      "authored": 7,
+      "candidate": 7,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            14,
+            0
+          ],
+          "triangle_pair_count": 25
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            77,
+            6
+          ],
+          "triangle_pair_count": 13
+        },
+        {
+          "sample": [
+            "crossfade",
+            253,
+            6
+          ],
+          "triangle_pair_count": 25
+        },
+        {
+          "sample": [
+            "crossfade",
+            305,
+            0
+          ],
+          "triangle_pair_count": 106
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short tie / Left linen cuff": {
+      "authored": 3,
+      "candidate": 3,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            305,
+            0
+          ],
+          "triangle_pair_count": 95
+        },
+        {
+          "sample": [
+            "crossfade",
+            306,
+            0
+          ],
+          "triangle_pair_count": 63
+        },
+        {
+          "sample": [
+            "crossfade",
+            307,
+            0
+          ],
+          "triangle_pair_count": 27
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Cream brush / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Left paw": {
+      "authored": 4,
+      "candidate": 4,
+      "introduced": 0,
+      "changed_triangle_pairs": 4,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            303,
+            0
+          ],
+          "triangle_pair_count": 251
+        },
+        {
+          "sample": [
+            "crossfade",
+            304,
+            0
+          ],
+          "triangle_pair_count": 81
+        },
+        {
+          "sample": [
+            "crossfade",
+            306,
+            0
+          ],
+          "triangle_pair_count": 130
+        },
+        {
+          "sample": [
+            "crossfade",
+            307,
+            0
+          ],
+          "triangle_pair_count": 115
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Left paw": {
+      "authored": 2,
+      "candidate": 2,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            301,
+            0
+          ],
+          "triangle_pair_count": 182
+        },
+        {
+          "sample": [
+            "crossfade",
+            302,
+            0
+          ],
+          "triangle_pair_count": 201
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Market apron / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left paw": {
+      "authored": 3,
+      "candidate": 3,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            306,
+            0
+          ],
+          "triangle_pair_count": 85
+        },
+        {
+          "sample": [
+            "crossfade",
+            307,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "crossfade",
+            308,
+            0
+          ],
+          "triangle_pair_count": 36
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short tie / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left sleeve": {
+      "authored": 12,
+      "candidate": 12,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            13,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            14,
+            0
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            15,
+            0
+          ],
+          "triangle_pair_count": 26
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            77,
+            6
+          ],
+          "triangle_pair_count": 24
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short tie / Left sleeve": {
+      "authored": 6,
+      "candidate": 6,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            303,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "crossfade",
+            304,
+            0
+          ],
+          "triangle_pair_count": 76
+        },
+        {
+          "sample": [
+            "crossfade",
+            305,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "crossfade",
+            306,
+            0
+          ],
+          "triangle_pair_count": 70
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Cream brush / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Left trousers": {
+      "authored": 172,
+      "candidate": 171,
+      "introduced": 0,
+      "changed_triangle_pairs": 6,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            11,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            12,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            13,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            14,
+            0
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Muzzle and smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Right apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Right apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Right apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Right apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Right apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right apple and sprig": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Right jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Right jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Right jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Right jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Right jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right jacket tabs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Right linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Right linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Right linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Right linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Right linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right linen cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Right sleeve": {
+      "authored": 4,
+      "candidate": 4,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            100,
+            6
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            101,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            102,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            103,
+            0
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Rear apron / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right sleeve": {
+      "authored": 7,
+      "candidate": 7,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            100,
+            6
+          ],
+          "triangle_pair_count": 39
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            101,
+            0
+          ],
+          "triangle_pair_count": 41
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            102,
+            0
+          ],
+          "triangle_pair_count": 41
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            103,
+            0
+          ],
+          "triangle_pair_count": 48
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Cream brush / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Right trousers": {
+      "authored": 199,
+      "candidate": 198,
+      "introduced": 0,
+      "changed_triangle_pairs": 6,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            11,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            12,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            13,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            14,
+            0
+          ],
+          "triangle_pair_count": 8
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Market apron / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear apron / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tie / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream brush / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cup ear / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cup ear / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left coin pocket / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right coin pocket / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Market apron / Side knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 76
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 76
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 76
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 76
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Rear apron / Side knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long tie / Side knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 137,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 178
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 178
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 178
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 178
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short tie / Side knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 83,
+      "peaks": [
+        {
+          "sample": [
+            "action_833_pockets",
+            0,
+            0
+          ],
+          "triangle_pair_count": 139
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            1,
+            0
+          ],
+          "triangle_pair_count": 139
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            2,
+            0
+          ],
+          "triangle_pair_count": 139
+        },
+        {
+          "sample": [
+            "action_833_pockets",
+            3,
+            0
+          ],
+          "triangle_pair_count": 139
+        }
+      ],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_833_pockets": {
+      "baseline_hits": 2307,
+      "candidate_checks": 1646182,
+      "rejections": 10
+    },
+    "crossfade": {
+      "baseline_hits": 1275,
+      "candidate_checks": 3877684,
+      "rejections": 7
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 1928640,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 79,
+      "candidate_checks": 945198,
+      "rejections": 2
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 1251264,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 1138368,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 196587
+}
