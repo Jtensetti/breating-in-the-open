@@ -1,0 +1,564 @@
+{
+  "id": "V105",
+  "scenario": "gust",
+  "sha256": "1aaa5232d473d72b401a83e8f4638d4516290b43849761acd280ffb0b2c4e83a",
+  "hz": 60,
+  "profile": {
+    "crest_hair": {
+      "absorbency": 0.58,
+      "char_affinity": 0.76,
+      "contact_cue": "hair",
+      "corrosion_affinity": 0.0,
+      "damping": 0.48,
+      "dye_variation": 0.25,
+      "flexibility": 0.86,
+      "frost_affinity": 0.72,
+      "map": "hair",
+      "metallic": 0.0,
+      "normal_strength": 0.62,
+      "roughness": 0.59,
+      "tile_m": 0.1,
+      "water_film": 0.48
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_V105_points": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Short crest": {
+      "peak_mm": 7.518517017364502,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 7.518517017364502,
+        "2": 7.3728742599487305,
+        "6": 6.061809062957764
+      }
+    }
+  },
+  "pairs": {
+    "Short crest / Broad belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Cheeks and nose bridge": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "peaks": [
+        {
+          "sample": [
+            "action_V105_points",
+            0,
+            0
+          ],
+          "triangle_pair_count": 573
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            1,
+            0
+          ],
+          "triangle_pair_count": 573
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            2,
+            0
+          ],
+          "triangle_pair_count": 572
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            3,
+            0
+          ],
+          "triangle_pair_count": 575
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short crest / Combed hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "peaks": [
+        {
+          "sample": [
+            "action_V105_points",
+            0,
+            0
+          ],
+          "triangle_pair_count": 550
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            1,
+            0
+          ],
+          "triangle_pair_count": 552
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            2,
+            0
+          ],
+          "triangle_pair_count": 554
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            3,
+            0
+          ],
+          "triangle_pair_count": 554
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short crest / Fitted jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left elbow cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left heel coil": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left horn": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 275,
+      "peaks": [
+        {
+          "sample": [
+            "action_V105_points",
+            0,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            1,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            2,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            3,
+            0
+          ],
+          "triangle_pair_count": 18
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short crest / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left shoe laces": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left tapered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left temple wave": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "peaks": [
+        {
+          "sample": [
+            "action_V105_points",
+            0,
+            0
+          ],
+          "triangle_pair_count": 880
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            1,
+            0
+          ],
+          "triangle_pair_count": 882
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            2,
+            0
+          ],
+          "triangle_pair_count": 884
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            3,
+            0
+          ],
+          "triangle_pair_count": 884
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short crest / Left tool case": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left trouser darts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left upper": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Left webbing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Orange vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right heel coil": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right horn": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 247,
+      "peaks": [
+        {
+          "sample": [
+            "action_V105_points",
+            0,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            1,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            2,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            3,
+            0
+          ],
+          "triangle_pair_count": 16
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short crest / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right shoe laces": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right tapered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right temple wave": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 809,
+      "peaks": [
+        {
+          "sample": [
+            "action_V105_points",
+            0,
+            0
+          ],
+          "triangle_pair_count": 905
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            1,
+            0
+          ],
+          "triangle_pair_count": 903
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            2,
+            0
+          ],
+          "triangle_pair_count": 903
+        },
+        {
+          "sample": [
+            "action_V105_points",
+            3,
+            0
+          ],
+          "triangle_pair_count": 903
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short crest / Right tool case": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right trouser darts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right upper": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Right webbing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short crest / Work collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_V105_points": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 28315
+}

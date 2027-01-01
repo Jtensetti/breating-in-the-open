@@ -1,0 +1,22 @@
+{
+  "id": "V105",
+  "reviewed": true,
+  "pose": ["action_V105_points", 64, 2],
+  "views": ["front", "quarter", "rear", "crest-horn-collar close-up", "metal-hand-case close-up", "heel-coils close-up"],
+  "observations": [
+    "Authored/live pairs use identical orthographic cameras and the same imported squat pose.",
+    "The short white crest shows a subtle bounded response while both curled horns, head, collar and face remain pose-matched.",
+    "The left metallic forearm/fingers and rigid tan case remain exactly pose-matched; the fingers visibly reach the case without sampled mesh overlap.",
+    "Both shoes remain on the same captured plane and the heel-coil close-up remains pose-matched.",
+    "The orange cropped work vest, broad tan webbing, dark balloon trousers, paired cases and heavy curled horns preserve the concept's primary silhouette."
+  ],
+  "concept_deviations": [
+    "The game mesh is deliberately low-poly: face planes, hair clumps, horn ridges, fabric folds and fasteners are much coarser than the painted concept.",
+    "Freckles, fabric wear, small seams and most surface microdetail from the concept are absent or simplified.",
+    "The vest opening is less deeply modeled and the torso/chest volume is less pronounced than the concept sheet.",
+    "The white crest is blockier and longer over the forehead; the horns are lighter and less densely ridged.",
+    "The montage is a Blender CPU-skinned material approximation, not a Godot GPU image or hardware-performance measurement."
+  ],
+  "pose_sheet_consistency": "The selected source frame is the 60 Hz counterpart of pose-sheet frame 32: deep squat, symmetric knee bend, planted shoes and compressed heel joints.",
+  "accepted_for_live_response_review": true
+}

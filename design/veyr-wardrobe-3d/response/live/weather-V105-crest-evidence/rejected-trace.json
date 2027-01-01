@@ -1,0 +1,12 @@
+{
+  "id": "V105",
+  "trace": "unguarded-overdrive",
+  "disposition": "rejected",
+  "reason": "This calibration-only trace bypasses the production guard and drives the crest at the shared layer maximum of 25 degrees instead of V105's fitted 4-degree release budget. It is rejected on lifecycle and ownership policy even though the discrete 809-pose BVH audit happened to find zero introduced intersections.",
+  "sampled_peak_vertex_displacement_mm": 46.72356033325195,
+  "release_peak_vertex_displacement_mm": 7.518517017364502,
+  "sampled_introduced_intersections": 0,
+  "guard_bypassed": true,
+  "collision_closure_claim": false,
+  "honest_limit": "Zero sampled intersections does not establish continuous-time collision safety and does not make an unguarded calibration trace releasable."
+}

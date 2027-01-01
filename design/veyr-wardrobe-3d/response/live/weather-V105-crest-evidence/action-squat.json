@@ -1,0 +1,156 @@
+{
+  "id": "V105",
+  "source_sha256": "1aaa5232d473d72b401a83e8f4638d4516290b43849761acd280ffb0b2c4e83a",
+  "clip": "action_V105_points",
+  "sample_rate_hz": 60,
+  "frames": 129,
+  "squat_knees": {
+    "Left": {
+      "range_degrees": [
+        21.356035232543945,
+        87.59847259521484
+      ],
+      "travel_degrees": 66.24243927001953
+    },
+    "Right": {
+      "range_degrees": [
+        21.356035232543945,
+        87.59847259521484
+      ],
+      "travel_degrees": 66.24243927001953
+    }
+  },
+  "heels_planted": {
+    "Left": {
+      "lowest_vertex_range_m": [
+        -0.09861140698194504,
+        -0.09853191673755646
+      ],
+      "planted_plane_jitter_mm": 0.07949024438858032,
+      "reference_plane_m": -0.09861099720001221
+    },
+    "Right": {
+      "lowest_vertex_range_m": [
+        -0.09861140698194504,
+        -0.09853191673755646
+      ],
+      "planted_plane_jitter_mm": 0.07949024438858032,
+      "reference_plane_m": -0.09861099720001221
+    }
+  },
+  "spring_coil_compression": {
+    "Left": {
+      "foot_to_coil_joint_range_mm": [
+        95.85078430175781,
+        113.99713897705078
+      ],
+      "sampled_compression_mm": 18.146350860595703
+    },
+    "Right": {
+      "foot_to_coil_joint_range_mm": [
+        95.85078430175781,
+        113.99713897705078
+      ],
+      "sampled_compression_mm": 18.146350860595703
+    }
+  },
+  "hip_descent": {
+    "captured_global_pose_z_range_m": [
+      -0.12622225284576416,
+      0.0
+    ],
+    "sampled_descent_mm": 126.22225189208984,
+    "note": "The GLB skeleton-space rest offset cancels; descent is the imported hips global-pose travel."
+  },
+  "metal_finger_reach_to_tan_case": {
+    "sections": [
+      "Left hand",
+      "Left tool case"
+    ],
+    "minimum_sampled_vertex_gap_mm": 11.388711536063616,
+    "minimum_gap_frame_60hz": 85,
+    "maximum_sampled_vertex_gap_mm": 147.81745797413052,
+    "triangle_intersection_frames": []
+  },
+  "live_layer_non_interference": {
+    "live_owned_bones": [
+      "crest"
+    ],
+    "maximum_animator_owned_bone_matrix_drift": 0.0,
+    "bone_matrix_drift": {
+      "hips": 0.0,
+      "thigh.L": 0.0,
+      "shin.L": 0.0,
+      "foot.L": 0.0,
+      "coil.L": 0.0,
+      "hand.L": 0.0,
+      "thigh.R": 0.0,
+      "shin.R": 0.0,
+      "foot.R": 0.0,
+      "coil.R": 0.0,
+      "hand.R": 0.0
+    },
+    "maximum_animator_owned_section_vertex_drift_mm": 0.0,
+    "section_vertex_drift_mm": {
+      "Left hand": 0.0,
+      "Left tool case": 0.0,
+      "Right hand": 0.0,
+      "Right tool case": 0.0,
+      "Left shoe": 0.0,
+      "Right shoe": 0.0,
+      "Left heel coil": 0.0,
+      "Right heel coil": 0.0,
+      "Left leg": 0.0,
+      "Right leg": 0.0
+    }
+  },
+  "published_pose_record_crosscheck": {
+    "pose_record_work_frames_30hz": 65,
+    "pose_record_ranges": {
+      "Left_knee_deg": [
+        21.356038,
+        87.598453
+      ],
+      "Left_coil_height_m": [
+        0.055057,
+        0.076752
+      ],
+      "Left_heel_m": [
+        -0.0,
+        0.0
+      ],
+      "Right_knee_deg": [
+        21.356038,
+        87.598453
+      ],
+      "Right_coil_height_m": [
+        0.055057,
+        0.076752
+      ],
+      "Right_heel_m": [
+        -0.0,
+        0.0
+      ],
+      "metal_hand_to_case_m": [
+        0.000887,
+        0.146108
+      ],
+      "hip_m": [
+        0.673038,
+        0.898163
+      ]
+    },
+    "captured_even_frame_knee_range_degrees": [
+      21.356035232543945,
+      87.59847259521484
+    ]
+  },
+  "accepted": true,
+  "limits": [
+    "Knee travel uses the angle between imported thigh/shin local Y axes in global pose.",
+    "Heel planting is a stable lowest-shoe-vertex plane in skeleton space; it is not a force/contact solve.",
+    "Coil compression is foot-to-coil joint travel because the imported action translates the coil joint rather than scaling the visible coil mesh.",
+    "Hand/case reach is a 60 Hz vertex-gap and triangle-BVH check; it does not prove grip force or continuous-time clearance.",
+    "The captured mesh-to-mesh minimum is 11.39 mm, unlike the pose report's 0.887 mm point metric; this package reports both rather than treating unlike methods as equivalent."
+  ]
+}
