@@ -32,8 +32,7 @@ pub fn tile_layers((under, _, _): Nyckel) -> &'static [Layer] {
 /// Ground that carries laid stone, up to 8 cm above the bed. Water, ice and
 /// soot have to be drawn on top of it.
 pub fn paved(q: Vec2) -> bool {
-    (0..4).any(|i| karna::varld::villages::plan(i).is_none() && karna::varld::by(i).distance_squared(q) < 25. * 25.)
-        || karna::varld::villages::off_street(q) < 0.4
+    karna::varld::villages::off_street(q) < 0.4
         || karna::varld::LA.distance_squared(q) < 36. * 36.
         || towns::all()
             .iter()

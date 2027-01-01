@@ -35,6 +35,11 @@ render_mode unshaded;
 global uniform vec3 sunward;        // toward the sun, in world space
 global uniform vec3 sunlight;       // linear colour times energy
 global uniform vec3 skylight;       // the flat ambient, linear
+// Near land gets its sun in a second pass, and this renderer adds the two after
+// encoding them for the screen. Add them the same way, or snow goes grey at the seam.
+vec3 both(vec3 albedo, vec3 sun) {
+	return pow(pow(albedo * skylight, vec3(0.4545)) + pow(albedo * max(sun, vec3(0.0)), vec3(0.4545)), vec3(2.2));
+}
 #endif
 
 // Passing clouds dim the land in wide, soft patches. After dark the eye keeps

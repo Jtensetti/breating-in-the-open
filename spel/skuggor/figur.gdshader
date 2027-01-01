@@ -439,7 +439,7 @@ void vertex() {
 		f = mix(f, vec3(0.33,0.94,0.83),amp);
 		glod = 0.18 + 0.25*amp + 0.35*amp*fas;
 	}
-	materialtyp = float(yta);
+	materialtyp = yta == 19 ? 16.3 : float(yta); // the hearth pane is a lamp pane that stays lit
 	blixt = (fl & 32) != 0 ? 1.0 : 0.0; is_ = frusen ? 1.0 : (fl & 8) != 0 ? 0.35 : 0.0;
 	if ((fl & 1) != 0) { f = mix(f, vec3(1.0, 0.45, 0.12), 0.25); }
 	if ((fl & 2) != 0) { f *= 0.72; }
@@ -507,6 +507,7 @@ void fragment() {
 		if (materialtyp > 15.5) {
 			// Lamplight gathers low on the paper and fades toward the head.
 			float lamp = smoothstep(0.35, 0.8, lampor);
+			if (materialtyp > 16.2 && materialtyp < 16.45) { lamp = max(lamp, 0.72); }
 			float paper = 0.80 + 0.45 * (texture(penslar, vec2(pensel.x + pensel.z, pensel.y) * 0.37).b - 0.2);
 			ALBEDO = mix(ALBEDO, farg * 0.30, lamp);
 			EMISSION = mix(materialtyp > 16.5 ? vec3(0.0) : EMISSION, farg * paper * 1.05, lamp);
@@ -519,7 +520,7 @@ void fragment() {
 		EMISSION += f * rim * 0.22;
 	}
 #ifdef FAR
-	ALBEDO = ALBEDO * (malat(NORMAL, mat3(VIEW_MATRIX) * sunward, 1.0, sunlight * PI, true, VIEW_MATRIX) + skylight) + EMISSION;
+	ALBEDO = both(ALBEDO, malat(NORMAL, mat3(VIEW_MATRIX) * sunward, 1.0, sunlight * PI, true, VIEW_MATRIX)) + EMISSION;
 	EMISSION = vec3(0.0);
 #endif
 }

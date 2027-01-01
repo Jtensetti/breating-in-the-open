@@ -106,7 +106,7 @@ mod tests {
         let check = |p: Vec2| {
             // A planned village has terraces in place of the level disc. Its own
             // test holds the grade of every street.
-            if (0..4).any(|i| villages::plan(i).is_some() && p.distance(by(i)) < 84.) {
+            if (0..4).any(|i| p.distance(by(i)) < 84.) {
                 return;
             }
             let previous = surface(p.x, p.y, false);

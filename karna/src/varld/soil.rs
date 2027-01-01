@@ -112,15 +112,15 @@ mod tests {
     fn walk_across_eight_distinct_home_beds() {
         let w = Varld::ny();
         let env = scene(&w);
-        // Flat, clear sites on the Common, Merrowen tidal bank and cart
-        // lane, Skeld moraine, Tavara vein and low Fenmarket hummock.
+        // Flat, clear sites on the Common, Merrowen tidal bank, the hill
+        // over Brindlewick, Skeld moraine, Tavara vein and low Fenmarket hummock.
         for (x, z, material) in [
             (21., -19., Sten),
             (27., -25., Gras),
             (-641., -69., Sand),
             (-637., -73., Lera),
-            (-597., -43., Jord),
-            (49., -641., Grus),
+            (-587., 89., Jord),
+            (105., -645., Grus),
             (1047., -41., Mineral),
             (-2061., -71., Torv),
         ] {

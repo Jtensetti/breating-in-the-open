@@ -1061,10 +1061,17 @@ func origins() -> void:
 		await borja(people[i])
 		await vanta(2.0)
 		var home: Vector3 = centres[i]
+		home.y = spel.varld.hojd(home.x, home.z) # Brindlewick lies lower than the other three
 		var spawn := home + Vector3(4,0,8)
 		var elder := home + Vector3(4,0,3)
 		var here: Vector3 = spel.varld.pos()
 		if i == first: first_id = int(spel.forut.id)
+		if val.has("again"):
+			# A world from an earlier build, copied into this HOME: everybody still stands on the ground with the errand they had.
+			krav("old save keeps its place in " + _jobb(i).ort, platt(here, spawn) < 20. and absf(here.y - spel.varld.hojd(here.x, here.z)) < 1. and _jobb(i).aktiv)
+			krav("nothing holds " + _jobb(i).namn + "'s neighbour", await spela_mot("ga",elder,func(): return platt(spel.varld.pos(),elder)<1.55,12,"",false))
+			spel.lamna_varlden()
+			continue
 		logg("%s at %s" % [_jobb(i).ort, here])
 		krav("arrival near " + _jobb(i).namn, here.distance_to(spawn)<1.5)
 		krav("unpledged with no assigned errand", not spel.mer.valt and not _jobb(i).aktiv and not _jobb(i).kand)

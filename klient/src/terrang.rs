@@ -24,7 +24,7 @@ pub fn markfarg(m: Mark, x: f32, z: f32) -> [f32; 4] {
     let mut f = match m {
         Mark::Gras => bl(0x7ea653, 0xb9b56a, mjuk(0.3, 0.85, v) * 0.85),
         Mark::Ljung => bl(0x9478a8, 0xad9e70, mjuk(0.45, 0.8, v)),
-        Mark::Sno => bl(0xd3e0ec, 0xe9f0f5, v),
+        Mark::Sno => bl(0xdae6f4, 0xf0f5fc, v),
         Mark::Aska => bl(0x4a4247, 0x6b5a55, v),
         Mark::Sand => bl(0xdcc893, 0xeedfb4, v),
         Mark::Sten => bl(0x857f7c, 0xa09890, v),
@@ -61,6 +61,22 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
         let (a, b, t) = (rgb(0x4a3a3e), rgb(0x76574c), brus(x * 0.03, z * 0.03));
         return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0.];
     }
+    // Silt and moss on the banks of the mere at Brindlewick.
+    if !under && matches!(m, Mark::Sten | Mark::Grus | Mark::Sand | Mark::Lera) && villages::sheltered(p) {
+        let (a, b, t) = (rgb(0x6f6a3e), rgb(0x8f8a52), brus(x * 0.2, z * 0.2));
+        return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0.];
+    }
+    // Dry grass and sandstone round Reedle.
+    if !under && matches!(m, Mark::Sten | Mark::Grus | Mark::Gras) && p.distance_squared(by(3)) < 215. * 215. {
+        let (a, b) = if m == Mark::Gras { (0xc4a04a, 0xdfc473) } else { (0xb08f68, 0xd9bc8e) };
+        let (a, b, t) = (rgb(a), rgb(b), brus(x * 0.04, z * 0.04));
+        return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0.];
+    }
+    // Blue slate under the snows of the north.
+    if !under && slate(m, p) {
+        let (a, b, t) = (rgb(0x5a5866), rgb(0x8a8793), brus(x * 0.05, z * 0.05));
+        return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t), 0.];
+    }
     if under || p.abs().max_element() > LOCAL_HALF || p.length_squared() <= HEM_R * HEM_R || m == Mark::Vatten { return f; }
     let ton = match (jordbygd(p), m) {
         (0, Mark::Sno) => 0xb8e6e5, // glacier
@@ -81,6 +97,10 @@ fn jordfarg(under: bool, m: Mark, x: f32, z: f32) -> [f32; 4] {
     let vikt = 0.22 + 0.45 * brus(x * 0.037, z * 0.037);
     for (a, b) in f[..3].iter_mut().zip(rgb(ton)) { *a = lerp(*a, b, vikt); }
     f
+}
+/// Bare rock on the northern side, from the gorges of Crow's Rest and up.
+fn slate(m: Mark, p: Vec2) -> bool {
+    matches!(m, Mark::Sten | Mark::Grus) && p.length_squared() < HEM_R * HEM_R && (pragel(p)[2] > 0.3 || p.distance_squared(by(2)) < 190. * 190.)
 }
 fn hit(under: bool, x: f32, z: f32) -> f32 { if under { hojd_under(x, z) } else { hojd(x, z) } }
 
@@ -163,7 +183,7 @@ fn surface_water(tile: &mut Klar, n: usize, channel: bool, far: bool, ground: &[
                 let at = vec2(bed.x, bed.z);
                 let (level, kind, velocity) = stream.unwrap_or_else(|| {
                     if at.length_squared() <= 6100. * 6100. {
-                        (0., 0., Vec2::ZERO)
+                        (0., if villages::sheltered(at) { 0.29 } else { 0. }, Vec2::ZERO)
                     } else {
                         (0., 0.125, waters::sea_current(at) * mjuk(1.,8.,-bed.y))
                     }
@@ -281,7 +301,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                     Broadleaf=>0xa67b43, Conifer=>0x44583e, Mixed=>0x867340,
                     Clearing=>0xb9c75d, Bog=>0x615537, Skerry=>0x7d8171, Jungle=>0x3d4a22,
                 };
-                let tint=if m==Mark::Sno {0.09}else{0.35+0.38*brus(x*0.095,z*0.095)};
+                let tint=if m==Mark::Sno {0.09}else if slate(m,p) || p.distance_squared(by(3)) < 215. * 215. {0.12}else{0.35+0.38*brus(x*0.095,z*0.095)};
                 for (a,b) in f[..3].iter_mut().zip(rgb(colour)) { *a=lerp(*a,b,tint); }
             }
             strandline::tint(p,y,&mut f);
@@ -292,7 +312,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
             }
             // Worn earth on roads and market squares
             let v = vagar[j * k + i] + (brus(x * 0.3, z * 0.3) - 0.5) * 2.2;
-            let torg = (0..4).filter(|&i| villages::plan(i).is_none()).map(|i| p.distance(by(i)) - 22.0).chain([villages::off_street(p) * 2.5]).chain([p.distance(LA) - 34.0]).fold(1e9, f32::min) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
+            let torg = (villages::off_street(p) * 2.5).min(p.distance(LA) - 34.0) + (brus(x * 0.2, z * 0.2) - 0.5) * 8.0;
             if y > 0.4 && !matches!(m, Mark::Lava | Mark::Vatten) {
                 let road = mjuk(3.6, 1.6, v);
                 if road > 0. {
@@ -302,7 +322,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 }
                 let t = road.max(mjuk(5.0, -3.0, torg));
                 if t > 0. {
-                    let tint = if m == Mark::Sno { rgb(0xc9ccd4) } else if m == Mark::Aska { rgb(0xb3825b) } else { rgb(0xc2a273) };
+                    let tint = if m == Mark::Sno { rgb(0xc9ccd4) } else if p.distance_squared(by(2)) < 150. * 150. { rgb(0x8d8a92) } else if m == Mark::Aska { rgb(0xb3825b) } else { rgb(0xc2a273) };
                     for q in 0..3 { f[q] = lerp(f[q], tint[q], t * 0.85); }
                 }
             }
@@ -402,7 +422,7 @@ fn bygg(o: Order, varld: &Varld) -> Klar {
                 // Only test individual blades in cells close enough to touch a road.
                 let track = if !under && vagar[cj*k+ci] < 9. { vag_avst(vec2(x, z)) } else { 9. };
                 // Tufts creep in over the shoulder of a road, thinner toward the ruts.
-                if !under && (track < 2.1 + 1.6 * s(7) || villages::off_street(vec2(x, z)) < 0.9 || (0..4).any(|i| villages::plan(i).is_none() && by(i).distance(vec2(x, z)) < 24.0) || LA.distance(vec2(x, z)) < 36.0) { continue; }
+                if !under && (track < 2.1 + 1.6 * s(7) || villages::off_street(vec2(x, z)) < 0.9 || LA.distance(vec2(x, z)) < 36.0) { continue; }
                 if harbour && expanse::landings::fixtures().iter().any(|s| s.solid.avst(x,z).0 < 0.25) { continue; }
                 if gallery.is_some_and(|track| track.wear(vec2(x, z)) > 0.12)
                     || apron.is_some_and(|a| a.wear(vec2(x,z)) > 0.12)

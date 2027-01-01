@@ -92,7 +92,7 @@ void fragment() {
 	SPECULAR = 0.0;
 #ifdef FAR
 	vec3 sun = mat3(VIEW_MATRIX) * sunward;
-	ALBEDO *= skylight + (leafy < 0.5 ? malat(n, sun, 1.0, sunlight * PI, true, VIEW_MATRIX) : canopy(n, sun, VIEW, 1.0, sunlight * PI, VIEW_MATRIX));
+	ALBEDO = both(ALBEDO, leafy < 0.5 ? malat(n, sun, 1.0, sunlight * PI, true, VIEW_MATRIX) : canopy(n, sun, VIEW, 1.0, sunlight * PI, VIEW_MATRIX));
 #endif
 }
 

@@ -312,6 +312,7 @@ func bygg(v: Varldsvy) -> void:
 	_orrek()
 	_orreks_klyfta()
 	_square_alarm()
+	_hearths() # last, so the draws of chance above stay as they were
 
 # ---- Old Kettle: the split kettle, its smoke and the water from the mountain ----
 # Houses, walls, arches and paving stand in Rust, where the server reads them too.
@@ -323,9 +324,7 @@ func _old_kettle() -> void:
 	_ram = Transform3D.IDENTITY
 	var flows: Array = _v.village_flows(0)
 	var tops: PackedVector3Array = flows[0]
-	for n in tops.size():
-		var soot := Color(0.5, 0.46, 0.5, 0.42) if n % 3 == 0 else Color(0.86, 0.82, 0.78, 0.42)
-		_puff(tops[n], soot, 9, 15.0 + n % 4 * 2.0, 3.4, 15.0, 0.35)
+	_smoke(tops, 3.4)
 	_vattenled(flows[1])
 	# Flour lifts off the sacks where the bakers sieve, and the wind takes it.
 	for d: Vector2 in [Vector2(10.4, 7.2), Vector2(-11.3, -18.0)]:
@@ -338,6 +337,18 @@ func _old_kettle() -> void:
 	for d: Array in [["LongTable", -6.8, 12.3, 0.9], ["FlourSack", 10.4, 7.2, 0.3], ["FlourSack", 11.0, 6.9, 1.2], ["FlourSack", -11.3, -18.0, 0.2], ["BrokenCart", 25.6, 15.2, 0.6]]:
 		_rekvisita(d[0], _mark(KETTLE + Vector2(d[1], d[2])), d[3], false)
 	_ut(210.0)
+
+func _smoke(tops: PackedVector3Array, r: float) -> void:
+	for n in tops.size():
+		var soot := Color(0.5, 0.46, 0.5, 0.42) if n % 3 == 0 else Color(0.86, 0.82, 0.78, 0.42)
+		_puff(tops[n], soot, 9, 15.0 + n % 4 * 2.0, r, 15.0, 0.35)
+
+## Smoke over the hearths of Brindlewick, Crow's Rest and Reedle.
+func _hearths() -> void:
+	for i in range(1, 4):
+		_borja("Hearths%d" % i)
+		_smoke(_v.village_flows(i)[0], 2.2)
+		_ut(210.0)
 
 ## The channel runs level from the hill and falls into the basin by the square.
 func _vattenled(led: PackedVector3Array) -> void:

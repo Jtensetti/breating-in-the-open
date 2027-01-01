@@ -255,11 +255,13 @@ void fragment() {
 	// Turf is short dabs laid every way, dark at the roots and light at the tips.
 	// Long strokes alone smear into a blur when the camera stands low.
 	float dab = texture(penslar, jord * 0.37).b + texture(penslar, jord.yx * 0.93 + 0.31).b - 1.0;
-	f *= 1.0 + dab * mix(0.24, 0.50, gront) * (1.0 - brant);
+	float snow = smoothstep(0.72, 0.84, min(f.r, min(f.g, f.b)));
+	f *= 1.0 + dab * mix(mix(0.24, 0.05, snow), 0.50, gront) * (1.0 - brant);
 	f = mix(f, f * vec3(1.16, 1.04, 0.70), smoothstep(0.10, 0.45, dab) * 0.6 * gront);
 	f = mix(penslat(f, level * 0.19, stroke), penslat(f, cliff * 0.11, 0.52), brant);
 	// Snow and salt keep their brushwork at noon instead of burning to paper.
 	f *= 1.0 - 0.17 * smoothstep(0.62, 0.95, dot(f, vec3(0.3, 0.59, 0.11)));
+	f *= mix(vec3(1.0), vec3(0.94, 1.0, 1.10), snow); // the sky lies in every crystal
 	f = ute(f, jord);
 	ALBEDO = lin(f);
 	float glod = COLOR.a;
@@ -279,7 +281,7 @@ void fragment() {
 	}
 	ROUGHNESS = 1.0 - 0.67 * shine; SPECULAR = 0.48 * shine;
 #ifdef FAR
-	ALBEDO = ALBEDO * (malat(NORMAL, mat3(VIEW_MATRIX) * sunward, 1.0, sunlight * PI, true, VIEW_MATRIX) + skylight) + EMISSION;
+	ALBEDO = both(ALBEDO, malat(NORMAL, mat3(VIEW_MATRIX) * sunward, 1.0, sunlight * PI, true, VIEW_MATRIX)) + EMISSION;
 	float overhead = smoothstep(0.06, 0.42, (varld.y - CAMERA_POSITION_WORLD.y) / max(d, 1.0)) * step(150.0, varld.y);
 	ALBEDO *= mix(vec3(1.0), vec3(0.62, 0.68, 0.84), overhead);
 	EMISSION = vec3(0.0);

@@ -29,13 +29,18 @@ static func _pledge(p: Node, i: int) -> void:
 	p.krav("joins the people of this village", game.mer.valt and int(game.mer.folk) == i)
 	game.menyer.stang_allt()
 
-# The huts stand on the same ring in every village. Up beside a door, then back over the square.
+# A house by the square in each village: where to stand beside its door, and the way to the wall.
+const WALLS := [
+	[Vector2(-2.48, 20.89), Vector2(-0.174, 0.985)], [Vector2(22.6, -1.3), Vector2(-0.336, -0.942)],
+	[Vector2(17.3, -7.8), Vector2(-0.336, -0.942)], [Vector2(-3.4, -18.2), Vector2(-0.970, -0.243)],
+]
+# Up the wall, then back over the square.
 static func _roof(p: Node, i: int, home: Vector3) -> void:
 	var game: Node = p.spel
-	var out := Vector2.from_angle(0.35 + TAU / 9. * 2.)
-	var side := out.orthogonal() * 1.2
-	var foot := Vector2(home.x, home.z) + out * 21. + side
-	await p._walk_square(Vector3(foot.x, home.y, foot.y), 1.2, 15.)
+	var out: Vector2 = WALLS[i][1]
+	var foot: Vector2 = Vector2(home.x, home.z) + WALLS[i][0]
+	var ground: float = game.varld.hojd(foot.x, foot.y)
+	await p._walk_square(Vector3(foot.x, ground, foot.y), 1.2, 15.)
 	var climbed := false
 	var top: float = game.varld.pos().y
 	var until := Time.get_ticks_msec() + 9000
@@ -45,19 +50,20 @@ static func _roof(p: Node, i: int, home: Vector3) -> void:
 		if game.forut.lage == CLIMB and not climbed:
 			climbed = true; await p.bild("climb_%d" % i)
 		top = maxf(top, game.varld.pos().y)
-		if climbed and game.forut.lage == 0 and game.varld.pos().y > home.y + 2.5: break   # on the roof
+		if climbed and game.forut.lage == 0 and game.varld.pos().y > ground + 2.5: break   # on the roof
 	p.slapp(); await p.vanta(0.5)
-	p.krav("a wall can be climbed by walking into it, and the roof holds", climbed and game.forut.lage == 0 and game.varld.pos().y > home.y + 2.5)
+	p.krav("a wall can be climbed by walking into it, and the roof holds", climbed and game.forut.lage == 0 and game.varld.pos().y > ground + 2.5)
 	await p.bild("roof_%d" % i)
-	p.logg("roof at %.1f m" % (top - home.y))
+	p.logg("roof at %.1f m" % (top - ground))
 	var flew := 0
 	var since := 0
 	var off: Vector3 = game.varld.pos()
+	var back := Vector2(home.x - off.x, home.z - off.z).normalized()
 	until = Time.get_ticks_msec() + 9000
 	while Time.get_ticks_msec() < until:
-		# Jump, let go, then hold to open the wing.
+		# Jump, let go, hold to open the wing and fold it over the square.
 		var t := Time.get_ticks_msec() - until + 9000
-		p.styr({"dir": -out, "yaw": atan2(-out.x, -out.y), "pitch": -0.2, "knappar": 1 if t > 150 and t < 260 or t > 420 else 0})
+		p.styr({"dir": back, "yaw": atan2(back.x, back.y), "pitch": -0.2, "knappar": 1 if t > 150 and t < 260 or t > 420 and p.platt(home, game.varld.pos()) > 9. else 0})
 		await p.get_tree().process_frame
 		if game.forut.lage == GLIDE:
 			if flew == 0: since = Time.get_ticks_msec()

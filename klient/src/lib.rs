@@ -941,6 +941,7 @@ impl Varldsvy {
             if self.removed.contains(o.id) || (lod == 2 && matches!(o.sort, Objekt::Sten | Objekt::Askvaxt | Objekt::Ring | Objekt::Kristall | Objekt::Glodlok | Objekt::Lager | Objekt::Trade)) { continue; }
             let himmel = o.pos.y > 150. && (matches!(o.sort, Objekt::Lov | Objekt::Hydda | Objekt::Stall | Objekt::Smedja | Objekt::Torn) || o.ger()==Some(Sak::Malm));
             let stil = if karna::varld::villages::blossom(o) { modeller::BLOSSOM as u8 }
+                else if karna::varld::villages::cypress(o) { modeller::CYPRESS as u8 }
                 else if o.sort == Objekt::Lov && !himmel && o.pos.y > 0.
                 && vec2(o.pos.x, o.pos.z).distance_squared(REGION[0].mitt) < 380.*380. { 240 }
                 else if o.sort == Objekt::Spill { (o.id & 3) as u8 }
@@ -959,18 +960,19 @@ impl Varldsvy {
             let mut mm = godot::classes::MultiMesh::new_gd(); mm.set_transform_format(godot::classes::multi_mesh::TransformFormat::TRANSFORM_3D); mm.set_use_colors(true); mm.set_use_custom_data(true); mm.set_mesh(&mesh); mm.set_instance_count(v.len() as i32);
             let mitt = v[0].pos; let mut b = vec![];
             for o in v {
-                let yaw = if !matches!(sort, Objekt::Lov | Objekt::Trade | Objekt::Waypost) && (modeller::hometowns::FIRST..modeller::wick::STYLE).contains(&stil) { modeller::hometowns::facing(stil, o) } else { -o.rot };
+                let yaw = if !matches!(sort, Objekt::Lov | Objekt::Trade | Objekt::Waypost) && modeller::hometowns::ALL.contains(&stil) { modeller::hometowns::facing(o) } else { -o.rot };
                 plats(&mut b, o.pos - mitt, yaw, o.s);
                 let p = vec2(o.pos.x, o.pos.z);
                 let f = match sort {
                     Objekt::Fir | Objekt::Alder | Objekt::Windfall | Objekt::Litter | Objekt::Rush | Objekt::Stubbe |
                     Objekt::Trade | Objekt::Waypost | Objekt::Spill | Objekt::LostLoom => [1., 1., 1.],
                     Objekt::Lov if stil as u32 == modeller::BLOSSOM => { let h = hash(o.id as i32, 7); [1., 0.88 + 0.16 * h, 0.94 + 0.08 * h] }
+                    Objekt::Gran if stil as u32 == modeller::CYPRESS => [1., 1., 1.],
                     Objekt::Lov if stil == 240 => [1., 0.84 + 0.22 * hash(o.id as i32, 7), 0.92],
                     Objekt::Torn if matches!(stil, modeller::wick::STYLE | modeller::inkwell::STYLE) => [1., 1., 1.],
                     Objekt::Mur if (modeller::school::FIRST..=modeller::school::LAST).contains(&stil) => [1., 1., 1.],
                     _ if stil == modeller::lodges::STYLE => [1., 1., 1.],
-                    _ if stil >= modeller::hometowns::FIRST => farg(FOLKFARG[modeller::hometowns::town(stil)]),
+                    _ if modeller::hometowns::ALL.contains(&stil) => farg(FOLKFARG[modeller::hometowns::town(stil)]),
                     _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),
                     Objekt::Lov if stil == 2 => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],
                     Objekt::Lov | Objekt::Gran | Objekt::Palm | Objekt::Ring => { let h = hash(o.id as i32, 5); let w = pragel(p); if sort == Objekt::Lov && h > 0.86 { [1.25, 0.95, 0.75] } else { let g = 0.85 + h * 0.3; [g * (1.0 + w[3] * 0.2), g, g * (1.0 - w[0] * 0.2)] } }

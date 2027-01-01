@@ -34,8 +34,8 @@ fn one_dose_each_to_wet_freeze_and_thaw_eight_real_beds() {
         (Sten, -7., -31.),
         (Sand, -641., -71.),
         (Lera, -633., -71.),
-        (Jord, -593., -39.),
-        (Grus, 49., -641.),
+        (Jord, -587., 89.),
+        (Grus, 105., -645.),
         (Mineral, 1023., -63.),
         (Torv, -2063., -71.),
     ] {

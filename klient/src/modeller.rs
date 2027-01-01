@@ -423,6 +423,7 @@ fn vindgaller(b: &mut B, nara: bool) {
 /// Things in the landscape. detalj 1 = near, 0 = far.
 /// An orchard tree in flower. The odd number is the near model.
 pub const BLOSSOM: u32 = 236;
+pub const CYPRESS: u32 = 234;
 pub fn objekt(o: Objekt, detalj: u32) -> Nat {
     use Objekt::*;
     let mut b = B::ny();
@@ -575,6 +576,18 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
         }
         Lov => { let n = if d > 0 { 7 } else { 4 }; b.f(0x6b4a35).ror(vec3(0.0, -0.3, 0.0), vec3(0.15, 2.1, 0.05), 0.42, 0.24, n).ror(vec3(0.15, 2.0, 0.05), vec3(-0.2, 3.4, 0.1), 0.25, 0.14, n); if d > 0 { b.ror(vec3(0.1, 2.0, 0.0), vec3(1.2, 3.2, 0.4), 0.14, 0.06, 5).ror(vec3(0.05, 2.2, 0.0), vec3(-1.2, 3.3, -0.5), 0.13, 0.05, 5); } b.mask = BLAD; b.ton = 0.1;
             for (x, y, z, r) in [(-0.1, 4.6, 0.0, 1.55), (1.25, 3.9, 0.5, 1.05), (-1.3, 3.95, -0.45, 1.1), (0.2, 3.9, -1.25, 1.0), (-0.3, 3.85, 1.25, 0.95)].into_iter().take(if d > 0 { 5 } else { 3 }) { b.farg = rgb(0x7aa65a); b.mask = BLAD; b.klot(vec3(x, y, z), vec3(r, r * 0.82, r), d, 0.13); } }
+        Gran if d & !1 == CYPRESS => {
+            // A dark flame, leaning a little from the prevailing wind.
+            let near = d & 1 == 1;
+            b.f(0x6a4a3a).kon(-Vec3::Y * 0.3, 0.17, 0.12, 1.1, 6);
+            b.ton = 0.12;
+            let n = if near { 9 } else { 4 };
+            for i in 0..n {
+                let t = i as f32 / n as f32;
+                let r = 0.95 * (t * 2.6 + 0.35).sin().max(0.16) * (1. - 0.45 * t);
+                b.f([0x3f6a4a, 0x35593f, 0x4b7850][i % 3]).mask(CROWN).med(M4::ry(i as f32 * 1.7), |b| { b.klot(vec3(0.1 * t, 0.9 + 5. * t, 0.05), vec3(r, 6.2 / n as f32, r * 0.94), near as u32, 0.16); });
+            }
+        }
         Gran => { b.f(0x5a4334).kon(vec3(0.0, -0.3, 0.0), 0.3, 0.16, 2.2, if d > 0 { 6 } else { 4 }); let n = if d > 0 { 4 } else { 2 }; b.ton = 0.1; for i in 0..n { let t = i as f32 / n as f32; b.f(0x3f6e5c).mask(BLAD); let y = 1.1 + t * 4.6; let r = 1.75 * (1.0 - t * 0.72); b.med(M4::ry(i as f32), |b| { b.kon(vec3(0.0, y, 0.0), r, 0.0, 2.4 - t * 0.6, if d > 0 { 8 } else { 5 }); }); b.f(0xe8f2f8).med(M4::ry(i as f32), |b| { b.kon(vec3(0.0, y + 0.95 - t * 0.2, 0.0), r * 0.62, 0.0, 1.5 - t * 0.4, if d > 0 { 8 } else { 5 }); }); } }
         Sten => { b.f(0x8b8a86).ton = 0.09; b.klot(vec3(0.0, 0.45, 0.0), vec3(1.05, 0.8, 0.95), d.min(1), 0.17); if d > 0 { b.f(0x7f9a5e).klot(vec3(-0.1, 1.02, 0.05), vec3(0.62, 0.2, 0.55), 1, 0.2); b.f(0x7f7e7a).klot(vec3(0.95, 0.1, 0.5), vec3(0.35, 0.3, 0.33), 0, 0.15); } }
         Dod => { let n = if d > 0 { 6 } else { 4 }; b.f(0x2e2826).ror(vec3(0.0, -0.3, 0.0), vec3(0.25, 2.2, 0.1), 0.34, 0.2, n).ror(vec3(0.25, 2.1, 0.1), vec3(-0.15, 4.3, 0.3), 0.2, 0.05, n).ror(vec3(0.2, 2.0, 0.1), vec3(1.4, 3.4, -0.3), 0.12, 0.02, 4).ror(vec3(0.15, 1.7, 0.1), vec3(-1.1, 3.0, 0.5), 0.12, 0.02, 4); if d > 0 { b.ror(vec3(0.0, 3.2, 0.2), vec3(0.7, 4.3, 0.7), 0.07, 0.0, 4); b.f(0xff6a2a).mask(GLOD).lada(vec3(0.2, 0.9, 0.3), 0.05, 0.25, 0.03); } }

@@ -29,7 +29,9 @@ pub(super) fn extend(a: &mut Atlas) {
     for (i, district) in [6, 9, 0, 3].into_iter().enumerate() {
         let home = by(i);
         let outward = home.normalize();
-        a.stop(HOME + 2 * i, home + outward * 37., outward, district, Work::Market);
+        // Brindlewick's spit and Reedle's terraces are full of houses. Their gates stand further out.
+        let gate = if i % 2 == 1 { 60. } else { 37. };
+        a.stop(HOME + 2 * i, home + outward * gate, outward, district, Work::Market);
         a.stop(HOME + 2 * i + 1, home - outward * 44., -outward, district, Work::Runner);
     }
     let moor = &wards::all()[0];

@@ -17,7 +17,7 @@ const DARK: u32 = 0x3a2a2e;
 const BRASS: u32 = 0xc98d48;
 const BREAD: [u32; 3] = [0xc98742, 0xb87434, 0xd89b55];
 
-fn pick<const N: usize>(of: [u32; N], a: i32, b: i32) -> u32 { of[((hash(a, b) * N as f32) as usize).min(N - 1)] }
+pub(crate) fn pick<const N: usize>(of: [u32; N], a: i32, b: i32) -> u32 { of[((hash(a, b) * N as f32) as usize).min(N - 1)] }
 fn out(a: f32, r: f32, y: f32) -> Vec3 { vec3(a.sin() * r, y, a.cos() * r) }
 fn turn(a: f32, b: &mut B, f: impl FnOnce(&mut B)) { b.med(M4::ry(a), f); }
 
@@ -101,25 +101,25 @@ fn roof(b: &mut B, eave: f32, crown: f32, y0: f32, rise: f32, near: bool) {
 }
 
 /// Voussoirs over an opening `w` wide on each side, sprung at `y`.
-fn arch(b: &mut B, w: f32, foot: f32, y: f32, z: f32, deep: f32, near: bool) {
+pub(crate) fn arch(b: &mut B, w: f32, foot: f32, y: f32, z: f32, deep: f32, near: bool, of: &[u32; 6]) {
     let n = if near { 9 } else { 5 };
     for k in 0..n {
         let a = PI * ((k as f32 + 0.5) / n as f32 - 0.5);
         b.med(M4::flytt(vec3(0., y, z)).mul(&M4::rz(-a)), |b| {
             let half = PI * (w + 0.36) / n as f32 * 0.49;
-            b.f(pick(STONE, k * 13, 3)).tapp(vec3(0., w - 0.02, 0.), (half * 0.72, deep), (half, deep), 0.36 + 0.06 * hash(k, 5));
+            b.f(pick(*of, k * 13, 3)).tapp(vec3(0., w - 0.02, 0.), (half * 0.72, deep), (half, deep), 0.36 + 0.06 * hash(k, 5));
         });
     }
     for s in [-1., 1.] {
-        let n = ((y - foot) / 0.5).round().max(1.) as i32;
+        let n = if near { ((y - foot) / 0.5).round().max(1.) as i32 } else { 1 };
         for k in 0..n {
             let h = (y - foot) / n as f32;
-            b.f(pick(STONE, k * 5 + s as i32, 11)).lada(vec3(s * (w + 0.17 + 0.03 * (k % 2) as f32), foot + h * (k as f32 + 0.5), z), 0.2, h * 0.48, deep);
+            b.f(pick(*of, k * 5 + s as i32, 11)).lada(vec3(s * (w + 0.17 + 0.03 * (k % 2) as f32), foot + h * (k as f32 + 0.5), z), 0.2, h * 0.48, deep);
         }
     }
 }
 /// A filled round-headed panel facing +Z.
-fn panel(b: &mut B, w: f32, foot: f32, y: f32, z: f32, n: usize) {
+pub(crate) fn panel(b: &mut B, w: f32, foot: f32, y: f32, z: f32, n: usize) {
     b.fyr(vec3(-w, foot, z), vec3(w, foot, z), vec3(w, y, z), vec3(-w, y, z));
     for k in 0..n {
         let q = |k: usize| { let a = PI * k as f32 / n as f32; vec3(a.cos() * w, y + a.sin() * w, z) };
@@ -128,7 +128,7 @@ fn panel(b: &mut B, w: f32, foot: f32, y: f32, z: f32, n: usize) {
 }
 
 /// Layered tongues over the coals. Three are enough across the village.
-fn flames(b: &mut B, foot: f32, r: f32, size: f32, near: bool) {
+pub(super) fn flames(b: &mut B, foot: f32, r: f32, size: f32, near: bool) {
     let n = if near { 7 } else { 3 };
     for k in 0..n {
         let x = (k as f32 / (n - 1) as f32 - 0.5) * 1.56 * size;
@@ -147,7 +147,7 @@ fn flames(b: &mut B, foot: f32, r: f32, size: f32, near: bool) {
 
 fn oven(b: &mut B, r: f32, near: bool) {
     let (w, sill, y) = (1.15, 0.92, 1.5);
-    arch(b, w, sill, y, r + 0.12, 0.36, near);
+    arch(b, w, sill, y, r + 0.12, 0.36, near, &STONE);
     b.f(0x2b1b20);
     panel(b, w + 0.02, sill, y, r + 0.1, 8);
     // The brick behind the fire glows dark red. Only the flames are bright.
@@ -179,9 +179,9 @@ pub(crate) fn loaf(b: &mut B, p: Vec3, r: f32, k: i32) {
     for s in [-0.4, 0.15] { b.lada(p + vec3(s * r, r * 1.02, 0.), r * 0.07, 0.008, r * 0.5); }
 }
 
-fn door(b: &mut B, r: f32, near: bool) {
+pub(super) fn door(b: &mut B, r: f32, near: bool, of: &[u32; 6]) {
     let (w, y) = (0.5, 1.62);
-    arch(b, w, 0., y, r + 0.06, 0.24, near);
+    arch(b, w, 0., y, r + 0.06, 0.24, near, of);
     b.f(0x71402b);
     panel(b, w, 0.02, y, r + 0.12, 6);
     b.f(0x8b7a70).lada(vec3(0., 0.06, r + 0.5), 0.78, 0.09, 0.36);
@@ -195,17 +195,25 @@ fn door(b: &mut B, r: f32, near: bool) {
     b.f(DARK).tapp(vec3(0.86, 2.02, r + 0.42), (0.15, 0.15), (0.03, 0.03), 0.12);
 }
 
-fn window(b: &mut B, r: f32, near: bool) {
+pub(super) fn window(b: &mut B, r: f32, near: bool, of: &[u32; 6]) {
+    casement(b, r, near, of);
+    if near { flowers(b, r); }
+}
+/// The window without its box of flowers.
+pub(super) fn casement(b: &mut B, r: f32, near: bool, of: &[u32; 6]) {
     let (w, sill, y) = (0.36, 1.3, 1.85);
-    arch(b, w, sill, y, r + 0.04, 0.16, near);
+    if near { arch(b, w, sill, y, r + 0.04, 0.16, near, of); } else { b.f(of[1]); panel(b, w + 0.32, sill, y, r + 0.08, 5); }
     b.f(0xffc878).mask(LAMP_PANE);
     panel(b, w, sill, y, r + 0.1, 5);
-    b.f(0x97857a).lada(vec3(0., sill - 0.06, r + 0.14), 0.6, 0.06, 0.2);
     if !near { return; }
+    b.f(0x97857a).lada(vec3(0., sill - 0.06, r + 0.14), 0.6, 0.06, 0.2);
     b.f(WOOD).lada(vec3(0., (sill + y + w) * 0.5, r + 0.12), 0.025, (y + w - sill) * 0.5, 0.02).lada(vec3(0., y - 0.08, r + 0.12), w, 0.025, 0.02);
     for s in [-1., 1.] {
         b.med(M4::flytt(vec3(s * 0.62, 0., r + 0.02)).mul(&M4::ry(s * 0.2)), |b| { b.f(0x3f6460).lada(vec3(s * 0.16, 1.68, 0.06), 0.2, 0.42, 0.03); });
     }
+}
+fn flowers(b: &mut B, r: f32) {
+    let sill = 1.3;
     for k in 0..8 {
         let green = k % 2 == 0;
         b.f(if green { [0x5f7f45, 0x71904f][k / 2 % 2] } else { [0xe88d98, 0xf3cdc8, 0xd8707c][k % 3] });
@@ -251,14 +259,14 @@ pub(super) fn build(b: &mut B, house: House, near: bool) {
     match house {
         House::Oven => {
             oven(b, r, near);
-            turn(1.05, b, |b| door(b, r, near));
-            turn(-0.85, b, |b| window(b, r, near));
-            turn(2.6, b, |b| window(b, r, near));
+            turn(1.05, b, |b| door(b, r, near, &STONE));
+            turn(-0.85, b, |b| window(b, r, near, &STONE));
+            turn(2.6, b, |b| window(b, r, near, &STONE));
         }
         House::Inn => {
-            door(b, r, near);
-            for a in [0.8, -0.8, 2.2, -2.2] { turn(a, b, |b| window(b, r, near)); }
-            for a in [0., 1.25, -1.25] { turn(a, b, |b| { b.med(M4::flytt(vec3(0., 1.72, -0.08)), |b| window(b, r, near)); }); }
+            door(b, r, near, &STONE);
+            for a in [0.8, -0.8, 2.2, -2.2] { turn(a, b, |b| window(b, r, near, &STONE)); }
+            for a in [0., 1.25, -1.25] { turn(a, b, |b| { b.med(M4::flytt(vec3(0., 1.72, -0.08)), |b| window(b, r, near, &STONE)); }); }
             // The split kettle on its bracket.
             turn(0.42, b, |b| {
                 b.f(WOOD).ror(vec3(0., 3.1, r), vec3(0., 3.25, r + 0.9), 0.07, 0.055, 5);
@@ -268,7 +276,7 @@ pub(super) fn build(b: &mut B, house: House, near: bool) {
         }
         House::Forge | House::Barn => {
             let (w, y) = (1.25, 1.35);
-            arch(b, w, 0., y, r + 0.05, 0.3, near);
+            arch(b, w, 0., y, r + 0.05, 0.3, near, &STONE);
             b.f(0x2a1d25);
             panel(b, w, 0., y, r + 0.08, 8);
             if house == House::Forge {
@@ -276,7 +284,7 @@ pub(super) fn build(b: &mut B, house: House, near: bool) {
                 panel(b, 0.66, 0.7, 1.15, r + 0.12, 6);
                 flames(b, 0.74, r, 0.75, near);
                 b.f(0x5f5057).lada(vec3(0., 0.4, r + 0.16), 0.75, 0.36, 0.12);
-                turn(1.1, b, |b| door(b, r, near));
+                turn(1.1, b, |b| door(b, r, near, &STONE));
                 if near {
                     b.f(0x6b4630).kon(vec3(1.75, 0., r + 0.3), 0.3, 0.27, 0.5, 8);
                     b.f(0x4a4550).mask(BRONS).tapp(vec3(1.75, 0.5, r + 0.3), (0.16, 0.13), (0.34, 0.13), 0.26);
@@ -285,11 +293,11 @@ pub(super) fn build(b: &mut B, house: House, near: bool) {
                 for k in 0..7 { b.f(pick([0xd9a94e, 0xc8963f, 0xe6bd68], k, 2)).klot(vec3(-0.9 + 0.3 * k as f32, 0.3 + 0.14 * (k % 3) as f32, r + 0.2), vec3(0.34, 0.3, 0.2), 0, 0.2); }
                 b.f(WOOD).lada(vec3(0., 0.62, r + 0.42), 1.25, 0.05, 0.05);
             }
-            turn(-1.1, b, |b| window(b, r, near));
+            turn(-1.1, b, |b| window(b, r, near, &STONE));
         }
         House::Cottage => {
-            turn(0.35, b, |b| door(b, r, near));
-            for a in [-0.6, 1.9, -2.1] { turn(a, b, |b| window(b, r, near)); }
+            turn(0.35, b, |b| door(b, r, near, &STONE));
+            for a in [-0.6, 1.9, -2.1] { turn(a, b, |b| window(b, r, near, &STONE)); }
         }
     }
     if near {

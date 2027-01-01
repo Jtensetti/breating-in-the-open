@@ -408,6 +408,7 @@ fn clear_ground(v: &Varld, p: Vec2, sort: Sort, work: Work) -> bool {
     let mut blocks = Vec::new();
     if matches!(work, Work::Market) {
         wards::obstacles(at, sort.def().r + 0.55, &|_| false, &mut blocks);
+        karna::varld::villages::obstacles(at, sort.def().r + 0.55, &mut blocks);
         if blocks.iter().any(|h| h.y1 > y && h.y0 < y + sort.def().h) { return false; }
     }
     let mut free = true;
@@ -1322,7 +1323,8 @@ mod tests {
             (0..4)
                 .map(|i| {
                     let out = by(i).normalize();
-                    let mut path = if i == 0 {karna::varld::foundry::LANE.to_vec()} else {vec![by(i)]};
+                    let first = out * INLAND_TRAIL[0].x + out.perp() * INLAND_TRAIL[0].y;
+                    let mut path = if i == 0 {karna::varld::foundry::LANE.to_vec()} else {std::iter::once(by(i)).chain(karna::varld::villages::way_out(i, first)).collect()};
                     path.extend(INLAND_TRAIL.map(|q| out * q.x + out.perp() * q.y));
                     path.push(out * 2688.);
                     path

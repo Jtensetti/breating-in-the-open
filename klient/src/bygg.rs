@@ -14,6 +14,8 @@ pub const CROWN: f32 = 5.25;
 /// Window glass seen from the street. The second kind has a lamp behind it.
 pub const PANE: f32 = 15.0;
 pub const LAMP_PANE: f32 = 16.0;
+/// Glass with the hearth of Crow's Rest behind it. It glows by day as well.
+pub const HEARTH_PANE: f32 = 19.0;
 /// An oiled paper blind that rolls down from the head of the window at dusk.
 pub const BLIND: f32 = 17.0;
 /// The upper side of a roof, where snow and ash settle. Otherwise plain.

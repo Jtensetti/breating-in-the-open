@@ -295,7 +295,7 @@ impl Obj {
             Waypost => c(0.88, roadside::LOADS[roadside::cargo(self)].height()),
             Trade => c(0.86, crate::island_life::island_story((self.id >> 8 & 255) as usize).scene.height()),
             Lov => c(0.45, 3.0), Gran => c(0.42, 6.0), Dod => c(0.35, 4.0), Palm => c(0.35, 6.0), Svamptrad => c(0.5, 4.4), Sten => c(1.05, 1.15),
-            Hydda | Smedja | Stall => c(2.6, 3.4), Pelare => c(6.0, 34.0), Vindpelare => c(1.6, 11.0), Kristall => c(0.8, 2.0), Obelisk => c(0.9, 6.0), Torn => c(2.2, 9.0),
+            Hydda | Smedja | Stall => villages::body(self).or_else(|| c(2.6, 3.4)), Pelare => c(6.0, 34.0), Vindpelare => c(1.6, 11.0), Kristall => c(0.8, 2.0), Obelisk => c(0.9, 6.0), Torn => c(2.2, 9.0),
             Mur if ar_under(p.y) => Some(Hinder { id: self.id, surface, klattra: false, ..Hinder::lada(p.x, p.z, 3. * s, 0.6 * s, self.rot, p.y - 2. * s, p.y + 3.2 * s) }),
             Mur => Some(Hinder { id: self.id, surface, ..Hinder::lada(p.x, p.z, 3.0 * s, 0.6, self.rot, p.y - 2.0, p.y + 3.2) }),
             _ => None,
@@ -373,12 +373,12 @@ fn surface(x: f32, z: f32, shaped: bool) -> f32 {
     if shaped { h = vaults::carve(p, homeland::relief(p, h, r0, vag)); }
     let platt = |h: f32, m: Vec2, r: f32, y: f32| lerp(h, y, rf(p.distance(m), r + 26.0, r));
     for i in 0..4 { h = platt(h, by(i), 44.0, 10.0); h = platt(h, dungeon(i), 20.0, 12.0); }
+    h = lerp(h, 10., mjuk(36., 6., wards::home_lane(p)));
     if shaped { h = villages::relief(p, h); }
     h = platt(h, LA, 62.0, 11.0);
     for i in 0..VINDPELARE { h = platt(h, vindpelare(i), 16.0, 12.0); }
     h = lerp(h, 13.0, rf(r0, 90.0, GAP_R + 6.0));
     h = foundry::relief(p, h, vag);
-    h = lerp(h, 10., mjuk(36., 6., wards::home_lane(p)));
     if shaped { h = rivers::plunge::carve(p, h); }
     let kust = lerp(h, -16.0, rf(r0 + (brus(x * 0.01, z * 0.01) - 0.5) * 110.0, HEM_R - 60.0, HEM_R + 40.0));
     if r0 <= HEM_R - 90. { return kust; }
@@ -461,9 +461,13 @@ pub fn mark_typ(x: f32, z: f32, h: f32, ny: f32) -> Mark {
         if reach > 135. && h > 10. && soil::vein(p,h) { return Mark::Mineral; }
         return Mark::Aska;
     }
-    if w[2] > 0.3 && h > 26.0 + brus(x * 0.05, z * 0.05) * 9.0 { return Mark::Sno; }
+    if villages::snow(p) { return Mark::Sno; }
+    if w[2] > 0.3 && h > 14.0 + brus(x * 0.05, z * 0.05) * 9.0 { return Mark::Sno; }
+    if p.distance_squared(by(2)) < 150. * 150. { return Mark::Grus; }
     if p.length() < GAP_R + 8.0 { return Mark::Sten; }
     if ny < 0.87 { return Mark::Grus; }
+    // Goats and grain keep the plain round Reedle in short gold grass.
+    if p.distance_squared(by(3)) < 210. * 210. && brus(x * 0.03 + 3., z * 0.03) > mjuk(140., 210., p.distance(by(3))) { return Mark::Gras; }
     if w[3] > 0.5 { return if soil::vein(p,h) { Mark::Mineral } else { Mark::Ljung }; }
     if w[1] > 0.5 && h < 4. && ny > 0.95 { return Mark::Lera; }
     if w[2] > 0.45 && h > 16. { return Mark::Grus; }
@@ -691,7 +695,7 @@ fn vaxt(under: bool, x: f32, z: f32, b: &Bit, s: f32, t: f32) -> Option<Objekt> 
     if matches!(mark, Mark::Vatten | Mark::Lava | Mark::Sten) { return None; }
     let grove=woodland::survey(p,b.hojd(lx,lz),mark);
     if p.length_squared() > (HEM_R - 90.).powi(2) { return ytter::vaxt(p, s, t,grove); }
-    if (0..4).any(|i| p.distance(by(i)) < 52.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || villages::taken(p) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }
+    if (0..4).any(|i| p.distance(by(i)) < 63.0 || p.distance(REGION[i].mitt) < 40.0 || p.distance(dungeon(i)) < 22.0) || villages::taken(p) || p.distance(LA) < 68.0 || (0..VINDPELARE).any(|i| p.distance(vindpelare(i)) < 20.0) { return None; }
     if wards::home_lane(p) < 7. || foundry::clear(p) || ytter::stig(p) < 6. || VAGAR.with(|v| v.iter().any(|&(a, b)| segavst(p, a, b) < 6.0)) { return None; }
     if let Some(g)=grove {return woodland::plant(g,p,s,t);}
     if s < 0.13 { return Some(Objekt::Sten); }
@@ -717,15 +721,10 @@ fn platsobjekt() -> Vec<(bool, Obj)> {
     let ring = |m: Vec2, n: usize, r: f32, fas: f32| (0..n).map(move |i| { let a = i as f32 / n as f32 * 6.2832 + fas; (m + vec2(a.cos(), a.sin()) * r, a) });
     for i in 0..4 {
         let b = by(i);
-        let houses = villages::houses(i);
-        for (n, (p, a)) in ring(b, 9, 27.0, 0.35).enumerate() { let (p, s, a) = houses.map_or((p, 1.0, a), |h| (h[n].at, h[n].s, -h[n].yaw)); yta(if n == 0 { Objekt::Smedja } else if n == 4 { Objekt::Stall } else { Objekt::Hydda }, p, s, -a); }
+        for (n, h) in villages::houses(i).iter().take(9).enumerate() { yta(if n == 0 { Objekt::Smedja } else if n == 4 { Objekt::Stall } else { Objekt::Hydda }, h.at, h.s, -h.yaw); }
         // The old roads decide how many towers there are, so that later ids stay.
         let towers = ring(b, 14, 41.0, 0.22).filter(|&(p, _)| GAMLA.with(|v| v.iter().all(|&(x, y)| segavst(p, x, y) > 6.0)));
-        let towers: Vec<_> = towers.collect();
-        for (n, (p, a)) in towers.into_iter().enumerate() {
-            let Some(q) = villages::pier(i, n) else { yta(Objekt::Torn, p, 0.45, a); continue };
-            yta(Objekt::Torn, q, villages::PIER, a);
-        }
+        for (_, (q, s)) in towers.zip(villages::towers(i)) { yta(Objekt::Torn, q, s, 0.); }
         yta(Objekt::Lager, b, 1.0, 0.0);
         let m = REGION[i].mitt;
         yta(Objekt::Pelare, m, 1.0, 0.0);
@@ -892,7 +891,12 @@ mod test {
     fn varlden_ar_deterministisk_och_farbar() {
         let v = Varld::ny();
         assert_eq!(hojd(123.4, -567.8), hojd(123.4, -567.8));
-        for i in 0..4 { assert!((v.hojd(by(i).x, by(i).y, false) - 10.0).abs() < 1.0); assert!(region_vid(REGION[i].mitt) == Some(i)); }
+        for i in 0..4 {
+            // Brindlewick lies low by the mere. The other squares keep the old height.
+            let floor = if i == 1 { 1.9 } else { 10.0 };
+            assert!((v.hojd(by(i).x, by(i).y, false) - floor).abs() < 1.0 && v.normal(by(i).x, by(i).y, false).y > 0.98);
+            assert!(region_vid(REGION[i].mitt) == Some(i));
+        }
         // The roads must not be too steep to walk (except the broken causeway in the Merrowen lake)
         for (n, (a, b)) in vagar().into_iter().enumerate() {
             let steg = (a.distance(b) / 4.0) as i32;
