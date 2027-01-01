@@ -1,0 +1,116 @@
+{
+  "id": "S103",
+  "source_sha256": "6aaf3c49a0c2713320052fbe1f9420d300f14d7743972b01199d94ea76b2edb5",
+  "clip": "action_S103_check_harness",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "exported_pairs": {
+    "fore_pair": [
+      "fore_root.L -> fore_mid.L -> fore_tip.L",
+      "fore_root.R -> fore_mid.R -> fore_tip.R"
+    ],
+    "hind_pair": [
+      "hind_root.L -> hind_mid.L -> hind_tip.L",
+      "hind_root.R -> hind_mid.R -> hind_tip.R"
+    ],
+    "same_side_tip_metrics": {
+      "L": {
+        "fore_tip_travel_mm": 487.9380798339844,
+        "hind_tip_travel_mm": 248.6992950439453,
+        "fore_hind_tip_separation_min_mm": 155.71144104003906,
+        "fore_hind_tip_separation_max_mm": 244.54896545410156,
+        "separation_range_mm": 88.8375244140625
+      },
+      "R": {
+        "fore_tip_travel_mm": 497.18792724609375,
+        "hind_tip_travel_mm": 258.4595031738281,
+        "fore_hind_tip_separation_min_mm": 155.71153259277344,
+        "fore_hind_tip_separation_max_mm": 244.54908752441406,
+        "separation_range_mm": 88.83755493164062
+      }
+    }
+  },
+  "wing_live_movement": {
+    "Left long wing": {
+      "maximum_live_displacement_mm": 49.13800811767578,
+      "moving_action_frames_over_0_1mm": 129
+    },
+    "Right long wing": {
+      "maximum_live_displacement_mm": 48.868350982666016,
+      "moving_action_frames_over_0_1mm": 129
+    },
+    "Left lesser wing": {
+      "maximum_live_displacement_mm": 32.97645568847656,
+      "moving_action_frames_over_0_1mm": 129
+    },
+    "Right lesser wing": {
+      "maximum_live_displacement_mm": 32.64163589477539,
+      "moving_action_frames_over_0_1mm": 129
+    }
+  },
+  "live_harness_clearance": {
+    "Left long wing": {
+      "Flight webbing": {
+        "minimum_vertex_gap_mm": 44.83429179392164,
+        "frame": 18
+      },
+      "Cold light": {
+        "minimum_vertex_gap_mm": 42.34608107582104,
+        "frame": 19
+      },
+      "Wing sockets": {
+        "minimum_vertex_gap_mm": 6.2523139557968355,
+        "frame": 88
+      }
+    },
+    "Right long wing": {
+      "Flight webbing": {
+        "minimum_vertex_gap_mm": 45.94517422064856,
+        "frame": 128
+      },
+      "Cold light": {
+        "minimum_vertex_gap_mm": 42.60620308981126,
+        "frame": 21
+      },
+      "Wing sockets": {
+        "minimum_vertex_gap_mm": 6.252008198610882,
+        "frame": 86
+      }
+    },
+    "Left lesser wing": {
+      "Flight webbing": {
+        "minimum_vertex_gap_mm": 75.20236633365906,
+        "frame": 48
+      },
+      "Cold light": {
+        "minimum_vertex_gap_mm": 64.16692865642183,
+        "frame": 48
+      },
+      "Wing sockets": {
+        "minimum_vertex_gap_mm": 6.6987556810626305,
+        "frame": 60
+      }
+    },
+    "Right lesser wing": {
+      "Flight webbing": {
+        "minimum_vertex_gap_mm": 74.68475142780633,
+        "frame": 48
+      },
+      "Cold light": {
+        "minimum_vertex_gap_mm": 64.61827745492964,
+        "frame": 48
+      },
+      "Wing sockets": {
+        "minimum_vertex_gap_mm": 6.6557307339782215,
+        "frame": 50
+      }
+    }
+  },
+  "accepted": true,
+  "limits": [
+    "Bone-tip travel and nearest-vertex gaps are geometric proxies, not aerodynamic force or continuous collision.",
+    "The four named membranes are driven by four distinct exported three-bone chains; this does not add a fifth or sixth visual tip.",
+    "The separate full named-pair BVH audit checks sampled triangle intersections at 60 Hz.",
+    "No renderer, GPU, hardware-performance, crowd, or global model result is claimed."
+  ]
+}
