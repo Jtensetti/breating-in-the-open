@@ -1,0 +1,71 @@
+{
+  "id": "831",
+  "source_sha256": "11288dc92ebf04577f1aeff61745201935308ab1df99e1b64b9bb8a31f38611d",
+  "clip": "action_831_press",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "sides": {
+    "left": {
+      "paw_forward_press": {
+        "press_frame": 55,
+        "release_frame": 2,
+        "centroid_forward_excursion_mm": 453.048583984375,
+        "press_centroid_height_mm": 1068.613525390625,
+        "bottom_decile_vertex_count": 160,
+        "bottom_decile_vertical_range_mm": 0.37491321563720703
+      },
+      "sleeve_compression_above_cuff": {
+        "authored_press_separation_mm": 275.9538269042969,
+        "authored_release_separation_mm": 263.45233154296875,
+        "authored_centroid_separation_change_mm": 12.501495361328125,
+        "live_press_separation_mm": 275.94696044921875,
+        "live_release_separation_mm": 263.46307373046875,
+        "live_centroid_separation_change_mm": 12.48388671875,
+        "authored_vertical_extent_reduction_mm": 48.36749267578125,
+        "live_vertical_extent_reduction_mm": 48.1015625,
+        "maximum_authored_to_live_sleeve_vertex_delta_mm": 1.8579752445220947
+      },
+      "rigid_sections": {
+        "maximum_paw_authored_to_live_delta_mm": 0.0,
+        "maximum_cuff_authored_to_live_delta_mm": 0.0
+      }
+    },
+    "right": {
+      "paw_forward_press": {
+        "press_frame": 55,
+        "release_frame": 0,
+        "centroid_forward_excursion_mm": 455.4186706542969,
+        "press_centroid_height_mm": 1067.487548828125,
+        "bottom_decile_vertex_count": 153,
+        "bottom_decile_vertical_range_mm": 0.4380941390991211
+      },
+      "sleeve_compression_above_cuff": {
+        "authored_press_separation_mm": 269.14453125,
+        "authored_release_separation_mm": 256.2836608886719,
+        "authored_centroid_separation_change_mm": 12.860870361328125,
+        "live_press_separation_mm": 269.1358642578125,
+        "live_release_separation_mm": 256.26318359375,
+        "live_centroid_separation_change_mm": 12.8726806640625,
+        "authored_vertical_extent_reduction_mm": 55.362335205078125,
+        "live_vertical_extent_reduction_mm": 55.383087158203125,
+        "maximum_authored_to_live_sleeve_vertex_delta_mm": 1.9844425916671753
+      },
+      "rigid_sections": {
+        "maximum_paw_authored_to_live_delta_mm": 0.0,
+        "maximum_cuff_authored_to_live_delta_mm": 0.0
+      }
+    }
+  },
+  "paired_press": {
+    "left_press_frame": 55,
+    "right_press_frame": 55,
+    "frame_separation": 0,
+    "press_centroid_height_difference_mm": 1.1259765625
+  },
+  "limits": [
+    "The imported GLB has no worktop or dough mesh, so worktop contact and dough clearance are not tested.",
+    "Paw press uses maximum +Z forward reach in the Y-up Godot import; the bottom-decile Y range is descriptive and is not a palm-plane fit.",
+    "Sleeve compression is the reduction in world-Y extent at forward press; centroid separation is recorded descriptively and is not pressure or fabric strain.",
+    "The action is sampled at 60 Hz; unsampled instants are not covered."
+  ]
+}

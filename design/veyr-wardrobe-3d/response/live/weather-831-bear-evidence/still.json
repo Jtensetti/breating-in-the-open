@@ -1,0 +1,2354 @@
+{
+  "id": "831",
+  "scenario": "still",
+  "sha256": "11288dc92ebf04577f1aeff61745201935308ab1df99e1b64b9bb8a31f38611d",
+  "hz": 60,
+  "profile": {
+    "bear_fur": {
+      "absorbency": 0.82,
+      "char_affinity": 0.82,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.72,
+      "dye_variation": 0.32,
+      "flexibility": 0.57,
+      "frost_affinity": 0.9,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.78,
+      "roughness": 0.92,
+      "tile_m": 0.12,
+      "water_film": 0.18
+    },
+    "canvas": {
+      "absorbency": 0.72,
+      "char_affinity": 0.87,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.8,
+      "dye_variation": 0.29,
+      "flexibility": 0.37,
+      "frost_affinity": 0.74,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.64,
+      "roughness": 0.83,
+      "tile_m": 0.1,
+      "water_film": 0.22
+    },
+    "cordage": {
+      "absorbency": 0.65,
+      "char_affinity": 0.8,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.65,
+      "dye_variation": 0.17,
+      "flexibility": 0.46,
+      "frost_affinity": 0.61,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.46,
+      "roughness": 0.79,
+      "tile_m": 0.052,
+      "water_film": 0.28
+    },
+    "linen": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_831_press": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 809
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left baker sleeve": {
+      "peak_mm": 0.0,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0
+      }
+    },
+    "Right baker sleeve": {
+      "peak_mm": 0.0,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0
+      }
+    },
+    "Left rounded ear": {
+      "peak_mm": 0.0002384185791015625,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0002384185791015625
+      }
+    },
+    "Right rounded ear": {
+      "peak_mm": 0.00023888378927949816,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00023888378927949816
+      }
+    },
+    "Nape knot": {
+      "peak_mm": 0.0002402740065008402,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0002402740065008402
+      }
+    },
+    "Sash ends and fringes": {
+      "peak_mm": 0.0002384185791015625,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0002384185791015625
+      }
+    },
+    "Short brown tail": {
+      "peak_mm": 0.00013657139788847417,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00013657139788847417
+      }
+    }
+  },
+  "pairs": {
+    "Left baker sleeve / Right baker sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Left rounded ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Right rounded ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Nape knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Sash ends and fringes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Short brown tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Left rounded ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Right rounded ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Nape knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Sash ends and fringes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Short brown tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Right rounded ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Nape knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Sash ends and fringes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Short brown tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Nape knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Sash ends and fringes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Short brown tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Sash ends and fringes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Short brown tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Short brown tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Blue kerchief": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Braided mustard sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Bright eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Broad head and neck": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Claret waistcoat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 175
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 175
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 175
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 179
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Gathered brown skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Gathered neckline": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 90
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 90
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 90
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 90
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Gold flowers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Left broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Left gathered cuff": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 349
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 349
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 349
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 349
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Left golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Left paw": {
+      "authored": 751,
+      "candidate": 751,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 33
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Left waist ties": {
+      "authored": 8,
+      "candidate": 8,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            301,
+            0
+          ],
+          "triangle_pair_count": 11
+        },
+        {
+          "sample": [
+            "crossfade",
+            302,
+            0
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "crossfade",
+            303,
+            0
+          ],
+          "triangle_pair_count": 13
+        },
+        {
+          "sample": [
+            "crossfade",
+            304,
+            0
+          ],
+          "triangle_pair_count": 63
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Right broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Right gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Right golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Right waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Striped apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left baker sleeve / Three loaf clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Blue kerchief": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Braided mustard sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Bright eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Broad head and neck": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Claret waistcoat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 174
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 174
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 174
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 172
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Gathered brown skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Gathered neckline": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 80
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 80
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 80
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 80
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Gold flowers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Left broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Left gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Left golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Left waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Right broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Right gathered cuff": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 307
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 307
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 307
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 307
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Right golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Right paw": {
+      "authored": 722,
+      "candidate": 722,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 35
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Right waist ties": {
+      "authored": 27,
+      "candidate": 27,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            58,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_831_press",
+            59,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_831_press",
+            60,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_831_press",
+            61,
+            0
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Striped apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right baker sleeve / Three loaf clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Blue kerchief": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Braided mustard sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Bright eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Broad head and neck": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 141
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 142
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 146
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 146
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Claret waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Gathered brown skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Gathered neckline": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Gold flowers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Left broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Left gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Left golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Left waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Right broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Right gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Right golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Right waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Striped apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left rounded ear / Three loaf clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Blue kerchief": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Braided mustard sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Bright eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Broad head and neck": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 139
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 139
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 137
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 137
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Claret waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Gathered brown skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Gathered neckline": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Gold flowers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Left broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Left gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Left golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Left waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Right broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Right gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Right golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Right waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Striped apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right rounded ear / Three loaf clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Blue kerchief": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 158
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 158
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 158
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 158
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Nape knot / Braided mustard sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Bright eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Broad head and neck": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 79
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 79
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 79
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 79
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Nape knot / Claret waistcoat": {
+      "authored": 326,
+      "candidate": 326,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 15
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 15
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 15
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Nape knot / Gathered brown skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Gathered neckline": {
+      "authored": 25,
+      "candidate": 25,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            0,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "run-loop",
+            1,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "run-loop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "run-loop",
+            31,
+            0
+          ],
+          "triangle_pair_count": 3
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Nape knot / Gold flowers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Left broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Left gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Left golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Left waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Right broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Right gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Right golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Right waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Striped apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Nape knot / Three loaf clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Blue kerchief": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Braided mustard sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 214
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 214
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 214
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 214
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Bright eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Broad head and neck": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Claret waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Gathered brown skirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 10
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Gathered neckline": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Gold flowers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Left broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Left gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Left golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Left waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Right broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Right gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Right golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Right waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Striped apron": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 51
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Sash ends and fringes / Three loaf clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Blue kerchief": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Braided mustard sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 141
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 141
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 141
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 141
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short brown tail / Bright eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Broad head and neck": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Claret waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Gathered brown skirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 87
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 87
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 87
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 87
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short brown tail / Gathered neckline": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_831_press",
+            0,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_831_press",
+            1,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_831_press",
+            2,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_831_press",
+            3,
+            0
+          ],
+          "triangle_pair_count": 6
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short brown tail / Gold flowers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Left broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Left gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Left golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Left waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Right broad clog": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Right gathered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Right golden wheat embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Right waist ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Striped apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short brown tail / Three loaf clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_831_press": {
+      "baseline_hits": 2362,
+      "candidate_checks": 1680896,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 4972,
+      "candidate_checks": 3748892,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 2848,
+      "candidate_checks": 1809178,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 1729,
+      "candidate_checks": 875385,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 1914,
+      "candidate_checks": 1170512,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 1846,
+      "candidate_checks": 1059772,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 147238
+}
