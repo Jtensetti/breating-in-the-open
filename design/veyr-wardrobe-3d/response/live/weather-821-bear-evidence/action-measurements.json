@@ -1,0 +1,76 @@
+{
+  "id": "821",
+  "source_sha256": "f70f2488b7323f4542d1169ccd0cbad4f271402a219b6919580a96d90e7268ac",
+  "clip": "action_821_haul",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "sides": {
+    "left": {
+      "paw_reach": {
+        "raised_frame": 95,
+        "lowered_frame": 32,
+        "vertical_excursion_mm": 93.85016632080078
+      },
+      "gusset_lateral_span": {
+        "authored_raised_mm": 177.95945739746094,
+        "authored_lowered_mm": 165.3656005859375,
+        "authored_opening_gain_mm": 12.593856811523438,
+        "live_raised_mm": 177.21360778808594,
+        "live_lowered_mm": 166.67788696289062,
+        "live_opening_gain_mm": 10.535720825195312,
+        "maximum_authored_to_live_vertex_delta_mm": 4.034995079040527
+      },
+      "brass_sleeve_fastening": {
+        "authored_nearest_range_mm": [
+          1.0074301823206062,
+          1.936560610995112
+        ],
+        "live_nearest_range_mm": [
+          1.0074301823206062,
+          1.936560610995112
+        ],
+        "maximum_authored_to_live_stud_vertex_delta_mm": 0.0
+      }
+    },
+    "right": {
+      "paw_reach": {
+        "raised_frame": 32,
+        "lowered_frame": 96,
+        "vertical_excursion_mm": 93.92314910888672
+      },
+      "gusset_lateral_span": {
+        "authored_raised_mm": 181.16444396972656,
+        "authored_lowered_mm": 165.9832000732422,
+        "authored_opening_gain_mm": 15.181243896484375,
+        "live_raised_mm": 179.73464965820312,
+        "live_lowered_mm": 166.8631134033203,
+        "live_opening_gain_mm": 12.871536254882812,
+        "maximum_authored_to_live_vertex_delta_mm": 4.223410606384277
+      },
+      "brass_sleeve_fastening": {
+        "authored_nearest_range_mm": [
+          2.255637136691022,
+          3.6959966455591577
+        ],
+        "live_nearest_range_mm": [
+          2.255637136691022,
+          3.6959966455591577
+        ],
+        "maximum_authored_to_live_stud_vertex_delta_mm": 0.0
+      }
+    }
+  },
+  "hand_over_hand": {
+    "left_raised_frame": 95,
+    "right_raised_frame": 32,
+    "peak_frame_separation": 63,
+    "peak_separation_seconds": 1.05,
+    "interpretation": "opposite hands peak on alternating reaches"
+  },
+  "limits": [
+    "Gusset opening is the world-X span of sampled mesh vertices, not an airflow or thermal measurement.",
+    "Stud anchoring is checked as exact authored/live vertex preservation plus nearest sampled sleeve-vertex proximity.",
+    "Nearest sampled vertices do not prove continuous seam contact between triangles.",
+    "The action is sampled at 60 Hz; unsampled instants are not covered."
+  ]
+}

@@ -1,0 +1,564 @@
+{
+  "id": "821",
+  "scenario": "reverse",
+  "sha256": "f70f2488b7323f4542d1169ccd0cbad4f271402a219b6919580a96d90e7268ac",
+  "hz": 60,
+  "profile": {
+    "bear_fur": {
+      "absorbency": 0.82,
+      "char_affinity": 0.82,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.72,
+      "dye_variation": 0.32,
+      "flexibility": 0.57,
+      "frost_affinity": 0.9,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.78,
+      "roughness": 0.92,
+      "tile_m": 0.12,
+      "water_film": 0.18
+    },
+    "gusset_and_linen": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_821_haul": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 32,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Short front lining": {
+      "peak_mm": 2.393944025039673,
+      "over_0_1mm": 801,
+      "phase_peak_mm": {
+        "0": 2.393944025039673,
+        "2": 2.3032829761505127,
+        "6": 1.615686297416687
+      }
+    }
+  },
+  "pairs": {
+    "Short front lining / Left raised cornflowers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Right raised cornflowers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Two skirt clasps": {
+      "authored": 134,
+      "candidate": 129,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            0,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "run-loop",
+            1,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "run-loop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "run-loop",
+            3,
+            0
+          ],
+          "triangle_pair_count": 14
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short front lining / Breeches and saddle seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Broad head and brown ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Fitted curved coat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "peaks": [
+        {
+          "sample": [
+            "action_821_haul",
+            0,
+            0
+          ],
+          "triangle_pair_count": 21
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            1,
+            0
+          ],
+          "triangle_pair_count": 21
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            2,
+            0
+          ],
+          "triangle_pair_count": 21
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            3,
+            0
+          ],
+          "triangle_pair_count": 21
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short front lining / Four curved brass clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Indigo hatband with gilt sprigs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Left embroidered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Left gusset stud": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Left red leather boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Left riding breeches": {
+      "authored": 652,
+      "candidate": 649,
+      "introduced": 0,
+      "changed_triangle_pairs": 241,
+      "peaks": [
+        {
+          "sample": [
+            "action_821_haul",
+            0,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            1,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            2,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            3,
+            0
+          ],
+          "triangle_pair_count": 14
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short front lining / Left work sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Perforated straw crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Right embroidered cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Right gusset stud": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Right red leather boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Right riding breeches": {
+      "authored": 660,
+      "candidate": 665,
+      "introduced": 5,
+      "changed_triangle_pairs": 155,
+      "peaks": [
+        {
+          "sample": [
+            "action_821_haul",
+            0,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            1,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            2,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            3,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "turn",
+            9,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              50,
+              49
+            ],
+            [
+              56,
+              49
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            68,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              50,
+              49
+            ],
+            [
+              56,
+              49
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            12,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              50,
+              178
+            ],
+            [
+              56,
+              178
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            41,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              50,
+              178
+            ],
+            [
+              56,
+              178
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            100,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              50,
+              178
+            ],
+            [
+              56,
+              178
+            ]
+          ]
+        }
+      ]
+    },
+    "Short front lining / Right work sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Turned collar and blue vines": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short front lining / Wide belt and sun buckle": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_821_haul",
+            0,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            1,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            2,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_821_haul",
+            3,
+            0
+          ],
+          "triangle_pair_count": 18
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short front lining / Wide woven brim": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_821_haul": {
+      "baseline_hits": 745,
+      "candidate_checks": 741419,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 2141,
+      "candidate_checks": 1620293,
+      "rejections": 14
+    },
+    "idle-loop": {
+      "baseline_hits": 806,
+      "candidate_checks": 804046,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 1623,
+      "candidate_checks": 333118,
+      "rejections": 62
+    },
+    "turn": {
+      "baseline_hits": 152,
+      "candidate_checks": 538793,
+      "rejections": 3
+    },
+    "walk-loop": {
+      "baseline_hits": 463,
+      "candidate_checks": 474365,
+      "rejections": 4
+    }
+  },
+  "pair_pose_count": 21034,
+  "partial_moving_indices": [
+    7
+  ]
+}
