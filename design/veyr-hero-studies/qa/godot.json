@@ -1,0 +1,407 @@
+{
+  "assets": [
+    {
+      "bones": [
+        "root",
+        "hips",
+        "front",
+        "hem00",
+        "hem01",
+        "hem02",
+        "hem03",
+        "hem04",
+        "hem05",
+        "hem06",
+        "hem07",
+        "hem08",
+        "hem09",
+        "hem10",
+        "rear",
+        "Seat",
+        "spine",
+        "chest",
+        "neck",
+        "head",
+        "ear.L",
+        "ear.R",
+        "leaf_inner0.L",
+        "leaf_inner0.R",
+        "leaf_inner1.L",
+        "leaf_inner1.R",
+        "leaf_inner2.L",
+        "leaf_inner2.R",
+        "leaf_outer0.L",
+        "leaf_outer0.R",
+        "leaf_outer1.L",
+        "leaf_outer1.R",
+        "leaf_outer2.L",
+        "leaf_outer2.R",
+        "leaf_outer3.L",
+        "leaf_outer3.R",
+        "tress.L",
+        "tress.R",
+        "shoulder.L",
+        "upper_arm.L",
+        "forearm.L",
+        "forearm_twist1.L",
+        "forearm_twist2.L",
+        "hand.L",
+        "GripL",
+        "upper_arm_twist1.L",
+        "upper_arm_twist2.L",
+        "shoulder.R",
+        "upper_arm.R",
+        "forearm.R",
+        "forearm_twist1.R",
+        "forearm_twist2.R",
+        "hand.R",
+        "GripR",
+        "upper_arm_twist1.R",
+        "upper_arm_twist2.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "Sole.L",
+        "toe.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R",
+        "Sole.R",
+        "toe.R"
+      ],
+      "clips": [
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": false,
+          "maximum_local_rotation_deg": {
+            "hem": 2.78993633489839,
+            "leaf_": 28.8017602581632,
+            "spine": 0.509756974717033
+          },
+          "moving_bones": 59,
+          "moving_weighted_bones": 44,
+          "name": "action_V417_breeze",
+          "poses_checked": 2178,
+          "seconds": 2.13333344459534,
+          "socket_max_displacement_m": {
+            "GripL": 0.061180155724287,
+            "GripR": 0.0580603219568729,
+            "Seat": 0.00281554460525513,
+            "Sole.L": 0.000000234781964536523,
+            "Sole.R": 0.000000234781964536523
+          },
+          "tracks": 65,
+          "turning_weighted_bones": {
+            "hem": 11,
+            "leaf_": 14,
+            "spine": 1
+          }
+        },
+        {
+          "end_pose_different_bones": 40,
+          "imported_loop_enabled": false,
+          "moving_bones": 59,
+          "moving_weighted_bones": 44,
+          "name": "greeting",
+          "poses_checked": 2178,
+          "seconds": 5.37994909286499,
+          "socket_max_displacement_m": {
+            "GripL": 0.074680931866169,
+            "GripR": 0.117308892309666,
+            "Seat": 0.0144756715744734,
+            "Sole.L": 0.0000025257716060878,
+            "Sole.R": 0.00000112696648102428
+          },
+          "tracks": 66
+        },
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": true,
+          "moving_bones": 59,
+          "moving_weighted_bones": 44,
+          "name": "idle-loop",
+          "poses_checked": 2178,
+          "seconds": 3.22584795951843,
+          "socket_max_displacement_m": {
+            "GripL": 0.024850457906723,
+            "GripR": 0.0453349910676479,
+            "Seat": 0.0145074930042028,
+            "Sole.L": 0.00000163831896315969,
+            "Sole.R": 0.000000678534831877187
+          },
+          "tracks": 66
+        },
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": true,
+          "moving_bones": 65,
+          "moving_weighted_bones": 46,
+          "name": "run-loop",
+          "poses_checked": 2178,
+          "seconds": 0.754945993423462,
+          "socket_max_displacement_m": {
+            "GripL": 0.474977076053619,
+            "GripR": 0.422928124666214,
+            "Seat": 0.0550781711935997,
+            "Sole.L": 0.688457250595093,
+            "Sole.R": 0.7282555103302
+          },
+          "tracks": 66
+        },
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": false,
+          "moving_bones": 59,
+          "moving_weighted_bones": 44,
+          "name": "source-idle",
+          "poses_checked": 2178,
+          "seconds": 2.40000009536743,
+          "socket_max_displacement_m": {
+            "GripL": 0.0266089756041765,
+            "GripR": 0.0421754010021687,
+            "Seat": 0.014518485404551,
+            "Sole.L": 0.00000118325920084317,
+            "Sole.R": 0.000000500909550282813
+          },
+          "tracks": 66
+        },
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": false,
+          "moving_bones": 65,
+          "moving_weighted_bones": 46,
+          "name": "source-run",
+          "poses_checked": 2178,
+          "seconds": 0.666666686534882,
+          "socket_max_displacement_m": {
+            "GripL": 0.341826766729355,
+            "GripR": 0.345279395580292,
+            "Seat": 0.0314788781106472,
+            "Sole.L": 0.304374754428864,
+            "Sole.R": 0.295676171779633
+          },
+          "tracks": 65
+        },
+        {
+          "end_pose_different_bones": 65,
+          "imported_loop_enabled": false,
+          "moving_bones": 65,
+          "moving_weighted_bones": 46,
+          "name": "source-turn",
+          "poses_checked": 2178,
+          "seconds": 1.20000004768372,
+          "socket_max_displacement_m": {
+            "GripL": 0.609244287014008,
+            "GripR": 0.611661851406097,
+            "Seat": 0.0630812421441078,
+            "Sole.L": 0.18642857670784,
+            "Sole.R": 0.165840432047844
+          },
+          "tracks": 66
+        },
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": false,
+          "moving_bones": 65,
+          "moving_weighted_bones": 46,
+          "name": "source-walk",
+          "poses_checked": 2178,
+          "seconds": 1.0,
+          "socket_max_displacement_m": {
+            "GripL": 0.207678914070129,
+            "GripR": 0.21141754090786,
+            "Seat": 0.0281555578112602,
+            "Sole.L": 0.206555679440498,
+            "Sole.R": 0.176568478345871
+          },
+          "tracks": 65
+        },
+        {
+          "end_pose_different_bones": 65,
+          "imported_loop_enabled": false,
+          "moving_bones": 65,
+          "moving_weighted_bones": 46,
+          "name": "turn",
+          "poses_checked": 2178,
+          "seconds": 1.42350399494171,
+          "socket_max_displacement_m": {
+            "GripL": 0.614986300468445,
+            "GripR": 0.466434061527252,
+            "Seat": 0.0629744529724121,
+            "Sole.L": 0.186065152287483,
+            "Sole.R": 0.165840432047844
+          },
+          "tracks": 66
+        },
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": true,
+          "moving_bones": 65,
+          "moving_weighted_bones": 46,
+          "name": "walk-loop",
+          "poses_checked": 2178,
+          "seconds": 1.22520899772644,
+          "socket_max_displacement_m": {
+            "GripL": 0.335916846990585,
+            "GripR": 0.279087573289871,
+            "Seat": 0.0347334183752537,
+            "Sole.L": 0.486891716718674,
+            "Sole.R": 0.429710686206818
+          },
+          "tracks": 66
+        }
+      ],
+      "errors": [],
+      "file": "V417.glb",
+      "images": 3,
+      "materials": 11,
+      "meshes": 4,
+      "ok": true,
+      "rigid_meshes": [],
+      "sha256": "53c335ffc4c286a63cb55cbc855ee345599d910727505f1470869ffcecb68872",
+      "skeletons": 1,
+      "skinned_meshes": 4,
+      "sockets": {
+        "GripL": {
+          "follows": "GripL",
+          "name": "GripL"
+        },
+        "GripR": {
+          "follows": "GripR",
+          "name": "GripR"
+        },
+        "Seat": {
+          "follows": "Seat",
+          "name": "Seat"
+        },
+        "Sole.L": {
+          "follows": "Sole.L",
+          "name": "Sole.L"
+        },
+        "Sole.R": {
+          "follows": "Sole.R",
+          "name": "Sole.R"
+        }
+      },
+      "surfaces": 14,
+      "triangles": 399028,
+      "vertices": 212791,
+      "warnings": [],
+      "weighted_bones": 46
+    },
+    {
+      "bones": [
+        "Root",
+        "Spine",
+        "Sternum",
+        "Neck",
+        "Mask",
+        "Jaw",
+        "ShoulderL",
+        "ArmL",
+        "FistL",
+        "StripeL",
+        "ShoulderR",
+        "ArmR",
+        "FistR",
+        "StripeR",
+        "YokeL",
+        "ChainL",
+        "YokeR",
+        "ChainR",
+        "ThighL",
+        "ShinL",
+        "FootL",
+        "ThighR",
+        "ShinR",
+        "FootR"
+      ],
+      "clips": [
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": false,
+          "moving_bones": 17,
+          "moving_weighted_bones": 17,
+          "name": "Draw",
+          "poses_checked": 792,
+          "seconds": 4.0,
+          "socket_max_displacement_m": {
+            "GripL": 0.890171825885773,
+            "GripR": 0.867687106132507,
+            "LockL": 0.326233714818954,
+            "LockR": 0.362975269556046
+          },
+          "tracks": 17
+        },
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": false,
+          "moving_bones": 17,
+          "moving_weighted_bones": 17,
+          "name": "Idle",
+          "poses_checked": 792,
+          "seconds": 4.59999990463257,
+          "socket_max_displacement_m": {
+            "GripL": 0.152354687452316,
+            "GripR": 0.123172305524349,
+            "LockL": 0.0491957664489746,
+            "LockR": 0.0809852555394173
+          },
+          "tracks": 17
+        },
+        {
+          "end_pose_different_bones": 0,
+          "imported_loop_enabled": false,
+          "moving_bones": 17,
+          "moving_weighted_bones": 17,
+          "name": "Pour",
+          "poses_checked": 792,
+          "seconds": 2.59999990463257,
+          "socket_max_displacement_m": {
+            "GripL": 0.358349800109863,
+            "GripR": 0.351833492517471,
+            "LockL": 0.324889034032822,
+            "LockR": 0.328828513622284
+          },
+          "tracks": 17
+        }
+      ],
+      "errors": [],
+      "file": "Orrek.glb",
+      "images": 5,
+      "materials": 8,
+      "meshes": 1,
+      "ok": true,
+      "rigid_meshes": [],
+      "sha256": "ccca2e13c48ec292683e06bbaa3e5f69375dd95b7186ba74d3575d4962b0a357",
+      "skeletons": 1,
+      "skinned_meshes": 1,
+      "sockets": {
+        "GripL": {
+          "follows": "ChainL",
+          "name": "GripL"
+        },
+        "GripR": {
+          "follows": "ChainR",
+          "name": "GripR"
+        },
+        "LockL": {
+          "follows": "YokeL",
+          "name": "LockL"
+        },
+        "LockR": {
+          "follows": "YokeR",
+          "name": "LockR"
+        }
+      },
+      "surfaces": 8,
+      "triangles": 144186,
+      "vertices": 76272,
+      "warnings": [],
+      "weighted_bones": 23
+    }
+  ],
+  "godot": "4.8-stable (official)",
+  "ok": true,
+  "samples_per_clip": 33
+}
