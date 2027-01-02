@@ -1,0 +1,32 @@
+{
+  "id": "V108",
+  "close_sha256": "ade488ddd6d578c43c29f7fbf481e3341d60975fcc2ff0b4614b25e532f83eea",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "bd571308e4bea191edaa7576852a0e9c1b2b4e43cf898711f72a37acdeb2d6e2",
+      "triangles": 4967,
+      "bytes": 1193576
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "e88d53ebadf13df47a2502db1520a1c641318e65c180c75e45f7770dadbfc846",
+      "triangles": 879,
+      "bytes": 594772
+    }
+  },
+  "validation": "lod/evidence/V108-validation.json",
+  "silhouette": "lod/evidence/V108-silhouettes.json",
+  "render": "lod/evidence/V108-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V108-motion.json",
+  "switch_measurements": "lod/evidence/V108-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Skeld Watch Bearfolk warm-suit woman with single source PBR atlas, rounded ears/hat, independent pressure collar and hard orange cases, continuous joint-bearing insulated sleeve/black bellows and winter sole/upper sleeve relief. 68 named BVH pairs, 337 integer frames per tier; right upper/fore sleeve and reach-case contacts clear; pre-existing fitted seams recorded. 720 exact channels, 48 joints, 13 attachments, exact inverse binds, 16 switches, atlas 512/256, zero UV invalid triangles; no live solver, weather clearance, close-art, hardware or client acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/V108-validation.json": "b342df4fa9b6e83222c579e71139dc81ee0e3c3fa1b8b5790f5a744f8d0c2602",
+    "lod/evidence/V108-silhouettes.json": "680689692ca34640b6878cb8356f4b81bb4c3dc3327cc6afd9cfca07adb09e10",
+    "lod/evidence/V108-silhouettes.jpg": "13ea55e5cb4e8f7a9f28806870c8dd0fd85cc63e33ffcc4ccfc4aedd97aa7cf9",
+    "lod/evidence/V108-motion.json": "16eec59af2ba64f993204a056ca12026bf8d20baea892ae1c3104f4221914099",
+    "lod/evidence/V108-switch.json": "4f511b2f361de1f8efb2c6df60febfaecfbc6702d44756825fc3b6fe09d37713"
+  }
+}

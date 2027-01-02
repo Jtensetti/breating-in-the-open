@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V302",
+    "errors": [],
+    "warnings": [],
+    "joints": 49,
+    "weighted_joints": 39,
+    "meshes": 34,
+    "vertices": 18628,
+    "clips": {
+      "action_V302_make_lace": {
+        "seconds": 2.133,
+        "deform_m": 0.1956,
+        "shift_m": 0.2263
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0249,
+        "shift_m": 0.0356
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2008,
+        "shift_m": 0.2276
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1046,
+        "shift_m": 0.5104,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1303,
+        "shift_m": 0.1499
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V302.png": "eb537bf4fc024bfda25bb04b4967e6b5b0e3a2ed293b5d69c3f19f0d6345da05",
+    "production/poses/V302.json": "bbbd3efbd6443579882f1f01dc96a844760a937cb8fa92e2b37d13032bb8c4de",
+    "rigged/V302.glb": "78b9e7b2f1941ba285a1cb065ec59e6b96d4391b2d189cea4bb0e9156e7351ec"
+  },
+  "godot": "V302.glb  49 bones  34 meshes  action_V302_make_lace 72°, idle-loop 4° loop, run-loop 40° loop, turn 90°, walk-loop 23° loop"
+}

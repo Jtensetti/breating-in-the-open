@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "643",
+    "errors": [],
+    "warnings": [],
+    "joints": 52,
+    "weighted_joints": 51,
+    "meshes": 38,
+    "vertices": 12113,
+    "clips": {
+      "action_643_plant_web": {
+        "seconds": 2.133,
+        "deform_m": 0.118,
+        "shift_m": 0.1246
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0701,
+        "shift_m": 0.0783
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1631,
+        "shift_m": 0.1522
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1354,
+        "shift_m": 0.5709,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1063,
+        "shift_m": 0.0998
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/643.png": "6ce9477bea828241db779655e2b45ddab204c25f7c6c96515d957e8fa9236db5",
+    "production/poses/643.json": "146b6df0a4e770ad787c4c92cd9cb8927f867e70c3e6aab4f551dce918ea5dda",
+    "rigged/643.glb": "30a201a873644a501b795a6ea6ff05d7752fa5982d09b4bb9ba017385883affa"
+  },
+  "godot": "643.glb  52 bones  38 meshes  action_643_plant_web 46°, idle-loop 7° loop, run-loop 46° loop, turn 89°, walk-loop 25° loop"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "V417",
+  "close_sha256": "0ad1586c898a1d267aed82d2b4cb60e1eb475a249019911d3bfd4ae2ab25e2c9",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "d8f6be4e60361d4746efd555b9dd77edbaca55da151e80d988cc495a128f3070",
+      "triangles": 4999,
+      "bytes": 754544
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "31b96adb409bc9485a6e41365f7b428c0b3b6655d97f788e0efb3d35056a543e",
+      "triangles": 892,
+      "bytes": 471980
+    }
+  },
+  "validation": "lod/evidence/V417-validation.json",
+  "silhouette": "lod/evidence/V417-silhouettes.json",
+  "render": "lod/evidence/V417-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V417-silhouettes.json",
+  "switch_measurements": "lod/evidence/V417-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Winter Guest from the Cinderweald. 3,405 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V417-validation.json": "c2b7336287f35ee5f800d602a1175ebc0fbe9ac15d3c71549cf4939160ad009b",
+    "lod/evidence/V417-silhouettes.json": "854b77d364838bf717ebdec262ad1440790bed9f6013f21406bf89d62a99d736",
+    "lod/evidence/V417-silhouettes.jpg": "7fc9e77959c15b2891556f4e6a8528860d1f2935664a0b8dc0aacedb66c69a45"
+  }
+}

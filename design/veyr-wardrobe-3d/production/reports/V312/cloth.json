@@ -1,0 +1,26 @@
+{
+  "id": "V312",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "6d79b573df2398a7cb9e0da8210cd6836e34294562e59b0a9271375b137f747d",
+  "evidence": {
+    "motion": "Independent bounded damped angular spring integrator at 120 Hz, baked to 30 Hz bone poses. Runtime response checks when unkeyed.",
+    "measurements": "poses/V312.json",
+    "pairs": [
+      "Gathered hood / Ivory mask",
+      "Gathered hood / Horn mask seat",
+      "Gathered hood / Wild rose cheeks",
+      "Gathered hood / open ear",
+      "checked tail / leggings",
+      "Left checked tail / Right checked tail",
+      "checked tail / crescent hand",
+      "checked tail / soft shoe",
+      "pointed lapel / leggings",
+      "Left soft shoe / Right soft shoe",
+      "Left leggings / Right leggings"
+    ],
+    "moving_fixture": "poses/V312-action.json",
+    "scope": "Selected pairs and declared 0.55 m pedal fixture only; zero actual triangle crossings for listed pairs across sampled frames. Live free chain response is not a cloth collision solver.",
+    "notes": "v312-motion.md"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "V322",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "8f0d6aec7547f878a541414be192dcad35dea103a44d6ce00c30b7af95040c2b",
+  "evidence": {
+    "smoke": "V322.glb  68 bones  40 meshes  action_V322_spring 65°, idle-loop 7° loop, run-loop 38° loop, turn 90°, walk-loop 26° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V322.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

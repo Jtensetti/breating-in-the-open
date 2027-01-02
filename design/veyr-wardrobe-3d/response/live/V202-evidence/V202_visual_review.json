@@ -1,0 +1,19 @@
+{
+  "id": "V202",
+  "concept_sha256": "904ccf320ba43872c2a194a5ddc718c0301d4d47e059e15daf07843581fece76",
+  "comparison": "Exact concept plate beside exact rigged-GLB authored/live offline proxy at one selected wedding-curl pose; authored/live use identical cameras.",
+  "approval": "Response-only inspection evidence, not visual approval of the source model.",
+  "observed_deviations": [
+    "The rig keeps the paired gold cap spirals, hanging pearls, deep blue coat, cream breeches, floral side panels and scalloped tail arch from the concept.",
+    "The source face, floral embroidery, pearl spacing and coat folds are more compact and faceted than the painted concept plate.",
+    "The response changes only the hanging pearls; the gold cap spirals, head carrier, scalloped arch and authored tail curl remain unchanged.",
+    "The offline proxy does not reproduce engine alpha sorting, fabric translucency, wetness, frozen-state shading or target-renderer effects."
+  ],
+  "review_targets": [
+    "left and right pearl clearance against cheek, eye, cap and gold spiral",
+    "paired gold spiral rigidity at the shared authored/live pose",
+    "animator-owned tail curl under the scalloped back arch",
+    "pearl response under wet, frozen, thaw and signed carrier motion"
+  ],
+  "scope_limit": "Response-only offline evidence; no Godot GPU, continuous collision, physical spring load, client or hardware-performance claim."
+}

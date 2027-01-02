@@ -1,0 +1,277 @@
+{
+  "10m": {
+    "path": "rigged/523.glb",
+    "sha256": "76e4ad2b7e387f8fe199801a8798be709e38919f4ce3468121045752aa9eecf2",
+    "triangles": 15022,
+    "vertices": 19392,
+    "bytes": 1552008,
+    "materials": 1,
+    "mesh_nodes": 29,
+    "primitives": 29,
+    "clips": {
+      "action_523_paddock": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 34,
+    "joint_names": [
+      "root",
+      "hips",
+      "Fourth",
+      "front",
+      "Seat",
+      "spine",
+      "chest",
+      "First",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "GripL",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "GripR",
+      "Second",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R",
+      "Third",
+      "vent.L",
+      "vent.R"
+    ],
+    "channel_count": 510,
+    "channel_accessors_sha256": "0406e47ce87d4d6c60bd5a192c29ca7991023eaf52e12f3403c2e3a05f730dc4",
+    "max_weight_sum_error": 8.195638656616211e-08,
+    "max_influences": 3,
+    "zero_uv_area_triangles": 0
+  },
+  "40m": {
+    "path": "lod/40m/523.glb",
+    "sha256": "55ce0282b0dbb6f4d44e47fe6eb3bb6d51fa9bf5bdc3c2858d5d446f8b56edba",
+    "triangles": 4645,
+    "vertices": 6236,
+    "bytes": 637380,
+    "materials": 1,
+    "mesh_nodes": 1,
+    "primitives": 1,
+    "clips": {
+      "action_523_paddock": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 34,
+    "joint_names": [
+      "root",
+      "hips",
+      "Fourth",
+      "front",
+      "Seat",
+      "spine",
+      "chest",
+      "First",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "GripL",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "GripR",
+      "Second",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R",
+      "Third",
+      "vent.L",
+      "vent.R"
+    ],
+    "channel_count": 510,
+    "channel_accessors_sha256": "0406e47ce87d4d6c60bd5a192c29ca7991023eaf52e12f3403c2e3a05f730dc4",
+    "max_weight_sum_error": 8.521601557731628e-08,
+    "max_influences": 3,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 69.07868459592598,
+    "python_command_output": [
+      "PASS 523 | 34 joints | 6236 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "523",
+      "file": "lod/40m/523.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 34,
+      "weighted_joints": 26,
+      "meshes": 1,
+      "vertices": 6236,
+      "clips": {
+        "action_523_paddock": {
+          "seconds": 2.133,
+          "deform_m": 0.1174,
+          "shift_m": 0.1602
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.02,
+          "shift_m": 0.0284
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.2498,
+          "shift_m": 0.2681
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.1297,
+          "shift_m": 0.4622,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.1963,
+          "shift_m": 0.19
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "523.glb  34 bones  1 meshes  action_523_paddock 37\u00b0, idle-loop 5\u00b0 loop, run-loop 46\u00b0 loop, turn 90\u00b0, walk-loop 25\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "120m": {
+    "path": "lod/120m/523.glb",
+    "sha256": "c5dce34e50133ae18b786d16a9726b7d4707ffb11e73f98d317dfac33d84a9ea",
+    "triangles": 888,
+    "vertices": 1324,
+    "bytes": 280684,
+    "materials": 1,
+    "mesh_nodes": 1,
+    "primitives": 1,
+    "clips": {
+      "action_523_paddock": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 34,
+    "joint_names": [
+      "root",
+      "hips",
+      "Fourth",
+      "front",
+      "Seat",
+      "spine",
+      "chest",
+      "First",
+      "neck",
+      "head",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "GripL",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "GripR",
+      "Second",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R",
+      "Third",
+      "vent.L",
+      "vent.R"
+    ],
+    "channel_count": 510,
+    "channel_accessors_sha256": "0406e47ce87d4d6c60bd5a192c29ca7991023eaf52e12f3403c2e3a05f730dc4",
+    "max_weight_sum_error": 5.960464477539063e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 94.08866995073892,
+    "python_command_output": [
+      "PASS 523 | 34 joints | 1324 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "523",
+      "file": "lod/120m/523.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 34,
+      "weighted_joints": 25,
+      "meshes": 1,
+      "vertices": 1324,
+      "clips": {
+        "action_523_paddock": {
+          "seconds": 2.133,
+          "deform_m": 0.1124,
+          "shift_m": 0.1622
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0208,
+          "shift_m": 0.0285
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.3066,
+          "shift_m": 0.266
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.1555,
+          "shift_m": 0.4574,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.2387,
+          "shift_m": 0.1887
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "523.glb  34 bones  1 meshes  action_523_paddock 37\u00b0, idle-loop 5\u00b0 loop, run-loop 46\u00b0 loop, turn 90\u00b0, walk-loop 25\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  }
+}

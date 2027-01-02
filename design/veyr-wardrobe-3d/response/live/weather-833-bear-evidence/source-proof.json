@@ -1,0 +1,60 @@
+{
+  "id": "833",
+  "branch": "design/veyr-kit-1.5.1",
+  "source_commit": "64a15854c0725d5a00418d28a62ad9b2b6f39c78",
+  "inputs": {
+    "design/veyr-wardrobe/plates/833.md": {
+      "git_blob": "d011feb6752e92b5146b4849deb46bf53f6e9e82",
+      "sha256": "1320dcd3ef83d33ca956a81c657cd3ea382a2bb174f4516f31741869953d3c83"
+    },
+    "design/veyr-wardrobe/images/hearthbound/833.png": {
+      "git_blob": "46bdaa7184c646e84643fc8aa3f445808392b61a",
+      "sha256": "f52472fd49475331952e2226e9893c354f2aec3255e331de11892e10c52e7169"
+    },
+    "design/veyr-wardrobe-3d/rigged/833.glb": {
+      "git_blob": "72d1c01ac25458b1a8901bbcb364064e65ed7eff",
+      "sha256": "e8dac18dd680d8d2e3e4923c8d1ad902433112517d405779909c9591ee315114"
+    },
+    "design/veyr-wardrobe-3d/src/m833.py": {
+      "git_blob": "325caf1e585c2a69398efc92cf416e8dae8956c9",
+      "sha256": "162f4940453b075810499cc382e663a46bb7ff8b00b0d5179b3bad7c31d658ce"
+    },
+    "design/veyr-wardrobe-3d/response/live/wardrobe_live_layer.gd": {
+      "git_blob": "252f81015d79d3ece438ef236e7296a425b93fa0",
+      "sha256": "68f89c58673f1844460fd22a8bd36e56fb7529e8caa9f917f033f5fc44006d82"
+    },
+    "design/veyr-wardrobe-3d/response/live/courier_fit_342.gd": {
+      "git_blob": "2fd99064e973bab3db2e0cff15522401fbcc784e",
+      "sha256": "8db82a5cd2c634424bc3ef388e768d2f2c768996ff19cbe578efb71c72a46763"
+    },
+    "design/veyr-wardrobe-3d/materials/library.gd": {
+      "git_blob": "b11b9c48f6f57cc2641b617e84aba021a5bb329e",
+      "sha256": "e92621fa32f8db16589533ad9880c6d2c2c5a13ad1ed99ad0d7f9e3c3ad27861"
+    },
+    "design/veyr-wardrobe-3d/materials/profiles.json": {
+      "git_blob": "909cd6378992e5e919c898dbb41aaa83ff791070",
+      "sha256": "4e9f723e2d268c65372ad5f4afa74e5daac9536211447914942fe3dc337b8c16"
+    },
+    "design/veyr-wardrobe-3d/materials/bindings/close-8.json": {
+      "git_blob": "9a27fc843f4045c44ed4e633c5c400cc34bfd0ad",
+      "sha256": "ba18319c84c3fd312bae14c7ad29fca8862f7a588b4ddf81ce28e11373b0b222"
+    }
+  },
+  "tools": {
+    "blender": "4.3.2",
+    "godot": "4.8.stable.official.6b1d9928d"
+  },
+  "review": {
+    "matched_visual": "weather-833-bear-evidence/matched.jpg",
+    "pose": "action_833_pockets frame 69",
+    "result": "accepted for this isolated trial",
+    "observed": "The four-view proxy keeps the child proportions, pale fur, green apple jacket, paired square pockets, striped apron, red sash, loose trousers and short tail readable. Authored and guarded images share one pose and camera. No missing section, gross clipping or framing defect was observed."
+  },
+  "immutability": {
+    "rig_bytes_changed": false,
+    "model_source_changed": false,
+    "material_registry_changed": false,
+    "portrait_changed": false,
+    "client_changed": false
+  }
+}

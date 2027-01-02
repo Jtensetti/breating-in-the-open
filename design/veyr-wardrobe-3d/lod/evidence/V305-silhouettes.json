@@ -1,0 +1,298 @@
+{
+ "10m": {
+  "sha256": "a21f34a5b2007c60ef2fb0b288f3fbb105452436bfcb35322c32e008b075f97b",
+  "contact_source": "production/poses/V305.json",
+  "section_triangles": {
+   "Bottom checked fold": 388,
+   "Felt collar": 1056,
+   "Floral point": 312,
+   "Left hand": 336,
+   "Left shoe": 248,
+   "Middle checked fold": 388,
+   "Rear checked loops": 576,
+   "Rear lining": 126,
+   "Right hand": 336,
+   "Right shoe": 248,
+   "Strip 1": 20,
+   "Strip 2": 20,
+   "Strip 3": 20,
+   "Thick offcut": 24,
+   "Top checked fold": 388,
+   "grey coat": 1360,
+   "hand": 672,
+   "hem flowers": 464,
+   "horn": 1252,
+   "leg": 1272,
+   "scrap pocket": 620,
+   "shoe": 496,
+   "sleeve": 1016
+  },
+  "clips": {
+   "action_V305_sort": {
+    "frames": 65,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0004,
+     2.2338
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "d94333b8833aa5928e458bc6100a58519a11ed2ddebb14416ba22b4f8bcc29e1",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Bottom checked fold": 66,
+   "Felt collar": 218,
+   "Floral point": 13,
+   "Left hand": 28,
+   "Left shoe": 106,
+   "Middle checked fold": 66,
+   "Rear checked loops": 142,
+   "Rear lining": 11,
+   "Right hand": 26,
+   "Right shoe": 106,
+   "Strip 1": 4,
+   "Strip 2": 4,
+   "Strip 3": 4,
+   "Thick offcut": 16,
+   "Top checked fold": 66,
+   "grey coat": 318,
+   "hand": 54,
+   "hem flowers": 12,
+   "horn": 460,
+   "leg": 596,
+   "scrap pocket": 60,
+   "shoe": 212,
+   "sleeve": 512
+  },
+  "clips": {
+   "action_V305_sort": {
+    "frames": 65,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0004,
+     2.2338
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.985752,
+   "mean": 0.988337,
+   "views": {
+    "action_V305_sort@16:0": 0.987821,
+    "action_V305_sort@16:90": 0.987399,
+    "action_V305_sort@16:180": 0.987821,
+    "action_V305_sort@16:270": 0.987399,
+    "action_V305_sort@32:0": 0.987763,
+    "action_V305_sort@32:90": 0.98832,
+    "action_V305_sort@32:180": 0.987763,
+    "action_V305_sort@32:270": 0.98832,
+    "action_V305_sort@48:0": 0.98807,
+    "action_V305_sort@48:90": 0.985752,
+    "action_V305_sort@48:180": 0.98807,
+    "action_V305_sort@48:270": 0.985752,
+    "idle-loop@18:0": 0.986521,
+    "idle-loop@18:90": 0.991445,
+    "idle-loop@18:180": 0.986521,
+    "idle-loop@18:270": 0.991445,
+    "run-loop@7:0": 0.988918,
+    "run-loop@7:90": 0.986212,
+    "run-loop@7:180": 0.988918,
+    "run-loop@7:270": 0.986212,
+    "turn@15:0": 0.987781,
+    "turn@15:90": 0.995209,
+    "turn@15:180": 0.987781,
+    "turn@15:270": 0.995209,
+    "walk-loop@15:0": 0.98577,
+    "walk-loop@15:90": 0.989735,
+    "walk-loop@15:180": 0.98577,
+    "walk-loop@15:270": 0.989735
+   }
+  }
+ },
+ "120m": {
+  "sha256": "1d77db6f3085a6fc1677b7857632d2be90ed715655870db8de45e66c2c17d0f5",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Bottom checked fold": 23,
+   "Felt collar": 44,
+   "Floral point": 6,
+   "Left hand": 6,
+   "Left shoe": 24,
+   "Middle checked fold": 23,
+   "Rear checked loops": 12,
+   "Rear lining": 5,
+   "Right hand": 4,
+   "Right shoe": 24,
+   "Strip 1": 4,
+   "Strip 2": 4,
+   "Strip 3": 4,
+   "Thick offcut": 6,
+   "Top checked fold": 23,
+   "grey coat": 48,
+   "hand": 10,
+   "hem flowers": 2,
+   "horn": 82,
+   "leg": 140,
+   "scrap pocket": 24,
+   "shoe": 48,
+   "sleeve": 126
+  },
+  "clips": {
+   "action_V305_sort": {
+    "frames": 65,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0004,
+     2.2338
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 48,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.878049,
+   "mean": 0.936917,
+   "views": {
+    "action_V305_sort@16:0": 0.974843,
+    "action_V305_sort@16:90": 0.909836,
+    "action_V305_sort@16:180": 0.974843,
+    "action_V305_sort@16:270": 0.909836,
+    "action_V305_sort@32:0": 0.955414,
+    "action_V305_sort@32:90": 0.925,
+    "action_V305_sort@32:180": 0.955414,
+    "action_V305_sort@32:270": 0.925,
+    "action_V305_sort@48:0": 0.953642,
+    "action_V305_sort@48:90": 0.878049,
+    "action_V305_sort@48:180": 0.953642,
+    "action_V305_sort@48:270": 0.878049,
+    "idle-loop@18:0": 0.964497,
+    "idle-loop@18:90": 0.923077,
+    "idle-loop@18:180": 0.964497,
+    "idle-loop@18:270": 0.923077,
+    "run-loop@7:0": 0.923529,
+    "run-loop@7:90": 0.919708,
+    "run-loop@7:180": 0.923529,
+    "run-loop@7:270": 0.919708,
+    "turn@15:0": 0.954023,
+    "turn@15:90": 0.96319,
+    "turn@15:180": 0.954023,
+    "turn@15:270": 0.96319,
+    "walk-loop@15:0": 0.934524,
+    "walk-loop@15:90": 0.9375,
+    "walk-loop@15:180": 0.934524,
+    "walk-loop@15:270": 0.9375
+   }
+  }
+ }
+}

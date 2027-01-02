@@ -1,0 +1,18 @@
+{
+  "id": "V105",
+  "source_sha256": "1aaa5232d473d72b401a83e8f4638d4516290b43849761acd280ffb0b2c4e83a",
+  "checks": 21153,
+  "failures": 0,
+  "crest_bones_live_owned": 1,
+  "dry_sum_degrees": 3.47930284551614,
+  "wet_sum_degrees": 3.41947743201941,
+  "freeze_max_relative_drift_deg": 0.0,
+  "thaw_max_relative_change_deg": 5.94962752183637,
+  "forced_guard_cases": 108,
+  "forced_guard_rejections": 12,
+  "collapsed_probe_cases": 8,
+  "collapsed_probe_rejections": 8,
+  "patch_candidate_checks": 0,
+  "patch_rejections": 0,
+  "note": "The fitted point probes are conservative runtime backoff guards, not triangle-collision closure. Sampled triangle evidence is reported separately by Blender BVH audits."
+}

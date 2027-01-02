@@ -1,0 +1,30 @@
+{
+  "id": "V109",
+  "sample": ["action_V109_cable_step", 17, 0],
+  "same_pose_authored_live": true,
+  "accepted_reads": [
+    "The branching rear tattoo remains visible and identical between authored and live columns.",
+    "The diagonal harness and single shoulder cap remain animator-owned and identical between authored and live columns.",
+    "The analytic cable is visibly separate from the flat floor and passes beneath the metal toe claws.",
+    "Only the red lock mass and trouser gather ties receive bounded secondary response."
+  ],
+  "concept_deviations": [
+    "The close model uses sparse angular tattoo strips instead of the concept's denser organic full-body filigree.",
+    "The red hair is a shorter, blockier crest-and-lock construction than the concept's swept undercut and loose curls.",
+    "The trousers preserve mauve volume, crop and drawstrings but omit much of the concept's seam, pocket and wrinkle density.",
+    "The harness and shoulder shell preserve the asymmetric silhouette but simplify leather layering, buckles and metal segmentation.",
+    "The cable claws are readable and functional but use a repeated stylized toe-claw rhythm rather than the concept's finer shoe hardware."
+  ],
+  "response_review": {
+    "result": "accepted",
+    "reason": "The response is visible at the selected peak frame without changing tattoo, harness, shoulder cap, claws, feet or cable support.",
+    "montage": "authored-live-montage.jpg"
+  },
+  "concept_comparison": {
+    "sheet": "concept-comparison.jpg",
+    "details": "concept-comparison.json",
+    "result": "reviewed",
+    "note": "The sheet uses the exact concept and exact neutral source pose sheet, plus selected authored action close views. It does not claim that the concept and action row share a pose."
+  },
+  "evidence_boundary": "Blender proxy renders reconstructed from captured Godot CPU-skinned transforms. The cable is analytic evidence geometry. These images are not Godot GPU output and do not support a hardware-performance claim."
+}

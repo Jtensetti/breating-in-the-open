@@ -1,0 +1,8 @@
+# Run from repository root at a349a8bae863f961dd6313e99aa0a9bb261db8bf.
+python3 design/veyr-wardrobe-3d/response/live/V116_ownership_audit.py design/veyr-wardrobe-3d/rigged/V116.glb design/veyr-wardrobe/images/skeld-watch/V116.png design/veyr-wardrobe-3d/response/live/V116-evidence/V116_ownership.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P design/veyr-wardrobe-3d/response/live/V116_kneel_audit.py -- design/veyr-wardrobe-3d/rigged/V116.glb design/veyr-wardrobe-3d/response/live/V116-evidence/V116_kneel.json
+godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V116_test_ownership.gd -- design/veyr-wardrobe-3d/rigged/V116.glb design/veyr-wardrobe-3d/response/live/V116-evidence/V116_ownership.json design/veyr-wardrobe-3d/response/live/V116-evidence/V116_lifecycle.json
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P design/veyr-wardrobe-3d/response/live/V116_visual.py -- design/veyr-wardrobe-3d/rigged/V116.glb /tmp/V116-visual
+python3 design/veyr-wardrobe-3d/response/live/V116_make_comparison.py design/veyr-wardrobe/images/skeld-watch/V116.png design/veyr-wardrobe-3d/response/live/V116-evidence design/veyr-wardrobe-3d/response/live/V116-evidence
+python3 design/veyr-wardrobe-3d/response/live/V116_verify.py . design/veyr-wardrobe-3d/response/live/V116-evidence design/veyr-wardrobe-3d/response/live/V116-evidence/V116_verification.json
+python3 design/veyr-wardrobe-3d/response/live/V116_build_manifest.py . design/veyr-wardrobe-3d/response/live/V116_manifest.json

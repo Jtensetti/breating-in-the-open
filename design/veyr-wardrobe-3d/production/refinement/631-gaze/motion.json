@@ -1,0 +1,49 @@
+{
+  "source_sha256": "ca17af322bfa66174ca89d5ba71f846ebab60e43ba268fddbda24ec6d504de7e",
+  "candidate_sha256": "178ede0dfda593fae492330bfe83208507e1ac334844c46411e6d11589f3b486",
+  "exact_unchanged_sections_per_pose": 41,
+  "poses": {
+    "action_631_pear_pocket": 65,
+    "idle-loop": 73,
+    "run-loop": 21,
+    "turn": 37,
+    "walk-loop": 31
+  },
+  "unchanged_section_pose_matches": 227,
+  "joint_matrix_max_abs_delta": 0.0,
+  "named_pair_pose_comparisons": 9307,
+  "equal_named_pair_counts": 9080,
+  "new_named_pair_poses": [],
+  "observed_contacts": {
+    "action_631_pear_pocket / Throat and head": {
+      "source_frames": 65,
+      "candidate_frames": 65,
+      "source_peak": 232,
+      "candidate_peak": 252
+    },
+    "idle-loop / Throat and head": {
+      "source_frames": 73,
+      "candidate_frames": 73,
+      "source_peak": 232,
+      "candidate_peak": 252
+    },
+    "run-loop / Throat and head": {
+      "source_frames": 21,
+      "candidate_frames": 21,
+      "source_peak": 232,
+      "candidate_peak": 252
+    },
+    "turn / Throat and head": {
+      "source_frames": 37,
+      "candidate_frames": 37,
+      "source_peak": 232,
+      "candidate_peak": 252
+    },
+    "walk-loop / Throat and head": {
+      "source_frames": 31,
+      "candidate_frames": 31,
+      "source_peak": 232,
+      "candidate_peak": 252
+    }
+  }
+}

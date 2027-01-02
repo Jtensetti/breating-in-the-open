@@ -1,0 +1,20 @@
+{
+  "id": "V206",
+  "concept_sha256": "3cea65fe52cec7dc74bbca79fdd7485cd3eb2af1fd294cf6188cf6d5d94787ea",
+  "comparison": "Exact concept plate beside exact rigged-GLB authored/live offline proxy at one selected rider-turn pose; authored/live use identical cameras.",
+  "approval": "Response-only inspection evidence, not visual approval of the source model.",
+  "observed_deviations": [
+    "The rig keeps the tiered turquoise crown and crescent, long bill, red ruby drops, signal-yellow chest, stiff shoulders, copper-blue wings, split teal riding panels, layered tail and talons from the concept.",
+    "The source crown lattice, face plumage, embroidery, individual feather edges and cloth folds are simplified and more faceted than the painted concept plate.",
+    "The high crown and crescent sway together as one rigid crest unit; the two riding panels and ruby drops respond independently below the rigid shoulders.",
+    "Wings, tail fans, rigid shoulder pieces, signal-yellow chest carrier and authored 180-degree rider turn remain animator-owned.",
+    "The offline proxy does not reproduce engine alpha sorting, fabric translucency, wetness, frozen-state shading or target-renderer effects."
+  ],
+  "review_targets": [
+    "high crest clearance against the head, bill, drops and nape feathers",
+    "left and right riding-panel clearance against legs, wings, tail fans and opposite panel",
+    "rigid shoulder, wing and tail ownership during the 180-degree rider turn",
+    "ruby-drop and brocade response under wet, frozen, thaw and signed carrier motion"
+  ],
+  "scope_limit": "Response-only offline evidence; no Godot GPU, continuous collision, physical spring load, client or hardware-performance claim."
+}

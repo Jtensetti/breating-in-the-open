@@ -1,0 +1,24 @@
+{
+  "id": "V203",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "0f2fc7af48306280296225c859f2d543ce2d8d0a7159258de98f8487facb7986",
+  "evidence": {
+    "checks": "rigs/V203.json",
+    "specific_motion": "poses/V203-engine.json",
+    "godot": "4.8.stable.official.6b1d9928d",
+    "result": "V203.glb  58 bones  37 meshes  action_V203_crosswind 41\u00b0, idle-loop 4\u00b0 loop, run-loop 38\u00b0 loop, turn 90\u00b0, walk-loop 24\u00b0 loop",
+    "wind_response": {
+      "chain": [
+        "fore_root.L",
+        "fore_mid.L",
+        "fore_tip.L"
+      ],
+      "clip_samples": 5,
+      "dry_deg": 5.587,
+      "id": "V203",
+      "wet_deg": 3.352
+    },
+    "scope": "GLTFDocument playback, all 5 clips, 65 paired wing/accessory action samples and isolated response chain dry/wet/frozen ownership checks. No change to client."
+  }
+}

@@ -1,0 +1,1591 @@
+{
+  "scope": "isolated candidate stage, no source promotion; four stale dependent distance pairs removed from trial only",
+  "registry_sha256": "6e2feabd42b39c46e3bb987532e288fde677fedef3bbd18a0b329176e2380461",
+  "verification": {
+    "cache": {
+      "shared_maps": 13,
+      "shared_materials": 58
+    },
+    "checks": 10940,
+    "failures": 0,
+    "models": 369,
+    "preserved": 236,
+    "replaced": 8286,
+    "review": 452,
+    "tiers": {
+      "120m": 78,
+      "40m": 78,
+      "close": 213
+    }
+  },
+  "assets": {
+    "631": {
+      "candidate_sha256": "104910decdc36b89e962435cbfe0ccde28509a1ce8631a6fb8618b3f67f35030",
+      "exact_binding": {
+        "faction": "Hearthbound",
+        "meshes": {
+          "Apron knot": [
+            [
+              "Dyed surfaces",
+              "canvas",
+              32,
+              "semantic"
+            ]
+          ],
+          "Bill": [
+            [
+              "Dyed surfaces",
+              "ceramic",
+              16,
+              "semantic"
+            ]
+          ],
+          "Brow and gaze": [
+            [
+              "Dyed surfaces",
+              "eye",
+              0,
+              "semantic"
+            ]
+          ],
+          "Crown feathers": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Gathered pear pocket": [
+            [
+              "Dyed surfaces",
+              "canvas",
+              32,
+              "semantic"
+            ]
+          ],
+          "Green bodice": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Hip tie 0": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Hip tie 1": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined chest and wing roots": [
+            [
+              "631 source vest or coat textile",
+              "linen",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "631 source armhole transition binding",
+              "linen",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "631 source wing root plumage",
+              "feather",
+              32,
+              "source-reviewed"
+            ]
+          ],
+          "Joined legs and scaled ankles": [
+            [
+              "631 source trouser textile",
+              "linen",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "631 source scaled tarsus",
+              "scale",
+              64,
+              "source-reviewed"
+            ]
+          ],
+          "Left apron arch": [
+            [
+              "Dyed surfaces",
+              "canvas",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left apron button": [
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ]
+          ],
+          "Left coverts": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 2": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 3": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 4": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left hallux": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe_inner": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe_outer": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Nape feathers": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Red embroidered waistcoat": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right apron arch": [
+            [
+              "Dyed surfaces",
+              "canvas",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right apron button": [
+            [
+              "Hardware",
+              "metal",
+              16,
+              "standard-metal"
+            ]
+          ],
+          "Right coverts": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 2": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 3": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 4": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right hallux": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe_inner": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe_outer": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Standing collar": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan -1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Throat and head": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Waist binding": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ]
+        },
+        "people": "Birdfolk",
+        "sha256": "104910decdc36b89e962435cbfe0ccde28509a1ce8631a6fb8618b3f67f35030"
+      },
+      "source_reviewed_overrides": {
+        "sha256": "104910decdc36b89e962435cbfe0ccde28509a1ce8631a6fb8618b3f67f35030",
+        "surfaces": {
+          "Joined chest and wing roots|0": {
+            "source": "631 source vest or coat textile",
+            "family": "linen",
+            "evidence": "Exact authored region, unique original dyes 464322. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined chest and wing roots|1": {
+            "source": "631 source armhole transition binding",
+            "family": "linen",
+            "evidence": "Exact authored region, unique original dyes 9e4023. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined chest and wing roots|2": {
+            "source": "631 source wing root plumage",
+            "family": "feather",
+            "evidence": "Exact authored region, unique original dyes fbdfad. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined legs and scaled ankles|0": {
+            "source": "631 source trouser textile",
+            "family": "linen",
+            "evidence": "Exact authored region, unique original dyes 946b36. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined legs and scaled ankles|1": {
+            "source": "631 source scaled tarsus",
+            "family": "scale",
+            "evidence": "Exact authored region, unique original dyes 875538, b48c69. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          }
+        }
+      }
+    },
+    "632": {
+      "candidate_sha256": "1b289ced50f736e96c1c06e06563b04d5cf58595190cfe6908e73135920d56e1",
+      "exact_binding": {
+        "faction": "Hearthbound",
+        "meshes": {
+          "Bill": [
+            [
+              "Dyed surfaces",
+              "ceramic",
+              32,
+              "semantic"
+            ]
+          ],
+          "Bound waist": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Brow and gaze": [
+            [
+              "Dyed surfaces",
+              "eye",
+              0,
+              "semantic"
+            ]
+          ],
+          "Foundry leather": [
+            [
+              "Dyed surfaces",
+              "leather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined chest and wing roots": [
+            [
+              "632 source vest or coat textile",
+              "wool",
+              64,
+              "source-reviewed"
+            ],
+            [
+              "632 source armhole transition binding",
+              "linen",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "632 source wing root plumage",
+              "feather",
+              32,
+              "source-reviewed"
+            ]
+          ],
+          "Joined legs and scaled ankles": [
+            [
+              "632 source trouser textile",
+              "linen",
+              64,
+              "source-reviewed"
+            ],
+            [
+              "632 source scaled tarsus",
+              "scale",
+              64,
+              "source-reviewed"
+            ]
+          ],
+          "Left apron tie": [
+            [
+              "Dyed surfaces",
+              "canvas",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left calf buckle": [
+            [
+              "Hardware",
+              "metal",
+              32,
+              "standard-metal"
+            ],
+            [
+              "Dyed surfaces",
+              "leather",
+              32,
+              "source-reviewed"
+            ]
+          ],
+          "Left coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left coverts": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 2": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 3": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 4": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left hallux": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left leg wraps": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left side laces": [
+            [
+              "Hardware",
+              "metal",
+              32,
+              "standard-metal"
+            ],
+            [
+              "Dyed surfaces",
+              "cordage",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe_inner": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe_outer": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Nape feathers": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right apron tie": [
+            [
+              "Dyed surfaces",
+              "canvas",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right calf buckle": [
+            [
+              "Hardware",
+              "metal",
+              32,
+              "standard-metal"
+            ],
+            [
+              "Dyed surfaces",
+              "leather",
+              32,
+              "source-reviewed"
+            ]
+          ],
+          "Right coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right coverts": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 2": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 3": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 4": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right hallux": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right leg wraps": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right side laces": [
+            [
+              "Hardware",
+              "metal",
+              32,
+              "standard-metal"
+            ],
+            [
+              "Dyed surfaces",
+              "cordage",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe_inner": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe_outer": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Sash ribbons": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Storm collar": [
+            [
+              "Dyed surfaces",
+              "linen",
+              32,
+              "semantic"
+            ]
+          ],
+          "Swept crest": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan -1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Throat and head": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ]
+        },
+        "people": "Birdfolk",
+        "sha256": "1b289ced50f736e96c1c06e06563b04d5cf58595190cfe6908e73135920d56e1"
+      },
+      "source_reviewed_overrides": {
+        "sha256": "1b289ced50f736e96c1c06e06563b04d5cf58595190cfe6908e73135920d56e1",
+        "surfaces": {
+          "Left calf buckle|1": {
+            "evidence": "src/bird_original_men.py:336 LEATHER calf strap wrapping the separately rendered buckle. Most frequent vertex colour #754b31.",
+            "family": "leather",
+            "source": "Dyed surfaces"
+          },
+          "Right calf buckle|1": {
+            "evidence": "src/bird_original_men.py:336 LEATHER calf strap wrapping the separately rendered buckle. Most frequent vertex colour #754b31.",
+            "family": "leather",
+            "source": "Dyed surfaces"
+          },
+          "Joined chest and wing roots|0": {
+            "source": "632 source vest or coat textile",
+            "family": "wool",
+            "evidence": "Exact authored region, unique original dyes 842d1d. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined chest and wing roots|1": {
+            "source": "632 source armhole transition binding",
+            "family": "linen",
+            "evidence": "Exact authored region, unique original dyes a2441c. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined chest and wing roots|2": {
+            "source": "632 source wing root plumage",
+            "family": "feather",
+            "evidence": "Exact authored region, unique original dyes 303451. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined legs and scaled ankles|0": {
+            "source": "632 source trouser textile",
+            "family": "linen",
+            "evidence": "Exact authored region, unique original dyes c8a572. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined legs and scaled ankles|1": {
+            "source": "632 source scaled tarsus",
+            "family": "scale",
+            "evidence": "Exact authored region, unique original dyes 514a53, 866f73. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          }
+        }
+      }
+    },
+    "641": {
+      "candidate_sha256": "750cec2a48564419c7845d221e9bf761bf8a0ba714137ca38bf4e295ad210a49",
+      "exact_binding": {
+        "faction": "Merefolk",
+        "meshes": {
+          "Bill": [
+            [
+              "Dyed surfaces",
+              "ceramic",
+              32,
+              "semantic"
+            ]
+          ],
+          "Brow and gaze": [
+            [
+              "Dyed surfaces",
+              "eye",
+              0,
+              "semantic"
+            ]
+          ],
+          "Compass clasp": [
+            [
+              "Hardware",
+              "metal",
+              32,
+              "standard-metal"
+            ],
+            [
+              "Dyed surfaces",
+              "jewel",
+              64,
+              "semantic"
+            ]
+          ],
+          "Crown feathers": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Joined chest and wing roots": [
+            [
+              "641 source vest or coat textile",
+              "wool",
+              64,
+              "source-reviewed"
+            ],
+            [
+              "641 source armhole transition binding",
+              "linen",
+              64,
+              "source-reviewed"
+            ],
+            [
+              "641 source wing root plumage",
+              "feather",
+              32,
+              "source-reviewed"
+            ]
+          ],
+          "Joined legs and scaled ankles": [
+            [
+              "641 source trouser textile",
+              "linen",
+              64,
+              "source-reviewed"
+            ],
+            [
+              "641 source scaled tarsus",
+              "scale",
+              64,
+              "source-reviewed"
+            ]
+          ],
+          "Knotted sash ends": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left coverts": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 2": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 3": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 4": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left hallux": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left split wrap": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe_inner": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe_outer": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Midnight lapels": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ],
+          "Nape feathers": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right coverts": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 2": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 3": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 4": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right hallux": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right signal mantle": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right split wrap": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe_inner": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe_outer": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Sea green cinch": [
+            [
+              "Dyed surfaces",
+              "leather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan -1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Throat and head": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Waist binding": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ]
+        },
+        "people": "Birdfolk",
+        "sha256": "750cec2a48564419c7845d221e9bf761bf8a0ba714137ca38bf4e295ad210a49"
+      },
+      "source_reviewed_overrides": {
+        "sha256": "750cec2a48564419c7845d221e9bf761bf8a0ba714137ca38bf4e295ad210a49",
+        "surfaces": {
+          "Joined chest and wing roots|0": {
+            "source": "641 source vest or coat textile",
+            "family": "wool",
+            "evidence": "Exact authored region, unique original dyes 24263d. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined chest and wing roots|1": {
+            "source": "641 source armhole transition binding",
+            "family": "linen",
+            "evidence": "Exact authored region, unique original dyes ceb095. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined chest and wing roots|2": {
+            "source": "641 source wing root plumage",
+            "family": "feather",
+            "evidence": "Exact authored region, unique original dyes f8e6d3. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined legs and scaled ankles|0": {
+            "source": "641 source trouser textile",
+            "family": "linen",
+            "evidence": "Exact authored region, unique original dyes 3e3236. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined legs and scaled ankles|1": {
+            "source": "641 source scaled tarsus",
+            "family": "scale",
+            "evidence": "Exact authored region, unique original dyes 56403a, 81675a. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          }
+        }
+      }
+    },
+    "642": {
+      "candidate_sha256": "330f79df33ea4f0cd94752da55c3d49bbe75a59898f8d2ff8ed2e2e5a54dedf6",
+      "exact_binding": {
+        "faction": "Merefolk",
+        "meshes": {
+          "Bill": [
+            [
+              "Dyed surfaces",
+              "ceramic",
+              32,
+              "semantic"
+            ]
+          ],
+          "Bound waist": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ],
+          "Brow and gaze": [
+            [
+              "Dyed surfaces",
+              "eye",
+              0,
+              "semantic"
+            ]
+          ],
+          "Crossed silk lapels": [
+            [
+              "Dyed surfaces",
+              "silk",
+              32,
+              "semantic"
+            ]
+          ],
+          "Five gold clasps": [
+            [
+              "Hardware",
+              "metal",
+              32,
+              "standard-metal"
+            ]
+          ],
+          "Joined chest and wing roots": [
+            [
+              "642 source vest or coat textile",
+              "silk",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "642 source armhole transition binding",
+              "silk",
+              32,
+              "source-reviewed"
+            ],
+            [
+              "642 source wing root plumage",
+              "feather",
+              32,
+              "source-reviewed"
+            ]
+          ],
+          "Joined legs and scaled ankles": [
+            [
+              "642 source trouser textile",
+              "linen",
+              64,
+              "source-reviewed"
+            ],
+            [
+              "642 source scaled tarsus",
+              "scale",
+              64,
+              "source-reviewed"
+            ]
+          ],
+          "Left coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left coverts": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 2": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 3": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left fan 4": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Left hallux": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe_inner": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Left toe_outer": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Nape feathers": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Reversible blue vine": [
+            [
+              "Dyed surfaces",
+              "embroidery",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right coat hem": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right coverts": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 2": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 3": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right fan 4": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Right hallux": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe_inner": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Right toe_outer": [
+            [
+              "Dyed surfaces",
+              "scale",
+              64,
+              "semantic"
+            ]
+          ],
+          "Sash ribbons": [
+            [
+              "Dyed surfaces",
+              "linen",
+              64,
+              "semantic"
+            ]
+          ],
+          "Singing mandible": [
+            [
+              "Dyed surfaces",
+              "ceramic",
+              32,
+              "semantic"
+            ]
+          ],
+          "Swept crest": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan -1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan 0": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Tail fan 1": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ],
+          "Throat and head": [
+            [
+              "Dyed surfaces",
+              "feather",
+              32,
+              "semantic"
+            ]
+          ]
+        },
+        "people": "Birdfolk",
+        "sha256": "330f79df33ea4f0cd94752da55c3d49bbe75a59898f8d2ff8ed2e2e5a54dedf6"
+      },
+      "source_reviewed_overrides": {
+        "sha256": "330f79df33ea4f0cd94752da55c3d49bbe75a59898f8d2ff8ed2e2e5a54dedf6",
+        "surfaces": {
+          "Joined chest and wing roots|0": {
+            "source": "642 source vest or coat textile",
+            "family": "silk",
+            "evidence": "Exact authored region, unique original dyes e0c7a6. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined chest and wing roots|1": {
+            "source": "642 source armhole transition binding",
+            "family": "silk",
+            "evidence": "Exact authored region, unique original dyes bf7952. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined chest and wing roots|2": {
+            "source": "642 source wing root plumage",
+            "family": "feather",
+            "evidence": "Exact authored region, unique original dyes deccc1. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined legs and scaled ankles|0": {
+            "source": "642 source trouser textile",
+            "family": "linen",
+            "evidence": "Exact authored region, unique original dyes ccab87. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          },
+          "Joined legs and scaled ankles|1": {
+            "source": "642 source scaled tarsus",
+            "family": "scale",
+            "evidence": "Exact authored region, unique original dyes 8d654c, bf9166. Textile families are conservative proxy choices; armhole binding distinct from wing-root feathers and garment."
+          }
+        }
+      }
+    }
+  }
+}

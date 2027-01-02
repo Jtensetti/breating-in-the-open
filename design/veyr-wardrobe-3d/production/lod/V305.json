@@ -1,0 +1,30 @@
+{
+  "id": "V305",
+  "close_sha256": "a21f34a5b2007c60ef2fb0b288f3fbb105452436bfcb35322c32e008b075f97b",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "d94333b8833aa5928e458bc6100a58519a11ed2ddebb14416ba22b4f8bcc29e1",
+      "triangles": 4999,
+      "bytes": 640300
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "1d77db6f3085a6fc1677b7857632d2be90ed715655870db8de45e66c2c17d0f5",
+      "triangles": 899,
+      "bytes": 336712
+    }
+  },
+  "validation": "lod/evidence/V305-validation.json",
+  "silhouette": "lod/evidence/V305-silhouettes.json",
+  "render": "lod/evidence/V305-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V305-silhouettes.json",
+  "switch_measurements": "lod/evidence/V305-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Cutter in the Felt Workshop. 10,896 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V305-validation.json": "7e6c3ebfdff1664588f6e11b643fa27cf4b2f1ea6ccc73ed17ad27af47ad1540",
+    "lod/evidence/V305-silhouettes.json": "f9801382f12e1de3fa2a64b5cb9d06b6a41990a03f34d906446ce8432cfa27db",
+    "lod/evidence/V305-silhouettes.jpg": "f46fa0c82c7c839c09117b01f29634090e94220be6fae3f7cf6756bb8c453fcd"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "id": "111",
+  "glb_sha256": "d7bd39acd164f85bbda4b3b41831ae5981c176d2142a388aa7b48024f30022b6",
+  "angle_limit_degrees": 3.0,
+  "sample_hz": 30,
+  "wind_mps": 8,
+  "pairs": [
+    [
+      "Silver braid",
+      "Top flap"
+    ],
+    [
+      "Silver braid",
+      "Canvas pack"
+    ],
+    [
+      "Silver braid",
+      "Harness Y"
+    ],
+    [
+      "Silver braid",
+      "Left long ear"
+    ],
+    [
+      "Silver braid",
+      "Right long ear"
+    ]
+  ],
+  "poses": 1362,
+  "summary": {
+    "base": {
+      "poses": 227,
+      "collision_poses": 0,
+      "pair_hits": {},
+      "max_joint_deg": 0.0
+    },
+    "east": {
+      "poses": 227,
+      "collision_poses": 6,
+      "pair_hits": {
+        "Silver braid / Top flap": 6
+      },
+      "max_joint_deg": 0.745
+    },
+    "west": {
+      "poses": 227,
+      "collision_poses": 0,
+      "pair_hits": {},
+      "max_joint_deg": 0.744
+    },
+    "north": {
+      "poses": 227,
+      "collision_poses": 0,
+      "pair_hits": {},
+      "max_joint_deg": 0.744
+    },
+    "south": {
+      "poses": 227,
+      "collision_poses": 12,
+      "pair_hits": {
+        "Silver braid / Top flap": 12
+      },
+      "max_joint_deg": 0.744
+    },
+    "updraft": {
+      "poses": 227,
+      "collision_poses": 0,
+      "pair_hits": {},
+      "max_joint_deg": 0.465
+    }
+  },
+  "overlaps": [
+    {
+      "clip": "idle-loop",
+      "frame": 55,
+      "head_joint_offset_deg": 0.74,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "idle-loop",
+      "frame": 56,
+      "head_joint_offset_deg": 0.74,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "idle-loop",
+      "frame": 57,
+      "head_joint_offset_deg": 0.74,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 10
+    },
+    {
+      "clip": "idle-loop",
+      "frame": 58,
+      "head_joint_offset_deg": 0.742,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 12
+    },
+    {
+      "clip": "idle-loop",
+      "frame": 59,
+      "head_joint_offset_deg": 0.742,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 12
+    },
+    {
+      "clip": "idle-loop",
+      "frame": 60,
+      "head_joint_offset_deg": 0.742,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 12
+    },
+    {
+      "clip": "idle-loop",
+      "frame": 61,
+      "head_joint_offset_deg": 0.743,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 12
+    },
+    {
+      "clip": "idle-loop",
+      "frame": 62,
+      "head_joint_offset_deg": 0.742,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 12
+    },
+    {
+      "clip": "idle-loop",
+      "frame": 63,
+      "head_joint_offset_deg": 0.744,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "turn",
+      "frame": 27,
+      "head_joint_offset_deg": 0.74,
+      "wind": "east",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "turn",
+      "frame": 28,
+      "head_joint_offset_deg": 0.74,
+      "wind": "east",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "turn",
+      "frame": 29,
+      "head_joint_offset_deg": 0.74,
+      "wind": "east",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "turn",
+      "frame": 30,
+      "head_joint_offset_deg": 0.737,
+      "wind": "east",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "turn",
+      "frame": 31,
+      "head_joint_offset_deg": 0.737,
+      "wind": "east",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "turn",
+      "frame": 32,
+      "head_joint_offset_deg": 0.734,
+      "wind": "east",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 4
+    },
+    {
+      "clip": "turn",
+      "frame": 28,
+      "head_joint_offset_deg": 0.738,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "turn",
+      "frame": 29,
+      "head_joint_offset_deg": 0.738,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 8
+    },
+    {
+      "clip": "turn",
+      "frame": 30,
+      "head_joint_offset_deg": 0.738,
+      "wind": "south",
+      "pair": "Silver braid / Top flap",
+      "triangle_pairs": 4
+    }
+  ],
+  "scope": "Sampled triangle overlaps on named pairs only; no continuous collision, render or gameplay certification."
+}

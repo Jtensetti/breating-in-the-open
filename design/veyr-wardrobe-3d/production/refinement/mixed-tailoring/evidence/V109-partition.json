@@ -1,0 +1,96 @@
+{
+  "id": "V109",
+  "source_sha256": "b58114118f0135357f5fda2d690761d3d1f524e5240756b60e5b54e7cc800c54",
+  "candidate_sha256": "697048d9e49c626389aed4ad02a144b1c0f2b254378e73017ec0068a2d77fd2e",
+  "sections": {
+    "Left leg": {
+      "triangle_dyes": {
+        "976875": 574,
+        "c27f5d": 214,
+        "6b4751": 72
+      },
+      "source_triangles": 860,
+      "source_vertices": 678,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "trouser weave",
+          "family": "linen",
+          "dyes": [
+            "976875",
+            "6b4751"
+          ],
+          "triangles": 646,
+          "vertices": 514
+        },
+        {
+          "slot": 1,
+          "name": "exposed ankle",
+          "family": "skin",
+          "dyes": [
+            "c27f5d"
+          ],
+          "triangles": 214,
+          "vertices": 164
+        }
+      ],
+      "compact_vertices": 678,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v109.py: leg shape assigns SKIN below the gathering and MULBERRY at trouser hem."
+    },
+    "Right leg": {
+      "triangle_dyes": {
+        "976875": 574,
+        "c27f5d": 214,
+        "6b4751": 72
+      },
+      "source_triangles": 860,
+      "source_vertices": 685,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "trouser weave",
+          "family": "linen",
+          "dyes": [
+            "976875",
+            "6b4751"
+          ],
+          "triangles": 646,
+          "vertices": 521
+        },
+        {
+          "slot": 1,
+          "name": "exposed ankle",
+          "family": "skin",
+          "dyes": [
+            "c27f5d"
+          ],
+          "triangles": 214,
+          "vertices": 164
+        }
+      ],
+      "compact_vertices": 685,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v109.py: leg shape assigns SKIN below the gathering and MULBERRY at trouser hem."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1148460,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification."
+}

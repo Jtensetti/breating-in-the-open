@@ -1,0 +1,273 @@
+{
+ "10m": {
+  "sha256": "2102a7a225c6b00fadabad77e028ed2d0949beaf9110fa8033a7c0f8ccafcd69",
+  "contact_source": "production/poses/V409.json",
+  "section_triangles": {
+   "Left shoe": 320,
+   "Mantle": 832,
+   "Mantle braid": 432,
+   "Mantle lining": 384,
+   "Nape": 176,
+   "Right shoe": 320,
+   "Ringlets": 1034,
+   "Yellow cap": 668,
+   "hand": 752,
+   "leg": 2728,
+   "long ear": 520,
+   "sleeve": 888
+  },
+  "clips": {
+   "action_V409_procession": {
+    "frames": 65,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0003,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0002,
+     3.0782
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0003,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "b4a6257177e37ff688f2dcf79cecf95e80287f5b0e7b7e208db6be9e942a64f5",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Left shoe": 108,
+   "Mantle": 368,
+   "Mantle braid": 160,
+   "Mantle lining": 2,
+   "Nape": 104,
+   "Right shoe": 110,
+   "Ringlets": 746,
+   "Yellow cap": 244,
+   "hand": 200,
+   "leg": 932,
+   "long ear": 44,
+   "sleeve": 434
+  },
+  "clips": {
+   "action_V409_procession": {
+    "frames": 65,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0003,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0002,
+     3.0782
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0003,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.986588,
+   "mean": 0.98922,
+   "views": {
+    "action_V409_procession@16:0": 0.989614,
+    "action_V409_procession@16:90": 0.992405,
+    "action_V409_procession@16:180": 0.989614,
+    "action_V409_procession@16:270": 0.992405,
+    "action_V409_procession@32:0": 0.988555,
+    "action_V409_procession@32:90": 0.988411,
+    "action_V409_procession@32:180": 0.988555,
+    "action_V409_procession@32:270": 0.988411,
+    "action_V409_procession@48:0": 0.987721,
+    "action_V409_procession@48:90": 0.990606,
+    "action_V409_procession@48:180": 0.987721,
+    "action_V409_procession@48:270": 0.990606,
+    "action_V409_procession@49:0": 0.990726,
+    "action_V409_procession@49:90": 0.986588,
+    "action_V409_procession@49:180": 0.990726,
+    "action_V409_procession@49:270": 0.986588,
+    "idle-loop@18:0": 0.989612,
+    "idle-loop@18:90": 0.986641,
+    "idle-loop@18:180": 0.989612,
+    "idle-loop@18:270": 0.986641,
+    "run-loop@7:0": 0.990342,
+    "run-loop@7:90": 0.991284,
+    "run-loop@7:180": 0.990342,
+    "run-loop@7:270": 0.991284,
+    "turn@15:0": 0.988489,
+    "turn@15:90": 0.990542,
+    "turn@15:180": 0.988489,
+    "turn@15:270": 0.990542,
+    "walk-loop@15:0": 0.98927,
+    "walk-loop@15:90": 0.986711,
+    "walk-loop@15:180": 0.98927,
+    "walk-loop@15:270": 0.986711
+   }
+  }
+ },
+ "120m": {
+  "sha256": "b46ec806ea3005cbf3caa0e86d3299a8fbf510439bef29b9560534b49ee02f2b",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Left shoe": 22,
+   "Mantle": 67,
+   "Mantle braid": 26,
+   "Mantle lining": 1,
+   "Nape": 20,
+   "Right shoe": 22,
+   "Ringlets": 14,
+   "Yellow cap": 46,
+   "hand": 14,
+   "leg": 184,
+   "long ear": 8,
+   "sleeve": 90
+  },
+  "clips": {
+   "action_V409_procession": {
+    "frames": 65,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0003,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0002,
+     3.0782
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 13,
+    "lowest_mm": [
+     -0.0003,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.872611,
+   "mean": 0.90973,
+   "views": {
+    "action_V409_procession@16:0": 0.913907,
+    "action_V409_procession@16:90": 0.879699,
+    "action_V409_procession@16:180": 0.913907,
+    "action_V409_procession@16:270": 0.879699,
+    "action_V409_procession@32:0": 0.91875,
+    "action_V409_procession@32:90": 0.917293,
+    "action_V409_procession@32:180": 0.91875,
+    "action_V409_procession@32:270": 0.917293,
+    "action_V409_procession@48:0": 0.937063,
+    "action_V409_procession@48:90": 0.884615,
+    "action_V409_procession@48:180": 0.937063,
+    "action_V409_procession@48:270": 0.884615,
+    "action_V409_procession@49:0": 0.923611,
+    "action_V409_procession@49:90": 0.893939,
+    "action_V409_procession@49:180": 0.923611,
+    "action_V409_procession@49:270": 0.893939,
+    "idle-loop@18:0": 0.901235,
+    "idle-loop@18:90": 0.921739,
+    "idle-loop@18:180": 0.901235,
+    "idle-loop@18:270": 0.921739,
+    "run-loop@7:0": 0.872611,
+    "run-loop@7:90": 0.895833,
+    "run-loop@7:180": 0.872611,
+    "run-loop@7:270": 0.895833,
+    "turn@15:0": 0.921053,
+    "turn@15:90": 0.930769,
+    "turn@15:180": 0.921053,
+    "turn@15:270": 0.930769,
+    "walk-loop@15:0": 0.91875,
+    "walk-loop@15:90": 0.924812,
+    "walk-loop@15:180": 0.91875,
+    "walk-loop@15:270": 0.924812
+   }
+  }
+ }
+}

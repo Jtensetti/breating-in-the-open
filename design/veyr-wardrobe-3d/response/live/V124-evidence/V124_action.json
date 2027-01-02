@@ -1,0 +1,128 @@
+{
+  "id": "V124",
+  "title": "After Closing",
+  "clip": "action_V124_stroll",
+  "sha256": "58f6cee72272f9d9d324ac72ef9a3b71b89b57aef32989fd8fce6ea0f8d20175",
+  "capture_frames_60hz": 129,
+  "source_pose_report_sha256": "419df37694dba049687037450be7c57dd82c1ce2682ea79a8dac67e9bdbbdda2",
+  "explicit_collision_pairs": {
+    "Chin tuft / Jacket body": {
+      "authored": {
+        "minimum_mm": 34.859966639103014,
+        "minimum_frame_60hz": 80,
+        "intersection_frames": 0
+      },
+      "live": {
+        "minimum_mm": 36.49317998865984,
+        "minimum_frame_60hz": 80,
+        "intersection_frames": 0
+      },
+      "new_intersection_frames": 0
+    },
+    "Chin tuft / Left lapel": {
+      "authored": {
+        "minimum_mm": 49.63399710716777,
+        "minimum_frame_60hz": 74,
+        "intersection_frames": 0
+      },
+      "live": {
+        "minimum_mm": 51.43359573026988,
+        "minimum_frame_60hz": 74,
+        "intersection_frames": 0
+      },
+      "new_intersection_frames": 0
+    },
+    "Chin tuft / Right lapel": {
+      "authored": {
+        "minimum_mm": 80.27327979122757,
+        "minimum_frame_60hz": 112,
+        "intersection_frames": 0
+      },
+      "live": {
+        "minimum_mm": 79.83806693545822,
+        "minimum_frame_60hz": 112,
+        "intersection_frames": 0
+      },
+      "new_intersection_frames": 0
+    },
+    "Chin tuft / Torque and stone": {
+      "authored": {
+        "minimum_mm": 19.59061584434634,
+        "minimum_frame_60hz": 78,
+        "intersection_frames": 0
+      },
+      "live": {
+        "minimum_mm": 21.806744768624217,
+        "minimum_frame_60hz": 78,
+        "intersection_frames": 0
+      },
+      "new_intersection_frames": 0
+    },
+    "Left sleeve / Left tool case": {
+      "authored": {
+        "minimum_mm": 115.99233438113009,
+        "minimum_frame_60hz": 114,
+        "intersection_frames": 0
+      },
+      "live": {
+        "minimum_mm": 115.99233438113009,
+        "minimum_frame_60hz": 114,
+        "intersection_frames": 0
+      },
+      "new_intersection_frames": 0
+    },
+    "Right sleeve / Right tool case": {
+      "authored": {
+        "minimum_mm": 118.32730637935482,
+        "minimum_frame_60hz": 17,
+        "intersection_frames": 0
+      },
+      "live": {
+        "minimum_mm": 118.32730637935482,
+        "minimum_frame_60hz": 17,
+        "intersection_frames": 0
+      },
+      "new_intersection_frames": 0
+    }
+  },
+  "beard_peak_vertex_delta_mm": 8.324468612670898,
+  "beard_frames_over_0_1mm": 129,
+  "source_30hz_work_check": {
+    "work_frame_count": 65,
+    "ranges": {
+      "hip_height_m": [
+        0.860662,
+        0.879589
+      ],
+      "stance_m": [
+        0.018923,
+        0.225792
+      ],
+      "case_edge_strain": [
+        1.1e-05,
+        1.7e-05
+      ],
+      "sleeve_gap_m": [
+        0.116005,
+        0.158011
+      ],
+      "hand_gap_m": [
+        0.051759,
+        0.096462
+      ]
+    },
+    "peak_stance_by_cycle_m": [
+      0.225792,
+      0.225792
+    ]
+  },
+  "ownership": {
+    "live": [
+      "beard"
+    ],
+    "animator": "jacket, lapels, loaded tool cases, straps, sleeves, hands and locomotion",
+    "max_protected_vertex_delta_mm": 0.0
+  },
+  "loaded_pocket_behavior": "case.L/case.R and both tool-case meshes remain animator-owned; no additive pocket flex was installed.",
+  "scope": "Exact imported topology at 60 Hz; sampled BVH only, no continuous collision, cloth load, or hardware claim."
+}

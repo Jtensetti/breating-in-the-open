@@ -1,0 +1,19 @@
+{
+  "id": "V205",
+  "concept_sha256": "9e9977296f9055a5aae8e30f060444522564e98bb0e4c49ccb6823087260c8eb",
+  "comparison": "Exact concept plate beside exact rigged-GLB authored/live offline proxy at one selected overhead-cast pose; authored/live use identical cameras.",
+  "approval": "Response-only inspection evidence, not visual approval of the source model.",
+  "observed_deviations": [
+    "The rig keeps the curled horns, red hair, striped plume behind the left horn, cream floral shirt, fitted dark riding trousers, red boots and working lariat from the concept.",
+    "The source face, curls, embroidered flowers, trouser seams and feather count are more compact and faceted than the painted concept plate.",
+    "The response changes only the striped feather fan through shaft and barbs; horns, ferrule, hair, casting arm and lariat remain authored.",
+    "The offline proxy does not reproduce engine alpha sorting, fabric translucency, wetness, frozen-state shading or target-renderer effects."
+  ],
+  "review_targets": [
+    "striped feather clearance against both horns, hair, ferrule and tapered ear",
+    "plume anchoring behind the left horn at the shared authored/live pose",
+    "animator-owned lariat loop, right casting arm and grip through the overhead cast",
+    "feather response under wet, frozen, thaw and signed carrier motion"
+  ],
+  "scope_limit": "Response-only offline evidence; no Godot GPU, continuous collision, physical spring load, client or hardware-performance claim."
+}

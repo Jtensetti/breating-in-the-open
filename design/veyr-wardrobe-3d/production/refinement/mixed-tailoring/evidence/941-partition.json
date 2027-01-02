@@ -1,0 +1,83 @@
+{
+  "id": "941",
+  "source_sha256": "5e6cdb5823fae9cb5c62a8cb1640a6fa01cbfe9eac1c870cb777fb47443904d5",
+  "candidate_sha256": "9415c2b242a56c61362925847e0520b6d653035d44933c1113e64a79d1abe170",
+  "sections": {
+    "Portrait": {
+      "triangle_dyes": {
+        "8f4931": 368,
+        "653725": 52,
+        "311b1b": 30,
+        "321d20": 20,
+        "311f19": 18,
+        "b48136": 18,
+        "f9d8b7": 17,
+        "231519": 14,
+        "4a201c": 14,
+        "813527": 13,
+        "f5ba7a": 8,
+        "522a25": 5,
+        "fff8df": 2
+      },
+      "source_triangles": 579,
+      "source_vertices": 837,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "skin freckles lids and lips",
+          "family": "skin",
+          "dyes": [
+            "8f4931",
+            "653725",
+            "321d20",
+            "4a201c",
+            "813527",
+            "f5ba7a",
+            "522a25"
+          ],
+          "triangles": 480,
+          "vertices": 657
+        },
+        {
+          "slot": 2,
+          "name": "brow hair",
+          "family": "hair",
+          "dyes": [
+            "311b1b"
+          ],
+          "triangles": 30,
+          "vertices": 51
+        },
+        {
+          "slot": 3,
+          "name": "sclera amber iris pupil catchlight",
+          "family": "eye",
+          "dyes": [
+            "311f19",
+            "b48136",
+            "f9d8b7",
+            "231519",
+            "fff8df"
+          ],
+          "triangles": 69,
+          "vertices": 129
+        }
+      ],
+      "compact_vertices": 837,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "m941 remaps court.portrait skin, lower lid and iris dyes, preserves non-elf brow and eye construction, separately authored temple filaments unchanged."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 2243116,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification."
+}

@@ -1,0 +1,3404 @@
+{
+  "10m": {
+    "sha256": "f5656cb0c5c6761512480d295970846313869748e66e5746319448947fad1c3c",
+    "triangles_by_section": {
+      "Shoulders and continuous sleeves": 1736,
+      "Knotted silk ends": 484,
+      "lower tunic": 1136,
+      "rain shingle": 1154,
+      "White tipped brush": 1154,
+      "heeled boot": 1772,
+      "working paw": 992,
+      "Right shoulder mantle": 1244
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_742_reap": {
+        "frames": 65,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00197,
+            2e-05
+          ],
+          "left_boot_lift_mm": [
+            115.43934,
+            115.44091
+          ],
+          "left_knee_height_mm": [
+            507.84725,
+            548.29377
+          ],
+          "brush_tip_mm": [
+            195.89508,
+            274.60349
+          ],
+          "brush_root_mm": [
+            917.44936,
+            1008.58676
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            63.26108,
+            67.37965
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            15.12316,
+            15.12317
+          ],
+          "head_forward_mm": [
+            -349.06995,
+            -10.51808
+          ],
+          "head_height_mm": [
+            1323.29834,
+            1575.405
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 1.666901283670086e-05,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 548.2937693595886,
+            "brush_tip_mm": 215.34286439418793,
+            "brush_root_mm": 1008.5867643356323,
+            "brush_to_shingle_vertex_gap_mm": 66.72117859125137,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -10.518076829612255,
+            "head_height_mm": 1575.4050016403198
+          },
+          {
+            "frame": 1,
+            "floor_mm": -4.8172807964874664e-05,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 548.1956601142883,
+            "brush_tip_mm": 214.041605591774,
+            "brush_root_mm": 1008.3671808242798,
+            "brush_to_shingle_vertex_gap_mm": 66.49640947580338,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -12.196590192615986,
+            "head_height_mm": 1575.1599073410034
+          },
+          {
+            "frame": 2,
+            "floor_mm": -3.7089833426762198e-06,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 547.9026436805725,
+            "brush_tip_mm": 212.4079316854477,
+            "brush_root_mm": 1007.7110528945923,
+            "brush_to_shingle_vertex_gap_mm": 66.27251952886581,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -15.725966542959213,
+            "head_height_mm": 1574.4372606277466
+          },
+          {
+            "frame": 3,
+            "floor_mm": -7.90776510939395e-06,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 547.4170446395874,
+            "brush_tip_mm": 210.51986515522003,
+            "brush_root_mm": 1006.6245794296265,
+            "brush_to_shingle_vertex_gap_mm": 66.05137884616852,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -21.071018651127815,
+            "head_height_mm": 1573.2009410858154
+          },
+          {
+            "frame": 4,
+            "floor_mm": -9.160984859590826e-05,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 546.7430949211121,
+            "brush_tip_mm": 208.4542214870453,
+            "brush_root_mm": 1005.1180124282837,
+            "brush_to_shingle_vertex_gap_mm": 65.83431363105774,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -28.17813865840435,
+            "head_height_mm": 1571.398138999939
+          },
+          {
+            "frame": 5,
+            "floor_mm": -8.075930679751764e-05,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 545.8871722221375,
+            "brush_tip_mm": 206.300288438797,
+            "brush_root_mm": 1003.2060146331787,
+            "brush_to_shingle_vertex_gap_mm": 65.62265008687973,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -36.97392717003822,
+            "head_height_mm": 1568.963885307312
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00013283349176163028,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 544.8574423789978,
+            "brush_tip_mm": 204.14990186691284,
+            "brush_root_mm": 1000.9069442749023,
+            "brush_to_shingle_vertex_gap_mm": 65.41704386472702,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -47.364071011543274,
+            "head_height_mm": 1565.8243894577026
+          },
+          {
+            "frame": 7,
+            "floor_mm": -8.695505471223441e-05,
+            "left_boot_lift_mm": 115.44084548950195,
+            "left_knee_height_mm": 543.6639189720154,
+            "brush_tip_mm": 202.080637216568,
+            "brush_root_mm": 998.2431530952454,
+            "brush_to_shingle_vertex_gap_mm": 65.21819531917572,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -59.23429876565933,
+            "head_height_mm": 1561.9004964828491
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0003732374125320348,
+            "left_boot_lift_mm": 115.44075608253479,
+            "left_knee_height_mm": 542.3181653022766,
+            "brush_tip_mm": 200.19051432609558,
+            "brush_root_mm": 995.2399730682373,
+            "brush_to_shingle_vertex_gap_mm": 65.0266781449318,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -72.44931161403656,
+            "head_height_mm": 1557.1144819259644
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00018334489482185745,
+            "left_boot_lift_mm": 115.44075608253479,
+            "left_knee_height_mm": 540.8337712287903,
+            "brush_tip_mm": 198.54611158370972,
+            "brush_root_mm": 991.9266104698181,
+            "brush_to_shingle_vertex_gap_mm": 64.8426041007042,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -86.85410767793655,
+            "head_height_mm": 1551.3960123062134
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00047519560553155316,
+            "left_boot_lift_mm": 115.44051021337509,
+            "left_knee_height_mm": 539.2252802848816,
+            "brush_tip_mm": 197.239488363266,
+            "brush_root_mm": 988.3346557617188,
+            "brush_to_shingle_vertex_gap_mm": 64.66636806726456,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -102.27420181035995,
+            "head_height_mm": 1544.6857213974
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0005684136112904525,
+            "left_boot_lift_mm": 115.44042080640793,
+            "left_knee_height_mm": 537.5089049339294,
+            "brush_tip_mm": 196.33319973945618,
+            "brush_root_mm": 984.4989776611328,
+            "brush_to_shingle_vertex_gap_mm": 64.49803709983826,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -118.51931363344193,
+            "head_height_mm": 1536.9431972503662
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0007030148481135257,
+            "left_boot_lift_mm": 115.44036120176315,
+            "left_knee_height_mm": 535.7016324996948,
+            "brush_tip_mm": 195.89507579803467,
+            "brush_root_mm": 980.4563522338867,
+            "brush_to_shingle_vertex_gap_mm": 64.33796882629395,
+            "shingle_to_tunic_vertex_gap_mm": 15.12315683066845,
+            "head_forward_mm": -135.3859007358551,
+            "head_height_mm": 1528.1505584716797
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0006131402869868907,
+            "left_boot_lift_mm": 115.44039100408554,
+            "left_knee_height_mm": 533.8214039802551,
+            "brush_tip_mm": 195.98814845085144,
+            "brush_root_mm": 976.2459397315979,
+            "brush_to_shingle_vertex_gap_mm": 64.18613344430923,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -152.6612639427185,
+            "head_height_mm": 1518.317699432373
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0007967237252159975,
+            "left_boot_lift_mm": 115.4402419924736,
+            "left_knee_height_mm": 531.8866968154907,
+            "brush_tip_mm": 196.6560184955597,
+            "brush_root_mm": 971.9080328941345,
+            "brush_to_shingle_vertex_gap_mm": 64.0430897474289,
+            "shingle_to_tunic_vertex_gap_mm": 15.12315683066845,
+            "head_forward_mm": -170.12803256511688,
+            "head_height_mm": 1507.4841976165771
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0007795176770741818,
+            "left_boot_lift_mm": 115.44027179479599,
+            "left_knee_height_mm": 529.9165844917297,
+            "brush_tip_mm": 197.93596863746643,
+            "brush_root_mm": 967.4846529960632,
+            "brush_to_shingle_vertex_gap_mm": 63.90912085771561,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -187.57033348083496,
+            "head_height_mm": 1495.7220554351807
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0009705400998427649,
+            "left_boot_lift_mm": 115.44012278318405,
+            "left_knee_height_mm": 527.9300212860107,
+            "brush_tip_mm": 199.8625099658966,
+            "brush_root_mm": 963.0180597305298,
+            "brush_to_shingle_vertex_gap_mm": 63.7848898768425,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -204.77735996246338,
+            "head_height_mm": 1483.1362962722778
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0010015289717557607,
+            "left_boot_lift_mm": 115.44015258550644,
+            "left_knee_height_mm": 525.9465575218201,
+            "brush_tip_mm": 202.45182514190674,
+            "brush_root_mm": 958.5515260696411,
+            "brush_to_shingle_vertex_gap_mm": 63.671015202999115,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -221.55126929283142,
+            "head_height_mm": 1469.8625802993774
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0012595730822795304,
+            "left_boot_lift_mm": 115.43988436460495,
+            "left_knee_height_mm": 523.9851474761963,
+            "brush_tip_mm": 205.7046890258789,
+            "brush_root_mm": 954.1279673576355,
+            "brush_to_shingle_vertex_gap_mm": 63.568443059921265,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -237.70909011363983,
+            "head_height_mm": 1456.0651779174805
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0012376890481391456,
+            "left_boot_lift_mm": 115.43988436460495,
+            "left_knee_height_mm": 522.0648646354675,
+            "brush_tip_mm": 209.60530638694763,
+            "brush_root_mm": 949.7901201248169,
+            "brush_to_shingle_vertex_gap_mm": 63.478268682956696,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -253.0895173549652,
+            "head_height_mm": 1441.9336318969727
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0013746634976996575,
+            "left_boot_lift_mm": 115.4397651553154,
+            "left_knee_height_mm": 520.2038884162903,
+            "brush_tip_mm": 214.11913633346558,
+            "brush_root_mm": 945.5796480178833,
+            "brush_to_shingle_vertex_gap_mm": 63.401684165000916,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -267.55282282829285,
+            "head_height_mm": 1427.6760816574097
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.001465097284381045,
+            "left_boot_lift_mm": 115.43970555067062,
+            "left_knee_height_mm": 518.4199213981628,
+            "brush_tip_mm": 219.1900610923767,
+            "brush_root_mm": 941.537082195282,
+            "brush_to_shingle_vertex_gap_mm": 63.340120017528534,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -280.9857130050659,
+            "head_height_mm": 1413.514494895935
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0014828624443907756,
+            "left_boot_lift_mm": 115.43973535299301,
+            "left_knee_height_mm": 516.7297720909119,
+            "brush_tip_mm": 224.73928332328796,
+            "brush_root_mm": 937.7014636993408,
+            "brush_to_shingle_vertex_gap_mm": 63.29512596130371,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -293.2991683483124,
+            "head_height_mm": 1399.6779918670654
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0014735296645085327,
+            "left_boot_lift_mm": 115.43970555067062,
+            "left_knee_height_mm": 515.1492357254028,
+            "brush_tip_mm": 230.66231608390808,
+            "brush_root_mm": 934.1095685958862,
+            "brush_to_shingle_vertex_gap_mm": 63.268207013607025,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -304.42914366722107,
+            "head_height_mm": 1386.3967657089233
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.001662794716139615,
+            "left_boot_lift_mm": 115.43963849544525,
+            "left_knee_height_mm": 513.6932134628296,
+            "brush_tip_mm": 236.83130741119385,
+            "brush_root_mm": 930.7961463928223,
+            "brush_to_shingle_vertex_gap_mm": 63.261084258556366,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -314.33382630348206,
+            "head_height_mm": 1373.895287513733
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0017067226281142212,
+            "left_boot_lift_mm": 115.4395192861557,
+            "left_knee_height_mm": 512.3750567436218,
+            "brush_tip_mm": 243.09462308883667,
+            "brush_root_mm": 927.7929067611694,
+            "brush_to_shingle_vertex_gap_mm": 63.275329768657684,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -322.9909837245941,
+            "head_height_mm": 1362.3875379562378
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0018096277472068323,
+            "left_boot_lift_mm": 115.43940007686615,
+            "left_knee_height_mm": 511.20710372924805,
+            "brush_tip_mm": 249.28006529808044,
+            "brush_root_mm": 925.1289963722229,
+            "brush_to_shingle_vertex_gap_mm": 63.312552869319916,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -330.3939700126648,
+            "head_height_mm": 1352.070927619934
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.001849505110840255,
+            "left_boot_lift_mm": 115.43954908847809,
+            "left_knee_height_mm": 510.2003216743469,
+            "brush_tip_mm": 255.20026683807373,
+            "brush_root_mm": 922.8300452232361,
+            "brush_to_shingle_vertex_gap_mm": 63.37403506040573,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -336.5478813648224,
+            "head_height_mm": 1343.122959136963
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.001859716689978086,
+            "left_boot_lift_mm": 115.43937027454376,
+            "left_knee_height_mm": 509.36347246170044,
+            "brush_tip_mm": 260.658323764801,
+            "brush_root_mm": 920.9179878234863,
+            "brush_to_shingle_vertex_gap_mm": 63.460856676101685,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -341.4653539657593,
+            "head_height_mm": 1335.6965780258179
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.001691308739282249,
+            "left_boot_lift_mm": 115.4395192861557,
+            "left_knee_height_mm": 508.7047815322876,
+            "brush_tip_mm": 265.4566764831543,
+            "brush_root_mm": 919.4115996360779,
+            "brush_to_shingle_vertex_gap_mm": 63.57389688491821,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -345.16239166259766,
+            "head_height_mm": 1329.918384552002
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.001969250206457218,
+            "left_boot_lift_mm": 115.43934047222137,
+            "left_knee_height_mm": 508.22967290878296,
+            "brush_tip_mm": 269.40566301345825,
+            "brush_root_mm": 918.324887752533,
+            "brush_to_shingle_vertex_gap_mm": 63.713446259498596,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -347.65464067459106,
+            "head_height_mm": 1325.8858919143677
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0017866485677586752,
+            "left_boot_lift_mm": 115.43945968151093,
+            "left_knee_height_mm": 507.9430937767029,
+            "brush_tip_mm": 272.33463525772095,
+            "brush_root_mm": 917.6688194274902,
+            "brush_to_shingle_vertex_gap_mm": 63.87947499752045,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -348.95479679107666,
+            "head_height_mm": 1323.667287826538
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0018431495618642657,
+            "left_boot_lift_mm": 115.43942987918854,
+            "left_knee_height_mm": 507.84724950790405,
+            "brush_tip_mm": 274.10197257995605,
+            "brush_root_mm": 917.4493551254272,
+            "brush_to_shingle_vertex_gap_mm": 64.07137960195541,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -349.0699529647827,
+            "head_height_mm": 1323.2983350753784
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0017866485677586752,
+            "left_boot_lift_mm": 115.43945968151093,
+            "left_knee_height_mm": 507.9430937767029,
+            "brush_tip_mm": 274.6034860610962,
+            "brush_root_mm": 917.6688194274902,
+            "brush_to_shingle_vertex_gap_mm": 64.2879456281662,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -348.0012118816376,
+            "head_height_mm": 1324.7843980789185
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.001969250206457218,
+            "left_boot_lift_mm": 115.43934047222137,
+            "left_knee_height_mm": 508.22967290878296,
+            "brush_tip_mm": 273.7821042537689,
+            "brush_root_mm": 918.324887752533,
+            "brush_to_shingle_vertex_gap_mm": 64.52751159667969,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -345.7430303096771,
+            "head_height_mm": 1328.0982971191406
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.001691308739282249,
+            "left_boot_lift_mm": 115.4395192861557,
+            "left_knee_height_mm": 508.7047815322876,
+            "brush_tip_mm": 271.63320779800415,
+            "brush_root_mm": 919.4115996360779,
+            "brush_to_shingle_vertex_gap_mm": 64.58140909671783,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -342.28360652923584,
+            "head_height_mm": 1333.1830501556396
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.001859716689978086,
+            "left_boot_lift_mm": 115.43937027454376,
+            "left_knee_height_mm": 509.36347246170044,
+            "brush_tip_mm": 268.2088315486908,
+            "brush_root_mm": 920.9179878234863,
+            "brush_to_shingle_vertex_gap_mm": 64.49421495199203,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -337.6087248325348,
+            "head_height_mm": 1339.949131011963
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.001849505110840255,
+            "left_boot_lift_mm": 115.43954908847809,
+            "left_knee_height_mm": 510.2003216743469,
+            "brush_tip_mm": 263.6176347732544,
+            "brush_root_mm": 922.8300452232361,
+            "brush_to_shingle_vertex_gap_mm": 64.43732231855392,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -331.7021429538727,
+            "head_height_mm": 1348.2803106307983
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0018096277472068323,
+            "left_boot_lift_mm": 115.43940007686615,
+            "left_knee_height_mm": 511.20710372924805,
+            "brush_tip_mm": 258.0225169658661,
+            "brush_root_mm": 925.1289963722229,
+            "brush_to_shingle_vertex_gap_mm": 64.40939009189606,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -324.5505690574646,
+            "head_height_mm": 1358.031153678894
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0017067226281142212,
+            "left_boot_lift_mm": 115.4395192861557,
+            "left_knee_height_mm": 512.3750567436218,
+            "brush_tip_mm": 251.63409113883972,
+            "brush_root_mm": 927.7929067611694,
+            "brush_to_shingle_vertex_gap_mm": 64.40839171409607,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -316.14693999290466,
+            "head_height_mm": 1369.0322637557983
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.001662794716139615,
+            "left_boot_lift_mm": 115.43963849544525,
+            "left_knee_height_mm": 513.6932134628296,
+            "brush_tip_mm": 244.69682574272156,
+            "brush_root_mm": 930.7961463928223,
+            "brush_to_shingle_vertex_gap_mm": 64.43233788013458,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -306.4955472946167,
+            "head_height_mm": 1381.0932636260986
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0014735296645085327,
+            "left_boot_lift_mm": 115.43970555067062,
+            "left_knee_height_mm": 515.1492357254028,
+            "brush_tip_mm": 237.483948469162,
+            "brush_root_mm": 934.1095685958862,
+            "brush_to_shingle_vertex_gap_mm": 64.47898596525192,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -295.6143915653229,
+            "head_height_mm": 1394.0060138702393
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.0014828624443907756,
+            "left_boot_lift_mm": 115.43973535299301,
+            "left_knee_height_mm": 516.7297720909119,
+            "brush_tip_mm": 230.28570413589478,
+            "brush_root_mm": 937.7014636993408,
+            "brush_to_shingle_vertex_gap_mm": 64.54582512378693,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -283.5412323474884,
+            "head_height_mm": 1407.5499773025513
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.001465097284381045,
+            "left_boot_lift_mm": 115.43970555067062,
+            "left_knee_height_mm": 518.4199213981628,
+            "brush_tip_mm": 223.38071465492249,
+            "brush_root_mm": 941.537082195282,
+            "brush_to_shingle_vertex_gap_mm": 64.63056802749634,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -270.33501863479614,
+            "head_height_mm": 1421.4978218078613
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0013746634976996575,
+            "left_boot_lift_mm": 115.4397651553154,
+            "left_knee_height_mm": 520.2038884162903,
+            "brush_tip_mm": 217.02760457992554,
+            "brush_root_mm": 945.5796480178833,
+            "brush_to_shingle_vertex_gap_mm": 64.72358852624893,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -256.07872009277344,
+            "head_height_mm": 1435.622215270996
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0012376890481391456,
+            "left_boot_lift_mm": 115.43988436460495,
+            "left_knee_height_mm": 522.0648646354675,
+            "brush_tip_mm": 211.44568920135498,
+            "brush_root_mm": 949.7901201248169,
+            "brush_to_shingle_vertex_gap_mm": 64.82670456171036,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -240.8810704946518,
+            "head_height_mm": 1449.6995210647583
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0012595730822795304,
+            "left_boot_lift_mm": 115.43988436460495,
+            "left_knee_height_mm": 523.9851474761963,
+            "brush_tip_mm": 206.80636167526245,
+            "brush_root_mm": 954.1279673576355,
+            "brush_to_shingle_vertex_gap_mm": 64.94055688381195,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -224.87524151802063,
+            "head_height_mm": 1463.5194540023804
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0010015289717557607,
+            "left_boot_lift_mm": 115.44015258550644,
+            "left_knee_height_mm": 525.9465575218201,
+            "brush_tip_mm": 203.209787607193,
+            "brush_root_mm": 958.5515260696411,
+            "brush_to_shingle_vertex_gap_mm": 65.0634765625,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -208.2185000181198,
+            "head_height_mm": 1476.8885374069214
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0009705400998427649,
+            "left_boot_lift_mm": 115.44012278318405,
+            "left_knee_height_mm": 527.9300212860107,
+            "brush_tip_mm": 200.71640610694885,
+            "brush_root_mm": 963.0180597305298,
+            "brush_to_shingle_vertex_gap_mm": 65.19413739442825,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -191.08861684799194,
+            "head_height_mm": 1489.6372556686401
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0007795176770741818,
+            "left_boot_lift_mm": 115.44027179479599,
+            "left_knee_height_mm": 529.9165844917297,
+            "brush_tip_mm": 199.31703805923462,
+            "brush_root_mm": 967.4846529960632,
+            "brush_to_shingle_vertex_gap_mm": 65.33157080411911,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -173.681378364563,
+            "head_height_mm": 1501.6225576400757
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0007967237252159975,
+            "left_boot_lift_mm": 115.4402419924736,
+            "left_knee_height_mm": 531.8866968154907,
+            "brush_tip_mm": 198.93348217010498,
+            "brush_root_mm": 971.9080328941345,
+            "brush_to_shingle_vertex_gap_mm": 65.47481566667557,
+            "shingle_to_tunic_vertex_gap_mm": 15.12315683066845,
+            "head_forward_mm": -156.20480477809906,
+            "head_height_mm": 1512.7322673797607
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0006131402869868907,
+            "left_boot_lift_mm": 115.44039100408554,
+            "left_knee_height_mm": 533.8214039802551,
+            "brush_tip_mm": 199.44411516189575,
+            "brush_root_mm": 976.2459397315979,
+            "brush_to_shingle_vertex_gap_mm": 65.62349200248718,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -138.8740837574005,
+            "head_height_mm": 1522.8867530822754
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0007030148481135257,
+            "left_boot_lift_mm": 115.44036120176315,
+            "left_knee_height_mm": 535.7016324996948,
+            "brush_tip_mm": 200.7027566432953,
+            "brush_root_mm": 980.4563522338867,
+            "brush_to_shingle_vertex_gap_mm": 65.77710807323456,
+            "shingle_to_tunic_vertex_gap_mm": 15.12315683066845,
+            "head_forward_mm": -121.90691381692886,
+            "head_height_mm": 1532.0370197296143
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0005684136112904525,
+            "left_boot_lift_mm": 115.44042080640793,
+            "left_knee_height_mm": 537.5089049339294,
+            "brush_tip_mm": 202.51229405403137,
+            "brush_root_mm": 984.4989776611328,
+            "brush_to_shingle_vertex_gap_mm": 65.93558192253113,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -105.51767796278,
+            "head_height_mm": 1540.1661396026611
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00047519560553155316,
+            "left_boot_lift_mm": 115.44051021337509,
+            "left_knee_height_mm": 539.2252802848816,
+            "brush_tip_mm": 204.69346642494202,
+            "brush_root_mm": 988.3346557617188,
+            "brush_to_shingle_vertex_gap_mm": 66.09900295734406,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -89.91238474845886,
+            "head_height_mm": 1547.284483909607
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00018334489482185745,
+            "left_boot_lift_mm": 115.44075608253479,
+            "left_knee_height_mm": 540.8337712287903,
+            "brush_tip_mm": 207.05026388168335,
+            "brush_root_mm": 991.9266104698181,
+            "brush_to_shingle_vertex_gap_mm": 66.26761704683304,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -75.2846896648407,
+            "head_height_mm": 1553.4260272979736
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0003732374125320348,
+            "left_boot_lift_mm": 115.44075608253479,
+            "left_knee_height_mm": 542.3181653022766,
+            "brush_tip_mm": 209.401935338974,
+            "brush_root_mm": 995.2399730682373,
+            "brush_to_shingle_vertex_gap_mm": 66.4416030049324,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -61.81253120303154,
+            "head_height_mm": 1558.64417552948
+          },
+          {
+            "frame": 57,
+            "floor_mm": -8.695505471223441e-05,
+            "left_boot_lift_mm": 115.44084548950195,
+            "left_knee_height_mm": 543.6639189720154,
+            "brush_tip_mm": 211.59794926643372,
+            "brush_root_mm": 998.2431530952454,
+            "brush_to_shingle_vertex_gap_mm": 66.62125140428543,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -49.65578392148018,
+            "head_height_mm": 1563.0052089691162
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00013283349176163028,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 544.8574423789978,
+            "brush_tip_mm": 213.50547671318054,
+            "brush_root_mm": 1000.9069442749023,
+            "brush_to_shingle_vertex_gap_mm": 66.80695712566376,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -38.95363211631775,
+            "head_height_mm": 1566.5833950042725
+          },
+          {
+            "frame": 59,
+            "floor_mm": -8.075930679751764e-05,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 545.8871722221375,
+            "brush_tip_mm": 215.01877903938293,
+            "brush_root_mm": 1003.2060146331787,
+            "brush_to_shingle_vertex_gap_mm": 66.99878722429276,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -29.825344681739807,
+            "head_height_mm": 1569.4552659988403
+          },
+          {
+            "frame": 60,
+            "floor_mm": -9.160984859590826e-05,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 546.7430949211121,
+            "brush_tip_mm": 216.07261896133423,
+            "brush_root_mm": 1005.1180124282837,
+            "brush_to_shingle_vertex_gap_mm": 67.19658523797989,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -22.36870490014553,
+            "head_height_mm": 1571.6936588287354
+          },
+          {
+            "frame": 61,
+            "floor_mm": -7.90776510939395e-06,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 547.4170446395874,
+            "brush_tip_mm": 216.62983298301697,
+            "brush_root_mm": 1006.6245794296265,
+            "brush_to_shingle_vertex_gap_mm": 67.3796534538269,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -16.6612658649683,
+            "head_height_mm": 1573.363184928894
+          },
+          {
+            "frame": 62,
+            "floor_mm": -3.7089833426762198e-06,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 547.9026436805725,
+            "brush_tip_mm": 216.68028831481934,
+            "brush_root_mm": 1007.7110528945923,
+            "brush_to_shingle_vertex_gap_mm": 67.16544926166534,
+            "shingle_to_tunic_vertex_gap_mm": 15.123169869184494,
+            "head_forward_mm": -12.761316262185574,
+            "head_height_mm": 1574.5165348052979
+          },
+          {
+            "frame": 63,
+            "floor_mm": -4.8172807964874664e-05,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 548.1956601142883,
+            "brush_tip_mm": 216.23951196670532,
+            "brush_root_mm": 1008.3671808242798,
+            "brush_to_shingle_vertex_gap_mm": 66.94511324167252,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -10.706956498324871,
+            "head_height_mm": 1575.1904249191284
+          },
+          {
+            "frame": 64,
+            "floor_mm": 1.666901283670086e-05,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 548.2937693595886,
+            "brush_tip_mm": 215.34286439418793,
+            "brush_root_mm": 1008.5867643356323,
+            "brush_to_shingle_vertex_gap_mm": 66.72117859125137,
+            "shingle_to_tunic_vertex_gap_mm": 15.123170800507069,
+            "head_forward_mm": -10.518076829612255,
+            "head_height_mm": 1575.4050016403198
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00017,
+            0.0003
+          ],
+          "left_boot_lift_mm": [
+            115.44076,
+            115.44114
+          ],
+          "left_knee_height_mm": [
+            546.00757,
+            550.55815
+          ],
+          "brush_tip_mm": [
+            194.15066,
+            217.58559
+          ],
+          "brush_root_mm": [
+            1003.52347,
+            1013.64994
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            64.88658,
+            67.48875
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            15.12317,
+            15.12317
+          ],
+          "head_forward_mm": [
+            -15.96353,
+            -0.0728
+          ],
+          "head_height_mm": [
+            1570.63186,
+            1580.57165
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00184,
+            11.47724
+          ],
+          "left_boot_lift_mm": [
+            115.43944,
+            307.9966
+          ],
+          "left_knee_height_mm": [
+            490.57177,
+            670.9674
+          ],
+          "brush_tip_mm": [
+            180.36339,
+            200.66991
+          ],
+          "brush_root_mm": [
+            951.87902,
+            988.334
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            64.28092,
+            66.56452
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            5.69385,
+            15.12317
+          ],
+          "head_forward_mm": [
+            -113.16905,
+            -56.28462
+          ],
+          "head_height_mm": [
+            1511.70897,
+            1552.05595
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00041,
+            0.00021
+          ],
+          "left_boot_lift_mm": [
+            115.44051,
+            194.42554
+          ],
+          "left_knee_height_mm": [
+            520.123,
+            570.05775
+          ],
+          "brush_tip_mm": [
+            173.92983,
+            216.63883
+          ],
+          "brush_root_mm": [
+            976.18234,
+            1008.58688
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            64.89027,
+            67.38213
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            15.12315,
+            15.12319
+          ],
+          "head_forward_mm": [
+            -15.48544,
+            4.05061
+          ],
+          "head_height_mm": [
+            1543.43963,
+            1575.40524
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00126,
+            -7e-05
+          ],
+          "left_boot_lift_mm": [
+            115.43992,
+            220.69883
+          ],
+          "left_knee_height_mm": [
+            508.97872,
+            609.50083
+          ],
+          "brush_tip_mm": [
+            176.95726,
+            194.68042
+          ],
+          "brush_root_mm": [
+            974.15715,
+            998.19475
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            64.88661,
+            67.51058
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            15.12317,
+            15.12317
+          ],
+          "head_forward_mm": [
+            -69.31403,
+            -10.88696
+          ],
+          "head_height_mm": [
+            1539.68942,
+            1565.29605
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, spine lean, tail lift and overlapping shingle clearance; not a live solver"
+  },
+  "40m": {
+    "sha256": "4aaa7c1c2482440a239e883124beaead26e093d854d1b2cf5e9ec3dfb3602ede",
+    "triangles_by_section": {
+      "Shoulders and continuous sleeves": 640,
+      "Knotted silk ends": 166,
+      "lower tunic": 520,
+      "rain shingle": 479,
+      "White tipped brush": 330,
+      "heeled boot": 326,
+      "working paw": 202,
+      "Right shoulder mantle": 359
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_742_reap": {
+        "frames": 65,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.04183,
+            0.04328
+          ],
+          "left_boot_lift_mm": [
+            115.43935,
+            115.44093
+          ],
+          "left_knee_height_mm": [
+            507.84725,
+            548.29377
+          ],
+          "brush_tip_mm": [
+            195.69317,
+            275.20525
+          ],
+          "brush_root_mm": [
+            917.4493,
+            1008.58676
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            62.64703,
+            66.89574
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            16.89429,
+            16.90697
+          ],
+          "head_forward_mm": [
+            -349.07007,
+            -10.51808
+          ],
+          "head_height_mm": [
+            1323.29834,
+            1575.40512
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.043132957216585055,
+            "left_boot_lift_mm": 115.44087529182434,
+            "left_knee_height_mm": 548.2937693595886,
+            "brush_tip_mm": 215.13541042804718,
+            "brush_root_mm": 1008.5867643356323,
+            "brush_to_shingle_vertex_gap_mm": 65.60955941677094,
+            "shingle_to_tunic_vertex_gap_mm": 16.901779919862747,
+            "head_forward_mm": -10.51807589828968,
+            "head_height_mm": 1575.4051208496094
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.04306042683310807,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 548.1957197189331,
+            "brush_tip_mm": 213.81840109825134,
+            "brush_root_mm": 1008.3671808242798,
+            "brush_to_shingle_vertex_gap_mm": 65.44067710638046,
+            "shingle_to_tunic_vertex_gap_mm": 16.901973634958267,
+            "head_forward_mm": -12.196588329970837,
+            "head_height_mm": 1575.1599073410034
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.043198455387027934,
+            "left_boot_lift_mm": 115.44093489646912,
+            "left_knee_height_mm": 547.9027032852173,
+            "brush_tip_mm": 212.1659517288208,
+            "brush_root_mm": 1007.7110528945923,
+            "brush_to_shingle_vertex_gap_mm": 65.27279317378998,
+            "shingle_to_tunic_vertex_gap_mm": 16.90228097140789,
+            "head_forward_mm": -15.725968405604362,
+            "head_height_mm": 1574.4373798370361
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.043183517846046016,
+            "left_boot_lift_mm": 115.44084548950195,
+            "left_knee_height_mm": 547.4170446395874,
+            "brush_tip_mm": 210.25630831718445,
+            "brush_root_mm": 1006.6245794296265,
+            "brush_to_shingle_vertex_gap_mm": 65.10721147060394,
+            "shingle_to_tunic_vertex_gap_mm": 16.90279319882393,
+            "head_forward_mm": -21.071018651127815,
+            "head_height_mm": 1573.2009410858154
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.04327801434556022,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 546.7432141304016,
+            "brush_tip_mm": 208.17407965660095,
+            "brush_root_mm": 1005.1180124282837,
+            "brush_to_shingle_vertex_gap_mm": 64.94484096765518,
+            "shingle_to_tunic_vertex_gap_mm": 16.903454437851906,
+            "head_forward_mm": -28.1781405210495,
+            "head_height_mm": 1571.3982582092285
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.04315252954256721,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 545.8872318267822,
+            "brush_tip_mm": 206.00733160972595,
+            "brush_root_mm": 1003.2060146331787,
+            "brush_to_shingle_vertex_gap_mm": 64.78635221719742,
+            "shingle_to_tunic_vertex_gap_mm": 16.904177144169807,
+            "head_forward_mm": -36.97393089532852,
+            "head_height_mm": 1568.9640045166016
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.04298899875720963,
+            "left_boot_lift_mm": 115.440733730793,
+            "left_knee_height_mm": 544.8574423789978,
+            "brush_tip_mm": 203.8455307483673,
+            "brush_root_mm": 1000.9069442749023,
+            "brush_to_shingle_vertex_gap_mm": 64.63229656219482,
+            "shingle_to_tunic_vertex_gap_mm": 16.90487004816532,
+            "head_forward_mm": -47.36407473683357,
+            "head_height_mm": 1565.8243894577026
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.043061118049081415,
+            "left_boot_lift_mm": 115.44070392847061,
+            "left_knee_height_mm": 543.6639189720154,
+            "brush_tip_mm": 201.77748799324036,
+            "brush_root_mm": 998.2430934906006,
+            "brush_to_shingle_vertex_gap_mm": 64.48262929916382,
+            "shingle_to_tunic_vertex_gap_mm": 16.905536875128746,
+            "head_forward_mm": -59.23429876565933,
+            "head_height_mm": 1561.9004964828491
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.042952888179570436,
+            "left_boot_lift_mm": 115.44067412614822,
+            "left_knee_height_mm": 542.3181653022766,
+            "brush_tip_mm": 199.88864660263062,
+            "brush_root_mm": 995.2399134635925,
+            "brush_to_shingle_vertex_gap_mm": 64.33743983507156,
+            "shingle_to_tunic_vertex_gap_mm": 16.906114295125008,
+            "head_forward_mm": -72.44932651519775,
+            "head_height_mm": 1557.1147203445435
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.04293563688406721,
+            "left_boot_lift_mm": 115.44064432382584,
+            "left_knee_height_mm": 540.8337712287903,
+            "brush_tip_mm": 198.26146960258484,
+            "brush_root_mm": 991.9265508651733,
+            "brush_to_shingle_vertex_gap_mm": 64.19666111469269,
+            "shingle_to_tunic_vertex_gap_mm": 16.906555742025375,
+            "head_forward_mm": -86.85412257909775,
+            "head_height_mm": 1551.3960123062134
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.04301005901652388,
+            "left_boot_lift_mm": 115.44055491685867,
+            "left_knee_height_mm": 539.2253398895264,
+            "brush_tip_mm": 196.9735324382782,
+            "brush_root_mm": 988.334596157074,
+            "brush_to_shingle_vertex_gap_mm": 64.06023353338242,
+            "shingle_to_tunic_vertex_gap_mm": 16.906823962926865,
+            "head_forward_mm": -102.27420181035995,
+            "head_height_mm": 1544.6858406066895
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.042872830817941576,
+            "left_boot_lift_mm": 115.44052511453629,
+            "left_knee_height_mm": 537.509024143219,
+            "brush_tip_mm": 196.09567523002625,
+            "brush_root_mm": 984.498918056488,
+            "brush_to_shingle_vertex_gap_mm": 63.92783671617508,
+            "shingle_to_tunic_vertex_gap_mm": 16.906969249248505,
+            "head_forward_mm": -118.51931363344193,
+            "head_height_mm": 1536.9434356689453
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.04275396349839866,
+            "left_boot_lift_mm": 115.44037610292435,
+            "left_knee_height_mm": 535.7016921043396,
+            "brush_tip_mm": 195.69316506385803,
+            "brush_root_mm": 980.456292629242,
+            "brush_to_shingle_vertex_gap_mm": 63.79927694797516,
+            "shingle_to_tunic_vertex_gap_mm": 16.906937584280968,
+            "head_forward_mm": -135.3859156370163,
+            "head_height_mm": 1528.1507968902588
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.042722225771285594,
+            "left_boot_lift_mm": 115.44040590524673,
+            "left_knee_height_mm": 533.8214635848999,
+            "brush_tip_mm": 195.82301378250122,
+            "brush_root_mm": 976.2458801269531,
+            "brush_to_shingle_vertex_gap_mm": 63.674502074718475,
+            "shingle_to_tunic_vertex_gap_mm": 16.906732693314552,
+            "head_forward_mm": -152.6612490415573,
+            "head_height_mm": 1518.3178186416626
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.04268762859283015,
+            "left_boot_lift_mm": 115.4402568936348,
+            "left_knee_height_mm": 531.8867564201355,
+            "brush_tip_mm": 196.53329253196716,
+            "brush_root_mm": 971.9079732894897,
+            "brush_to_shingle_vertex_gap_mm": 63.55343759059906,
+            "shingle_to_tunic_vertex_gap_mm": 16.906438395380974,
+            "head_forward_mm": -170.1280176639557,
+            "head_height_mm": 1507.4843168258667
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.04282645750208758,
+            "left_boot_lift_mm": 115.44037610292435,
+            "left_knee_height_mm": 529.9167037010193,
+            "brush_tip_mm": 197.8640854358673,
+            "brush_root_mm": 967.4845933914185,
+            "brush_to_shingle_vertex_gap_mm": 63.436299562454224,
+            "shingle_to_tunic_vertex_gap_mm": 16.905957832932472,
+            "head_forward_mm": -187.57036328315735,
+            "head_height_mm": 1495.7221746444702
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.042703672079369426,
+            "left_boot_lift_mm": 115.44017493724823,
+            "left_knee_height_mm": 527.9300808906555,
+            "brush_tip_mm": 199.84179735183716,
+            "brush_root_mm": 963.018000125885,
+            "brush_to_shingle_vertex_gap_mm": 63.323378562927246,
+            "shingle_to_tunic_vertex_gap_mm": 16.905346885323524,
+            "head_forward_mm": -204.77737486362457,
+            "head_height_mm": 1483.1364154815674
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.042457424569875,
+            "left_boot_lift_mm": 115.44008553028107,
+            "left_knee_height_mm": 525.9465575218201,
+            "brush_tip_mm": 202.4827003479004,
+            "brush_root_mm": 958.5514664649963,
+            "brush_to_shingle_vertex_gap_mm": 63.215143978595734,
+            "shingle_to_tunic_vertex_gap_mm": 16.90462976694107,
+            "head_forward_mm": -221.55128419399261,
+            "head_height_mm": 1469.862699508667
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.04223627911414951,
+            "left_boot_lift_mm": 115.43987691402435,
+            "left_knee_height_mm": 523.9852070808411,
+            "brush_tip_mm": 205.7872712612152,
+            "brush_root_mm": 954.1279077529907,
+            "brush_to_shingle_vertex_gap_mm": 63.11245262622833,
+            "shingle_to_tunic_vertex_gap_mm": 16.903841868042946,
+            "head_forward_mm": -237.70907521247864,
+            "head_height_mm": 1456.0654163360596
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.04232210267218761,
+            "left_boot_lift_mm": 115.43996632099152,
+            "left_knee_height_mm": 522.0649838447571,
+            "brush_tip_mm": 209.73965525627136,
+            "brush_root_mm": 949.7900605201721,
+            "brush_to_shingle_vertex_gap_mm": 63.01619112491608,
+            "shingle_to_tunic_vertex_gap_mm": 16.902944073081017,
+            "head_forward_mm": -253.0895173549652,
+            "head_height_mm": 1441.9338703155518
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.04234243533574045,
+            "left_boot_lift_mm": 115.43987691402435,
+            "left_knee_height_mm": 520.2040076255798,
+            "brush_tip_mm": 214.3051028251648,
+            "brush_root_mm": 945.5795884132385,
+            "brush_to_shingle_vertex_gap_mm": 62.927477061748505,
+            "shingle_to_tunic_vertex_gap_mm": 16.902020201086998,
+            "head_forward_mm": -267.55282282829285,
+            "head_height_mm": 1427.6762008666992
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.042180083255516365,
+            "left_boot_lift_mm": 115.43972790241241,
+            "left_knee_height_mm": 518.4199213981628,
+            "brush_tip_mm": 219.42681074142456,
+            "brush_root_mm": 941.5370225906372,
+            "brush_to_shingle_vertex_gap_mm": 62.84794211387634,
+            "shingle_to_tunic_vertex_gap_mm": 16.90106838941574,
+            "head_forward_mm": -280.9857130050659,
+            "head_height_mm": 1413.5146141052246
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.042276526073692366,
+            "left_boot_lift_mm": 115.43978750705719,
+            "left_knee_height_mm": 516.7298316955566,
+            "brush_tip_mm": 225.02553462982178,
+            "brush_root_mm": 937.701404094696,
+            "brush_to_shingle_vertex_gap_mm": 62.77898699045181,
+            "shingle_to_tunic_vertex_gap_mm": 16.900112852454185,
+            "head_forward_mm": -293.29919815063477,
+            "head_height_mm": 1399.6779918670654
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.042118088458664715,
+            "left_boot_lift_mm": 115.43966829776764,
+            "left_knee_height_mm": 515.1492357254028,
+            "brush_tip_mm": 230.99642992019653,
+            "brush_root_mm": 934.1095089912415,
+            "brush_to_shingle_vertex_gap_mm": 62.72253394126892,
+            "shingle_to_tunic_vertex_gap_mm": 16.89915545284748,
+            "head_forward_mm": -304.42917346954346,
+            "head_height_mm": 1386.3967657089233
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.0421603508584667,
+            "left_boot_lift_mm": 115.43966829776764,
+            "left_knee_height_mm": 513.6932730674744,
+            "brush_tip_mm": 237.2114062309265,
+            "brush_root_mm": 930.7960867881775,
+            "brush_to_shingle_vertex_gap_mm": 62.68046796321869,
+            "shingle_to_tunic_vertex_gap_mm": 16.898229718208313,
+            "head_forward_mm": -314.33388590812683,
+            "head_height_mm": 1373.895287513733
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.04198667738819495,
+            "left_boot_lift_mm": 115.4395192861557,
+            "left_knee_height_mm": 512.3750567436218,
+            "brush_tip_mm": 243.51784586906433,
+            "brush_root_mm": 927.7928471565247,
+            "brush_to_shingle_vertex_gap_mm": 62.65464425086975,
+            "shingle_to_tunic_vertex_gap_mm": 16.897402703762054,
+            "head_forward_mm": -322.9910135269165,
+            "head_height_mm": 1362.3875379562378
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.04195451765554026,
+            "left_boot_lift_mm": 115.43946713209152,
+            "left_knee_height_mm": 511.2071633338928,
+            "brush_tip_mm": 249.74298477172852,
+            "brush_root_mm": 925.1289367675781,
+            "brush_to_shingle_vertex_gap_mm": 62.647029757499695,
+            "shingle_to_tunic_vertex_gap_mm": 16.89661666750908,
+            "head_forward_mm": -330.39402961730957,
+            "head_height_mm": 1352.070927619934
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.041991774196503684,
+            "left_boot_lift_mm": 115.43949693441391,
+            "left_knee_height_mm": 510.2003216743469,
+            "brush_tip_mm": 255.69918751716614,
+            "brush_root_mm": 922.8299856185913,
+            "brush_to_shingle_vertex_gap_mm": 62.65941262245178,
+            "shingle_to_tunic_vertex_gap_mm": 16.895951703190804,
+            "head_forward_mm": -336.5478813648224,
+            "head_height_mm": 1343.122959136963
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.04184587669442408,
+            "left_boot_lift_mm": 115.43934792280197,
+            "left_knee_height_mm": 509.3635320663452,
+            "brush_tip_mm": 261.18868589401245,
+            "brush_root_mm": 920.9179282188416,
+            "brush_to_shingle_vertex_gap_mm": 62.69339472055435,
+            "shingle_to_tunic_vertex_gap_mm": 16.895372420549393,
+            "head_forward_mm": -341.46541357040405,
+            "head_height_mm": 1335.6965780258179
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.041966643038904294,
+            "left_boot_lift_mm": 115.4395267367363,
+            "left_knee_height_mm": 508.7048411369324,
+            "brush_tip_mm": 266.0132944583893,
+            "brush_root_mm": 919.4115400314331,
+            "brush_to_shingle_vertex_gap_mm": 62.75041401386261,
+            "shingle_to_tunic_vertex_gap_mm": 16.894908621907234,
+            "head_forward_mm": -345.16245126724243,
+            "head_height_mm": 1329.918384552002
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.04182781049166806,
+            "left_boot_lift_mm": 115.43934792280197,
+            "left_knee_height_mm": 508.22967290878296,
+            "brush_tip_mm": 269.98311281204224,
+            "brush_root_mm": 918.3248281478882,
+            "brush_to_shingle_vertex_gap_mm": 62.83136457204819,
+            "shingle_to_tunic_vertex_gap_mm": 16.894549131393433,
+            "head_forward_mm": -347.6547300815582,
+            "head_height_mm": 1325.8857727050781
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.0420897631556727,
+            "left_boot_lift_mm": 115.43958634138107,
+            "left_knee_height_mm": 507.94321298599243,
+            "brush_tip_mm": 272.92677760124207,
+            "brush_root_mm": 917.6687598228455,
+            "brush_to_shingle_vertex_gap_mm": 62.93681263923645,
+            "shingle_to_tunic_vertex_gap_mm": 16.89436100423336,
+            "head_forward_mm": -348.95485639572144,
+            "head_height_mm": 1323.667049407959
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.04191133484710008,
+            "left_boot_lift_mm": 115.43937772512436,
+            "left_knee_height_mm": 507.84724950790405,
+            "brush_tip_mm": 274.7023105621338,
+            "brush_root_mm": 917.4492955207825,
+            "brush_to_shingle_vertex_gap_mm": 63.06684762239456,
+            "shingle_to_tunic_vertex_gap_mm": 16.894293949007988,
+            "head_forward_mm": -349.07007217407227,
+            "head_height_mm": 1323.2983350753784
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0420897631556727,
+            "left_boot_lift_mm": 115.43958634138107,
+            "left_knee_height_mm": 507.94321298599243,
+            "brush_tip_mm": 275.20525455474854,
+            "brush_root_mm": 917.6687598228455,
+            "brush_to_shingle_vertex_gap_mm": 63.2210373878479,
+            "shingle_to_tunic_vertex_gap_mm": 16.89436100423336,
+            "head_forward_mm": -348.00124168395996,
+            "head_height_mm": 1324.784278869629
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.04182781049166806,
+            "left_boot_lift_mm": 115.43934792280197,
+            "left_knee_height_mm": 508.22967290878296,
+            "brush_tip_mm": 274.3784487247467,
+            "brush_root_mm": 918.3248281478882,
+            "brush_to_shingle_vertex_gap_mm": 63.39818239212036,
+            "shingle_to_tunic_vertex_gap_mm": 16.894549131393433,
+            "head_forward_mm": -345.7430899143219,
+            "head_height_mm": 1328.098177909851
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.041966643038904294,
+            "left_boot_lift_mm": 115.4395267367363,
+            "left_knee_height_mm": 508.7048411369324,
+            "brush_tip_mm": 272.2162902355194,
+            "brush_root_mm": 919.4115400314331,
+            "brush_to_shingle_vertex_gap_mm": 63.59676271677017,
+            "shingle_to_tunic_vertex_gap_mm": 16.894908621907234,
+            "head_forward_mm": -342.2836661338806,
+            "head_height_mm": 1333.1830501556396
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.04184587669442408,
+            "left_boot_lift_mm": 115.43934792280197,
+            "left_knee_height_mm": 509.3635320663452,
+            "brush_tip_mm": 268.77135038375854,
+            "brush_root_mm": 920.9179282188416,
+            "brush_to_shingle_vertex_gap_mm": 63.81441652774811,
+            "shingle_to_tunic_vertex_gap_mm": 16.895372420549393,
+            "head_forward_mm": -337.60878443717957,
+            "head_height_mm": 1339.949131011963
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.041991774196503684,
+            "left_boot_lift_mm": 115.43949693441391,
+            "left_knee_height_mm": 510.2003216743469,
+            "brush_tip_mm": 264.15199041366577,
+            "brush_root_mm": 922.8299856185913,
+            "brush_to_shingle_vertex_gap_mm": 64.04846161603928,
+            "shingle_to_tunic_vertex_gap_mm": 16.895951703190804,
+            "head_forward_mm": -331.7021429538727,
+            "head_height_mm": 1348.2803106307983
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.04195451765554026,
+            "left_boot_lift_mm": 115.43946713209152,
+            "left_knee_height_mm": 511.2071633338928,
+            "brush_tip_mm": 258.5211992263794,
+            "brush_root_mm": 925.1289367675781,
+            "brush_to_shingle_vertex_gap_mm": 64.2954632639885,
+            "shingle_to_tunic_vertex_gap_mm": 16.89661666750908,
+            "head_forward_mm": -324.550598859787,
+            "head_height_mm": 1358.031153678894
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.04198667738819495,
+            "left_boot_lift_mm": 115.4395192861557,
+            "left_knee_height_mm": 512.3750567436218,
+            "brush_tip_mm": 252.08985805511475,
+            "brush_root_mm": 927.7928471565247,
+            "brush_to_shingle_vertex_gap_mm": 64.55165892839432,
+            "shingle_to_tunic_vertex_gap_mm": 16.897402703762054,
+            "head_forward_mm": -316.14699959754944,
+            "head_height_mm": 1369.0322637557983
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.0421603508584667,
+            "left_boot_lift_mm": 115.43966829776764,
+            "left_knee_height_mm": 513.6932730674744,
+            "brush_tip_mm": 245.1070249080658,
+            "brush_root_mm": 930.7960867881775,
+            "brush_to_shingle_vertex_gap_mm": 64.81324136257172,
+            "shingle_to_tunic_vertex_gap_mm": 16.898229718208313,
+            "head_forward_mm": -306.4955472946167,
+            "head_height_mm": 1381.0932636260986
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.042118088458664715,
+            "left_boot_lift_mm": 115.43966829776764,
+            "left_knee_height_mm": 515.1492357254028,
+            "brush_tip_mm": 237.84759640693665,
+            "brush_root_mm": 934.1095089912415,
+            "brush_to_shingle_vertex_gap_mm": 65.07551670074463,
+            "shingle_to_tunic_vertex_gap_mm": 16.89915545284748,
+            "head_forward_mm": -295.61442136764526,
+            "head_height_mm": 1394.0061330795288
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.042276526073692366,
+            "left_boot_lift_mm": 115.43978750705719,
+            "left_knee_height_mm": 516.7298316955566,
+            "brush_tip_mm": 230.5971086025238,
+            "brush_root_mm": 937.701404094696,
+            "brush_to_shingle_vertex_gap_mm": 65.33414870500565,
+            "shingle_to_tunic_vertex_gap_mm": 16.900112852454185,
+            "head_forward_mm": -283.541202545166,
+            "head_height_mm": 1407.5499773025513
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.042180083255516365,
+            "left_boot_lift_mm": 115.43972790241241,
+            "left_knee_height_mm": 518.4199213981628,
+            "brush_tip_mm": 223.63486886024475,
+            "brush_root_mm": 941.5370225906372,
+            "brush_to_shingle_vertex_gap_mm": 65.58486074209213,
+            "shingle_to_tunic_vertex_gap_mm": 16.90106838941574,
+            "head_forward_mm": -270.33498883247375,
+            "head_height_mm": 1421.4980602264404
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.04234243533574045,
+            "left_boot_lift_mm": 115.43987691402435,
+            "left_knee_height_mm": 520.2040076255798,
+            "brush_tip_mm": 217.220276594162,
+            "brush_root_mm": 945.5795884132385,
+            "brush_to_shingle_vertex_gap_mm": 65.82305580377579,
+            "shingle_to_tunic_vertex_gap_mm": 16.902020201086998,
+            "head_forward_mm": -256.07872009277344,
+            "head_height_mm": 1435.6223344802856
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.04232210267218761,
+            "left_boot_lift_mm": 115.43996632099152,
+            "left_knee_height_mm": 522.0649838447571,
+            "brush_tip_mm": 211.57386898994446,
+            "brush_root_mm": 949.7900605201721,
+            "brush_to_shingle_vertex_gap_mm": 66.04483723640442,
+            "shingle_to_tunic_vertex_gap_mm": 16.902944073081017,
+            "head_forward_mm": -240.8810704946518,
+            "head_height_mm": 1449.6997594833374
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.04223627911414951,
+            "left_boot_lift_mm": 115.43987691402435,
+            "left_knee_height_mm": 523.9852070808411,
+            "brush_tip_mm": 206.86811208724976,
+            "brush_root_mm": 954.1279077529907,
+            "brush_to_shingle_vertex_gap_mm": 66.24636799097061,
+            "shingle_to_tunic_vertex_gap_mm": 16.903841868042946,
+            "head_forward_mm": -224.87521171569824,
+            "head_height_mm": 1463.5194540023804
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.042457424569875,
+            "left_boot_lift_mm": 115.44008553028107,
+            "left_knee_height_mm": 525.9465575218201,
+            "brush_tip_mm": 203.21720838546753,
+            "brush_root_mm": 958.5514664649963,
+            "brush_to_shingle_vertex_gap_mm": 66.4244070649147,
+            "shingle_to_tunic_vertex_gap_mm": 16.90462976694107,
+            "head_forward_mm": -208.21848511695862,
+            "head_height_mm": 1476.888656616211
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.042703672079369426,
+            "left_boot_lift_mm": 115.44017493724823,
+            "left_knee_height_mm": 527.9300808906555,
+            "brush_tip_mm": 200.6721794605255,
+            "brush_root_mm": 963.018000125885,
+            "brush_to_shingle_vertex_gap_mm": 66.57633185386658,
+            "shingle_to_tunic_vertex_gap_mm": 16.905346885323524,
+            "head_forward_mm": -191.08861684799194,
+            "head_height_mm": 1489.6373748779297
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.04282645750208758,
+            "left_boot_lift_mm": 115.44037610292435,
+            "left_knee_height_mm": 529.9167037010193,
+            "brush_tip_mm": 199.2221176624298,
+            "brush_root_mm": 967.4845933914185,
+            "brush_to_shingle_vertex_gap_mm": 66.7000487446785,
+            "shingle_to_tunic_vertex_gap_mm": 16.905957832932472,
+            "head_forward_mm": -173.68139326572418,
+            "head_height_mm": 1501.6226768493652
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.04268762859283015,
+            "left_boot_lift_mm": 115.4402568936348,
+            "left_knee_height_mm": 531.8867564201355,
+            "brush_tip_mm": 198.797345161438,
+            "brush_root_mm": 971.9079732894897,
+            "brush_to_shingle_vertex_gap_mm": 66.79417192935944,
+            "shingle_to_tunic_vertex_gap_mm": 16.906438395380974,
+            "head_forward_mm": -156.20478987693787,
+            "head_height_mm": 1512.7323865890503
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.042722225771285594,
+            "left_boot_lift_mm": 115.44040590524673,
+            "left_knee_height_mm": 533.8214635848999,
+            "brush_tip_mm": 199.28023219108582,
+            "brush_root_mm": 976.2458801269531,
+            "brush_to_shingle_vertex_gap_mm": 66.85808300971985,
+            "shingle_to_tunic_vertex_gap_mm": 16.906732693314552,
+            "head_forward_mm": -138.8740986585617,
+            "head_height_mm": 1522.8867530822754
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.04275396349839866,
+            "left_boot_lift_mm": 115.44037610292435,
+            "left_knee_height_mm": 535.7016921043396,
+            "brush_tip_mm": 200.51342248916626,
+            "brush_root_mm": 980.456292629242,
+            "brush_to_shingle_vertex_gap_mm": 66.89172238111496,
+            "shingle_to_tunic_vertex_gap_mm": 16.906937584280968,
+            "head_forward_mm": -121.90690636634827,
+            "head_height_mm": 1532.0371389389038
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.042872830817941576,
+            "left_boot_lift_mm": 115.44052511453629,
+            "left_knee_height_mm": 537.509024143219,
+            "brush_tip_mm": 202.31521129608154,
+            "brush_root_mm": 984.498918056488,
+            "brush_to_shingle_vertex_gap_mm": 66.8957382440567,
+            "shingle_to_tunic_vertex_gap_mm": 16.906969249248505,
+            "head_forward_mm": -105.5176705121994,
+            "head_height_mm": 1540.1662588119507
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.04301005901652388,
+            "left_boot_lift_mm": 115.44055491685867,
+            "left_knee_height_mm": 539.2253398895264,
+            "brush_tip_mm": 204.49218153953552,
+            "brush_root_mm": 988.334596157074,
+            "brush_to_shingle_vertex_gap_mm": 66.87144190073013,
+            "shingle_to_tunic_vertex_gap_mm": 16.906823962926865,
+            "head_forward_mm": -89.91237729787827,
+            "head_height_mm": 1547.284483909607
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.04293563688406721,
+            "left_boot_lift_mm": 115.44064432382584,
+            "left_knee_height_mm": 540.8337712287903,
+            "brush_tip_mm": 206.8515121936798,
+            "brush_root_mm": 991.9265508651733,
+            "brush_to_shingle_vertex_gap_mm": 66.82073324918747,
+            "shingle_to_tunic_vertex_gap_mm": 16.906555742025375,
+            "head_forward_mm": -75.2846971154213,
+            "head_height_mm": 1553.4261465072632
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.042952888179570436,
+            "left_boot_lift_mm": 115.44067412614822,
+            "left_knee_height_mm": 542.3181653022766,
+            "brush_tip_mm": 209.21272039413452,
+            "brush_root_mm": 995.2399134635925,
+            "brush_to_shingle_vertex_gap_mm": 66.74579530954361,
+            "shingle_to_tunic_vertex_gap_mm": 16.906114295125008,
+            "head_forward_mm": -61.81253492832184,
+            "head_height_mm": 1558.64417552948
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.043061118049081415,
+            "left_boot_lift_mm": 115.44070392847061,
+            "left_knee_height_mm": 543.6639189720154,
+            "brush_tip_mm": 211.41640841960907,
+            "brush_root_mm": 998.2430934906006,
+            "brush_to_shingle_vertex_gap_mm": 66.64924323558807,
+            "shingle_to_tunic_vertex_gap_mm": 16.905536875128746,
+            "head_forward_mm": -49.65578392148018,
+            "head_height_mm": 1563.0052089691162
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.04298899875720963,
+            "left_boot_lift_mm": 115.440733730793,
+            "left_knee_height_mm": 544.8574423789978,
+            "brush_tip_mm": 213.32885324954987,
+            "brush_root_mm": 1000.9069442749023,
+            "brush_to_shingle_vertex_gap_mm": 66.53401255607605,
+            "shingle_to_tunic_vertex_gap_mm": 16.90487004816532,
+            "head_forward_mm": -38.953639566898346,
+            "head_height_mm": 1566.583514213562
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.04315252954256721,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 545.8872318267822,
+            "brush_tip_mm": 214.84889090061188,
+            "brush_root_mm": 1003.2060146331787,
+            "brush_to_shingle_vertex_gap_mm": 66.40278548002243,
+            "shingle_to_tunic_vertex_gap_mm": 16.904177144169807,
+            "head_forward_mm": -29.825348407030106,
+            "head_height_mm": 1569.4553852081299
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.04327801434556022,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 546.7432141304016,
+            "brush_tip_mm": 215.90536832809448,
+            "brush_root_mm": 1005.1180124282837,
+            "brush_to_shingle_vertex_gap_mm": 66.25881046056747,
+            "shingle_to_tunic_vertex_gap_mm": 16.903454437851906,
+            "head_forward_mm": -22.36870490014553,
+            "head_height_mm": 1571.6936588287354
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.043183517846046016,
+            "left_boot_lift_mm": 115.44084548950195,
+            "left_knee_height_mm": 547.4170446395874,
+            "brush_tip_mm": 216.459721326828,
+            "brush_root_mm": 1006.6245794296265,
+            "brush_to_shingle_vertex_gap_mm": 66.10490381717682,
+            "shingle_to_tunic_vertex_gap_mm": 16.90279319882393,
+            "head_forward_mm": -16.6612658649683,
+            "head_height_mm": 1573.3633041381836
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.043198455387027934,
+            "left_boot_lift_mm": 115.44093489646912,
+            "left_knee_height_mm": 547.9027032852173,
+            "brush_tip_mm": 216.5021449327469,
+            "brush_root_mm": 1007.7110528945923,
+            "brush_to_shingle_vertex_gap_mm": 65.94375520944595,
+            "shingle_to_tunic_vertex_gap_mm": 16.90228097140789,
+            "head_forward_mm": -12.761314399540424,
+            "head_height_mm": 1574.5165348052979
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.04306042683310807,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 548.1957197189331,
+            "brush_tip_mm": 216.04812145233154,
+            "brush_root_mm": 1008.3671808242798,
+            "brush_to_shingle_vertex_gap_mm": 65.77793508768082,
+            "shingle_to_tunic_vertex_gap_mm": 16.901973634958267,
+            "head_forward_mm": -10.706953704357147,
+            "head_height_mm": 1575.190544128418
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.043132957216585055,
+            "left_boot_lift_mm": 115.44087529182434,
+            "left_knee_height_mm": 548.2937693595886,
+            "brush_tip_mm": 215.13541042804718,
+            "brush_root_mm": 1008.5867643356323,
+            "brush_to_shingle_vertex_gap_mm": 65.60955941677094,
+            "shingle_to_tunic_vertex_gap_mm": 16.901779919862747,
+            "head_forward_mm": -10.51807589828968,
+            "head_height_mm": 1575.4051208496094
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.043,
+            0.04337
+          ],
+          "left_boot_lift_mm": [
+            115.44073,
+            115.44108
+          ],
+          "left_knee_height_mm": [
+            546.00757,
+            550.55821
+          ],
+          "brush_tip_mm": [
+            193.63075,
+            217.47687
+          ],
+          "brush_root_mm": [
+            1003.52347,
+            1013.64994
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            64.4477,
+            67.51055
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            16.89517,
+            16.90689
+          ],
+          "head_forward_mm": [
+            -15.96353,
+            -0.0728
+          ],
+          "head_height_mm": [
+            1570.63186,
+            1580.57165
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.04167,
+            12.58626
+          ],
+          "left_boot_lift_mm": [
+            115.43944,
+            307.99654
+          ],
+          "left_knee_height_mm": [
+            490.5718,
+            670.96746
+          ],
+          "brush_tip_mm": [
+            180.33418,
+            200.44219
+          ],
+          "brush_root_mm": [
+            951.87896,
+            988.33394
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            63.82833,
+            67.15509
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            4.75164,
+            17.01858
+          ],
+          "head_forward_mm": [
+            -113.16904,
+            -56.28462
+          ],
+          "head_height_mm": [
+            1511.70909,
+            1552.05595
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.04282,
+            1.10923
+          ],
+          "left_boot_lift_mm": [
+            115.44056,
+            194.42558
+          ],
+          "left_knee_height_mm": [
+            520.12306,
+            570.05781
+          ],
+          "brush_tip_mm": [
+            173.50194,
+            216.45877
+          ],
+          "brush_root_mm": [
+            976.18228,
+            1008.58676
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            64.4477,
+            67.51054
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            16.88504,
+            16.97462
+          ],
+          "head_forward_mm": [
+            -15.48544,
+            4.05061
+          ],
+          "head_height_mm": [
+            1543.43975,
+            1575.40512
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.04234,
+            1.10895
+          ],
+          "left_boot_lift_mm": [
+            115.44001,
+            220.69879
+          ],
+          "left_knee_height_mm": [
+            508.97872,
+            609.50089
+          ],
+          "brush_tip_mm": [
+            176.69082,
+            194.41637
+          ],
+          "brush_root_mm": [
+            974.15704,
+            998.19463
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            64.45105,
+            67.51054
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            16.40965,
+            16.99802
+          ],
+          "head_forward_mm": [
+            -69.31403,
+            -10.88696
+          ],
+          "head_height_mm": [
+            1539.6893,
+            1565.29593
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, spine lean, tail lift and overlapping shingle clearance; not a live solver"
+  },
+  "120m": {
+    "sha256": "06daa0bec30f774a9cbd4731b4d27c425f36df84bde9aaf7961441b46e6020e9",
+    "triangles_by_section": {
+      "Shoulders and continuous sleeves": 100,
+      "Knotted silk ends": 24,
+      "lower tunic": 72,
+      "rain shingle": 72,
+      "White tipped brush": 96,
+      "heeled boot": 112,
+      "working paw": 72,
+      "Right shoulder mantle": 58
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_742_reap": {
+        "frames": 65,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00228,
+            -0.00031
+          ],
+          "left_boot_lift_mm": [
+            115.43935,
+            115.44093
+          ],
+          "left_knee_height_mm": [
+            507.84725,
+            548.29377
+          ],
+          "brush_tip_mm": [
+            195.25465,
+            273.20465
+          ],
+          "brush_root_mm": [
+            917.4493,
+            1008.58676
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            75.59077,
+            80.69978
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            28.1577,
+            31.65533
+          ],
+          "head_forward_mm": [
+            -349.07007,
+            -10.51808
+          ],
+          "head_height_mm": [
+            1323.29834,
+            1575.40512
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00033789336839618045,
+            "left_boot_lift_mm": 115.44087529182434,
+            "left_knee_height_mm": 548.2937693595886,
+            "brush_tip_mm": 214.81336653232574,
+            "brush_root_mm": 1008.5867643356323,
+            "brush_to_shingle_vertex_gap_mm": 79.19878512620926,
+            "shingle_to_tunic_vertex_gap_mm": 31.655333936214447,
+            "head_forward_mm": -10.51807589828968,
+            "head_height_mm": 1575.4051208496094
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0003818203708760848,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 548.1957197189331,
+            "brush_tip_mm": 213.53301405906677,
+            "brush_root_mm": 1008.3671808242798,
+            "brush_to_shingle_vertex_gap_mm": 78.95559072494507,
+            "shingle_to_tunic_vertex_gap_mm": 31.638137996196747,
+            "head_forward_mm": -12.196588329970837,
+            "head_height_mm": 1575.1599073410034
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0003067670775180886,
+            "left_boot_lift_mm": 115.44093489646912,
+            "left_knee_height_mm": 547.9027032852173,
+            "brush_tip_mm": 211.9242548942566,
+            "brush_root_mm": 1007.7110528945923,
+            "brush_to_shingle_vertex_gap_mm": 78.71243357658386,
+            "shingle_to_tunic_vertex_gap_mm": 31.587768346071243,
+            "head_forward_mm": -15.725968405604362,
+            "head_height_mm": 1574.4373798370361
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00038945597680140054,
+            "left_boot_lift_mm": 115.44084548950195,
+            "left_knee_height_mm": 547.4170446395874,
+            "brush_tip_mm": 210.06502211093903,
+            "brush_root_mm": 1006.6245794296265,
+            "brush_to_shingle_vertex_gap_mm": 78.47093045711517,
+            "shingle_to_tunic_vertex_gap_mm": 31.507279723882675,
+            "head_forward_mm": -21.071018651127815,
+            "head_height_mm": 1573.2009410858154
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0003976769562541449,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 546.7432141304016,
+            "brush_tip_mm": 208.03949236869812,
+            "brush_root_mm": 1005.1180124282837,
+            "brush_to_shingle_vertex_gap_mm": 78.23270559310913,
+            "shingle_to_tunic_vertex_gap_mm": 31.400982290506363,
+            "head_forward_mm": -28.1781405210495,
+            "head_height_mm": 1571.3982582092285
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0004956067414241261,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 545.8872318267822,
+            "brush_tip_mm": 205.9352695941925,
+            "brush_root_mm": 1003.2060146331787,
+            "brush_to_shingle_vertex_gap_mm": 77.99920439720154,
+            "shingle_to_tunic_vertex_gap_mm": 31.273677945137024,
+            "head_forward_mm": -36.97393089532852,
+            "head_height_mm": 1568.9640045166016
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0005160203500054195,
+            "left_boot_lift_mm": 115.440733730793,
+            "left_knee_height_mm": 544.8574423789978,
+            "brush_tip_mm": 203.84114980697632,
+            "brush_root_mm": 1000.9069442749023,
+            "brush_to_shingle_vertex_gap_mm": 77.7716264128685,
+            "shingle_to_tunic_vertex_gap_mm": 31.130123883485794,
+            "head_forward_mm": -47.36407473683357,
+            "head_height_mm": 1565.8243894577026
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.000567337337997742,
+            "left_boot_lift_mm": 115.44070392847061,
+            "left_knee_height_mm": 543.6639189720154,
+            "brush_tip_mm": 201.71323418617249,
+            "brush_root_mm": 998.2430934906006,
+            "brush_to_shingle_vertex_gap_mm": 77.55085080862045,
+            "shingle_to_tunic_vertex_gap_mm": 30.9743732213974,
+            "head_forward_mm": -59.23429876565933,
+            "head_height_mm": 1561.9004964828491
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.000617095338384388,
+            "left_boot_lift_mm": 115.44067412614822,
+            "left_knee_height_mm": 542.3181653022766,
+            "brush_tip_mm": 199.75349307060242,
+            "brush_root_mm": 995.2399134635925,
+            "brush_to_shingle_vertex_gap_mm": 77.33777165412903,
+            "shingle_to_tunic_vertex_gap_mm": 30.810128897428513,
+            "head_forward_mm": -72.44932651519775,
+            "head_height_mm": 1557.1147203445435
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0006260199825192103,
+            "left_boot_lift_mm": 115.44064432382584,
+            "left_knee_height_mm": 540.8337712287903,
+            "brush_tip_mm": 198.05318117141724,
+            "brush_root_mm": 991.9265508651733,
+            "brush_to_shingle_vertex_gap_mm": 77.13314145803452,
+            "shingle_to_tunic_vertex_gap_mm": 30.6403711438179,
+            "head_forward_mm": -86.85412257909775,
+            "head_height_mm": 1551.3960123062134
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0007447318921549595,
+            "left_boot_lift_mm": 115.44055491685867,
+            "left_knee_height_mm": 539.2253398895264,
+            "brush_tip_mm": 196.6901421546936,
+            "brush_root_mm": 988.334596157074,
+            "brush_to_shingle_vertex_gap_mm": 76.93760097026825,
+            "shingle_to_tunic_vertex_gap_mm": 30.46765923500061,
+            "head_forward_mm": -102.27420181035995,
+            "head_height_mm": 1544.6858406066895
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0008156799822245375,
+            "left_boot_lift_mm": 115.44052511453629,
+            "left_knee_height_mm": 537.509024143219,
+            "brush_tip_mm": 195.73554396629333,
+            "brush_root_mm": 984.498918056488,
+            "brush_to_shingle_vertex_gap_mm": 76.75191760063171,
+            "shingle_to_tunic_vertex_gap_mm": 30.294060707092285,
+            "head_forward_mm": -118.51931363344193,
+            "head_height_mm": 1536.9434356689453
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0010939160119960434,
+            "left_boot_lift_mm": 115.44037610292435,
+            "left_knee_height_mm": 535.7016921043396,
+            "brush_tip_mm": 195.25465369224548,
+            "brush_root_mm": 980.456292629242,
+            "brush_to_shingle_vertex_gap_mm": 76.5766128897667,
+            "shingle_to_tunic_vertex_gap_mm": 30.121367424726486,
+            "head_forward_mm": -135.3859156370163,
+            "head_height_mm": 1528.1507968902588
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0010627563824527897,
+            "left_boot_lift_mm": 115.44040590524673,
+            "left_knee_height_mm": 533.8214635848999,
+            "brush_tip_mm": 195.30463218688965,
+            "brush_root_mm": 976.2458801269531,
+            "brush_to_shingle_vertex_gap_mm": 76.41243934631348,
+            "shingle_to_tunic_vertex_gap_mm": 29.951078817248344,
+            "head_forward_mm": -152.6612490415573,
+            "head_height_mm": 1518.3178186416626
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0010999592632288113,
+            "left_boot_lift_mm": 115.4402568936348,
+            "left_knee_height_mm": 531.8867564201355,
+            "brush_tip_mm": 195.93340158462524,
+            "brush_root_mm": 971.9079732894897,
+            "brush_to_shingle_vertex_gap_mm": 76.26016438007355,
+            "shingle_to_tunic_vertex_gap_mm": 29.784411191940308,
+            "head_forward_mm": -170.1280176639557,
+            "head_height_mm": 1507.4843168258667
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0010656165159161901,
+            "left_boot_lift_mm": 115.44037610292435,
+            "left_knee_height_mm": 529.9167037010193,
+            "brush_tip_mm": 197.1810758113861,
+            "brush_root_mm": 967.4845933914185,
+            "brush_to_shingle_vertex_gap_mm": 76.12060010433197,
+            "shingle_to_tunic_vertex_gap_mm": 29.622497037053108,
+            "head_forward_mm": -187.57036328315735,
+            "head_height_mm": 1495.7221746444702
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.001218956413140404,
+            "left_boot_lift_mm": 115.44017493724823,
+            "left_knee_height_mm": 527.9300808906555,
+            "brush_tip_mm": 199.07402992248535,
+            "brush_root_mm": 963.018000125885,
+            "brush_to_shingle_vertex_gap_mm": 75.99468529224396,
+            "shingle_to_tunic_vertex_gap_mm": 29.46626767516136,
+            "head_forward_mm": -204.77737486362457,
+            "head_height_mm": 1483.1364154815674
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0012986894262212445,
+            "left_boot_lift_mm": 115.44008553028107,
+            "left_knee_height_mm": 525.9465575218201,
+            "brush_tip_mm": 201.6284465789795,
+            "brush_root_mm": 958.5514664649963,
+            "brush_to_shingle_vertex_gap_mm": 75.8834257721901,
+            "shingle_to_tunic_vertex_gap_mm": 29.31652031838894,
+            "head_forward_mm": -221.55128419399261,
+            "head_height_mm": 1469.862699508667
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0016100943867058959,
+            "left_boot_lift_mm": 115.43987691402435,
+            "left_knee_height_mm": 523.9852070808411,
+            "brush_tip_mm": 204.84495162963867,
+            "brush_root_mm": 954.1279077529907,
+            "brush_to_shingle_vertex_gap_mm": 75.78805088996887,
+            "shingle_to_tunic_vertex_gap_mm": 29.173972085118294,
+            "head_forward_mm": -237.70907521247864,
+            "head_height_mm": 1456.0654163360596
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0016092072883111541,
+            "left_boot_lift_mm": 115.43996632099152,
+            "left_knee_height_mm": 522.0649838447571,
+            "brush_tip_mm": 208.70792865753174,
+            "brush_root_mm": 949.7900605201721,
+            "brush_to_shingle_vertex_gap_mm": 75.70984959602356,
+            "shingle_to_tunic_vertex_gap_mm": 29.039189219474792,
+            "head_forward_mm": -253.0895173549652,
+            "head_height_mm": 1441.9338703155518
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00169296231433691,
+            "left_boot_lift_mm": 115.43987691402435,
+            "left_knee_height_mm": 520.2040076255798,
+            "brush_tip_mm": 213.18292617797852,
+            "brush_root_mm": 945.5795884132385,
+            "brush_to_shingle_vertex_gap_mm": 75.64984261989594,
+            "shingle_to_tunic_vertex_gap_mm": 28.912751004099846,
+            "head_forward_mm": -267.55282282829285,
+            "head_height_mm": 1427.6762008666992
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0017668767213763203,
+            "left_boot_lift_mm": 115.43972790241241,
+            "left_knee_height_mm": 518.4199213981628,
+            "brush_tip_mm": 218.21367740631104,
+            "brush_root_mm": 941.5370225906372,
+            "brush_to_shingle_vertex_gap_mm": 75.60974359512329,
+            "shingle_to_tunic_vertex_gap_mm": 28.795059770345688,
+            "head_forward_mm": -280.9857130050659,
+            "head_height_mm": 1413.5146141052246
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.001789032808119373,
+            "left_boot_lift_mm": 115.43978750705719,
+            "left_knee_height_mm": 516.7298316955566,
+            "brush_tip_mm": 223.72153401374817,
+            "brush_root_mm": 937.701404094696,
+            "brush_to_shingle_vertex_gap_mm": 75.59076696634293,
+            "shingle_to_tunic_vertex_gap_mm": 28.68662029504776,
+            "head_forward_mm": -293.29919815063477,
+            "head_height_mm": 1399.6779918670654
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0018134894617105601,
+            "left_boot_lift_mm": 115.43966829776764,
+            "left_knee_height_mm": 515.1492357254028,
+            "brush_tip_mm": 229.60257530212402,
+            "brush_root_mm": 934.1095089912415,
+            "brush_to_shingle_vertex_gap_mm": 75.59435814619064,
+            "shingle_to_tunic_vertex_gap_mm": 28.587620705366135,
+            "head_forward_mm": -304.42917346954346,
+            "head_height_mm": 1386.3967657089233
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0019150056687067263,
+            "left_boot_lift_mm": 115.43966829776764,
+            "left_knee_height_mm": 513.6932730674744,
+            "brush_tip_mm": 235.72957515716553,
+            "brush_root_mm": 930.7960867881775,
+            "brush_to_shingle_vertex_gap_mm": 75.62167197465897,
+            "shingle_to_tunic_vertex_gap_mm": 28.49840745329857,
+            "head_forward_mm": -314.33388590812683,
+            "head_height_mm": 1373.895287513733
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0020249658518878277,
+            "left_boot_lift_mm": 115.4395192861557,
+            "left_knee_height_mm": 512.3750567436218,
+            "brush_tip_mm": 241.95101857185364,
+            "brush_root_mm": 927.7928471565247,
+            "brush_to_shingle_vertex_gap_mm": 75.673907995224,
+            "shingle_to_tunic_vertex_gap_mm": 28.419215232133865,
+            "head_forward_mm": -322.9910135269165,
+            "head_height_mm": 1362.3875379562378
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0021365790416894015,
+            "left_boot_lift_mm": 115.43946713209152,
+            "left_knee_height_mm": 511.2071633338928,
+            "brush_tip_mm": 248.09527397155762,
+            "brush_root_mm": 925.1289367675781,
+            "brush_to_shingle_vertex_gap_mm": 75.75207203626633,
+            "shingle_to_tunic_vertex_gap_mm": 28.350235894322395,
+            "head_forward_mm": -330.39402961730957,
+            "head_height_mm": 1352.070927619934
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0020329077869973844,
+            "left_boot_lift_mm": 115.43949693441391,
+            "left_knee_height_mm": 510.2003216743469,
+            "brush_tip_mm": 253.97592782974243,
+            "brush_root_mm": 922.8299856185913,
+            "brush_to_shingle_vertex_gap_mm": 75.8567750453949,
+            "shingle_to_tunic_vertex_gap_mm": 28.291651979088783,
+            "head_forward_mm": -336.5478813648224,
+            "head_height_mm": 1343.122959136963
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.002214396772615146,
+            "left_boot_lift_mm": 115.43934792280197,
+            "left_knee_height_mm": 509.3635320663452,
+            "brush_tip_mm": 259.39637422561646,
+            "brush_root_mm": 920.9179282188416,
+            "brush_to_shingle_vertex_gap_mm": 75.98836719989777,
+            "shingle_to_tunic_vertex_gap_mm": 28.24353240430355,
+            "head_forward_mm": -341.46541357040405,
+            "head_height_mm": 1335.6965780258179
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0020327063339209417,
+            "left_boot_lift_mm": 115.4395267367363,
+            "left_knee_height_mm": 508.7048411369324,
+            "brush_tip_mm": 264.159619808197,
+            "brush_root_mm": 919.4115400314331,
+            "brush_to_shingle_vertex_gap_mm": 76.14681869745255,
+            "shingle_to_tunic_vertex_gap_mm": 28.206054121255875,
+            "head_forward_mm": -345.16245126724243,
+            "head_height_mm": 1329.918384552002
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0022754588826501276,
+            "left_boot_lift_mm": 115.43934792280197,
+            "left_knee_height_mm": 508.22967290878296,
+            "brush_tip_mm": 268.07689666748047,
+            "brush_root_mm": 918.3248281478882,
+            "brush_to_shingle_vertex_gap_mm": 76.33168250322342,
+            "shingle_to_tunic_vertex_gap_mm": 28.17920781672001,
+            "head_forward_mm": -347.6547300815582,
+            "head_height_mm": 1325.8857727050781
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0020654247236961965,
+            "left_boot_lift_mm": 115.43958634138107,
+            "left_knee_height_mm": 507.94321298599243,
+            "brush_tip_mm": 270.9779441356659,
+            "brush_root_mm": 917.6687598228455,
+            "brush_to_shingle_vertex_gap_mm": 76.54187083244324,
+            "shingle_to_tunic_vertex_gap_mm": 28.16307172179222,
+            "head_forward_mm": -348.95485639572144,
+            "head_height_mm": 1323.667049407959
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0021693977032555267,
+            "left_boot_lift_mm": 115.43937772512436,
+            "left_knee_height_mm": 507.84724950790405,
+            "brush_tip_mm": 272.72167801856995,
+            "brush_root_mm": 917.4492955207825,
+            "brush_to_shingle_vertex_gap_mm": 76.77605748176575,
+            "shingle_to_tunic_vertex_gap_mm": 28.15769985318184,
+            "head_forward_mm": -349.07007217407227,
+            "head_height_mm": 1323.2983350753784
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0020654247236961965,
+            "left_boot_lift_mm": 115.43958634138107,
+            "left_knee_height_mm": 507.94321298599243,
+            "brush_tip_mm": 273.20465445518494,
+            "brush_root_mm": 917.6687598228455,
+            "brush_to_shingle_vertex_gap_mm": 77.03208178281784,
+            "shingle_to_tunic_vertex_gap_mm": 28.16307172179222,
+            "head_forward_mm": -348.00124168395996,
+            "head_height_mm": 1324.784278869629
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0022754588826501276,
+            "left_boot_lift_mm": 115.43934792280197,
+            "left_knee_height_mm": 508.22967290878296,
+            "brush_tip_mm": 272.37042784690857,
+            "brush_root_mm": 918.3248281478882,
+            "brush_to_shingle_vertex_gap_mm": 77.30747014284134,
+            "shingle_to_tunic_vertex_gap_mm": 28.17920781672001,
+            "head_forward_mm": -345.7430899143219,
+            "head_height_mm": 1328.098177909851
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0020327063339209417,
+            "left_boot_lift_mm": 115.4395267367363,
+            "left_knee_height_mm": 508.7048411369324,
+            "brush_tip_mm": 270.2142000198364,
+            "brush_root_mm": 919.4115400314331,
+            "brush_to_shingle_vertex_gap_mm": 77.59913057088852,
+            "shingle_to_tunic_vertex_gap_mm": 28.206054121255875,
+            "head_forward_mm": -342.2836661338806,
+            "head_height_mm": 1333.1830501556396
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.002214396772615146,
+            "left_boot_lift_mm": 115.43934792280197,
+            "left_knee_height_mm": 509.3635320663452,
+            "brush_tip_mm": 266.789048910141,
+            "brush_root_mm": 920.9179282188416,
+            "brush_to_shingle_vertex_gap_mm": 77.90344208478928,
+            "shingle_to_tunic_vertex_gap_mm": 28.24353240430355,
+            "head_forward_mm": -337.60878443717957,
+            "head_height_mm": 1339.949131011963
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0020329077869973844,
+            "left_boot_lift_mm": 115.43949693441391,
+            "left_knee_height_mm": 510.2003216743469,
+            "brush_tip_mm": 262.20381259918213,
+            "brush_root_mm": 922.8299856185913,
+            "brush_to_shingle_vertex_gap_mm": 78.21671664714813,
+            "shingle_to_tunic_vertex_gap_mm": 28.291651979088783,
+            "head_forward_mm": -331.7021429538727,
+            "head_height_mm": 1348.2803106307983
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0021365790416894015,
+            "left_boot_lift_mm": 115.43946713209152,
+            "left_knee_height_mm": 511.2071633338928,
+            "brush_tip_mm": 256.6218078136444,
+            "brush_root_mm": 925.1289367675781,
+            "brush_to_shingle_vertex_gap_mm": 78.53452861309052,
+            "shingle_to_tunic_vertex_gap_mm": 28.350235894322395,
+            "head_forward_mm": -324.550598859787,
+            "head_height_mm": 1358.031153678894
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0020249658518878277,
+            "left_boot_lift_mm": 115.4395192861557,
+            "left_knee_height_mm": 512.3750567436218,
+            "brush_tip_mm": 250.25391578674316,
+            "brush_root_mm": 927.7928471565247,
+            "brush_to_shingle_vertex_gap_mm": 78.85235548019409,
+            "shingle_to_tunic_vertex_gap_mm": 28.419215232133865,
+            "head_forward_mm": -316.14699959754944,
+            "head_height_mm": 1369.0322637557983
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0019150056687067263,
+            "left_boot_lift_mm": 115.43966829776764,
+            "left_knee_height_mm": 513.6932730674744,
+            "brush_tip_mm": 243.3490753173828,
+            "brush_root_mm": 930.7960867881775,
+            "brush_to_shingle_vertex_gap_mm": 79.16579395532608,
+            "shingle_to_tunic_vertex_gap_mm": 28.49840745329857,
+            "head_forward_mm": -306.4955472946167,
+            "head_height_mm": 1381.0932636260986
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0018134894617105601,
+            "left_boot_lift_mm": 115.43966829776764,
+            "left_knee_height_mm": 515.1492357254028,
+            "brush_tip_mm": 236.18167638778687,
+            "brush_root_mm": 934.1095089912415,
+            "brush_to_shingle_vertex_gap_mm": 79.4701874256134,
+            "shingle_to_tunic_vertex_gap_mm": 28.587620705366135,
+            "head_forward_mm": -295.61442136764526,
+            "head_height_mm": 1394.0061330795288
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.001789032808119373,
+            "left_boot_lift_mm": 115.43978750705719,
+            "left_knee_height_mm": 516.7298316955566,
+            "brush_tip_mm": 229.03642058372498,
+            "brush_root_mm": 937.701404094696,
+            "brush_to_shingle_vertex_gap_mm": 79.56650108098984,
+            "shingle_to_tunic_vertex_gap_mm": 28.68662029504776,
+            "head_forward_mm": -283.541202545166,
+            "head_height_mm": 1407.5499773025513
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0017668767213763203,
+            "left_boot_lift_mm": 115.43972790241241,
+            "left_knee_height_mm": 518.4199213981628,
+            "brush_tip_mm": 222.19142317771912,
+            "brush_root_mm": 941.5370225906372,
+            "brush_to_shingle_vertex_gap_mm": 79.53843474388123,
+            "shingle_to_tunic_vertex_gap_mm": 28.795059770345688,
+            "head_forward_mm": -270.33498883247375,
+            "head_height_mm": 1421.4980602264404
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00169296231433691,
+            "left_boot_lift_mm": 115.43987691402435,
+            "left_knee_height_mm": 520.2040076255798,
+            "brush_tip_mm": 215.90447425842285,
+            "brush_root_mm": 945.5795884132385,
+            "brush_to_shingle_vertex_gap_mm": 79.52755689620972,
+            "shingle_to_tunic_vertex_gap_mm": 28.912751004099846,
+            "head_forward_mm": -256.07872009277344,
+            "head_height_mm": 1435.6223344802856
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0016092072883111541,
+            "left_boot_lift_mm": 115.43996632099152,
+            "left_knee_height_mm": 522.0649838447571,
+            "brush_tip_mm": 210.39417386054993,
+            "brush_root_mm": 949.7900605201721,
+            "brush_to_shingle_vertex_gap_mm": 79.53300327062607,
+            "shingle_to_tunic_vertex_gap_mm": 29.039189219474792,
+            "head_forward_mm": -240.8810704946518,
+            "head_height_mm": 1449.6997594833374
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0016100943867058959,
+            "left_boot_lift_mm": 115.43987691402435,
+            "left_knee_height_mm": 523.9852070808411,
+            "brush_tip_mm": 205.83075284957886,
+            "brush_root_mm": 954.1279077529907,
+            "brush_to_shingle_vertex_gap_mm": 79.55409586429596,
+            "shingle_to_tunic_vertex_gap_mm": 29.173972085118294,
+            "head_forward_mm": -224.87521171569824,
+            "head_height_mm": 1463.5194540023804
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0012986894262212445,
+            "left_boot_lift_mm": 115.44008553028107,
+            "left_knee_height_mm": 525.9465575218201,
+            "brush_tip_mm": 202.32588052749634,
+            "brush_root_mm": 958.5514664649963,
+            "brush_to_shingle_vertex_gap_mm": 79.59019392728806,
+            "shingle_to_tunic_vertex_gap_mm": 29.31652031838894,
+            "head_forward_mm": -208.21848511695862,
+            "head_height_mm": 1476.888656616211
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.001218956413140404,
+            "left_boot_lift_mm": 115.44017493724823,
+            "left_knee_height_mm": 527.9300808906555,
+            "brush_tip_mm": 199.9278962612152,
+            "brush_root_mm": 963.018000125885,
+            "brush_to_shingle_vertex_gap_mm": 79.64083552360535,
+            "shingle_to_tunic_vertex_gap_mm": 29.46626767516136,
+            "head_forward_mm": -191.08861684799194,
+            "head_height_mm": 1489.6373748779297
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0010656165159161901,
+            "left_boot_lift_mm": 115.44037610292435,
+            "left_knee_height_mm": 529.9167037010193,
+            "brush_tip_mm": 198.62326979637146,
+            "brush_root_mm": 967.4845933914185,
+            "brush_to_shingle_vertex_gap_mm": 79.70546185970306,
+            "shingle_to_tunic_vertex_gap_mm": 29.622497037053108,
+            "head_forward_mm": -173.68139326572418,
+            "head_height_mm": 1501.6226768493652
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0010999592632288113,
+            "left_boot_lift_mm": 115.4402568936348,
+            "left_knee_height_mm": 531.8867564201355,
+            "brush_tip_mm": 198.33967089653015,
+            "brush_root_mm": 971.9079732894897,
+            "brush_to_shingle_vertex_gap_mm": 79.7841027379036,
+            "shingle_to_tunic_vertex_gap_mm": 29.784411191940308,
+            "head_forward_mm": -156.20478987693787,
+            "head_height_mm": 1512.7323865890503
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0010627563824527897,
+            "left_boot_lift_mm": 115.44040590524673,
+            "left_knee_height_mm": 533.8214635848999,
+            "brush_tip_mm": 198.95711541175842,
+            "brush_root_mm": 976.2458801269531,
+            "brush_to_shingle_vertex_gap_mm": 79.87640798091888,
+            "shingle_to_tunic_vertex_gap_mm": 29.951078817248344,
+            "head_forward_mm": -138.8740986585617,
+            "head_height_mm": 1522.8867530822754
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0010939160119960434,
+            "left_boot_lift_mm": 115.44037610292435,
+            "left_knee_height_mm": 535.7016921043396,
+            "brush_tip_mm": 200.29717683792114,
+            "brush_root_mm": 980.456292629242,
+            "brush_to_shingle_vertex_gap_mm": 79.98234033584595,
+            "shingle_to_tunic_vertex_gap_mm": 30.121367424726486,
+            "head_forward_mm": -121.90690636634827,
+            "head_height_mm": 1532.0371389389038
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0008156799822245375,
+            "left_boot_lift_mm": 115.44052511453629,
+            "left_knee_height_mm": 537.509024143219,
+            "brush_tip_mm": 202.0578384399414,
+            "brush_root_mm": 984.498918056488,
+            "brush_to_shingle_vertex_gap_mm": 80.10214567184448,
+            "shingle_to_tunic_vertex_gap_mm": 30.294060707092285,
+            "head_forward_mm": -105.5176705121994,
+            "head_height_mm": 1540.1662588119507
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0007447318921549595,
+            "left_boot_lift_mm": 115.44055491685867,
+            "left_knee_height_mm": 539.2253398895264,
+            "brush_tip_mm": 204.1979730129242,
+            "brush_root_mm": 988.334596157074,
+            "brush_to_shingle_vertex_gap_mm": 80.23565262556076,
+            "shingle_to_tunic_vertex_gap_mm": 30.46765923500061,
+            "head_forward_mm": -89.91237729787827,
+            "head_height_mm": 1547.284483909607
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0006260199825192103,
+            "left_boot_lift_mm": 115.44064432382584,
+            "left_knee_height_mm": 540.8337712287903,
+            "brush_tip_mm": 206.5252959728241,
+            "brush_root_mm": 991.9265508651733,
+            "brush_to_shingle_vertex_gap_mm": 80.38301765918732,
+            "shingle_to_tunic_vertex_gap_mm": 30.6403711438179,
+            "head_forward_mm": -75.2846971154213,
+            "head_height_mm": 1553.4261465072632
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.000617095338384388,
+            "left_boot_lift_mm": 115.44067412614822,
+            "left_knee_height_mm": 542.3181653022766,
+            "brush_tip_mm": 208.85998010635376,
+            "brush_root_mm": 995.2399134635925,
+            "brush_to_shingle_vertex_gap_mm": 80.54448664188385,
+            "shingle_to_tunic_vertex_gap_mm": 30.810128897428513,
+            "head_forward_mm": -61.81253492832184,
+            "head_height_mm": 1558.64417552948
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.000567337337997742,
+            "left_boot_lift_mm": 115.44070392847061,
+            "left_knee_height_mm": 543.6639189720154,
+            "brush_tip_mm": 211.0431045293808,
+            "brush_root_mm": 998.2430934906006,
+            "brush_to_shingle_vertex_gap_mm": 80.69977909326553,
+            "shingle_to_tunic_vertex_gap_mm": 30.9743732213974,
+            "head_forward_mm": -49.65578392148018,
+            "head_height_mm": 1563.0052089691162
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0005160203500054195,
+            "left_boot_lift_mm": 115.440733730793,
+            "left_knee_height_mm": 544.8574423789978,
+            "brush_tip_mm": 212.94142305850983,
+            "brush_root_mm": 1000.9069442749023,
+            "brush_to_shingle_vertex_gap_mm": 80.526202917099,
+            "shingle_to_tunic_vertex_gap_mm": 31.130123883485794,
+            "head_forward_mm": -38.953639566898346,
+            "head_height_mm": 1566.583514213562
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0004956067414241261,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 545.8872318267822,
+            "brush_tip_mm": 214.45414423942566,
+            "brush_root_mm": 1003.2060146331787,
+            "brush_to_shingle_vertex_gap_mm": 80.33405989408493,
+            "shingle_to_tunic_vertex_gap_mm": 31.273677945137024,
+            "head_forward_mm": -29.825348407030106,
+            "head_height_mm": 1569.4553852081299
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0003976769562541449,
+            "left_boot_lift_mm": 115.44090509414673,
+            "left_knee_height_mm": 546.7432141304016,
+            "brush_tip_mm": 215.51038324832916,
+            "brush_root_mm": 1005.1180124282837,
+            "brush_to_shingle_vertex_gap_mm": 80.12650907039642,
+            "shingle_to_tunic_vertex_gap_mm": 31.400982290506363,
+            "head_forward_mm": -22.36870490014553,
+            "head_height_mm": 1571.6936588287354
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00038945597680140054,
+            "left_boot_lift_mm": 115.44084548950195,
+            "left_knee_height_mm": 547.4170446395874,
+            "brush_tip_mm": 216.07182919979095,
+            "brush_root_mm": 1006.6245794296265,
+            "brush_to_shingle_vertex_gap_mm": 79.90632951259613,
+            "shingle_to_tunic_vertex_gap_mm": 31.507279723882675,
+            "head_forward_mm": -16.6612658649683,
+            "head_height_mm": 1573.3633041381836
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0003067670775180886,
+            "left_boot_lift_mm": 115.44093489646912,
+            "left_knee_height_mm": 547.9027032852173,
+            "brush_tip_mm": 216.12876653671265,
+            "brush_root_mm": 1007.7110528945923,
+            "brush_to_shingle_vertex_gap_mm": 79.67661321163177,
+            "shingle_to_tunic_vertex_gap_mm": 31.587768346071243,
+            "head_forward_mm": -12.761314399540424,
+            "head_height_mm": 1574.5165348052979
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0003818203708760848,
+            "left_boot_lift_mm": 115.44081568717957,
+            "left_knee_height_mm": 548.1957197189331,
+            "brush_tip_mm": 215.69669246673584,
+            "brush_root_mm": 1008.3671808242798,
+            "brush_to_shingle_vertex_gap_mm": 79.43994551897049,
+            "shingle_to_tunic_vertex_gap_mm": 31.638137996196747,
+            "head_forward_mm": -10.706953704357147,
+            "head_height_mm": 1575.190544128418
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00033789336839618045,
+            "left_boot_lift_mm": 115.44087529182434,
+            "left_knee_height_mm": 548.2937693595886,
+            "brush_tip_mm": 214.81336653232574,
+            "brush_root_mm": 1008.5867643356323,
+            "brush_to_shingle_vertex_gap_mm": 79.19878512620926,
+            "shingle_to_tunic_vertex_gap_mm": 31.655333936214447,
+            "head_forward_mm": -10.51807589828968,
+            "head_height_mm": 1575.4051208496094
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00049,
+            -0.00013
+          ],
+          "left_boot_lift_mm": [
+            115.44073,
+            115.44108
+          ],
+          "left_knee_height_mm": [
+            546.00757,
+            550.55821
+          ],
+          "brush_tip_mm": [
+            193.94296,
+            217.05329
+          ],
+          "brush_root_mm": [
+            1003.52347,
+            1013.64994
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            76.85794,
+            81.10266
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            31.34964,
+            32.05932
+          ],
+          "head_forward_mm": [
+            -15.96353,
+            -0.0728
+          ],
+          "head_height_mm": [
+            1570.63186,
+            1580.57165
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00221,
+            11.47689
+          ],
+          "left_boot_lift_mm": [
+            115.43944,
+            307.99654
+          ],
+          "left_knee_height_mm": [
+            490.5718,
+            670.96746
+          ],
+          "brush_tip_mm": [
+            179.84238,
+            200.2964
+          ],
+          "brush_root_mm": [
+            951.87896,
+            988.33394
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            76.37634,
+            80.59249
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            28.56483,
+            33.53963
+          ],
+          "head_forward_mm": [
+            -113.16904,
+            -56.28462
+          ],
+          "head_height_mm": [
+            1511.70909,
+            1552.05595
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00072,
+            -0.00013
+          ],
+          "left_boot_lift_mm": [
+            115.44056,
+            194.42558
+          ],
+          "left_knee_height_mm": [
+            520.12306,
+            570.05781
+          ],
+          "brush_tip_mm": [
+            173.71145,
+            216.09268
+          ],
+          "brush_root_mm": [
+            976.18228,
+            1008.58676
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            76.85791,
+            81.01861
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            30.35865,
+            32.07413
+          ],
+          "head_forward_mm": [
+            -15.48544,
+            4.05061
+          ],
+          "head_height_mm": [
+            1543.43975,
+            1575.40512
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White tipped brush/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/rain shingle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/lower tunic": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rain shingle/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right shoulder mantle/Shoulders and continuous sleeves": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00151,
+            -0.00045
+          ],
+          "left_boot_lift_mm": [
+            115.44001,
+            220.69879
+          ],
+          "left_knee_height_mm": [
+            508.97872,
+            609.50089
+          ],
+          "brush_tip_mm": [
+            176.55072,
+            194.25546
+          ],
+          "brush_root_mm": [
+            974.15704,
+            998.19463
+          ],
+          "brush_to_shingle_vertex_gap_mm": [
+            76.86427,
+            80.99829
+          ],
+          "shingle_to_tunic_vertex_gap_mm": [
+            29.53701,
+            32.55567
+          ],
+          "head_forward_mm": [
+            -69.31403,
+            -10.88696
+          ],
+          "head_height_mm": [
+            1539.6893,
+            1565.29593
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, spine lean, tail lift and overlapping shingle clearance; not a live solver"
+  }
+}

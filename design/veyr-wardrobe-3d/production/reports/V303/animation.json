@@ -1,0 +1,60 @@
+{
+  "id": "V303",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "ba81f0c72d0a3700c34552587a3cb80c130dbf973ec3d5203b8ea53cf104b1c1",
+  "evidence": {
+    "clips": {
+      "action_V303_basket_turn": {
+        "seconds": 2.133,
+        "deform_m": 0.6359,
+        "shift_m": 1.2398
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1241,
+        "shift_m": 0.1173
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3701,
+        "shift_m": 0.3722
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2267,
+        "shift_m": 0.7296,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2817,
+        "shift_m": 0.2644
+      }
+    },
+    "action": "action_V303_basket_turn",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.007
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V303_basket_turn": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

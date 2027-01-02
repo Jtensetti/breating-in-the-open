@@ -1,0 +1,48 @@
+# Wardrobe production
+
+[Current register and next group](index.md) · [Elves and Knytlings](comparisons.md) · [Fox cubs](fox-cubs.md) · [Wingfolk](wingfolk.md) · [Harbour and sky](harbour-and-sky.md) · [From Hushfell to Leth](hushfell-to-leth.md) · [Forest guardians](forest-guardians.md) · [Bearfolk](bearfolk.md) · [Adult Foxfolk](foxfolk.md) · [Birdfolk](birdfolk.md) · [Hornfolk](hornfolk.md) · [Shadowfolk](shadowfolk.md) · [Verified assets](status.json) · [Illustrated sources](../../veyr-wardrobe/index.md) · [Finishing brief](HANDOFF.md)
+
+Work from the current tip of `design/veyr-kit-1.5.1` in `Jtensetti/breating-in-the-open`. Keep source plates, high-detail studies and playable project files separate. The original eight figures remain the reference cast for the linked display case. New releases go in the same model directories and the [production register](index.md).
+
+## Pass 1 · 213 individual studies
+
+The roster in [plates.json](plates.json) is a compact index of the 213 original atlas IDs. Each plate stands for one person in one outfit, across all collections. The twelve forest guardians belong to the hornfolk. Preserve their women-only lineage. All 32 children have age-appropriate proportions and clothing.
+
+Read the next plate page and inspect all four views in the corresponding PNG. Follow its habitat, anatomy, cut, materials and movement brief. Reuse shared anatomy where appropriate, then adapt posture, proportions, features, fit, equipment and the back silhouette. A colour swap or four flat planes cannot pass. Record material deviations. Inspect the render at full size for gaps, clipping and clearance at the soles, shoulders and tail.
+
+Run from the [3D directory](../). The example builds one figure. Use the actual pending ID or several IDs with the catalogue and verification commands.
+
+```sh
+python3 production/run.py next
+blender -b --python-exit-code 1 -P src/build.py -- 111 proof
+blender -b --python-exit-code 1 -P src/build.py -- 111 final
+python3 src/catalogue.py 111
+python3 production/run.py verify 111
+```
+
+A numeric ID uses `src/m111.py`, a lettered ID uses `src/v108.py` or `src/s101.py`. Each defines `build()`. Use [form.py](../src/form.py) and the existing figures as examples. The source axes are in metres, Z up, face towards −Y. Use a new named section for each independently editable part. Blender writes proof images and measurements to the sibling work directory. The optional [lineup script](../src/lineup.py) takes an angle in degrees followed by up to eight IDs.
+
+Check the four views visually before recording a batch. The verification command reopens every selected native file, loads the GLB with Godot and records actual checksums for mesh sources, editable files, exports and sheets. The command keeps previously verified records. `python3 production/run.py audit` rechecks every registered model against the stored digests, including earlier batches. A partial working copy may run targeted checks. A full checkout is required for a collection audit.
+
+Publish the updated sources, `blend/`, `glb/`, `renders/`, catalogue, per-plate links, English notes, status and index together. Check the latest branch tip before publishing. Reconcile concurrent additions by ID, never by replacing another batch. Verify the resulting tree and commit on GitHub. Do not treat unsent output as complete.
+
+### Fit checks in the base audit
+
+The selected checks use saved Blender meshes. Run a focused check with the same IDs passed to the relevant script, for example `blender -b --factory-startup --disable-autoexec --python-exit-code 1 -P src/check_foxfolk.py -- 721`. Both `verify` and `audit` compare the recorded measurements with the script output. Only update a measurement after inspecting the corresponding change in the model.
+
+| Plates | Coverage | Measurements |
+| --- | --- | --- |
+| 112, 122, 132, 212 | Waist ties, winter overlap, horse panels, beard, apron, braces and tail opening | [From Hushfell to Leth](travellers-checks.json) |
+| 222, 232, 242, 312 | Tail openings, closures, hood, harness and ten rigid wing orientations | [Harbour and sky](harbour-checks.json) · [Pilot membranes](pilot-checks.json) |
+| 311–341 and 312 | Godot wing transparency, alpha values and opaque surface counts | [Imported membranes](godot-membranes.json) |
+| 311–341 | Transparent membranes and exported material settings | [Wingfolk](wing-checks.json) |
+| 611–641 | Specific surfaces near the harness, tail, coat, apron and crest | [Birdfolk](birdfolk-checks.json) |
+| 711–741 | Tail openings, shoulder cloth and separate rigid ear rotations | [Foxfolk](foxfolk-checks.json) |
+| 811–841 | Harness fit, hat and kerchief openings, gussets, clasps and rigid bell orientations | [Bearfolk](bearfolk-checks.json) |
+| 911–941 | Rigid crown angles, braid and garment fit, seed pockets and hair clearance | [Forest guardians](guardian-checks.json) |
+
+The listed surface tests exclude intentional contacts at selected seams and fasteners. Samples of rigid orientations cannot establish deformation, dynamics or uninterrupted clearance between samples. Preserve the motion checks on the original plates for the finishing pass.
+
+## Pass 2 · Deformation and motion
+
+Begin changes to the figures only when all 213 high-detail studies pass the full audit. Keep the high-detail sources. Publish the optimised and animated work separately in `finished/<ID>/` within this 3D directory. [The finishing brief](HANDOFF.md) sets out checks for every figure. A finished character must pass all six stages including an actual engine motion test. Recheck the entire collection before closing production.

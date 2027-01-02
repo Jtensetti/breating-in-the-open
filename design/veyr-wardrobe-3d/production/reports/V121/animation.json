@@ -1,0 +1,103 @@
+{
+  "id": "V121",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "f9f1c9f839a1cc9fcae50c0e43916c383847135e501c69ac4e0ba272371d5d37",
+  "evidence": {
+    "clips": {
+      "action_V121_switch_lead": {
+        "seconds": 2.133,
+        "deform_m": 0.3183,
+        "shift_m": 0.3297
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0219,
+        "shift_m": 0.0348
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2822,
+        "shift_m": 0.2852
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.022,
+        "shift_m": 0.7504,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1935,
+        "shift_m": 0.1829
+      }
+    },
+    "action": "action_V121_switch_lead",
+    "work_check": {
+      "frames": 65,
+      "ranges": {
+        "gaze_azimuth_deg": [
+          -15.0,
+          15.0
+        ],
+        "gaze_elevation_deg": [
+          0.0,
+          0.0
+        ],
+        "pocket_tip_depth_mm": [
+          -24.81,
+          220.057
+        ],
+        "pocket_contained_vertices": [
+          0,
+          440
+        ],
+        "hand_mouth_distance_mm": [
+          39.766,
+          245.549
+        ],
+        "elbow_cable_nearest_surface_mm": [
+          70.768,
+          269.628
+        ]
+      },
+      "peak_frame": {
+        "gaze_azimuth_deg": -1.0096387801105398e-12,
+        "gaze_elevation_deg": 0.0,
+        "pocket_tip_depth_mm": 64.18846375891007,
+        "pocket_contained_vertices": 440,
+        "hand_mouth_distance_mm": 39.76567637596495,
+        "elbow_cable_nearest_surface_mm": 190.01701474189758
+      }
+    },
+    "measurement": "poses/V121.json",
+    "ground": {
+      "idle-loop": {
+        "min_mm": -0.232,
+        "part": "Right boot",
+        "frame": 36
+      },
+      "walk-loop": {
+        "min_mm": -0.232,
+        "part": "Right boot",
+        "frame": 28
+      },
+      "run-loop": {
+        "min_mm": -0.232,
+        "part": "Right boot",
+        "frame": 18
+      },
+      "turn": {
+        "min_mm": -0.232,
+        "part": "Right boot",
+        "frame": 18
+      },
+      "action_V121_switch_lead": {
+        "min_mm": -0.232,
+        "part": "Right boot",
+        "frame": 0
+      }
+    },
+    "scope": "Actual deformed mesh re-import. Horizontal gaze tracks a staged passing direction rather than external train simulation."
+  }
+}

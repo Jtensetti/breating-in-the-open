@@ -1,0 +1,30 @@
+{
+  "id": "V301",
+  "close_sha256": "7b340f526f6c73f74822b76109c2f995d91ce33afad3938f21729355712c5bf2",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "a84ee4d15c4db6fc21b9bc68ce9f22803d246df897f2aa2b0a1f52f161a433cf",
+      "triangles": 4993,
+      "bytes": 639368
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "9d01603de840ab876686e957ac93234f9460ae6317834f753d2a6816b1553aae",
+      "triangles": 899,
+      "bytes": 345252
+    }
+  },
+  "validation": "lod/evidence/V301-validation.json",
+  "silhouette": "lod/evidence/V301-silhouettes.json",
+  "render": "lod/evidence/V301-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V301-silhouettes.json",
+  "switch_measurements": "lod/evidence/V301-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The First Cherries of Summer. 4,540 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V301-validation.json": "8855190e109c52fc516ef1fedde59759161d95272146177648f9d95e6607e5bd",
+    "lod/evidence/V301-silhouettes.json": "432d20ab40c821a351107ce8b31a695569aab1323114472c18be3f7d812d6e7a",
+    "lod/evidence/V301-silhouettes.jpg": "747cea8f1ecc3ca1007567f7fcd5616f27882fa41cba3f9796d3dabcaed40625"
+  }
+}

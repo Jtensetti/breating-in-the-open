@@ -1,0 +1,25 @@
+{
+  "id": "V202",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "dcf0f2db81cdce50846a1efa97d489b9aaa6058130ac204dafa1c7cf96608346",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V202.json",
+    "pairs": [
+      "Grasping tail / Scalloped edge",
+      "Grasping tail / Wedding skirts",
+      "Grasping tail / leg",
+      "pearls / sleeve",
+      "pearls / eye",
+      "pearls / Gold clasps",
+      "hand / Wedding skirts",
+      "cap spiral / eye",
+      "Scalloped edge / leg",
+      "pearls / Standing collar",
+      "pearls / Jacket body"
+    ],
+    "notes": "knyt-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

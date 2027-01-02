@@ -1,0 +1,30 @@
+{
+  "id": "V416",
+  "close_sha256": "9ebd43176e81a9fc6e36dd42b32c43965c47ab6bade05c6595f1b3a1c45132b1",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "b3ea06c69b7ccdb394738c6d5591f043c008f5499601e673a73d5293407d1747",
+      "triangles": 5000,
+      "bytes": 618768
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "e7eb59b623e8e427d2f85509b856a9e6bcec235201bad264b7c12d1479a2af03",
+      "triangles": 887,
+      "bytes": 324092
+    }
+  },
+  "validation": "lod/evidence/V416-validation.json",
+  "silhouette": "lod/evidence/V416-silhouettes.json",
+  "render": "lod/evidence/V416-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V416-silhouettes.json",
+  "switch_measurements": "lod/evidence/V416-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Grain King on the Quay. 1,362 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V416-validation.json": "5b221f1ab0df390c7bb18c33b9f03c4c312aa97269f395a8d1f4f3766abceb32",
+    "lod/evidence/V416-silhouettes.json": "f49f4231b4d40af2a34b20ca9db0a05533893cb65a4341782293a0cfd4bb5ef4",
+    "lod/evidence/V416-silhouettes.jpg": "629779722912ec26b5f89172940c13b247eac236f23da935240286d3992e716c"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "V420",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "93b0d5eb984427867b9146ae98aaa35cf245d53c2372942c96b0dcee9a8baced",
+  "evidence": {
+    "clips": {
+      "action_V420_theatre": {
+        "seconds": 2.133,
+        "deform_m": 1.5307,
+        "shift_m": 1.1341
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0479,
+        "shift_m": 0.0731
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4349,
+        "shift_m": 0.4228
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1178,
+        "shift_m": 0.8052,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3123,
+        "shift_m": 0.2813
+      }
+    },
+    "action": "action_V420_theatre",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00234
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V420_theatre": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

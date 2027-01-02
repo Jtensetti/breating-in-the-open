@@ -1,0 +1,23 @@
+{
+  "id": "V124",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "58f6cee72272f9d9d324ac72ef9a3b71b89b57aef32989fd8fce6ea0f8d20175",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V124.json",
+    "pairs": [
+      "sleeve / tool case",
+      "hand / tool case",
+      "Left ear receiver / sleeve",
+      "tool case / shoe",
+      "Chin tuft / lapel",
+      "Torque and stone / hand",
+      "tool case / leg",
+      "Panelled left case latch / hand",
+      "tool strap / hand"
+    ],
+    "notes": "elf-town-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

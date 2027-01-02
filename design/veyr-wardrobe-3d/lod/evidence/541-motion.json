@@ -1,0 +1,3225 @@
+{
+  "10m": {
+    "sha256": "0a3d01bc2742491a6154bcc72721215d0b7bcbe56caafd8fd3699e357dffe2c8",
+    "triangles_by_section": {
+      "ridged horn": 1560,
+      "Double shoulder mantle": 1874,
+      "arm": 1016,
+      "Ivory sash": 576,
+      "Pilot clasp": 388,
+      "hand": 592,
+      "Overlapping hip pleats": 428,
+      "sandal": 1896,
+      "leg": 1280,
+      "Fringed sash ends": 596,
+      "Stepped skirt": 1589
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_541_shoal": {
+        "frames": 65,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45
+            ],
+            "overlap_max_pairs": 43
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0001,
+            0.00023
+          ],
+          "peak_knee_height_mm": [
+            530.22563,
+            869.70067
+          ],
+          "head_yaw_deg": [
+            -41.41707,
+            2.47074
+          ],
+          "head_forward_to_clasp_deg": [
+            30.85937,
+            58.08858
+          ],
+          "horn_to_clasp_mm": [
+            165.99275,
+            193.09175
+          ],
+          "horn_to_mantle_mm": [
+            87.3784,
+            107.07801
+          ],
+          "knot_to_sash_mm": [
+            23.05292,
+            23.05304
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 6.391735496436013e-05,
+            "peak_knee_height_mm": 530.4690599441528,
+            "head_yaw_deg": -3.2126322978708816e-10,
+            "head_forward_to_clasp_deg": 57.785244529383775,
+            "horn_to_clasp_mm": 166.9432520866394,
+            "horn_to_mantle_mm": 87.45700120925903,
+            "knot_to_sash_mm": 23.05295318365097
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.0001106228069147619,
+            "peak_knee_height_mm": 530.5957794189453,
+            "head_yaw_deg": 0.5685759283381406,
+            "head_forward_to_clasp_deg": 57.860315138551385,
+            "horn_to_clasp_mm": 166.69782996177673,
+            "horn_to_mantle_mm": 87.43391185998917,
+            "knot_to_sash_mm": 23.0529997497797
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00016585534012847347,
+            "peak_knee_height_mm": 530.7211875915527,
+            "head_yaw_deg": 1.1317685933791424,
+            "head_forward_to_clasp_deg": 57.93720257803822,
+            "horn_to_clasp_mm": 166.46425426006317,
+            "horn_to_mantle_mm": 87.41334825754166,
+            "knot_to_sash_mm": 23.05295318365097
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00016460620599900722,
+            "peak_knee_height_mm": 530.8440327644348,
+            "head_yaw_deg": 1.6841485427720362,
+            "head_forward_to_clasp_deg": 58.015094055333044,
+            "horn_to_clasp_mm": 166.24435782432556,
+            "horn_to_mantle_mm": 87.3945951461792,
+            "knot_to_sash_mm": 23.05295318365097
+          },
+          {
+            "frame": 4,
+            "floor_mm": 4.1674667272673105e-05,
+            "peak_knee_height_mm": 530.9931039810181,
+            "head_yaw_deg": 2.2152407500684013,
+            "head_forward_to_clasp_deg": 58.08858006061321,
+            "horn_to_clasp_mm": 166.0435050725937,
+            "horn_to_mantle_mm": 87.37839758396149,
+            "knot_to_sash_mm": 23.052996024489403
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.00016338145769623225,
+            "peak_knee_height_mm": 532.6275825500488,
+            "head_yaw_deg": 2.4707410358943727,
+            "head_forward_to_clasp_deg": 57.935133030719705,
+            "horn_to_clasp_mm": 165.99275171756744,
+            "horn_to_mantle_mm": 87.46448904275894,
+            "knot_to_sash_mm": 23.053042590618134
+          },
+          {
+            "frame": 6,
+            "floor_mm": 6.654659046034794e-07,
+            "peak_knee_height_mm": 536.5270972251892,
+            "head_yaw_deg": 2.3338272772792643,
+            "head_forward_to_clasp_deg": 57.454260392394126,
+            "horn_to_clasp_mm": 166.1543995141983,
+            "horn_to_mantle_mm": 87.69997954368591,
+            "knot_to_sash_mm": 23.053037002682686
+          },
+          {
+            "frame": 7,
+            "floor_mm": 8.016814945221995e-05,
+            "peak_knee_height_mm": 542.7259206771851,
+            "head_yaw_deg": 1.8345191713286597,
+            "head_forward_to_clasp_deg": 56.677521034696525,
+            "horn_to_clasp_mm": 166.51955246925354,
+            "horn_to_mantle_mm": 88.09274435043335,
+            "knot_to_sash_mm": 23.05295318365097
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.00014469881648437877,
+            "peak_knee_height_mm": 551.2715578079224,
+            "head_yaw_deg": 1.0027620872541383,
+            "head_forward_to_clasp_deg": 55.637710110926704,
+            "horn_to_clasp_mm": 167.08442568778992,
+            "horn_to_mantle_mm": 88.65118771791458,
+            "knot_to_sash_mm": 23.05295318365097
+          },
+          {
+            "frame": 9,
+            "floor_mm": 9.075813522940734e-05,
+            "peak_knee_height_mm": 562.1832609176636,
+            "head_yaw_deg": -0.1315516977144132,
+            "head_forward_to_clasp_deg": 54.36862681219249,
+            "horn_to_clasp_mm": 167.8479015827179,
+            "horn_to_mantle_mm": 89.11600708961487,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 10,
+            "floor_mm": 4.53105712949764e-05,
+            "peak_knee_height_mm": 575.437605381012,
+            "head_yaw_deg": -1.5385496590933887,
+            "head_forward_to_clasp_deg": 52.90495825419377,
+            "horn_to_clasp_mm": 168.80880296230316,
+            "horn_to_mantle_mm": 89.69499170780182,
+            "knot_to_sash_mm": 23.052964359521866
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.00010487718782314914,
+            "peak_knee_height_mm": 590.959370136261,
+            "head_yaw_deg": -3.1883598626735323,
+            "head_forward_to_clasp_deg": 51.28219751495254,
+            "horn_to_clasp_mm": 169.96535658836365,
+            "horn_to_mantle_mm": 90.39619565010071,
+            "knot_to_sash_mm": 23.05295318365097
+          },
+          {
+            "frame": 12,
+            "floor_mm": 8.149032737492234e-05,
+            "peak_knee_height_mm": 608.6155772209167,
+            "head_yaw_deg": -5.050764006812473,
+            "head_forward_to_clasp_deg": 49.53642848385396,
+            "horn_to_clasp_mm": 171.31130397319794,
+            "horn_to_mantle_mm": 91.30523353815079,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 13,
+            "floor_mm": 2.087756456603529e-05,
+            "peak_knee_height_mm": 628.2086968421936,
+            "head_yaw_deg": -7.094950789957575,
+            "head_forward_to_clasp_deg": 47.70425414466013,
+            "horn_to_clasp_mm": 172.8375405073166,
+            "horn_to_mantle_mm": 92.23145991563797,
+            "knot_to_sash_mm": 23.053031414747238
+          },
+          {
+            "frame": 14,
+            "floor_mm": -2.7093818744106102e-05,
+            "peak_knee_height_mm": 649.4699716567993,
+            "head_yaw_deg": -9.289430891651326,
+            "head_forward_to_clasp_deg": 45.82263948115917,
+            "horn_to_clasp_mm": 174.22744631767273,
+            "horn_to_mantle_mm": 92.98337250947952,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 15,
+            "floor_mm": 8.812202167973737e-05,
+            "peak_knee_height_mm": 672.056257724762,
+            "head_yaw_deg": -11.601533330332776,
+            "head_forward_to_clasp_deg": 43.92837872240993,
+            "horn_to_clasp_mm": 175.61864852905273,
+            "horn_to_mantle_mm": 93.89735758304596,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.00012333211429904622,
+            "peak_knee_height_mm": 695.5509185791016,
+            "head_yaw_deg": -13.997137431397684,
+            "head_forward_to_clasp_deg": 42.05799288990447,
+            "horn_to_clasp_mm": 177.13506519794464,
+            "horn_to_mantle_mm": 95.07433325052261,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 17,
+            "floor_mm": -3.9645868810112006e-05,
+            "peak_knee_height_mm": 719.4696068763733,
+            "head_yaw_deg": -16.440576285333098,
+            "head_forward_to_clasp_deg": 40.24687602392179,
+            "horn_to_clasp_mm": 178.7528097629547,
+            "horn_to_mantle_mm": 96.4936688542366,
+            "knot_to_sash_mm": 23.0529997497797
+          },
+          {
+            "frame": 18,
+            "floor_mm": -3.0241295689847902e-05,
+            "peak_knee_height_mm": 743.2780265808105,
+            "head_yaw_deg": -18.894351535197412,
+            "head_forward_to_clasp_deg": 38.52868729669173,
+            "horn_to_clasp_mm": 180.442214012146,
+            "horn_to_mantle_mm": 97.2987413406372,
+            "knot_to_sash_mm": 23.053042590618134
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.00011914926290046424,
+            "peak_knee_height_mm": 766.4139270782471,
+            "head_yaw_deg": -21.319187082298086,
+            "head_forward_to_clasp_deg": 36.93433672930316,
+            "horn_to_clasp_mm": 181.80541694164276,
+            "horn_to_mantle_mm": 98.2854887843132,
+            "knot_to_sash_mm": 23.052949458360672
+          },
+          {
+            "frame": 20,
+            "floor_mm": 3.1135556355366134e-05,
+            "peak_knee_height_mm": 788.3152961730957,
+            "head_yaw_deg": -23.673959128986642,
+            "head_forward_to_clasp_deg": 35.49111775767947,
+            "horn_to_clasp_mm": 183.19715559482574,
+            "horn_to_mantle_mm": 99.42032396793365,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 21,
+            "floor_mm": -4.350056315161055e-05,
+            "peak_knee_height_mm": 808.4507584571838,
+            "head_yaw_deg": -25.91589517123035,
+            "head_forward_to_clasp_deg": 34.221511949473744,
+            "horn_to_clasp_mm": 184.57958102226257,
+            "horn_to_mantle_mm": 100.64299404621124,
+            "knot_to_sash_mm": 23.053012788295746
+          },
+          {
+            "frame": 22,
+            "floor_mm": -4.445496415428352e-06,
+            "peak_knee_height_mm": 826.3431191444397,
+            "head_yaw_deg": -28.00105438517749,
+            "head_forward_to_clasp_deg": 33.14251281534098,
+            "horn_to_clasp_mm": 185.9118491411209,
+            "horn_to_mantle_mm": 101.86956822872162,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 23,
+            "floor_mm": 4.246368234817055e-05,
+            "peak_knee_height_mm": 841.5814638137817,
+            "head_yaw_deg": -29.884495368903924,
+            "head_forward_to_clasp_deg": 32.265478959870904,
+            "horn_to_clasp_mm": 187.15126812458038,
+            "horn_to_mantle_mm": 102.84625738859177,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.0001265692048946221,
+            "peak_knee_height_mm": 853.8209199905396,
+            "head_yaw_deg": -31.520672911984022,
+            "head_forward_to_clasp_deg": 31.596578043884048,
+            "horn_to_clasp_mm": 188.25390934944153,
+            "horn_to_mantle_mm": 103.48960012197495,
+            "knot_to_sash_mm": 23.053010925650597
+          },
+          {
+            "frame": 25,
+            "floor_mm": 4.9629136356088566e-06,
+            "peak_knee_height_mm": 862.7668619155884,
+            "head_yaw_deg": -32.8643624602575,
+            "head_forward_to_clasp_deg": 31.13823819963034,
+            "horn_to_clasp_mm": 189.1430914402008,
+            "horn_to_mantle_mm": 104.04996573925018,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 26,
+            "floor_mm": -9.739960660226643e-05,
+            "peak_knee_height_mm": 868.146002292633,
+            "head_yaw_deg": -33.87080935821641,
+            "head_forward_to_clasp_deg": 30.891835710227546,
+            "horn_to_clasp_mm": 189.79690968990326,
+            "horn_to_mantle_mm": 104.47180271148682,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 27,
+            "floor_mm": 3.648250412879861e-05,
+            "peak_knee_height_mm": 869.7006702423096,
+            "head_yaw_deg": -34.49957159776637,
+            "head_forward_to_clasp_deg": 30.859371821102474,
+            "horn_to_clasp_mm": 190.21861255168915,
+            "horn_to_mantle_mm": 104.70994561910629,
+            "knot_to_sash_mm": 23.053031414747238
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00011375922781553527,
+            "peak_knee_height_mm": 869.6913719177246,
+            "head_yaw_deg": -34.98604061003868,
+            "head_forward_to_clasp_deg": 30.91250044756142,
+            "horn_to_clasp_mm": 190.54707884788513,
+            "horn_to_mantle_mm": 104.87321764230728,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 29,
+            "floor_mm": 2.317392500117421e-06,
+            "peak_knee_height_mm": 869.6817755699158,
+            "head_yaw_deg": -35.49326974940547,
+            "head_forward_to_clasp_deg": 30.96643845143701,
+            "horn_to_clasp_mm": 190.88086485862732,
+            "horn_to_mantle_mm": 105.04543781280518,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 30,
+            "floor_mm": -4.090736638318049e-06,
+            "peak_knee_height_mm": 869.6719408035278,
+            "head_yaw_deg": -36.016316448747155,
+            "head_forward_to_clasp_deg": 31.020728210054855,
+            "horn_to_clasp_mm": 191.21608138084412,
+            "horn_to_mantle_mm": 105.2248626947403,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 31,
+            "floor_mm": -5.053067297922098e-06,
+            "peak_knee_height_mm": 869.6614503860474,
+            "head_yaw_deg": -36.550171241596935,
+            "head_forward_to_clasp_deg": 31.075045289429383,
+            "horn_to_clasp_mm": 191.55018031597137,
+            "horn_to_mantle_mm": 105.4103747010231,
+            "knot_to_sash_mm": 23.052949458360672
+          },
+          {
+            "frame": 32,
+            "floor_mm": -1.7251579720323207e-05,
+            "peak_knee_height_mm": 869.6515560150146,
+            "head_yaw_deg": -37.08968887667855,
+            "head_forward_to_clasp_deg": 31.12889791594035,
+            "horn_to_clasp_mm": 191.87995791435242,
+            "horn_to_mantle_mm": 105.59968650341034,
+            "knot_to_sash_mm": 23.053010925650597
+          },
+          {
+            "frame": 33,
+            "floor_mm": -5.4512383940164e-05,
+            "peak_knee_height_mm": 869.641125202179,
+            "head_yaw_deg": -37.62964315839039,
+            "head_forward_to_clasp_deg": 31.18179431596751,
+            "horn_to_clasp_mm": 192.20204651355743,
+            "horn_to_mantle_mm": 105.79079389572144,
+            "knot_to_sash_mm": 23.052949458360672
+          },
+          {
+            "frame": 34,
+            "floor_mm": 4.591410629473103e-05,
+            "peak_knee_height_mm": 869.6310520172119,
+            "head_yaw_deg": -38.164867377967006,
+            "head_forward_to_clasp_deg": 31.233177829093517,
+            "horn_to_clasp_mm": 192.51331686973572,
+            "horn_to_mantle_mm": 105.98087310791016,
+            "knot_to_sash_mm": 23.05298112332821
+          },
+          {
+            "frame": 35,
+            "floor_mm": -9.58718260335445e-05,
+            "peak_knee_height_mm": 869.6210980415344,
+            "head_yaw_deg": -38.69018396468448,
+            "head_forward_to_clasp_deg": 31.282471304333498,
+            "horn_to_clasp_mm": 192.8107738494873,
+            "horn_to_mantle_mm": 106.16765171289444,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 36,
+            "floor_mm": 9.799197187021491e-05,
+            "peak_knee_height_mm": 869.6116209030151,
+            "head_yaw_deg": -39.20056660914966,
+            "head_forward_to_clasp_deg": 31.32918296806722,
+            "horn_to_clasp_mm": 193.0917501449585,
+            "horn_to_mantle_mm": 106.34999722242355,
+            "knot_to_sash_mm": 23.053031414747238
+          },
+          {
+            "frame": 37,
+            "floor_mm": -3.628275635492173e-05,
+            "peak_knee_height_mm": 869.6019649505615,
+            "head_yaw_deg": -39.6909862733492,
+            "head_forward_to_clasp_deg": 31.372571744769722,
+            "horn_to_clasp_mm": 192.85628199577332,
+            "horn_to_mantle_mm": 106.52527958154678,
+            "knot_to_sash_mm": 23.053010925650597
+          },
+          {
+            "frame": 38,
+            "floor_mm": -9.271900580642978e-05,
+            "peak_knee_height_mm": 869.5935010910034,
+            "head_yaw_deg": -40.15680369354884,
+            "head_forward_to_clasp_deg": 31.412084389118245,
+            "horn_to_clasp_mm": 192.61154532432556,
+            "horn_to_mantle_mm": 106.69255256652832,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 39,
+            "floor_mm": -4.44354100181954e-05,
+            "peak_knee_height_mm": 869.5850968360901,
+            "head_yaw_deg": -40.5935056897821,
+            "head_forward_to_clasp_deg": 31.447099353898317,
+            "horn_to_clasp_mm": 192.36977398395538,
+            "horn_to_mantle_mm": 106.84847831726074,
+            "knot_to_sash_mm": 23.05298112332821
+          },
+          {
+            "frame": 40,
+            "floor_mm": -4.801611908078485e-05,
+            "peak_knee_height_mm": 869.5775270462036,
+            "head_yaw_deg": -40.9968134202284,
+            "head_forward_to_clasp_deg": 31.477097544733013,
+            "horn_to_clasp_mm": 192.13305413722992,
+            "horn_to_mantle_mm": 106.96547478437424,
+            "knot_to_sash_mm": 23.053010925650597
+          },
+          {
+            "frame": 41,
+            "floor_mm": -5.3714359182777116e-05,
+            "peak_knee_height_mm": 869.5669770240784,
+            "head_yaw_deg": -41.36246431320589,
+            "head_forward_to_clasp_deg": 31.501628169137113,
+            "horn_to_clasp_mm": 191.90435111522675,
+            "horn_to_mantle_mm": 107.07199573516846,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 42,
+            "floor_mm": -2.5183339857903775e-05,
+            "peak_knee_height_mm": 866.9797778129578,
+            "head_yaw_deg": -41.41706756500814,
+            "head_forward_to_clasp_deg": 31.637227914729376,
+            "horn_to_clasp_mm": 192.07526743412018,
+            "horn_to_mantle_mm": 107.07800835371017,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00010241399195365375,
+            "peak_knee_height_mm": 859.8892688751221,
+            "head_yaw_deg": -40.962129696353806,
+            "head_forward_to_clasp_deg": 31.973382504920725,
+            "horn_to_clasp_mm": 192.93196499347687,
+            "horn_to_mantle_mm": 106.7509800195694,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 44,
+            "floor_mm": 3.1157298963080393e-06,
+            "peak_knee_height_mm": 848.6527800559998,
+            "head_yaw_deg": -40.04737899802098,
+            "head_forward_to_clasp_deg": 32.504535580821354,
+            "horn_to_clasp_mm": 193.0861473083496,
+            "horn_to_mantle_mm": 106.16513341665268,
+            "knot_to_sash_mm": 23.0529997497797
+          },
+          {
+            "frame": 45,
+            "floor_mm": -3.215245669707656e-05,
+            "peak_knee_height_mm": 833.6261510848999,
+            "head_yaw_deg": -38.72349005379776,
+            "head_forward_to_clasp_deg": 33.23242884066961,
+            "horn_to_clasp_mm": 192.1805739402771,
+            "horn_to_mantle_mm": 105.38879781961441,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 46,
+            "floor_mm": -7.702919901930727e-05,
+            "peak_knee_height_mm": 815.2139782905579,
+            "head_yaw_deg": -37.04132887803587,
+            "head_forward_to_clasp_deg": 34.16058666207723,
+            "horn_to_clasp_mm": 191.07428193092346,
+            "horn_to_mantle_mm": 104.50687259435654,
+            "knot_to_sash_mm": 23.052923381328583
+          },
+          {
+            "frame": 47,
+            "floor_mm": -2.365794671277399e-06,
+            "peak_knee_height_mm": 793.9084768295288,
+            "head_yaw_deg": -35.05163923337337,
+            "head_forward_to_clasp_deg": 35.289753535663735,
+            "horn_to_clasp_mm": 189.75912034511566,
+            "horn_to_mantle_mm": 103.19031029939651,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 48,
+            "floor_mm": 4.0104453091771575e-06,
+            "peak_knee_height_mm": 770.301878452301,
+            "head_yaw_deg": -32.80468669527742,
+            "head_forward_to_clasp_deg": 36.61450287613356,
+            "horn_to_clasp_mm": 188.26577067375183,
+            "horn_to_mantle_mm": 101.69060528278351,
+            "knot_to_sash_mm": 23.05298112332821
+          },
+          {
+            "frame": 49,
+            "floor_mm": -3.061049369534885e-05,
+            "peak_knee_height_mm": 745.0743317604065,
+            "head_yaw_deg": -30.34983832195476,
+            "head_forward_to_clasp_deg": 38.12159094668604,
+            "horn_to_clasp_mm": 186.71008944511414,
+            "horn_to_mantle_mm": 100.16072541475296,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 50,
+            "floor_mm": 5.026967642152158e-05,
+            "peak_knee_height_mm": 718.9603447914124,
+            "head_yaw_deg": -27.7356243808234,
+            "head_forward_to_clasp_deg": 39.78935921746307,
+            "horn_to_clasp_mm": 184.84753370285034,
+            "horn_to_mantle_mm": 98.76498579978943,
+            "knot_to_sash_mm": 23.053042590618134
+          },
+          {
+            "frame": 51,
+            "floor_mm": 7.416412017846596e-05,
+            "peak_knee_height_mm": 692.7032470703125,
+            "head_yaw_deg": -25.009730170188508,
+            "head_forward_to_clasp_deg": 41.58848227126321,
+            "horn_to_clasp_mm": 182.8904002904892,
+            "horn_to_mantle_mm": 97.58732467889786,
+            "knot_to_sash_mm": 23.052917793393135
+          },
+          {
+            "frame": 52,
+            "floor_mm": -3.284122840341297e-05,
+            "peak_knee_height_mm": 667.0079827308655,
+            "head_yaw_deg": -22.21916785904423,
+            "head_forward_to_clasp_deg": 43.483060633808854,
+            "horn_to_clasp_mm": 180.98510801792145,
+            "horn_to_mantle_mm": 96.00584954023361,
+            "knot_to_sash_mm": 23.053012788295746
+          },
+          {
+            "frame": 53,
+            "floor_mm": 8.568198950342776e-05,
+            "peak_knee_height_mm": 642.5051093101501,
+            "head_yaw_deg": -19.41063774621715,
+            "head_forward_to_clasp_deg": 45.43215073612038,
+            "horn_to_clasp_mm": 179.1721135377884,
+            "horn_to_mantle_mm": 94.44637596607208,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 54,
+            "floor_mm": 1.742205313348677e-05,
+            "peak_knee_height_mm": 619.7257041931152,
+            "head_yaw_deg": -16.630516915891576,
+            "head_forward_to_clasp_deg": 47.391223159903866,
+            "horn_to_clasp_mm": 177.37333476543427,
+            "horn_to_mantle_mm": 93.22668612003326,
+            "knot_to_sash_mm": 23.052923381328583
+          },
+          {
+            "frame": 55,
+            "floor_mm": 5.6934851500045625e-05,
+            "peak_knee_height_mm": 599.0926027297974,
+            "head_yaw_deg": -13.925470136314921,
+            "head_forward_to_clasp_deg": 49.31325546781838,
+            "horn_to_clasp_mm": 175.37829279899597,
+            "horn_to_mantle_mm": 92.33514964580536,
+            "knot_to_sash_mm": 23.05295690894127
+          },
+          {
+            "frame": 56,
+            "floor_mm": 6.616585324081825e-05,
+            "peak_knee_height_mm": 580.9211134910583,
+            "head_yaw_deg": -11.342653286771727,
+            "head_forward_to_clasp_deg": 51.14983186393228,
+            "horn_to_clasp_mm": 173.57110977172852,
+            "horn_to_mantle_mm": 91.01046621799469,
+            "knot_to_sash_mm": 23.052992299199104
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.00016554503190491232,
+            "peak_knee_height_mm": 565.4274225234985,
+            "head_yaw_deg": -8.92970271567721,
+            "head_forward_to_clasp_deg": 52.851973061707405,
+            "horn_to_clasp_mm": 171.97267711162567,
+            "horn_to_mantle_mm": 89.96759355068207,
+            "knot_to_sash_mm": 23.05292896926403
+          },
+          {
+            "frame": 58,
+            "floor_mm": 5.1802288680846686e-05,
+            "peak_knee_height_mm": 552.739143371582,
+            "head_yaw_deg": -6.735059965353986,
+            "head_forward_to_clasp_deg": 54.370433397227956,
+            "horn_to_clasp_mm": 170.59649527072906,
+            "horn_to_mantle_mm": 89.24658596515656,
+            "knot_to_sash_mm": 23.052964359521866
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.0001697131892797188,
+            "peak_knee_height_mm": 542.906641960144,
+            "head_yaw_deg": -4.807973139452825,
+            "head_forward_to_clasp_deg": 55.65641799906337,
+            "horn_to_clasp_mm": 169.4510579109192,
+            "horn_to_mantle_mm": 88.71277421712875,
+            "knot_to_sash_mm": 23.0529997497797
+          },
+          {
+            "frame": 60,
+            "floor_mm": 8.30254123229679e-05,
+            "peak_knee_height_mm": 535.9147787094116,
+            "head_yaw_deg": -3.1982880800055145,
+            "head_forward_to_clasp_deg": 56.66171256186253,
+            "horn_to_clasp_mm": 168.54220628738403,
+            "horn_to_mantle_mm": 88.08920532464981,
+            "knot_to_sash_mm": 23.05302768945694
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00010913868209172506,
+            "peak_knee_height_mm": 531.7038297653198,
+            "head_yaw_deg": -1.956362069043244,
+            "head_forward_to_clasp_deg": 57.339035101096016,
+            "horn_to_clasp_mm": 167.87533462047577,
+            "horn_to_mantle_mm": 87.67403662204742,
+            "knot_to_sash_mm": 23.052964359521866
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00023429794282492367,
+            "peak_knee_height_mm": 530.2256345748901,
+            "head_yaw_deg": -1.133045137469472,
+            "head_forward_to_clasp_deg": 57.64226134929873,
+            "horn_to_clasp_mm": 167.45999455451965,
+            "horn_to_mantle_mm": 87.5098705291748,
+            "knot_to_sash_mm": 23.052960634231567
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.0001308519017584331,
+            "peak_knee_height_mm": 530.3422808647156,
+            "head_yaw_deg": -0.568508658498648,
+            "head_forward_to_clasp_deg": 57.71278305247911,
+            "horn_to_clasp_mm": 167.19761490821838,
+            "horn_to_mantle_mm": 87.48210966587067,
+            "knot_to_sash_mm": 23.05295318365097
+          },
+          {
+            "frame": 64,
+            "floor_mm": 6.391735496436013e-05,
+            "peak_knee_height_mm": 530.4690599441528,
+            "head_yaw_deg": -3.2126322978708816e-10,
+            "head_forward_to_clasp_deg": 57.785244529383775,
+            "horn_to_clasp_mm": 166.9432520866394,
+            "horn_to_mantle_mm": 87.45700120925903,
+            "knot_to_sash_mm": 23.05295318365097
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -2e-05,
+            0.00026
+          ],
+          "peak_knee_height_mm": [
+            529.17123,
+            531.75628
+          ],
+          "head_yaw_deg": [
+            -5.80015,
+            5.80595
+          ],
+          "head_forward_to_clasp_deg": [
+            57.24496,
+            58.7759
+          ],
+          "horn_to_clasp_mm": [
+            165.16852,
+            170.52336
+          ],
+          "horn_to_mantle_mm": [
+            87.05087,
+            87.77861
+          ],
+          "knot_to_sash_mm": [
+            23.05292,
+            23.05304
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00052,
+            3.12873
+          ],
+          "peak_knee_height_mm": [
+            527.74274,
+            593.85395
+          ],
+          "head_yaw_deg": [
+            -5.79339,
+            5.82248
+          ],
+          "head_forward_to_clasp_deg": [
+            59.66543,
+            61.08894
+          ],
+          "horn_to_clasp_mm": [
+            167.32581,
+            172.8918
+          ],
+          "horn_to_mantle_mm": [
+            85.58928,
+            86.37351
+          ],
+          "knot_to_sash_mm": [
+            23.05292,
+            23.053
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00012,
+            0.00027
+          ],
+          "peak_knee_height_mm": [
+            493.07609,
+            545.51882
+          ],
+          "head_yaw_deg": [
+            -0.0,
+            90.0
+          ],
+          "head_forward_to_clasp_deg": [
+            52.92816,
+            64.10135
+          ],
+          "horn_to_clasp_mm": [
+            158.06545,
+            178.54068
+          ],
+          "horn_to_mantle_mm": [
+            85.95502,
+            91.07829
+          ],
+          "knot_to_sash_mm": [
+            23.05292,
+            23.05303
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00022,
+            0.00032
+          ],
+          "peak_knee_height_mm": [
+            531.11279,
+            573.06814
+          ],
+          "head_yaw_deg": [
+            -5.7657,
+            5.77839
+          ],
+          "head_forward_to_clasp_deg": [
+            57.96022,
+            59.45669
+          ],
+          "horn_to_clasp_mm": [
+            165.88546,
+            171.22878
+          ],
+          "horn_to_mantle_mm": [
+            86.61993,
+            87.36003
+          ],
+          "knot_to_sash_mm": [
+            23.05295,
+            23.053
+          ]
+        }
+      }
+    },
+    "scope": "named clearances and garment attachment samples through actual exported clips; no continuous contact solver"
+  },
+  "40m": {
+    "sha256": "2e97b52ac2ad85ceda49c71df8fc9d80156d2afe1f1807073555d1aaa2b2b3eb",
+    "triangles_by_section": {
+      "ridged horn": 450,
+      "Double shoulder mantle": 491,
+      "arm": 308,
+      "Ivory sash": 165,
+      "Pilot clasp": 83,
+      "hand": 180,
+      "Overlapping hip pleats": 149,
+      "sandal": 419,
+      "leg": 300,
+      "Fringed sash ends": 170,
+      "Stepped skirt": 500
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_541_shoal": {
+        "frames": 65,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45
+            ],
+            "overlap_max_pairs": 18
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.89377,
+            0.89418
+          ],
+          "peak_knee_height_mm": [
+            530.22557,
+            869.70073
+          ],
+          "head_yaw_deg": [
+            -41.41707,
+            2.47074
+          ],
+          "head_forward_to_clasp_deg": [
+            30.85936,
+            58.08858
+          ],
+          "horn_to_clasp_mm": [
+            165.80555,
+            194.19362
+          ],
+          "horn_to_mantle_mm": [
+            90.07856,
+            107.50896
+          ],
+          "knot_to_sash_mm": [
+            20.3345,
+            20.33451
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.893923919647932,
+            "peak_knee_height_mm": 530.4689407348633,
+            "head_yaw_deg": -1.9616061038593816e-06,
+            "head_forward_to_clasp_deg": 57.785244529383775,
+            "horn_to_clasp_mm": 166.74037277698517,
+            "horn_to_mantle_mm": 90.09653329849243,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.8941605919972062,
+            "peak_knee_height_mm": 530.5957794189453,
+            "head_yaw_deg": 0.568573953595309,
+            "head_forward_to_clasp_deg": 57.86032196874056,
+            "horn_to_clasp_mm": 166.49356484413147,
+            "horn_to_mantle_mm": 90.10332822799683,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.8939962717704475,
+            "peak_knee_height_mm": 530.7210683822632,
+            "head_yaw_deg": 1.1317666720986364,
+            "head_forward_to_clasp_deg": 57.93720257803822,
+            "horn_to_clasp_mm": 166.25835001468658,
+            "horn_to_mantle_mm": 90.10833501815796,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.8939701365306973,
+            "peak_knee_height_mm": 530.8439135551453,
+            "head_yaw_deg": 1.684146621733014,
+            "head_forward_to_clasp_deg": 58.015094055333044,
+            "horn_to_clasp_mm": 166.03726148605347,
+            "horn_to_mantle_mm": 90.11144191026688,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.8939078543335199,
+            "peak_knee_height_mm": 530.9930443763733,
+            "head_yaw_deg": 2.215238615992235,
+            "head_forward_to_clasp_deg": 58.08858006061321,
+            "horn_to_clasp_mm": 165.83549976348877,
+            "horn_to_mantle_mm": 90.1147723197937,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.8940813131630421,
+            "peak_knee_height_mm": 532.6274633407593,
+            "head_yaw_deg": 2.470738901747359,
+            "head_forward_to_clasp_deg": 57.93511937034137,
+            "horn_to_clasp_mm": 165.80554842948914,
+            "horn_to_mantle_mm": 90.20879119634628,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.8939685649238527,
+            "peak_knee_height_mm": 536.5270376205444,
+            "head_yaw_deg": 2.333825142086639,
+            "head_forward_to_clasp_deg": 57.45425356220496,
+            "horn_to_clasp_mm": 166.0194844007492,
+            "horn_to_mantle_mm": 90.43635427951813,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.8941021515056491,
+            "peak_knee_height_mm": 542.7258014678955,
+            "head_yaw_deg": 1.8345172478517542,
+            "head_forward_to_clasp_deg": 56.677517619601936,
+            "horn_to_clasp_mm": 166.46543145179749,
+            "horn_to_mantle_mm": 90.79292416572571,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.8941353880800307,
+            "peak_knee_height_mm": 551.2714982032776,
+            "head_yaw_deg": 1.0027601613212054,
+            "head_forward_to_clasp_deg": 55.637710110926704,
+            "horn_to_clasp_mm": 167.13586449623108,
+            "horn_to_mantle_mm": 91.28103405237198,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.8939260151237249,
+            "peak_knee_height_mm": 562.1832013130188,
+            "head_yaw_deg": -0.13155358621190755,
+            "head_forward_to_clasp_deg": 54.368623397097906,
+            "horn_to_clasp_mm": 168.02680492401123,
+            "horn_to_mantle_mm": 91.92121773958206,
+            "knot_to_sash_mm": 20.33451199531555
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.8941825362853706,
+            "peak_knee_height_mm": 575.4375457763672,
+            "head_yaw_deg": -1.5385515903308473,
+            "head_forward_to_clasp_deg": 52.90495142400461,
+            "horn_to_clasp_mm": 169.13238167762756,
+            "horn_to_mantle_mm": 92.7780419588089,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.8940534899011254,
+            "peak_knee_height_mm": 590.9593105316162,
+            "head_yaw_deg": -3.188361580946108,
+            "head_forward_to_clasp_deg": 51.28219751495254,
+            "horn_to_clasp_mm": 170.4455316066742,
+            "horn_to_mantle_mm": 93.38079392910004,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.8940883562900126,
+            "peak_knee_height_mm": 608.615517616272,
+            "head_yaw_deg": -5.0507652958390175,
+            "head_forward_to_clasp_deg": 49.53642165366479,
+            "horn_to_clasp_mm": 171.95481061935425,
+            "horn_to_mantle_mm": 93.51711720228195,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.8939923136495054,
+            "peak_knee_height_mm": 628.2086372375488,
+            "head_yaw_deg": -7.094952507365852,
+            "head_forward_to_clasp_deg": 47.70425414466013,
+            "horn_to_clasp_mm": 173.03921282291412,
+            "horn_to_mantle_mm": 93.73864531517029,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.8939779945649207,
+            "peak_knee_height_mm": 649.4699120521545,
+            "head_yaw_deg": -9.289434023142459,
+            "head_forward_to_clasp_deg": 45.82263948115917,
+            "horn_to_clasp_mm": 174.27197098731995,
+            "horn_to_mantle_mm": 94.05756741762161,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.8938677492551506,
+            "peak_knee_height_mm": 672.056257724762,
+            "head_yaw_deg": -11.601535038009064,
+            "head_forward_to_clasp_deg": 43.92839579788286,
+            "horn_to_clasp_mm": 175.66251754760742,
+            "horn_to_mantle_mm": 94.48198974132538,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.8940986590459943,
+            "peak_knee_height_mm": 695.550799369812,
+            "head_yaw_deg": -13.997139129845124,
+            "head_forward_to_clasp_deg": 42.05802362575574,
+            "horn_to_clasp_mm": 177.1923452615738,
+            "horn_to_mantle_mm": 95.01568228006363,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.8940299157984555,
+            "peak_knee_height_mm": 719.4694876670837,
+            "head_yaw_deg": -16.440577971324185,
+            "head_forward_to_clasp_deg": 40.24689309939472,
+            "horn_to_clasp_mm": 178.83458733558655,
+            "horn_to_mantle_mm": 95.65665572881699,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.8939139079302549,
+            "peak_knee_height_mm": 743.2780265808105,
+            "head_yaw_deg": -18.89435487575869,
+            "head_forward_to_clasp_deg": 38.52868729669173,
+            "horn_to_clasp_mm": 180.55753409862518,
+            "horn_to_mantle_mm": 96.3965356349945,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.8939832332544029,
+            "peak_knee_height_mm": 766.4139866828918,
+            "head_yaw_deg": -21.319190385295133,
+            "head_forward_to_clasp_deg": 36.93433672930316,
+            "horn_to_clasp_mm": 182.3224276304245,
+            "horn_to_mantle_mm": 97.28489071130753,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.8939686231315136,
+            "peak_knee_height_mm": 788.3152365684509,
+            "head_yaw_deg": -23.67396055831106,
+            "head_forward_to_clasp_deg": 35.49112458786864,
+            "horn_to_clasp_mm": 184.08818542957306,
+            "horn_to_mantle_mm": 98.3394905924797,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.8937973761931062,
+            "peak_knee_height_mm": 808.4506988525391,
+            "head_yaw_deg": -25.9158968230948,
+            "head_forward_to_clasp_deg": 34.221511949473744,
+            "horn_to_clasp_mm": 185.80910563468933,
+            "horn_to_mantle_mm": 99.4989350438118,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.89399388525635,
+            "peak_knee_height_mm": 826.3431787490845,
+            "head_yaw_deg": -28.001055967211162,
+            "head_forward_to_clasp_deg": 33.14251281534098,
+            "horn_to_clasp_mm": 187.43890523910522,
+            "horn_to_mantle_mm": 100.69485008716583,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.8938937680795789,
+            "peak_knee_height_mm": 841.5813446044922,
+            "head_yaw_deg": -29.884495368903924,
+            "head_forward_to_clasp_deg": 32.265478959870904,
+            "horn_to_clasp_mm": 188.70314955711365,
+            "horn_to_mantle_mm": 101.85343027114868,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.8939782273955643,
+            "peak_knee_height_mm": 853.82080078125,
+            "head_yaw_deg": -31.520672911984022,
+            "head_forward_to_clasp_deg": 31.59658145897863,
+            "horn_to_clasp_mm": 189.60678577423096,
+            "horn_to_mantle_mm": 102.90057957172394,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.8939103572629392,
+            "peak_knee_height_mm": 862.7668023109436,
+            "head_yaw_deg": -32.864368511769165,
+            "head_forward_to_clasp_deg": 31.13823819963034,
+            "horn_to_clasp_mm": 190.38325548171997,
+            "horn_to_mantle_mm": 103.76427322626114,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.8938050013966858,
+            "peak_knee_height_mm": 868.1458830833435,
+            "head_yaw_deg": -33.87081234938561,
+            "head_forward_to_clasp_deg": 30.891835710227546,
+            "horn_to_clasp_mm": 190.99721312522888,
+            "horn_to_mantle_mm": 104.37799990177155,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.8939641411416233,
+            "peak_knee_height_mm": 869.7007298469543,
+            "head_yaw_deg": -34.49957660285127,
+            "head_forward_to_clasp_deg": 30.859364990913306,
+            "horn_to_clasp_mm": 191.41826033592224,
+            "horn_to_mantle_mm": 104.68536615371704,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.8940172847360373,
+            "peak_knee_height_mm": 869.6914315223694,
+            "head_yaw_deg": -34.98604767771108,
+            "head_forward_to_clasp_deg": 30.91250044756142,
+            "horn_to_clasp_mm": 191.76176190376282,
+            "horn_to_mantle_mm": 104.86895591020584,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.8938527898862958,
+            "peak_knee_height_mm": 869.681715965271,
+            "head_yaw_deg": -35.49327391848524,
+            "head_forward_to_clasp_deg": 30.96643845143701,
+            "horn_to_clasp_mm": 192.11013615131378,
+            "horn_to_mantle_mm": 105.06361722946167,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.8939358522184193,
+            "peak_knee_height_mm": 869.6720004081726,
+            "head_yaw_deg": -36.016325674331604,
+            "head_forward_to_clasp_deg": 31.020728210054855,
+            "horn_to_clasp_mm": 192.4595832824707,
+            "horn_to_mantle_mm": 105.26712238788605,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.8939584949985147,
+            "peak_knee_height_mm": 869.6615099906921,
+            "head_yaw_deg": -36.55017411844661,
+            "head_forward_to_clasp_deg": 31.07502479886187,
+            "horn_to_clasp_mm": 192.8073614835739,
+            "horn_to_mantle_mm": 105.47823458909988,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.8938882383517921,
+            "peak_knee_height_mm": 869.6515560150146,
+            "head_yaw_deg": -37.08969172976154,
+            "head_forward_to_clasp_deg": 31.12889791594035,
+            "horn_to_clasp_mm": 193.15004348754883,
+            "horn_to_mantle_mm": 105.69492727518082,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.8939099498093128,
+            "peak_knee_height_mm": 869.6410655975342,
+            "head_yaw_deg": -37.62964752061159,
+            "head_forward_to_clasp_deg": 31.1817738254,
+            "horn_to_clasp_mm": 193.48418712615967,
+            "horn_to_mantle_mm": 105.91425746679306,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.89386006584391,
+            "peak_knee_height_mm": 869.6309924125671,
+            "head_yaw_deg": -38.16487519370088,
+            "head_forward_to_clasp_deg": 31.23315733852601,
+            "horn_to_clasp_mm": 193.32413375377655,
+            "horn_to_mantle_mm": 106.134794652462,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.8939089602790773,
+            "peak_knee_height_mm": 869.6210384368896,
+            "head_yaw_deg": -38.69018674669114,
+            "head_forward_to_clasp_deg": 31.28249862509018,
+            "horn_to_clasp_mm": 193.0931806564331,
+            "horn_to_mantle_mm": 106.35393112897873,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.8939243853092194,
+            "peak_knee_height_mm": 869.6116805076599,
+            "head_yaw_deg": -39.2005716186715,
+            "head_forward_to_clasp_deg": 31.329189798256387,
+            "horn_to_clasp_mm": 192.85792112350464,
+            "horn_to_mantle_mm": 106.56923800706863,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.8938162354752421,
+            "peak_knee_height_mm": 869.6019053459167,
+            "head_yaw_deg": -39.69099355383437,
+            "head_forward_to_clasp_deg": 31.372564914580554,
+            "horn_to_clasp_mm": 192.620187997818,
+            "horn_to_mantle_mm": 106.77827894687653,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.8937747916206717,
+            "peak_knee_height_mm": 869.5935010910034,
+            "head_yaw_deg": -40.15680870147726,
+            "head_forward_to_clasp_deg": 31.412084389118245,
+            "horn_to_clasp_mm": 192.38272309303284,
+            "horn_to_mantle_mm": 106.97920620441437,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.8939291583374143,
+            "peak_knee_height_mm": 869.5851564407349,
+            "head_yaw_deg": -40.59351069672263,
+            "head_forward_to_clasp_deg": 31.447099353898317,
+            "horn_to_clasp_mm": 192.14749336242676,
+            "horn_to_mantle_mm": 107.16944187879562,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.8938340470194817,
+            "peak_knee_height_mm": 869.5775866508484,
+            "head_yaw_deg": -40.996821104238144,
+            "head_forward_to_clasp_deg": 31.47709071454384,
+            "horn_to_clasp_mm": 191.91689789295197,
+            "horn_to_mantle_mm": 107.3467954993248,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.8939060498960316,
+            "peak_knee_height_mm": 869.5669770240784,
+            "head_yaw_deg": -41.362469318061095,
+            "head_forward_to_clasp_deg": 31.501628169137113,
+            "horn_to_clasp_mm": 191.69335067272186,
+            "horn_to_mantle_mm": 107.50895738601685,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.8938660030253232,
+            "peak_knee_height_mm": 866.9798374176025,
+            "head_yaw_deg": -41.417072564922876,
+            "head_forward_to_clasp_deg": 31.637227914729376,
+            "horn_to_clasp_mm": 191.86796247959137,
+            "horn_to_mantle_mm": 107.40281641483307,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.8938890532590449,
+            "peak_knee_height_mm": 859.8891496658325,
+            "head_yaw_deg": -40.96213735478912,
+            "head_forward_to_clasp_deg": 31.973362014353214,
+            "horn_to_clasp_mm": 192.72544980049133,
+            "horn_to_mantle_mm": 106.84992372989655,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.8939305553212762,
+            "peak_knee_height_mm": 848.6527800559998,
+            "head_yaw_deg": -40.04738893778911,
+            "head_forward_to_clasp_deg": 32.50452875063218,
+            "horn_to_clasp_mm": 194.19361650943756,
+            "horn_to_mantle_mm": 105.91718554496765,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.8938218816183507,
+            "peak_knee_height_mm": 833.6261510848999,
+            "head_yaw_deg": -38.7234927977738,
+            "head_forward_to_clasp_deg": 33.23242884066961,
+            "horn_to_clasp_mm": 193.85966658592224,
+            "horn_to_mantle_mm": 104.68447208404541,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.8939146646298468,
+            "peak_knee_height_mm": 815.2139186859131,
+            "head_yaw_deg": -37.04133167629204,
+            "head_forward_to_clasp_deg": 34.1605695866043,
+            "horn_to_clasp_mm": 192.92983412742615,
+            "horn_to_mantle_mm": 103.2419428229332,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.8937667589634657,
+            "peak_knee_height_mm": 793.9085364341736,
+            "head_yaw_deg": -35.051646106287464,
+            "head_forward_to_clasp_deg": 35.289753535663735,
+            "horn_to_clasp_mm": 191.27047061920166,
+            "horn_to_mantle_mm": 101.6857698559761,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.8941125706769526,
+            "peak_knee_height_mm": 770.301878452301,
+            "head_yaw_deg": -32.80469046762077,
+            "head_forward_to_clasp_deg": 36.61450287613356,
+            "horn_to_clasp_mm": 189.42399322986603,
+            "horn_to_mantle_mm": 100.1155823469162,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.8940058178268373,
+            "peak_knee_height_mm": 745.0743913650513,
+            "head_yaw_deg": -30.34984182818833,
+            "head_forward_to_clasp_deg": 38.12162509763189,
+            "horn_to_clasp_mm": 187.47270107269287,
+            "horn_to_mantle_mm": 98.62818568944931,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.8939990657381713,
+            "peak_knee_height_mm": 718.9602851867676,
+            "head_yaw_deg": -27.7356243808234,
+            "head_forward_to_clasp_deg": 39.78935921746307,
+            "horn_to_clasp_mm": 185.4732632637024,
+            "horn_to_mantle_mm": 97.31294959783554,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.8941369014792144,
+            "peak_knee_height_mm": 692.7031874656677,
+            "head_yaw_deg": -25.009733295314188,
+            "head_forward_to_clasp_deg": 41.58848227126321,
+            "horn_to_clasp_mm": 183.47930908203125,
+            "horn_to_mantle_mm": 96.2461605668068,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.8940125117078424,
+            "peak_knee_height_mm": 667.0079231262207,
+            "head_yaw_deg": -22.219170460527447,
+            "head_forward_to_clasp_deg": 43.48305721871427,
+            "horn_to_clasp_mm": 181.54019117355347,
+            "horn_to_mantle_mm": 95.42208909988403,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.893964956048876,
+            "peak_knee_height_mm": 642.5049901008606,
+            "head_yaw_deg": -19.41064002768727,
+            "head_forward_to_clasp_deg": 45.43215073612038,
+            "horn_to_clasp_mm": 179.6986609697342,
+            "horn_to_mantle_mm": 94.74509209394455,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.8941010455600917,
+            "peak_knee_height_mm": 619.7255849838257,
+            "head_yaw_deg": -16.63052117995219,
+            "head_forward_to_clasp_deg": 47.39123682028221,
+            "horn_to_clasp_mm": 177.99074947834015,
+            "horn_to_mantle_mm": 94.21468526124954,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.8940041298046708,
+            "peak_knee_height_mm": 599.0924835205078,
+            "head_yaw_deg": -13.925471797185859,
+            "head_forward_to_clasp_deg": 49.31325546781838,
+            "horn_to_clasp_mm": 175.9248822927475,
+            "horn_to_mantle_mm": 93.82373094558716,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.8939563995227218,
+            "peak_knee_height_mm": 580.9209942817688,
+            "head_yaw_deg": -11.34265412488867,
+            "head_forward_to_clasp_deg": 51.149828448837695,
+            "horn_to_clasp_mm": 173.96193742752075,
+            "horn_to_mantle_mm": 93.55860203504562,
+            "knot_to_sash_mm": 20.33451199531555
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.8940563420765102,
+            "peak_knee_height_mm": 565.4273629188538,
+            "head_yaw_deg": -8.929704403595549,
+            "head_forward_to_clasp_deg": 52.851973061707405,
+            "horn_to_clasp_mm": 172.2118854522705,
+            "horn_to_mantle_mm": 92.90730953216553,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.8941629785113037,
+            "peak_knee_height_mm": 552.7390837669373,
+            "head_yaw_deg": -6.735062085677585,
+            "head_forward_to_clasp_deg": 54.37042998213337,
+            "horn_to_clasp_mm": 170.69625854492188,
+            "horn_to_mantle_mm": 91.77090972661972,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.8941178675740957,
+            "peak_knee_height_mm": 542.9065227508545,
+            "head_yaw_deg": -4.807974841196246,
+            "head_forward_to_clasp_deg": 55.65641799906337,
+            "horn_to_clasp_mm": 169.43131387233734,
+            "horn_to_mantle_mm": 90.97058326005936,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.8940992411226034,
+            "peak_knee_height_mm": 535.9146595001221,
+            "head_yaw_deg": -3.1982897849779,
+            "head_forward_to_clasp_deg": 56.66171256186253,
+            "horn_to_clasp_mm": 168.42898726463318,
+            "horn_to_mantle_mm": 90.4577448964119,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.8939460385590792,
+            "peak_knee_height_mm": 531.703770160675,
+            "head_yaw_deg": -1.956363988974332,
+            "head_forward_to_clasp_deg": 57.339035101096016,
+            "horn_to_clasp_mm": 167.700856924057,
+            "horn_to_mantle_mm": 90.17518162727356,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.8941104752011597,
+            "peak_knee_height_mm": 530.2255749702454,
+            "head_yaw_deg": -1.1330471648810894,
+            "head_forward_to_clasp_deg": 57.64227500967707,
+            "horn_to_clasp_mm": 167.26087033748627,
+            "horn_to_mantle_mm": 90.07855504751205,
+            "knot_to_sash_mm": 20.334498956799507
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.8940328843891621,
+            "peak_knee_height_mm": 530.3422212600708,
+            "head_yaw_deg": -0.5685105795805396,
+            "head_forward_to_clasp_deg": 57.71278305247911,
+            "horn_to_clasp_mm": 166.99640452861786,
+            "horn_to_mantle_mm": 90.08796513080597,
+            "knot_to_sash_mm": 20.334508270025253
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.893923919647932,
+            "peak_knee_height_mm": 530.4689407348633,
+            "head_yaw_deg": -1.9616061038593816e-06,
+            "head_forward_to_clasp_deg": 57.785244529383775,
+            "horn_to_clasp_mm": 166.74037277698517,
+            "horn_to_mantle_mm": 90.09653329849243,
+            "knot_to_sash_mm": 20.334498956799507
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.89385,
+            0.89414
+          ],
+          "peak_knee_height_mm": [
+            529.17117,
+            531.75628
+          ],
+          "head_yaw_deg": [
+            -5.80015,
+            5.80595
+          ],
+          "head_forward_to_clasp_deg": [
+            57.24495,
+            58.77591
+          ],
+          "horn_to_clasp_mm": [
+            164.9521,
+            170.34984
+          ],
+          "horn_to_mantle_mm": [
+            89.4662,
+            90.11306
+          ],
+          "knot_to_sash_mm": [
+            20.3345,
+            20.33451
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.89352,
+            4.02258
+          ],
+          "peak_knee_height_mm": [
+            527.74251,
+            593.85389
+          ],
+          "head_yaw_deg": [
+            -5.79339,
+            5.82248
+          ],
+          "head_forward_to_clasp_deg": [
+            59.66542,
+            61.08894
+          ],
+          "horn_to_clasp_mm": [
+            167.08474,
+            172.44688
+          ],
+          "horn_to_mantle_mm": [
+            87.64958,
+            88.35039
+          ],
+          "knot_to_sash_mm": [
+            20.3345,
+            20.33451
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.89384,
+            0.89427
+          ],
+          "peak_knee_height_mm": [
+            493.076,
+            545.51852
+          ],
+          "head_yaw_deg": [
+            -0.0,
+            90.0
+          ],
+          "head_forward_to_clasp_deg": [
+            52.92815,
+            64.10134
+          ],
+          "horn_to_clasp_mm": [
+            158.35695,
+            178.72003
+          ],
+          "horn_to_mantle_mm": [
+            89.36843,
+            93.4316
+          ],
+          "knot_to_sash_mm": [
+            20.33447,
+            20.33452
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.89376,
+            0.89429
+          ],
+          "peak_knee_height_mm": [
+            531.11249,
+            573.06802
+          ],
+          "head_yaw_deg": [
+            -5.76571,
+            5.77839
+          ],
+          "head_forward_to_clasp_deg": [
+            57.96023,
+            59.45669
+          ],
+          "horn_to_clasp_mm": [
+            165.58579,
+            170.97375
+          ],
+          "horn_to_mantle_mm": [
+            88.92584,
+            89.59116
+          ],
+          "knot_to_sash_mm": [
+            20.3345,
+            20.33451
+          ]
+        }
+      }
+    },
+    "scope": "named clearances and garment attachment samples through actual exported clips; no continuous contact solver"
+  },
+  "120m": {
+    "sha256": "4777ca4bf2b4242d2bd78595906ccad62ecce9c8d58941c277ddaa94d46ee0ff",
+    "triangles_by_section": {
+      "ridged horn": 104,
+      "Double shoulder mantle": 96,
+      "arm": 76,
+      "Ivory sash": 40,
+      "Pilot clasp": 6,
+      "hand": 30,
+      "Overlapping hip pleats": 16,
+      "sandal": 82,
+      "leg": 83,
+      "Fringed sash ends": 14,
+      "Stepped skirt": 88
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_541_shoal": {
+        "frames": 65,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.22733,
+            1.2277
+          ],
+          "peak_knee_height_mm": [
+            530.22557,
+            869.70073
+          ],
+          "head_yaw_deg": [
+            -41.41707,
+            2.47074
+          ],
+          "head_forward_to_clasp_deg": [
+            30.85936,
+            58.08858
+          ],
+          "horn_to_clasp_mm": [
+            181.62645,
+            211.27363
+          ],
+          "horn_to_mantle_mm": [
+            90.22838,
+            108.67762
+          ],
+          "knot_to_sash_mm": [
+            30.74894,
+            30.74896
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 1.227495027706027,
+            "peak_knee_height_mm": 530.4689407348633,
+            "head_yaw_deg": -1.9616061038593816e-06,
+            "head_forward_to_clasp_deg": 57.785244529383775,
+            "horn_to_clasp_mm": 182.70137906074524,
+            "horn_to_mantle_mm": 90.27037769556046,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 1,
+            "floor_mm": 1.2277038767933846,
+            "peak_knee_height_mm": 530.5957794189453,
+            "head_yaw_deg": 0.568573953595309,
+            "head_forward_to_clasp_deg": 57.86032196874056,
+            "horn_to_clasp_mm": 182.423397898674,
+            "horn_to_mantle_mm": 90.28956294059753,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 2,
+            "floor_mm": 1.2276452034711838,
+            "peak_knee_height_mm": 530.7210683822632,
+            "head_yaw_deg": 1.1317666720986364,
+            "head_forward_to_clasp_deg": 57.93720257803822,
+            "horn_to_clasp_mm": 182.15808272361755,
+            "horn_to_mantle_mm": 90.30614793300629,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 3,
+            "floor_mm": 1.2275795452296734,
+            "peak_knee_height_mm": 530.8439135551453,
+            "head_yaw_deg": 1.684146621733014,
+            "head_forward_to_clasp_deg": 58.015094055333044,
+            "horn_to_clasp_mm": 181.90857768058777,
+            "horn_to_mantle_mm": 90.32034873962402,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 4,
+            "floor_mm": 1.227534026838839,
+            "peak_knee_height_mm": 530.9930443763733,
+            "head_yaw_deg": 2.215238615992235,
+            "head_forward_to_clasp_deg": 58.08858006061321,
+            "horn_to_clasp_mm": 181.6800832748413,
+            "horn_to_mantle_mm": 90.33422917127609,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 5,
+            "floor_mm": 1.2276654597371817,
+            "peak_knee_height_mm": 532.6274633407593,
+            "head_yaw_deg": 2.470738901747359,
+            "head_forward_to_clasp_deg": 57.93511937034137,
+            "horn_to_clasp_mm": 181.62645399570465,
+            "horn_to_mantle_mm": 90.4368981719017,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 6,
+            "floor_mm": 1.2275369372218847,
+            "peak_knee_height_mm": 536.5270376205444,
+            "head_yaw_deg": 2.333825142086639,
+            "head_forward_to_clasp_deg": 57.45425356220496,
+            "horn_to_clasp_mm": 181.8205714225769,
+            "horn_to_mantle_mm": 90.672068297863,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 7,
+            "floor_mm": 1.2276031775400043,
+            "peak_knee_height_mm": 542.7258014678955,
+            "head_yaw_deg": 1.8345172478517542,
+            "head_forward_to_clasp_deg": 56.677517619601936,
+            "horn_to_clasp_mm": 182.25055932998657,
+            "horn_to_mantle_mm": 91.03499352931976,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.2276620836928487,
+            "peak_knee_height_mm": 551.2714982032776,
+            "head_yaw_deg": 1.0027601613212054,
+            "head_forward_to_clasp_deg": 55.637710110926704,
+            "horn_to_clasp_mm": 182.90971219539642,
+            "horn_to_mantle_mm": 91.54868870973587,
+            "knot_to_sash_mm": 30.748942866921425
+          },
+          {
+            "frame": 9,
+            "floor_mm": 1.2275532353669405,
+            "peak_knee_height_mm": 562.1832013130188,
+            "head_yaw_deg": -0.13155358621190755,
+            "head_forward_to_clasp_deg": 54.368623397097906,
+            "horn_to_clasp_mm": 183.7945133447647,
+            "horn_to_mantle_mm": 92.25732088088989,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 10,
+            "floor_mm": 1.227651722729206,
+            "peak_knee_height_mm": 575.4375457763672,
+            "head_yaw_deg": -1.5385515903308473,
+            "head_forward_to_clasp_deg": 52.90495142400461,
+            "horn_to_clasp_mm": 184.89916622638702,
+            "horn_to_mantle_mm": 93.1960940361023,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 11,
+            "floor_mm": 1.227624132297933,
+            "peak_knee_height_mm": 590.9593105316162,
+            "head_yaw_deg": -3.188361580946108,
+            "head_forward_to_clasp_deg": 51.28219751495254,
+            "horn_to_clasp_mm": 186.21766567230225,
+            "horn_to_mantle_mm": 94.39701586961746,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 12,
+            "floor_mm": 1.227626227773726,
+            "peak_knee_height_mm": 608.615517616272,
+            "head_yaw_deg": -5.0507652958390175,
+            "head_forward_to_clasp_deg": 49.53642165366479,
+            "horn_to_clasp_mm": 187.7388060092926,
+            "horn_to_mantle_mm": 95.8806648850441,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 13,
+            "floor_mm": 1.2275641784071922,
+            "peak_knee_height_mm": 628.2086372375488,
+            "head_yaw_deg": -7.094952507365852,
+            "head_forward_to_clasp_deg": 47.70425414466013,
+            "horn_to_clasp_mm": 189.44750726222992,
+            "horn_to_mantle_mm": 97.65509516000748,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 14,
+            "floor_mm": 1.2274837354198098,
+            "peak_knee_height_mm": 649.4699120521545,
+            "head_yaw_deg": -9.289434023142459,
+            "head_forward_to_clasp_deg": 45.82263948115917,
+            "horn_to_clasp_mm": 191.32283329963684,
+            "horn_to_mantle_mm": 99.7130498290062,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 15,
+            "floor_mm": 1.227458007633686,
+            "peak_knee_height_mm": 672.056257724762,
+            "head_yaw_deg": -11.601535038009064,
+            "head_forward_to_clasp_deg": 43.92839579788286,
+            "horn_to_clasp_mm": 193.33767890930176,
+            "horn_to_mantle_mm": 102.03102231025696,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 16,
+            "floor_mm": 1.2275641784071922,
+            "peak_knee_height_mm": 695.550799369812,
+            "head_yaw_deg": -13.997139129845124,
+            "head_forward_to_clasp_deg": 42.05802362575574,
+            "horn_to_clasp_mm": 195.46052813529968,
+            "horn_to_mantle_mm": 104.57036644220352,
+            "knot_to_sash_mm": 30.748961493372917
+          },
+          {
+            "frame": 17,
+            "floor_mm": 1.227530068717897,
+            "peak_knee_height_mm": 719.4694876670837,
+            "head_yaw_deg": -16.440577971324185,
+            "head_forward_to_clasp_deg": 40.24689309939472,
+            "horn_to_clasp_mm": 197.6543664932251,
+            "horn_to_mantle_mm": 107.27980732917786,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 18,
+            "floor_mm": 1.2273984029889107,
+            "peak_knee_height_mm": 743.2780265808105,
+            "head_yaw_deg": -18.89435487575869,
+            "head_forward_to_clasp_deg": 38.52868729669173,
+            "horn_to_clasp_mm": 199.87852871418,
+            "horn_to_mantle_mm": 107.2332039475441,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 19,
+            "floor_mm": 1.227575703524053,
+            "peak_knee_height_mm": 766.4139866828918,
+            "head_yaw_deg": -21.319190385295133,
+            "head_forward_to_clasp_deg": 36.93433672930316,
+            "horn_to_clasp_mm": 202.0895630121231,
+            "horn_to_mantle_mm": 107.02512413263321,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 20,
+            "floor_mm": 1.2274865293875337,
+            "peak_knee_height_mm": 788.3152365684509,
+            "head_yaw_deg": -23.67396055831106,
+            "head_forward_to_clasp_deg": 35.49112458786864,
+            "horn_to_clasp_mm": 204.24246788024902,
+            "horn_to_mantle_mm": 106.90594464540482,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 21,
+            "floor_mm": 1.2273835018277168,
+            "peak_knee_height_mm": 808.4506988525391,
+            "head_yaw_deg": -25.9158968230948,
+            "head_forward_to_clasp_deg": 34.221511949473744,
+            "horn_to_clasp_mm": 206.29051327705383,
+            "horn_to_mantle_mm": 106.86655342578888,
+            "knot_to_sash_mm": 30.748941004276276
+          },
+          {
+            "frame": 22,
+            "floor_mm": 1.22746336273849,
+            "peak_knee_height_mm": 826.3431787490845,
+            "head_yaw_deg": -28.001055967211162,
+            "head_forward_to_clasp_deg": 33.14251281534098,
+            "horn_to_clasp_mm": 208.1880420446396,
+            "horn_to_mantle_mm": 106.89420253038406,
+            "knot_to_sash_mm": 30.748942866921425
+          },
+          {
+            "frame": 23,
+            "floor_mm": 1.2274556793272495,
+            "peak_knee_height_mm": 841.5813446044922,
+            "head_yaw_deg": -29.884495368903924,
+            "head_forward_to_clasp_deg": 32.265478959870904,
+            "horn_to_clasp_mm": 209.88929271697998,
+            "horn_to_mantle_mm": 106.97203129529953,
+            "knot_to_sash_mm": 30.748941004276276
+          },
+          {
+            "frame": 24,
+            "floor_mm": 1.227490371093154,
+            "peak_knee_height_mm": 853.82080078125,
+            "head_yaw_deg": -31.520672911984022,
+            "head_forward_to_clasp_deg": 31.59658145897863,
+            "horn_to_clasp_mm": 210.1229578256607,
+            "horn_to_mantle_mm": 107.08083212375641,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 25,
+            "floor_mm": 1.2275314657017589,
+            "peak_knee_height_mm": 862.7668023109436,
+            "head_yaw_deg": -32.864368511769165,
+            "head_forward_to_clasp_deg": 31.13823819963034,
+            "horn_to_clasp_mm": 208.5748165845871,
+            "horn_to_mantle_mm": 107.2012335062027,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 26,
+            "floor_mm": 1.2274599866941571,
+            "peak_knee_height_mm": 868.1458830833435,
+            "head_yaw_deg": -33.87081234938561,
+            "head_forward_to_clasp_deg": 30.891835710227546,
+            "horn_to_clasp_mm": 207.5444608926773,
+            "horn_to_mantle_mm": 107.31363296508789,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 27,
+            "floor_mm": 1.2274691835045815,
+            "peak_knee_height_mm": 869.7007298469543,
+            "head_yaw_deg": -34.49957660285127,
+            "head_forward_to_clasp_deg": 30.859364990913306,
+            "horn_to_clasp_mm": 207.0884108543396,
+            "horn_to_mantle_mm": 107.40191489458084,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 28,
+            "floor_mm": 1.2275644112378359,
+            "peak_knee_height_mm": 869.6914315223694,
+            "head_yaw_deg": -34.98604767771108,
+            "head_forward_to_clasp_deg": 30.91250044756142,
+            "horn_to_clasp_mm": 206.856831908226,
+            "horn_to_mantle_mm": 107.4814572930336,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 29,
+            "floor_mm": 1.2274160981178284,
+            "peak_knee_height_mm": 869.681715965271,
+            "head_yaw_deg": -35.49327391848524,
+            "head_forward_to_clasp_deg": 30.96643845143701,
+            "horn_to_clasp_mm": 206.60465955734253,
+            "horn_to_mantle_mm": 107.56567120552063,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 30,
+            "floor_mm": 1.2274323962628841,
+            "peak_knee_height_mm": 869.6720004081726,
+            "head_yaw_deg": -36.016325674331604,
+            "head_forward_to_clasp_deg": 31.020728210054855,
+            "horn_to_clasp_mm": 206.33414387702942,
+            "horn_to_mantle_mm": 107.65390843153,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 31,
+            "floor_mm": 1.2274791952222586,
+            "peak_knee_height_mm": 869.6615099906921,
+            "head_yaw_deg": -36.55017411844661,
+            "head_forward_to_clasp_deg": 31.07502479886187,
+            "horn_to_clasp_mm": 206.04798197746277,
+            "horn_to_mantle_mm": 107.74541646242142,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 32,
+            "floor_mm": 1.2274015462026,
+            "peak_knee_height_mm": 869.6515560150146,
+            "head_yaw_deg": -37.08969172976154,
+            "head_forward_to_clasp_deg": 31.12889791594035,
+            "horn_to_clasp_mm": 205.7488113641739,
+            "horn_to_mantle_mm": 107.83950984477997,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 33,
+            "floor_mm": 1.227473490871489,
+            "peak_knee_height_mm": 869.6410655975342,
+            "head_yaw_deg": -37.62964752061159,
+            "head_forward_to_clasp_deg": 31.1817738254,
+            "horn_to_clasp_mm": 205.43959736824036,
+            "horn_to_mantle_mm": 107.9353392124176,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 34,
+            "floor_mm": 1.2274652253836393,
+            "peak_knee_height_mm": 869.6309924125671,
+            "head_yaw_deg": -38.16487519370088,
+            "head_forward_to_clasp_deg": 31.23315733852601,
+            "horn_to_clasp_mm": 205.12284338474274,
+            "horn_to_mantle_mm": 108.03177952766418,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 35,
+            "floor_mm": 1.2273978209123015,
+            "peak_knee_height_mm": 869.6210384368896,
+            "head_yaw_deg": -38.69018674669114,
+            "head_forward_to_clasp_deg": 31.28249862509018,
+            "horn_to_clasp_mm": 204.80181276798248,
+            "horn_to_mantle_mm": 108.12807083129883,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 36,
+            "floor_mm": 1.227503758855164,
+            "peak_knee_height_mm": 869.6116805076599,
+            "head_yaw_deg": -39.2005716186715,
+            "head_forward_to_clasp_deg": 31.329189798256387,
+            "horn_to_clasp_mm": 204.4794112443924,
+            "horn_to_mantle_mm": 108.2233339548111,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 37,
+            "floor_mm": 1.2273952597752213,
+            "peak_knee_height_mm": 869.6019053459167,
+            "head_yaw_deg": -39.69099355383437,
+            "head_forward_to_clasp_deg": 31.372564914580554,
+            "horn_to_clasp_mm": 204.15867865085602,
+            "horn_to_mantle_mm": 108.31620544195175,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 38,
+            "floor_mm": 1.22743786778301,
+            "peak_knee_height_mm": 869.5935010910034,
+            "head_yaw_deg": -40.15680870147726,
+            "head_forward_to_clasp_deg": 31.412084389118245,
+            "horn_to_clasp_mm": 203.84271442890167,
+            "horn_to_mantle_mm": 108.40621590614319,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 39,
+            "floor_mm": 1.22747546993196,
+            "peak_knee_height_mm": 869.5851564407349,
+            "head_yaw_deg": -40.59351069672263,
+            "head_forward_to_clasp_deg": 31.447099353898317,
+            "horn_to_clasp_mm": 203.5343199968338,
+            "horn_to_mantle_mm": 108.4921807050705,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 40,
+            "floor_mm": 1.22747290879488,
+            "peak_knee_height_mm": 869.5775866508484,
+            "head_yaw_deg": -40.996821104238144,
+            "head_forward_to_clasp_deg": 31.47709071454384,
+            "horn_to_clasp_mm": 203.23657989501953,
+            "horn_to_mantle_mm": 108.57291519641876,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 41,
+            "floor_mm": 1.2274017790332437,
+            "peak_knee_height_mm": 869.5669770240784,
+            "head_yaw_deg": -41.362469318061095,
+            "head_forward_to_clasp_deg": 31.501628169137113,
+            "horn_to_clasp_mm": 202.9528021812439,
+            "horn_to_mantle_mm": 108.64746570587158,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 42,
+            "floor_mm": 1.2274467153474689,
+            "peak_knee_height_mm": 866.9798374176025,
+            "head_yaw_deg": -41.417072564922876,
+            "head_forward_to_clasp_deg": 31.637227914729376,
+            "horn_to_clasp_mm": 203.09460163116455,
+            "horn_to_mantle_mm": 108.67761820554733,
+            "knot_to_sash_mm": 30.748941004276276
+          },
+          {
+            "frame": 43,
+            "floor_mm": 1.2274106265977025,
+            "peak_knee_height_mm": 859.8891496658325,
+            "head_yaw_deg": -40.96213735478912,
+            "head_forward_to_clasp_deg": 31.973362014353214,
+            "horn_to_clasp_mm": 203.96295189857483,
+            "horn_to_mantle_mm": 108.63843560218811,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 44,
+            "floor_mm": 1.2274015462026,
+            "peak_knee_height_mm": 848.6527800559998,
+            "head_yaw_deg": -40.04738893778911,
+            "head_forward_to_clasp_deg": 32.50452875063218,
+            "horn_to_clasp_mm": 205.48434555530548,
+            "horn_to_mantle_mm": 108.54889452457428,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 45,
+            "floor_mm": 1.2273334432393312,
+            "peak_knee_height_mm": 833.6261510848999,
+            "head_yaw_deg": -38.7234927977738,
+            "head_forward_to_clasp_deg": 33.23242884066961,
+            "horn_to_clasp_mm": 207.58286118507385,
+            "horn_to_mantle_mm": 108.43443125486374,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 46,
+            "floor_mm": 1.2273762840777636,
+            "peak_knee_height_mm": 815.2139186859131,
+            "head_yaw_deg": -37.04133167629204,
+            "head_forward_to_clasp_deg": 34.1605695866043,
+            "horn_to_clasp_mm": 210.1801037788391,
+            "horn_to_mantle_mm": 108.32273960113525,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 47,
+            "floor_mm": 1.2273932807147503,
+            "peak_knee_height_mm": 793.9085364341736,
+            "head_yaw_deg": -35.051646106287464,
+            "head_forward_to_clasp_deg": 35.289753535663735,
+            "horn_to_clasp_mm": 211.27362549304962,
+            "horn_to_mantle_mm": 108.24234038591385,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 48,
+            "floor_mm": 1.2275049230083823,
+            "peak_knee_height_mm": 770.301878452301,
+            "head_yaw_deg": -32.80469046762077,
+            "head_forward_to_clasp_deg": 36.61450287613356,
+            "horn_to_clasp_mm": 209.07817780971527,
+            "horn_to_mantle_mm": 108.21925848722458,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 49,
+            "floor_mm": 1.2275401968508959,
+            "peak_knee_height_mm": 745.0743913650513,
+            "head_yaw_deg": -30.34984182818833,
+            "head_forward_to_clasp_deg": 38.12162509763189,
+            "horn_to_clasp_mm": 206.7185938358307,
+            "horn_to_mantle_mm": 108.27340185642242,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 50,
+            "floor_mm": 1.2274736072868109,
+            "peak_knee_height_mm": 718.9602851867676,
+            "head_yaw_deg": -27.7356243808234,
+            "head_forward_to_clasp_deg": 39.78935921746307,
+            "horn_to_clasp_mm": 204.2519599199295,
+            "horn_to_mantle_mm": 108.41981321573257,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 51,
+            "floor_mm": 1.2276441557332873,
+            "peak_knee_height_mm": 692.7031874656677,
+            "head_yaw_deg": -25.009733295314188,
+            "head_forward_to_clasp_deg": 41.58848227126321,
+            "horn_to_clasp_mm": 201.73537731170654,
+            "horn_to_mantle_mm": 108.41559618711472,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 52,
+            "floor_mm": 1.227493630722165,
+            "peak_knee_height_mm": 667.0079231262207,
+            "head_yaw_deg": -22.219170460527447,
+            "head_forward_to_clasp_deg": 43.48305721871427,
+            "horn_to_clasp_mm": 199.22447204589844,
+            "horn_to_mantle_mm": 105.13957589864731,
+            "knot_to_sash_mm": 30.748941004276276
+          },
+          {
+            "frame": 53,
+            "floor_mm": 1.2274618493393064,
+            "peak_knee_height_mm": 642.5049901008606,
+            "head_yaw_deg": -19.41064002768727,
+            "head_forward_to_clasp_deg": 45.43215073612038,
+            "horn_to_clasp_mm": 196.7720091342926,
+            "horn_to_mantle_mm": 102.08453238010406,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 54,
+            "floor_mm": 1.2276386842131615,
+            "peak_knee_height_mm": 619.7255849838257,
+            "head_yaw_deg": -16.63052117995219,
+            "head_forward_to_clasp_deg": 47.39123682028221,
+            "horn_to_clasp_mm": 194.42671537399292,
+            "horn_to_mantle_mm": 99.3274673819542,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 55,
+            "floor_mm": 1.2274911860004067,
+            "peak_knee_height_mm": 599.0924835205078,
+            "head_yaw_deg": -13.925471797185859,
+            "head_forward_to_clasp_deg": 49.31325546781838,
+            "horn_to_clasp_mm": 192.23123788833618,
+            "horn_to_mantle_mm": 96.9255194067955,
+            "knot_to_sash_mm": 30.748948454856873
+          },
+          {
+            "frame": 56,
+            "floor_mm": 1.2274842010810971,
+            "peak_knee_height_mm": 580.9209942817688,
+            "head_yaw_deg": -11.34265412488867,
+            "head_forward_to_clasp_deg": 51.149828448837695,
+            "horn_to_clasp_mm": 190.22198021411896,
+            "horn_to_mantle_mm": 94.91385519504547,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 57,
+            "floor_mm": 1.227616798132658,
+            "peak_knee_height_mm": 565.4273629188538,
+            "head_yaw_deg": -8.929704403595549,
+            "head_forward_to_clasp_deg": 52.851973061707405,
+            "horn_to_clasp_mm": 188.4276568889618,
+            "horn_to_mantle_mm": 93.30228716135025,
+            "knot_to_sash_mm": 30.74895404279232
+          },
+          {
+            "frame": 58,
+            "floor_mm": 1.2276150519028306,
+            "peak_knee_height_mm": 552.7390837669373,
+            "head_yaw_deg": -6.735062085677585,
+            "head_forward_to_clasp_deg": 54.37042998213337,
+            "horn_to_clasp_mm": 186.8700236082077,
+            "horn_to_mantle_mm": 92.07618981599808,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 59,
+            "floor_mm": 1.227618777193129,
+            "peak_knee_height_mm": 542.9065227508545,
+            "head_yaw_deg": -4.807974841196246,
+            "head_forward_to_clasp_deg": 55.65641799906337,
+            "horn_to_clasp_mm": 185.56497991085052,
+            "horn_to_mantle_mm": 91.20238572359085,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 60,
+            "floor_mm": 1.2276419438421726,
+            "peak_knee_height_mm": 535.9146595001221,
+            "head_yaw_deg": -3.1982897849779,
+            "head_forward_to_clasp_deg": 56.66171256186253,
+            "horn_to_clasp_mm": 184.5245659351349,
+            "horn_to_mantle_mm": 90.63400328159332,
+            "knot_to_sash_mm": 30.748950317502022
+          },
+          {
+            "frame": 61,
+            "floor_mm": 1.2275713961571455,
+            "peak_knee_height_mm": 531.703770160675,
+            "head_yaw_deg": -1.956363988974332,
+            "head_forward_to_clasp_deg": 57.339035101096016,
+            "horn_to_clasp_mm": 183.7603598833084,
+            "horn_to_mantle_mm": 90.32253921031952,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 62,
+            "floor_mm": 1.2277023633942008,
+            "peak_knee_height_mm": 530.2255749702454,
+            "head_yaw_deg": -1.1330471648810894,
+            "head_forward_to_clasp_deg": 57.64227500967707,
+            "horn_to_clasp_mm": 183.28626453876495,
+            "horn_to_mantle_mm": 90.2283787727356,
+            "knot_to_sash_mm": 30.748944729566574
+          },
+          {
+            "frame": 63,
+            "floor_mm": 1.2276232009753585,
+            "peak_knee_height_mm": 530.3422212600708,
+            "head_yaw_deg": -0.5685105795805396,
+            "head_forward_to_clasp_deg": 57.71278305247911,
+            "horn_to_clasp_mm": 182.9894632101059,
+            "horn_to_mantle_mm": 90.24912863969803,
+            "knot_to_sash_mm": 30.748942866921425
+          },
+          {
+            "frame": 64,
+            "floor_mm": 1.227495027706027,
+            "peak_knee_height_mm": 530.4689407348633,
+            "head_yaw_deg": -1.9616061038593816e-06,
+            "head_forward_to_clasp_deg": 57.785244529383775,
+            "horn_to_clasp_mm": 182.70137906074524,
+            "horn_to_mantle_mm": 90.27037769556046,
+            "knot_to_sash_mm": 30.748944729566574
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.22749,
+            1.22771
+          ],
+          "peak_knee_height_mm": [
+            529.17117,
+            531.75628
+          ],
+          "head_yaw_deg": [
+            -5.80015,
+            5.80595
+          ],
+          "head_forward_to_clasp_deg": [
+            57.24495,
+            58.77591
+          ],
+          "horn_to_clasp_mm": [
+            180.67217,
+            186.73019
+          ],
+          "horn_to_mantle_mm": [
+            89.54288,
+            90.35044
+          ],
+          "knot_to_sash_mm": [
+            30.74894,
+            30.74895
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.22697,
+            4.35621
+          ],
+          "peak_knee_height_mm": [
+            527.74251,
+            593.85389
+          ],
+          "head_yaw_deg": [
+            -5.79339,
+            5.82248
+          ],
+          "head_forward_to_clasp_deg": [
+            59.66542,
+            61.08894
+          ],
+          "horn_to_clasp_mm": [
+            183.32864,
+            189.34166
+          ],
+          "horn_to_mantle_mm": [
+            87.53398,
+            88.35971
+          ],
+          "knot_to_sash_mm": [
+            30.74894,
+            30.74895
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.22741,
+            1.22768
+          ],
+          "peak_knee_height_mm": [
+            493.076,
+            545.51852
+          ],
+          "head_yaw_deg": [
+            -0.0,
+            90.0
+          ],
+          "head_forward_to_clasp_deg": [
+            52.92815,
+            64.10134
+          ],
+          "horn_to_clasp_mm": [
+            173.46458,
+            195.70976
+          ],
+          "horn_to_mantle_mm": [
+            89.52716,
+            94.14662
+          ],
+          "knot_to_sash_mm": [
+            30.74891,
+            30.74898
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "ridged horn/Double shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/Pilot clasp": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "ridged horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/sandal": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Stepped skirt/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Overlapping hip pleats/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Double shoulder mantle/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Fringed sash ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.22729,
+            1.2278
+          ],
+          "peak_knee_height_mm": [
+            531.11249,
+            573.06802
+          ],
+          "head_yaw_deg": [
+            -5.76571,
+            5.77839
+          ],
+          "head_forward_to_clasp_deg": [
+            57.96023,
+            59.45669
+          ],
+          "horn_to_clasp_mm": [
+            181.46087,
+            187.50735
+          ],
+          "horn_to_mantle_mm": [
+            88.94431,
+            89.75974
+          ],
+          "knot_to_sash_mm": [
+            30.74894,
+            30.74895
+          ]
+        }
+      }
+    },
+    "scope": "named clearances and garment attachment samples through actual exported clips; no continuous contact solver"
+  }
+}

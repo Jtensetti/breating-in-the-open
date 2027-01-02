@@ -1,0 +1,13 @@
+{
+  "id": "V224",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "050ec3b507379361c7fdb2754ac20221b239976ce9080e58cbb930b90d316429",
+  "evidence": {
+    "smoke": "V224.glb  45 bones  39 meshes  action_V224_auction 90°, idle-loop 11° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V224.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

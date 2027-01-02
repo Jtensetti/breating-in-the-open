@@ -1,0 +1,20 @@
+{
+  "id": "V216",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "4959aeb37846570791fcd62f6790ff7d13b18fe7b9f754b5d2ebdf49dc8f51de",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V216.json",
+    "pairs": [
+      "Left moon half / Right moon half",
+      "Short brush / vented coat skirt",
+      "round ear / Tall felt hat",
+      "vented coat skirt / welted boot",
+      "vented coat skirt / trousers",
+      "paw / vented coat skirt"
+    ],
+    "notes": "bear-variations-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

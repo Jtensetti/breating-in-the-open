@@ -1,0 +1,30 @@
+{
+  "id": "V205",
+  "close_sha256": "432e63951b8042f702e05b141c74373dae1c0eb6512f9b3b7944c4b21a2aa424",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "7a0435b84bd7d348cdff111947845a06760212adaea32be06dd0f4602696c95d",
+      "triangles": 4999,
+      "bytes": 594460
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "b999c7624ac4656c1580b4cdcf04de766f25c65c308ccc143aa3febb2d529855",
+      "triangles": 885,
+      "bytes": 305400
+    }
+  },
+  "validation": "lod/evidence/V205-validation.json",
+  "silhouette": "lod/evidence/V205-silhouettes.json",
+  "render": "lod/evidence/V205-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V205-silhouettes.json",
+  "switch_measurements": "lod/evidence/V205-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Lasso Thrower. 5,221 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V205-validation.json": "defb67498414f5d76fef4bfe5aa260c4bdea45cc0e2e23971599aa4e8c5dc611",
+    "lod/evidence/V205-silhouettes.json": "448892d8baf6d038a94eebdd1f501c2a357914e759ad4633c168cbd2d1fd847f",
+    "lod/evidence/V205-silhouettes.jpg": "0bf0ef5bde1c5aa2a3e6b5ec280396aa2b18029a9a6440a698c52a64fc6cb994"
+  }
+}

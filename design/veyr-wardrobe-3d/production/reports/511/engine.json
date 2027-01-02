@@ -1,0 +1,13 @@
+{
+  "id": "511",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "4c1817d8aa0545bb19e08f2f955c14b61fcf4b5df9bb734e395e88a9a0acc89c",
+  "evidence": {
+    "smoke": "511.glb  45 bones  35 meshes  action_511_winch 95°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 31° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/511.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

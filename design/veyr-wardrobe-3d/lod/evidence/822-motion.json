@@ -1,0 +1,4298 @@
+{
+  "10m": {
+    "sha256": "155dd28929477c4fdf963f151eb423964ea0153a969bf222ea674185a40f3a6e",
+    "triangles_by_section": {
+      "round ear": 496,
+      "Cap cord and tassel": 236,
+      "quilted saddle skirt": 2844,
+      "Long sash fall": 360,
+      "Round saddle tail": 168,
+      "paw": 1184,
+      "Split undercoat": 88,
+      "trousers": 552,
+      "stitched moons": 968,
+      "Rolled fleece collar": 1862,
+      "welted boot": 824
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_822_watch": {
+        "frames": 65,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00012,
+            0.00025
+          ],
+          "left_boot_lift_mm": [
+            149.94055,
+            149.94088
+          ],
+          "left_knee_height_mm": [
+            620.2206,
+            622.93917
+          ],
+          "yaw_degrees": [
+            -46.64974,
+            57.18439
+          ],
+          "ear_collar_gap_mm": [
+            107.62241,
+            119.77272
+          ],
+          "tassel_collar_gap_mm": [
+            59.34275,
+            77.36462
+          ],
+          "skirt_trouser_gap_mm": [
+            47.7064,
+            47.9373
+          ],
+          "sash_paw_gap_mm": [
+            255.16573,
+            337.44094
+          ],
+          "fleece_left_tip_y_mm": [
+            -155.8197,
+            -150.97152
+          ],
+          "fleece_right_tip_y_mm": [
+            -171.52728,
+            -132.01258
+          ],
+          "head_forward_mm": [
+            -27.92818,
+            -4.00295
+          ],
+          "head_height_mm": [
+            1737.26475,
+            1743.59024
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0001710684784939076,
+            "left_boot_lift_mm": 149.94072914123535,
+            "left_knee_height_mm": 621.5993165969849,
+            "yaw_degrees": 9.902730996414346e-07,
+            "ear_collar_gap_mm": 117.17387288808823,
+            "tassel_collar_gap_mm": 70.14331221580505,
+            "skirt_trouser_gap_mm": 47.72665724158287,
+            "sash_paw_gap_mm": 305.8598041534424,
+            "fleece_left_tip_y_mm": -153.29545736312866,
+            "fleece_right_tip_y_mm": -153.29545736312866,
+            "head_forward_mm": -17.093149945139885,
+            "head_height_mm": 1740.442156791687
+          },
+          {
+            "frame": 1,
+            "floor_mm": -3.590130859265628e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 621.7325925827026,
+            "yaw_degrees": -0.3256748559956832,
+            "ear_collar_gap_mm": 117.08437651395798,
+            "tassel_collar_gap_mm": 70.83188742399216,
+            "skirt_trouser_gap_mm": 47.733500599861145,
+            "sash_paw_gap_mm": 309.8129332065582,
+            "fleece_left_tip_y_mm": -153.13665568828583,
+            "fleece_right_tip_y_mm": -155.13131022453308,
+            "head_forward_mm": -18.24796386063099,
+            "head_height_mm": 1740.748405456543
+          },
+          {
+            "frame": 2,
+            "floor_mm": -7.910921340226196e-05,
+            "left_boot_lift_mm": 149.9406099319458,
+            "left_knee_height_mm": 621.8642592430115,
+            "yaw_degrees": -1.957691294052521,
+            "ear_collar_gap_mm": 116.95363372564316,
+            "tassel_collar_gap_mm": 71.91962748765945,
+            "skirt_trouser_gap_mm": 47.74124547839165,
+            "sash_paw_gap_mm": 313.644677400589,
+            "fleece_left_tip_y_mm": -152.97888219356537,
+            "fleece_right_tip_y_mm": -156.85999393463135,
+            "head_forward_mm": -19.382333382964134,
+            "head_height_mm": 1741.050362586975
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00011671177446714864,
+            "left_boot_lift_mm": 149.94055032730103,
+            "left_knee_height_mm": 621.9930052757263,
+            "yaw_degrees": -4.471448378419383,
+            "ear_collar_gap_mm": 115.61353504657745,
+            "tassel_collar_gap_mm": 72.3542794585228,
+            "skirt_trouser_gap_mm": 47.749750316143036,
+            "sash_paw_gap_mm": 317.3154592514038,
+            "fleece_left_tip_y_mm": -152.82376110553741,
+            "fleece_right_tip_y_mm": -158.48863124847412,
+            "head_forward_mm": -20.484337583184242,
+            "head_height_mm": 1741.3454055786133
+          },
+          {
+            "frame": 4,
+            "floor_mm": 2.9827191383446916e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 622.1177577972412,
+            "yaw_degrees": -7.611072467381195,
+            "ear_collar_gap_mm": 115.09867012500763,
+            "tassel_collar_gap_mm": 69.75933909416199,
+            "skirt_trouser_gap_mm": 47.758933156728745,
+            "sash_paw_gap_mm": 320.78737020492554,
+            "fleece_left_tip_y_mm": -152.67369151115417,
+            "fleece_right_tip_y_mm": -160.0155383348465,
+            "head_forward_mm": -21.54250256717205,
+            "head_height_mm": 1741.631269454956
+          },
+          {
+            "frame": 5,
+            "floor_mm": 2.043444169430586e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 622.2370862960815,
+            "yaw_degrees": -11.150447209920813,
+            "ear_collar_gap_mm": 116.01297557353973,
+            "tassel_collar_gap_mm": 67.2520324587822,
+            "skirt_trouser_gap_mm": 47.76879400014877,
+            "sash_paw_gap_mm": 324.01570677757263,
+            "fleece_left_tip_y_mm": -152.53086388111115,
+            "fleece_right_tip_y_mm": -161.43830120563507,
+            "head_forward_mm": -22.545551881194115,
+            "head_height_mm": 1741.904854774475
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.00012598241028172197,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 622.3499774932861,
+            "yaw_degrees": -14.872829099167157,
+            "ear_collar_gap_mm": 117.22373962402344,
+            "tassel_collar_gap_mm": 66.67684018611908,
+            "skirt_trouser_gap_mm": 47.77905344963074,
+            "sash_paw_gap_mm": 326.9292414188385,
+            "fleece_left_tip_y_mm": -152.39794552326202,
+            "fleece_right_tip_y_mm": -162.75639832019806,
+            "head_forward_mm": -23.483557626605034,
+            "head_height_mm": 1742.1646118164062
+          },
+          {
+            "frame": 7,
+            "floor_mm": -7.378235977739678e-05,
+            "left_boot_lift_mm": 149.94055032730103,
+            "left_knee_height_mm": 622.4551200866699,
+            "yaw_degrees": -18.567616114049915,
+            "ear_collar_gap_mm": 115.48256874084473,
+            "tassel_collar_gap_mm": 67.3745721578598,
+            "skirt_trouser_gap_mm": 47.7898046374321,
+            "sash_paw_gap_mm": 329.53572273254395,
+            "fleece_left_tip_y_mm": -152.27729082107544,
+            "fleece_right_tip_y_mm": -163.97105157375336,
+            "head_forward_mm": -24.347564205527306,
+            "head_height_mm": 1742.4076795578003
+          },
+          {
+            "frame": 8,
+            "floor_mm": -1.7559287357471476e-05,
+            "left_boot_lift_mm": 149.9406099319458,
+            "left_knee_height_mm": 622.5520372390747,
+            "yaw_degrees": -22.03257690981335,
+            "ear_collar_gap_mm": 115.09644985198975,
+            "tassel_collar_gap_mm": 68.37859004735947,
+            "skirt_trouser_gap_mm": 47.80082404613495,
+            "sash_paw_gap_mm": 331.8061828613281,
+            "fleece_left_tip_y_mm": -152.1717607975006,
+            "fleece_right_tip_y_mm": -165.08525609970093,
+            "head_forward_mm": -25.13028122484684,
+            "head_height_mm": 1742.6331043243408
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.00010213078383003449,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 622.6397156715393,
+            "yaw_degrees": -25.077808186361544,
+            "ear_collar_gap_mm": 115.80869555473328,
+            "tassel_collar_gap_mm": 70.72073221206665,
+            "skirt_trouser_gap_mm": 47.81204089522362,
+            "sash_paw_gap_mm": 333.7171971797943,
+            "fleece_left_tip_y_mm": -152.08394825458527,
+            "fleece_right_tip_y_mm": -166.10358655452728,
+            "head_forward_mm": -25.82600899040699,
+            "head_height_mm": 1742.8382635116577
+          },
+          {
+            "frame": 10,
+            "floor_mm": 3.851313579161797e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 622.7171421051025,
+            "yaw_degrees": -27.530734696704403,
+            "ear_collar_gap_mm": 116.76070094108582,
+            "tassel_collar_gap_mm": 72.9210302233696,
+            "skirt_trouser_gap_mm": 47.823403030633926,
+            "sash_paw_gap_mm": 335.2488875389099,
+            "fleece_left_tip_y_mm": -152.01586484909058,
+            "fleece_right_tip_y_mm": -167.0304387807846,
+            "head_forward_mm": -26.42914280295372,
+            "head_height_mm": 1743.0213689804077
+          },
+          {
+            "frame": 11,
+            "floor_mm": 3.244187851692004e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 622.7837800979614,
+            "yaw_degrees": -29.240878699921133,
+            "ear_collar_gap_mm": 115.78408628702164,
+            "tassel_collar_gap_mm": 73.80232959985733,
+            "skirt_trouser_gap_mm": 47.83467575907707,
+            "sash_paw_gap_mm": 336.38662099838257,
+            "fleece_left_tip_y_mm": -151.9702970981598,
+            "fleece_right_tip_y_mm": -167.87120699882507,
+            "head_forward_mm": -26.936180889606476,
+            "head_height_mm": 1743.1812286376953
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00011148107148528652,
+            "left_boot_lift_mm": 149.94055032730103,
+            "left_knee_height_mm": 622.8389739990234,
+            "yaw_degrees": -30.08443237787282,
+            "ear_collar_gap_mm": 114.91402983665466,
+            "tassel_collar_gap_mm": 73.78003746271133,
+            "skirt_trouser_gap_mm": 47.84585162997246,
+            "sash_paw_gap_mm": 337.11907267570496,
+            "fleece_left_tip_y_mm": -151.94834768772125,
+            "fleece_right_tip_y_mm": -168.6292290687561,
+            "head_forward_mm": -27.342697605490685,
+            "head_height_mm": 1743.3162927627563
+          },
+          {
+            "frame": 13,
+            "floor_mm": 3.3165115098654496e-07,
+            "left_boot_lift_mm": 149.9406099319458,
+            "left_knee_height_mm": 622.882604598999,
+            "yaw_degrees": -29.968396874433516,
+            "ear_collar_gap_mm": 114.6017536520958,
+            "tassel_collar_gap_mm": 74.24546033143997,
+            "skirt_trouser_gap_mm": 47.85684123635292,
+            "sash_paw_gap_mm": 337.44093775749207,
+            "fleece_left_tip_y_mm": -151.95220708847046,
+            "fleece_right_tip_y_mm": -169.30735111236572,
+            "head_forward_mm": -27.6458989828825,
+            "head_height_mm": 1743.4254884719849
+          },
+          {
+            "frame": 14,
+            "floor_mm": -4.795902341925284e-06,
+            "left_boot_lift_mm": 149.9405801296234,
+            "left_knee_height_mm": 622.9138374328613,
+            "yaw_degrees": -28.83337681306311,
+            "ear_collar_gap_mm": 114.88600075244904,
+            "tassel_collar_gap_mm": 75.37608593702316,
+            "skirt_trouser_gap_mm": 47.86742851138115,
+            "sash_paw_gap_mm": 337.35042810440063,
+            "fleece_left_tip_y_mm": -151.982381939888,
+            "fleece_right_tip_y_mm": -169.905424118042,
+            "head_forward_mm": -27.841903269290924,
+            "head_height_mm": 1743.5078620910645
+          },
+          {
+            "frame": 15,
+            "floor_mm": 4.622576454949012e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 622.9328513145447,
+            "yaw_degrees": -26.655729702817954,
+            "ear_collar_gap_mm": 115.74852466583252,
+            "tassel_collar_gap_mm": 73.26582819223404,
+            "skirt_trouser_gap_mm": 47.87758365273476,
+            "sash_paw_gap_mm": 336.85103058815,
+            "fleece_left_tip_y_mm": -152.0398110151291,
+            "fleece_right_tip_y_mm": -170.42146623134613,
+            "head_forward_mm": -27.928175404667854,
+            "head_height_mm": 1743.5630559921265
+          },
+          {
+            "frame": 16,
+            "floor_mm": -4.568026668039238e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 622.9391694068909,
+            "yaw_degrees": -23.44855783319016,
+            "ear_collar_gap_mm": 114.29664492607117,
+            "tassel_collar_gap_mm": 71.10895216464996,
+            "skirt_trouser_gap_mm": 47.88722097873688,
+            "sash_paw_gap_mm": 335.94951033592224,
+            "fleece_left_tip_y_mm": -152.1240621805191,
+            "fleece_right_tip_y_mm": -170.8502173423767,
+            "head_forward_mm": -27.901628986001015,
+            "head_height_mm": 1743.590235710144
+          },
+          {
+            "frame": 17,
+            "floor_mm": 4.622576454949012e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 622.9328513145447,
+            "yaw_degrees": -19.261318233694485,
+            "ear_collar_gap_mm": 113.2691502571106,
+            "tassel_collar_gap_mm": 69.66843456029892,
+            "skirt_trouser_gap_mm": 47.89621755480766,
+            "sash_paw_gap_mm": 334.65781807899475,
+            "fleece_left_tip_y_mm": -152.23486721515656,
+            "fleece_right_tip_y_mm": -171.18431627750397,
+            "head_forward_mm": -27.760623022913933,
+            "head_height_mm": 1743.5896396636963
+          },
+          {
+            "frame": 18,
+            "floor_mm": -4.795902341925284e-06,
+            "left_boot_lift_mm": 149.9405801296234,
+            "left_knee_height_mm": 622.9138374328613,
+            "yaw_degrees": -14.178352878248184,
+            "ear_collar_gap_mm": 114.24025148153305,
+            "tassel_collar_gap_mm": 69.55862790346146,
+            "skirt_trouser_gap_mm": 47.90451005101204,
+            "sash_paw_gap_mm": 332.9894244670868,
+            "fleece_left_tip_y_mm": -152.37078070640564,
+            "fleece_right_tip_y_mm": -171.41377925872803,
+            "head_forward_mm": -27.50401198863983,
+            "head_height_mm": 1743.5612678527832
+          },
+          {
+            "frame": 19,
+            "floor_mm": 3.3165115098654496e-07,
+            "left_boot_lift_mm": 149.9406099319458,
+            "left_knee_height_mm": 622.882604598999,
+            "yaw_degrees": -8.316295546532094,
+            "ear_collar_gap_mm": 115.17933011054993,
+            "tassel_collar_gap_mm": 74.08684492111206,
+            "skirt_trouser_gap_mm": 47.91199788451195,
+            "sash_paw_gap_mm": 330.96402883529663,
+            "fleece_left_tip_y_mm": -152.53037214279175,
+            "fleece_right_tip_y_mm": -171.52728140354156,
+            "head_forward_mm": -27.132606133818626,
+            "head_height_mm": 1743.5052394866943
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00011148107148528652,
+            "left_boot_lift_mm": 149.94055032730103,
+            "left_knee_height_mm": 622.8389739990234,
+            "yaw_degrees": -1.8205044559327965,
+            "ear_collar_gap_mm": 115.07395654916763,
+            "tassel_collar_gap_mm": 77.36461609601974,
+            "skirt_trouser_gap_mm": 47.918614000082016,
+            "sash_paw_gap_mm": 328.6019265651703,
+            "fleece_left_tip_y_mm": -152.71136164665222,
+            "fleece_right_tip_y_mm": -171.51230573654175,
+            "head_forward_mm": -26.648489758372307,
+            "head_height_mm": 1743.4219121932983
+          },
+          {
+            "frame": 21,
+            "floor_mm": 3.244187851692004e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 622.7837800979614,
+            "yaw_degrees": 5.139418396839179,
+            "ear_collar_gap_mm": 115.38168787956238,
+            "tassel_collar_gap_mm": 74.83259588479996,
+            "skirt_trouser_gap_mm": 47.924283891916275,
+            "sash_paw_gap_mm": 325.92758536338806,
+            "fleece_left_tip_y_mm": -152.9112309217453,
+            "fleece_right_tip_y_mm": -171.35630548000336,
+            "head_forward_mm": -26.055868715047836,
+            "head_height_mm": 1743.3122396469116
+          },
+          {
+            "frame": 22,
+            "floor_mm": 3.851313579161797e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 622.7171421051025,
+            "yaw_degrees": 12.374821617385432,
+            "ear_collar_gap_mm": 115.79900234937668,
+            "tassel_collar_gap_mm": 72.89966940879822,
+            "skirt_trouser_gap_mm": 47.92901501059532,
+            "sash_paw_gap_mm": 322.96761870384216,
+            "fleece_left_tip_y_mm": -152.76093780994415,
+            "fleece_right_tip_y_mm": -170.6872582435608,
+            "head_forward_mm": -25.360198691487312,
+            "head_height_mm": 1743.1763410568237
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.00010213078383003449,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 622.6397156715393,
+            "yaw_degrees": 19.683537450471743,
+            "ear_collar_gap_mm": 115.02600461244583,
+            "tassel_collar_gap_mm": 74.27356392145157,
+            "skirt_trouser_gap_mm": 47.932688146829605,
+            "sash_paw_gap_mm": 319.7517991065979,
+            "fleece_left_tip_y_mm": -152.42519974708557,
+            "fleece_right_tip_y_mm": -169.6820855140686,
+            "head_forward_mm": -24.569714441895485,
+            "head_height_mm": 1743.0154085159302
+          },
+          {
+            "frame": 24,
+            "floor_mm": -1.7559287357471476e-05,
+            "left_boot_lift_mm": 149.9406099319458,
+            "left_knee_height_mm": 622.5520372390747,
+            "yaw_degrees": 26.85624528373107,
+            "ear_collar_gap_mm": 114.15667086839676,
+            "tassel_collar_gap_mm": 68.59889626502991,
+            "skirt_trouser_gap_mm": 47.93528839945793,
+            "sash_paw_gap_mm": 316.310852766037,
+            "fleece_left_tip_y_mm": -152.09411084651947,
+            "fleece_right_tip_y_mm": -168.52764785289764,
+            "head_forward_mm": -23.69295433163643,
+            "head_height_mm": 1742.8303956985474
+          },
+          {
+            "frame": 25,
+            "floor_mm": -7.378235977739678e-05,
+            "left_boot_lift_mm": 149.94055032730103,
+            "left_knee_height_mm": 622.4551200866699,
+            "yaw_degrees": 33.68295959320481,
+            "ear_collar_gap_mm": 111.41219735145569,
+            "tassel_collar_gap_mm": 66.50487333536148,
+            "skirt_trouser_gap_mm": 47.93686419725418,
+            "sash_paw_gap_mm": 312.6785457134247,
+            "fleece_left_tip_y_mm": -151.78191661834717,
+            "fleece_right_tip_y_mm": -167.2339290380478,
+            "head_forward_mm": -22.740807384252548,
+            "head_height_mm": 1742.6224946975708
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.00012598241028172197,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 622.3499774932861,
+            "yaw_degrees": 39.95971241902964,
+            "ear_collar_gap_mm": 112.79203742742538,
+            "tassel_collar_gap_mm": 68.28801333904266,
+            "skirt_trouser_gap_mm": 47.9372963309288,
+            "sash_paw_gap_mm": 308.88986587524414,
+            "fleece_left_tip_y_mm": -151.50251984596252,
+            "fleece_right_tip_y_mm": -165.81130027770996,
+            "head_forward_mm": -21.724078804254532,
+            "head_height_mm": 1742.3937320709229
+          },
+          {
+            "frame": 27,
+            "floor_mm": 2.043444169430586e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 622.2370862960815,
+            "yaw_degrees": 45.495439612433,
+            "ear_collar_gap_mm": 111.51795834302902,
+            "tassel_collar_gap_mm": 72.63419777154922,
+            "skirt_trouser_gap_mm": 47.936610877513885,
+            "sash_paw_gap_mm": 304.9817979335785,
+            "fleece_left_tip_y_mm": -151.269793510437,
+            "fleece_right_tip_y_mm": -164.27205502986908,
+            "head_forward_mm": -20.65449394285679,
+            "head_height_mm": 1742.14506149292
+          },
+          {
+            "frame": 28,
+            "floor_mm": 2.9827191383446916e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 622.1177577972412,
+            "yaw_degrees": 50.118008063675795,
+            "ear_collar_gap_mm": 109.48213934898376,
+            "tassel_collar_gap_mm": 70.42551785707474,
+            "skirt_trouser_gap_mm": 47.93483018875122,
+            "sash_paw_gap_mm": 300.99186301231384,
+            "fleece_left_tip_y_mm": -151.09683573246002,
+            "fleece_right_tip_y_mm": -162.62954473495483,
+            "head_forward_mm": -19.544193521142006,
+            "head_height_mm": 1741.878867149353
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00011671177446714864,
+            "left_boot_lift_mm": 149.94055032730103,
+            "left_knee_height_mm": 621.9930052757263,
+            "yaw_degrees": 53.68002655358717,
+            "ear_collar_gap_mm": 108.25929790735245,
+            "tassel_collar_gap_mm": 68.54942440986633,
+            "skirt_trouser_gap_mm": 47.93199896812439,
+            "sash_paw_gap_mm": 296.95868492126465,
+            "fleece_left_tip_y_mm": -150.99447965621948,
+            "fleece_right_tip_y_mm": -160.89826822280884,
+            "head_forward_mm": -18.404889851808548,
+            "head_height_mm": 1741.597294807434
+          },
+          {
+            "frame": 30,
+            "floor_mm": -7.910921340226196e-05,
+            "left_boot_lift_mm": 149.9406099319458,
+            "left_knee_height_mm": 621.8642592430115,
+            "yaw_degrees": 56.063687474015744,
+            "ear_collar_gap_mm": 107.64683783054352,
+            "tassel_collar_gap_mm": 67.23342835903168,
+            "skirt_trouser_gap_mm": 47.9280911386013,
+            "sash_paw_gap_mm": 292.9220199584961,
+            "fleece_left_tip_y_mm": -150.97151696681976,
+            "fleece_right_tip_y_mm": -159.0942144393921,
+            "head_forward_mm": -17.24878139793873,
+            "head_height_mm": 1741.3030862808228
+          },
+          {
+            "frame": 31,
+            "floor_mm": -3.590130859265628e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 621.7325925827026,
+            "yaw_degrees": 57.18439317355109,
+            "ear_collar_gap_mm": 107.6224073767662,
+            "tassel_collar_gap_mm": 66.63935631513596,
+            "skirt_trouser_gap_mm": 47.92316630482674,
+            "sash_paw_gap_mm": 288.9203727245331,
+            "fleece_left_tip_y_mm": -151.03302896022797,
+            "fleece_right_tip_y_mm": -157.2336107492447,
+            "head_forward_mm": -16.08712039887905,
+            "head_height_mm": 1740.9988641738892
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0001710684784939076,
+            "left_boot_lift_mm": 149.94072914123535,
+            "left_knee_height_mm": 621.5993165969849,
+            "yaw_degrees": 56.99364528485646,
+            "ear_collar_gap_mm": 107.78065770864487,
+            "tassel_collar_gap_mm": 66.13163650035858,
+            "skirt_trouser_gap_mm": 47.91727289557457,
+            "sash_paw_gap_mm": 284.99314188957214,
+            "fleece_left_tip_y_mm": -151.1811912059784,
+            "fleece_right_tip_y_mm": -155.3344577550888,
+            "head_forward_mm": -14.93159495294094,
+            "head_height_mm": 1740.687608718872
+          },
+          {
+            "frame": 33,
+            "floor_mm": 1.7673357888270402e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 621.4655041694641,
+            "yaw_degrees": 55.48061585993162,
+            "ear_collar_gap_mm": 107.99293220043182,
+            "tassel_collar_gap_mm": 65.76722115278244,
+            "skirt_trouser_gap_mm": 47.91044816374779,
+            "sash_paw_gap_mm": 281.17790818214417,
+            "fleece_left_tip_y_mm": -151.41375362873077,
+            "fleece_right_tip_y_mm": -153.41457724571228,
+            "head_forward_mm": -13.79278115928173,
+            "head_height_mm": 1740.3721809387207
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.00013425503198050137,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 621.3327646255493,
+            "yaw_degrees": 52.67266280865084,
+            "ear_collar_gap_mm": 108.61088335514069,
+            "tassel_collar_gap_mm": 66.1139041185379,
+            "skirt_trouser_gap_mm": 47.90276288986206,
+            "sash_paw_gap_mm": 277.51195430755615,
+            "fleece_left_tip_y_mm": -151.72530710697174,
+            "fleece_right_tip_y_mm": -151.49298310279846,
+            "head_forward_mm": -12.681100517511368,
+            "head_height_mm": 1740.0563955307007
+          },
+          {
+            "frame": 35,
+            "floor_mm": -1.0475602607584733e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 621.2022304534912,
+            "yaw_degrees": 48.63471057690042,
+            "ear_collar_gap_mm": 109.83792692422867,
+            "tassel_collar_gap_mm": 66.86504185199738,
+            "skirt_trouser_gap_mm": 47.89431020617485,
+            "sash_paw_gap_mm": 274.0306258201599,
+            "fleece_left_tip_y_mm": -152.10668742656708,
+            "fleece_right_tip_y_mm": -149.5887190103531,
+            "head_forward_mm": -11.606156826019287,
+            "head_height_mm": 1739.7427558898926
+          },
+          {
+            "frame": 36,
+            "floor_mm": 5.526124624566364e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 621.0751533508301,
+            "yaw_degrees": 43.46720115127268,
+            "ear_collar_gap_mm": 111.77168786525726,
+            "tassel_collar_gap_mm": 68.03933531045914,
+            "skirt_trouser_gap_mm": 47.88513854146004,
+            "sash_paw_gap_mm": 270.7658112049103,
+            "fleece_left_tip_y_mm": -152.54592895507812,
+            "fleece_right_tip_y_mm": -147.7208435535431,
+            "head_forward_mm": -10.576616041362286,
+            "head_height_mm": 1739.4351959228516
+          },
+          {
+            "frame": 37,
+            "floor_mm": 8.382832561437681e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 620.9530234336853,
+            "yaw_degrees": 37.303332525701826,
+            "ear_collar_gap_mm": 114.57453668117523,
+            "tassel_collar_gap_mm": 64.15891647338867,
+            "skirt_trouser_gap_mm": 47.87544906139374,
+            "sash_paw_gap_mm": 267.74904131889343,
+            "fleece_left_tip_y_mm": -153.0289500951767,
+            "fleece_right_tip_y_mm": -145.90856432914734,
+            "head_forward_mm": -9.600454941391945,
+            "head_height_mm": 1739.1369342803955
+          },
+          {
+            "frame": 38,
+            "floor_mm": 7.585080652461329e-05,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 620.8369731903076,
+            "yaw_degrees": 30.30497589613446,
+            "ear_collar_gap_mm": 113.61173540353775,
+            "tassel_collar_gap_mm": 60.979340225458145,
+            "skirt_trouser_gap_mm": 47.86515235900879,
+            "sash_paw_gap_mm": 265.00794291496277,
+            "fleece_left_tip_y_mm": -153.5397619009018,
+            "fleece_right_tip_y_mm": -144.17026937007904,
+            "head_forward_mm": -8.684074506163597,
+            "head_height_mm": 1738.8513088226318
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.00010339340406062547,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 620.7280158996582,
+            "yaw_degrees": 22.65782814914123,
+            "ear_collar_gap_mm": 114.46811258792877,
+            "tassel_collar_gap_mm": 60.58702617883682,
+            "skirt_trouser_gap_mm": 47.8544682264328,
+            "sash_paw_gap_mm": 262.56632804870605,
+            "fleece_left_tip_y_mm": -154.06255424022675,
+            "fleece_right_tip_y_mm": -142.52424240112305,
+            "head_forward_mm": -7.833689451217651,
+            "head_height_mm": 1738.5812997817993
+          },
+          {
+            "frame": 40,
+            "floor_mm": 1.557683049213665e-05,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 620.6274032592773,
+            "yaw_degrees": 14.565769265198307,
+            "ear_collar_gap_mm": 117.9163008928299,
+            "tassel_collar_gap_mm": 66.48687273263931,
+            "skirt_trouser_gap_mm": 47.84342274069786,
+            "sash_paw_gap_mm": 260.4457437992096,
+            "fleece_left_tip_y_mm": -154.58127856254578,
+            "fleece_right_tip_y_mm": -140.9878134727478,
+            "head_forward_mm": -7.054520305246115,
+            "head_height_mm": 1738.3297681808472
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.00014924475522093417,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 620.5360889434814,
+            "yaw_degrees": 6.244440573167751,
+            "ear_collar_gap_mm": 118.00835281610489,
+            "tassel_collar_gap_mm": 64.20259177684784,
+            "skirt_trouser_gap_mm": 47.832224518060684,
+            "sash_paw_gap_mm": 258.664608001709,
+            "fleece_left_tip_y_mm": -155.08127212524414,
+            "fleece_right_tip_y_mm": -139.57718014717102,
+            "head_forward_mm": -6.351344753056765,
+            "head_height_mm": 1738.0996942520142
+          },
+          {
+            "frame": 42,
+            "floor_mm": -3.0800308081779804e-05,
+            "left_boot_lift_mm": 149.9406099319458,
+            "left_knee_height_mm": 620.4548478126526,
+            "yaw_degrees": -2.0851672627496107,
+            "ear_collar_gap_mm": 118.36110055446625,
+            "tassel_collar_gap_mm": 65.2400329709053,
+            "skirt_trouser_gap_mm": 47.820914536714554,
+            "sash_paw_gap_mm": 257.23668932914734,
+            "fleece_left_tip_y_mm": -155.54945170879364,
+            "fleece_right_tip_y_mm": -138.3073627948761,
+            "head_forward_mm": -5.7290419936180115,
+            "head_height_mm": 1737.8934621810913
+          },
+          {
+            "frame": 43,
+            "floor_mm": -4.747963089357654e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 620.3848123550415,
+            "yaw_degrees": -10.203634167426374,
+            "ear_collar_gap_mm": 118.63232403993607,
+            "tassel_collar_gap_mm": 66.31581485271454,
+            "skirt_trouser_gap_mm": 47.809600830078125,
+            "sash_paw_gap_mm": 256.17286562919617,
+            "fleece_left_tip_y_mm": -155.81969916820526,
+            "fleece_right_tip_y_mm": -137.03553378582,
+            "head_forward_mm": -5.1926299929618835,
+            "head_height_mm": 1737.7135753631592
+          },
+          {
+            "frame": 44,
+            "floor_mm": 1.1447824022070563e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 620.3265190124512,
+            "yaw_degrees": -17.89982713772769,
+            "ear_collar_gap_mm": 118.1609034538269,
+            "tassel_collar_gap_mm": 60.0087083876133,
+            "skirt_trouser_gap_mm": 47.79839515686035,
+            "sash_paw_gap_mm": 255.48115372657776,
+            "fleece_left_tip_y_mm": -155.75535595417023,
+            "fleece_right_tip_y_mm": -135.6283724308014,
+            "head_forward_mm": -4.747455473989248,
+            "head_height_mm": 1737.5617027282715
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.00011113789355476911,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 620.2806234359741,
+            "yaw_degrees": -24.977270917031152,
+            "ear_collar_gap_mm": 116.403728723526,
+            "tassel_collar_gap_mm": 59.342749416828156,
+            "skirt_trouser_gap_mm": 47.78742045164108,
+            "sash_paw_gap_mm": 255.1657259464264,
+            "fleece_left_tip_y_mm": -155.67997097969055,
+            "fleece_right_tip_y_mm": -134.42501425743103,
+            "head_forward_mm": -4.399566445499659,
+            "head_height_mm": 1737.4398708343506
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0002515682240300521,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 620.247483253479,
+            "yaw_degrees": -31.260214801232507,
+            "ear_collar_gap_mm": 117.51151084899902,
+            "tassel_collar_gap_mm": 60.12532487511635,
+            "skirt_trouser_gap_mm": 47.7767251431942,
+            "sash_paw_gap_mm": 255.2277147769928,
+            "fleece_left_tip_y_mm": -155.59518337249756,
+            "fleece_right_tip_y_mm": -133.44602286815643,
+            "head_forward_mm": -4.155219066888094,
+            "head_height_mm": 1737.349033355713
+          },
+          {
+            "frame": 47,
+            "floor_mm": -2.4546608301534434e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 620.2272772789001,
+            "yaw_degrees": -36.59881353298562,
+            "ear_collar_gap_mm": 117.50912666320801,
+            "tassel_collar_gap_mm": 63.633061945438385,
+            "skirt_trouser_gap_mm": 47.7665476500988,
+            "sash_paw_gap_mm": 255.66545128822327,
+            "fleece_left_tip_y_mm": -155.50261735916138,
+            "fleece_right_tip_y_mm": -132.70914554595947,
+            "head_forward_mm": -4.021105822175741,
+            "head_height_mm": 1737.2905015945435
+          },
+          {
+            "frame": 48,
+            "floor_mm": 9.512639564945857e-05,
+            "left_boot_lift_mm": 149.94072914123535,
+            "left_knee_height_mm": 620.2206015586853,
+            "yaw_degrees": -40.87382934003188,
+            "ear_collar_gap_mm": 115.96620827913284,
+            "tassel_collar_gap_mm": 62.85995990037918,
+            "skirt_trouser_gap_mm": 47.75687679648399,
+            "sash_paw_gap_mm": 256.47443532943726,
+            "fleece_left_tip_y_mm": -155.40368854999542,
+            "fleece_right_tip_y_mm": -132.22815096378326,
+            "head_forward_mm": -4.002950619906187,
+            "head_height_mm": 1737.2647523880005
+          },
+          {
+            "frame": 49,
+            "floor_mm": -2.4546608301534434e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 620.2272772789001,
+            "yaw_degrees": -44.000005069118856,
+            "ear_collar_gap_mm": 115.72617292404175,
+            "tassel_collar_gap_mm": 63.37276101112366,
+            "skirt_trouser_gap_mm": 47.74780943989754,
+            "sash_paw_gap_mm": 257.6475143432617,
+            "fleece_left_tip_y_mm": -155.29944002628326,
+            "fleece_right_tip_y_mm": -132.01257586479187,
+            "head_forward_mm": -4.106076899915934,
+            "head_height_mm": 1737.272024154663
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0002515682240300521,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 620.247483253479,
+            "yaw_degrees": -45.92882677744959,
+            "ear_collar_gap_mm": 115.7919391989708,
+            "tassel_collar_gap_mm": 63.82988393306732,
+            "skirt_trouser_gap_mm": 47.73947596549988,
+            "sash_paw_gap_mm": 259.1746151447296,
+            "fleece_left_tip_y_mm": -155.19092977046967,
+            "fleece_right_tip_y_mm": -132.06730782985687,
+            "head_forward_mm": -4.333805292844772,
+            "head_height_mm": 1737.3123168945312
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.00011113789355476911,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 620.2806234359741,
+            "yaw_degrees": -46.64974411626499,
+            "ear_collar_gap_mm": 115.95641821622849,
+            "tassel_collar_gap_mm": 64.30809199810028,
+            "skirt_trouser_gap_mm": 47.73196950554848,
+            "sash_paw_gap_mm": 261.0413730144501,
+            "fleece_left_tip_y_mm": -155.07853031158447,
+            "fleece_right_tip_y_mm": -132.3917657136917,
+            "head_forward_mm": -4.687192849814892,
+            "head_height_mm": 1737.3849153518677
+          },
+          {
+            "frame": 52,
+            "floor_mm": 1.1447824022070563e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 620.3265190124512,
+            "yaw_degrees": -46.19037009496075,
+            "ear_collar_gap_mm": 116.1411702632904,
+            "tassel_collar_gap_mm": 64.50995802879333,
+            "skirt_trouser_gap_mm": 47.72524908185005,
+            "sash_paw_gap_mm": 263.180136680603,
+            "fleece_left_tip_y_mm": -154.96280789375305,
+            "fleece_right_tip_y_mm": -132.9808384180069,
+            "head_forward_mm": -5.165022797882557,
+            "head_height_mm": 1737.489104270935
+          },
+          {
+            "frame": 53,
+            "floor_mm": -4.747963089357654e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 620.3848123550415,
+            "yaw_degrees": -44.61568252902091,
+            "ear_collar_gap_mm": 116.36283248662949,
+            "tassel_collar_gap_mm": 64.45910781621933,
+            "skirt_trouser_gap_mm": 47.71950840950012,
+            "sash_paw_gap_mm": 265.63602685928345,
+            "fleece_left_tip_y_mm": -154.8439860343933,
+            "fleece_right_tip_y_mm": -133.82412493228912,
+            "head_forward_mm": -5.762994755059481,
+            "head_height_mm": 1737.6234531402588
+          },
+          {
+            "frame": 54,
+            "floor_mm": -3.0800308081779804e-05,
+            "left_boot_lift_mm": 149.9406099319458,
+            "left_knee_height_mm": 620.4548478126526,
+            "yaw_degrees": -42.025782868192515,
+            "ear_collar_gap_mm": 116.72119051218033,
+            "tassel_collar_gap_mm": 64.57983702421188,
+            "skirt_trouser_gap_mm": 47.714751213788986,
+            "sash_paw_gap_mm": 268.3887481689453,
+            "fleece_left_tip_y_mm": -154.7219753265381,
+            "fleece_right_tip_y_mm": -134.9063217639923,
+            "head_forward_mm": -6.47371681407094,
+            "head_height_mm": 1737.786054611206
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.00014924475522093417,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 620.5360889434814,
+            "yaw_degrees": -38.55286880970931,
+            "ear_collar_gap_mm": 117.63937026262283,
+            "tassel_collar_gap_mm": 64.6771788597107,
+            "skirt_trouser_gap_mm": 47.71105945110321,
+            "sash_paw_gap_mm": 271.4150846004486,
+            "fleece_left_tip_y_mm": -154.59656715393066,
+            "fleece_right_tip_y_mm": -136.20822131633759,
+            "head_forward_mm": -7.287195883691311,
+            "head_height_mm": 1737.9754781723022
+          },
+          {
+            "frame": 56,
+            "floor_mm": 1.557683049213665e-05,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 620.6274032592773,
+            "yaw_degrees": -34.357308423285986,
+            "ear_collar_gap_mm": 119.77272480726242,
+            "tassel_collar_gap_mm": 64.66229259967804,
+            "skirt_trouser_gap_mm": 47.708384692668915,
+            "sash_paw_gap_mm": 274.68860149383545,
+            "fleece_left_tip_y_mm": -154.46774661540985,
+            "fleece_right_tip_y_mm": -137.70700991153717,
+            "head_forward_mm": -8.191613480448723,
+            "head_height_mm": 1738.1888628005981
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.00010339340406062547,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 620.7280158996582,
+            "yaw_degrees": -29.622965895478163,
+            "ear_collar_gap_mm": 118.0417537689209,
+            "tassel_collar_gap_mm": 62.556907534599304,
+            "skirt_trouser_gap_mm": 47.70682752132416,
+            "sash_paw_gap_mm": 278.18092703819275,
+            "fleece_left_tip_y_mm": -154.33500707149506,
+            "fleece_right_tip_y_mm": -139.37650620937347,
+            "head_forward_mm": -9.173060767352581,
+            "head_height_mm": 1738.4239435195923
+          },
+          {
+            "frame": 58,
+            "floor_mm": 7.585080652461329e-05,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 620.8369731903076,
+            "yaw_degrees": -24.552191486641618,
+            "ear_collar_gap_mm": 117.35173314809799,
+            "tassel_collar_gap_mm": 61.88814714550972,
+            "skirt_trouser_gap_mm": 47.706395387649536,
+            "sash_paw_gap_mm": 281.86070919036865,
+            "fleece_left_tip_y_mm": -154.19812500476837,
+            "fleece_right_tip_y_mm": -141.18866622447968,
+            "head_forward_mm": -10.217397473752499,
+            "head_height_mm": 1738.677978515625
+          },
+          {
+            "frame": 59,
+            "floor_mm": 8.382832561437681e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 620.9530234336853,
+            "yaw_degrees": -19.36099612828275,
+            "ear_collar_gap_mm": 118.79338324069977,
+            "tassel_collar_gap_mm": 62.804676592350006,
+            "skirt_trouser_gap_mm": 47.70708084106445,
+            "sash_paw_gap_mm": 285.6941819190979,
+            "fleece_left_tip_y_mm": -154.05721962451935,
+            "fleece_right_tip_y_mm": -143.11367273330688,
+            "head_forward_mm": -11.310755275189877,
+            "head_height_mm": 1738.9482259750366
+          },
+          {
+            "frame": 60,
+            "floor_mm": 5.526124624566364e-05,
+            "left_boot_lift_mm": 149.94066953659058,
+            "left_knee_height_mm": 621.0751533508301,
+            "yaw_degrees": -14.274413883304476,
+            "ear_collar_gap_mm": 116.9452890753746,
+            "tassel_collar_gap_mm": 64.00929391384125,
+            "skirt_trouser_gap_mm": 47.70887270569801,
+            "sash_paw_gap_mm": 289.6459102630615,
+            "fleece_left_tip_y_mm": -153.91187369823456,
+            "fleece_right_tip_y_mm": -145.1202780008316,
+            "head_forward_mm": -12.439494952559471,
+            "head_height_mm": 1739.2319440841675
+          },
+          {
+            "frame": 61,
+            "floor_mm": -1.0475602607584733e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 621.2022304534912,
+            "yaw_degrees": -9.524404519115222,
+            "ear_collar_gap_mm": 116.30388349294662,
+            "tassel_collar_gap_mm": 66.63407385349274,
+            "skirt_trouser_gap_mm": 47.711748629808426,
+            "sash_paw_gap_mm": 293.6779856681824,
+            "fleece_left_tip_y_mm": -153.7623554468155,
+            "fleece_right_tip_y_mm": -147.1766233444214,
+            "head_forward_mm": -13.59173096716404,
+            "head_height_mm": 1739.5262718200684
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00013425503198050137,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 621.3327646255493,
+            "yaw_degrees": -5.352732853850782,
+            "ear_collar_gap_mm": 117.08054691553116,
+            "tassel_collar_gap_mm": 70.52188366651535,
+            "skirt_trouser_gap_mm": 47.715701162815094,
+            "sash_paw_gap_mm": 297.75112867355347,
+            "fleece_left_tip_y_mm": -153.60942482948303,
+            "fleece_right_tip_y_mm": -149.2501199245453,
+            "head_forward_mm": -14.75746650248766,
+            "head_height_mm": 1739.828109741211
+          },
+          {
+            "frame": 63,
+            "floor_mm": 1.7673357888270402e-05,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 621.4655041694641,
+            "yaw_degrees": -2.03106440063747,
+            "ear_collar_gap_mm": 117.52738803625107,
+            "tassel_collar_gap_mm": 70.12636959552765,
+            "skirt_trouser_gap_mm": 47.72070050239563,
+            "sash_paw_gap_mm": 301.82531476020813,
+            "fleece_left_tip_y_mm": -153.45342457294464,
+            "fleece_right_tip_y_mm": -151.30527317523956,
+            "head_forward_mm": -15.927214175462723,
+            "head_height_mm": 1740.1342391967773
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0001710684784939076,
+            "left_boot_lift_mm": 149.94072914123535,
+            "left_knee_height_mm": 621.5993165969849,
+            "yaw_degrees": 9.902730996414346e-07,
+            "ear_collar_gap_mm": 117.17387288808823,
+            "tassel_collar_gap_mm": 70.14331221580505,
+            "skirt_trouser_gap_mm": 47.72665724158287,
+            "sash_paw_gap_mm": 305.8598041534424,
+            "fleece_left_tip_y_mm": -153.29545736312866,
+            "fleece_right_tip_y_mm": -153.29545736312866,
+            "head_forward_mm": -17.093149945139885,
+            "head_height_mm": 1740.442156791687
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0002,
+            0.00034
+          ],
+          "left_boot_lift_mm": [
+            149.94052,
+            149.94091
+          ],
+          "left_knee_height_mm": [
+            620.2206,
+            622.93917
+          ],
+          "yaw_degrees": [
+            -8.69982,
+            8.69429
+          ],
+          "ear_collar_gap_mm": [
+            115.58987,
+            119.36358
+          ],
+          "tassel_collar_gap_mm": [
+            66.22393,
+            74.13191
+          ],
+          "skirt_trouser_gap_mm": [
+            47.7064,
+            47.93728
+          ],
+          "sash_paw_gap_mm": [
+            255.14454,
+            337.45664
+          ],
+          "fleece_left_tip_y_mm": [
+            -155.93004,
+            -151.94683
+          ],
+          "fleece_right_tip_y_mm": [
+            -173.25331,
+            -134.27511
+          ],
+          "head_forward_mm": [
+            -27.92213,
+            -4.21751
+          ],
+          "head_height_mm": [
+            1737.26559,
+            1743.58928
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00019,
+            3.43403
+          ],
+          "left_boot_lift_mm": [
+            149.94067,
+            280.75492
+          ],
+          "left_knee_height_mm": [
+            558.51203,
+            701.93797
+          ],
+          "yaw_degrees": [
+            -8.65456,
+            8.61124
+          ],
+          "ear_collar_gap_mm": [
+            115.99956,
+            121.10306
+          ],
+          "tassel_collar_gap_mm": [
+            50.43068,
+            60.58789
+          ],
+          "skirt_trouser_gap_mm": [
+            14.26216,
+            40.21615
+          ],
+          "sash_paw_gap_mm": [
+            213.99462,
+            467.20418
+          ],
+          "fleece_left_tip_y_mm": [
+            -207.964,
+            -202.74949
+          ],
+          "fleece_right_tip_y_mm": [
+            -223.87365,
+            -186.60504
+          ],
+          "head_forward_mm": [
+            -89.72832,
+            -66.378
+          ],
+          "head_height_mm": [
+            1669.19458,
+            1708.58288
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -9e-05,
+            0.00042
+          ],
+          "left_boot_lift_mm": [
+            149.94067,
+            243.65407
+          ],
+          "left_knee_height_mm": [
+            569.97395,
+            640.89912
+          ],
+          "yaw_degrees": [
+            0.0,
+            90.00001
+          ],
+          "ear_collar_gap_mm": [
+            115.3529,
+            118.2003
+          ],
+          "tassel_collar_gap_mm": [
+            60.87289,
+            73.65216
+          ],
+          "skirt_trouser_gap_mm": [
+            47.70722,
+            47.9359
+          ],
+          "sash_paw_gap_mm": [
+            268.75952,
+            374.7696
+          ],
+          "fleece_left_tip_y_mm": [
+            -153.29546,
+            131.19824
+          ],
+          "fleece_right_tip_y_mm": [
+            -205.02362,
+            -126.51263
+          ],
+          "head_forward_mm": [
+            -26.95237,
+            2.34276
+          ],
+          "head_height_mm": [
+            1691.29622,
+            1740.61012
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -2e-05,
+            0.00023
+          ],
+          "left_boot_lift_mm": [
+            149.9407,
+            252.87434
+          ],
+          "left_knee_height_mm": [
+            587.59439,
+            681.30523
+          ],
+          "yaw_degrees": [
+            -8.6497,
+            8.63414
+          ],
+          "ear_collar_gap_mm": [
+            116.18914,
+            120.26345
+          ],
+          "tassel_collar_gap_mm": [
+            61.17132,
+            69.3572
+          ],
+          "skirt_trouser_gap_mm": [
+            38.25927,
+            47.93005
+          ],
+          "sash_paw_gap_mm": [
+            250.69463,
+            425.77738
+          ],
+          "fleece_left_tip_y_mm": [
+            -170.45885,
+            -166.17787
+          ],
+          "fleece_right_tip_y_mm": [
+            -187.43251,
+            -148.89883
+          ],
+          "head_forward_mm": [
+            -44.75086,
+            -21.08668
+          ],
+          "head_height_mm": [
+            1702.21865,
+            1726.16279
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, head turning, collar-tip compression and named contact diagnostics; not a live solver"
+  },
+  "40m": {
+    "sha256": "c84deddb337b5792cdd3148de4fb0dd1febe5cbb6db116f5880bc0805b3a84b7",
+    "triangles_by_section": {
+      "round ear": 104,
+      "Cap cord and tassel": 90,
+      "quilted saddle skirt": 860,
+      "Long sash fall": 120,
+      "Round saddle tail": 74,
+      "paw": 247,
+      "Split undercoat": 48,
+      "trousers": 200,
+      "stitched moons": 174,
+      "Rolled fleece collar": 390,
+      "welted boot": 280
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_822_watch": {
+        "frames": 65,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.0008,
+            0.00128
+          ],
+          "left_boot_lift_mm": [
+            149.94064,
+            149.94106
+          ],
+          "left_knee_height_mm": [
+            620.22072,
+            622.93929
+          ],
+          "yaw_degrees": [
+            -46.64974,
+            57.1844
+          ],
+          "ear_collar_gap_mm": [
+            110.0741,
+            120.68462
+          ],
+          "tassel_collar_gap_mm": [
+            67.40705,
+            80.38408
+          ],
+          "skirt_trouser_gap_mm": [
+            42.35516,
+            43.1206
+          ],
+          "sash_paw_gap_mm": [
+            254.34855,
+            339.87027
+          ],
+          "fleece_left_tip_y_mm": [
+            -155.81962,
+            -150.97143
+          ],
+          "fleece_right_tip_y_mm": [
+            -171.52721,
+            -132.01252
+          ],
+          "head_forward_mm": [
+            -27.92818,
+            -4.00295
+          ],
+          "head_height_mm": [
+            1737.26463,
+            1743.59012
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0009981175708162482,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.5994358062744,
+            "yaw_degrees": 1.9805461992828687e-06,
+            "ear_collar_gap_mm": 117.45241284370422,
+            "tassel_collar_gap_mm": 74.3204802274704,
+            "skirt_trouser_gap_mm": 42.42139309644699,
+            "sash_paw_gap_mm": 307.55099654197693,
+            "fleece_left_tip_y_mm": -153.2953679561615,
+            "fleece_right_tip_y_mm": -153.2953679561615,
+            "head_forward_mm": -17.093151807785034,
+            "head_height_mm": 1740.4420375823975
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.0010985772860294674,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 621.7326521873474,
+            "yaw_degrees": -0.3256748559956832,
+            "ear_collar_gap_mm": 117.24003404378891,
+            "tassel_collar_gap_mm": 74.96517151594162,
+            "skirt_trouser_gap_mm": 42.444195598363876,
+            "sash_paw_gap_mm": 311.64032220840454,
+            "fleece_left_tip_y_mm": -153.13658118247986,
+            "fleece_right_tip_y_mm": -155.1312357187271,
+            "head_forward_mm": -18.24796199798584,
+            "head_height_mm": 1740.7482862472534
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.0009459326975047588,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 621.864378452301,
+            "yaw_degrees": -1.957691294052521,
+            "ear_collar_gap_mm": 116.9053465127945,
+            "tassel_collar_gap_mm": 75.7225900888443,
+            "skirt_trouser_gap_mm": 42.46984049677849,
+            "sash_paw_gap_mm": 315.5953884124756,
+            "fleece_left_tip_y_mm": -152.9788076877594,
+            "fleece_right_tip_y_mm": -156.85991942882538,
+            "head_forward_mm": -19.382335245609283,
+            "head_height_mm": 1741.0502433776855
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.000975687726167962,
+            "left_boot_lift_mm": 149.94072914123535,
+            "left_knee_height_mm": 621.9931244850159,
+            "yaw_degrees": -4.471448378419383,
+            "ear_collar_gap_mm": 116.60569161176682,
+            "tassel_collar_gap_mm": 76.08309388160706,
+            "skirt_trouser_gap_mm": 42.49802604317665,
+            "sash_paw_gap_mm": 319.3742632865906,
+            "fleece_left_tip_y_mm": -152.82368659973145,
+            "fleece_right_tip_y_mm": -158.48855674266815,
+            "head_forward_mm": -20.48433944582939,
+            "head_height_mm": 1741.3452863693237
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.0010530815188758424,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.1179366111755,
+            "yaw_degrees": -7.6110705042531395,
+            "ear_collar_gap_mm": 116.47386103868484,
+            "tassel_collar_gap_mm": 76.25875622034073,
+            "skirt_trouser_gap_mm": 42.52859205007553,
+            "sash_paw_gap_mm": 322.93540239334106,
+            "fleece_left_tip_y_mm": -152.673602104187,
+            "fleece_right_tip_y_mm": -160.01546382904053,
+            "head_forward_mm": -21.542508155107498,
+            "head_height_mm": 1741.6311502456665
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0009554482858220581,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 622.2371459007263,
+            "yaw_degrees": -11.150446238306765,
+            "ear_collar_gap_mm": 116.60662293434143,
+            "tassel_collar_gap_mm": 76.38271152973175,
+            "skirt_trouser_gap_mm": 42.56117716431618,
+            "sash_paw_gap_mm": 326.24006271362305,
+            "fleece_left_tip_y_mm": -152.53078937530518,
+            "fleece_right_tip_y_mm": -161.4382266998291,
+            "head_forward_mm": -22.545553743839264,
+            "head_height_mm": 1741.9047355651855
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.0011341675190124079,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.3500967025757,
+            "yaw_degrees": -14.872827125225285,
+            "ear_collar_gap_mm": 117.06114560365677,
+            "tassel_collar_gap_mm": 76.48915797472,
+            "skirt_trouser_gap_mm": 42.595356702804565,
+            "sash_paw_gap_mm": 329.2516767978668,
+            "fleece_left_tip_y_mm": -152.39785611629486,
+            "fleece_right_tip_y_mm": -162.7563089132309,
+            "head_forward_mm": -23.483559489250183,
+            "head_height_mm": 1742.1644926071167
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0008000101274774352,
+            "left_boot_lift_mm": 149.9406397342682,
+            "left_knee_height_mm": 622.4551796913147,
+            "yaw_degrees": -18.56761799171518,
+            "ear_collar_gap_mm": 117.99249798059464,
+            "tassel_collar_gap_mm": 76.63685083389282,
+            "skirt_trouser_gap_mm": 42.630892246961594,
+            "sash_paw_gap_mm": 331.93761110305786,
+            "fleece_left_tip_y_mm": -152.27721631526947,
+            "fleece_right_tip_y_mm": -163.9709621667862,
+            "head_forward_mm": -24.347564205527306,
+            "head_height_mm": 1742.4077987670898
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.0009697581617729156,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.5521564483643,
+            "yaw_degrees": -22.03257472357583,
+            "ear_collar_gap_mm": 117.89634078741074,
+            "tassel_collar_gap_mm": 76.93539559841156,
+            "skirt_trouser_gap_mm": 42.66750440001488,
+            "sash_paw_gap_mm": 334.26737785339355,
+            "fleece_left_tip_y_mm": -152.17167139053345,
+            "fleece_right_tip_y_mm": -165.08516669273376,
+            "head_forward_mm": -25.13028308749199,
+            "head_height_mm": 1742.6329851150513
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.0010707288993216935,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.6398348808289,
+            "yaw_degrees": -25.077806392117534,
+            "ear_collar_gap_mm": 116.87932163476944,
+            "tassel_collar_gap_mm": 77.31621712446213,
+            "skirt_trouser_gap_mm": 42.704738676548004,
+            "sash_paw_gap_mm": 336.21641993522644,
+            "fleece_left_tip_y_mm": -152.0838588476181,
+            "fleece_right_tip_y_mm": -166.1035120487213,
+            "head_forward_mm": -25.82600899040699,
+            "head_height_mm": 1742.8381443023682
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.0009341678719465563,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.7172017097473,
+            "yaw_degrees": -27.530736528122446,
+            "ear_collar_gap_mm": 116.20273441076279,
+            "tassel_collar_gap_mm": 77.7198076248169,
+            "skirt_trouser_gap_mm": 42.74218901991844,
+            "sash_paw_gap_mm": 337.76405453681946,
+            "fleece_left_tip_y_mm": -152.0157903432846,
+            "fleece_right_tip_y_mm": -167.03037917613983,
+            "head_forward_mm": -26.42914466559887,
+            "head_height_mm": 1743.0212497711182
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.001037931951941573,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.783899307251,
+            "yaw_degrees": -29.240876971198013,
+            "ear_collar_gap_mm": 115.75907468795776,
+            "tassel_collar_gap_mm": 78.12349498271942,
+            "skirt_trouser_gap_mm": 42.77964308857918,
+            "sash_paw_gap_mm": 338.8952314853668,
+            "fleece_left_tip_y_mm": -151.97020769119263,
+            "fleece_right_tip_y_mm": -167.8711473941803,
+            "head_forward_mm": -26.936182752251625,
+            "head_height_mm": 1743.1811094284058
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.000832310320220131,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 622.8390336036682,
+            "yaw_degrees": -30.08443066354052,
+            "ear_collar_gap_mm": 115.45153707265854,
+            "tassel_collar_gap_mm": 78.51618528366089,
+            "skirt_trouser_gap_mm": 42.81657189130783,
+            "sash_paw_gap_mm": 339.59895372390747,
+            "fleece_left_tip_y_mm": -151.94827318191528,
+            "fleece_right_tip_y_mm": -168.62913966178894,
+            "head_forward_mm": -27.342697605490685,
+            "head_height_mm": 1743.3159351348877
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.000939009737521701,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 622.8827238082886,
+            "yaw_degrees": -29.96839515808622,
+            "ear_collar_gap_mm": 115.2259111404419,
+            "tassel_collar_gap_mm": 78.88012379407883,
+            "skirt_trouser_gap_mm": 42.852744460105896,
+            "sash_paw_gap_mm": 339.87027406692505,
+            "fleece_left_tip_y_mm": -151.9521176815033,
+            "fleece_right_tip_y_mm": -169.30727660655975,
+            "head_forward_mm": -27.64589712023735,
+            "head_height_mm": 1743.4253692626953
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.0009297896781390591,
+            "left_boot_lift_mm": 149.9408483505249,
+            "left_knee_height_mm": 622.9140162467957,
+            "yaw_degrees": -28.833374902141806,
+            "ear_collar_gap_mm": 115.09609967470169,
+            "tassel_collar_gap_mm": 79.17355746030807,
+            "skirt_trouser_gap_mm": 42.88783669471741,
+            "sash_paw_gap_mm": 339.70847725868225,
+            "fleece_left_tip_y_mm": -151.98230743408203,
+            "fleece_right_tip_y_mm": -169.90533471107483,
+            "head_forward_mm": -27.841903269290924,
+            "head_height_mm": 1743.507742881775
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.0009899382575895288,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 622.9329705238342,
+            "yaw_degrees": -26.655727925247486,
+            "ear_collar_gap_mm": 115.15888571739197,
+            "tassel_collar_gap_mm": 79.3268233537674,
+            "skirt_trouser_gap_mm": 42.92147234082222,
+            "sash_paw_gap_mm": 339.1188979148865,
+            "fleece_left_tip_y_mm": -152.03973650932312,
+            "fleece_right_tip_y_mm": -170.42140662670135,
+            "head_forward_mm": -27.928177267313004,
+            "head_height_mm": 1743.5628175735474
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.0009431393550585199,
+            "left_boot_lift_mm": 149.9408483505249,
+            "left_knee_height_mm": 622.9392886161804,
+            "yaw_degrees": -23.448561467996868,
+            "ear_collar_gap_mm": 115.59295654296875,
+            "tassel_collar_gap_mm": 79.25654202699661,
+            "skirt_trouser_gap_mm": 42.953308671712875,
+            "sash_paw_gap_mm": 338.1097912788391,
+            "fleece_left_tip_y_mm": -152.12397277355194,
+            "fleece_right_tip_y_mm": -170.85012793540955,
+            "head_forward_mm": -27.901627123355865,
+            "head_height_mm": 1743.5901165008545
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.0009899382575895288,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 622.9329705238342,
+            "yaw_degrees": -19.261314493730307,
+            "ear_collar_gap_mm": 116.65059626102448,
+            "tassel_collar_gap_mm": 79.31672781705856,
+            "skirt_trouser_gap_mm": 42.983055114746094,
+            "sash_paw_gap_mm": 336.69495582580566,
+            "fleece_left_tip_y_mm": -152.2347927093506,
+            "fleece_right_tip_y_mm": -171.1842566728592,
+            "head_forward_mm": -27.76062861084938,
+            "head_height_mm": 1743.5895204544067
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.0009297896781390591,
+            "left_boot_lift_mm": 149.9408483505249,
+            "left_knee_height_mm": 622.9140162467957,
+            "yaw_degrees": -14.17835384857242,
+            "ear_collar_gap_mm": 115.9026101231575,
+            "tassel_collar_gap_mm": 79.94213700294495,
+            "skirt_trouser_gap_mm": 43.01045462489128,
+            "sash_paw_gap_mm": 334.89102125167847,
+            "fleece_left_tip_y_mm": -152.37070620059967,
+            "fleece_right_tip_y_mm": -171.41368985176086,
+            "head_forward_mm": -27.50401198863983,
+            "head_height_mm": 1743.5611486434937
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.000939009737521701,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 622.8827238082886,
+            "yaw_degrees": -8.316297506326562,
+            "ear_collar_gap_mm": 115.06753414869308,
+            "tassel_collar_gap_mm": 80.38407564163208,
+            "skirt_trouser_gap_mm": 43.035250157117844,
+            "sash_paw_gap_mm": 332.71920680999756,
+            "fleece_left_tip_y_mm": -152.53029763698578,
+            "fleece_right_tip_y_mm": -171.5272068977356,
+            "head_forward_mm": -27.132604271173477,
+            "head_height_mm": 1743.5051202774048
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.000832310320220131,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 622.8390336036682,
+            "yaw_degrees": -1.8205044559327965,
+            "ear_collar_gap_mm": 115.10427296161652,
+            "tassel_collar_gap_mm": 80.23595064878464,
+            "skirt_trouser_gap_mm": 43.057240545749664,
+            "sash_paw_gap_mm": 330.20275831222534,
+            "fleece_left_tip_y_mm": -152.71127223968506,
+            "fleece_right_tip_y_mm": -171.51221632957458,
+            "head_forward_mm": -26.648487895727158,
+            "head_height_mm": 1743.4217929840088
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.001037931951941573,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.783899307251,
+            "yaw_degrees": 5.139420014592862,
+            "ear_collar_gap_mm": 116.12145602703094,
+            "tassel_collar_gap_mm": 79.31502908468246,
+            "skirt_trouser_gap_mm": 43.07624697685242,
+            "sash_paw_gap_mm": 327.3687958717346,
+            "fleece_left_tip_y_mm": -152.91115641593933,
+            "fleece_right_tip_y_mm": -171.3562309741974,
+            "head_forward_mm": -26.055868715047836,
+            "head_height_mm": 1743.3120012283325
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.0009341678719465563,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.7172017097473,
+            "yaw_degrees": 12.37482234790966,
+            "ear_collar_gap_mm": 116.96255952119827,
+            "tassel_collar_gap_mm": 79.99350875616074,
+            "skirt_trouser_gap_mm": 43.09200868010521,
+            "sash_paw_gap_mm": 324.2458403110504,
+            "fleece_left_tip_y_mm": -152.76086330413818,
+            "fleece_right_tip_y_mm": -170.68719863891602,
+            "head_forward_mm": -25.360198691487312,
+            "head_height_mm": 1743.1762218475342
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.0010707288993216935,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.6398348808289,
+            "yaw_degrees": 19.6835347819162,
+            "ear_collar_gap_mm": 117.40316450595856,
+            "tassel_collar_gap_mm": 79.75485920906067,
+            "skirt_trouser_gap_mm": 43.104443699121475,
+            "sash_paw_gap_mm": 320.8658695220947,
+            "fleece_left_tip_y_mm": -152.4251252412796,
+            "fleece_right_tip_y_mm": -169.68201100826263,
+            "head_forward_mm": -24.569714441895485,
+            "head_height_mm": 1743.0152893066406
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.0009697581617729156,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.5521564483643,
+            "yaw_degrees": 26.856243516611123,
+            "ear_collar_gap_mm": 118.94115805625916,
+            "tassel_collar_gap_mm": 78.58513295650482,
+            "skirt_trouser_gap_mm": 43.1133471429348,
+            "sash_paw_gap_mm": 317.2619044780731,
+            "fleece_left_tip_y_mm": -152.0940363407135,
+            "fleece_right_tip_y_mm": -168.52757334709167,
+            "head_forward_mm": -23.69295433163643,
+            "head_height_mm": 1742.8302764892578
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.0008000101274774352,
+            "left_boot_lift_mm": 149.9406397342682,
+            "left_knee_height_mm": 622.4551796913147,
+            "yaw_degrees": 33.682967284038874,
+            "ear_collar_gap_mm": 115.62465876340866,
+            "tassel_collar_gap_mm": 76.95178687572479,
+            "skirt_trouser_gap_mm": 43.11879351735115,
+            "sash_paw_gap_mm": 313.46917152404785,
+            "fleece_left_tip_y_mm": -151.7818421125412,
+            "fleece_right_tip_y_mm": -167.23385453224182,
+            "head_forward_mm": -22.740809246897697,
+            "head_height_mm": 1742.6224946975708
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.0011341675190124079,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.3500967025757,
+            "yaw_degrees": 39.959715455696085,
+            "ear_collar_gap_mm": 113.51267993450165,
+            "tassel_collar_gap_mm": 76.10825449228287,
+            "skirt_trouser_gap_mm": 43.120596557855606,
+            "sash_paw_gap_mm": 309.5239996910095,
+            "fleece_left_tip_y_mm": -151.50244534015656,
+            "fleece_right_tip_y_mm": -165.811225771904,
+            "head_forward_mm": -21.72408252954483,
+            "head_height_mm": 1742.3936128616333
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.0009554482858220581,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 622.2371459007263,
+            "yaw_degrees": 45.495442486384526,
+            "ear_collar_gap_mm": 112.29168623685837,
+            "tassel_collar_gap_mm": 74.162058532238,
+            "skirt_trouser_gap_mm": 43.118733912706375,
+            "sash_paw_gap_mm": 305.46486377716064,
+            "fleece_left_tip_y_mm": -151.26971900463104,
+            "fleece_right_tip_y_mm": -164.2719805240631,
+            "head_forward_mm": -20.65449208021164,
+            "head_height_mm": 1742.1449422836304
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.0010530815188758424,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.1179366111755,
+            "yaw_degrees": 50.1180055234003,
+            "ear_collar_gap_mm": 111.76067590713501,
+            "tassel_collar_gap_mm": 71.95233553647995,
+            "skirt_trouser_gap_mm": 43.11339184641838,
+            "sash_paw_gap_mm": 301.3300895690918,
+            "fleece_left_tip_y_mm": -151.09674632549286,
+            "fleece_right_tip_y_mm": -162.62947022914886,
+            "head_forward_mm": -19.544195383787155,
+            "head_height_mm": 1741.878628730774
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.000975687726167962,
+            "left_boot_lift_mm": 149.94072914123535,
+            "left_knee_height_mm": 621.9931244850159,
+            "yaw_degrees": 53.68002016969552,
+            "ear_collar_gap_mm": 110.80345511436462,
+            "tassel_collar_gap_mm": 70.16734778881073,
+            "skirt_trouser_gap_mm": 43.104447424411774,
+            "sash_paw_gap_mm": 297.1590459346771,
+            "fleece_left_tip_y_mm": -150.9944051504135,
+            "fleece_right_tip_y_mm": -160.89819371700287,
+            "head_forward_mm": -18.404891714453697,
+            "head_height_mm": 1741.5971755981445
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.0009459326975047588,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 621.864378452301,
+            "yaw_degrees": 56.063690253834366,
+            "ear_collar_gap_mm": 110.29457300901413,
+            "tassel_collar_gap_mm": 69.4652646780014,
+            "skirt_trouser_gap_mm": 43.09198632836342,
+            "sash_paw_gap_mm": 292.99196600914,
+            "fleece_left_tip_y_mm": -150.9714275598526,
+            "fleece_right_tip_y_mm": -159.09412503242493,
+            "head_forward_mm": -17.24877953529358,
+            "head_height_mm": 1741.3028478622437
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.0010985772860294674,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 621.7326521873474,
+            "yaw_degrees": 57.18439650275299,
+            "ear_collar_gap_mm": 110.07410287857056,
+            "tassel_collar_gap_mm": 69.12031769752502,
+            "skirt_trouser_gap_mm": 43.076224625110626,
+            "sash_paw_gap_mm": 288.8678014278412,
+            "fleece_left_tip_y_mm": -151.032954454422,
+            "fleece_right_tip_y_mm": -157.23353624343872,
+            "head_forward_mm": -16.087118536233902,
+            "head_height_mm": 1740.9987449645996
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0009981175708162482,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.5994358062744,
+            "yaw_degrees": 56.99363432530369,
+            "ear_collar_gap_mm": 110.18125712871552,
+            "tassel_collar_gap_mm": 68.53240728378296,
+            "skirt_trouser_gap_mm": 43.05717721581459,
+            "sash_paw_gap_mm": 284.8261594772339,
+            "fleece_left_tip_y_mm": -151.18111670017242,
+            "fleece_right_tip_y_mm": -155.33436834812164,
+            "head_forward_mm": -14.931595884263515,
+            "head_height_mm": 1740.6874895095825
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0010207812692897278,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 621.4656233787537,
+            "yaw_degrees": 55.48061973655172,
+            "ear_collar_gap_mm": 110.5884239077568,
+            "tassel_collar_gap_mm": 67.71229952573776,
+            "skirt_trouser_gap_mm": 43.035127222537994,
+            "sash_paw_gap_mm": 280.90471029281616,
+            "fleece_left_tip_y_mm": -151.413694024086,
+            "fleece_right_tip_y_mm": -153.4145027399063,
+            "head_forward_mm": -13.792782090604305,
+            "head_height_mm": 1740.3720617294312
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.0012295513442950323,
+            "left_boot_lift_mm": 149.94105696678162,
+            "left_knee_height_mm": 621.3329434394836,
+            "yaw_degrees": 52.67267225814133,
+            "ear_collar_gap_mm": 111.32777482271194,
+            "tassel_collar_gap_mm": 67.4070492386818,
+            "skirt_trouser_gap_mm": 43.01026463508606,
+            "sash_paw_gap_mm": 277.1410942077637,
+            "fleece_left_tip_y_mm": -151.72523260116577,
+            "fleece_right_tip_y_mm": -151.4929085969925,
+            "head_forward_mm": -12.681100517511368,
+            "head_height_mm": 1740.0562763214111
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.0011760774896174553,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 621.202290058136,
+            "yaw_degrees": 48.63471093203017,
+            "ear_collar_gap_mm": 112.39224672317505,
+            "tassel_collar_gap_mm": 67.89912283420563,
+            "skirt_trouser_gap_mm": 42.98269748687744,
+            "sash_paw_gap_mm": 273.5706567764282,
+            "fleece_left_tip_y_mm": -152.1066129207611,
+            "fleece_right_tip_y_mm": -149.58862960338593,
+            "head_forward_mm": -11.606154963374138,
+            "head_height_mm": 1739.7425174713135
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.001107253069676517,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.0753321647644,
+            "yaw_degrees": 43.467198126592514,
+            "ear_collar_gap_mm": 113.1603941321373,
+            "tassel_collar_gap_mm": 68.67492944002151,
+            "skirt_trouser_gap_mm": 42.95285418629646,
+            "sash_paw_gap_mm": 270.22552490234375,
+            "fleece_left_tip_y_mm": -152.54583954811096,
+            "fleece_right_tip_y_mm": -147.72076904773712,
+            "head_forward_mm": -10.57661697268486,
+            "head_height_mm": 1739.4351959228516
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.0011599818208196666,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.9531426429749,
+            "yaw_degrees": 37.30333492626178,
+            "ear_collar_gap_mm": 114.29694294929504,
+            "tassel_collar_gap_mm": 69.4773867726326,
+            "skirt_trouser_gap_mm": 42.920880019664764,
+            "sash_paw_gap_mm": 267.1372890472412,
+            "fleece_left_tip_y_mm": -153.02887558937073,
+            "fleece_right_tip_y_mm": -145.90848982334137,
+            "head_forward_mm": -9.60045587271452,
+            "head_height_mm": 1739.136815071106
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.0010916542123595718,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.8370923995972,
+            "yaw_degrees": 30.30497418622386,
+            "ear_collar_gap_mm": 116.2247359752655,
+            "tassel_collar_gap_mm": 69.98402625322342,
+            "skirt_trouser_gap_mm": 42.887166142463684,
+            "sash_paw_gap_mm": 264.3340826034546,
+            "fleece_left_tip_y_mm": -153.53967249393463,
+            "fleece_right_tip_y_mm": -144.17019486427307,
+            "head_forward_mm": -8.684075437486172,
+            "head_height_mm": 1738.8511896133423
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.001176171963379602,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 620.7281351089478,
+            "yaw_degrees": 22.657829976836847,
+            "ear_collar_gap_mm": 119.26352232694626,
+            "tassel_collar_gap_mm": 70.44859975576401,
+            "skirt_trouser_gap_mm": 42.851924896240234,
+            "sash_paw_gap_mm": 261.8395984172821,
+            "fleece_left_tip_y_mm": -154.06247973442078,
+            "fleece_right_tip_y_mm": -142.52416789531708,
+            "head_forward_mm": -7.833690382540226,
+            "head_height_mm": 1738.5809421539307
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.0012753425835398957,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.6275820732117,
+            "yaw_degrees": 14.565772140540302,
+            "ear_collar_gap_mm": 120.68461626768112,
+            "tassel_collar_gap_mm": 71.63423299789429,
+            "skirt_trouser_gap_mm": 42.81558468937874,
+            "sash_paw_gap_mm": 259.6763074398041,
+            "fleece_left_tip_y_mm": -154.5811891555786,
+            "fleece_right_tip_y_mm": -140.98773896694183,
+            "head_forward_mm": -7.054519839584827,
+            "head_height_mm": 1738.3296489715576
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.0012114073797420133,
+            "left_boot_lift_mm": 149.94105696678162,
+            "left_knee_height_mm": 620.5362677574158,
+            "yaw_degrees": 6.244440511818508,
+            "ear_collar_gap_mm": 120.11908739805222,
+            "tassel_collar_gap_mm": 71.35724276304245,
+            "skirt_trouser_gap_mm": 42.778484523296356,
+            "sash_paw_gap_mm": 257.86271691322327,
+            "fleece_left_tip_y_mm": -155.08119761943817,
+            "fleece_right_tip_y_mm": -139.57709074020386,
+            "head_forward_mm": -6.351344753056765,
+            "head_height_mm": 1738.0995750427246
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.0009074072409021028,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 620.4549670219421,
+            "yaw_degrees": -2.0851680049627115,
+            "ear_collar_gap_mm": 118.18616092205048,
+            "tassel_collar_gap_mm": 70.85365056991577,
+            "skirt_trouser_gap_mm": 42.74091497063637,
+            "sash_paw_gap_mm": 256.41322135925293,
+            "fleece_left_tip_y_mm": -155.54937720298767,
+            "fleece_right_tip_y_mm": -138.30727338790894,
+            "head_forward_mm": -5.729042924940586,
+            "head_height_mm": 1737.8933429718018
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0011319179975544102,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 620.3849911689758,
+            "yaw_degrees": -10.203633894511265,
+            "ear_collar_gap_mm": 117.29700118303299,
+            "tassel_collar_gap_mm": 70.48683613538742,
+            "skirt_trouser_gap_mm": 42.70334541797638,
+            "sash_paw_gap_mm": 255.3393542766571,
+            "fleece_left_tip_y_mm": -155.8196246623993,
+            "fleece_right_tip_y_mm": -137.03545928001404,
+            "head_forward_mm": -5.1926299929618835,
+            "head_height_mm": 1737.7134561538696
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.001115775148718967,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.3266382217407,
+            "yaw_degrees": -17.89982713772769,
+            "ear_collar_gap_mm": 117.65668541193008,
+            "tassel_collar_gap_mm": 69.70921158790588,
+            "skirt_trouser_gap_mm": 42.666055262088776,
+            "sash_paw_gap_mm": 254.6495795249939,
+            "fleece_left_tip_y_mm": -155.75528144836426,
+            "fleece_right_tip_y_mm": -135.62828302383423,
+            "head_forward_mm": -4.747455473989248,
+            "head_height_mm": 1737.561583518982
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0011764204828068614,
+            "left_boot_lift_mm": 149.94099736213684,
+            "left_knee_height_mm": 620.2807426452637,
+            "yaw_degrees": -24.97726924441472,
+            "ear_collar_gap_mm": 119.24276500940323,
+            "tassel_collar_gap_mm": 69.20109689235687,
+            "skirt_trouser_gap_mm": 42.62935370206833,
+            "sash_paw_gap_mm": 254.3485462665558,
+            "fleece_left_tip_y_mm": -155.67989647388458,
+            "fleece_right_tip_y_mm": -134.42492485046387,
+            "head_forward_mm": -4.399566445499659,
+            "head_height_mm": 1737.439751625061
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0010883640015890705,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.2475428581238,
+            "yaw_degrees": -31.26021516373984,
+            "ear_collar_gap_mm": 117.52624809741974,
+            "tassel_collar_gap_mm": 68.83937120437622,
+            "skirt_trouser_gap_mm": 42.59375110268593,
+            "sash_paw_gap_mm": 254.4376254081726,
+            "fleece_left_tip_y_mm": -155.5951088666916,
+            "fleece_right_tip_y_mm": -133.44593346118927,
+            "head_forward_mm": -4.155220463871956,
+            "head_height_mm": 1737.349033355713
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.001131220187744475,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 620.2273964881897,
+            "yaw_degrees": -36.59881753157666,
+            "ear_collar_gap_mm": 116.85612052679062,
+            "tassel_collar_gap_mm": 68.42044740915298,
+            "skirt_trouser_gap_mm": 42.55945608019829,
+            "sash_paw_gap_mm": 254.91586327552795,
+            "fleece_left_tip_y_mm": -155.5025577545166,
+            "fleece_right_tip_y_mm": -132.7090710401535,
+            "head_forward_mm": -4.021106753498316,
+            "head_height_mm": 1737.290382385254
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0011008266938006273,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.2207207679749,
+            "yaw_degrees": -40.87381557304886,
+            "ear_collar_gap_mm": 116.78723245859146,
+            "tassel_collar_gap_mm": 67.99869984388351,
+            "skirt_trouser_gap_mm": 42.52699390053749,
+            "sash_paw_gap_mm": 255.77858090400696,
+            "fleece_left_tip_y_mm": -155.40359914302826,
+            "fleece_right_tip_y_mm": -132.2280615568161,
+            "head_forward_mm": -4.002952482551336,
+            "head_height_mm": 1737.264633178711
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.001131220187744475,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 620.2273964881897,
+            "yaw_degrees": -43.99999937027678,
+            "ear_collar_gap_mm": 115.76414853334427,
+            "tassel_collar_gap_mm": 67.6850974559784,
+            "skirt_trouser_gap_mm": 42.49650239944458,
+            "sash_paw_gap_mm": 257.0187449455261,
+            "fleece_left_tip_y_mm": -155.2993804216385,
+            "fleece_right_tip_y_mm": -132.0125162601471,
+            "head_forward_mm": -4.1060782968997955,
+            "head_height_mm": 1737.2719049453735
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0010883640015890705,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.2475428581238,
+            "yaw_degrees": -45.92883246943694,
+            "ear_collar_gap_mm": 115.34634232521057,
+            "tassel_collar_gap_mm": 67.5479993224144,
+            "skirt_trouser_gap_mm": 42.468324303627014,
+            "sash_paw_gap_mm": 258.626252412796,
+            "fleece_left_tip_y_mm": -155.1908552646637,
+            "fleece_right_tip_y_mm": -132.0672333240509,
+            "head_forward_mm": -4.333804827183485,
+            "head_height_mm": 1737.3123168945312
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0011764204828068614,
+            "left_boot_lift_mm": 149.94099736213684,
+            "left_knee_height_mm": 620.2807426452637,
+            "yaw_degrees": -46.64973851669547,
+            "ear_collar_gap_mm": 115.33242464065552,
+            "tassel_collar_gap_mm": 67.59986281394958,
+            "skirt_trouser_gap_mm": 42.442817240953445,
+            "sash_paw_gap_mm": 260.588139295578,
+            "fleece_left_tip_y_mm": -155.0784707069397,
+            "fleece_right_tip_y_mm": -132.39170610904694,
+            "head_forward_mm": -4.687193781137466,
+            "head_height_mm": 1737.3849153518677
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.001115775148718967,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.3266382217407,
+            "yaw_degrees": -46.19037581199354,
+            "ear_collar_gap_mm": 115.63113331794739,
+            "tassel_collar_gap_mm": 67.8291916847229,
+            "skirt_trouser_gap_mm": 42.42013022303581,
+            "sash_paw_gap_mm": 262.8892660140991,
+            "fleece_left_tip_y_mm": -154.96273338794708,
+            "fleece_right_tip_y_mm": -132.98076391220093,
+            "head_forward_mm": -5.165022797882557,
+            "head_height_mm": 1737.4889850616455
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0011319179975544102,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 620.3849911689758,
+            "yaw_degrees": -44.61568252902091,
+            "ear_collar_gap_mm": 116.24658852815628,
+            "tassel_collar_gap_mm": 68.22524219751358,
+            "skirt_trouser_gap_mm": 42.40060597658157,
+            "sash_paw_gap_mm": 265.51055908203125,
+            "fleece_left_tip_y_mm": -154.84391152858734,
+            "fleece_right_tip_y_mm": -133.82405042648315,
+            "head_forward_mm": -5.762995220720768,
+            "head_height_mm": 1737.6233339309692
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0009074072409021028,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 620.4549670219421,
+            "yaw_degrees": -42.025777564565715,
+            "ear_collar_gap_mm": 117.26383119821548,
+            "tassel_collar_gap_mm": 68.77986341714859,
+            "skirt_trouser_gap_mm": 42.38433763384819,
+            "sash_paw_gap_mm": 268.43127608299255,
+            "fleece_left_tip_y_mm": -154.72190082073212,
+            "fleece_right_tip_y_mm": -134.90626215934753,
+            "head_forward_mm": -6.47371681407094,
+            "head_height_mm": 1737.7859354019165
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.0012114073797420133,
+            "left_boot_lift_mm": 149.94105696678162,
+            "left_knee_height_mm": 620.5362677574158,
+            "yaw_degrees": -38.552863872314816,
+            "ear_collar_gap_mm": 117.88468807935715,
+            "tassel_collar_gap_mm": 69.47346776723862,
+            "skirt_trouser_gap_mm": 42.371563613414764,
+            "sash_paw_gap_mm": 271.6274857521057,
+            "fleece_left_tip_y_mm": -154.5964777469635,
+            "fleece_right_tip_y_mm": -136.20814681053162,
+            "head_forward_mm": -7.287195418030024,
+            "head_height_mm": 1737.9753589630127
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.0012753425835398957,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.6275820732117,
+            "yaw_degrees": -34.35730351825379,
+            "ear_collar_gap_mm": 118.1887835264206,
+            "tassel_collar_gap_mm": 70.26305049657822,
+            "skirt_trouser_gap_mm": 42.36234724521637,
+            "sash_paw_gap_mm": 275.07245540618896,
+            "fleece_left_tip_y_mm": -154.4676572084427,
+            "fleece_right_tip_y_mm": -137.7069354057312,
+            "head_forward_mm": -8.191614411771297,
+            "head_height_mm": 1738.1887435913086
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.001176171963379602,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 620.7281351089478,
+            "yaw_degrees": -29.622967617166392,
+            "ear_collar_gap_mm": 118.95361542701721,
+            "tassel_collar_gap_mm": 71.09850645065308,
+            "skirt_trouser_gap_mm": 42.35687479376793,
+            "sash_paw_gap_mm": 278.73656153678894,
+            "fleece_left_tip_y_mm": -154.3349325656891,
+            "fleece_right_tip_y_mm": -139.3764317035675,
+            "head_forward_mm": -9.17306262999773,
+            "head_height_mm": 1738.4237051010132
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.0010916542123595718,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.8370923995972,
+            "yaw_degrees": -24.552191486641618,
+            "ear_collar_gap_mm": 120.06273120641708,
+            "tassel_collar_gap_mm": 71.9171017408371,
+            "skirt_trouser_gap_mm": 42.355164885520935,
+            "sash_paw_gap_mm": 282.58785605430603,
+            "fleece_left_tip_y_mm": -154.1980355978012,
+            "fleece_right_tip_y_mm": -141.1885917186737,
+            "head_forward_mm": -10.217398405075073,
+            "head_height_mm": 1738.6778593063354
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.0011599818208196666,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.9531426429749,
+            "yaw_degrees": -19.360991633360772,
+            "ear_collar_gap_mm": 118.52952092885971,
+            "tassel_collar_gap_mm": 72.44659960269928,
+            "skirt_trouser_gap_mm": 42.35711693763733,
+            "sash_paw_gap_mm": 286.5915894508362,
+            "fleece_left_tip_y_mm": -154.05713021755219,
+            "fleece_right_tip_y_mm": -143.11358332633972,
+            "head_forward_mm": -11.310756206512451,
+            "head_height_mm": 1738.948106765747
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.001107253069676517,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.0753321647644,
+            "yaw_degrees": -14.274410970248558,
+            "ear_collar_gap_mm": 117.70671606063843,
+            "tassel_collar_gap_mm": 72.91805744171143,
+            "skirt_trouser_gap_mm": 42.362816631793976,
+            "sash_paw_gap_mm": 290.7114326953888,
+            "fleece_left_tip_y_mm": -153.9117991924286,
+            "fleece_right_tip_y_mm": -145.12020349502563,
+            "head_forward_mm": -12.439495883882046,
+            "head_height_mm": 1739.2319440841675
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.0011760774896174553,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 621.202290058136,
+            "yaw_degrees": -9.524404519115222,
+            "ear_collar_gap_mm": 117.32009053230286,
+            "tassel_collar_gap_mm": 73.24283570051193,
+            "skirt_trouser_gap_mm": 42.37224906682968,
+            "sash_paw_gap_mm": 294.90840435028076,
+            "fleece_left_tip_y_mm": -153.76228094100952,
+            "fleece_right_tip_y_mm": -147.17653393745422,
+            "head_forward_mm": -13.59173096716404,
+            "head_height_mm": 1739.5261526107788
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.0012295513442950323,
+            "left_boot_lift_mm": 149.94105696678162,
+            "left_knee_height_mm": 621.3329434394836,
+            "yaw_degrees": -5.352731374916712,
+            "ear_collar_gap_mm": 117.2601580619812,
+            "tassel_collar_gap_mm": 73.43705743551254,
+            "skirt_trouser_gap_mm": 42.385220527648926,
+            "sash_paw_gap_mm": 299.14188385009766,
+            "fleece_left_tip_y_mm": -153.60933542251587,
+            "fleece_right_tip_y_mm": -149.25004541873932,
+            "head_forward_mm": -14.757467433810234,
+            "head_height_mm": 1739.8279905319214
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.0010207812692897278,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 621.4656233787537,
+            "yaw_degrees": -2.0310639058118927,
+            "ear_collar_gap_mm": 117.3723042011261,
+            "tassel_collar_gap_mm": 73.61893355846405,
+            "skirt_trouser_gap_mm": 42.40166395902634,
+            "sash_paw_gap_mm": 303.37029695510864,
+            "fleece_left_tip_y_mm": -153.45333516597748,
+            "fleece_right_tip_y_mm": -151.3051986694336,
+            "head_forward_mm": -15.927216038107872,
+            "head_height_mm": 1740.1341199874878
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0009981175708162482,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.5994358062744,
+            "yaw_degrees": 1.9805461992828687e-06,
+            "ear_collar_gap_mm": 117.45241284370422,
+            "tassel_collar_gap_mm": 74.3204802274704,
+            "skirt_trouser_gap_mm": 42.42139309644699,
+            "sash_paw_gap_mm": 307.55099654197693,
+            "fleece_left_tip_y_mm": -153.2953679561615,
+            "fleece_right_tip_y_mm": -153.2953679561615,
+            "head_forward_mm": -17.093151807785034,
+            "head_height_mm": 1740.4420375823975
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00085,
+            0.00128
+          ],
+          "left_boot_lift_mm": [
+            149.94073,
+            149.94103
+          ],
+          "left_knee_height_mm": [
+            620.22072,
+            622.93929
+          ],
+          "yaw_degrees": [
+            -8.69982,
+            8.69429
+          ],
+          "ear_collar_gap_mm": [
+            116.60664,
+            117.89934
+          ],
+          "tassel_collar_gap_mm": [
+            69.33372,
+            79.91309
+          ],
+          "skirt_trouser_gap_mm": [
+            42.35519,
+            43.1205
+          ],
+          "sash_paw_gap_mm": [
+            254.33493,
+            339.86452
+          ],
+          "fleece_left_tip_y_mm": [
+            -155.92995,
+            -151.94675
+          ],
+          "fleece_right_tip_y_mm": [
+            -173.25324,
+            -134.27503
+          ],
+          "head_forward_mm": [
+            -27.92213,
+            -4.21751
+          ],
+          "head_height_mm": [
+            1737.26547,
+            1743.58916
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00052,
+            3.91583
+          ],
+          "left_boot_lift_mm": [
+            149.94061,
+            280.75492
+          ],
+          "left_knee_height_mm": [
+            558.51203,
+            701.93797
+          ],
+          "yaw_degrees": [
+            -8.65455,
+            8.61124
+          ],
+          "ear_collar_gap_mm": [
+            116.23859,
+            117.78221
+          ],
+          "tassel_collar_gap_mm": [
+            55.76433,
+            68.19949
+          ],
+          "skirt_trouser_gap_mm": [
+            17.30172,
+            45.00013
+          ],
+          "sash_paw_gap_mm": [
+            211.57496,
+            464.07047
+          ],
+          "fleece_left_tip_y_mm": [
+            -207.96391,
+            -202.7494
+          ],
+          "fleece_right_tip_y_mm": [
+            -223.87357,
+            -186.60498
+          ],
+          "head_forward_mm": [
+            -89.72831,
+            -66.378
+          ],
+          "head_height_mm": [
+            1669.19458,
+            1708.583
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00086,
+            0.48227
+          ],
+          "left_boot_lift_mm": [
+            149.94079,
+            243.65416
+          ],
+          "left_knee_height_mm": [
+            569.97412,
+            640.89918
+          ],
+          "yaw_degrees": [
+            0.0,
+            90.00001
+          ],
+          "ear_collar_gap_mm": [
+            116.43873,
+            118.02902
+          ],
+          "tassel_collar_gap_mm": [
+            69.60263,
+            80.65669
+          ],
+          "skirt_trouser_gap_mm": [
+            42.3654,
+            43.1116
+          ],
+          "sash_paw_gap_mm": [
+            267.91805,
+            376.10367
+          ],
+          "fleece_left_tip_y_mm": [
+            -153.29537,
+            131.19824
+          ],
+          "fleece_right_tip_y_mm": [
+            -205.02356,
+            -126.51263
+          ],
+          "head_forward_mm": [
+            -26.95237,
+            2.34276
+          ],
+          "head_height_mm": [
+            1691.2961,
+            1740.61
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00077,
+            0.48248
+          ],
+          "left_boot_lift_mm": [
+            149.94074,
+            252.87437
+          ],
+          "left_knee_height_mm": [
+            587.59445,
+            681.30529
+          ],
+          "yaw_degrees": [
+            -8.64969,
+            8.63415
+          ],
+          "ear_collar_gap_mm": [
+            116.72167,
+            118.07849
+          ],
+          "tassel_collar_gap_mm": [
+            64.80154,
+            75.81406
+          ],
+          "skirt_trouser_gap_mm": [
+            39.03501,
+            43.15393
+          ],
+          "sash_paw_gap_mm": [
+            248.06829,
+            424.60722
+          ],
+          "fleece_left_tip_y_mm": [
+            -170.45878,
+            -166.17779
+          ],
+          "fleece_right_tip_y_mm": [
+            -187.43244,
+            -148.89874
+          ],
+          "head_forward_mm": [
+            -44.75085,
+            -21.08668
+          ],
+          "head_height_mm": [
+            1702.21865,
+            1726.16279
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, head turning, collar-tip compression and named contact diagnostics; not a live solver"
+  },
+  "120m": {
+    "sha256": "359cd0c13048501d9a887746c44d971ffe7daf0abec5cb201abe83c5c3b4adc5",
+    "triangles_by_section": {
+      "round ear": 20,
+      "Cap cord and tassel": 20,
+      "quilted saddle skirt": 128,
+      "Long sash fall": 16,
+      "Round saddle tail": 12,
+      "paw": 72,
+      "Split undercoat": 12,
+      "trousers": 56,
+      "stitched moons": 40,
+      "Rolled fleece collar": 48,
+      "welted boot": 92
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_822_watch": {
+        "frames": 65,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00021,
+            0.0002
+          ],
+          "left_boot_lift_mm": [
+            149.94064,
+            149.94106
+          ],
+          "left_knee_height_mm": [
+            620.22072,
+            622.93929
+          ],
+          "yaw_degrees": [
+            -46.64974,
+            57.1844
+          ],
+          "ear_collar_gap_mm": [
+            127.98102,
+            134.46873
+          ],
+          "tassel_collar_gap_mm": [
+            88.75426,
+            102.19341
+          ],
+          "skirt_trouser_gap_mm": [
+            35.97246,
+            36.97808
+          ],
+          "sash_paw_gap_mm": [
+            297.98931,
+            384.63473
+          ],
+          "fleece_left_tip_y_mm": [
+            -155.81962,
+            -150.97143
+          ],
+          "fleece_right_tip_y_mm": [
+            -171.52721,
+            -132.01252
+          ],
+          "head_forward_mm": [
+            -27.92818,
+            -4.00295
+          ],
+          "head_height_mm": [
+            1737.26463,
+            1743.59012
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0001323847982348525,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.5994358062744,
+            "yaw_degrees": 1.9805461992828687e-06,
+            "ear_collar_gap_mm": 134.46873426437378,
+            "tassel_collar_gap_mm": 98.4831154346466,
+            "skirt_trouser_gap_mm": 36.061301827430725,
+            "sash_paw_gap_mm": 352.19117999076843,
+            "fleece_left_tip_y_mm": -153.2953679561615,
+            "fleece_right_tip_y_mm": -153.2953679561615,
+            "head_forward_mm": -17.093151807785034,
+            "head_height_mm": 1740.4420375823975
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00017417573872080538,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 621.7326521873474,
+            "yaw_degrees": -0.3256748559956832,
+            "ear_collar_gap_mm": 134.18571650981903,
+            "tassel_collar_gap_mm": 98.71623665094376,
+            "skirt_trouser_gap_mm": 36.09149903059006,
+            "sash_paw_gap_mm": 356.1500608921051,
+            "fleece_left_tip_y_mm": -153.13658118247986,
+            "fleece_right_tip_y_mm": -155.1312357187271,
+            "head_forward_mm": -18.24796199798584,
+            "head_height_mm": 1740.7482862472534
+          },
+          {
+            "frame": 2,
+            "floor_mm": -5.70195197724388e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 621.864378452301,
+            "yaw_degrees": -1.957691294052521,
+            "ear_collar_gap_mm": 133.52905213832855,
+            "tassel_collar_gap_mm": 99.01709109544754,
+            "skirt_trouser_gap_mm": 36.125414073467255,
+            "sash_paw_gap_mm": 359.9892258644104,
+            "fleece_left_tip_y_mm": -152.9788076877594,
+            "fleece_right_tip_y_mm": -156.85991942882538,
+            "head_forward_mm": -19.382335245609283,
+            "head_height_mm": 1741.0502433776855
+          },
+          {
+            "frame": 3,
+            "floor_mm": -9.876882245407614e-05,
+            "left_boot_lift_mm": 149.94072914123535,
+            "left_knee_height_mm": 621.9931244850159,
+            "yaw_degrees": -4.471448378419383,
+            "ear_collar_gap_mm": 132.7270269393921,
+            "tassel_collar_gap_mm": 99.3400290608406,
+            "skirt_trouser_gap_mm": 36.162760108709335,
+            "sash_paw_gap_mm": 363.66891860961914,
+            "fleece_left_tip_y_mm": -152.82368659973145,
+            "fleece_right_tip_y_mm": -158.48855674266815,
+            "head_forward_mm": -20.48433944582939,
+            "head_height_mm": 1741.3452863693237
+          },
+          {
+            "frame": 4,
+            "floor_mm": 9.371990472573088e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.1179366111755,
+            "yaw_degrees": -7.6110705042531395,
+            "ear_collar_gap_mm": 131.94167613983154,
+            "tassel_collar_gap_mm": 99.64072704315186,
+            "skirt_trouser_gap_mm": 36.20307892560959,
+            "sash_paw_gap_mm": 367.15054512023926,
+            "fleece_left_tip_y_mm": -152.673602104187,
+            "fleece_right_tip_y_mm": -160.01546382904053,
+            "head_forward_mm": -21.542508155107498,
+            "head_height_mm": 1741.6311502456665
+          },
+          {
+            "frame": 5,
+            "floor_mm": -8.337246981682256e-05,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 622.2371459007263,
+            "yaw_degrees": -11.150446238306765,
+            "ear_collar_gap_mm": 131.2880963087082,
+            "tassel_collar_gap_mm": 99.88425672054291,
+            "skirt_trouser_gap_mm": 36.24599054455757,
+            "sash_paw_gap_mm": 370.3979253768921,
+            "fleece_left_tip_y_mm": -152.53078937530518,
+            "fleece_right_tip_y_mm": -161.4382266998291,
+            "head_forward_mm": -22.545553743839264,
+            "head_height_mm": 1741.9047355651855
+          },
+          {
+            "frame": 6,
+            "floor_mm": 7.582718808407662e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.3500967025757,
+            "yaw_degrees": -14.872827125225285,
+            "ear_collar_gap_mm": 130.83231449127197,
+            "tassel_collar_gap_mm": 100.05130618810654,
+            "skirt_trouser_gap_mm": 36.29114851355553,
+            "sash_paw_gap_mm": 373.37690591812134,
+            "fleece_left_tip_y_mm": -152.39785611629486,
+            "fleece_right_tip_y_mm": -162.7563089132309,
+            "head_forward_mm": -23.483559489250183,
+            "head_height_mm": 1742.1644926071167
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00021189131871324207,
+            "left_boot_lift_mm": 149.9406397342682,
+            "left_knee_height_mm": 622.4551796913147,
+            "yaw_degrees": -18.56761799171518,
+            "ear_collar_gap_mm": 130.59131801128387,
+            "tassel_collar_gap_mm": 100.12466460466385,
+            "skirt_trouser_gap_mm": 36.337994039058685,
+            "sash_paw_gap_mm": 376.0572671890259,
+            "fleece_left_tip_y_mm": -152.27721631526947,
+            "fleece_right_tip_y_mm": -163.9709621667862,
+            "head_forward_mm": -24.347564205527306,
+            "head_height_mm": 1742.4077987670898
+          },
+          {
+            "frame": 8,
+            "floor_mm": -3.6391384128364734e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.5521564483643,
+            "yaw_degrees": -22.03257472357583,
+            "ear_collar_gap_mm": 130.5427849292755,
+            "tassel_collar_gap_mm": 100.14039278030396,
+            "skirt_trouser_gap_mm": 36.386143416166306,
+            "sash_paw_gap_mm": 378.4103989601135,
+            "fleece_left_tip_y_mm": -152.17167139053345,
+            "fleece_right_tip_y_mm": -165.08516669273376,
+            "head_forward_mm": -25.13028308749199,
+            "head_height_mm": 1742.6329851150513
+          },
+          {
+            "frame": 9,
+            "floor_mm": 9.812708867684705e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.6398348808289,
+            "yaw_degrees": -25.077806392117534,
+            "ear_collar_gap_mm": 130.6295245885849,
+            "tassel_collar_gap_mm": 100.14242678880692,
+            "skirt_trouser_gap_mm": 36.43506020307541,
+            "sash_paw_gap_mm": 380.4131746292114,
+            "fleece_left_tip_y_mm": -152.0838588476181,
+            "fleece_right_tip_y_mm": -166.1035120487213,
+            "head_forward_mm": -25.82600899040699,
+            "head_height_mm": 1742.8381443023682
+          },
+          {
+            "frame": 10,
+            "floor_mm": -9.786225518837455e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.7172017097473,
+            "yaw_degrees": -27.530736528122446,
+            "ear_collar_gap_mm": 130.77053427696228,
+            "tassel_collar_gap_mm": 100.17518699169159,
+            "skirt_trouser_gap_mm": 36.484360694885254,
+            "sash_paw_gap_mm": 382.0456862449646,
+            "fleece_left_tip_y_mm": -152.0157903432846,
+            "fleece_right_tip_y_mm": -167.03037917613983,
+            "head_forward_mm": -26.42914466559887,
+            "head_height_mm": 1743.0212497711182
+          },
+          {
+            "frame": 11,
+            "floor_mm": -8.046021093832678e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.783899307251,
+            "yaw_degrees": -29.240876971198013,
+            "ear_collar_gap_mm": 130.87432086467743,
+            "tassel_collar_gap_mm": 100.27936846017838,
+            "skirt_trouser_gap_mm": 36.53349354863167,
+            "sash_paw_gap_mm": 383.2930326461792,
+            "fleece_left_tip_y_mm": -151.97020769119263,
+            "fleece_right_tip_y_mm": -167.8711473941803,
+            "head_forward_mm": -26.936182752251625,
+            "head_height_mm": 1743.1811094284058
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0001126703068621282,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 622.8390336036682,
+            "yaw_degrees": -30.08443066354052,
+            "ear_collar_gap_mm": 130.8581829071045,
+            "tassel_collar_gap_mm": 100.48365592956543,
+            "skirt_trouser_gap_mm": 36.58206760883331,
+            "sash_paw_gap_mm": 384.1439485549927,
+            "fleece_left_tip_y_mm": -151.94827318191528,
+            "fleece_right_tip_y_mm": -168.62913966178894,
+            "head_forward_mm": -27.342697605490685,
+            "head_height_mm": 1743.3159351348877
+          },
+          {
+            "frame": 13,
+            "floor_mm": -3.4255521086379304e-05,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 622.8827238082886,
+            "yaw_degrees": -29.96839515808622,
+            "ear_collar_gap_mm": 130.67090511322021,
+            "tassel_collar_gap_mm": 100.79582035541534,
+            "skirt_trouser_gap_mm": 36.629561334848404,
+            "sash_paw_gap_mm": 384.5919370651245,
+            "fleece_left_tip_y_mm": -151.9521176815033,
+            "fleece_right_tip_y_mm": -169.30727660655975,
+            "head_forward_mm": -27.64589712023735,
+            "head_height_mm": 1743.4253692626953
+          },
+          {
+            "frame": 14,
+            "floor_mm": 3.834401240965235e-05,
+            "left_boot_lift_mm": 149.9408483505249,
+            "left_knee_height_mm": 622.9140162467957,
+            "yaw_degrees": -28.833374902141806,
+            "ear_collar_gap_mm": 130.3095519542694,
+            "tassel_collar_gap_mm": 101.19268298149109,
+            "skirt_trouser_gap_mm": 36.67550906538963,
+            "sash_paw_gap_mm": 384.63473320007324,
+            "fleece_left_tip_y_mm": -151.98230743408203,
+            "fleece_right_tip_y_mm": -169.90533471107483,
+            "head_forward_mm": -27.841903269290924,
+            "head_height_mm": 1743.507742881775
+          },
+          {
+            "frame": 15,
+            "floor_mm": 2.262157750010374e-05,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 622.9329705238342,
+            "yaw_degrees": -26.655727925247486,
+            "ear_collar_gap_mm": 129.83036041259766,
+            "tassel_collar_gap_mm": 101.61910951137543,
+            "skirt_trouser_gap_mm": 36.71947121620178,
+            "sash_paw_gap_mm": 384.274959564209,
+            "fleece_left_tip_y_mm": -152.03973650932312,
+            "fleece_right_tip_y_mm": -170.42140662670135,
+            "head_forward_mm": -27.928177267313004,
+            "head_height_mm": 1743.5628175735474
+          },
+          {
+            "frame": 16,
+            "floor_mm": -2.6763927962747402e-05,
+            "left_boot_lift_mm": 149.9408483505249,
+            "left_knee_height_mm": 622.9392886161804,
+            "yaw_degrees": -23.448561467996868,
+            "ear_collar_gap_mm": 129.34346497058868,
+            "tassel_collar_gap_mm": 101.98965668678284,
+            "skirt_trouser_gap_mm": 36.76117956638336,
+            "sash_paw_gap_mm": 383.5178017616272,
+            "fleece_left_tip_y_mm": -152.12397277355194,
+            "fleece_right_tip_y_mm": -170.85012793540955,
+            "head_forward_mm": -27.901627123355865,
+            "head_height_mm": 1743.5901165008545
+          },
+          {
+            "frame": 17,
+            "floor_mm": 2.262157750010374e-05,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 622.9329705238342,
+            "yaw_degrees": -19.261314493730307,
+            "ear_collar_gap_mm": 129.0026158094406,
+            "tassel_collar_gap_mm": 102.19340771436691,
+            "skirt_trouser_gap_mm": 36.800023168325424,
+            "sash_paw_gap_mm": 381.9461166858673,
+            "fleece_left_tip_y_mm": -152.2347927093506,
+            "fleece_right_tip_y_mm": -171.1842566728592,
+            "head_forward_mm": -27.76062861084938,
+            "head_height_mm": 1743.5895204544067
+          },
+          {
+            "frame": 18,
+            "floor_mm": 3.834401240965235e-05,
+            "left_boot_lift_mm": 149.9408483505249,
+            "left_knee_height_mm": 622.9140162467957,
+            "yaw_degrees": -14.17835384857242,
+            "ear_collar_gap_mm": 128.98652255535126,
+            "tassel_collar_gap_mm": 102.10739076137543,
+            "skirt_trouser_gap_mm": 36.835864186286926,
+            "sash_paw_gap_mm": 379.8728883266449,
+            "fleece_left_tip_y_mm": -152.37070620059967,
+            "fleece_right_tip_y_mm": -171.41368985176086,
+            "head_forward_mm": -27.50401198863983,
+            "head_height_mm": 1743.5611486434937
+          },
+          {
+            "frame": 19,
+            "floor_mm": -3.4255521086379304e-05,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 622.8827238082886,
+            "yaw_degrees": -8.316297506326562,
+            "ear_collar_gap_mm": 129.48912382125854,
+            "tassel_collar_gap_mm": 101.57433897256851,
+            "skirt_trouser_gap_mm": 36.86817362904549,
+            "sash_paw_gap_mm": 377.4426579475403,
+            "fleece_left_tip_y_mm": -152.53029763698578,
+            "fleece_right_tip_y_mm": -171.5272068977356,
+            "head_forward_mm": -27.132604271173477,
+            "head_height_mm": 1743.5051202774048
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0001126703068621282,
+            "left_boot_lift_mm": 149.94069933891296,
+            "left_knee_height_mm": 622.8390336036682,
+            "yaw_degrees": -1.8205044559327965,
+            "ear_collar_gap_mm": 130.7186633348465,
+            "tassel_collar_gap_mm": 100.50787031650543,
+            "skirt_trouser_gap_mm": 36.89679503440857,
+            "sash_paw_gap_mm": 374.6795058250427,
+            "fleece_left_tip_y_mm": -152.71127223968506,
+            "fleece_right_tip_y_mm": -171.51221632957458,
+            "head_forward_mm": -26.648487895727158,
+            "head_height_mm": 1743.4217929840088
+          },
+          {
+            "frame": 21,
+            "floor_mm": -8.046021093832678e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.783899307251,
+            "yaw_degrees": 5.139420014592862,
+            "ear_collar_gap_mm": 132.81841576099396,
+            "tassel_collar_gap_mm": 98.99976849555969,
+            "skirt_trouser_gap_mm": 36.921385675668716,
+            "sash_paw_gap_mm": 371.61046266555786,
+            "fleece_left_tip_y_mm": -152.91115641593933,
+            "fleece_right_tip_y_mm": -171.3562309741974,
+            "head_forward_mm": -26.055868715047836,
+            "head_height_mm": 1743.3120012283325
+          },
+          {
+            "frame": 22,
+            "floor_mm": -9.786225518837455e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.7172017097473,
+            "yaw_degrees": 12.37482234790966,
+            "ear_collar_gap_mm": 129.6014040708542,
+            "tassel_collar_gap_mm": 100.08113831281662,
+            "skirt_trouser_gap_mm": 36.941830068826675,
+            "sash_paw_gap_mm": 368.2645559310913,
+            "fleece_left_tip_y_mm": -152.76086330413818,
+            "fleece_right_tip_y_mm": -170.68719863891602,
+            "head_forward_mm": -25.360198691487312,
+            "head_height_mm": 1743.1762218475342
+          },
+          {
+            "frame": 23,
+            "floor_mm": 9.812708867684705e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.6398348808289,
+            "yaw_degrees": 19.6835347819162,
+            "ear_collar_gap_mm": 128.8733184337616,
+            "tassel_collar_gap_mm": 101.07240825891495,
+            "skirt_trouser_gap_mm": 36.95777803659439,
+            "sash_paw_gap_mm": 364.6738529205322,
+            "fleece_left_tip_y_mm": -152.4251252412796,
+            "fleece_right_tip_y_mm": -169.68201100826263,
+            "head_forward_mm": -24.569714441895485,
+            "head_height_mm": 1743.0152893066406
+          },
+          {
+            "frame": 24,
+            "floor_mm": -3.6391384128364734e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 622.5521564483643,
+            "yaw_degrees": 26.856243516611123,
+            "ear_collar_gap_mm": 128.6255121231079,
+            "tassel_collar_gap_mm": 101.49262100458145,
+            "skirt_trouser_gap_mm": 36.96923702955246,
+            "sash_paw_gap_mm": 360.87143421173096,
+            "fleece_left_tip_y_mm": -152.0940363407135,
+            "fleece_right_tip_y_mm": -168.52757334709167,
+            "head_forward_mm": -23.69295433163643,
+            "head_height_mm": 1742.8302764892578
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00021189131871324207,
+            "left_boot_lift_mm": 149.9406397342682,
+            "left_knee_height_mm": 622.4551796913147,
+            "yaw_degrees": 33.682967284038874,
+            "ear_collar_gap_mm": 128.4824162721634,
+            "tassel_collar_gap_mm": 101.39496624469757,
+            "skirt_trouser_gap_mm": 36.97602078318596,
+            "sash_paw_gap_mm": 356.89297318458557,
+            "fleece_left_tip_y_mm": -151.7818421125412,
+            "fleece_right_tip_y_mm": -167.23385453224182,
+            "head_forward_mm": -22.740809246897697,
+            "head_height_mm": 1742.6224946975708
+          },
+          {
+            "frame": 26,
+            "floor_mm": 7.582718808407662e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.3500967025757,
+            "yaw_degrees": 39.959715455696085,
+            "ear_collar_gap_mm": 128.29181551933289,
+            "tassel_collar_gap_mm": 100.90360045433044,
+            "skirt_trouser_gap_mm": 36.97807714343071,
+            "sash_paw_gap_mm": 352.77533531188965,
+            "fleece_left_tip_y_mm": -151.50244534015656,
+            "fleece_right_tip_y_mm": -165.811225771904,
+            "head_forward_mm": -21.72408252954483,
+            "head_height_mm": 1742.3936128616333
+          },
+          {
+            "frame": 27,
+            "floor_mm": -8.337246981682256e-05,
+            "left_boot_lift_mm": 149.94081854820251,
+            "left_knee_height_mm": 622.2371459007263,
+            "yaw_degrees": 45.495442486384526,
+            "ear_collar_gap_mm": 128.0883252620697,
+            "tassel_collar_gap_mm": 100.15065222978592,
+            "skirt_trouser_gap_mm": 36.97536513209343,
+            "sash_paw_gap_mm": 348.55735301971436,
+            "fleece_left_tip_y_mm": -151.26971900463104,
+            "fleece_right_tip_y_mm": -164.2719805240631,
+            "head_forward_mm": -20.65449208021164,
+            "head_height_mm": 1742.1449422836304
+          },
+          {
+            "frame": 28,
+            "floor_mm": 9.371990472573088e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 622.1179366111755,
+            "yaw_degrees": 50.1180055234003,
+            "ear_collar_gap_mm": 127.9810220003128,
+            "tassel_collar_gap_mm": 99.28341209888458,
+            "skirt_trouser_gap_mm": 36.96797043085098,
+            "sash_paw_gap_mm": 344.27812695503235,
+            "fleece_left_tip_y_mm": -151.09674632549286,
+            "fleece_right_tip_y_mm": -162.62947022914886,
+            "head_forward_mm": -19.544195383787155,
+            "head_height_mm": 1741.878628730774
+          },
+          {
+            "frame": 29,
+            "floor_mm": -9.876882245407614e-05,
+            "left_boot_lift_mm": 149.94072914123535,
+            "left_knee_height_mm": 621.9931244850159,
+            "yaw_degrees": 53.68002016969552,
+            "ear_collar_gap_mm": 128.0013769865036,
+            "tassel_collar_gap_mm": 98.44673424959183,
+            "skirt_trouser_gap_mm": 36.955904215574265,
+            "sash_paw_gap_mm": 339.97809886932373,
+            "fleece_left_tip_y_mm": -150.9944051504135,
+            "fleece_right_tip_y_mm": -160.89819371700287,
+            "head_forward_mm": -18.404891714453697,
+            "head_height_mm": 1741.5971755981445
+          },
+          {
+            "frame": 30,
+            "floor_mm": -5.70195197724388e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 621.864378452301,
+            "yaw_degrees": 56.063690253834366,
+            "ear_collar_gap_mm": 128.02959978580475,
+            "tassel_collar_gap_mm": 97.8538766503334,
+            "skirt_trouser_gap_mm": 36.93927824497223,
+            "sash_paw_gap_mm": 335.69812774658203,
+            "fleece_left_tip_y_mm": -150.9714275598526,
+            "fleece_right_tip_y_mm": -159.09412503242493,
+            "head_forward_mm": -17.24877953529358,
+            "head_height_mm": 1741.3028478622437
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00017417573872080538,
+            "left_boot_lift_mm": 149.94075894355774,
+            "left_knee_height_mm": 621.7326521873474,
+            "yaw_degrees": 57.18439650275299,
+            "ear_collar_gap_mm": 128.20322811603546,
+            "tassel_collar_gap_mm": 97.67977148294449,
+            "skirt_trouser_gap_mm": 36.91824898123741,
+            "sash_paw_gap_mm": 331.4785659313202,
+            "fleece_left_tip_y_mm": -151.032954454422,
+            "fleece_right_tip_y_mm": -157.23353624343872,
+            "head_forward_mm": -16.087118536233902,
+            "head_height_mm": 1740.9987449645996
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0001323847982348525,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.5994358062744,
+            "yaw_degrees": 56.99363432530369,
+            "ear_collar_gap_mm": 128.4470409154892,
+            "tassel_collar_gap_mm": 97.47231751680374,
+            "skirt_trouser_gap_mm": 36.893025040626526,
+            "sash_paw_gap_mm": 327.360063791275,
+            "fleece_left_tip_y_mm": -151.18111670017242,
+            "fleece_right_tip_y_mm": -155.33436834812164,
+            "head_forward_mm": -14.931595884263515,
+            "head_height_mm": 1740.6874895095825
+          },
+          {
+            "frame": 33,
+            "floor_mm": -3.821469363174401e-06,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 621.4656233787537,
+            "yaw_degrees": 55.48061973655172,
+            "ear_collar_gap_mm": 128.74896824359894,
+            "tassel_collar_gap_mm": 97.26405888795853,
+            "skirt_trouser_gap_mm": 36.863815039396286,
+            "sash_paw_gap_mm": 323.3812153339386,
+            "fleece_left_tip_y_mm": -151.413694024086,
+            "fleece_right_tip_y_mm": -153.4145027399063,
+            "head_forward_mm": -13.792782090604305,
+            "head_height_mm": 1740.3720617294312
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.00019675351836667687,
+            "left_boot_lift_mm": 149.94105696678162,
+            "left_knee_height_mm": 621.3329434394836,
+            "yaw_degrees": 52.67267225814133,
+            "ear_collar_gap_mm": 129.1446089744568,
+            "tassel_collar_gap_mm": 97.27828204631805,
+            "skirt_trouser_gap_mm": 36.83089837431908,
+            "sash_paw_gap_mm": 319.5810317993164,
+            "fleece_left_tip_y_mm": -151.72523260116577,
+            "fleece_right_tip_y_mm": -151.4929085969925,
+            "head_forward_mm": -12.681100517511368,
+            "head_height_mm": 1740.0562763214111
+          },
+          {
+            "frame": 35,
+            "floor_mm": 3.377408575033769e-05,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 621.202290058136,
+            "yaw_degrees": 48.63471093203017,
+            "ear_collar_gap_mm": 129.6480894088745,
+            "tassel_collar_gap_mm": 96.16011381149292,
+            "skirt_trouser_gap_mm": 36.79454326629639,
+            "sash_paw_gap_mm": 315.9956932067871,
+            "fleece_left_tip_y_mm": -152.1066129207611,
+            "fleece_right_tip_y_mm": -149.58862960338593,
+            "head_forward_mm": -11.606154963374138,
+            "head_height_mm": 1739.7425174713135
+          },
+          {
+            "frame": 36,
+            "floor_mm": 7.754422881589562e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.0753321647644,
+            "yaw_degrees": 43.467198126592514,
+            "ear_collar_gap_mm": 130.15985488891602,
+            "tassel_collar_gap_mm": 94.75040435791016,
+            "skirt_trouser_gap_mm": 36.75513714551926,
+            "sash_paw_gap_mm": 312.65851855278015,
+            "fleece_left_tip_y_mm": -152.54583954811096,
+            "fleece_right_tip_y_mm": -147.72076904773712,
+            "head_forward_mm": -10.57661697268486,
+            "head_height_mm": 1739.4351959228516
+          },
+          {
+            "frame": 37,
+            "floor_mm": 7.173224503276288e-05,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.9531426429749,
+            "yaw_degrees": 37.30333492626178,
+            "ear_collar_gap_mm": 130.79454004764557,
+            "tassel_collar_gap_mm": 94.54534202814102,
+            "skirt_trouser_gap_mm": 36.71301156282425,
+            "sash_paw_gap_mm": 309.60187315940857,
+            "fleece_left_tip_y_mm": -153.02887558937073,
+            "fleece_right_tip_y_mm": -145.90848982334137,
+            "head_forward_mm": -9.60045587271452,
+            "head_height_mm": 1739.136815071106
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.00013865005143998133,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.8370923995972,
+            "yaw_degrees": 30.30497418622386,
+            "ear_collar_gap_mm": 131.44846260547638,
+            "tassel_collar_gap_mm": 95.81904113292694,
+            "skirt_trouser_gap_mm": 36.668580025434494,
+            "sash_paw_gap_mm": 306.85487389564514,
+            "fleece_left_tip_y_mm": -153.53967249393463,
+            "fleece_right_tip_y_mm": -144.17019486427307,
+            "head_forward_mm": -8.684075437486172,
+            "head_height_mm": 1738.8511896133423
+          },
+          {
+            "frame": 39,
+            "floor_mm": 5.3737494454253465e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 620.7281351089478,
+            "yaw_degrees": 22.657829976836847,
+            "ear_collar_gap_mm": 132.03464448451996,
+            "tassel_collar_gap_mm": 96.7864915728569,
+            "skirt_trouser_gap_mm": 36.622289568185806,
+            "sash_paw_gap_mm": 304.44175004959106,
+            "fleece_left_tip_y_mm": -154.06247973442078,
+            "fleece_right_tip_y_mm": -142.52416789531708,
+            "head_forward_mm": -7.833690382540226,
+            "head_height_mm": 1738.5809421539307
+          },
+          {
+            "frame": 40,
+            "floor_mm": -1.144098860095255e-05,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.6275820732117,
+            "yaw_degrees": 14.565772140540302,
+            "ear_collar_gap_mm": 132.6165795326233,
+            "tassel_collar_gap_mm": 95.39131820201874,
+            "skirt_trouser_gap_mm": 36.57449036836624,
+            "sash_paw_gap_mm": 302.3856282234192,
+            "fleece_left_tip_y_mm": -154.5811891555786,
+            "fleece_right_tip_y_mm": -140.98773896694183,
+            "head_forward_mm": -7.054519839584827,
+            "head_height_mm": 1738.3296489715576
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.0001766721311469155,
+            "left_boot_lift_mm": 149.94105696678162,
+            "left_knee_height_mm": 620.5362677574158,
+            "yaw_degrees": 6.244440511818508,
+            "ear_collar_gap_mm": 133.5066258907318,
+            "tassel_collar_gap_mm": 93.14825385808945,
+            "skirt_trouser_gap_mm": 36.52576357126236,
+            "sash_paw_gap_mm": 300.7054328918457,
+            "fleece_left_tip_y_mm": -155.08119761943817,
+            "fleece_right_tip_y_mm": -139.57709074020386,
+            "head_forward_mm": -6.351344753056765,
+            "head_height_mm": 1738.0995750427246
+          },
+          {
+            "frame": 42,
+            "floor_mm": -6.379059414030053e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 620.4549670219421,
+            "yaw_degrees": -2.0851680049627115,
+            "ear_collar_gap_mm": 133.5696280002594,
+            "tassel_collar_gap_mm": 93.20246428251266,
+            "skirt_trouser_gap_mm": 36.47642582654953,
+            "sash_paw_gap_mm": 299.4159758090973,
+            "fleece_left_tip_y_mm": -155.54937720298767,
+            "fleece_right_tip_y_mm": -138.30727338790894,
+            "head_forward_mm": -5.729042924940586,
+            "head_height_mm": 1737.8933429718018
+          },
+          {
+            "frame": 43,
+            "floor_mm": 1.0389840099378489e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 620.3849911689758,
+            "yaw_degrees": -10.203633894511265,
+            "ear_collar_gap_mm": 131.43880665302277,
+            "tassel_collar_gap_mm": 93.75335276126862,
+            "skirt_trouser_gap_mm": 36.4270955324173,
+            "sash_paw_gap_mm": 298.52861166000366,
+            "fleece_left_tip_y_mm": -155.8196246623993,
+            "fleece_right_tip_y_mm": -137.03545928001404,
+            "head_forward_mm": -5.1926299929618835,
+            "head_height_mm": 1737.7134561538696
+          },
+          {
+            "frame": 44,
+            "floor_mm": 7.123077239157283e-05,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.3266382217407,
+            "yaw_degrees": -17.89982713772769,
+            "ear_collar_gap_mm": 130.3602010011673,
+            "tassel_collar_gap_mm": 93.69377791881561,
+            "skirt_trouser_gap_mm": 36.37811169028282,
+            "sash_paw_gap_mm": 298.05171489715576,
+            "fleece_left_tip_y_mm": -155.75528144836426,
+            "fleece_right_tip_y_mm": -135.62828302383423,
+            "head_forward_mm": -4.747455473989248,
+            "head_height_mm": 1737.561583518982
+          },
+          {
+            "frame": 45,
+            "floor_mm": 8.66934897203464e-05,
+            "left_boot_lift_mm": 149.94099736213684,
+            "left_knee_height_mm": 620.2807426452637,
+            "yaw_degrees": -24.97726924441472,
+            "ear_collar_gap_mm": 130.11875748634338,
+            "tassel_collar_gap_mm": 93.10774505138397,
+            "skirt_trouser_gap_mm": 36.33006662130356,
+            "sash_paw_gap_mm": 297.9893088340759,
+            "fleece_left_tip_y_mm": -155.67989647388458,
+            "fleece_right_tip_y_mm": -134.42492485046387,
+            "head_forward_mm": -4.399566445499659,
+            "head_height_mm": 1737.439751625061
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.00011984320735791698,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.2475428581238,
+            "yaw_degrees": -31.26021516373984,
+            "ear_collar_gap_mm": 130.50402700901031,
+            "tassel_collar_gap_mm": 92.18041598796844,
+            "skirt_trouser_gap_mm": 36.283377557992935,
+            "sash_paw_gap_mm": 298.3417809009552,
+            "fleece_left_tip_y_mm": -155.5951088666916,
+            "fleece_right_tip_y_mm": -133.44593346118927,
+            "head_forward_mm": -4.155220463871956,
+            "head_height_mm": 1737.349033355713
+          },
+          {
+            "frame": 47,
+            "floor_mm": 1.7939584040504997e-05,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 620.2273964881897,
+            "yaw_degrees": -36.59881753157666,
+            "ear_collar_gap_mm": 131.30724430084229,
+            "tassel_collar_gap_mm": 91.10378473997116,
+            "skirt_trouser_gap_mm": 36.23852878808975,
+            "sash_paw_gap_mm": 299.106627702713,
+            "fleece_left_tip_y_mm": -155.5025577545166,
+            "fleece_right_tip_y_mm": -132.7090710401535,
+            "head_forward_mm": -4.021106753498316,
+            "head_height_mm": 1737.290382385254
+          },
+          {
+            "frame": 48,
+            "floor_mm": 6.977776934036228e-05,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.2207207679749,
+            "yaw_degrees": -40.87381557304886,
+            "ear_collar_gap_mm": 132.3116570711136,
+            "tassel_collar_gap_mm": 90.05502611398697,
+            "skirt_trouser_gap_mm": 36.19592264294624,
+            "sash_paw_gap_mm": 300.2772927284241,
+            "fleece_left_tip_y_mm": -155.40359914302826,
+            "fleece_right_tip_y_mm": -132.2280615568161,
+            "head_forward_mm": -4.002952482551336,
+            "head_height_mm": 1737.264633178711
+          },
+          {
+            "frame": 49,
+            "floor_mm": 1.7939584040504997e-05,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 620.2273964881897,
+            "yaw_degrees": -43.99999937027678,
+            "ear_collar_gap_mm": 132.36430287361145,
+            "tassel_collar_gap_mm": 89.1905203461647,
+            "skirt_trouser_gap_mm": 36.15603595972061,
+            "sash_paw_gap_mm": 301.84406042099,
+            "fleece_left_tip_y_mm": -155.2993804216385,
+            "fleece_right_tip_y_mm": -132.0125162601471,
+            "head_forward_mm": -4.1060782968997955,
+            "head_height_mm": 1737.2719049453735
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.00011984320735791698,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.2475428581238,
+            "yaw_degrees": -45.92883246943694,
+            "ear_collar_gap_mm": 131.92607462406158,
+            "tassel_collar_gap_mm": 88.75425904989243,
+            "skirt_trouser_gap_mm": 36.11920401453972,
+            "sash_paw_gap_mm": 303.79384756088257,
+            "fleece_left_tip_y_mm": -155.1908552646637,
+            "fleece_right_tip_y_mm": -132.0672333240509,
+            "head_forward_mm": -4.333804827183485,
+            "head_height_mm": 1737.3123168945312
+          },
+          {
+            "frame": 51,
+            "floor_mm": 8.66934897203464e-05,
+            "left_boot_lift_mm": 149.94099736213684,
+            "left_knee_height_mm": 620.2807426452637,
+            "yaw_degrees": -46.64973851669547,
+            "ear_collar_gap_mm": 131.9081038236618,
+            "tassel_collar_gap_mm": 88.82539719343185,
+            "skirt_trouser_gap_mm": 36.085911095142365,
+            "sash_paw_gap_mm": 306.109756231308,
+            "fleece_left_tip_y_mm": -155.0784707069397,
+            "fleece_right_tip_y_mm": -132.39170610904694,
+            "head_forward_mm": -4.687193781137466,
+            "head_height_mm": 1737.3849153518677
+          },
+          {
+            "frame": 52,
+            "floor_mm": 7.123077239157283e-05,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.3266382217407,
+            "yaw_degrees": -46.19037581199354,
+            "ear_collar_gap_mm": 132.24735856056213,
+            "tassel_collar_gap_mm": 89.02894705533981,
+            "skirt_trouser_gap_mm": 36.056358367204666,
+            "sash_paw_gap_mm": 308.77241492271423,
+            "fleece_left_tip_y_mm": -154.96273338794708,
+            "fleece_right_tip_y_mm": -132.98076391220093,
+            "head_forward_mm": -5.165022797882557,
+            "head_height_mm": 1737.4889850616455
+          },
+          {
+            "frame": 53,
+            "floor_mm": 1.0389840099378489e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 620.3849911689758,
+            "yaw_degrees": -44.61568252902091,
+            "ear_collar_gap_mm": 132.9379677772522,
+            "tassel_collar_gap_mm": 89.39600735902786,
+            "skirt_trouser_gap_mm": 36.03091090917587,
+            "sash_paw_gap_mm": 311.75804138183594,
+            "fleece_left_tip_y_mm": -154.84391152858734,
+            "fleece_right_tip_y_mm": -133.82405042648315,
+            "head_forward_mm": -5.762995220720768,
+            "head_height_mm": 1737.6233339309692
+          },
+          {
+            "frame": 54,
+            "floor_mm": -6.379059414030053e-05,
+            "left_boot_lift_mm": 149.94078874588013,
+            "left_knee_height_mm": 620.4549670219421,
+            "yaw_degrees": -42.025777564565715,
+            "ear_collar_gap_mm": 133.6524933576584,
+            "tassel_collar_gap_mm": 90.26598185300827,
+            "skirt_trouser_gap_mm": 36.009807139635086,
+            "sash_paw_gap_mm": 314.7876262664795,
+            "fleece_left_tip_y_mm": -154.72190082073212,
+            "fleece_right_tip_y_mm": -134.90626215934753,
+            "head_forward_mm": -6.47371681407094,
+            "head_height_mm": 1737.7859354019165
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.0001766721311469155,
+            "left_boot_lift_mm": 149.94105696678162,
+            "left_knee_height_mm": 620.5362677574158,
+            "yaw_degrees": -38.552863872314816,
+            "ear_collar_gap_mm": 132.95981287956238,
+            "tassel_collar_gap_mm": 91.4701595902443,
+            "skirt_trouser_gap_mm": 35.993240773677826,
+            "sash_paw_gap_mm": 317.79295206069946,
+            "fleece_left_tip_y_mm": -154.5964777469635,
+            "fleece_right_tip_y_mm": -136.20814681053162,
+            "head_forward_mm": -7.287195418030024,
+            "head_height_mm": 1737.9753589630127
+          },
+          {
+            "frame": 56,
+            "floor_mm": -1.144098860095255e-05,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.6275820732117,
+            "yaw_degrees": -34.35730351825379,
+            "ear_collar_gap_mm": 132.29899108409882,
+            "tassel_collar_gap_mm": 92.80741959810257,
+            "skirt_trouser_gap_mm": 35.98145395517349,
+            "sash_paw_gap_mm": 321.05010747909546,
+            "fleece_left_tip_y_mm": -154.4676572084427,
+            "fleece_right_tip_y_mm": -137.7069354057312,
+            "head_forward_mm": -8.191614411771297,
+            "head_height_mm": 1738.1887435913086
+          },
+          {
+            "frame": 57,
+            "floor_mm": 5.3737494454253465e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 620.7281351089478,
+            "yaw_degrees": -29.622967617166392,
+            "ear_collar_gap_mm": 131.79615139961243,
+            "tassel_collar_gap_mm": 94.15799379348755,
+            "skirt_trouser_gap_mm": 35.97453236579895,
+            "sash_paw_gap_mm": 324.5297074317932,
+            "fleece_left_tip_y_mm": -154.3349325656891,
+            "fleece_right_tip_y_mm": -139.3764317035675,
+            "head_forward_mm": -9.17306262999773,
+            "head_height_mm": 1738.4237051010132
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00013865005143998133,
+            "left_boot_lift_mm": 149.94096755981445,
+            "left_knee_height_mm": 620.8370923995972,
+            "yaw_degrees": -24.552191486641618,
+            "ear_collar_gap_mm": 131.54202699661255,
+            "tassel_collar_gap_mm": 95.41178494691849,
+            "skirt_trouser_gap_mm": 35.97245737910271,
+            "sash_paw_gap_mm": 328.19998264312744,
+            "fleece_left_tip_y_mm": -154.1980355978012,
+            "fleece_right_tip_y_mm": -141.1885917186737,
+            "head_forward_mm": -10.217398405075073,
+            "head_height_mm": 1738.6778593063354
+          },
+          {
+            "frame": 59,
+            "floor_mm": 7.173224503276288e-05,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 620.9531426429749,
+            "yaw_degrees": -19.360991633360772,
+            "ear_collar_gap_mm": 131.58506155014038,
+            "tassel_collar_gap_mm": 96.47537767887115,
+            "skirt_trouser_gap_mm": 35.975418984889984,
+            "sash_paw_gap_mm": 332.02672004699707,
+            "fleece_left_tip_y_mm": -154.05713021755219,
+            "fleece_right_tip_y_mm": -143.11358332633972,
+            "head_forward_mm": -11.310756206512451,
+            "head_height_mm": 1738.948106765747
+          },
+          {
+            "frame": 60,
+            "floor_mm": 7.754422881589562e-05,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.0753321647644,
+            "yaw_degrees": -14.274410970248558,
+            "ear_collar_gap_mm": 131.92985951900482,
+            "tassel_collar_gap_mm": 97.27945178747177,
+            "skirt_trouser_gap_mm": 35.98324954509735,
+            "sash_paw_gap_mm": 335.9741270542145,
+            "fleece_left_tip_y_mm": -153.9117991924286,
+            "fleece_right_tip_y_mm": -145.12020349502563,
+            "head_forward_mm": -12.439495883882046,
+            "head_height_mm": 1739.2319440841675
+          },
+          {
+            "frame": 61,
+            "floor_mm": 3.377408575033769e-05,
+            "left_boot_lift_mm": 149.94090795516968,
+            "left_knee_height_mm": 621.202290058136,
+            "yaw_degrees": -9.524404519115222,
+            "ear_collar_gap_mm": 132.52973556518555,
+            "tassel_collar_gap_mm": 97.18894958496094,
+            "skirt_trouser_gap_mm": 35.99591925740242,
+            "sash_paw_gap_mm": 340.0038778781891,
+            "fleece_left_tip_y_mm": -153.76228094100952,
+            "fleece_right_tip_y_mm": -147.17653393745422,
+            "head_forward_mm": -13.59173096716404,
+            "head_height_mm": 1739.5261526107788
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00019675351836667687,
+            "left_boot_lift_mm": 149.94105696678162,
+            "left_knee_height_mm": 621.3329434394836,
+            "yaw_degrees": -5.352731374916712,
+            "ear_collar_gap_mm": 133.28103721141815,
+            "tassel_collar_gap_mm": 97.8088229894638,
+            "skirt_trouser_gap_mm": 36.01327911019325,
+            "sash_paw_gap_mm": 344.076931476593,
+            "fleece_left_tip_y_mm": -153.60933542251587,
+            "fleece_right_tip_y_mm": -149.25004541873932,
+            "head_forward_mm": -14.757467433810234,
+            "head_height_mm": 1739.8279905319214
+          },
+          {
+            "frame": 63,
+            "floor_mm": -3.821469363174401e-06,
+            "left_boot_lift_mm": 149.9408781528473,
+            "left_knee_height_mm": 621.4656233787537,
+            "yaw_degrees": -2.0310639058118927,
+            "ear_collar_gap_mm": 134.01545584201813,
+            "tassel_collar_gap_mm": 98.34760427474976,
+            "skirt_trouser_gap_mm": 36.03515401482582,
+            "sash_paw_gap_mm": 348.1529653072357,
+            "fleece_left_tip_y_mm": -153.45333516597748,
+            "fleece_right_tip_y_mm": -151.3051986694336,
+            "head_forward_mm": -15.927216038107872,
+            "head_height_mm": 1740.1341199874878
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0001323847982348525,
+            "left_boot_lift_mm": 149.94093775749207,
+            "left_knee_height_mm": 621.5994358062744,
+            "yaw_degrees": 1.9805461992828687e-06,
+            "ear_collar_gap_mm": 134.46873426437378,
+            "tassel_collar_gap_mm": 98.4831154346466,
+            "skirt_trouser_gap_mm": 36.061301827430725,
+            "sash_paw_gap_mm": 352.19117999076843,
+            "fleece_left_tip_y_mm": -153.2953679561615,
+            "fleece_right_tip_y_mm": -153.2953679561615,
+            "head_forward_mm": -17.093151807785034,
+            "head_height_mm": 1740.4420375823975
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00017,
+            0.00019
+          ],
+          "left_boot_lift_mm": [
+            149.94073,
+            149.94103
+          ],
+          "left_knee_height_mm": [
+            620.22072,
+            622.93929
+          ],
+          "yaw_degrees": [
+            -8.69982,
+            8.69429
+          ],
+          "ear_collar_gap_mm": [
+            131.19628,
+            134.87834
+          ],
+          "tassel_collar_gap_mm": [
+            92.9085,
+            99.96153
+          ],
+          "skirt_trouser_gap_mm": [
+            35.9725,
+            36.97804
+          ],
+          "sash_paw_gap_mm": [
+            297.97289,
+            384.65142
+          ],
+          "fleece_left_tip_y_mm": [
+            -155.92995,
+            -151.94675
+          ],
+          "fleece_right_tip_y_mm": [
+            -173.25324,
+            -134.27503
+          ],
+          "head_forward_mm": [
+            -27.92213,
+            -4.21751
+          ],
+          "head_height_mm": [
+            1737.26547,
+            1743.58916
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00027,
+            3.4337
+          ],
+          "left_boot_lift_mm": [
+            149.94061,
+            280.75492
+          ],
+          "left_knee_height_mm": [
+            558.51203,
+            701.93797
+          ],
+          "yaw_degrees": [
+            -8.65455,
+            8.61124
+          ],
+          "ear_collar_gap_mm": [
+            125.92183,
+            129.06685
+          ],
+          "tassel_collar_gap_mm": [
+            70.8621,
+            78.01419
+          ],
+          "skirt_trouser_gap_mm": [
+            20.778,
+            39.54137
+          ],
+          "sash_paw_gap_mm": [
+            248.09074,
+            497.03085
+          ],
+          "fleece_left_tip_y_mm": [
+            -207.96391,
+            -202.7494
+          ],
+          "fleece_right_tip_y_mm": [
+            -223.87357,
+            -186.60498
+          ],
+          "head_forward_mm": [
+            -89.72831,
+            -66.378
+          ],
+          "head_height_mm": [
+            1669.19458,
+            1708.583
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00016,
+            0.00024
+          ],
+          "left_boot_lift_mm": [
+            149.94079,
+            243.65416
+          ],
+          "left_knee_height_mm": [
+            569.97412,
+            640.89918
+          ],
+          "yaw_degrees": [
+            0.0,
+            90.00001
+          ],
+          "ear_collar_gap_mm": [
+            129.09627,
+            135.07399
+          ],
+          "tassel_collar_gap_mm": [
+            93.80452,
+            101.64258
+          ],
+          "skirt_trouser_gap_mm": [
+            35.98607,
+            36.99205
+          ],
+          "sash_paw_gap_mm": [
+            311.79592,
+            404.51244
+          ],
+          "fleece_left_tip_y_mm": [
+            -153.29537,
+            131.19824
+          ],
+          "fleece_right_tip_y_mm": [
+            -205.02356,
+            -126.51263
+          ],
+          "head_forward_mm": [
+            -26.95237,
+            2.34276
+          ],
+          "head_height_mm": [
+            1691.2961,
+            1740.61
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "trousers/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/Split undercoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "welted boot/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "round ear/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Cap cord and tassel/Rolled fleece collar": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/quilted saddle skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Round saddle tail/stitched moons": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00017,
+            0.00036
+          ],
+          "left_boot_lift_mm": [
+            149.94074,
+            252.87437
+          ],
+          "left_knee_height_mm": [
+            587.59445,
+            681.30529
+          ],
+          "yaw_degrees": [
+            -8.64969,
+            8.63415
+          ],
+          "ear_collar_gap_mm": [
+            130.41532,
+            133.49032
+          ],
+          "tassel_collar_gap_mm": [
+            87.18828,
+            94.24306
+          ],
+          "skirt_trouser_gap_mm": [
+            34.66698,
+            37.16627
+          ],
+          "sash_paw_gap_mm": [
+            293.93384,
+            455.21402
+          ],
+          "fleece_left_tip_y_mm": [
+            -170.45878,
+            -166.17779
+          ],
+          "fleece_right_tip_y_mm": [
+            -187.43244,
+            -148.89874
+          ],
+          "head_forward_mm": [
+            -44.75085,
+            -21.08668
+          ],
+          "head_height_mm": [
+            1702.21865,
+            1726.16279
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, head turning, collar-tip compression and named contact diagnostics; not a live solver"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "V108",
+  "title": "The Cold Store by the Harbour",
+  "concept_sha256": "4e83f7822a8299366821fc86dd94426c03133b07d39ca33d3d43352402b842db",
+  "reviewed_same_pose_capture": "action_v108_reach / selected live-response peak",
+  "comparison_sheet": "concept-comparison.jpg (original four-view concept beside same-capture neutral front/rear geometry proxies)",
+  "preserved_readability_anchors": [
+    "very bulky pale-green insulated suit silhouette",
+    "full-width rigid pressure collar",
+    "black concertina elbow bellows",
+    "five orange belt cases with a large front case",
+    "dark knee shells and winter boots",
+    "navy cap, round bear ears and small rear tail",
+    "rear storm flap over the inflated jacket"
+  ],
+  "observed_base_model_deviations": [
+    "The approved model is deliberately lower-poly and more faceted than the painted concept; face, paws, fur strands, seams and fasteners are simplified.",
+    "The model's pressure-collar fittings and case hardware are chunkier and less reflective than the painted metal and worn orange leather.",
+    "The insulated fabric has lower fold density and less directional wear than the painting, while retaining the broad inflated volume.",
+    "The small tail is compact and tufted, but has less directional fur detail than the concept.",
+    "The matched montage is a neutral geometry proxy because the transform capture does not reconstruct the GLB's embedded atlas shader. It is valid for silhouette and authored/live pose comparison, not color or material approval."
+  ],
+  "action_observation": "At the selected fold the right forearm rotates 92.000 degrees from relaxed, the upper-sleeve convex-hull volume is 92.8475% of relaxed, and the black bellows compress without any live-owned transform. The front-case reach closes from 127.063 mm to 47.909 mm sampled paw/case separation.",
+  "review_boundary": "Human visual inspection of the supplied concept and the neutral matched geometry proxy. No repaint, source-model edit, GPU render, gameplay-camera readability score or hardware claim."
+}

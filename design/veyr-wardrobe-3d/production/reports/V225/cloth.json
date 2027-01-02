@@ -1,0 +1,25 @@
+{
+  "id": "V225",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "df27ddb58ee7b1a6afeab7a3bd87659a99024df4d5316eb93244c88ab09accfe",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V225.json",
+    "pairs": [
+      "horn / sleeve",
+      "horn / Blue race plume",
+      "horn / Tilted race brim",
+      "horn / Fitted torso",
+      "hand / saddle seam",
+      "saddle seam / shoe",
+      "mounted scrolls / Short jacket",
+      "horn / mounted scrolls",
+      "hand / Race belt",
+      "Blue race plume / sleeve",
+      "saddle seam / boot buckle"
+    ],
+    "notes": "horn-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

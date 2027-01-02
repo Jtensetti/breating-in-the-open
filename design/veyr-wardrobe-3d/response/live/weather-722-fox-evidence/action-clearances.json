@@ -1,0 +1,318 @@
+{
+  "id": "722",
+  "sha256": "7f1328dee2a5cf78942c10cacb9b75864b0c79191b787f55a23d66392e7d88fc",
+  "hz": 60,
+  "columns": [
+    "authored",
+    "live"
+  ],
+  "method": "Each named source vertex to the closest triangle of the target. Brush root vertices have at least 80% brush_00 weight. Tip height is the lowest brush vertex in Godot Y. Mount midpoint is sample 64 of 0 through 128.",
+  "scenarios": {
+    "gust": {
+      "frames": 129,
+      "brush_tip_start_mm": [
+        173.68865,
+        174.90901
+      ],
+      "brush_tip_midpoint_mm": [
+        209.95411,
+        206.88117
+      ],
+      "brush_rise_mm": [
+        36.26546,
+        31.97215
+      ],
+      "root_vertices": 81,
+      "gaps_mm": {
+        "Left brush_to_skirt": {
+          "minimum": [
+            6.85946,
+            6.82423
+          ],
+          "minimum_frame": [
+            96,
+            96
+          ],
+          "midpoint": [
+            7.3932,
+            7.40339
+          ]
+        },
+        "Left root_to_skirt": {
+          "minimum": [
+            6.87322,
+            6.88653
+          ],
+          "minimum_frame": [
+            91,
+            92
+          ],
+          "midpoint": [
+            7.3932,
+            7.40339
+          ]
+        },
+        "Left skirt_to_trousers": {
+          "minimum": [
+            26.31148,
+            26.28698
+          ],
+          "minimum_frame": [
+            64,
+            58
+          ],
+          "midpoint": [
+            26.31148,
+            26.30365
+          ]
+        },
+        "Right brush_to_skirt": {
+          "minimum": [
+            6.33245,
+            6.40474
+          ],
+          "minimum_frame": [
+            16,
+            20
+          ],
+          "midpoint": [
+            7.87031,
+            7.92457
+          ]
+        },
+        "Right root_to_skirt": {
+          "minimum": [
+            6.57095,
+            6.51544
+          ],
+          "minimum_frame": [
+            28,
+            28
+          ],
+          "midpoint": [
+            7.87031,
+            7.92457
+          ]
+        },
+        "Right skirt_to_trousers": {
+          "minimum": [
+            24.72906,
+            24.64812
+          ],
+          "minimum_frame": [
+            43,
+            85
+          ],
+          "midpoint": [
+            24.78786,
+            24.75575
+          ]
+        }
+      }
+    },
+    "reverse": {
+      "frames": 129,
+      "brush_tip_start_mm": [
+        173.68865,
+        173.72794
+      ],
+      "brush_tip_midpoint_mm": [
+        209.95411,
+        212.8188
+      ],
+      "brush_rise_mm": [
+        36.26546,
+        39.09086
+      ],
+      "root_vertices": 81,
+      "gaps_mm": {
+        "Left brush_to_skirt": {
+          "minimum": [
+            6.85946,
+            6.86266
+          ],
+          "minimum_frame": [
+            96,
+            90
+          ],
+          "midpoint": [
+            7.3932,
+            7.38885
+          ]
+        },
+        "Left root_to_skirt": {
+          "minimum": [
+            6.87322,
+            6.86266
+          ],
+          "minimum_frame": [
+            91,
+            90
+          ],
+          "midpoint": [
+            7.3932,
+            7.38885
+          ]
+        },
+        "Left skirt_to_trousers": {
+          "minimum": [
+            26.31148,
+            26.30963
+          ],
+          "minimum_frame": [
+            64,
+            66
+          ],
+          "midpoint": [
+            26.31148,
+            26.31184
+          ]
+        },
+        "Right brush_to_skirt": {
+          "minimum": [
+            6.33245,
+            6.18255
+          ],
+          "minimum_frame": [
+            16,
+            15
+          ],
+          "midpoint": [
+            7.87031,
+            7.81763
+          ]
+        },
+        "Right root_to_skirt": {
+          "minimum": [
+            6.57095,
+            6.62498
+          ],
+          "minimum_frame": [
+            28,
+            28
+          ],
+          "midpoint": [
+            7.87031,
+            7.81763
+          ]
+        },
+        "Right skirt_to_trousers": {
+          "minimum": [
+            24.72906,
+            24.60232
+          ],
+          "minimum_frame": [
+            43,
+            44
+          ],
+          "midpoint": [
+            24.78786,
+            24.82417
+          ]
+        }
+      }
+    },
+    "still": {
+      "frames": 129,
+      "brush_tip_start_mm": [
+        173.68865,
+        173.68864
+      ],
+      "brush_tip_midpoint_mm": [
+        209.95411,
+        209.95411
+      ],
+      "brush_rise_mm": [
+        36.26546,
+        36.26548
+      ],
+      "root_vertices": 81,
+      "gaps_mm": {
+        "Left brush_to_skirt": {
+          "minimum": [
+            6.85946,
+            6.85946
+          ],
+          "minimum_frame": [
+            96,
+            96
+          ],
+          "midpoint": [
+            7.3932,
+            7.3932
+          ]
+        },
+        "Left root_to_skirt": {
+          "minimum": [
+            6.87322,
+            6.87322
+          ],
+          "minimum_frame": [
+            91,
+            91
+          ],
+          "midpoint": [
+            7.3932,
+            7.3932
+          ]
+        },
+        "Left skirt_to_trousers": {
+          "minimum": [
+            26.31148,
+            26.31148
+          ],
+          "minimum_frame": [
+            64,
+            64
+          ],
+          "midpoint": [
+            26.31148,
+            26.31148
+          ]
+        },
+        "Right brush_to_skirt": {
+          "minimum": [
+            6.33245,
+            6.33245
+          ],
+          "minimum_frame": [
+            16,
+            16
+          ],
+          "midpoint": [
+            7.87031,
+            7.87031
+          ]
+        },
+        "Right root_to_skirt": {
+          "minimum": [
+            6.57095,
+            6.57095
+          ],
+          "minimum_frame": [
+            28,
+            28
+          ],
+          "midpoint": [
+            7.87031,
+            7.87031
+          ]
+        },
+        "Right skirt_to_trousers": {
+          "minimum": [
+            24.72906,
+            24.72906
+          ],
+          "minimum_frame": [
+            43,
+            43
+          ],
+          "midpoint": [
+            24.78786,
+            24.78786
+          ]
+        }
+      }
+    }
+  }
+}

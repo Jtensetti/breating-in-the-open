@@ -1,0 +1,4736 @@
+{
+  "10m": {
+    "sha256": "4c1817d8aa0545bb19e08f2f955c14b61fcf4b5df9bb734e395e88a9a0acc89c",
+    "triangles_by_section": {
+      "rolled horn": 1472,
+      "Left thigh bellows pocket": 264,
+      "Right arm": 500,
+      "voluminous trouser leg": 1000,
+      "Brass ring harness": 768,
+      "knee shell": 900,
+      "arm": 1000,
+      "Right laced boot": 804,
+      "Right workshop hand": 366,
+      "Left knee shell": 450,
+      "Left belt cases": 132,
+      "belt cases": 292,
+      "thigh bellows pocket": 528,
+      "side kit": 480,
+      "Right belt cases": 160,
+      "Ochre work blouse": 3008,
+      "rear kit": 264,
+      "workshop hand": 732,
+      "Broad torso": 908,
+      "Pin punch and two driver handles": 144,
+      "Right thigh bellows pocket": 264,
+      "Left laced boot": 804,
+      "Right knee shell": 450
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_511_winch": {
+        "frames": 65,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right workshop hand/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right arm/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right belt cases/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right thigh bellows pocket/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right knee shell/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00444,
+            0.00011
+          ],
+          "hip_height_m": [
+            0.51827,
+            0.93336
+          ],
+          "right_knee_m": [
+            0.52771,
+            0.56898
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            45.98176,
+            130.17088
+          ],
+          "case_forward_of_pocket_mm": [
+            21.17731,
+            190.91559
+          ],
+          "case_gap_mm": [
+            17.20815,
+            87.87189
+          ],
+          "belt_to_torso_mm": [
+            94.92423,
+            140.2811
+          ],
+          "horn_harness_gap_mm": [
+            106.13791,
+            108.15069
+          ],
+          "right_grip_height_m": [
+            0.7822,
+            0.88739
+          ],
+          "left_sole_mm": [
+            -0.00444,
+            0.00017
+          ],
+          "right_sole_mm": [
+            -0.00437,
+            0.00011
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 3.6220370702721993e-05,
+            "hip_height_m": 0.932057797908783,
+            "right_knee_m": 0.5684482455253601,
+            "lowest_case_above_pocket_center_mm": 129.56595420837402,
+            "case_forward_of_pocket_mm": 149.82445538043976,
+            "case_gap_mm": 55.474188178777695,
+            "belt_to_torso_mm": 95.55215388536453,
+            "horn_harness_gap_mm": 107.9159528017044,
+            "right_grip_height_m": 0.8861277103424072,
+            "left_sole_mm": 3.6220370702721993e-05,
+            "right_sole_mm": 3.97135409002658e-05
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00010006459660871769,
+            "hip_height_m": 0.9323281049728394,
+            "right_knee_m": 0.5685590505599976,
+            "lowest_case_above_pocket_center_mm": 129.69422340393066,
+            "case_forward_of_pocket_mm": 150.44471621513367,
+            "case_gap_mm": 55.74818328022957,
+            "belt_to_torso_mm": 95.42445838451385,
+            "horn_harness_gap_mm": 107.87246376276016,
+            "right_grip_height_m": 0.8863992691040039,
+            "left_sole_mm": -9.719846616462746e-05,
+            "right_sole_mm": -0.00010006459660871769
+          },
+          {
+            "frame": 2,
+            "floor_mm": -4.565066547002061e-05,
+            "hip_height_m": 0.9325959086418152,
+            "right_knee_m": 0.568668782711029,
+            "lowest_case_above_pocket_center_mm": 129.82100248336792,
+            "case_forward_of_pocket_mm": 151.07710659503937,
+            "case_gap_mm": 56.0266450047493,
+            "belt_to_torso_mm": 95.29651701450348,
+            "horn_harness_gap_mm": 107.8324168920517,
+            "right_grip_height_m": 0.8866637349128723,
+            "left_sole_mm": -3.475122412055498e-05,
+            "right_sole_mm": -4.565066547002061e-05
+          },
+          {
+            "frame": 3,
+            "floor_mm": -1.500060875514464e-05,
+            "hip_height_m": 0.9328585863113403,
+            "right_knee_m": 0.5687763094902039,
+            "lowest_case_above_pocket_center_mm": 129.94307279586792,
+            "case_forward_of_pocket_mm": 151.7152674496174,
+            "case_gap_mm": 56.30587413907051,
+            "belt_to_torso_mm": 95.16967087984085,
+            "horn_harness_gap_mm": 107.79532045125961,
+            "right_grip_height_m": 0.8869183659553528,
+            "left_sole_mm": 4.6034188017074484e-05,
+            "right_sole_mm": -1.500060875514464e-05
+          },
+          {
+            "frame": 4,
+            "floor_mm": -6.086207804401056e-05,
+            "hip_height_m": 0.9331134557723999,
+            "right_knee_m": 0.568880558013916,
+            "lowest_case_above_pocket_center_mm": 130.0603151321411,
+            "case_forward_of_pocket_mm": 152.35301852226257,
+            "case_gap_mm": 56.58423528075218,
+            "belt_to_torso_mm": 95.0450450181961,
+            "horn_harness_gap_mm": 107.76162892580032,
+            "right_grip_height_m": 0.8871607780456543,
+            "left_sole_mm": 1.2530506410257658e-05,
+            "right_sole_mm": -6.086207804401056e-05
+          },
+          {
+            "frame": 5,
+            "floor_mm": 4.451857193998876e-05,
+            "hip_height_m": 0.9333581924438477,
+            "right_knee_m": 0.5689806342124939,
+            "lowest_case_above_pocket_center_mm": 130.17088174819946,
+            "case_forward_of_pocket_mm": 152.9841311275959,
+            "case_gap_mm": 56.85783922672272,
+            "belt_to_torso_mm": 94.92422640323639,
+            "horn_harness_gap_mm": 107.73158818483353,
+            "right_grip_height_m": 0.8873886466026306,
+            "left_sole_mm": 5.602277042271453e-05,
+            "right_sole_mm": 4.451857193998876e-05
+          },
+          {
+            "frame": 6,
+            "floor_mm": -4.5741614940197906e-05,
+            "hip_height_m": 0.931624174118042,
+            "right_knee_m": 0.5683637261390686,
+            "lowest_case_above_pocket_center_mm": 129.76986169815063,
+            "case_forward_of_pocket_mm": 152.4779610335827,
+            "case_gap_mm": 56.47880211472511,
+            "belt_to_torso_mm": 96.13972157239914,
+            "horn_harness_gap_mm": 107.6984629034996,
+            "right_grip_height_m": 0.8862923383712769,
+            "left_sole_mm": -4.5741614940197906e-05,
+            "right_sole_mm": -4.4373962282406865e-05
+          },
+          {
+            "frame": 7,
+            "floor_mm": -4.63195988231746e-05,
+            "hip_height_m": 0.9251165390014648,
+            "right_knee_m": 0.5660867094993591,
+            "lowest_case_above_pocket_center_mm": 128.28034162521362,
+            "case_forward_of_pocket_mm": 30.000045895576477,
+            "case_gap_mm": 55.64429238438606,
+            "belt_to_torso_mm": 100.1359298825264,
+            "horn_harness_gap_mm": 107.65212774276733,
+            "right_grip_height_m": 0.8820829391479492,
+            "left_sole_mm": -4.379808160592802e-05,
+            "right_sole_mm": -4.63195988231746e-05
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0002965061867143959,
+            "hip_height_m": 0.9142751693725586,
+            "right_knee_m": 0.5624950528144836,
+            "lowest_case_above_pocket_center_mm": 125.57613849639893,
+            "case_forward_of_pocket_mm": 28.33525463938713,
+            "case_gap_mm": 56.79670721292496,
+            "belt_to_torso_mm": 105.83575069904327,
+            "horn_harness_gap_mm": 107.5935885310173,
+            "right_grip_height_m": 0.8752699494361877,
+            "left_sole_mm": -0.00028263465878808347,
+            "right_sole_mm": -0.0002965061867143959
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00026508325845497893,
+            "hip_height_m": 0.8995777368545532,
+            "right_knee_m": 0.5579884648323059,
+            "lowest_case_above_pocket_center_mm": 122.60550260543823,
+            "case_forward_of_pocket_mm": 28.088271617889404,
+            "case_gap_mm": 61.554718762636185,
+            "belt_to_torso_mm": 112.52786964178085,
+            "horn_harness_gap_mm": 107.5243279337883,
+            "right_grip_height_m": 0.8664839267730713,
+            "left_sole_mm": -0.0002644110850269499,
+            "right_sole_mm": -0.00026508325845497893
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0005502039357452304,
+            "hip_height_m": 0.8815021514892578,
+            "right_knee_m": 0.5529597401618958,
+            "lowest_case_above_pocket_center_mm": 119.7444200515747,
+            "case_forward_of_pocket_mm": 29.70292419195175,
+            "case_gap_mm": 68.99803876876831,
+            "belt_to_torso_mm": 119.80663985013962,
+            "horn_harness_gap_mm": 107.44436085224152,
+            "right_grip_height_m": 0.8563945889472961,
+            "left_sole_mm": -0.0005417479087554966,
+            "right_sole_mm": -0.0005502039357452304
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0008722743132238975,
+            "hip_height_m": 0.860526442527771,
+            "right_knee_m": 0.5477762818336487,
+            "lowest_case_above_pocket_center_mm": 117.27499961853027,
+            "case_forward_of_pocket_mm": 33.30451250076294,
+            "case_gap_mm": 78.40551435947418,
+            "belt_to_torso_mm": 127.40166485309601,
+            "horn_harness_gap_mm": 107.35569894313812,
+            "right_grip_height_m": 0.8456601500511169,
+            "left_sole_mm": -0.0008722743132238975,
+            "right_sole_mm": -0.000848220452098758
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0011260074188612634,
+            "hip_height_m": 0.8371291160583496,
+            "right_knee_m": 0.542771577835083,
+            "lowest_case_above_pocket_center_mm": 114.23707008361816,
+            "case_forward_of_pocket_mm": 38.861602544784546,
+            "case_gap_mm": 87.12544292211533,
+            "belt_to_torso_mm": 134.4641000032425,
+            "horn_harness_gap_mm": 107.25871473550797,
+            "right_grip_height_m": 0.8348854780197144,
+            "left_sole_mm": -0.0010931644283118658,
+            "right_sole_mm": -0.0011260074188612634
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0014220713637769222,
+            "hip_height_m": 0.8117884993553162,
+            "right_knee_m": 0.5382382273674011,
+            "lowest_case_above_pocket_center_mm": 106.92381858825684,
+            "case_forward_of_pocket_mm": 46.25438153743744,
+            "case_gap_mm": 86.23287081718445,
+            "belt_to_torso_mm": 138.05271685123444,
+            "horn_harness_gap_mm": 107.15541988611221,
+            "right_grip_height_m": 0.8245869874954224,
+            "left_sole_mm": -0.0013885405678593088,
+            "right_sole_mm": -0.0014220713637769222
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0015608626426910632,
+            "hip_height_m": 0.7849836945533752,
+            "right_knee_m": 0.5344206690788269,
+            "lowest_case_above_pocket_center_mm": 99.8348593711853,
+            "case_forward_of_pocket_mm": 55.3085096180439,
+            "case_gap_mm": 87.07241714000702,
+            "belt_to_torso_mm": 139.47558403015137,
+            "horn_harness_gap_mm": 107.04732686281204,
+            "right_grip_height_m": 0.8151714205741882,
+            "left_sole_mm": -0.0015425874835273135,
+            "right_sole_mm": -0.0015608626426910632
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.001929167638081708,
+            "hip_height_m": 0.7571932673454285,
+            "right_knee_m": 0.5315044522285461,
+            "lowest_case_above_pocket_center_mm": 93.08761358261108,
+            "case_forward_of_pocket_mm": 65.81136584281921,
+            "case_gap_mm": 87.50462532043457,
+            "belt_to_torso_mm": 140.22865891456604,
+            "horn_harness_gap_mm": 106.93579167127609,
+            "right_grip_height_m": 0.8069216012954712,
+            "left_sole_mm": -0.001929167638081708,
+            "right_sole_mm": -0.0018634701746123028
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.002243609969809768,
+            "hip_height_m": 0.7288967967033386,
+            "right_knee_m": 0.5296086668968201,
+            "lowest_case_above_pocket_center_mm": 86.7573618888855,
+            "case_forward_of_pocket_mm": 77.52349227666855,
+            "case_gap_mm": 87.55195140838623,
+            "belt_to_torso_mm": 140.25764167308807,
+            "horn_harness_gap_mm": 106.82285577058792,
+            "right_grip_height_m": 0.7999981641769409,
+            "left_sole_mm": -0.002243609969809768,
+            "right_sole_mm": -0.0021769017166661797
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0025803135486057727,
+            "hip_height_m": 0.700573742389679,
+            "right_knee_m": 0.5287740230560303,
+            "lowest_case_above_pocket_center_mm": 80.8936357498169,
+            "case_forward_of_pocket_mm": 90.18467739224434,
+            "case_gap_mm": 84.72248911857605,
+            "belt_to_torso_mm": 139.61343467235565,
+            "horn_harness_gap_mm": 106.71094805002213,
+            "right_grip_height_m": 0.7944447994232178,
+            "left_sole_mm": -0.0025803135486057727,
+            "right_sole_mm": -0.0025623587589507224
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0027980454433418345,
+            "hip_height_m": 0.6727039813995361,
+            "right_knee_m": 0.5289562940597534,
+            "lowest_case_above_pocket_center_mm": 75.52462816238403,
+            "case_forward_of_pocket_mm": 103.51409949362278,
+            "case_gap_mm": 79.04692739248276,
+            "belt_to_torso_mm": 138.34740221500397,
+            "horn_harness_gap_mm": 106.60238564014435,
+            "right_grip_height_m": 0.79020756483078,
+            "left_sole_mm": -0.002785176775432774,
+            "right_sole_mm": -0.0027980454433418345
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.003074522282986436,
+            "hip_height_m": 0.6457674503326416,
+            "right_knee_m": 0.5300249457359314,
+            "lowest_case_above_pocket_center_mm": 70.66881656646729,
+            "case_forward_of_pocket_mm": 117.20641888678074,
+            "case_gap_mm": 73.66077601909637,
+            "belt_to_torso_mm": 136.51134073734283,
+            "horn_harness_gap_mm": 106.4993217587471,
+            "right_grip_height_m": 0.7871564626693726,
+            "left_sole_mm": -0.003074522282986436,
+            "right_sole_mm": -0.0030713542855664855
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.003203130518159014,
+            "hip_height_m": 0.6202445030212402,
+            "right_knee_m": 0.5317733883857727,
+            "lowest_case_above_pocket_center_mm": 66.34277105331421,
+            "case_forward_of_pocket_mm": 130.9231691993773,
+            "case_gap_mm": 68.0098757147789,
+            "belt_to_torso_mm": 134.26437973976135,
+            "horn_harness_gap_mm": 106.40401393175125,
+            "right_grip_height_m": 0.7851091027259827,
+            "left_sole_mm": -0.003203130518159014,
+            "right_sole_mm": -0.0031469398891204037
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0032910654681472806,
+            "hip_height_m": 0.5966156721115112,
+            "right_knee_m": 0.5339401364326477,
+            "lowest_case_above_pocket_center_mm": 62.56300210952759,
+            "case_forward_of_pocket_mm": 144.28536593914032,
+            "case_gap_mm": 58.64673852920532,
+            "belt_to_torso_mm": 131.78054988384247,
+            "horn_harness_gap_mm": 106.31958395242691,
+            "right_grip_height_m": 0.783858597278595,
+            "left_sole_mm": -0.0032910654681472806,
+            "right_sole_mm": -0.0032657760584697826
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.003607265171012841,
+            "hip_height_m": 0.5753616094589233,
+            "right_knee_m": 0.5362415909767151,
+            "lowest_case_above_pocket_center_mm": 59.3453049659729,
+            "case_forward_of_pocket_mm": 156.86583146452904,
+            "case_gap_mm": 47.91262745857239,
+            "belt_to_torso_mm": 123.68935346603394,
+            "horn_harness_gap_mm": 106.24797642230988,
+            "right_grip_height_m": 0.7831932306289673,
+            "left_sole_mm": -0.0035629050216812175,
+            "right_sole_mm": -0.003607265171012841
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0038439056879724376,
+            "hip_height_m": 0.5569634437561035,
+            "right_knee_m": 0.5384135842323303,
+            "lowest_case_above_pocket_center_mm": 56.695520877838135,
+            "case_forward_of_pocket_mm": 168.1925691664219,
+            "case_gap_mm": 38.282543420791626,
+            "belt_to_torso_mm": 115.96459150314331,
+            "horn_harness_gap_mm": 106.19236528873444,
+            "right_grip_height_m": 0.782916247844696,
+            "left_sole_mm": -0.0038439056879724376,
+            "right_sole_mm": -0.00382261259801453
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0042951533032464795,
+            "hip_height_m": 0.5419023036956787,
+            "right_knee_m": 0.5402473211288452,
+            "lowest_case_above_pocket_center_mm": 54.609715938568115,
+            "case_forward_of_pocket_mm": 177.76038125157356,
+            "case_gap_mm": 30.944066122174263,
+            "belt_to_torso_mm": 109.73306745290756,
+            "horn_harness_gap_mm": 106.1549261212349,
+            "right_grip_height_m": 0.7828547358512878,
+            "left_sole_mm": -0.0042951533032464795,
+            "right_sole_mm": -0.004237668235873571
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.004103908850083826,
+            "hip_height_m": 0.5306597948074341,
+            "right_knee_m": 0.5416069626808167,
+            "lowest_case_above_pocket_center_mm": 53.067803382873535,
+            "case_forward_of_pocket_mm": 185.0547417998314,
+            "case_gap_mm": 26.695750653743744,
+            "belt_to_torso_mm": 105.18767684698105,
+            "horn_harness_gap_mm": 106.13790899515152,
+            "right_grip_height_m": 0.7828710079193115,
+            "left_sole_mm": -0.004103908850083826,
+            "right_sole_mm": -0.004081377028342104
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00419592061007279,
+            "hip_height_m": 0.5237171649932861,
+            "right_knee_m": 0.542421817779541,
+            "lowest_case_above_pocket_center_mm": 52.046239376068115,
+            "case_forward_of_pocket_mm": 189.5804926753044,
+            "case_gap_mm": 25.186002254486084,
+            "belt_to_torso_mm": 102.5034487247467,
+            "horn_harness_gap_mm": 106.14336282014847,
+            "right_grip_height_m": 0.78285813331604,
+            "left_sole_mm": -0.00419592061007279,
+            "right_sole_mm": -0.0041640473682491574
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00410714255849598,
+            "hip_height_m": 0.5215188264846802,
+            "right_knee_m": 0.5426576733589172,
+            "lowest_case_above_pocket_center_mm": 51.53465270996094,
+            "case_forward_of_pocket_mm": 190.91559201478958,
+            "case_gap_mm": 25.191321969032288,
+            "belt_to_torso_mm": 101.83655470609665,
+            "horn_harness_gap_mm": 106.17320239543915,
+            "right_grip_height_m": 0.7827468514442444,
+            "left_sole_mm": -0.00410714255849598,
+            "right_sole_mm": -0.004091483788215555
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.004085549790033838,
+            "hip_height_m": 0.5212740898132324,
+            "right_knee_m": 0.5426583886146545,
+            "lowest_case_above_pocket_center_mm": 51.2089729309082,
+            "case_forward_of_pocket_mm": 190.91129302978516,
+            "case_gap_mm": 25.590095669031143,
+            "belt_to_torso_mm": 102.00939327478409,
+            "horn_harness_gap_mm": 106.21567070484161,
+            "right_grip_height_m": 0.7825987339019775,
+            "left_sole_mm": -0.004021143467980437,
+            "right_sole_mm": -0.004085549790033838
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.004180696578259813,
+            "hip_height_m": 0.5210192203521729,
+            "right_knee_m": 0.5426594614982605,
+            "lowest_case_above_pocket_center_mm": 50.853610038757324,
+            "case_forward_of_pocket_mm": 190.90254604816437,
+            "case_gap_mm": 26.04013867676258,
+            "belt_to_torso_mm": 102.20053046941757,
+            "horn_harness_gap_mm": 106.26330971717834,
+            "right_grip_height_m": 0.7824726700782776,
+            "left_sole_mm": -0.004180696578259813,
+            "right_sole_mm": -0.00415665135733434
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.004301164608477848,
+            "hip_height_m": 0.5207566022872925,
+            "right_knee_m": 0.5426602363586426,
+            "lowest_case_above_pocket_center_mm": 50.475239753723145,
+            "case_forward_of_pocket_mm": 190.88909775018692,
+            "case_gap_mm": 26.537667959928513,
+            "belt_to_torso_mm": 102.40913182497025,
+            "horn_harness_gap_mm": 106.31580650806427,
+            "right_grip_height_m": 0.7823691368103027,
+            "left_sole_mm": -0.004301164608477848,
+            "right_sole_mm": -0.00427805571234785
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00429466126661282,
+            "hip_height_m": 0.5204887390136719,
+            "right_knee_m": 0.5426614880561829,
+            "lowest_case_above_pocket_center_mm": 50.07469654083252,
+            "case_forward_of_pocket_mm": 190.87150692939758,
+            "case_gap_mm": 27.07650698721409,
+            "belt_to_torso_mm": 102.63429582118988,
+            "horn_harness_gap_mm": 106.37252777814865,
+            "right_grip_height_m": 0.7822900414466858,
+            "left_sole_mm": -0.004282389454601798,
+            "right_sole_mm": -0.00429466126661282
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.004258774424670264,
+            "hip_height_m": 0.5202183723449707,
+            "right_knee_m": 0.5426626801490784,
+            "lowest_case_above_pocket_center_mm": 49.65871572494507,
+            "case_forward_of_pocket_mm": 190.85044413805008,
+            "case_gap_mm": 26.326600462198257,
+            "belt_to_torso_mm": 102.87344455718994,
+            "horn_harness_gap_mm": 106.4332127571106,
+            "right_grip_height_m": 0.7822353839874268,
+            "left_sole_mm": -0.004258774424670264,
+            "right_sole_mm": -0.004210430233797524
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.004302256911614677,
+            "hip_height_m": 0.51994788646698,
+            "right_knee_m": 0.5426639318466187,
+            "lowest_case_above_pocket_center_mm": 49.228787422180176,
+            "case_forward_of_pocket_mm": 190.82598388195038,
+            "case_gap_mm": 25.351449847221375,
+            "belt_to_torso_mm": 103.12483459711075,
+            "horn_harness_gap_mm": 106.49687796831131,
+            "right_grip_height_m": 0.7822058796882629,
+            "left_sole_mm": -0.004302256911614677,
+            "right_sole_mm": -0.004203146545478376
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0042746860344777815,
+            "hip_height_m": 0.5196801424026489,
+            "right_knee_m": 0.5426651835441589,
+            "lowest_case_above_pocket_center_mm": 48.79021644592285,
+            "case_forward_of_pocket_mm": 190.79843908548355,
+            "case_gap_mm": 24.355435743927956,
+            "belt_to_torso_mm": 103.38572412729263,
+            "horn_harness_gap_mm": 106.56353831291199,
+            "right_grip_height_m": 0.7822017669677734,
+            "left_sole_mm": -0.0042746860344777815,
+            "right_sole_mm": -0.004263236405677162
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.004207352958474075,
+            "hip_height_m": 0.5194175243377686,
+            "right_knee_m": 0.5426667928695679,
+            "lowest_case_above_pocket_center_mm": 48.34747314453125,
+            "case_forward_of_pocket_mm": 190.7680258154869,
+            "case_gap_mm": 23.348180577158928,
+            "belt_to_torso_mm": 103.65337133407593,
+            "horn_harness_gap_mm": 106.63150995969772,
+            "right_grip_height_m": 0.7822240591049194,
+            "left_sole_mm": -0.004207352958474075,
+            "right_sole_mm": -0.00418397303292295
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0042760116230056155,
+            "hip_height_m": 0.519162654876709,
+            "right_knee_m": 0.5426679849624634,
+            "lowest_case_above_pocket_center_mm": 47.90407419204712,
+            "case_forward_of_pocket_mm": 190.7353550195694,
+            "case_gap_mm": 22.340483963489532,
+            "belt_to_torso_mm": 103.84501516819,
+            "horn_harness_gap_mm": 106.70042037963867,
+            "right_grip_height_m": 0.7822716236114502,
+            "left_sole_mm": -0.004271498710295418,
+            "right_sole_mm": -0.0042760116230056155
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.004290796368877636,
+            "hip_height_m": 0.5189179182052612,
+            "right_knee_m": 0.5426692962646484,
+            "lowest_case_above_pocket_center_mm": 47.46431112289429,
+            "case_forward_of_pocket_mm": 190.70060551166534,
+            "case_gap_mm": 21.342424675822258,
+            "belt_to_torso_mm": 103.83958369493484,
+            "horn_harness_gap_mm": 106.60216212272644,
+            "right_grip_height_m": 0.7823441028594971,
+            "left_sole_mm": -0.004290796368877636,
+            "right_sole_mm": -0.0042815072447410785
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.004258682110958034,
+            "hip_height_m": 0.5186855792999268,
+            "right_knee_m": 0.5426707863807678,
+            "lowest_case_above_pocket_center_mm": 47.03301191329956,
+            "case_forward_of_pocket_mm": 190.6638666987419,
+            "case_gap_mm": 20.363545045256615,
+            "belt_to_torso_mm": 103.85219752788544,
+            "horn_harness_gap_mm": 106.50885850191116,
+            "right_grip_height_m": 0.7824404239654541,
+            "left_sole_mm": -0.004258682110958034,
+            "right_sole_mm": -0.004244857336743735
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.004435883511177963,
+            "hip_height_m": 0.5184681415557861,
+            "right_knee_m": 0.5426719784736633,
+            "lowest_case_above_pocket_center_mm": 46.61405086517334,
+            "case_forward_of_pocket_mm": 190.62572717666626,
+            "case_gap_mm": 19.41531151533127,
+            "belt_to_torso_mm": 103.88044267892838,
+            "horn_harness_gap_mm": 106.42433166503906,
+            "right_grip_height_m": 0.7825610041618347,
+            "left_sole_mm": -0.004435883511177963,
+            "right_sole_mm": -0.004368195732240565
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00436677191828494,
+            "hip_height_m": 0.5182676315307617,
+            "right_knee_m": 0.5426732301712036,
+            "lowest_case_above_pocket_center_mm": 46.211302280426025,
+            "case_forward_of_pocket_mm": 190.58623164892197,
+            "case_gap_mm": 18.50886084139347,
+            "belt_to_torso_mm": 103.92177104949951,
+            "horn_harness_gap_mm": 106.34885728359222,
+            "right_grip_height_m": 0.7827043533325195,
+            "left_sole_mm": -0.00436677191828494,
+            "right_sole_mm": -0.004340747636888409
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.004298254680179525,
+            "hip_height_m": 0.5195040702819824,
+            "right_knee_m": 0.5425016283988953,
+            "lowest_case_above_pocket_center_mm": 45.981764793395996,
+            "case_forward_of_pocket_mm": 189.5604059100151,
+            "case_gap_mm": 17.509328201413155,
+            "belt_to_torso_mm": 104.82248663902283,
+            "horn_harness_gap_mm": 106.28869384527206,
+            "right_grip_height_m": 0.7828130722045898,
+            "left_sole_mm": -0.004298254680179525,
+            "right_sole_mm": -0.004277375410310924
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.004200297553325072,
+            "hip_height_m": 0.5262833833694458,
+            "right_knee_m": 0.541641891002655,
+            "lowest_case_above_pocket_center_mm": 46.392083168029785,
+            "case_forward_of_pocket_mm": 184.7255975008011,
+            "case_gap_mm": 17.208149656653404,
+            "belt_to_torso_mm": 108.85056853294373,
+            "horn_harness_gap_mm": 106.26035928726196,
+            "right_grip_height_m": 0.7827391028404236,
+            "left_sole_mm": -0.004200297553325072,
+            "right_sole_mm": -0.004182458724244498
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.003931400442525046,
+            "hip_height_m": 0.5382994413375854,
+            "right_knee_m": 0.5400987267494202,
+            "lowest_case_above_pocket_center_mm": 47.499775886535645,
+            "case_forward_of_pocket_mm": 176.4206737279892,
+            "case_gap_mm": 21.320998668670654,
+            "belt_to_torso_mm": 114.07691985368729,
+            "horn_harness_gap_mm": 106.26284033060074,
+            "right_grip_height_m": 0.7825511693954468,
+            "left_sole_mm": -0.003931400442525046,
+            "right_sole_mm": -0.0038367006709449925
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.003997992735094158,
+            "hip_height_m": 0.5549204349517822,
+            "right_knee_m": 0.5379579663276672,
+            "lowest_case_above_pocket_center_mm": 49.357712268829346,
+            "case_forward_of_pocket_mm": 165.29008746147156,
+            "case_gap_mm": 30.923785641789436,
+            "belt_to_torso_mm": 121.23127281665802,
+            "horn_harness_gap_mm": 106.29373043775558,
+            "right_grip_height_m": 0.782386064529419,
+            "left_sole_mm": -0.003997992735094158,
+            "right_sole_mm": -0.003948423909605481
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0034253171179443598,
+            "hip_height_m": 0.5755149126052856,
+            "right_knee_m": 0.5354052782058716,
+            "lowest_case_above_pocket_center_mm": 52.0167350769043,
+            "case_forward_of_pocket_mm": 152.0186886191368,
+            "case_gap_mm": 43.75647380948067,
+            "belt_to_torso_mm": 130.03981113433838,
+            "horn_harness_gap_mm": 106.35004192590714,
+            "right_grip_height_m": 0.7824372053146362,
+            "left_sole_mm": -0.0034253171179443598,
+            "right_sole_mm": -0.0034046192922687624
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.003509676844259957,
+            "hip_height_m": 0.5994507074356079,
+            "right_knee_m": 0.5327349901199341,
+            "lowest_case_above_pocket_center_mm": 55.50473928451538,
+            "case_forward_of_pocket_mm": 137.28517852723598,
+            "case_gap_mm": 57.68208205699921,
+            "belt_to_torso_mm": 132.74264335632324,
+            "horn_harness_gap_mm": 106.42857104539871,
+            "right_grip_height_m": 0.7829489707946777,
+            "left_sole_mm": -0.003509676844259957,
+            "right_sole_mm": -0.003492811856631306
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0031669746931584086,
+            "hip_height_m": 0.6260958909988403,
+            "right_knee_m": 0.5303165316581726,
+            "lowest_case_above_pocket_center_mm": 59.82476472854614,
+            "case_forward_of_pocket_mm": 121.72851711511612,
+            "case_gap_mm": 70.47632336616516,
+            "belt_to_torso_mm": 135.33097505569458,
+            "horn_harness_gap_mm": 106.52637481689453,
+            "right_grip_height_m": 0.7842053174972534,
+            "left_sole_mm": -0.0031023444080346962,
+            "right_sole_mm": -0.0031669746931584086
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0029710067792620976,
+            "hip_height_m": 0.6548177003860474,
+            "right_knee_m": 0.5285307168960571,
+            "lowest_case_above_pocket_center_mm": 64.9600625038147,
+            "case_forward_of_pocket_mm": 105.92553205788136,
+            "case_gap_mm": 76.04654133319855,
+            "belt_to_torso_mm": 137.5269889831543,
+            "horn_harness_gap_mm": 106.63989186286926,
+            "right_grip_height_m": 0.7865081429481506,
+            "left_sole_mm": -0.0029577588520623976,
+            "right_sole_mm": -0.0029710067792620976
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0027131547994940775,
+            "hip_height_m": 0.6849837303161621,
+            "right_knee_m": 0.5277070999145508,
+            "lowest_case_above_pocket_center_mm": 70.88541984558105,
+            "case_forward_of_pocket_mm": 90.38956090807915,
+            "case_gap_mm": 81.020288169384,
+            "belt_to_torso_mm": 139.16686177253723,
+            "horn_harness_gap_mm": 106.76638782024384,
+            "right_grip_height_m": 0.7901430726051331,
+            "left_sole_mm": -0.0027131547994940775,
+            "right_sole_mm": -0.0026582792997942306
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0025907052076945547,
+            "hip_height_m": 0.7159608006477356,
+            "right_knee_m": 0.5280753374099731,
+            "lowest_case_above_pocket_center_mm": 77.56376266479492,
+            "case_forward_of_pocket_mm": 75.57713240385056,
+            "case_gap_mm": 85.21188795566559,
+            "belt_to_torso_mm": 140.11147618293762,
+            "horn_harness_gap_mm": 106.90317302942276,
+            "right_grip_height_m": 0.7953407764434814,
+            "left_sole_mm": -0.0025907052076945547,
+            "right_sole_mm": -0.002529393213990261
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.002187258132835268,
+            "hip_height_m": 0.7471159100532532,
+            "right_knee_m": 0.5297423005104065,
+            "lowest_case_above_pocket_center_mm": 84.94049310684204,
+            "case_forward_of_pocket_mm": 61.90052255988121,
+            "case_gap_mm": 87.87188678979874,
+            "belt_to_torso_mm": 140.2810961008072,
+            "horn_harness_gap_mm": 107.04685747623444,
+            "right_grip_height_m": 0.8022335767745972,
+            "left_sole_mm": -0.0021669609395758016,
+            "right_sole_mm": -0.002187258132835268
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0017465062001065235,
+            "hip_height_m": 0.7778155207633972,
+            "right_knee_m": 0.5326867699623108,
+            "lowest_case_above_pocket_center_mm": 92.93216466903687,
+            "case_forward_of_pocket_mm": 49.73316937685013,
+            "case_gap_mm": 87.05851435661316,
+            "belt_to_torso_mm": 139.5893096923828,
+            "horn_harness_gap_mm": 107.19448328018188,
+            "right_grip_height_m": 0.8108155727386475,
+            "left_sole_mm": -0.0017465062001065235,
+            "right_sole_mm": -0.0017359919866066775
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0013157765579308034,
+            "hip_height_m": 0.8074259161949158,
+            "right_knee_m": 0.5367693305015564,
+            "lowest_case_above_pocket_center_mm": 101.41140222549438,
+            "case_forward_of_pocket_mm": 39.410993456840515,
+            "case_gap_mm": 85.58180928230286,
+            "belt_to_torso_mm": 138.08530569076538,
+            "horn_harness_gap_mm": 107.34406113624573,
+            "right_grip_height_m": 0.8209124207496643,
+            "left_sole_mm": -0.0013157765579308034,
+            "right_sole_mm": -0.0012598895864357473
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.001098509642361023,
+            "hip_height_m": 0.8353129625320435,
+            "right_knee_m": 0.5417487025260925,
+            "lowest_case_above_pocket_center_mm": 110.1919412612915,
+            "case_forward_of_pocket_mm": 31.222902238368988,
+            "case_gap_mm": 83.6646780371666,
+            "belt_to_torso_mm": 134.09404456615448,
+            "horn_harness_gap_mm": 107.49240219593048,
+            "right_grip_height_m": 0.8321655988693237,
+            "left_sole_mm": -0.001098509642361023,
+            "right_sole_mm": -0.0010724355661295704
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0008627954457551823,
+            "hip_height_m": 0.860842764377594,
+            "right_knee_m": 0.5472979545593262,
+            "lowest_case_above_pocket_center_mm": 114.47358131408691,
+            "case_forward_of_pocket_mm": 25.393210351467133,
+            "case_gap_mm": 73.86069744825363,
+            "belt_to_torso_mm": 126.50102376937866,
+            "horn_harness_gap_mm": 107.63818770647049,
+            "right_grip_height_m": 0.8440325260162354,
+            "left_sole_mm": -0.0007784757372064632,
+            "right_sole_mm": -0.0008627954457551823
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0006094229547670693,
+            "hip_height_m": 0.8833809494972229,
+            "right_knee_m": 0.5530202984809875,
+            "lowest_case_above_pocket_center_mm": 117.9768443107605,
+            "case_forward_of_pocket_mm": 22.052623331546783,
+            "case_gap_mm": 63.98589909076691,
+            "belt_to_torso_mm": 118.32328885793686,
+            "horn_harness_gap_mm": 107.77876526117325,
+            "right_grip_height_m": 0.8558079600334167,
+            "left_sole_mm": -0.0005948794523646939,
+            "right_sole_mm": -0.0006094229547670693
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0003872969216445199,
+            "hip_height_m": 0.9022927284240723,
+            "right_knee_m": 0.5584604144096375,
+            "lowest_case_above_pocket_center_mm": 121.78373336791992,
+            "case_forward_of_pocket_mm": 21.17731422185898,
+            "case_gap_mm": 56.84714764356613,
+            "belt_to_torso_mm": 110.6378436088562,
+            "horn_harness_gap_mm": 107.91237652301788,
+            "right_grip_height_m": 0.8666656613349915,
+            "left_sole_mm": -0.0003872969216445199,
+            "right_sole_mm": -0.0003764635891911894
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00014362032629833266,
+            "hip_height_m": 0.9169434905052185,
+            "right_knee_m": 0.5631178617477417,
+            "lowest_case_above_pocket_center_mm": 125.44441223144531,
+            "case_forward_of_pocket_mm": 22.46120572090149,
+            "case_gap_mm": 53.2354973256588,
+            "belt_to_torso_mm": 103.85379195213318,
+            "horn_harness_gap_mm": 108.03679376840591,
+            "right_grip_height_m": 0.8757152557373047,
+            "left_sole_mm": -0.00011332531357766129,
+            "right_sole_mm": -0.00014362032629833266
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00014853759466859628,
+            "hip_height_m": 0.9266983270645142,
+            "right_knee_m": 0.56646329164505,
+            "lowest_case_above_pocket_center_mm": 127.91013717651367,
+            "case_forward_of_pocket_mm": 145.33927664160728,
+            "case_gap_mm": 53.37778106331825,
+            "belt_to_torso_mm": 98.63325953483582,
+            "horn_harness_gap_mm": 108.15069079399109,
+            "right_grip_height_m": 0.8820763826370239,
+            "left_sole_mm": -0.00012416165873219143,
+            "right_sole_mm": -0.00014853759466859628
+          },
+          {
+            "frame": 60,
+            "floor_mm": 3.8965509929766995e-05,
+            "hip_height_m": 0.9309220910072327,
+            "right_knee_m": 0.567985475063324,
+            "lowest_case_above_pocket_center_mm": 129.0324330329895,
+            "case_forward_of_pocket_mm": 147.53731712698936,
+            "case_gap_mm": 54.44679036736488,
+            "belt_to_torso_mm": 96.08961641788483,
+            "horn_harness_gap_mm": 108.11124742031097,
+            "right_grip_height_m": 0.8849653601646423,
+            "left_sole_mm": 0.00011337078831274994,
+            "right_sole_mm": 3.8965509929766995e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": -8.246269089795533e-05,
+            "hip_height_m": 0.931256890296936,
+            "right_knee_m": 0.5681192278862,
+            "lowest_case_above_pocket_center_mm": 129.177987575531,
+            "case_forward_of_pocket_mm": 148.0933167040348,
+            "case_gap_mm": 54.70264330506325,
+            "belt_to_torso_mm": 95.92245519161224,
+            "horn_harness_gap_mm": 108.06019604206085,
+            "right_grip_height_m": 0.8852938413619995,
+            "left_sole_mm": -9.664177014201414e-06,
+            "right_sole_mm": -8.246269089795533e-05
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00010855472964976798,
+            "hip_height_m": 0.9315195679664612,
+            "right_knee_m": 0.5682272911071777,
+            "lowest_case_above_pocket_center_mm": 129.30607795715332,
+            "case_forward_of_pocket_mm": 148.6431360244751,
+            "case_gap_mm": 54.948560893535614,
+            "belt_to_torso_mm": 95.80227732658386,
+            "horn_harness_gap_mm": 108.01031440496445,
+            "right_grip_height_m": 0.885572612285614,
+            "left_sole_mm": 0.00017321929135505343,
+            "right_sole_mm": 0.00010855472964976798
+          },
+          {
+            "frame": 63,
+            "floor_mm": 6.952728881515213e-05,
+            "hip_height_m": 0.931787371635437,
+            "right_knee_m": 0.5683372616767883,
+            "lowest_case_above_pocket_center_mm": 129.43601608276367,
+            "case_forward_of_pocket_mm": 149.22190085053444,
+            "case_gap_mm": 55.206649005413055,
+            "belt_to_torso_mm": 95.67854553461075,
+            "horn_harness_gap_mm": 107.96171426773071,
+            "right_grip_height_m": 0.8858511447906494,
+            "left_sole_mm": 0.00010227557822872768,
+            "right_sole_mm": 6.952728881515213e-05
+          },
+          {
+            "frame": 64,
+            "floor_mm": 3.6220370702721993e-05,
+            "hip_height_m": 0.932057797908783,
+            "right_knee_m": 0.5684482455253601,
+            "lowest_case_above_pocket_center_mm": 129.56595420837402,
+            "case_forward_of_pocket_mm": 149.82445538043976,
+            "case_gap_mm": 55.474188178777695,
+            "belt_to_torso_mm": 95.55215388536453,
+            "horn_harness_gap_mm": 107.9159528017044,
+            "right_grip_height_m": 0.8861277103424072,
+            "left_sole_mm": 3.6220370702721993e-05,
+            "right_sole_mm": 3.97135409002658e-05
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00012,
+            0.00021
+          ],
+          "hip_height_m": [
+            0.9293,
+            0.93482
+          ],
+          "right_knee_m": [
+            0.56731,
+            0.56957
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            128.27957,
+            130.7745
+          ],
+          "case_forward_of_pocket_mm": [
+            145.0776,
+            157.9561
+          ],
+          "case_gap_mm": [
+            53.32214,
+            58.9282
+          ],
+          "belt_to_torso_mm": [
+            94.17396,
+            96.78245
+          ],
+          "horn_harness_gap_mm": [
+            107.57542,
+            108.13597
+          ],
+          "right_grip_height_m": [
+            0.88273,
+            0.88849
+          ],
+          "left_sole_mm": [
+            -9e-05,
+            0.00021
+          ],
+          "right_sole_mm": [
+            -0.00012,
+            0.00021
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00121,
+            3.04321
+          ],
+          "hip_height_m": [
+            0.88279,
+            0.91432
+          ],
+          "right_knee_m": [
+            0.51771,
+            0.64025
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            83.29713,
+            127.06155
+          ],
+          "case_forward_of_pocket_mm": [
+            45.02554,
+            157.96908
+          ],
+          "case_gap_mm": [
+            41.32023,
+            59.29048
+          ],
+          "belt_to_torso_mm": [
+            86.14856,
+            117.56706
+          ],
+          "horn_harness_gap_mm": [
+            106.60465,
+            107.16473
+          ],
+          "right_grip_height_m": [
+            0.85643,
+            0.96394
+          ],
+          "left_sole_mm": [
+            -0.00121,
+            115.91876
+          ],
+          "right_sole_mm": [
+            -0.00118,
+            115.91893
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00027,
+            0.0001
+          ],
+          "hip_height_m": [
+            0.89442,
+            0.93225
+          ],
+          "right_knee_m": [
+            0.53255,
+            0.58354
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            117.71649,
+            133.17782
+          ],
+          "case_forward_of_pocket_mm": [
+            71.20736,
+            152.71034
+          ],
+          "case_gap_mm": [
+            46.17032,
+            61.15856
+          ],
+          "belt_to_torso_mm": [
+            95.26207,
+            109.21346
+          ],
+          "horn_harness_gap_mm": [
+            106.88297,
+            108.07996
+          ],
+          "right_grip_height_m": [
+            0.84742,
+            0.88632
+          ],
+          "left_sole_mm": [
+            -0.00027,
+            70.93829
+          ],
+          "right_sole_mm": [
+            -0.00023,
+            70.93825
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00083,
+            0.00017
+          ],
+          "hip_height_m": [
+            0.91038,
+            0.92597
+          ],
+          "right_knee_m": [
+            0.54468,
+            0.61645
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            100.45487,
+            129.30799
+          ],
+          "case_forward_of_pocket_mm": [
+            43.11531,
+            161.56561
+          ],
+          "case_gap_mm": [
+            44.06375,
+            60.29624
+          ],
+          "belt_to_torso_mm": [
+            85.88149,
+            108.12815
+          ],
+          "horn_harness_gap_mm": [
+            107.28899,
+            107.85992
+          ],
+          "right_grip_height_m": [
+            0.85648,
+            0.90283
+          ],
+          "left_sole_mm": [
+            -0.00083,
+            78.70413
+          ],
+          "right_sole_mm": [
+            -0.00045,
+            78.70451
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "1a7d6ee8aad7332e0ba7b6995d0bcaa98f1f5a44f78a75b59e945d92bf905443",
+    "triangles_by_section": {
+      "rolled horn": 300,
+      "Left thigh bellows pocket": 124,
+      "Right arm": 194,
+      "voluminous trouser leg": 368,
+      "Brass ring harness": 220,
+      "knee shell": 192,
+      "arm": 388,
+      "Right laced boot": 194,
+      "Right workshop hand": 88,
+      "Left knee shell": 96,
+      "Left belt cases": 72,
+      "belt cases": 144,
+      "thigh bellows pocket": 248,
+      "side kit": 204,
+      "Right belt cases": 72,
+      "Ochre work blouse": 434,
+      "rear kit": 128,
+      "workshop hand": 176,
+      "Broad torso": 222,
+      "Pin punch and two driver handles": 80,
+      "Right thigh bellows pocket": 124,
+      "Left laced boot": 194,
+      "Right knee shell": 96
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_511_winch": {
+        "frames": 65,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right workshop hand/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right arm/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right belt cases/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right thigh bellows pocket/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right knee shell/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00491,
+            -0.00039
+          ],
+          "hip_height_m": [
+            0.51827,
+            0.93336
+          ],
+          "right_knee_m": [
+            0.52771,
+            0.56898
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            47.35422,
+            132.62773
+          ],
+          "case_forward_of_pocket_mm": [
+            20.40554,
+            187.84615
+          ],
+          "case_gap_mm": [
+            17.2087,
+            87.98007
+          ],
+          "belt_to_torso_mm": [
+            94.69976,
+            142.85803
+          ],
+          "horn_harness_gap_mm": [
+            108.19102,
+            110.16068
+          ],
+          "right_grip_height_m": [
+            0.7822,
+            0.88739
+          ],
+          "left_sole_mm": [
+            -0.00491,
+            -0.00039
+          ],
+          "right_sole_mm": [
+            -0.00475,
+            -0.00036
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00041210381596101797,
+            "hip_height_m": 0.932057797908783,
+            "right_knee_m": 0.5684483051300049,
+            "lowest_case_above_pocket_center_mm": 132.01993703842163,
+            "case_forward_of_pocket_mm": 149.49487149715424,
+            "case_gap_mm": 55.41614443063736,
+            "belt_to_torso_mm": 95.33364325761795,
+            "horn_harness_gap_mm": 109.3662828207016,
+            "right_grip_height_m": 0.8861274719238281,
+            "left_sole_mm": -0.00041210381596101797,
+            "right_sole_mm": -0.0003896014959536842
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0005328117254066456,
+            "hip_height_m": 0.9323281049728394,
+            "right_knee_m": 0.5685591101646423,
+            "lowest_case_above_pocket_center_mm": 132.14904069900513,
+            "case_forward_of_pocket_mm": 150.12655779719353,
+            "case_gap_mm": 55.69057539105415,
+            "belt_to_torso_mm": 95.20472586154938,
+            "horn_harness_gap_mm": 109.28776115179062,
+            "right_grip_height_m": 0.88639897108078,
+            "left_sole_mm": -0.0004971840894540946,
+            "right_sole_mm": -0.0005328117254066456
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0004130247930334008,
+            "hip_height_m": 0.9325959086418152,
+            "right_knee_m": 0.5686689019203186,
+            "lowest_case_above_pocket_center_mm": 132.2759985923767,
+            "case_forward_of_pocket_mm": 150.77049285173416,
+            "case_gap_mm": 55.968936532735825,
+            "belt_to_torso_mm": 95.0755625963211,
+            "horn_harness_gap_mm": 109.21348631381989,
+            "right_grip_height_m": 0.8866634964942932,
+            "left_sole_mm": -0.0004130247930334008,
+            "right_sole_mm": -0.00040023928704613354
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0004208009727335593,
+            "hip_height_m": 0.9328585863113403,
+            "right_knee_m": 0.5687764286994934,
+            "lowest_case_above_pocket_center_mm": 132.3988437652588,
+            "case_forward_of_pocket_mm": 151.42034739255905,
+            "case_gap_mm": 56.24888092279434,
+            "belt_to_torso_mm": 94.94741261005402,
+            "horn_harness_gap_mm": 109.14409160614014,
+            "right_grip_height_m": 0.8869181275367737,
+            "left_sole_mm": -0.0004208009727335593,
+            "right_sole_mm": -0.0003914446438102459
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0005625183234769793,
+            "hip_height_m": 0.9331134557723999,
+            "right_knee_m": 0.5688806176185608,
+            "lowest_case_above_pocket_center_mm": 132.51662254333496,
+            "case_forward_of_pocket_mm": 152.0697921514511,
+            "case_gap_mm": 56.52707815170288,
+            "belt_to_torso_mm": 94.8217511177063,
+            "horn_harness_gap_mm": 109.07994955778122,
+            "right_grip_height_m": 0.8871605396270752,
+            "left_sole_mm": -0.0005303256216393493,
+            "right_sole_mm": -0.0005625183234769793
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.000385590453788609,
+            "hip_height_m": 0.9333581924438477,
+            "right_knee_m": 0.5689807534217834,
+            "lowest_case_above_pocket_center_mm": 132.6277256011963,
+            "case_forward_of_pocket_mm": 152.71247178316116,
+            "case_gap_mm": 56.80112913250923,
+            "belt_to_torso_mm": 94.69975531101227,
+            "horn_harness_gap_mm": 109.02155190706253,
+            "right_grip_height_m": 0.8873884081840515,
+            "left_sole_mm": -0.000385590453788609,
+            "right_sole_mm": -0.0003585299737096648
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0005049253104516538,
+            "hip_height_m": 0.931624174118042,
+            "right_knee_m": 0.5683637261390686,
+            "lowest_case_above_pocket_center_mm": 132.2306990623474,
+            "case_forward_of_pocket_mm": 152.17987447977066,
+            "case_gap_mm": 56.41929432749748,
+            "belt_to_torso_mm": 95.94427049160004,
+            "horn_harness_gap_mm": 108.96588861942291,
+            "right_grip_height_m": 0.8862921595573425,
+            "left_sole_mm": -0.00048733221547081484,
+            "right_sole_mm": -0.0005049253104516538
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0005854276992067753,
+            "hip_height_m": 0.9251165390014648,
+            "right_knee_m": 0.5660867691040039,
+            "lowest_case_above_pocket_center_mm": 130.75029850006104,
+            "case_forward_of_pocket_mm": 29.598068445920944,
+            "case_gap_mm": 55.57635426521301,
+            "belt_to_torso_mm": 100.04697740077972,
+            "horn_harness_gap_mm": 108.90883952379227,
+            "right_grip_height_m": 0.8820825219154358,
+            "left_sole_mm": -0.0005854276992067753,
+            "right_sole_mm": -0.0005127376994096267
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0006767227773707418,
+            "hip_height_m": 0.9142751693725586,
+            "right_knee_m": 0.5624951124191284,
+            "lowest_case_above_pocket_center_mm": 128.0524730682373,
+            "case_forward_of_pocket_mm": 27.788132429122925,
+            "case_gap_mm": 56.7195825278759,
+            "belt_to_torso_mm": 105.93688488006592,
+            "horn_harness_gap_mm": 108.85050892829895,
+            "right_grip_height_m": 0.8752697706222534,
+            "left_sole_mm": -0.0006767227773707418,
+            "right_sole_mm": -0.0006539873993460787
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0008024870794542949,
+            "hip_height_m": 0.8995777368545532,
+            "right_knee_m": 0.5579885244369507,
+            "lowest_case_above_pocket_center_mm": 125.0801682472229,
+            "case_forward_of_pocket_mm": 27.375049889087677,
+            "case_gap_mm": 61.47269159555435,
+            "belt_to_torso_mm": 112.90915310382843,
+            "horn_harness_gap_mm": 108.79089683294296,
+            "right_grip_height_m": 0.8664838671684265,
+            "left_sole_mm": -0.0008024870794542949,
+            "right_sole_mm": -0.0007919923632471182
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0010030030352936592,
+            "hip_height_m": 0.8815021514892578,
+            "right_knee_m": 0.5529597997665405,
+            "lowest_case_above_pocket_center_mm": 122.2078800201416,
+            "case_forward_of_pocket_mm": 28.813011944293976,
+            "case_gap_mm": 69.21227276325226,
+            "belt_to_torso_mm": 120.563805103302,
+            "horn_harness_gap_mm": 108.73071104288101,
+            "right_grip_height_m": 0.8563944101333618,
+            "left_sole_mm": -0.0009620509899832541,
+            "right_sole_mm": -0.0010030030352936592
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0012488934544307995,
+            "hip_height_m": 0.860526442527771,
+            "right_knee_m": 0.5477763414382935,
+            "lowest_case_above_pocket_center_mm": 119.71759796142578,
+            "case_forward_of_pocket_mm": 32.232753932476044,
+            "case_gap_mm": 78.57140898704529,
+            "belt_to_torso_mm": 128.63333523273468,
+            "horn_harness_gap_mm": 108.66985470056534,
+            "right_grip_height_m": 0.8456602096557617,
+            "left_sole_mm": -0.0011674294455588097,
+            "right_sole_mm": -0.0012488934544307995
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.001707499450276373,
+            "hip_height_m": 0.8371291160583496,
+            "right_knee_m": 0.5427716374397278,
+            "lowest_case_above_pocket_center_mm": 116.64849519729614,
+            "case_forward_of_pocket_mm": 37.606023252010345,
+            "case_gap_mm": 87.32052892446518,
+            "belt_to_torso_mm": 136.26931607723236,
+            "horn_harness_gap_mm": 108.60879719257355,
+            "right_grip_height_m": 0.8348854184150696,
+            "left_sole_mm": -0.001652830633247504,
+            "right_sole_mm": -0.001707499450276373
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.001929286099766614,
+            "hip_height_m": 0.8117884993553162,
+            "right_knee_m": 0.5382382273674011,
+            "lowest_case_above_pocket_center_mm": 109.29346084594727,
+            "case_forward_of_pocket_mm": 44.8150560259819,
+            "case_gap_mm": 86.38275414705276,
+            "belt_to_torso_mm": 140.31019806861877,
+            "horn_harness_gap_mm": 108.54815691709518,
+            "right_grip_height_m": 0.824586808681488,
+            "left_sole_mm": -0.0018957937300001504,
+            "right_sole_mm": -0.001929286099766614
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0019983231140940916,
+            "hip_height_m": 0.7849836945533752,
+            "right_knee_m": 0.5344206690788269,
+            "lowest_case_above_pocket_center_mm": 102.1530032157898,
+            "case_forward_of_pocket_mm": 53.68725210428238,
+            "case_gap_mm": 87.20070123672485,
+            "belt_to_torso_mm": 141.71013236045837,
+            "horn_harness_gap_mm": 108.48867893218994,
+            "right_grip_height_m": 0.8151713013648987,
+            "left_sole_mm": -0.0019748722479562275,
+            "right_sole_mm": -0.0019983231140940916
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.002442227469146019,
+            "hip_height_m": 0.7571932673454285,
+            "right_knee_m": 0.5315044522285461,
+            "lowest_case_above_pocket_center_mm": 95.3444242477417,
+            "case_forward_of_pocket_mm": 64.01173025369644,
+            "case_gap_mm": 87.62326091527939,
+            "belt_to_torso_mm": 142.50588417053223,
+            "horn_harness_gap_mm": 108.43119025230408,
+            "right_grip_height_m": 0.8069215416908264,
+            "left_sole_mm": -0.0024314961137861246,
+            "right_sole_mm": -0.002442227469146019
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0027579133075050777,
+            "hip_height_m": 0.7288967967033386,
+            "right_knee_m": 0.5296086668968201,
+            "lowest_case_above_pocket_center_mm": 88.94449472427368,
+            "case_forward_of_pocket_mm": 75.55077224969864,
+            "case_gap_mm": 87.65050023794174,
+            "belt_to_torso_mm": 142.65146851539612,
+            "horn_harness_gap_mm": 108.3768904209137,
+            "right_grip_height_m": 0.7999979853630066,
+            "left_sole_mm": -0.0027579133075050777,
+            "right_sole_mm": -0.002676902568055084
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.002962950475193793,
+            "hip_height_m": 0.700573742389679,
+            "right_knee_m": 0.528774082660675,
+            "lowest_case_above_pocket_center_mm": 83.00304412841797,
+            "case_forward_of_pocket_mm": 88.04557099938393,
+            "case_gap_mm": 84.79923754930496,
+            "belt_to_torso_mm": 141.6030377149582,
+            "horn_harness_gap_mm": 108.32672566175461,
+            "right_grip_height_m": 0.7944449186325073,
+            "left_sole_mm": -0.00295968879981956,
+            "right_sole_mm": -0.002962950475193793
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0032787627333163982,
+            "hip_height_m": 0.6727039813995361,
+            "right_knee_m": 0.5289562940597534,
+            "lowest_case_above_pocket_center_mm": 77.54945755004883,
+            "case_forward_of_pocket_mm": 101.21720843017101,
+            "case_gap_mm": 80.86520433425903,
+            "belt_to_torso_mm": 139.90947604179382,
+            "horn_harness_gap_mm": 108.28257352113724,
+            "right_grip_height_m": 0.7902075052261353,
+            "left_sole_mm": -0.0032787627333163982,
+            "right_sole_mm": -0.003266012754465919
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0035151492738805246,
+            "hip_height_m": 0.6457674503326416,
+            "right_knee_m": 0.5300249457359314,
+            "lowest_case_above_pocket_center_mm": 72.60686159133911,
+            "case_forward_of_pocket_mm": 114.7615984082222,
+            "case_gap_mm": 76.38180255889893,
+            "belt_to_torso_mm": 138.05149495601654,
+            "horn_harness_gap_mm": 108.24530571699142,
+            "right_grip_height_m": 0.7871562242507935,
+            "left_sole_mm": -0.0035151492738805246,
+            "right_sole_mm": -0.0034104839414794696
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0036742699194292072,
+            "hip_height_m": 0.6202445030212402,
+            "right_knee_m": 0.5317734479904175,
+            "lowest_case_above_pocket_center_mm": 68.19206476211548,
+            "case_forward_of_pocket_mm": 128.34263138938695,
+            "case_gap_mm": 69.39538568258286,
+            "belt_to_torso_mm": 135.93654334545135,
+            "horn_harness_gap_mm": 108.21648687124252,
+            "right_grip_height_m": 0.7851088643074036,
+            "left_sole_mm": -0.0036742699194292072,
+            "right_sole_mm": -0.003612194404922775
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0037613808672176674,
+            "hip_height_m": 0.5966156721115112,
+            "right_knee_m": 0.5339401364326477,
+            "lowest_case_above_pocket_center_mm": 64.32634592056274,
+            "case_forward_of_pocket_mm": 141.5826827287674,
+            "case_gap_mm": 58.64684656262398,
+            "belt_to_torso_mm": 133.33556056022644,
+            "horn_harness_gap_mm": 108.19767415523529,
+            "right_grip_height_m": 0.7838584184646606,
+            "left_sole_mm": -0.0037613808672176674,
+            "right_sole_mm": -0.00371853730030125
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.004018396793981083,
+            "hip_height_m": 0.5753616094589233,
+            "right_knee_m": 0.5362415909767151,
+            "lowest_case_above_pocket_center_mm": 61.02806329727173,
+            "case_forward_of_pocket_mm": 154.056029394269,
+            "case_gap_mm": 47.912709414958954,
+            "belt_to_torso_mm": 124.93013590574265,
+            "horn_harness_gap_mm": 108.19102078676224,
+            "right_grip_height_m": 0.7831931114196777,
+            "left_sole_mm": -0.004018396793981083,
+            "right_sole_mm": -0.0038780108297942206
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.004243453986418899,
+            "hip_height_m": 0.5569634437561035,
+            "right_knee_m": 0.5384136438369751,
+            "lowest_case_above_pocket_center_mm": 58.30639600753784,
+            "case_forward_of_pocket_mm": 165.2921885251999,
+            "case_gap_mm": 38.28277066349983,
+            "belt_to_torso_mm": 117.05570667982101,
+            "horn_harness_gap_mm": 108.19727927446365,
+            "right_grip_height_m": 0.7829161286354065,
+            "left_sole_mm": -0.004243453986418899,
+            "right_sole_mm": -0.004131006335228449
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.004609740244632121,
+            "hip_height_m": 0.5419023036956787,
+            "right_knee_m": 0.54024738073349,
+            "lowest_case_above_pocket_center_mm": 56.16098642349243,
+            "case_forward_of_pocket_mm": 174.78764057159424,
+            "case_gap_mm": 30.9444610029459,
+            "belt_to_torso_mm": 110.66959798336029,
+            "horn_harness_gap_mm": 108.21752995252609,
+            "right_grip_height_m": 0.7828546762466431,
+            "left_sole_mm": -0.004609740244632121,
+            "right_sole_mm": -0.004540682311926503
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.004690119112638058,
+            "hip_height_m": 0.5306597948074341,
+            "right_knee_m": 0.5416069626808167,
+            "lowest_case_above_pocket_center_mm": 54.5727014541626,
+            "case_forward_of_pocket_mm": 182.02883750200272,
+            "case_gap_mm": 26.696214452385902,
+            "belt_to_torso_mm": 105.98308593034744,
+            "horn_harness_gap_mm": 108.25349390506744,
+            "right_grip_height_m": 0.7828707695007324,
+            "left_sole_mm": -0.004690119112638058,
+            "right_sole_mm": -0.0045743959162791725
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.004710899702331517,
+            "hip_height_m": 0.5237171649932861,
+            "right_knee_m": 0.5424218773841858,
+            "lowest_case_above_pocket_center_mm": 53.52163314819336,
+            "case_forward_of_pocket_mm": 186.5219622850418,
+            "case_gap_mm": 25.186501443386078,
+            "belt_to_torso_mm": 103.1847596168518,
+            "horn_harness_gap_mm": 108.30586403608322,
+            "right_grip_height_m": 0.7828580141067505,
+            "left_sole_mm": -0.004710899702331517,
+            "right_sole_mm": -0.004637355232262053
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00468279949927819,
+            "hip_height_m": 0.5215188264846802,
+            "right_knee_m": 0.5426575541496277,
+            "lowest_case_above_pocket_center_mm": 52.997887134552,
+            "case_forward_of_pocket_mm": 187.84615397453308,
+            "case_gap_mm": 25.192083790898323,
+            "belt_to_torso_mm": 102.44207084178925,
+            "horn_harness_gap_mm": 108.37505012750626,
+            "right_grip_height_m": 0.7827466130256653,
+            "left_sole_mm": -0.00468279949927819,
+            "right_sole_mm": -0.004537773747870233
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00460310138805653,
+            "hip_height_m": 0.5212740898132324,
+            "right_knee_m": 0.5426584482192993,
+            "lowest_case_above_pocket_center_mm": 52.6660680770874,
+            "case_forward_of_pocket_mm": 187.840037047863,
+            "case_gap_mm": 25.590617209672928,
+            "belt_to_torso_mm": 102.55513340234756,
+            "horn_harness_gap_mm": 108.45467448234558,
+            "right_grip_height_m": 0.7825984358787537,
+            "left_sole_mm": -0.00460310138805653,
+            "right_sole_mm": -0.004577273102768231
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.004634905963030178,
+            "hip_height_m": 0.5210192203521729,
+            "right_knee_m": 0.5426594614982605,
+            "lowest_case_above_pocket_center_mm": 52.30545997619629,
+            "case_forward_of_pocket_mm": 187.82903254032135,
+            "case_gap_mm": 26.040837168693542,
+            "belt_to_torso_mm": 102.6846095919609,
+            "horn_harness_gap_mm": 108.54032635688782,
+            "right_grip_height_m": 0.7824724316596985,
+            "left_sole_mm": -0.004634905963030178,
+            "right_sole_mm": -0.0044909652388014365
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.004756964244734263,
+            "hip_height_m": 0.5207566022872925,
+            "right_knee_m": 0.5426602959632874,
+            "lowest_case_above_pocket_center_mm": 51.92047357559204,
+            "case_forward_of_pocket_mm": 187.81345337629318,
+            "case_gap_mm": 26.538213714957237,
+            "belt_to_torso_mm": 102.83055156469345,
+            "horn_harness_gap_mm": 108.63085091114044,
+            "right_grip_height_m": 0.782369077205658,
+            "left_sole_mm": -0.004756964244734263,
+            "right_sole_mm": -0.0046032423597353045
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.004683393854065798,
+            "hip_height_m": 0.5204887390136719,
+            "right_knee_m": 0.5426614880561829,
+            "lowest_case_above_pocket_center_mm": 51.51420831680298,
+            "case_forward_of_pocket_mm": 187.79364973306656,
+            "case_gap_mm": 27.077175676822662,
+            "belt_to_torso_mm": 102.99213975667953,
+            "horn_harness_gap_mm": 108.72536152601242,
+            "right_grip_height_m": 0.7822898626327515,
+            "left_sole_mm": -0.004683393854065798,
+            "right_sole_mm": -0.004611341410054592
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.004803094270755537,
+            "hip_height_m": 0.5202183723449707,
+            "right_knee_m": 0.5426626801490784,
+            "lowest_case_above_pocket_center_mm": 51.09059810638428,
+            "case_forward_of_pocket_mm": 187.7700462937355,
+            "case_gap_mm": 26.32720209658146,
+            "belt_to_torso_mm": 103.16797345876694,
+            "horn_harness_gap_mm": 108.823761343956,
+            "right_grip_height_m": 0.7822350263595581,
+            "left_sole_mm": -0.004803094270755537,
+            "right_sole_mm": -0.004611436906998279
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.004656779310607817,
+            "hip_height_m": 0.5199479460716248,
+            "right_knee_m": 0.5426639318466187,
+            "lowest_case_above_pocket_center_mm": 50.653696060180664,
+            "case_forward_of_pocket_mm": 187.7429410815239,
+            "case_gap_mm": 25.35231225192547,
+            "belt_to_torso_mm": 103.35628688335419,
+            "horn_harness_gap_mm": 108.92446339130402,
+            "right_grip_height_m": 0.7822058200836182,
+            "left_sole_mm": -0.004656779310607817,
+            "right_sole_mm": -0.004542290298559237
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.004654959411709569,
+            "hip_height_m": 0.5196802020072937,
+            "right_knee_m": 0.5426653027534485,
+            "lowest_case_above_pocket_center_mm": 50.208210945129395,
+            "case_forward_of_pocket_mm": 187.71278858184814,
+            "case_gap_mm": 24.35595914721489,
+            "belt_to_torso_mm": 103.55531424283981,
+            "horn_harness_gap_mm": 109.0267151594162,
+            "right_grip_height_m": 0.7822016477584839,
+            "left_sole_mm": -0.004654959411709569,
+            "right_sole_mm": -0.004534428626357112
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.004570159944705665,
+            "hip_height_m": 0.5194175839424133,
+            "right_knee_m": 0.5426667928695679,
+            "lowest_case_above_pocket_center_mm": 49.75789785385132,
+            "case_forward_of_pocket_mm": 187.68011778593063,
+            "case_gap_mm": 23.348918184638023,
+            "belt_to_torso_mm": 103.50697487592697,
+            "horn_harness_gap_mm": 109.12902653217316,
+            "right_grip_height_m": 0.7822239398956299,
+            "left_sole_mm": -0.004570159944705665,
+            "right_sole_mm": -0.0043991713027935475
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.004777344656758942,
+            "hip_height_m": 0.519162654876709,
+            "right_knee_m": 0.5426679849624634,
+            "lowest_case_above_pocket_center_mm": 49.30657148361206,
+            "case_forward_of_pocket_mm": 187.64488399028778,
+            "case_gap_mm": 22.34129048883915,
+            "belt_to_torso_mm": 103.47943753004074,
+            "horn_harness_gap_mm": 109.23068225383759,
+            "right_grip_height_m": 0.7822713255882263,
+            "left_sole_mm": -0.004777344656758942,
+            "right_sole_mm": -0.004611340500559891
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.004910123607260175,
+            "hip_height_m": 0.5189179182052612,
+            "right_knee_m": 0.5426693558692932,
+            "lowest_case_above_pocket_center_mm": 48.86019229888916,
+            "case_forward_of_pocket_mm": 187.60764598846436,
+            "case_gap_mm": 21.343057975172997,
+            "belt_to_torso_mm": 103.4730076789856,
+            "horn_harness_gap_mm": 109.32952165603638,
+            "right_grip_height_m": 0.7823439240455627,
+            "left_sole_mm": -0.004910123607260175,
+            "right_sole_mm": -0.00472102237836225
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.004713823727797717,
+            "hip_height_m": 0.5186856389045715,
+            "right_knee_m": 0.5426707863807678,
+            "lowest_case_above_pocket_center_mm": 48.42108488082886,
+            "case_forward_of_pocket_mm": 187.56871670484543,
+            "case_gap_mm": 20.36423608660698,
+            "belt_to_torso_mm": 103.48589718341827,
+            "horn_harness_gap_mm": 109.42483693361282,
+            "right_grip_height_m": 0.7824404239654541,
+            "left_sole_mm": -0.004713823727797717,
+            "right_sole_mm": -0.004553953203867422
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0048515521484659985,
+            "hip_height_m": 0.5184682011604309,
+            "right_knee_m": 0.5426720380783081,
+            "lowest_case_above_pocket_center_mm": 47.995030879974365,
+            "case_forward_of_pocket_mm": 187.52839416265488,
+            "case_gap_mm": 19.416064023971558,
+            "belt_to_torso_mm": 103.51544618606567,
+            "horn_harness_gap_mm": 109.51507836580276,
+            "right_grip_height_m": 0.7825610041618347,
+            "left_sole_mm": -0.0048515521484659985,
+            "right_sole_mm": -0.004747165803564712
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.004688393801188795,
+            "hip_height_m": 0.5182676911354065,
+            "right_knee_m": 0.5426733493804932,
+            "lowest_case_above_pocket_center_mm": 47.585904598236084,
+            "case_forward_of_pocket_mm": 187.4869167804718,
+            "case_gap_mm": 18.509669229388237,
+            "belt_to_torso_mm": 103.55888307094574,
+            "horn_harness_gap_mm": 109.59915816783905,
+            "right_grip_height_m": 0.78270423412323,
+            "left_sole_mm": -0.004688393801188795,
+            "right_sole_mm": -0.00467133440906764
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.004708847427536966,
+            "hip_height_m": 0.5195040702819824,
+            "right_knee_m": 0.5425016283988953,
+            "lowest_case_above_pocket_center_mm": 47.35422134399414,
+            "case_forward_of_pocket_mm": 186.465322971344,
+            "case_gap_mm": 17.510004341602325,
+            "belt_to_torso_mm": 104.47295755147934,
+            "horn_harness_gap_mm": 109.67829823493958,
+            "right_grip_height_m": 0.7828130722045898,
+            "left_sole_mm": -0.004620479103323305,
+            "right_sole_mm": -0.004708847427536966
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00452155154562206,
+            "hip_height_m": 0.5262834429740906,
+            "right_knee_m": 0.5416420698165894,
+            "lowest_case_above_pocket_center_mm": 47.785282135009766,
+            "case_forward_of_pocket_mm": 181.65947496891022,
+            "case_gap_mm": 17.208699136972427,
+            "belt_to_torso_mm": 108.7208241224289,
+            "horn_harness_gap_mm": 109.75722223520279,
+            "right_grip_height_m": 0.7827389240264893,
+            "left_sole_mm": -0.00452155154562206,
+            "right_sole_mm": -0.004516525223152712
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.004573259957396658,
+            "hip_height_m": 0.5382994413375854,
+            "right_knee_m": 0.5400986671447754,
+            "lowest_case_above_pocket_center_mm": 48.93386363983154,
+            "case_forward_of_pocket_mm": 173.40688407421112,
+            "case_gap_mm": 21.321270614862442,
+            "belt_to_torso_mm": 114.04991894960403,
+            "horn_harness_gap_mm": 109.83466356992722,
+            "right_grip_height_m": 0.782551109790802,
+            "left_sole_mm": -0.0045369583858700935,
+            "right_sole_mm": -0.004573259957396658
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.004336745860200608,
+            "hip_height_m": 0.554920494556427,
+            "right_knee_m": 0.5379579663276672,
+            "lowest_case_above_pocket_center_mm": 50.851285457611084,
+            "case_forward_of_pocket_mm": 162.35098615288734,
+            "case_gap_mm": 30.92396818101406,
+            "belt_to_torso_mm": 121.33623659610748,
+            "horn_harness_gap_mm": 109.84569042921066,
+            "right_grip_height_m": 0.7823861837387085,
+            "left_sole_mm": -0.004336745860200608,
+            "right_sole_mm": -0.004301075932744425
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0038877328734088223,
+            "hip_height_m": 0.5755149126052856,
+            "right_knee_m": 0.5354053378105164,
+            "lowest_case_above_pocket_center_mm": 53.58529090881348,
+            "case_forward_of_pocket_mm": 149.17423203587532,
+            "case_gap_mm": 43.75633969902992,
+            "belt_to_torso_mm": 130.2938163280487,
+            "horn_harness_gap_mm": 109.81837660074234,
+            "right_grip_height_m": 0.7824370861053467,
+            "left_sole_mm": -0.0038877328734088223,
+            "right_sole_mm": -0.0038499388210766483
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.003930758339265594,
+            "hip_height_m": 0.5994507074356079,
+            "right_knee_m": 0.5327349901199341,
+            "lowest_case_above_pocket_center_mm": 57.160377502441406,
+            "case_forward_of_pocket_mm": 134.55411745235324,
+            "case_gap_mm": 57.68180266022682,
+            "belt_to_torso_mm": 134.87644493579865,
+            "horn_harness_gap_mm": 109.81912165880203,
+            "right_grip_height_m": 0.7829484939575195,
+            "left_sole_mm": -0.003930758339265594,
+            "right_sole_mm": -0.003913795808330178
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.003617584980020183,
+            "hip_height_m": 0.6260958909988403,
+            "right_knee_m": 0.5303167104721069,
+            "lowest_case_above_pocket_center_mm": 61.575114727020264,
+            "case_forward_of_pocket_mm": 119.12745330482721,
+            "case_gap_mm": 71.20048999786377,
+            "belt_to_torso_mm": 137.28919625282288,
+            "horn_harness_gap_mm": 109.84599590301514,
+            "right_grip_height_m": 0.7842051982879639,
+            "left_sole_mm": -0.003601322077884106,
+            "right_sole_mm": -0.003617584980020183
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.003525126658132649,
+            "hip_height_m": 0.6548177003860474,
+            "right_knee_m": 0.5285308361053467,
+            "lowest_case_above_pocket_center_mm": 66.80959463119507,
+            "case_forward_of_pocket_mm": 103.46957668662071,
+            "case_gap_mm": 77.4867832660675,
+            "belt_to_torso_mm": 139.4004076719284,
+            "horn_harness_gap_mm": 109.89688336849213,
+            "right_grip_height_m": 0.7865078449249268,
+            "left_sole_mm": -0.003525126658132649,
+            "right_sole_mm": -0.00346289880326367
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0031410265819431515,
+            "hip_height_m": 0.6849837303161621,
+            "right_knee_m": 0.527707040309906,
+            "lowest_case_above_pocket_center_mm": 72.83353805541992,
+            "case_forward_of_pocket_mm": 88.09174969792366,
+            "case_gap_mm": 82.42202550172806,
+            "belt_to_torso_mm": 141.33943617343903,
+            "horn_harness_gap_mm": 109.97002571821213,
+            "right_grip_height_m": 0.7901430726051331,
+            "left_sole_mm": -0.0031410265819431515,
+            "right_sole_mm": -0.003136328814434819
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.003073140305787092,
+            "hip_height_m": 0.7159608006477356,
+            "right_knee_m": 0.5280753374099731,
+            "lowest_case_above_pocket_center_mm": 79.60712909698486,
+            "case_forward_of_pocket_mm": 73.44957068562508,
+            "case_gap_mm": 86.19654178619385,
+            "belt_to_torso_mm": 142.69250631332397,
+            "horn_harness_gap_mm": 110.0635677576065,
+            "right_grip_height_m": 0.7953407168388367,
+            "left_sole_mm": -0.0030184435217961436,
+            "right_sole_mm": -0.003073140305787092
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.002709076852625003,
+            "hip_height_m": 0.7471159100532532,
+            "right_knee_m": 0.5297423005104065,
+            "lowest_case_above_pocket_center_mm": 87.07290887832642,
+            "case_forward_of_pocket_mm": 59.95285138487816,
+            "case_gap_mm": 87.98006922006607,
+            "belt_to_torso_mm": 142.85802841186523,
+            "horn_harness_gap_mm": 110.16067862510681,
+            "right_grip_height_m": 0.8022333383560181,
+            "left_sole_mm": -0.002655258413142292,
+            "right_sole_mm": -0.002709076852625003
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0022019894458935596,
+            "hip_height_m": 0.7778155207633972,
+            "right_knee_m": 0.5326867699623108,
+            "lowest_case_above_pocket_center_mm": 95.14498710632324,
+            "case_forward_of_pocket_mm": 47.973573207855225,
+            "case_gap_mm": 87.17698603868484,
+            "belt_to_torso_mm": 142.0259326696396,
+            "horn_harness_gap_mm": 110.15034466981888,
+            "right_grip_height_m": 0.8108153939247131,
+            "left_sole_mm": -0.0022019894458935596,
+            "right_sole_mm": -0.0021580985958280507
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.001727972403386957,
+            "hip_height_m": 0.8074259161949158,
+            "right_knee_m": 0.5367693901062012,
+            "lowest_case_above_pocket_center_mm": 103.69384288787842,
+            "case_forward_of_pocket_mm": 37.84587234258652,
+            "case_gap_mm": 85.71004867553711,
+            "belt_to_torso_mm": 140.47199487686157,
+            "horn_harness_gap_mm": 110.12817174196243,
+            "right_grip_height_m": 0.8209124207496643,
+            "left_sole_mm": -0.0016671294815751025,
+            "right_sole_mm": -0.001727972403386957
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0016268700164800975,
+            "hip_height_m": 0.8353129625320435,
+            "right_knee_m": 0.5417487025260925,
+            "lowest_case_above_pocket_center_mm": 112.53345012664795,
+            "case_forward_of_pocket_mm": 29.856570065021515,
+            "case_gap_mm": 83.8029608130455,
+            "belt_to_torso_mm": 135.85861027240753,
+            "horn_harness_gap_mm": 110.09538173675537,
+            "right_grip_height_m": 0.8321653604507446,
+            "left_sole_mm": -0.0016268700164800975,
+            "right_sole_mm": -0.0015350931334978668
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0012762378673869534,
+            "hip_height_m": 0.860842764377594,
+            "right_knee_m": 0.547298014163971,
+            "lowest_case_above_pocket_center_mm": 116.86211824417114,
+            "case_forward_of_pocket_mm": 24.22797679901123,
+            "case_gap_mm": 74.01522248983383,
+            "belt_to_torso_mm": 127.64985859394073,
+            "horn_harness_gap_mm": 110.05213111639023,
+            "right_grip_height_m": 0.8440319895744324,
+            "left_sole_mm": -0.0011767635896831052,
+            "right_sole_mm": -0.0012762378673869534
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0010523132232265198,
+            "hip_height_m": 0.8833809494972229,
+            "right_knee_m": 0.5530203580856323,
+            "lowest_case_above_pocket_center_mm": 120.39977312088013,
+            "case_forward_of_pocket_mm": 21.08708769083023,
+            "case_gap_mm": 64.19684737920761,
+            "belt_to_torso_mm": 118.97633224725723,
+            "horn_harness_gap_mm": 109.99922454357147,
+            "right_grip_height_m": 0.8558077812194824,
+            "left_sole_mm": -0.0009782716006156988,
+            "right_sole_mm": -0.0010523132232265198
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0008119490075841895,
+            "hip_height_m": 0.9022927284240723,
+            "right_knee_m": 0.558460533618927,
+            "lowest_case_above_pocket_center_mm": 124.22895431518555,
+            "case_forward_of_pocket_mm": 20.405538380146027,
+            "case_gap_mm": 56.76591023802757,
+            "belt_to_torso_mm": 110.91333627700806,
+            "horn_harness_gap_mm": 109.93807762861252,
+            "right_grip_height_m": 0.8666654825210571,
+            "left_sole_mm": -0.0008119490075841895,
+            "right_sole_mm": -0.0007766916496620979
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0007068950935718021,
+            "hip_height_m": 0.9169434905052185,
+            "right_knee_m": 0.5631179213523865,
+            "lowest_case_above_pocket_center_mm": 127.8984546661377,
+            "case_forward_of_pocket_mm": 21.867774426937103,
+            "case_gap_mm": 53.16087603569031,
+            "belt_to_torso_mm": 103.86450588703156,
+            "horn_harness_gap_mm": 109.86856371164322,
+            "right_grip_height_m": 0.8757150173187256,
+            "left_sole_mm": -0.0007068950935718021,
+            "right_sole_mm": -0.0006250531896512257
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00048055790102807805,
+            "hip_height_m": 0.9266983270645142,
+            "right_knee_m": 0.5664634108543396,
+            "lowest_case_above_pocket_center_mm": 130.3653120994568,
+            "case_forward_of_pocket_mm": 144.89123225212097,
+            "case_gap_mm": 53.313009440898895,
+            "belt_to_torso_mm": 98.48394989967346,
+            "horn_harness_gap_mm": 109.79211330413818,
+            "right_grip_height_m": 0.8820762634277344,
+            "left_sole_mm": -0.0004657991325984767,
+            "right_sole_mm": -0.00048055790102807805
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00040121932443071273,
+            "hip_height_m": 0.9309220910072327,
+            "right_knee_m": 0.5679855942726135,
+            "lowest_case_above_pocket_center_mm": 131.48462772369385,
+            "case_forward_of_pocket_mm": 147.16508612036705,
+            "case_gap_mm": 54.38767746090889,
+            "belt_to_torso_mm": 95.87708860635757,
+            "horn_harness_gap_mm": 109.70847308635712,
+            "right_grip_height_m": 0.8849648833274841,
+            "left_sole_mm": -0.00040121932443071273,
+            "right_sole_mm": -0.0003603241793825873
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0004581286816573993,
+            "hip_height_m": 0.931256890296936,
+            "right_knee_m": 0.5681193470954895,
+            "lowest_case_above_pocket_center_mm": 131.63089752197266,
+            "case_forward_of_pocket_mm": 147.73206040263176,
+            "case_gap_mm": 54.64378371834755,
+            "belt_to_torso_mm": 95.70761770009995,
+            "horn_harness_gap_mm": 109.62025076150894,
+            "right_grip_height_m": 0.8852936625480652,
+            "left_sole_mm": -0.0004581286816573993,
+            "right_sole_mm": -0.0004133829065722239
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00047269548986150767,
+            "hip_height_m": 0.9315195679664612,
+            "right_knee_m": 0.5682273507118225,
+            "lowest_case_above_pocket_center_mm": 131.75946474075317,
+            "case_forward_of_pocket_mm": 148.29186350107193,
+            "case_gap_mm": 54.89010736346245,
+            "belt_to_torso_mm": 95.58628499507904,
+            "horn_harness_gap_mm": 109.53347384929657,
+            "right_grip_height_m": 0.8855723142623901,
+            "left_sole_mm": -0.00047269548986150767,
+            "right_sole_mm": -0.00041279611195932375
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00041989750343418564,
+            "hip_height_m": 0.931787371635437,
+            "right_knee_m": 0.5683373808860779,
+            "lowest_case_above_pocket_center_mm": 131.88910484313965,
+            "case_forward_of_pocket_mm": 148.88136088848114,
+            "case_gap_mm": 55.148400366306305,
+            "belt_to_torso_mm": 95.46124190092087,
+            "horn_harness_gap_mm": 109.44817960262299,
+            "right_grip_height_m": 0.8858509659767151,
+            "left_sole_mm": -0.00041989750343418564,
+            "right_sole_mm": -0.00036633684885600815
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00041210381596101797,
+            "hip_height_m": 0.932057797908783,
+            "right_knee_m": 0.5684483051300049,
+            "lowest_case_above_pocket_center_mm": 132.01993703842163,
+            "case_forward_of_pocket_mm": 149.49487149715424,
+            "case_gap_mm": 55.41614443063736,
+            "belt_to_torso_mm": 95.33364325761795,
+            "horn_harness_gap_mm": 109.3662828207016,
+            "right_grip_height_m": 0.8861274719238281,
+            "left_sole_mm": -0.00041210381596101797,
+            "right_sole_mm": -0.0003896014959536842
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00056,
+            -0.0003
+          ],
+          "hip_height_m": [
+            0.9293,
+            0.93482
+          ],
+          "right_knee_m": [
+            0.56731,
+            0.56957
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            130.73033,
+            133.23373
+          ],
+          "case_forward_of_pocket_mm": [
+            144.66067,
+            157.77557
+          ],
+          "case_gap_mm": [
+            53.26143,
+            58.87293
+          ],
+          "belt_to_torso_mm": [
+            93.94281,
+            96.57636
+          ],
+          "horn_harness_gap_mm": [
+            108.75145,
+            110.4421
+          ],
+          "right_grip_height_m": [
+            0.88273,
+            0.88849
+          ],
+          "left_sole_mm": [
+            -0.00056,
+            -0.00026
+          ],
+          "right_sole_mm": [
+            -0.0005,
+            -0.00026
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00164,
+            3.04284
+          ],
+          "hip_height_m": [
+            0.88279,
+            0.91432
+          ],
+          "right_knee_m": [
+            0.51771,
+            0.64025
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            85.49696,
+            129.62151
+          ],
+          "case_forward_of_pocket_mm": [
+            44.96846,
+            157.77375
+          ],
+          "case_gap_mm": [
+            41.23821,
+            59.25383
+          ],
+          "belt_to_torso_mm": [
+            85.87046,
+            117.74556
+          ],
+          "horn_harness_gap_mm": [
+            108.11287,
+            109.72126
+          ],
+          "right_grip_height_m": [
+            0.85643,
+            0.96394
+          ],
+          "left_sole_mm": [
+            -0.00164,
+            115.91828
+          ],
+          "right_sole_mm": [
+            -0.00154,
+            115.91847
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00069,
+            -0.00027
+          ],
+          "hip_height_m": [
+            0.89442,
+            0.93225
+          ],
+          "right_knee_m": [
+            0.53255,
+            0.58354
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            120.1216,
+            135.52886
+          ],
+          "case_forward_of_pocket_mm": [
+            68.54136,
+            150.76549
+          ],
+          "case_gap_mm": [
+            46.10261,
+            61.09542
+          ],
+          "belt_to_torso_mm": [
+            95.04082,
+            109.82919
+          ],
+          "horn_harness_gap_mm": [
+            107.26944,
+            110.3657
+          ],
+          "right_grip_height_m": [
+            0.84742,
+            0.88632
+          ],
+          "left_sole_mm": [
+            -0.00069,
+            70.93785
+          ],
+          "right_sole_mm": [
+            -0.00057,
+            70.93771
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00134,
+            -0.0003
+          ],
+          "hip_height_m": [
+            0.91038,
+            0.92597
+          ],
+          "right_knee_m": [
+            0.54468,
+            0.61645
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            102.74458,
+            131.84214
+          ],
+          "case_forward_of_pocket_mm": [
+            43.02439,
+            161.43056
+          ],
+          "case_gap_mm": [
+            43.98337,
+            60.25861
+          ],
+          "belt_to_torso_mm": [
+            85.60055,
+            108.74941
+          ],
+          "horn_harness_gap_mm": [
+            108.56392,
+            110.27331
+          ],
+          "right_grip_height_m": [
+            0.85648,
+            0.90283
+          ],
+          "left_sole_mm": [
+            -0.00134,
+            78.70362
+          ],
+          "right_sole_mm": [
+            -0.00098,
+            78.70397
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "76959fab0fa44b00523efb31b9d9880f86ae791163ef9238daa1e7563140a182",
+    "triangles_by_section": {
+      "rolled horn": 104,
+      "Left thigh bellows pocket": 24,
+      "Right arm": 38,
+      "voluminous trouser leg": 84,
+      "Brass ring harness": 52,
+      "knee shell": 18,
+      "arm": 76,
+      "Right laced boot": 36,
+      "Right workshop hand": 28,
+      "Left knee shell": 9,
+      "Left belt cases": 12,
+      "belt cases": 24,
+      "thigh bellows pocket": 48,
+      "side kit": 24,
+      "Right belt cases": 12,
+      "Ochre work blouse": 40,
+      "rear kit": 24,
+      "workshop hand": 56,
+      "Broad torso": 52,
+      "Pin punch and two driver handles": 9,
+      "Right thigh bellows pocket": 24,
+      "Left laced boot": 36,
+      "Right knee shell": 9
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_511_winch": {
+        "frames": 65,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right workshop hand/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right arm/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right belt cases/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right thigh bellows pocket/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right knee shell/Winch": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00525,
+            -0.00044
+          ],
+          "hip_height_m": [
+            0.51827,
+            0.93336
+          ],
+          "right_knee_m": [
+            0.52771,
+            0.56898
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            67.9214,
+            154.90848
+          ],
+          "case_forward_of_pocket_mm": [
+            20.53562,
+            162.56159
+          ],
+          "case_gap_mm": [
+            17.2087,
+            95.55732
+          ],
+          "belt_to_torso_mm": [
+            92.19726,
+            147.91709
+          ],
+          "horn_harness_gap_mm": [
+            112.49079,
+            113.9639
+          ],
+          "right_grip_height_m": [
+            0.7822,
+            0.88739
+          ],
+          "left_sole_mm": [
+            -0.00525,
+            -0.00044
+          ],
+          "right_sole_mm": [
+            -0.00522,
+            -0.0004
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0004740526549085189,
+            "hip_height_m": 0.932057797908783,
+            "right_knee_m": 0.5684483051300049,
+            "lowest_case_above_pocket_center_mm": 154.49148416519165,
+            "case_forward_of_pocket_mm": 155.07695078849792,
+            "case_gap_mm": 56.9901242852211,
+            "belt_to_torso_mm": 92.80961751937866,
+            "horn_harness_gap_mm": 113.96390199661255,
+            "right_grip_height_m": 0.8861274719238281,
+            "left_sole_mm": -0.0004740526549085189,
+            "right_sole_mm": -0.0004287776391720399
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0005757488565905078,
+            "hip_height_m": 0.9323281049728394,
+            "right_knee_m": 0.5685591101646423,
+            "lowest_case_above_pocket_center_mm": 154.58422899246216,
+            "case_forward_of_pocket_mm": 155.81247210502625,
+            "case_gap_mm": 57.24646896123886,
+            "belt_to_torso_mm": 92.68514811992645,
+            "horn_harness_gap_mm": 113.8916164636612,
+            "right_grip_height_m": 0.88639897108078,
+            "left_sole_mm": -0.0005619627927444526,
+            "right_sole_mm": -0.0005757488565905078
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00046981020318526134,
+            "hip_height_m": 0.9325959086418152,
+            "right_knee_m": 0.5686689019203186,
+            "lowest_case_above_pocket_center_mm": 154.6725630760193,
+            "case_forward_of_pocket_mm": 156.56209737062454,
+            "case_gap_mm": 57.50684067606926,
+            "belt_to_torso_mm": 92.56040304899216,
+            "horn_harness_gap_mm": 113.82351815700531,
+            "right_grip_height_m": 0.8866634964942932,
+            "left_sole_mm": -0.00046981020318526134,
+            "right_sole_mm": -0.0004380614768706437
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00047868093133729417,
+            "hip_height_m": 0.9328585863113403,
+            "right_knee_m": 0.5687764286994934,
+            "lowest_case_above_pocket_center_mm": 154.75690364837646,
+            "case_forward_of_pocket_mm": 157.31840580701828,
+            "case_gap_mm": 57.76897817850113,
+            "belt_to_torso_mm": 92.43658930063248,
+            "horn_harness_gap_mm": 113.75997215509415,
+            "right_grip_height_m": 0.8869181275367737,
+            "left_sole_mm": -0.00047868093133729417,
+            "right_sole_mm": -0.0004304941967347986
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0006048007321624027,
+            "hip_height_m": 0.9331134557723999,
+            "right_knee_m": 0.5688806176185608,
+            "lowest_case_above_pocket_center_mm": 154.83582019805908,
+            "case_forward_of_pocket_mm": 158.07395428419113,
+            "case_gap_mm": 58.02993103861809,
+            "belt_to_torso_mm": 92.31521189212799,
+            "horn_harness_gap_mm": 113.7012466788292,
+            "right_grip_height_m": 0.8871605396270752,
+            "left_sole_mm": -0.0005943717269474291,
+            "right_sole_mm": -0.0006048007321624027
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00044464562165558164,
+            "hip_height_m": 0.9333581924438477,
+            "right_knee_m": 0.5689807534217834,
+            "lowest_case_above_pocket_center_mm": 154.90847826004028,
+            "case_forward_of_pocket_mm": 158.82138535380363,
+            "case_gap_mm": 58.28746408224106,
+            "belt_to_torso_mm": 92.19726175069809,
+            "horn_harness_gap_mm": 113.64785581827164,
+            "right_grip_height_m": 0.8873884081840515,
+            "left_sole_mm": -0.00044464562165558164,
+            "right_sole_mm": -0.000398287852476642
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0005457272891362663,
+            "hip_height_m": 0.931624174118042,
+            "right_knee_m": 0.5683637261390686,
+            "lowest_case_above_pocket_center_mm": 154.65354919433594,
+            "case_forward_of_pocket_mm": 158.04943814873695,
+            "case_gap_mm": 58.08453634381294,
+            "belt_to_torso_mm": 93.34354847669601,
+            "horn_harness_gap_mm": 113.59807103872299,
+            "right_grip_height_m": 0.8862921595573425,
+            "left_sole_mm": -0.0005457272891362663,
+            "right_sole_mm": -0.0005447425337479217
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0006402932513083215,
+            "hip_height_m": 0.9251165390014648,
+            "right_knee_m": 0.5660867691040039,
+            "lowest_case_above_pocket_center_mm": 153.6557674407959,
+            "case_forward_of_pocket_mm": 34.52330455183983,
+            "case_gap_mm": 57.816777378320694,
+            "belt_to_torso_mm": 97.08794951438904,
+            "horn_harness_gap_mm": 113.54860663414001,
+            "right_grip_height_m": 0.8820825219154358,
+            "left_sole_mm": -0.0006402932513083215,
+            "right_sole_mm": -0.0005504001023837191
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0007467723435183871,
+            "hip_height_m": 0.9142751693725586,
+            "right_knee_m": 0.5624951124191284,
+            "lowest_case_above_pocket_center_mm": 151.56936645507812,
+            "case_forward_of_pocket_mm": 31.352460384368896,
+            "case_gap_mm": 59.68303605914116,
+            "belt_to_torso_mm": 102.3487076163292,
+            "horn_harness_gap_mm": 113.4997010231018,
+            "right_grip_height_m": 0.8752697706222534,
+            "left_sole_mm": -0.0007467723435183871,
+            "right_sole_mm": -0.0006975833457545377
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0008629706371721113,
+            "hip_height_m": 0.8995777368545532,
+            "right_knee_m": 0.5579885244369507,
+            "lowest_case_above_pocket_center_mm": 149.21224117279053,
+            "case_forward_of_pocket_mm": 29.340073466300964,
+            "case_gap_mm": 65.04087895154953,
+            "belt_to_torso_mm": 108.40573161840439,
+            "horn_harness_gap_mm": 113.45120519399643,
+            "right_grip_height_m": 0.8664838671684265,
+            "left_sole_mm": -0.0008629706371721113,
+            "right_sole_mm": -0.0008333199730259366
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0010514315817999886,
+            "hip_height_m": 0.8815021514892578,
+            "right_knee_m": 0.5529597997665405,
+            "lowest_case_above_pocket_center_mm": 146.89940214157104,
+            "case_forward_of_pocket_mm": 29.027938842773438,
+            "case_gap_mm": 73.93459230661392,
+            "belt_to_torso_mm": 114.845871925354,
+            "horn_harness_gap_mm": 113.40349912643433,
+            "right_grip_height_m": 0.8563944101333618,
+            "left_sole_mm": -0.0010375555348218768,
+            "right_sole_mm": -0.0010514315817999886
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.001302166197092447,
+            "hip_height_m": 0.860526442527771,
+            "right_knee_m": 0.5477763414382935,
+            "lowest_case_above_pocket_center_mm": 144.88226175308228,
+            "case_forward_of_pocket_mm": 30.593141913414,
+            "case_gap_mm": 85.38398891687393,
+            "belt_to_torso_mm": 121.39501422643661,
+            "horn_harness_gap_mm": 113.35647106170654,
+            "right_grip_height_m": 0.8456602096557617,
+            "left_sole_mm": -0.0012517209597717738,
+            "right_sole_mm": -0.001302166197092447
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.001763584123182227,
+            "hip_height_m": 0.8371291160583496,
+            "right_knee_m": 0.5427716374397278,
+            "lowest_case_above_pocket_center_mm": 142.18485355377197,
+            "case_forward_of_pocket_mm": 34.03694927692413,
+            "case_gap_mm": 92.57788956165314,
+            "belt_to_torso_mm": 127.21310555934906,
+            "horn_harness_gap_mm": 113.31021040678024,
+            "right_grip_height_m": 0.8348854184150696,
+            "left_sole_mm": -0.0017354950614389963,
+            "right_sole_mm": -0.001763584123182227
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.001987566975003574,
+            "hip_height_m": 0.8117884993553162,
+            "right_knee_m": 0.5382382273674011,
+            "lowest_case_above_pocket_center_mm": 135.0879669189453,
+            "case_forward_of_pocket_mm": 39.26415741443634,
+            "case_gap_mm": 93.6737135052681,
+            "belt_to_torso_mm": 130.49912452697754,
+            "horn_harness_gap_mm": 113.26505988836288,
+            "right_grip_height_m": 0.824586808681488,
+            "left_sole_mm": -0.001983263018701109,
+            "right_sole_mm": -0.001987566975003574
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0020677630345744547,
+            "hip_height_m": 0.7849836945533752,
+            "right_knee_m": 0.5344206690788269,
+            "lowest_case_above_pocket_center_mm": 128.08531522750854,
+            "case_forward_of_pocket_mm": 46.1224690079689,
+            "case_gap_mm": 94.87664699554443,
+            "belt_to_torso_mm": 133.82560014724731,
+            "horn_harness_gap_mm": 113.22169750928879,
+            "right_grip_height_m": 0.8151713013648987,
+            "left_sole_mm": -0.0020677630345744547,
+            "right_sole_mm": -0.002058607833532733
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.002517951088520931,
+            "hip_height_m": 0.7571932673454285,
+            "right_knee_m": 0.5315044522285461,
+            "lowest_case_above_pocket_center_mm": 121.2875247001648,
+            "case_forward_of_pocket_mm": 54.42162603139877,
+            "case_gap_mm": 95.5573245882988,
+            "belt_to_torso_mm": 137.11227476596832,
+            "horn_harness_gap_mm": 113.18088322877884,
+            "right_grip_height_m": 0.8069215416908264,
+            "left_sole_mm": -0.002517951088520931,
+            "right_sole_mm": -0.002502130882930942
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0028380252388160443,
+            "hip_height_m": 0.7288967967033386,
+            "right_knee_m": 0.5296086668968201,
+            "lowest_case_above_pocket_center_mm": 114.77112770080566,
+            "case_forward_of_pocket_mm": 63.94585967063904,
+            "case_gap_mm": 93.81397068500519,
+            "belt_to_torso_mm": 140.28428494930267,
+            "horn_harness_gap_mm": 113.14313858747482,
+            "right_grip_height_m": 0.7999979853630066,
+            "left_sole_mm": -0.0028380252388160443,
+            "right_sole_mm": -0.0027392604806664167
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0030501671517413342,
+            "hip_height_m": 0.700573742389679,
+            "right_knee_m": 0.528774082660675,
+            "lowest_case_above_pocket_center_mm": 108.5902452468872,
+            "case_forward_of_pocket_mm": 74.46093112230301,
+            "case_gap_mm": 90.1944637298584,
+            "belt_to_torso_mm": 143.27497780323029,
+            "horn_harness_gap_mm": 113.10935020446777,
+            "right_grip_height_m": 0.7944449186325073,
+            "left_sole_mm": -0.0030501671517413342,
+            "right_sole_mm": -0.003031530013686279
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.003370024160176399,
+            "hip_height_m": 0.6727039813995361,
+            "right_knee_m": 0.5289562940597534,
+            "lowest_case_above_pocket_center_mm": 102.78350114822388,
+            "case_forward_of_pocket_mm": 85.71459352970123,
+            "case_gap_mm": 86.48988604545593,
+            "belt_to_torso_mm": 146.02787792682648,
+            "horn_harness_gap_mm": 113.08085173368454,
+            "right_grip_height_m": 0.7902075052261353,
+            "left_sole_mm": -0.003370024160176399,
+            "right_sole_mm": -0.0033390294902346795
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0036042110878042877,
+            "hip_height_m": 0.6457674503326416,
+            "right_knee_m": 0.5300249457359314,
+            "lowest_case_above_pocket_center_mm": 97.3891019821167,
+            "case_forward_of_pocket_mm": 97.43209183216095,
+            "case_gap_mm": 79.29171621799469,
+            "belt_to_torso_mm": 147.91709184646606,
+            "horn_harness_gap_mm": 113.05864155292511,
+            "right_grip_height_m": 0.7871562242507935,
+            "left_sole_mm": -0.0036042110878042877,
+            "right_sole_mm": -0.0034795718875102466
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.003730247726707603,
+            "hip_height_m": 0.6202445030212402,
+            "right_knee_m": 0.5317734479904175,
+            "lowest_case_above_pocket_center_mm": 92.4491286277771,
+            "case_forward_of_pocket_mm": 109.30811055004597,
+            "case_gap_mm": 69.39538568258286,
+            "belt_to_torso_mm": 147.16270565986633,
+            "horn_harness_gap_mm": 113.0434200167656,
+            "right_grip_height_m": 0.7851088643074036,
+            "left_sole_mm": -0.003730247726707603,
+            "right_sole_mm": -0.0036648766581492964
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.003788564981732634,
+            "hip_height_m": 0.5966156721115112,
+            "right_knee_m": 0.5339401364326477,
+            "lowest_case_above_pocket_center_mm": 88.01406621932983,
+            "case_forward_of_pocket_mm": 120.99636578932405,
+            "case_gap_mm": 58.64684656262398,
+            "belt_to_torso_mm": 145.83182334899902,
+            "horn_harness_gap_mm": 113.03705722093582,
+            "right_grip_height_m": 0.7838584184646606,
+            "left_sole_mm": -0.003788564981732634,
+            "right_sole_mm": -0.003745352842088323
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0040310510485142,
+            "hip_height_m": 0.5753616094589233,
+            "right_knee_m": 0.5362415909767151,
+            "lowest_case_above_pocket_center_mm": 84.1372013092041,
+            "case_forward_of_pocket_mm": 132.10114371031523,
+            "case_gap_mm": 47.912709414958954,
+            "belt_to_torso_mm": 139.56491649150848,
+            "horn_harness_gap_mm": 113.0405068397522,
+            "right_grip_height_m": 0.7831931114196777,
+            "left_sole_mm": -0.0040310510485142,
+            "right_sole_mm": -0.0038898710954526905
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.004473668468563119,
+            "hip_height_m": 0.5569634437561035,
+            "right_knee_m": 0.5384136438369751,
+            "lowest_case_above_pocket_center_mm": 80.86639642715454,
+            "case_forward_of_pocket_mm": 142.17869564890862,
+            "case_gap_mm": 38.28277066349983,
+            "belt_to_torso_mm": 129.1666477918625,
+            "horn_harness_gap_mm": 113.0550354719162,
+            "right_grip_height_m": 0.7829161286354065,
+            "left_sole_mm": -0.004473668468563119,
+            "right_sole_mm": -0.004416096999193542
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.004828702913073357,
+            "hip_height_m": 0.5419023036956787,
+            "right_knee_m": 0.54024738073349,
+            "lowest_case_above_pocket_center_mm": 78.23586463928223,
+            "case_forward_of_pocket_mm": 150.74709430336952,
+            "case_gap_mm": 30.9444610029459,
+            "belt_to_torso_mm": 120.81916630268097,
+            "horn_harness_gap_mm": 113.08109015226364,
+            "right_grip_height_m": 0.7828546762466431,
+            "left_sole_mm": -0.004828702913073357,
+            "right_sole_mm": -0.004826549229619559
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.005030235115555115,
+            "hip_height_m": 0.5306597948074341,
+            "right_knee_m": 0.5416069626808167,
+            "lowest_case_above_pocket_center_mm": 76.26235485076904,
+            "case_forward_of_pocket_mm": 157.30905532836914,
+            "case_gap_mm": 26.696214452385902,
+            "belt_to_torso_mm": 114.83246088027954,
+            "horn_harness_gap_mm": 113.12048882246017,
+            "right_grip_height_m": 0.7828707695007324,
+            "left_sole_mm": -0.005030235115555115,
+            "right_sole_mm": -0.004939627615385689
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.004970212103216909,
+            "hip_height_m": 0.5237171649932861,
+            "right_knee_m": 0.5424218773841858,
+            "lowest_case_above_pocket_center_mm": 74.95439052581787,
+            "case_forward_of_pocket_mm": 161.3834612071514,
+            "case_gap_mm": 25.186501443386078,
+            "belt_to_torso_mm": 111.48590594530106,
+            "horn_harness_gap_mm": 113.17264288663864,
+            "right_grip_height_m": 0.7828580141067505,
+            "left_sole_mm": -0.004970212103216909,
+            "right_sole_mm": -0.004941378392686602
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0050054845814884175,
+            "hip_height_m": 0.5215188264846802,
+            "right_knee_m": 0.5426575541496277,
+            "lowest_case_above_pocket_center_mm": 74.3250846862793,
+            "case_forward_of_pocket_mm": 162.5615879893303,
+            "case_gap_mm": 25.192083790898323,
+            "belt_to_torso_mm": 110.74437946081161,
+            "horn_harness_gap_mm": 113.23891580104828,
+            "right_grip_height_m": 0.7827466130256653,
+            "left_sole_mm": -0.0050054845814884175,
+            "right_sole_mm": -0.004987357897334732
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00502379953104537,
+            "hip_height_m": 0.5212740898132324,
+            "right_knee_m": 0.5426584482192993,
+            "lowest_case_above_pocket_center_mm": 73.94838333129883,
+            "case_forward_of_pocket_mm": 162.5179797410965,
+            "case_gap_mm": 25.590617209672928,
+            "belt_to_torso_mm": 110.73428392410278,
+            "horn_harness_gap_mm": 113.31333965063095,
+            "right_grip_height_m": 0.7825984358787537,
+            "left_sole_mm": -0.00502379953104537,
+            "right_sole_mm": -0.0049964846766670235
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.004986522981198505,
+            "hip_height_m": 0.5210192203521729,
+            "right_knee_m": 0.5426594614982605,
+            "lowest_case_above_pocket_center_mm": 73.53931665420532,
+            "case_forward_of_pocket_mm": 162.46655210852623,
+            "case_gap_mm": 26.040837168693542,
+            "belt_to_torso_mm": 110.72757840156555,
+            "horn_harness_gap_mm": 113.39320987462997,
+            "right_grip_height_m": 0.7824724316596985,
+            "left_sole_mm": -0.004986522981198505,
+            "right_sole_mm": -0.004874115347774932
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.005252511527942261,
+            "hip_height_m": 0.5207566022872925,
+            "right_knee_m": 0.5426602959632874,
+            "lowest_case_above_pocket_center_mm": 73.1019377708435,
+            "case_forward_of_pocket_mm": 162.40789741277695,
+            "case_gap_mm": 26.538213714957237,
+            "belt_to_torso_mm": 110.72462797164917,
+            "horn_harness_gap_mm": 113.4769469499588,
+            "right_grip_height_m": 0.782369077205658,
+            "left_sole_mm": -0.005252511527942261,
+            "right_sole_mm": -0.005101329861645354
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.005150511242391076,
+            "hip_height_m": 0.5204887390136719,
+            "right_knee_m": 0.5426614880561829,
+            "lowest_case_above_pocket_center_mm": 72.63976335525513,
+            "case_forward_of_pocket_mm": 162.3428873717785,
+            "case_gap_mm": 27.077175676822662,
+            "belt_to_torso_mm": 110.725998878479,
+            "horn_harness_gap_mm": 113.56416344642639,
+            "right_grip_height_m": 0.7822898626327515,
+            "left_sole_mm": -0.005150511242391076,
+            "right_sole_mm": -0.0051043543862761
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.005085555130790453,
+            "hip_height_m": 0.5202183723449707,
+            "right_knee_m": 0.5426626801490784,
+            "lowest_case_above_pocket_center_mm": 72.15756177902222,
+            "case_forward_of_pocket_mm": 162.2723452746868,
+            "case_gap_mm": 26.32720209658146,
+            "belt_to_torso_mm": 110.73089390993118,
+            "horn_harness_gap_mm": 113.65405470132828,
+            "right_grip_height_m": 0.7822350263595581,
+            "left_sole_mm": -0.005085555130790453,
+            "right_sole_mm": -0.004909571089228848
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.005094892912893556,
+            "hip_height_m": 0.5199479460716248,
+            "right_knee_m": 0.5426639318466187,
+            "lowest_case_above_pocket_center_mm": 71.66045904159546,
+            "case_forward_of_pocket_mm": 162.1970795094967,
+            "case_gap_mm": 25.35231225192547,
+            "belt_to_torso_mm": 110.73984205722809,
+            "horn_harness_gap_mm": 113.51782828569412,
+            "right_grip_height_m": 0.7822058200836182,
+            "left_sole_mm": -0.005094892912893556,
+            "right_sole_mm": -0.004992237791157095
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.005104526735522086,
+            "hip_height_m": 0.5196802020072937,
+            "right_knee_m": 0.5426653027534485,
+            "lowest_case_above_pocket_center_mm": 71.15256786346436,
+            "case_forward_of_pocket_mm": 162.11813315749168,
+            "case_gap_mm": 24.35595914721489,
+            "belt_to_torso_mm": 110.75245589017868,
+            "horn_harness_gap_mm": 113.3844330906868,
+            "right_grip_height_m": 0.7822016477584839,
+            "left_sole_mm": -0.005104526735522086,
+            "right_sole_mm": -0.004966182586940704
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.004979594450560398,
+            "hip_height_m": 0.5194175839424133,
+            "right_knee_m": 0.5426667928695679,
+            "lowest_case_above_pocket_center_mm": 70.63925266265869,
+            "case_forward_of_pocket_mm": 162.03627735376358,
+            "case_gap_mm": 23.348918184638023,
+            "belt_to_torso_mm": 110.76857149600983,
+            "horn_harness_gap_mm": 113.255076110363,
+            "right_grip_height_m": 0.7822239398956299,
+            "left_sole_mm": -0.004979594450560398,
+            "right_sole_mm": -0.0048314013838535175
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.005192413027543807,
+            "hip_height_m": 0.519162654876709,
+            "right_knee_m": 0.5426679849624634,
+            "lowest_case_above_pocket_center_mm": 70.12510299682617,
+            "case_forward_of_pocket_mm": 161.9521901011467,
+            "case_gap_mm": 22.34129048883915,
+            "belt_to_torso_mm": 110.78809201717377,
+            "horn_harness_gap_mm": 113.13138902187347,
+            "right_grip_height_m": 0.7822713255882263,
+            "left_sole_mm": -0.005192413027543807,
+            "right_sole_mm": -0.005006832452636445
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.005250362391961971,
+            "hip_height_m": 0.5189179182052612,
+            "right_knee_m": 0.5426693558692932,
+            "lowest_case_above_pocket_center_mm": 69.61524486541748,
+            "case_forward_of_pocket_mm": 161.8667207658291,
+            "case_gap_mm": 21.343057975172997,
+            "belt_to_torso_mm": 110.81058531999588,
+            "horn_harness_gap_mm": 113.01381140947342,
+            "right_grip_height_m": 0.7823439240455627,
+            "left_sole_mm": -0.005250362391961971,
+            "right_sole_mm": -0.005061958290752955
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0050826511142076924,
+            "hip_height_m": 0.5186856389045715,
+            "right_knee_m": 0.5426707863807678,
+            "lowest_case_above_pocket_center_mm": 69.114089012146,
+            "case_forward_of_pocket_mm": 161.78074479103088,
+            "case_gap_mm": 20.36423608660698,
+            "belt_to_torso_mm": 110.83965003490448,
+            "horn_harness_gap_mm": 112.90363222360611,
+            "right_grip_height_m": 0.7824404239654541,
+            "left_sole_mm": -0.0050826511142076924,
+            "right_sole_mm": -0.0049852937991090585
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.005243590749159921,
+            "hip_height_m": 0.5184682011604309,
+            "right_knee_m": 0.5426720380783081,
+            "lowest_case_above_pocket_center_mm": 68.62777471542358,
+            "case_forward_of_pocket_mm": 161.6949439048767,
+            "case_gap_mm": 19.416064023971558,
+            "belt_to_torso_mm": 110.87974905967712,
+            "horn_harness_gap_mm": 112.80147731304169,
+            "right_grip_height_m": 0.7825610041618347,
+            "left_sole_mm": -0.005243590749159921,
+            "right_sole_mm": -0.005130340468895156
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.005223676907917252,
+            "hip_height_m": 0.5182676911354065,
+            "right_knee_m": 0.5426733493804932,
+            "lowest_case_above_pocket_center_mm": 68.15963983535767,
+            "case_forward_of_pocket_mm": 161.61001846194267,
+            "case_gap_mm": 18.509669229388237,
+            "belt_to_torso_mm": 110.92853546142578,
+            "horn_harness_gap_mm": 112.70812153816223,
+            "right_grip_height_m": 0.78270423412323,
+            "left_sole_mm": -0.005218566911935341,
+            "right_sole_mm": -0.005223676907917252
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.005103988769405987,
+            "hip_height_m": 0.5195040702819824,
+            "right_knee_m": 0.5425016283988953,
+            "lowest_case_above_pocket_center_mm": 67.92140007019043,
+            "case_forward_of_pocket_mm": 160.62594577670097,
+            "case_gap_mm": 17.510004341602325,
+            "belt_to_torso_mm": 111.79643124341965,
+            "horn_harness_gap_mm": 112.62664198875427,
+            "right_grip_height_m": 0.7828130722045898,
+            "left_sole_mm": -0.00498918325320119,
+            "right_sole_mm": -0.005103988769405987
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.004886982424068265,
+            "hip_height_m": 0.5262834429740906,
+            "right_knee_m": 0.5416420698165894,
+            "lowest_case_above_pocket_center_mm": 68.53675842285156,
+            "case_forward_of_pocket_mm": 156.16994351148605,
+            "case_gap_mm": 17.208699136972427,
+            "belt_to_torso_mm": 115.8188208937645,
+            "horn_harness_gap_mm": 112.56477236747742,
+            "right_grip_height_m": 0.7827389240264893,
+            "left_sole_mm": -0.004838412678509485,
+            "right_sole_mm": -0.004886982424068265
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.004786553290614393,
+            "hip_height_m": 0.5382994413375854,
+            "right_knee_m": 0.5400986671447754,
+            "lowest_case_above_pocket_center_mm": 70.0446367263794,
+            "case_forward_of_pocket_mm": 148.57707172632217,
+            "case_gap_mm": 21.321270614862442,
+            "belt_to_torso_mm": 122.75734543800354,
+            "horn_harness_gap_mm": 112.5221699476242,
+            "right_grip_height_m": 0.782551109790802,
+            "left_sole_mm": -0.0047213470679707825,
+            "right_sole_mm": -0.004786553290614393
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.004399897534312913,
+            "hip_height_m": 0.554920494556427,
+            "right_knee_m": 0.5379579663276672,
+            "lowest_case_above_pocket_center_mm": 72.46243953704834,
+            "case_forward_of_pocket_mm": 138.47400154918432,
+            "case_gap_mm": 30.92396818101406,
+            "belt_to_torso_mm": 132.1350634098053,
+            "horn_harness_gap_mm": 112.4977394938469,
+            "right_grip_height_m": 0.7823861837387085,
+            "left_sole_mm": -0.004399897534312913,
+            "right_sole_mm": -0.004362017534731422
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.003922090854757698,
+            "hip_height_m": 0.5755149126052856,
+            "right_knee_m": 0.5354053378105164,
+            "lowest_case_above_pocket_center_mm": 75.7942795753479,
+            "case_forward_of_pocket_mm": 126.52221950702369,
+            "case_gap_mm": 43.75633969902992,
+            "belt_to_torso_mm": 143.42473447322845,
+            "horn_harness_gap_mm": 112.49078810214996,
+            "right_grip_height_m": 0.7824370861053467,
+            "left_sole_mm": -0.003922090854757698,
+            "right_sole_mm": -0.003874756203003926
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00398227075493196,
+            "hip_height_m": 0.5994507074356079,
+            "right_knee_m": 0.5327349901199341,
+            "lowest_case_above_pocket_center_mm": 80.01834154129028,
+            "case_forward_of_pocket_mm": 113.3717056363821,
+            "case_gap_mm": 57.68180266022682,
+            "belt_to_torso_mm": 146.63846790790558,
+            "horn_harness_gap_mm": 112.49934136867523,
+            "right_grip_height_m": 0.7829484939575195,
+            "left_sole_mm": -0.00398227075493196,
+            "right_sole_mm": -0.003959644345741253
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0036865033052890794,
+            "hip_height_m": 0.6260958909988403,
+            "right_knee_m": 0.5303167104721069,
+            "lowest_case_above_pocket_center_mm": 85.08366346359253,
+            "case_forward_of_pocket_mm": 99.62596744298935,
+            "case_gap_mm": 71.20048999786377,
+            "belt_to_torso_mm": 147.84134924411774,
+            "horn_harness_gap_mm": 112.5224381685257,
+            "right_grip_height_m": 0.7842051982879639,
+            "left_sole_mm": -0.0036865033052890794,
+            "right_sole_mm": -0.0036844703572569415
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0036101646401220933,
+            "hip_height_m": 0.6548177003860474,
+            "right_knee_m": 0.5285308361053467,
+            "lowest_case_above_pocket_center_mm": 90.92634916305542,
+            "case_forward_of_pocket_mm": 85.82401648163795,
+            "case_gap_mm": 83.2594558596611,
+            "belt_to_torso_mm": 147.29224145412445,
+            "horn_harness_gap_mm": 112.55794018507004,
+            "right_grip_height_m": 0.7865078449249268,
+            "left_sole_mm": -0.0036101646401220933,
+            "right_sole_mm": -0.0035392931749811396
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.003227230763513944,
+            "hip_height_m": 0.6849837303161621,
+            "right_knee_m": 0.527707040309906,
+            "lowest_case_above_pocket_center_mm": 97.47624397277832,
+            "case_forward_of_pocket_mm": 72.4402442574501,
+            "case_gap_mm": 88.60177546739578,
+            "belt_to_torso_mm": 144.39798891544342,
+            "horn_harness_gap_mm": 112.60461807250977,
+            "right_grip_height_m": 0.7901430726051331,
+            "left_sole_mm": -0.003227230763513944,
+            "right_sole_mm": -0.0032049317724158755
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00314007411361672,
+            "hip_height_m": 0.7159608006477356,
+            "right_knee_m": 0.5280753374099731,
+            "lowest_case_above_pocket_center_mm": 104.6643853187561,
+            "case_forward_of_pocket_mm": 59.89466607570648,
+            "case_gap_mm": 91.68173372745514,
+            "belt_to_torso_mm": 141.19639992713928,
+            "horn_harness_gap_mm": 112.66127973794937,
+            "right_grip_height_m": 0.7953407168388367,
+            "left_sole_mm": -0.0031111312637222,
+            "right_sole_mm": -0.00314007411361672
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.002773550477286335,
+            "hip_height_m": 0.7471159100532532,
+            "right_knee_m": 0.5297423005104065,
+            "lowest_case_above_pocket_center_mm": 112.41376399993896,
+            "case_forward_of_pocket_mm": 48.56380820274353,
+            "case_gap_mm": 93.8844159245491,
+            "belt_to_torso_mm": 137.75750994682312,
+            "horn_harness_gap_mm": 112.72627115249634,
+            "right_grip_height_m": 0.8022333383560181,
+            "left_sole_mm": -0.002744872290350031,
+            "right_sole_mm": -0.002773550477286335
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0022930503291718196,
+            "hip_height_m": 0.7778155207633972,
+            "right_knee_m": 0.5326867699623108,
+            "lowest_case_above_pocket_center_mm": 120.62591314315796,
+            "case_forward_of_pocket_mm": 38.788989186286926,
+            "case_gap_mm": 94.96663510799408,
+            "belt_to_torso_mm": 134.16685163974762,
+            "horn_harness_gap_mm": 112.79820650815964,
+            "right_grip_height_m": 0.8108153939247131,
+            "left_sole_mm": -0.0022930503291718196,
+            "right_sole_mm": -0.0022202327727427473
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0017829456737672444,
+            "hip_height_m": 0.8074259161949158,
+            "right_knee_m": 0.5367693901062012,
+            "lowest_case_above_pocket_center_mm": 129.1670799255371,
+            "case_forward_of_pocket_mm": 30.87584674358368,
+            "case_gap_mm": 93.24740618467331,
+            "belt_to_torso_mm": 130.52210211753845,
+            "horn_harness_gap_mm": 112.8760576248169,
+            "right_grip_height_m": 0.8209124207496643,
+            "left_sole_mm": -0.0017475316553827724,
+            "right_sole_mm": -0.0017829456737672444
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.001713332721919869,
+            "hip_height_m": 0.8353129625320435,
+            "right_knee_m": 0.5417487025260925,
+            "lowest_case_above_pocket_center_mm": 137.85260915756226,
+            "case_forward_of_pocket_mm": 25.083646178245544,
+            "case_gap_mm": 91.08810871839523,
+            "belt_to_torso_mm": 126.92956626415253,
+            "horn_harness_gap_mm": 112.95892298221588,
+            "right_grip_height_m": 0.8321653604507446,
+            "left_sole_mm": -0.001713332721919869,
+            "right_sole_mm": -0.00158862656007841
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0013265810139273526,
+            "hip_height_m": 0.860842764377594,
+            "right_knee_m": 0.547298014163971,
+            "lowest_case_above_pocket_center_mm": 141.88635349273682,
+            "case_forward_of_pocket_mm": 21.60591632127762,
+            "case_gap_mm": 81.25141263008118,
+            "belt_to_torso_mm": 120.67331373691559,
+            "horn_harness_gap_mm": 113.04589360952377,
+            "right_grip_height_m": 0.8440319895744324,
+            "left_sole_mm": -0.0012534285360743525,
+            "right_sole_mm": -0.0013265810139273526
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0011044617167499382,
+            "hip_height_m": 0.8833809494972229,
+            "right_knee_m": 0.5530203580856323,
+            "lowest_case_above_pocket_center_mm": 145.0008749961853,
+            "case_forward_of_pocket_mm": 20.53561806678772,
+            "case_gap_mm": 69.06651705503464,
+            "belt_to_torso_mm": 113.59106749296188,
+            "horn_harness_gap_mm": 113.13649266958237,
+            "right_grip_height_m": 0.8558077812194824,
+            "left_sole_mm": -0.0010599339930195129,
+            "right_sole_mm": -0.0011044617167499382
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0008834799700707663,
+            "hip_height_m": 0.9022927284240723,
+            "right_knee_m": 0.558460533618927,
+            "lowest_case_above_pocket_center_mm": 148.2982635498047,
+            "case_forward_of_pocket_mm": 21.796464920043945,
+            "case_gap_mm": 60.26415154337883,
+            "belt_to_torso_mm": 106.75220191478729,
+            "horn_harness_gap_mm": 113.2298931479454,
+            "right_grip_height_m": 0.8666654825210571,
+            "left_sole_mm": -0.0008834799700707663,
+            "right_sole_mm": -0.0008221984444389818
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0007767721399432048,
+            "hip_height_m": 0.9169434905052185,
+            "right_knee_m": 0.5631179213523865,
+            "lowest_case_above_pocket_center_mm": 151.37559175491333,
+            "case_forward_of_pocket_mm": 24.99135583639145,
+            "case_gap_mm": 55.939361453056335,
+            "belt_to_torso_mm": 100.5723848938942,
+            "horn_harness_gap_mm": 113.32545429468155,
+            "right_grip_height_m": 0.8757150173187256,
+            "left_sole_mm": -0.0007767721399432048,
+            "right_sole_mm": -0.0006699690402456326
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0005346458920030273,
+            "hip_height_m": 0.9266983270645142,
+            "right_knee_m": 0.5664634108543396,
+            "lowest_case_above_pocket_center_mm": 153.28848361968994,
+            "case_forward_of_pocket_mm": 149.37936514616013,
+            "case_gap_mm": 55.35195767879486,
+            "belt_to_torso_mm": 95.72472423315048,
+            "horn_harness_gap_mm": 113.42339217662811,
+            "right_grip_height_m": 0.8820762634277344,
+            "left_sole_mm": -0.0005346458920030273,
+            "right_sole_mm": -0.0005250916501609026
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00046443605583590397,
+            "hip_height_m": 0.9309220910072327,
+            "right_knee_m": 0.5679855942726135,
+            "lowest_case_above_pocket_center_mm": 154.09421920776367,
+            "case_forward_of_pocket_mm": 152.35566347837448,
+            "case_gap_mm": 56.03991076350212,
+            "belt_to_torso_mm": 93.33162754774094,
+            "horn_harness_gap_mm": 113.5227233171463,
+            "right_grip_height_m": 0.8849648833274841,
+            "left_sole_mm": -0.00046443605583590397,
+            "right_sole_mm": -0.00040192765027313726
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0005213937583903316,
+            "hip_height_m": 0.931256890296936,
+            "right_knee_m": 0.5681193470954895,
+            "lowest_case_above_pocket_center_mm": 154.20424938201904,
+            "case_forward_of_pocket_mm": 153.02299708127975,
+            "case_gap_mm": 56.271348148584366,
+            "belt_to_torso_mm": 93.17044913768768,
+            "horn_harness_gap_mm": 113.62485587596893,
+            "right_grip_height_m": 0.8852936625480652,
+            "left_sole_mm": -0.0005213937583903316,
+            "right_sole_mm": -0.00045480965127353556
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0005354052063921699,
+            "hip_height_m": 0.9315195679664612,
+            "right_knee_m": 0.5682273507118225,
+            "lowest_case_above_pocket_center_mm": 154.30057048797607,
+            "case_forward_of_pocket_mm": 153.67550402879715,
+            "case_gap_mm": 56.50012567639351,
+            "belt_to_torso_mm": 93.0534228682518,
+            "horn_harness_gap_mm": 113.73300105333328,
+            "right_grip_height_m": 0.8855723142623901,
+            "left_sole_mm": -0.0005354052063921699,
+            "right_sole_mm": -0.0004548410856841656
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0004832915010410943,
+            "hip_height_m": 0.931787371635437,
+            "right_knee_m": 0.5683373808860779,
+            "lowest_case_above_pocket_center_mm": 154.39635515213013,
+            "case_forward_of_pocket_mm": 154.36232089996338,
+            "case_gap_mm": 56.74048513174057,
+            "belt_to_torso_mm": 92.93276071548462,
+            "horn_harness_gap_mm": 113.84618282318115,
+            "right_grip_height_m": 0.8858509659767151,
+            "left_sole_mm": -0.0004832915010410943,
+            "right_sole_mm": -0.0004073872332810424
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0004740526549085189,
+            "hip_height_m": 0.932057797908783,
+            "right_knee_m": 0.5684483051300049,
+            "lowest_case_above_pocket_center_mm": 154.49148416519165,
+            "case_forward_of_pocket_mm": 155.07695078849792,
+            "case_gap_mm": 56.9901242852211,
+            "belt_to_torso_mm": 92.80961751937866,
+            "horn_harness_gap_mm": 113.96390199661255,
+            "right_grip_height_m": 0.8861274719238281,
+            "left_sole_mm": -0.0004740526549085189,
+            "right_sole_mm": -0.0004287776391720399
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00063,
+            -0.00036
+          ],
+          "hip_height_m": [
+            0.9293,
+            0.93482
+          ],
+          "right_knee_m": [
+            0.56731,
+            0.56957
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            153.48822,
+            155.22856
+          ],
+          "case_forward_of_pocket_mm": [
+            149.43852,
+            164.70308
+          ],
+          "case_gap_mm": [
+            55.01064,
+            60.26381
+          ],
+          "belt_to_torso_mm": [
+            91.46495,
+            94.00751
+          ],
+          "horn_harness_gap_mm": [
+            112.93977,
+            114.1573
+          ],
+          "right_grip_height_m": [
+            0.88273,
+            0.88849
+          ],
+          "left_sole_mm": [
+            -0.00063,
+            -0.00032
+          ],
+          "right_sole_mm": [
+            -0.00055,
+            -0.00031
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00173,
+            3.0428
+          ],
+          "hip_height_m": [
+            0.88279,
+            0.91432
+          ],
+          "right_knee_m": [
+            0.51771,
+            0.64025
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            109.85017,
+            152.08638
+          ],
+          "case_forward_of_pocket_mm": [
+            52.9777,
+            164.5642
+          ],
+          "case_gap_mm": [
+            44.13804,
+            63.75913
+          ],
+          "belt_to_torso_mm": [
+            83.57924,
+            112.10971
+          ],
+          "horn_harness_gap_mm": [
+            112.38523,
+            113.6478
+          ],
+          "right_grip_height_m": [
+            0.85643,
+            0.96394
+          ],
+          "left_sole_mm": [
+            -0.00173,
+            115.91821
+          ],
+          "right_sole_mm": [
+            -0.00161,
+            115.91843
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00079,
+            -0.0003
+          ],
+          "hip_height_m": [
+            0.89442,
+            0.93225
+          ],
+          "right_knee_m": [
+            0.53255,
+            0.58354
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            143.86833,
+            157.10831
+          ],
+          "case_forward_of_pocket_mm": [
+            42.99615,
+            155.07695
+          ],
+          "case_gap_mm": [
+            48.36375,
+            62.9977
+          ],
+          "belt_to_torso_mm": [
+            92.52682,
+            103.25809
+          ],
+          "horn_harness_gap_mm": [
+            111.79475,
+            114.1573
+          ],
+          "right_grip_height_m": [
+            0.84742,
+            0.88632
+          ],
+          "left_sole_mm": [
+            -0.00079,
+            70.93775
+          ],
+          "right_sole_mm": [
+            -0.00062,
+            70.93764
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "rolled horn/Brass ring harness": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rolled horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "belt cases/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pin punch and two driver handles/Ochre work blouse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/belt cases": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "workshop hand/voluminous trouser leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left knee shell/Right knee shell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left laced boot/Right laced boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/thigh bellows pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rear kit/Broad torso": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00142,
+            -0.00033
+          ],
+          "hip_height_m": [
+            0.91038,
+            0.92597
+          ],
+          "right_knee_m": [
+            0.54468,
+            0.61645
+          ],
+          "lowest_case_above_pocket_center_mm": [
+            127.21825,
+            153.69749
+          ],
+          "case_forward_of_pocket_mm": [
+            50.73504,
+            168.74908
+          ],
+          "case_gap_mm": [
+            47.45713,
+            60.56945
+          ],
+          "belt_to_torso_mm": [
+            83.31992,
+            103.10651
+          ],
+          "horn_harness_gap_mm": [
+            112.7777,
+            114.00902
+          ],
+          "right_grip_height_m": [
+            0.85648,
+            0.90283
+          ],
+          "left_sole_mm": [
+            -0.00142,
+            78.70355
+          ],
+          "right_sole_mm": [
+            -0.00104,
+            78.70392
+          ]
+        }
+      }
+    }
+  }
+}

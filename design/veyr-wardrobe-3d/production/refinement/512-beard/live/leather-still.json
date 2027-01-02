@@ -1,0 +1,2566 @@
+{
+  "id": "512",
+  "scenario": "still",
+  "sha256": "07d98c6fe14cec1fb4d96d4febfa5be88a2089cec01c6c9d88befd2d74e7bd0f",
+  "hz": 60,
+  "profile": {
+    "beard": {
+      "absorbency": 0.58,
+      "char_affinity": 0.76,
+      "contact_cue": "hair",
+      "corrosion_affinity": 0.0,
+      "damping": 0.48,
+      "dye_variation": 0.25,
+      "flexibility": 0.86,
+      "frost_affinity": 0.72,
+      "map": "hair",
+      "metallic": 0.0,
+      "normal_strength": 0.62,
+      "roughness": 0.59,
+      "tile_m": 0.1,
+      "water_film": 0.48
+    },
+    "rain_leather": {
+      "absorbency": 0.32,
+      "char_affinity": 0.63,
+      "contact_cue": "leather",
+      "corrosion_affinity": 0.0,
+      "damping": 0.78,
+      "dye_variation": 0.28,
+      "flexibility": 0.34,
+      "frost_affinity": 0.48,
+      "map": "leather",
+      "metallic": 0.0,
+      "normal_strength": 0.63,
+      "roughness": 0.65,
+      "tile_m": 0.12,
+      "water_film": 0.6
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_512_collar": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 809
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Forks of grey beard": {
+      "peak_mm": 0.00023946401779539883,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00023946401779539883
+      }
+    },
+    "Left long storm flap": {
+      "peak_mm": 0.00030719529604539275,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00030719529604539275
+      }
+    },
+    "Right long storm flap": {
+      "peak_mm": 0.00030719529604539275,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00030719529604539275
+      }
+    },
+    "Left pointed rain cape": {
+      "peak_mm": 0.0004915689933113754,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0004915689933113754
+      }
+    },
+    "Right pointed rain cape": {
+      "peak_mm": 0.0004805480130016804,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0004805480130016804
+      }
+    },
+    "Yoke and back ring": {
+      "peak_mm": 0.0004805624485015869,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0004805624485015869
+      }
+    }
+  },
+  "pairs": {
+    "Forks of grey beard / Left long storm flap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right long storm flap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left pointed rain cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right pointed rain cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Yoke and back ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right long storm flap": {
+      "authored": 149,
+      "candidate": 149,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            5,
+            0
+          ],
+          "triangle_pair_count": 1
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            10,
+            0
+          ],
+          "triangle_pair_count": 1
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            14,
+            0
+          ],
+          "triangle_pair_count": 1
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            22,
+            0
+          ],
+          "triangle_pair_count": 1
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left pointed rain cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right pointed rain cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Yoke and back ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left pointed rain cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right pointed rain cape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Yoke and back ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right pointed rain cape": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 99,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 48
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 49
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Yoke and back ring": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 71
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 71
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 71
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 71
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Yoke and back ring": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 73
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 73
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 73
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 73
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Belt and square brass buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Broad chest": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 54
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 54
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 54
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 54
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Crow lines and walnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left front harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Left weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Neck and face": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 735
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 737
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 739
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 739
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Red gathered seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right front harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Right weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Rough swept hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 35
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 35
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Set mouth": {
+      "authored": 403,
+      "candidate": 403,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 7
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Split linen shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Forks of grey beard / Upturned collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Belt and square brass buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Broad chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Crow lines and walnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left front harness": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 19
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 19
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 19
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 16
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left rolled sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 66
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 66
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 66
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 66
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left shoulder piece": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 10
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Left weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Red gathered seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right front harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Right weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Rough swept hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Set mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Split linen shirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 8
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left long storm flap / Upturned collar": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 37
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Belt and square brass buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Broad chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Crow lines and walnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left front harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Left weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Red gathered seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right front harness": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 16
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right rolled sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 66
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 66
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 66
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 66
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right shoulder piece": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 10
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Right weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Rough swept hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Set mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Split linen shirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 10
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right long storm flap / Upturned collar": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 37
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Belt and square brass buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Broad chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Crow lines and walnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left front harness": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 140
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 139
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 134
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left shoulder piece": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 67
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Left weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Red gathered seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right front harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Right weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Rough swept hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Set mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Split linen shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left pointed rain cape / Upturned collar": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 135
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 135
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Belt and square brass buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Broad chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Crow lines and walnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left front harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Left weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Red gathered seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right front harness": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 138
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 136
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 137
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right shoulder piece": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 67
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Right weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Rough swept hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Set mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Split linen shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right pointed rain cape / Upturned collar": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 135
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 135
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Belt and square brass buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Broad chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Crow lines and walnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left front harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Left weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Red gathered seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right boot ties": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right forearm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right front harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right knee patch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right red breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right ridged horn": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right rolled sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right shag fleece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right stitched boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Right weathered hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Rough swept hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Set mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Split linen shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Yoke and back ring / Upturned collar": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_512_collar",
+            0,
+            0
+          ],
+          "triangle_pair_count": 36
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            1,
+            0
+          ],
+          "triangle_pair_count": 36
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            2,
+            0
+          ],
+          "triangle_pair_count": 36
+        },
+        {
+          "sample": [
+            "action_512_collar",
+            3,
+            0
+          ],
+          "triangle_pair_count": 36
+        }
+      ],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_512_collar": {
+      "baseline_hits": 975,
+      "candidate_checks": 530586,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 1255,
+      "candidate_checks": 1217370,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 1040,
+      "candidate_checks": 576240,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 598,
+      "candidate_checks": 280308,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 731,
+      "candidate_checks": 371490,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 682,
+      "candidate_checks": 337260,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 162609
+}

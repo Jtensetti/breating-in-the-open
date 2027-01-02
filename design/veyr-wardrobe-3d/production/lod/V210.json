@@ -1,0 +1,30 @@
+{
+  "id": "V210",
+  "close_sha256": "a96f1611c542c7339d061fce5e1c1b855ed428745b8288586a2773ba6f9f8013",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "e60868e17301ab103367e7c3f4bc5d238aa5b7cf5544f5e7551aff55729ab1c2",
+      "triangles": 5000,
+      "bytes": 774156
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "5687cb19e617df7b26d865a9ff3ec396848bf2711bfbbb2789026fd9dc87b404",
+      "triangles": 900,
+      "bytes": 449608
+    }
+  },
+  "validation": "lod/evidence/V210-validation.json",
+  "silhouette": "lod/evidence/V210-silhouettes.json",
+  "render": "lod/evidence/V210-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V210-silhouettes.json",
+  "switch_measurements": "lod/evidence/V210-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Herd’s Bellman. 2,724 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V210-validation.json": "7977e27f795258f225d952c4319213f446e1cbf0a39493cdc8354a13b3f8845c",
+    "lod/evidence/V210-silhouettes.json": "40e630bb26a27da4e1796a437fa1de3c8a221b89800dccbeeb9017e5f4f7639a",
+    "lod/evidence/V210-silhouettes.jpg": "9680101294a9e9bbc8444a82cd0d789fe6d570da478a921f0f6cf087ad662b8d"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "V321",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "83263b2ceb0d3acfcf7a58f5c65518f5e9ab28b46b4e05283a3d0b756e633272",
+  "evidence": {
+    "clips": {
+      "action_V321_fold": {
+        "seconds": 2.133,
+        "deform_m": 0.3249,
+        "shift_m": 0.4214
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0493,
+        "shift_m": 0.0578
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4505,
+        "shift_m": 0.3583
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.125,
+        "shift_m": 0.6919,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3519,
+        "shift_m": 0.2555
+      }
+    },
+    "action": "action_V321_fold",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0071
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V321_fold": [
+        -0.0,
+        0.0
+      ]
+    },
+    "scope": "In-place gait, head turns and apron inspection with forward bend and hand reach."
+  }
+}

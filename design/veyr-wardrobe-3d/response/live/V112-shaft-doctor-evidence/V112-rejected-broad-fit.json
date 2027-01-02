@@ -1,0 +1,40 @@
+{
+  "id": "V112",
+  "candidate": "side.L plus sidehem.L broad lower-wrap ownership",
+  "status": "rejected",
+  "reason": "The broader root rotation moved front overlap and skirt surfaces and introduced sampled triangle overlap. It is not shipped.",
+  "candidate_settings": {
+    "live_bones": ["side.L", "sidehem.L"],
+    "maximum_degrees": 7.0,
+    "response": 0.44,
+    "moving_named_sections": 5,
+    "all_named_sections": 38,
+    "section_pairs": 175,
+    "paired_poses_per_scenario": 809
+  },
+  "preserved_audit_summary": {
+    "gust": {
+      "introduced_pose_pairs": 1,
+      "changed_triangle_pose_pairs": 1982,
+      "backoffs": 18,
+      "peak_mm": 4.097281455993652,
+      "first_introduced_pair": "Left side gusset / Rear skirt",
+      "example": ["action_V112_stairs", 29, 0]
+    },
+    "reverse": {
+      "introduced_pose_pairs": 1,
+      "changed_triangle_pose_pairs": 2094,
+      "backoffs": 5,
+      "peak_mm": 4.103321552276611,
+      "first_introduced_pair": "Left back zip / White wrap coat",
+      "example": ["action_V112_stairs", 7, 0]
+    }
+  },
+  "accepted_replacement": {
+    "live_bones": ["sidehem.L"],
+    "maximum_degrees": 3.0,
+    "response": 0.30,
+    "moving_named_sections": 3
+  },
+  "scope": "Preserved summary from exact-topology discrete BVH candidate runs. The large transient captures were intentionally not retained."
+}

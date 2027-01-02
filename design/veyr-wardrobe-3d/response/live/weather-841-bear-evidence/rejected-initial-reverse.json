@@ -1,0 +1,2748 @@
+{
+  "id": "841",
+  "scenario": "reverse",
+  "sha256": "3c80e6b50bc51c212b37ce9b1d9ba9ef615ddf02f6f27c127daf58995681fb2f",
+  "hz": 60,
+  "profile": {
+    "bear_fur": {
+      "absorbency": 0.82,
+      "char_affinity": 0.82,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.72,
+      "dye_variation": 0.32,
+      "flexibility": 0.57,
+      "frost_affinity": 0.9,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.78,
+      "roughness": 0.92,
+      "tile_m": 0.12,
+      "water_film": 0.18
+    },
+    "bell_metal": {
+      "absorbency": 0.0,
+      "char_affinity": 0.0,
+      "contact_cue": "metal",
+      "corrosion_affinity": 0.7,
+      "damping": 0.12,
+      "dye_variation": 0.19,
+      "flexibility": 0.0,
+      "frost_affinity": 0.53,
+      "map": "metal",
+      "metallic": 0.7,
+      "normal_strength": 0.38,
+      "roughness": 0.36,
+      "tile_m": 0.16,
+      "water_film": 0.82
+    },
+    "coat_wool": {
+      "absorbency": 0.88,
+      "char_affinity": 0.8,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.75,
+      "dye_variation": 0.29,
+      "flexibility": 0.72,
+      "frost_affinity": 0.93,
+      "map": "wool",
+      "metallic": 0.0,
+      "normal_strength": 0.66,
+      "roughness": 0.89,
+      "tile_m": 0.075,
+      "water_film": 0.18
+    },
+    "sash_silk": {
+      "absorbency": 0.42,
+      "char_affinity": 0.71,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.33,
+      "dye_variation": 0.13,
+      "flexibility": 0.93,
+      "frost_affinity": 0.42,
+      "map": "silk",
+      "metallic": 0.0,
+      "normal_strength": 0.3,
+      "roughness": 0.42,
+      "tile_m": 0.1,
+      "water_film": 0.55
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_841_address": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Asymmetric aubergine mantle": {
+      "peak_mm": 1.0249818563461304,
+      "over_0_1mm": 801,
+      "phase_peak_mm": {
+        "0": 1.0249818563461304,
+        "2": 1.0090758800506592,
+        "6": 0.9055608510971069
+      }
+    },
+    "Cream magnolias in relief": {
+      "peak_mm": 1.0158413648605347,
+      "over_0_1mm": 801,
+      "phase_peak_mm": {
+        "0": 1.0158413648605347,
+        "2": 0.9995837211608887,
+        "6": 0.8964751362800598
+      }
+    },
+    "Full length pleated coat": {
+      "peak_mm": 1.354776382446289,
+      "over_0_1mm": 804,
+      "phase_peak_mm": {
+        "0": 1.354776382446289,
+        "2": 1.3043168783187866,
+        "6": 1.0209310054779053
+      }
+    },
+    "Hanging clapper": {
+      "peak_mm": 0.395313024520874,
+      "over_0_1mm": 719,
+      "phase_peak_mm": {
+        "0": 0.395313024520874,
+        "2": 0.3923060894012451,
+        "6": 0.32221683859825134
+      }
+    },
+    "Hollow presentation bell": {
+      "peak_mm": 0.23404116928577423,
+      "over_0_1mm": 524,
+      "phase_peak_mm": {
+        "0": 0.23404116928577423,
+        "2": 0.2306462824344635,
+        "6": 0.1701240837574005
+      }
+    },
+    "Interlaced hem": {
+      "peak_mm": 1.3448325395584106,
+      "over_0_1mm": 804,
+      "phase_peak_mm": {
+        "0": 1.3448325395584106,
+        "2": 1.2957950830459595,
+        "6": 1.0165499448776245
+      }
+    },
+    "Rounded ears": {
+      "peak_mm": 0.12368189543485641,
+      "over_0_1mm": 187,
+      "phase_peak_mm": {
+        "0": 0.12368189543485641,
+        "2": 0.12329526245594025,
+        "6": 0.111272893846035
+      }
+    },
+    "Short tail": {
+      "peak_mm": 0.30519336462020874,
+      "over_0_1mm": 555,
+      "phase_peak_mm": {
+        "0": 0.30519336462020874,
+        "2": 0.2826877534389496,
+        "6": 0.18767744302749634
+      }
+    },
+    "Woven sash falls": {
+      "peak_mm": 2.7677512168884277,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 2.7677512168884277,
+        "2": 2.675260305404663,
+        "6": 2.325953245162964
+      }
+    }
+  },
+  "pairs": {
+    "Asymmetric aubergine mantle / Cream magnolias in relief": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 29,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 50
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 50
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Full length pleated coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Hanging clapper": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Hollow presentation bell": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Interlaced hem": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Rounded ears": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Short tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Woven sash falls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Full length pleated coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Hanging clapper": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Hollow presentation bell": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Interlaced hem": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Rounded ears": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Short tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Woven sash falls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Hanging clapper": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Hollow presentation bell": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Interlaced hem": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 67,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 2238
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 2238
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 2233
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 2233
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Rounded ears": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Short tail": {
+      "authored": 778,
+      "candidate": 779,
+      "introduced": 1,
+      "changed_triangle_pairs": 305,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 120
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 122
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 125
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 125
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "run-loop",
+            20,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              199,
+              10
+            ],
+            [
+              199,
+              11
+            ],
+            [
+              199,
+              22
+            ],
+            [
+              199,
+              159
+            ],
+            [
+              199,
+              165
+            ]
+          ]
+        }
+      ]
+    },
+    "Full length pleated coat / Woven sash falls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Hollow presentation bell": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 13,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 23
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 23
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Interlaced hem": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Rounded ears": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Short tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Woven sash falls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Interlaced hem": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Rounded ears": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Short tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Woven sash falls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Rounded ears": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Short tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Woven sash falls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Short tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Woven sash falls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Woven sash falls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Bear head and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Cast shoulder pin": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 3,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 115
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 115
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 115
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 115
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Five paw-wide clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Grey crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Left cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Left flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Left inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Left stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Left underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Left wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Offset front and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Right cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Right flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Right inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Right stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Right underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Right wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Sash knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Suspension ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Asymmetric aubergine mantle / Turned brocade waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Bear head and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Cast shoulder pin": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Five paw-wide clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Grey crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Left cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Left flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Left inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Left stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Left underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Left wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Offset front and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Right cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Right flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Right inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Right stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Right underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Right wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Sash knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Suspension ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Cream magnolias in relief / Turned brocade waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Bear head and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Cast shoulder pin": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Five paw-wide clasps": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 25
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 25
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 25
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 25
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Grey crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Left cuff embroidery": {
+      "authored": 2,
+      "candidate": 2,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            307,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "crossfade",
+            308,
+            0
+          ],
+          "triangle_pair_count": 8
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Left flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Left inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Left paw": {
+      "authored": 2,
+      "candidate": 2,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "crossfade",
+            308,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "crossfade",
+            309,
+            0
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Left stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Left underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Left wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Offset front and chest": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 275
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 275
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 275
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 275
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Right cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Right flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Right inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Right stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Right underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Right wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Sash knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Suspension ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Full length pleated coat / Turned brocade waist wrap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 226
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 226
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 226
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 225
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Bear head and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Cast shoulder pin": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Five paw-wide clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Grey crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Left cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Left flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Left inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Left stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Left underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Left wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Offset front and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Right cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Right flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Right inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Right stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Right underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Right wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Sash knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Suspension ring": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 25,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 15
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 15
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 15
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 15
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hanging clapper / Turned brocade waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Bear head and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Cast shoulder pin": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Five paw-wide clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Grey crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Left cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Left flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Left inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Left stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Left underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Left wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Offset front and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Right cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Right flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Right inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Right stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Right underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Right wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Sash knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Suspension ring": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 103,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 55
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 55
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 55
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 55
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hollow presentation bell / Turned brocade waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Bear head and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Cast shoulder pin": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Five paw-wide clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Grey crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Left cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Left flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Left inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Left stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Left underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Left wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Offset front and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Right cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Right flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Right inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Right stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Right underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Right wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Sash knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Suspension ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Interlaced hem / Turned brocade waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Bear head and ruff": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 201,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 391
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 385
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 385
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 379
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Rounded ears / Cast shoulder pin": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Five paw-wide clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Grey crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 110,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 123
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 123
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 119
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 116
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Rounded ears / Left cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Left flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Left inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Left stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Left underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Left wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Offset front and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Right cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Right flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Right inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Right stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Right underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Right wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Sash knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Suspension ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rounded ears / Turned brocade waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Bear head and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Cast shoulder pin": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Five paw-wide clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Grey crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Left cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Left flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Left inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Left stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Left underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Left wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Offset front and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Right cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Right flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Right inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Right stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Right underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Right wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Sash knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Suspension ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short tail / Turned brocade waist wrap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Bear head and ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Cast shoulder pin": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Five paw-wide clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Grey crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Left cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Left flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Left inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Left stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Left underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Left wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Muzzle and nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Offset front and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Right cuff embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Right flared sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Right inset collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Right stacked heel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Right underarm silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Right wrinkled dress boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Sash knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 97,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 84
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 84
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 82
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 82
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Suspension ring": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven sash falls / Turned brocade waist wrap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "action_841_address",
+            0,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_841_address",
+            1,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_841_address",
+            2,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_841_address",
+            3,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_841_address": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 203868
+}

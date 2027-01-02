@@ -1,0 +1,4448 @@
+{
+  "10m": {
+    "sha256": "90acda37e6acf44a127ea431a54d36bfaa311e75c6c99dbb3dbe5fa772ec5418",
+    "triangles_by_section": {
+      "Outside pearls": 1640,
+      "Right hand": 376,
+      "Iris sash": 912,
+      "Left leg": 332,
+      "Right square tail": 504,
+      "Left hand": 376,
+      "Right leg": 332,
+      "Inner pearls": 1580,
+      "Left square tail": 504
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_S404_approach_bench": {
+        "frames": 65,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "moving_tail.R_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "settled_pearls_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "moving_silk_angle_deg": [
+            0.0,
+            6.6386
+          ],
+          "settled_tail.R_angle_deg": [
+            3.99956,
+            4.31716
+          ],
+          "edge.R_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "tail.R_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "settled_tail.L_angle_deg": [
+            3.99956,
+            4.31716
+          ],
+          "edge.L_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "floor_mm": [
+            -0.00035,
+            0.00018
+          ],
+          "pearls_angle_deg": [
+            0.0,
+            2.0248
+          ],
+          "settled_silk_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "pearl_tail_clearance_mm": [
+            39.05164,
+            68.96193
+          ],
+          "silk_angle_deg": [
+            0.0,
+            6.6386
+          ],
+          "moving_tail.L_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "moving_pearls_angle_deg": [
+            0.0,
+            2.0248
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.02802982926369,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.999955572784928,
+            "moving_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 1,
+            "floor_mm": 4.9175355343322735e-05,
+            "silk_angle_deg": 0.7692267899408257,
+            "pearls_angle_deg": 0.22728182838859387,
+            "tail.L_angle_deg": 4.8402054444798965,
+            "tail.R_angle_deg": 4.8402054444798965,
+            "edge.L_angle_deg": 0.25333761269001737,
+            "edge.R_angle_deg": 0.25333761269001737,
+            "pearl_tail_clearance_mm": 53.106945008039474,
+            "moving_silk_angle_deg": 0.7692267899408257,
+            "moving_pearls_angle_deg": 0.22728182838859387,
+            "moving_tail.L_angle_deg": 4.8402054444798965,
+            "moving_tail.R_angle_deg": 4.8402054444798965
+          },
+          {
+            "frame": 2,
+            "floor_mm": -7.635463816768606e-05,
+            "silk_angle_deg": 1.5460747903349163,
+            "pearls_angle_deg": 0.4698049037449539,
+            "tail.L_angle_deg": 5.677940525899831,
+            "tail.R_angle_deg": 5.677940525899831,
+            "edge.L_angle_deg": 0.5097556940565634,
+            "edge.R_angle_deg": 0.5097556940565634,
+            "pearl_tail_clearance_mm": 56.36989325284958,
+            "moving_silk_angle_deg": 1.5460747903349163,
+            "moving_pearls_angle_deg": 0.4698049037449539,
+            "moving_tail.L_angle_deg": 5.677940525899831,
+            "moving_tail.R_angle_deg": 5.677940525899831
+          },
+          {
+            "frame": 3,
+            "floor_mm": 5.536128355743131e-05,
+            "silk_angle_deg": 2.296494654396112,
+            "pearls_angle_deg": 0.6977318381645702,
+            "tail.L_angle_deg": 6.492370574984859,
+            "tail.R_angle_deg": 6.492370574984859,
+            "edge.L_angle_deg": 0.7579516417250156,
+            "edge.R_angle_deg": 0.7579516417250156,
+            "pearl_tail_clearance_mm": 59.421028941869736,
+            "moving_silk_angle_deg": 2.296494654396112,
+            "moving_pearls_angle_deg": 0.6977318381645702,
+            "moving_tail.L_angle_deg": 6.492370574984859,
+            "moving_tail.R_angle_deg": 6.492370574984859
+          },
+          {
+            "frame": 4,
+            "floor_mm": -5.688315241059172e-05,
+            "silk_angle_deg": 2.9850554161352063,
+            "pearls_angle_deg": 0.9074061058835323,
+            "tail.L_angle_deg": 7.264649819154446,
+            "tail.R_angle_deg": 7.264649819154446,
+            "edge.L_angle_deg": 0.9859498662440939,
+            "edge.R_angle_deg": 0.9859498662440939,
+            "pearl_tail_clearance_mm": 62.05590441823006,
+            "moving_silk_angle_deg": 2.9850554161352063,
+            "moving_pearls_angle_deg": 0.9074061058835323,
+            "moving_tail.L_angle_deg": 7.264649819154446,
+            "moving_tail.R_angle_deg": 7.264649819154446
+          },
+          {
+            "frame": 5,
+            "floor_mm": -7.817186542524723e-05,
+            "silk_angle_deg": 3.583972719782233,
+            "pearls_angle_deg": 1.090009292353119,
+            "tail.L_angle_deg": 7.977501294903044,
+            "tail.R_angle_deg": 7.977501294903044,
+            "edge.L_angle_deg": 1.1843051764870227,
+            "edge.R_angle_deg": 1.1843051764870227,
+            "pearl_tail_clearance_mm": 64.06354904174805,
+            "moving_silk_angle_deg": 3.583972719782233,
+            "moving_pearls_angle_deg": 1.090009292353119,
+            "moving_tail.L_angle_deg": 7.977501294903044,
+            "moving_tail.R_angle_deg": 7.977501294903044
+          },
+          {
+            "frame": 6,
+            "floor_mm": -6.858670076326234e-05,
+            "silk_angle_deg": 4.07076414391045,
+            "pearls_angle_deg": 1.2385764722497687,
+            "tail.L_angle_deg": 8.616415972886255,
+            "tail.R_angle_deg": 8.616415972886255,
+            "edge.L_angle_deg": 1.3446249775111487,
+            "edge.R_angle_deg": 1.3446249775111487,
+            "pearl_tail_clearance_mm": 62.45584413409233,
+            "moving_silk_angle_deg": 4.07076414391045,
+            "moving_pearls_angle_deg": 1.2385764722497687,
+            "moving_tail.L_angle_deg": 8.616415972886255,
+            "moving_tail.R_angle_deg": 8.616415972886255
+          },
+          {
+            "frame": 7,
+            "floor_mm": 2.0803213374165352e-05,
+            "silk_angle_deg": 4.42975333715762,
+            "pearls_angle_deg": 1.3481129630212039,
+            "tail.L_angle_deg": 9.169762894721192,
+            "tail.R_angle_deg": 9.169762894721192,
+            "edge.L_angle_deg": 1.464972163634833,
+            "edge.R_angle_deg": 1.464972163634833,
+            "pearl_tail_clearance_mm": 60.430776327848434,
+            "moving_silk_angle_deg": 4.42975333715762,
+            "moving_pearls_angle_deg": 1.3481129630212039,
+            "moving_tail.L_angle_deg": 9.169762894721192,
+            "moving_tail.R_angle_deg": 9.169762894721192
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.4424188066186616e-05,
+            "silk_angle_deg": 4.651988909729617,
+            "pearls_angle_deg": 1.4160708906635977,
+            "tail.L_angle_deg": 9.629416696616477,
+            "tail.R_angle_deg": 9.629416696616477,
+            "edge.L_angle_deg": 1.5384622243398198,
+            "edge.R_angle_deg": 1.5384622243398198,
+            "pearl_tail_clearance_mm": 58.86175483465195,
+            "moving_silk_angle_deg": 4.651988909729617,
+            "moving_pearls_angle_deg": 1.4160708906635977,
+            "moving_tail.L_angle_deg": 9.629416696616477,
+            "moving_tail.R_angle_deg": 9.629416696616477
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.00011929265042454062,
+            "silk_angle_deg": 4.736545370993905,
+            "pearls_angle_deg": 1.4423579409014495,
+            "tail.L_angle_deg": 9.990170213103626,
+            "tail.R_angle_deg": 9.990170213103626,
+            "edge.L_angle_deg": 1.5666936373353038,
+            "edge.R_angle_deg": 1.5666936373353038,
+            "pearl_tail_clearance_mm": 57.780999690294266,
+            "moving_silk_angle_deg": 4.736545370993905,
+            "moving_pearls_angle_deg": 1.4423579409014495,
+            "moving_tail.L_angle_deg": 9.990170213103626,
+            "moving_tail.R_angle_deg": 9.990170213103626
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.0001831665770168911,
+            "silk_angle_deg": 4.689367973736158,
+            "pearls_angle_deg": 1.4276309858338443,
+            "tail.L_angle_deg": 10.250823038436007,
+            "tail.R_angle_deg": 10.250823038436007,
+            "edge.L_angle_deg": 1.55112902359902,
+            "edge.R_angle_deg": 1.55112902359902,
+            "pearl_tail_clearance_mm": 57.088885456323624,
+            "moving_silk_angle_deg": 4.689367973736158,
+            "moving_pearls_angle_deg": 1.4276309858338443,
+            "moving_tail.L_angle_deg": 10.250823038436007,
+            "moving_tail.R_angle_deg": 10.250823038436007
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.00010226463587059698,
+            "silk_angle_deg": 4.523663315603417,
+            "pearls_angle_deg": 1.376836469802046,
+            "tail.L_angle_deg": 10.413079304811538,
+            "tail.R_angle_deg": 10.413079304811538,
+            "edge.L_angle_deg": 1.4961625426448135,
+            "edge.R_angle_deg": 1.4961625426448135,
+            "pearl_tail_clearance_mm": 56.71022832393646,
+            "moving_silk_angle_deg": 4.523663315603417,
+            "moving_pearls_angle_deg": 1.376836469802046,
+            "moving_tail.L_angle_deg": 10.413079304811538,
+            "moving_tail.R_angle_deg": 10.413079304811538
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00011420164014452894,
+            "silk_angle_deg": 4.258368096069544,
+            "pearls_angle_deg": 1.2948061113136045,
+            "tail.L_angle_deg": 10.481872970131906,
+            "tail.R_angle_deg": 10.481872970131906,
+            "edge.L_angle_deg": 1.4071995421488088,
+            "edge.R_angle_deg": 1.4071995421488088,
+            "pearl_tail_clearance_mm": 56.599050760269165,
+            "moving_silk_angle_deg": 4.258368096069544,
+            "moving_pearls_angle_deg": 1.2948061113136045,
+            "moving_tail.L_angle_deg": 10.481872970131906,
+            "moving_tail.R_angle_deg": 10.481872970131906
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.0001692787066076562,
+            "silk_angle_deg": 3.9178934112281634,
+            "pearls_angle_deg": 1.1908956687058503,
+            "tail.L_angle_deg": 10.464810303811568,
+            "tail.R_angle_deg": 10.464810303811568,
+            "edge.L_angle_deg": 1.294201426128647,
+            "edge.R_angle_deg": 1.294201426128647,
+            "pearl_tail_clearance_mm": 56.733958423137665,
+            "moving_silk_angle_deg": 3.9178934112281634,
+            "moving_pearls_angle_deg": 1.1908956687058503,
+            "moving_tail.L_angle_deg": 10.464810303811568,
+            "moving_tail.R_angle_deg": 10.464810303811568
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.00011021725754289946,
+            "silk_angle_deg": 3.53094121007555,
+            "pearls_angle_deg": 1.0733667893884427,
+            "tail.L_angle_deg": 10.371600419755696,
+            "tail.R_angle_deg": 10.371600419755696,
+            "edge.L_angle_deg": 1.165653317245893,
+            "edge.R_angle_deg": 1.165653317245893,
+            "pearl_tail_clearance_mm": 57.107407599687576,
+            "moving_silk_angle_deg": 3.53094121007555,
+            "moving_pearls_angle_deg": 1.0733667893884427,
+            "moving_tail.L_angle_deg": 10.371600419755696,
+            "moving_tail.R_angle_deg": 10.371600419755696
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00027079332198809425,
+            "silk_angle_deg": 3.1277096799230346,
+            "pearls_angle_deg": 0.9495550965299752,
+            "tail.L_angle_deg": 10.2136753470876,
+            "tail.R_angle_deg": 10.2136753470876,
+            "edge.L_angle_deg": 1.0317241932359327,
+            "edge.R_angle_deg": 1.0317241932359327,
+            "pearl_tail_clearance_mm": 57.711098343133926,
+            "moving_silk_angle_deg": 3.1277096799230346,
+            "moving_pearls_angle_deg": 0.9495550965299752,
+            "moving_tail.L_angle_deg": 10.2136753470876,
+            "moving_tail.R_angle_deg": 10.2136753470876
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00034814746641131933,
+            "silk_angle_deg": 2.7400443643323897,
+            "pearls_angle_deg": 0.8327420530540965,
+            "tail.L_angle_deg": 10.003418218772513,
+            "tail.R_angle_deg": 10.003418218772513,
+            "edge.L_angle_deg": 0.9048146894237471,
+            "edge.R_angle_deg": 0.9048146894237471,
+            "pearl_tail_clearance_mm": 58.52537974715233,
+            "moving_silk_angle_deg": 2.7400443643323897,
+            "moving_pearls_angle_deg": 0.8327420530540965,
+            "moving_tail.L_angle_deg": 10.003418218772513,
+            "moving_tail.R_angle_deg": 10.003418218772513
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0002799957314891799,
+            "silk_angle_deg": 2.3981987324585403,
+            "pearls_angle_deg": 0.7284642743350425,
+            "tail.L_angle_deg": 9.753531479119365,
+            "tail.R_angle_deg": 9.753531479119365,
+            "edge.L_angle_deg": 0.7903054474105726,
+            "edge.R_angle_deg": 0.7903054474105726,
+            "pearl_tail_clearance_mm": 59.18889865279198,
+            "moving_silk_angle_deg": 2.3981987324585403,
+            "moving_pearls_angle_deg": 0.7284642743350425,
+            "moving_tail.L_angle_deg": 9.753531479119365,
+            "moving_tail.R_angle_deg": 9.753531479119365
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0003333966560603585,
+            "silk_angle_deg": 2.13249007303647,
+            "pearls_angle_deg": 0.6477026234849308,
+            "tail.L_angle_deg": 9.47660316676849,
+            "tail.R_angle_deg": 9.47660316676849,
+            "edge.L_angle_deg": 0.7022045448538706,
+            "edge.R_angle_deg": 0.7022045448538706,
+            "pearl_tail_clearance_mm": 57.9608790576458,
+            "moving_silk_angle_deg": 2.13249007303647,
+            "moving_pearls_angle_deg": 0.6477026234849308,
+            "moving_tail.L_angle_deg": 9.47660316676849,
+            "moving_tail.R_angle_deg": 9.47660316676849
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00012695852547039976,
+            "silk_angle_deg": 1.965954906589338,
+            "pearls_angle_deg": 0.5974142885036541,
+            "tail.L_angle_deg": 9.184277900481115,
+            "tail.R_angle_deg": 9.184277900481115,
+            "edge.L_angle_deg": 0.6489099127815835,
+            "edge.R_angle_deg": 0.6489099127815835,
+            "pearl_tail_clearance_mm": 57.23603814840317,
+            "moving_silk_angle_deg": 1.965954906589338,
+            "moving_pearls_angle_deg": 0.5974142885036541,
+            "moving_tail.L_angle_deg": 9.184277900481115,
+            "moving_tail.R_angle_deg": 9.184277900481115
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00011924100817850558,
+            "silk_angle_deg": 1.9183995010497126,
+            "pearls_angle_deg": 0.5828247909930954,
+            "tail.L_angle_deg": 8.886590081921632,
+            "tail.R_angle_deg": 8.886590081921632,
+            "edge.L_angle_deg": 0.6330356993768276,
+            "edge.R_angle_deg": 0.6330356993768276,
+            "pearl_tail_clearance_mm": 57.12341517210007,
+            "moving_silk_angle_deg": 1.9183995010497126,
+            "moving_pearls_angle_deg": 0.5828247909930954,
+            "moving_tail.L_angle_deg": 8.886590081921632,
+            "moving_tail.R_angle_deg": 8.886590081921632
+          },
+          {
+            "frame": 21,
+            "floor_mm": -1.142473138315836e-05,
+            "silk_angle_deg": 2.0034210555077965,
+            "pearls_angle_deg": 0.6090912439417314,
+            "tail.L_angle_deg": 8.592196975863036,
+            "tail.R_angle_deg": 8.592196975863036,
+            "edge.L_angle_deg": 0.6608614098077835,
+            "edge.R_angle_deg": 0.6608614098077835,
+            "pearl_tail_clearance_mm": 57.72630497813225,
+            "moving_silk_angle_deg": 2.0034210555077965,
+            "moving_pearls_angle_deg": 0.6090912439417314,
+            "moving_tail.L_angle_deg": 8.592196975863036,
+            "moving_tail.R_angle_deg": 8.592196975863036
+          },
+          {
+            "frame": 22,
+            "floor_mm": -9.893062724586343e-05,
+            "silk_angle_deg": 2.2265812649386847,
+            "pearls_angle_deg": 0.6760825397340098,
+            "tail.L_angle_deg": 8.307104026133057,
+            "tail.R_angle_deg": 8.307104026133057,
+            "edge.L_angle_deg": 0.7348826244424447,
+            "edge.R_angle_deg": 0.7348826244424447,
+            "pearl_tail_clearance_mm": 59.13420394062996,
+            "moving_silk_angle_deg": 2.2265812649386847,
+            "moving_pearls_angle_deg": 0.6760825397340098,
+            "moving_tail.L_angle_deg": 8.307104026133057,
+            "moving_tail.R_angle_deg": 8.307104026133057
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00013548304877986084,
+            "silk_angle_deg": 2.586629137507206,
+            "pearls_angle_deg": 0.7863340659341804,
+            "tail.L_angle_deg": 8.035323115095434,
+            "tail.R_angle_deg": 8.035323115095434,
+            "edge.L_angle_deg": 0.854086074045269,
+            "edge.R_angle_deg": 0.854086074045269,
+            "pearl_tail_clearance_mm": 60.60076877474785,
+            "moving_silk_angle_deg": 2.586629137507206,
+            "moving_pearls_angle_deg": 0.7863340659341804,
+            "moving_tail.L_angle_deg": 8.035323115095434,
+            "moving_tail.R_angle_deg": 8.035323115095434
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00010883638879022328,
+            "silk_angle_deg": 3.074703356538916,
+            "pearls_angle_deg": 0.9346003973422322,
+            "tail.L_angle_deg": 7.777941096601843,
+            "tail.R_angle_deg": 7.777941096601843,
+            "edge.L_angle_deg": 1.0156681260445253,
+            "edge.R_angle_deg": 1.0156681260445253,
+            "pearl_tail_clearance_mm": 62.431104481220245,
+            "moving_silk_angle_deg": 3.074703356538916,
+            "moving_pearls_angle_deg": 0.9346003973422322,
+            "moving_tail.L_angle_deg": 7.777941096601843,
+            "moving_tail.R_angle_deg": 7.777941096601843
+          },
+          {
+            "frame": 25,
+            "floor_mm": -1.0915812254097546e-05,
+            "silk_angle_deg": 3.673498997441352,
+            "pearls_angle_deg": 1.1162614445931804,
+            "tail.L_angle_deg": 7.534247630978604,
+            "tail.R_angle_deg": 7.534247630978604,
+            "edge.L_angle_deg": 1.2130358336221523,
+            "edge.R_angle_deg": 1.2130358336221523,
+            "pearl_tail_clearance_mm": 64.53990191221237,
+            "moving_silk_angle_deg": 3.673498997441352,
+            "moving_pearls_angle_deg": 1.1162614445931804,
+            "moving_tail.L_angle_deg": 7.534247630978604,
+            "moving_tail.R_angle_deg": 7.534247630978604
+          },
+          {
+            "frame": 26,
+            "floor_mm": 6.436891908379039e-06,
+            "silk_angle_deg": 4.360283909996243,
+            "pearls_angle_deg": 1.3270471655170035,
+            "tail.L_angle_deg": 7.300569783999543,
+            "tail.R_angle_deg": 7.300569783999543,
+            "edge.L_angle_deg": 1.441815154305845,
+            "edge.R_angle_deg": 1.441815154305845,
+            "pearl_tail_clearance_mm": 65.52613526582718,
+            "moving_silk_angle_deg": 4.360283909996243,
+            "moving_pearls_angle_deg": 1.3270471655170035,
+            "moving_tail.L_angle_deg": 7.300569783999543,
+            "moving_tail.R_angle_deg": 7.300569783999543
+          },
+          {
+            "frame": 27,
+            "floor_mm": 6.301269195319037e-05,
+            "silk_angle_deg": 5.106106416415786,
+            "pearls_angle_deg": 1.5551606494783257,
+            "tail.L_angle_deg": 7.0716969751015855,
+            "tail.R_angle_deg": 7.0716969751015855,
+            "edge.L_angle_deg": 1.6897561438191855,
+            "edge.R_angle_deg": 1.6897561438191855,
+            "pearl_tail_clearance_mm": 66.2616565823555,
+            "moving_silk_angle_deg": 5.106106416415786,
+            "moving_pearls_angle_deg": 1.5551606494783257,
+            "moving_tail.L_angle_deg": 7.0716969751015855,
+            "moving_tail.R_angle_deg": 7.0716969751015855
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00011290393331364612,
+            "silk_angle_deg": 5.877431141648863,
+            "pearls_angle_deg": 1.7913853032441556,
+            "tail.L_angle_deg": 6.840672656615074,
+            "tail.R_angle_deg": 6.840672656615074,
+            "edge.L_angle_deg": 1.9455439534718126,
+            "edge.R_angle_deg": 1.9455439534718126,
+            "pearl_tail_clearance_mm": 67.1355128288269,
+            "moving_silk_angle_deg": 5.877431141648863,
+            "moving_pearls_angle_deg": 1.7913853032441556,
+            "moving_tail.L_angle_deg": 6.840672656615074,
+            "moving_tail.R_angle_deg": 6.840672656615074
+          },
+          {
+            "frame": 29,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 6.638603644454363,
+            "pearls_angle_deg": 2.0247950652982936,
+            "tail.L_angle_deg": 6.599917026108588,
+            "tail.R_angle_deg": 6.599917026108588,
+            "edge.L_angle_deg": 2.1997019092337458,
+            "edge.R_angle_deg": 2.1997019092337458,
+            "pearl_tail_clearance_mm": 68.15918534994125,
+            "moving_silk_angle_deg": 6.638603644454363,
+            "moving_pearls_angle_deg": 2.0247950652982936,
+            "moving_tail.L_angle_deg": 6.599917026108588,
+            "moving_tail.R_angle_deg": 6.599917026108588
+          },
+          {
+            "frame": 30,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 6.2678818937604035,
+            "pearls_angle_deg": 1.9110412528794933,
+            "tail.L_angle_deg": 6.508513300201361,
+            "tail.R_angle_deg": 6.508513300201361,
+            "edge.L_angle_deg": 2.122556630105744,
+            "edge.R_angle_deg": 2.122556630105744,
+            "pearl_tail_clearance_mm": 68.28346848487854,
+            "moving_silk_angle_deg": 6.2678818937604035,
+            "moving_pearls_angle_deg": 1.9110412528794933,
+            "moving_tail.L_angle_deg": 6.508513300201361,
+            "moving_tail.R_angle_deg": 6.508513300201361
+          },
+          {
+            "frame": 31,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 5.227035769444507,
+            "pearls_angle_deg": 1.5914771921821067,
+            "tail.L_angle_deg": 6.242844981584076,
+            "tail.R_angle_deg": 6.242844981584076,
+            "edge.L_angle_deg": 1.8978897236326338,
+            "edge.R_angle_deg": 1.8978897236326338,
+            "pearl_tail_clearance_mm": 68.96193325519562,
+            "moving_silk_angle_deg": 5.227035769444507,
+            "moving_pearls_angle_deg": 1.5914771921821067,
+            "moving_tail.L_angle_deg": 6.242844981584076,
+            "moving_tail.R_angle_deg": 6.242844981584076
+          },
+          {
+            "frame": 32,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 3.6987706973703993,
+            "pearls_angle_deg": 1.1239478620086778,
+            "tail.L_angle_deg": 5.827795303176734,
+            "tail.R_angle_deg": 5.827795303176734,
+            "edge.L_angle_deg": 1.5460747903349163,
+            "edge.R_angle_deg": 1.5460747903349163,
+            "pearl_tail_clearance_mm": 64.642995595932,
+            "moving_silk_angle_deg": 3.6987706973703993,
+            "moving_pearls_angle_deg": 1.1239478620086778,
+            "moving_tail.L_angle_deg": 5.827795303176734,
+            "moving_tail.R_angle_deg": 5.827795303176734
+          },
+          {
+            "frame": 33,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 1.9322218829391145,
+            "pearls_angle_deg": 0.5841661761130623,
+            "tail.L_angle_deg": 5.300072689786746,
+            "tail.R_angle_deg": 5.300072689786746,
+            "edge.L_angle_deg": 1.1000162665391282,
+            "edge.R_angle_deg": 1.1000162665391282,
+            "pearl_tail_clearance_mm": 57.992976158857346,
+            "moving_silk_angle_deg": 1.9322218829391145,
+            "moving_pearls_angle_deg": 0.5841661761130623,
+            "moving_tail.L_angle_deg": 5.300072689786746,
+            "moving_tail.R_angle_deg": 5.300072689786746
+          },
+          {
+            "frame": 34,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.18974557664965,
+            "pearls_angle_deg": 0.055952909680744456,
+            "tail.L_angle_deg": 4.705201632892717,
+            "tail.R_angle_deg": 4.705201632892717,
+            "edge.L_angle_deg": 0.596102732100453,
+            "edge.R_angle_deg": 0.596102732100453,
+            "pearl_tail_clearance_mm": 50.59094354510307,
+            "moving_silk_angle_deg": 0.18974557664965,
+            "moving_pearls_angle_deg": 0.055952909680744456,
+            "moving_tail.L_angle_deg": 4.705201632892717,
+            "moving_tail.R_angle_deg": 4.705201632892717
+          },
+          {
+            "frame": 35,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 1.271627971086872,
+            "pearls_angle_deg": 0.38562901208348205,
+            "tail.L_angle_deg": 4.09243761480737,
+            "tail.R_angle_deg": 4.09243761480737,
+            "edge.L_angle_deg": 0.07912936237050427,
+            "edge.R_angle_deg": 0.07912936237050427,
+            "pearl_tail_clearance_mm": 44.77641358971596,
+            "moving_silk_angle_deg": 1.271627971086872,
+            "moving_pearls_angle_deg": 0.38562901208348205,
+            "moving_tail.L_angle_deg": 4.09243761480737,
+            "moving_tail.R_angle_deg": 4.09243761480737
+          },
+          {
+            "frame": 36,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 2.3016017149045775,
+            "pearls_angle_deg": 0.6966091791806022,
+            "tail.L_angle_deg": 3.510931530571763,
+            "tail.R_angle_deg": 3.510931530571763,
+            "edge.L_angle_deg": 0.4130676162071422,
+            "edge.R_angle_deg": 0.4130676162071422,
+            "pearl_tail_clearance_mm": 40.95647856593132,
+            "moving_silk_angle_deg": 2.3016017149045775,
+            "moving_pearls_angle_deg": 0.6966091791806022,
+            "moving_tail.L_angle_deg": 3.510931530571763,
+            "moving_tail.R_angle_deg": 3.510931530571763
+          },
+          {
+            "frame": 37,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 2.814730135028952,
+            "pearls_angle_deg": 0.8513324405926961,
+            "tail.L_angle_deg": 3.003876642723411,
+            "tail.R_angle_deg": 3.003876642723411,
+            "edge.L_angle_deg": 0.8411585536588447,
+            "edge.R_angle_deg": 0.8411585536588447,
+            "pearl_tail_clearance_mm": 39.126988500356674,
+            "moving_silk_angle_deg": 2.814730135028952,
+            "moving_pearls_angle_deg": 0.8513324405926961,
+            "moving_tail.L_angle_deg": 3.003876642723411,
+            "moving_tail.R_angle_deg": 3.003876642723411
+          },
+          {
+            "frame": 38,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 2.8335774017133675,
+            "pearls_angle_deg": 0.8568309029571151,
+            "tail.L_angle_deg": 2.6053235787089424,
+            "tail.R_angle_deg": 2.6053235787089424,
+            "edge.L_angle_deg": 1.179669825918111,
+            "edge.R_angle_deg": 1.179669825918111,
+            "pearl_tail_clearance_mm": 39.05164077877998,
+            "moving_silk_angle_deg": 2.8335774017133675,
+            "moving_pearls_angle_deg": 0.8568309029571151,
+            "moving_tail.L_angle_deg": 2.6053235787089424,
+            "moving_tail.R_angle_deg": 2.6053235787089424
+          },
+          {
+            "frame": 39,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 2.462611258313169,
+            "pearls_angle_deg": 0.7433541934473761,
+            "tail.L_angle_deg": 2.3393807718643873,
+            "tail.R_angle_deg": 2.3393807718643873,
+            "edge.L_angle_deg": 1.4049729004793847,
+            "edge.R_angle_deg": 1.4049729004793847,
+            "pearl_tail_clearance_mm": 40.68731889128685,
+            "moving_silk_angle_deg": 2.462611258313169,
+            "moving_pearls_angle_deg": 0.7433541934473761,
+            "moving_tail.L_angle_deg": 2.3393807718643873,
+            "moving_tail.R_angle_deg": 2.3393807718643873
+          },
+          {
+            "frame": 40,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 1.8591394991502126,
+            "pearls_angle_deg": 0.5609267242663584,
+            "tail.L_angle_deg": 2.2145966308228395,
+            "tail.R_angle_deg": 2.2145966308228395,
+            "edge.L_angle_deg": 1.5097029657875405,
+            "edge.R_angle_deg": 1.5097029657875405,
+            "pearl_tail_clearance_mm": 43.78819093108177,
+            "moving_silk_angle_deg": 1.8591394991502126,
+            "moving_pearls_angle_deg": 0.5609267242663584,
+            "moving_tail.L_angle_deg": 2.2145966308228395,
+            "moving_tail.R_angle_deg": 2.2145966308228395
+          },
+          {
+            "frame": 41,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 1.1954874768188029,
+            "pearls_angle_deg": 0.36261645058326947,
+            "tail.L_angle_deg": 2.2279870032472378,
+            "tail.R_angle_deg": 2.2279870032472378,
+            "edge.L_angle_deg": 1.4982536477478952,
+            "edge.R_angle_deg": 1.4982536477478952,
+            "pearl_tail_clearance_mm": 46.215228736400604,
+            "moving_silk_angle_deg": 1.1954874768188029,
+            "moving_pearls_angle_deg": 0.36261645058326947,
+            "moving_tail.L_angle_deg": 2.2279870032472378,
+            "moving_tail.R_angle_deg": 2.2279870032472378
+          },
+          {
+            "frame": 42,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.6180208625078768,
+            "pearls_angle_deg": 0.18557482568664485,
+            "tail.L_angle_deg": 2.364342125073022,
+            "tail.R_angle_deg": 2.364342125073022,
+            "edge.L_angle_deg": 1.3836413659277886,
+            "edge.R_angle_deg": 1.3836413659277886,
+            "pearl_tail_clearance_mm": 48.33753779530525,
+            "moving_silk_angle_deg": 0.6180208625078768,
+            "moving_pearls_angle_deg": 0.18557482568664485,
+            "moving_tail.L_angle_deg": 2.364342125073022,
+            "moving_tail.R_angle_deg": 2.364342125073022
+          },
+          {
+            "frame": 43,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.22381166540340428,
+            "pearls_angle_deg": 0.06852804166478502,
+            "tail.L_angle_deg": 2.598705338846612,
+            "tail.R_angle_deg": 2.598705338846612,
+            "edge.L_angle_deg": 1.1849658905675156,
+            "edge.R_angle_deg": 1.1849658905675156,
+            "pearl_tail_clearance_mm": 49.84226077795029,
+            "moving_silk_angle_deg": 0.22381166540340428,
+            "moving_pearls_angle_deg": 0.06852804166478502,
+            "moving_tail.L_angle_deg": 2.598705338846612,
+            "moving_tail.R_angle_deg": 2.598705338846612
+          },
+          {
+            "frame": 44,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 2.9010078039640836,
+            "tail.R_angle_deg": 2.9010078039640836,
+            "edge.L_angle_deg": 0.92956206561229,
+            "edge.R_angle_deg": 0.92956206561229,
+            "pearl_tail_clearance_mm": 50.59794709086418,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 2.9010078039640836,
+            "moving_tail.R_angle_deg": 2.9010078039640836
+          },
+          {
+            "frame": 45,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.2359566523235124,
+            "tail.R_angle_deg": 3.2359566523235124,
+            "edge.L_angle_deg": 0.6464930930324567,
+            "edge.R_angle_deg": 0.6464930930324567,
+            "pearl_tail_clearance_mm": 50.76266452670097,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.2359566523235124,
+            "moving_tail.R_angle_deg": 3.2359566523235124
+          },
+          {
+            "frame": 46,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.5704047624394146,
+            "tail.R_angle_deg": 3.5704047624394146,
+            "edge.L_angle_deg": 0.36045154742063984,
+            "edge.R_angle_deg": 0.36045154742063984,
+            "pearl_tail_clearance_mm": 50.599630922079086,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.5704047624394146,
+            "moving_tail.R_angle_deg": 3.5704047624394146
+          },
+          {
+            "frame": 47,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.8753024859980796,
+            "tail.R_angle_deg": 3.8753024859980796,
+            "edge.L_angle_deg": 0.10467831195095843,
+            "edge.R_angle_deg": 0.10467831195095843,
+            "pearl_tail_clearance_mm": 50.158388912677765,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.8753024859980796,
+            "moving_tail.R_angle_deg": 3.8753024859980796
+          },
+          {
+            "frame": 48,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.1286231032564515,
+            "tail.R_angle_deg": 4.1286231032564515,
+            "edge.L_angle_deg": 0.09691328732904647,
+            "edge.R_angle_deg": 0.09691328732904647,
+            "pearl_tail_clearance_mm": 49.92339015007019,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.1286231032564515,
+            "moving_tail.R_angle_deg": 4.1286231032564515
+          },
+          {
+            "frame": 49,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.314801253426305,
+            "tail.R_angle_deg": 4.314801253426305,
+            "edge.L_angle_deg": 0.2654080243768844,
+            "edge.R_angle_deg": 0.2654080243768844,
+            "pearl_tail_clearance_mm": 49.82679337263107,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.314801253426305,
+            "moving_tail.R_angle_deg": 4.314801253426305
+          },
+          {
+            "frame": 50,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.428692950288975,
+            "tail.R_angle_deg": 4.428692950288975,
+            "edge.L_angle_deg": 0.36261645058326947,
+            "edge.R_angle_deg": 0.36261645058326947,
+            "pearl_tail_clearance_mm": 49.79966580867767,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.428692950288975,
+            "moving_tail.R_angle_deg": 4.428692950288975
+          },
+          {
+            "frame": 51,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.473368363876382,
+            "tail.R_angle_deg": 4.473368363876382,
+            "edge.L_angle_deg": 0.397620342986365,
+            "edge.R_angle_deg": 0.397620342986365,
+            "pearl_tail_clearance_mm": 49.79562759399414,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.473368363876382,
+            "moving_tail.R_angle_deg": 4.473368363876382
+          },
+          {
+            "frame": 52,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.459170108139219,
+            "tail.R_angle_deg": 4.459170108139219,
+            "edge.L_angle_deg": 0.38562901208348205,
+            "edge.R_angle_deg": 0.38562901208348205,
+            "pearl_tail_clearance_mm": 49.79652538895607,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.459170108139219,
+            "moving_tail.R_angle_deg": 4.459170108139219
+          },
+          {
+            "frame": 53,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.40120784218202,
+            "tail.R_angle_deg": 4.40120784218202,
+            "edge.L_angle_deg": 0.34034837970258824,
+            "edge.R_angle_deg": 0.34034837970258824,
+            "pearl_tail_clearance_mm": 49.80403184890747,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.40120784218202,
+            "moving_tail.R_angle_deg": 4.40120784218202
+          },
+          {
+            "frame": 54,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.317159376237252,
+            "tail.R_angle_deg": 4.317159376237252,
+            "edge.L_angle_deg": 0.2683407902126115,
+            "edge.R_angle_deg": 0.2683407902126115,
+            "pearl_tail_clearance_mm": 49.82593655586243,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.317159376237252,
+            "settled_tail.R_angle_deg": 4.317159376237252
+          },
+          {
+            "frame": 55,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.224962067725835,
+            "tail.R_angle_deg": 4.224962067725835,
+            "edge.L_angle_deg": 0.18974557664965,
+            "edge.R_angle_deg": 0.18974557664965,
+            "pearl_tail_clearance_mm": 49.86526072025299,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.224962067725835,
+            "settled_tail.R_angle_deg": 4.224962067725835
+          },
+          {
+            "frame": 56,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.139984269167122,
+            "tail.R_angle_deg": 4.139984269167122,
+            "edge.L_angle_deg": 0.10467831195095843,
+            "edge.R_angle_deg": 0.10467831195095843,
+            "pearl_tail_clearance_mm": 49.91566389799118,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.139984269167122,
+            "settled_tail.R_angle_deg": 4.139984269167122
+          },
+          {
+            "frame": 57,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.0724947430914025,
+            "tail.R_angle_deg": 4.0724947430914025,
+            "edge.L_angle_deg": 0.055952909680744456,
+            "edge.R_angle_deg": 0.055952909680744456,
+            "pearl_tail_clearance_mm": 49.96517300605774,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.0724947430914025,
+            "settled_tail.R_angle_deg": 4.0724947430914025
+          },
+          {
+            "frame": 58,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.028039603104728,
+            "tail.R_angle_deg": 4.028039603104728,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.00251904129982,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.028039603104728,
+            "settled_tail.R_angle_deg": 4.028039603104728
+          },
+          {
+            "frame": 59,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.005627191116977,
+            "tail.R_angle_deg": 4.005627191116977,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.02269148826599,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.005627191116977,
+            "settled_tail.R_angle_deg": 4.005627191116977
+          },
+          {
+            "frame": 60,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999564117568122,
+            "tail.R_angle_deg": 3.999564117568122,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.02840608358383,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999564117568122,
+            "settled_tail.R_angle_deg": 3.999564117568122
+          },
+          {
+            "frame": 61,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.0280000269413,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 62,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.0280000269413,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 63,
+            "floor_mm": -9.83863515102712e-05,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.0280000269413,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0001281886738979665,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.02806708216667,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            1.39995,
+            6.59992
+          ],
+          "edge.R_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "tail.R_angle_deg": [
+            1.39995,
+            6.59992
+          ],
+          "edge.L_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "floor_mm": [
+            -7e-05,
+            0.00016
+          ],
+          "pearls_angle_deg": [
+            0.03956,
+            2.02441
+          ],
+          "pearl_tail_clearance_mm": [
+            16.58084,
+            64.42448
+          ],
+          "silk_angle_deg": [
+            0.13706,
+            6.71414
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            6.42032,
+            11.5794
+          ],
+          "edge.R_angle_deg": [
+            0.27695,
+            2.1822
+          ],
+          "tail.R_angle_deg": [
+            6.42032,
+            11.5794
+          ],
+          "edge.L_angle_deg": [
+            0.27695,
+            2.18256
+          ],
+          "floor_mm": [
+            -0.00037,
+            2.06525
+          ],
+          "pearls_angle_deg": [
+            0.11191,
+            2.02131
+          ],
+          "pearl_tail_clearance_mm": [
+            8.19532,
+            56.77995
+          ],
+          "silk_angle_deg": [
+            0.36903,
+            6.70492
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            1.40887,
+            6.59077
+          ],
+          "edge.R_angle_deg": [
+            0.17694,
+            2.19222
+          ],
+          "tail.R_angle_deg": [
+            1.40887,
+            6.59089
+          ],
+          "edge.L_angle_deg": [
+            0.17694,
+            2.19222
+          ],
+          "floor_mm": [
+            -0.00022,
+            0.00026
+          ],
+          "pearls_angle_deg": [
+            0.03956,
+            2.02441
+          ],
+          "pearl_tail_clearance_mm": [
+            16.58085,
+            63.66137
+          ],
+          "silk_angle_deg": [
+            0.13706,
+            6.71414
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            3.40889,
+            8.59092
+          ],
+          "edge.R_angle_deg": [
+            0.03956,
+            2.19222
+          ],
+          "tail.R_angle_deg": [
+            3.40889,
+            8.59092
+          ],
+          "edge.L_angle_deg": [
+            0.03956,
+            2.19222
+          ],
+          "floor_mm": [
+            -0.00025,
+            0.0002
+          ],
+          "pearls_angle_deg": [
+            0.09691,
+            2.02131
+          ],
+          "pearl_tail_clearance_mm": [
+            13.11132,
+            60.86383
+          ],
+          "silk_angle_deg": [
+            0.32626,
+            6.70492
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; independent sash and tail angle settling, actual pearl edge and coat contacts; not a live solver"
+  },
+  "40m": {
+    "sha256": "0d33fe1937c80d1d441ee206ba8c030ccf22d1650a64d3b97dbb4a56330a5c7c",
+    "triangles_by_section": {
+      "Outside pearls": 216,
+      "Right hand": 100,
+      "Iris sash": 364,
+      "Left leg": 150,
+      "Right square tail": 224,
+      "Left hand": 100,
+      "Right leg": 150,
+      "Inner pearls": 216,
+      "Left square tail": 224
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S404_approach_bench": {
+        "frames": 65,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "moving_tail.R_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "settled_pearls_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "moving_silk_angle_deg": [
+            0.0,
+            6.6386
+          ],
+          "settled_tail.R_angle_deg": [
+            3.99956,
+            4.31716
+          ],
+          "edge.R_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "tail.R_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "settled_tail.L_angle_deg": [
+            3.99956,
+            4.31716
+          ],
+          "edge.L_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "floor_mm": [
+            -0.0231,
+            -0.02225
+          ],
+          "pearls_angle_deg": [
+            0.0,
+            2.0248
+          ],
+          "settled_silk_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "pearl_tail_clearance_mm": [
+            39.38528,
+            69.0732
+          ],
+          "silk_angle_deg": [
+            0.0,
+            6.6386
+          ],
+          "moving_tail.L_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "moving_pearls_angle_deg": [
+            0.0,
+            2.0248
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.48557370901108,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.999955572784928,
+            "moving_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.02232934275525622,
+            "silk_angle_deg": 0.7692267899408257,
+            "pearls_angle_deg": 0.22728182838859387,
+            "tail.L_angle_deg": 4.8402054444798965,
+            "tail.R_angle_deg": 4.8402054444798965,
+            "edge.L_angle_deg": 0.25333761269001737,
+            "edge.R_angle_deg": 0.25333761269001737,
+            "pearl_tail_clearance_mm": 53.50228026509285,
+            "moving_silk_angle_deg": 0.7692267899408257,
+            "moving_pearls_angle_deg": 0.22728182838859387,
+            "moving_tail.L_angle_deg": 4.8402054444798965,
+            "moving_tail.R_angle_deg": 4.8402054444798965
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.022574091417482123,
+            "silk_angle_deg": 1.5460747903349163,
+            "pearls_angle_deg": 0.4698049037449539,
+            "tail.L_angle_deg": 5.677940525899831,
+            "tail.R_angle_deg": 5.677940525899831,
+            "edge.L_angle_deg": 0.5097556940565634,
+            "edge.R_angle_deg": 0.5097556940565634,
+            "pearl_tail_clearance_mm": 56.66349455714226,
+            "moving_silk_angle_deg": 1.5460747903349163,
+            "moving_pearls_angle_deg": 0.4698049037449539,
+            "moving_tail.L_angle_deg": 5.677940525899831,
+            "moving_tail.R_angle_deg": 5.677940525899831
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.02239701643702574,
+            "silk_angle_deg": 2.296494654396112,
+            "pearls_angle_deg": 0.6977318381645702,
+            "tail.L_angle_deg": 6.492370574984859,
+            "tail.R_angle_deg": 6.492370574984859,
+            "edge.L_angle_deg": 0.7579516417250156,
+            "edge.R_angle_deg": 0.7579516417250156,
+            "pearl_tail_clearance_mm": 59.80889871716499,
+            "moving_silk_angle_deg": 2.296494654396112,
+            "moving_pearls_angle_deg": 0.6977318381645702,
+            "moving_tail.L_angle_deg": 6.492370574984859,
+            "moving_tail.R_angle_deg": 6.492370574984859
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.022463687855633907,
+            "silk_angle_deg": 2.9850554161352063,
+            "pearls_angle_deg": 0.9074061058835323,
+            "tail.L_angle_deg": 7.264649819154446,
+            "tail.R_angle_deg": 7.264649819154446,
+            "edge.L_angle_deg": 0.9859498662440939,
+            "edge.R_angle_deg": 0.9859498662440939,
+            "pearl_tail_clearance_mm": 62.2236505150795,
+            "moving_silk_angle_deg": 2.9850554161352063,
+            "moving_pearls_angle_deg": 0.9074061058835323,
+            "moving_tail.L_angle_deg": 7.264649819154446,
+            "moving_tail.R_angle_deg": 7.264649819154446
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.022462316337623633,
+            "silk_angle_deg": 3.583972719782233,
+            "pearls_angle_deg": 1.090009292353119,
+            "tail.L_angle_deg": 7.977501294903044,
+            "tail.R_angle_deg": 7.977501294903044,
+            "edge.L_angle_deg": 1.1843051764870227,
+            "edge.R_angle_deg": 1.1843051764870227,
+            "pearl_tail_clearance_mm": 63.829004764556885,
+            "moving_silk_angle_deg": 3.583972719782233,
+            "moving_pearls_angle_deg": 1.090009292353119,
+            "moving_tail.L_angle_deg": 7.977501294903044,
+            "moving_tail.R_angle_deg": 7.977501294903044
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.022436774088419043,
+            "silk_angle_deg": 4.07076414391045,
+            "pearls_angle_deg": 1.2385764722497687,
+            "tail.L_angle_deg": 8.616234119099603,
+            "tail.R_angle_deg": 8.616234119099603,
+            "edge.L_angle_deg": 1.3446249775111487,
+            "edge.R_angle_deg": 1.3446249775111487,
+            "pearl_tail_clearance_mm": 61.98541074991226,
+            "moving_silk_angle_deg": 4.07076414391045,
+            "moving_pearls_angle_deg": 1.2385764722497687,
+            "moving_tail.L_angle_deg": 8.616234119099603,
+            "moving_tail.R_angle_deg": 8.616234119099603
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.022387406716006808,
+            "silk_angle_deg": 4.42975333715762,
+            "pearls_angle_deg": 1.3481129630212039,
+            "tail.L_angle_deg": 9.169762894721192,
+            "tail.R_angle_deg": 9.169762894721192,
+            "edge.L_angle_deg": 1.464972163634833,
+            "edge.R_angle_deg": 1.464972163634833,
+            "pearl_tail_clearance_mm": 60.418013483285904,
+            "moving_silk_angle_deg": 4.42975333715762,
+            "moving_pearls_angle_deg": 1.3481129630212039,
+            "moving_tail.L_angle_deg": 9.169762894721192,
+            "moving_tail.R_angle_deg": 9.169762894721192
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.022445110516855493,
+            "silk_angle_deg": 4.651988909729617,
+            "pearls_angle_deg": 1.4160708906635977,
+            "tail.L_angle_deg": 9.629416696616477,
+            "tail.R_angle_deg": 9.629416696616477,
+            "edge.L_angle_deg": 1.5384622243398198,
+            "edge.R_angle_deg": 1.5384622243398198,
+            "pearl_tail_clearance_mm": 59.1532401740551,
+            "moving_silk_angle_deg": 4.651988909729617,
+            "moving_pearls_angle_deg": 1.4160708906635977,
+            "moving_tail.L_angle_deg": 9.629416696616477,
+            "moving_tail.R_angle_deg": 9.629416696616477
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.022312482542474754,
+            "silk_angle_deg": 4.736545370993905,
+            "pearls_angle_deg": 1.4423579409014495,
+            "tail.L_angle_deg": 9.990170213103626,
+            "tail.R_angle_deg": 9.990170213103626,
+            "edge.L_angle_deg": 1.5666936373353038,
+            "edge.R_angle_deg": 1.5666936373353038,
+            "pearl_tail_clearance_mm": 58.18837881088257,
+            "moving_silk_angle_deg": 4.736545370993905,
+            "moving_pearls_angle_deg": 1.4423579409014495,
+            "moving_tail.L_angle_deg": 9.990170213103626,
+            "moving_tail.R_angle_deg": 9.990170213103626
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.022247348169912584,
+            "silk_angle_deg": 4.689367973736158,
+            "pearls_angle_deg": 1.4276309858338443,
+            "tail.L_angle_deg": 10.250823038436007,
+            "tail.R_angle_deg": 10.250823038436007,
+            "edge.L_angle_deg": 1.55112902359902,
+            "edge.R_angle_deg": 1.55112902359902,
+            "pearl_tail_clearance_mm": 57.51962959766388,
+            "moving_silk_angle_deg": 4.689367973736158,
+            "moving_pearls_angle_deg": 1.4276309858338443,
+            "moving_tail.L_angle_deg": 10.250823038436007,
+            "moving_tail.R_angle_deg": 10.250823038436007
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.022372540115611628,
+            "silk_angle_deg": 4.523663315603417,
+            "pearls_angle_deg": 1.376836469802046,
+            "tail.L_angle_deg": 10.413079304811538,
+            "tail.R_angle_deg": 10.413079304811538,
+            "edge.L_angle_deg": 1.4961625426448135,
+            "edge.R_angle_deg": 1.4961625426448135,
+            "pearl_tail_clearance_mm": 57.142507284879684,
+            "moving_silk_angle_deg": 4.523663315603417,
+            "moving_pearls_angle_deg": 1.376836469802046,
+            "moving_tail.L_angle_deg": 10.413079304811538,
+            "moving_tail.R_angle_deg": 10.413079304811538
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.022390149752027355,
+            "silk_angle_deg": 4.258368096069544,
+            "pearls_angle_deg": 1.2948061113136045,
+            "tail.L_angle_deg": 10.481872970131906,
+            "tail.R_angle_deg": 10.481872970131906,
+            "edge.L_angle_deg": 1.4071995421488088,
+            "edge.R_angle_deg": 1.4071995421488088,
+            "pearl_tail_clearance_mm": 57.0487417280674,
+            "moving_silk_angle_deg": 4.258368096069544,
+            "moving_pearls_angle_deg": 1.2948061113136045,
+            "moving_tail.L_angle_deg": 10.481872970131906,
+            "moving_tail.R_angle_deg": 10.481872970131906
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.022348649508785456,
+            "silk_angle_deg": 3.9178934112281634,
+            "pearls_angle_deg": 1.1908956687058503,
+            "tail.L_angle_deg": 10.464810303811568,
+            "tail.R_angle_deg": 10.464810303811568,
+            "edge.L_angle_deg": 1.294201426128647,
+            "edge.R_angle_deg": 1.294201426128647,
+            "pearl_tail_clearance_mm": 57.22290277481079,
+            "moving_silk_angle_deg": 3.9178934112281634,
+            "moving_pearls_angle_deg": 1.1908956687058503,
+            "moving_tail.L_angle_deg": 10.464810303811568,
+            "moving_tail.R_angle_deg": 10.464810303811568
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.02234626663266681,
+            "silk_angle_deg": 3.53094121007555,
+            "pearls_angle_deg": 1.0733667893884427,
+            "tail.L_angle_deg": 10.371600419755696,
+            "tail.R_angle_deg": 10.371600419755696,
+            "edge.L_angle_deg": 1.165653317245893,
+            "edge.R_angle_deg": 1.165653317245893,
+            "pearl_tail_clearance_mm": 57.640183717012405,
+            "moving_silk_angle_deg": 3.53094121007555,
+            "moving_pearls_angle_deg": 1.0733667893884427,
+            "moving_tail.L_angle_deg": 10.371600419755696,
+            "moving_tail.R_angle_deg": 10.371600419755696
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.023097161829355173,
+            "silk_angle_deg": 3.1277096799230346,
+            "pearls_angle_deg": 0.9495550965299752,
+            "tail.L_angle_deg": 10.2136753470876,
+            "tail.R_angle_deg": 10.2136753470876,
+            "edge.L_angle_deg": 1.0317241932359327,
+            "edge.R_angle_deg": 1.0317241932359327,
+            "pearl_tail_clearance_mm": 58.262649923563,
+            "moving_silk_angle_deg": 3.1277096799230346,
+            "moving_pearls_angle_deg": 0.9495550965299752,
+            "moving_tail.L_angle_deg": 10.2136753470876,
+            "moving_tail.R_angle_deg": 10.2136753470876
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.02307630711584352,
+            "silk_angle_deg": 2.7400443643323897,
+            "pearls_angle_deg": 0.8327420530540965,
+            "tail.L_angle_deg": 10.003418218772513,
+            "tail.R_angle_deg": 10.003418218772513,
+            "edge.L_angle_deg": 0.9048146894237471,
+            "edge.R_angle_deg": 0.9048146894237471,
+            "pearl_tail_clearance_mm": 59.041496366262436,
+            "moving_silk_angle_deg": 2.7400443643323897,
+            "moving_pearls_angle_deg": 0.8327420530540965,
+            "moving_tail.L_angle_deg": 10.003418218772513,
+            "moving_tail.R_angle_deg": 10.003418218772513
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.023003993192105554,
+            "silk_angle_deg": 2.3981987324585403,
+            "pearls_angle_deg": 0.7284642743350425,
+            "tail.L_angle_deg": 9.753531479119365,
+            "tail.R_angle_deg": 9.753531479119365,
+            "edge.L_angle_deg": 0.7903054474105726,
+            "edge.R_angle_deg": 0.7903054474105726,
+            "pearl_tail_clearance_mm": 59.15166437625885,
+            "moving_silk_angle_deg": 2.3981987324585403,
+            "moving_pearls_angle_deg": 0.7284642743350425,
+            "moving_tail.L_angle_deg": 9.753531479119365,
+            "moving_tail.R_angle_deg": 9.753531479119365
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.02307767681486439,
+            "silk_angle_deg": 2.13249007303647,
+            "pearls_angle_deg": 0.6477026234849308,
+            "tail.L_angle_deg": 9.47660316676849,
+            "tail.R_angle_deg": 9.47660316676849,
+            "edge.L_angle_deg": 0.7022045448538706,
+            "edge.R_angle_deg": 0.7022045448538706,
+            "pearl_tail_clearance_mm": 58.01248550415039,
+            "moving_silk_angle_deg": 2.13249007303647,
+            "moving_pearls_angle_deg": 0.6477026234849308,
+            "moving_tail.L_angle_deg": 9.47660316676849,
+            "moving_tail.R_angle_deg": 9.47660316676849
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.022961010472499765,
+            "silk_angle_deg": 1.965954906589338,
+            "pearls_angle_deg": 0.5974142885036541,
+            "tail.L_angle_deg": 9.184277900481115,
+            "tail.R_angle_deg": 9.184277900481115,
+            "edge.L_angle_deg": 0.6489099127815835,
+            "edge.R_angle_deg": 0.6489099127815835,
+            "pearl_tail_clearance_mm": 57.34287574887276,
+            "moving_silk_angle_deg": 1.965954906589338,
+            "moving_pearls_angle_deg": 0.5974142885036541,
+            "moving_tail.L_angle_deg": 9.184277900481115,
+            "moving_tail.R_angle_deg": 9.184277900481115
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.023084980057319626,
+            "silk_angle_deg": 1.9183995010497126,
+            "pearls_angle_deg": 0.5828247909930954,
+            "tail.L_angle_deg": 8.886590081921632,
+            "tail.R_angle_deg": 8.886590081921632,
+            "edge.L_angle_deg": 0.6330356993768276,
+            "edge.R_angle_deg": 0.6330356993768276,
+            "pearl_tail_clearance_mm": 57.2204627096653,
+            "moving_silk_angle_deg": 1.9183995010497126,
+            "moving_pearls_angle_deg": 0.5828247909930954,
+            "moving_tail.L_angle_deg": 8.886590081921632,
+            "moving_tail.R_angle_deg": 8.886590081921632
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0228650987992296,
+            "silk_angle_deg": 2.0034210555077965,
+            "pearls_angle_deg": 0.6090912439417314,
+            "tail.L_angle_deg": 8.592105622082887,
+            "tail.R_angle_deg": 8.592105622082887,
+            "edge.L_angle_deg": 0.6608614098077835,
+            "edge.R_angle_deg": 0.6608614098077835,
+            "pearl_tail_clearance_mm": 57.70200118422508,
+            "moving_silk_angle_deg": 2.0034210555077965,
+            "moving_pearls_angle_deg": 0.6090912439417314,
+            "moving_tail.L_angle_deg": 8.592105622082887,
+            "moving_tail.R_angle_deg": 8.592105622082887
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.022851203539175913,
+            "silk_angle_deg": 2.2265812649386847,
+            "pearls_angle_deg": 0.6760825397340098,
+            "tail.L_angle_deg": 8.307104026133057,
+            "tail.R_angle_deg": 8.307104026133057,
+            "edge.L_angle_deg": 0.7348826244424447,
+            "edge.R_angle_deg": 0.7348826244424447,
+            "pearl_tail_clearance_mm": 58.823056519031525,
+            "moving_silk_angle_deg": 2.2265812649386847,
+            "moving_pearls_angle_deg": 0.6760825397340098,
+            "moving_tail.L_angle_deg": 8.307104026133057,
+            "moving_tail.R_angle_deg": 8.307104026133057
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.02295756530656945,
+            "silk_angle_deg": 2.586629137507206,
+            "pearls_angle_deg": 0.7863340659341804,
+            "tail.L_angle_deg": 8.035323115095434,
+            "tail.R_angle_deg": 8.035323115095434,
+            "edge.L_angle_deg": 0.854086074045269,
+            "edge.R_angle_deg": 0.854086074045269,
+            "pearl_tail_clearance_mm": 60.5965219438076,
+            "moving_silk_angle_deg": 2.586629137507206,
+            "moving_pearls_angle_deg": 0.7863340659341804,
+            "moving_tail.L_angle_deg": 8.035323115095434,
+            "moving_tail.R_angle_deg": 8.035323115095434
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.022905618607182987,
+            "silk_angle_deg": 3.074703356538916,
+            "pearls_angle_deg": 0.9346003973422322,
+            "tail.L_angle_deg": 7.777941096601843,
+            "tail.R_angle_deg": 7.777941096601843,
+            "edge.L_angle_deg": 1.0156681260445253,
+            "edge.R_angle_deg": 1.0156681260445253,
+            "pearl_tail_clearance_mm": 62.60070204734802,
+            "moving_silk_angle_deg": 3.074703356538916,
+            "moving_pearls_angle_deg": 0.9346003973422322,
+            "moving_tail.L_angle_deg": 7.777941096601843,
+            "moving_tail.R_angle_deg": 7.777941096601843
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.02287884126417339,
+            "silk_angle_deg": 3.673498997441352,
+            "pearls_angle_deg": 1.1162614445931804,
+            "tail.L_angle_deg": 7.534247630978604,
+            "tail.R_angle_deg": 7.534247630978604,
+            "edge.L_angle_deg": 1.2130358336221523,
+            "edge.R_angle_deg": 1.2130358336221523,
+            "pearl_tail_clearance_mm": 64.65787440538406,
+            "moving_silk_angle_deg": 3.673498997441352,
+            "moving_pearls_angle_deg": 1.1162614445931804,
+            "moving_tail.L_angle_deg": 7.534247630978604,
+            "moving_tail.R_angle_deg": 7.534247630978604
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.022842072212370113,
+            "silk_angle_deg": 4.360283909996243,
+            "pearls_angle_deg": 1.3270471655170035,
+            "tail.L_angle_deg": 7.300569783999543,
+            "tail.R_angle_deg": 7.300569783999543,
+            "edge.L_angle_deg": 1.441815154305845,
+            "edge.R_angle_deg": 1.441815154305845,
+            "pearl_tail_clearance_mm": 65.20823389291763,
+            "moving_silk_angle_deg": 4.360283909996243,
+            "moving_pearls_angle_deg": 1.3270471655170035,
+            "moving_tail.L_angle_deg": 7.300569783999543,
+            "moving_tail.R_angle_deg": 7.300569783999543
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.022954562155064195,
+            "silk_angle_deg": 5.106106416415786,
+            "pearls_angle_deg": 1.5551606494783257,
+            "tail.L_angle_deg": 7.0716969751015855,
+            "tail.R_angle_deg": 7.0716969751015855,
+            "edge.L_angle_deg": 1.6897561438191855,
+            "edge.R_angle_deg": 1.6897561438191855,
+            "pearl_tail_clearance_mm": 65.62204658985138,
+            "moving_silk_angle_deg": 5.106106416415786,
+            "moving_pearls_angle_deg": 1.5551606494783257,
+            "moving_tail.L_angle_deg": 7.0716969751015855,
+            "moving_tail.R_angle_deg": 7.0716969751015855
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.022982227164902724,
+            "silk_angle_deg": 5.877431141648863,
+            "pearls_angle_deg": 1.7913853032441556,
+            "tail.L_angle_deg": 6.840672656615074,
+            "tail.R_angle_deg": 6.8409014679522695,
+            "edge.L_angle_deg": 1.9455439534718126,
+            "edge.R_angle_deg": 1.9455439534718126,
+            "pearl_tail_clearance_mm": 66.16323441267014,
+            "moving_silk_angle_deg": 5.877431141648863,
+            "moving_pearls_angle_deg": 1.7913853032441556,
+            "moving_tail.L_angle_deg": 6.840672656615074,
+            "moving_tail.R_angle_deg": 6.8409014679522695
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 6.638603644454363,
+            "pearls_angle_deg": 2.0247950652982936,
+            "tail.L_angle_deg": 6.599917026108588,
+            "tail.R_angle_deg": 6.599917026108588,
+            "edge.L_angle_deg": 2.1997019092337458,
+            "edge.R_angle_deg": 2.1997019092337458,
+            "pearl_tail_clearance_mm": 66.86251610517502,
+            "moving_silk_angle_deg": 6.638603644454363,
+            "moving_pearls_angle_deg": 2.0247950652982936,
+            "moving_tail.L_angle_deg": 6.599917026108588,
+            "moving_tail.R_angle_deg": 6.599917026108588
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 6.2678818937604035,
+            "pearls_angle_deg": 1.9110412528794933,
+            "tail.L_angle_deg": 6.508513300201361,
+            "tail.R_angle_deg": 6.508513300201361,
+            "edge.L_angle_deg": 2.122556630105744,
+            "edge.R_angle_deg": 2.122556630105744,
+            "pearl_tail_clearance_mm": 67.36684590578079,
+            "moving_silk_angle_deg": 6.2678818937604035,
+            "moving_pearls_angle_deg": 1.9110412528794933,
+            "moving_tail.L_angle_deg": 6.508513300201361,
+            "moving_tail.R_angle_deg": 6.508513300201361
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 5.227035769444507,
+            "pearls_angle_deg": 1.5914771921821067,
+            "tail.L_angle_deg": 6.242844981584076,
+            "tail.R_angle_deg": 6.242844981584076,
+            "edge.L_angle_deg": 1.8978897236326338,
+            "edge.R_angle_deg": 1.8978897236326338,
+            "pearl_tail_clearance_mm": 69.07320022583008,
+            "moving_silk_angle_deg": 5.227035769444507,
+            "moving_pearls_angle_deg": 1.5914771921821067,
+            "moving_tail.L_angle_deg": 6.242844981584076,
+            "moving_tail.R_angle_deg": 6.242844981584076
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 3.6987706973703993,
+            "pearls_angle_deg": 1.1239478620086778,
+            "tail.L_angle_deg": 5.827795303176734,
+            "tail.R_angle_deg": 5.827795303176734,
+            "edge.L_angle_deg": 1.5460747903349163,
+            "edge.R_angle_deg": 1.5460747903349163,
+            "pearl_tail_clearance_mm": 64.69379365444183,
+            "moving_silk_angle_deg": 3.6987706973703993,
+            "moving_pearls_angle_deg": 1.1239478620086778,
+            "moving_tail.L_angle_deg": 5.827795303176734,
+            "moving_tail.R_angle_deg": 5.827795303176734
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 1.9322218829391145,
+            "pearls_angle_deg": 0.5841661761130623,
+            "tail.L_angle_deg": 5.300072689786746,
+            "tail.R_angle_deg": 5.300072689786746,
+            "edge.L_angle_deg": 1.1000162665391282,
+            "edge.R_angle_deg": 1.1000162665391282,
+            "pearl_tail_clearance_mm": 58.116476982831955,
+            "moving_silk_angle_deg": 1.9322218829391145,
+            "moving_pearls_angle_deg": 0.5841661761130623,
+            "moving_tail.L_angle_deg": 5.300072689786746,
+            "moving_tail.R_angle_deg": 5.300072689786746
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.18974557664965,
+            "pearls_angle_deg": 0.055952909680744456,
+            "tail.L_angle_deg": 4.705201632892717,
+            "tail.R_angle_deg": 4.705201632892717,
+            "edge.L_angle_deg": 0.596102732100453,
+            "edge.R_angle_deg": 0.596102732100453,
+            "pearl_tail_clearance_mm": 50.44950172305107,
+            "moving_silk_angle_deg": 0.18974557664965,
+            "moving_pearls_angle_deg": 0.055952909680744456,
+            "moving_tail.L_angle_deg": 4.705201632892717,
+            "moving_tail.R_angle_deg": 4.705201632892717
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 1.271627971086872,
+            "pearls_angle_deg": 0.38562901208348205,
+            "tail.L_angle_deg": 4.09243761480737,
+            "tail.R_angle_deg": 4.09243761480737,
+            "edge.L_angle_deg": 0.07912936237050427,
+            "edge.R_angle_deg": 0.07912936237050427,
+            "pearl_tail_clearance_mm": 44.54747587442398,
+            "moving_silk_angle_deg": 1.271627971086872,
+            "moving_pearls_angle_deg": 0.38562901208348205,
+            "moving_tail.L_angle_deg": 4.09243761480737,
+            "moving_tail.R_angle_deg": 4.09243761480737
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 2.3016017149045775,
+            "pearls_angle_deg": 0.6966091791806022,
+            "tail.L_angle_deg": 3.510931530571763,
+            "tail.R_angle_deg": 3.510931530571763,
+            "edge.L_angle_deg": 0.4130676162071422,
+            "edge.R_angle_deg": 0.4130676162071422,
+            "pearl_tail_clearance_mm": 40.861405432224274,
+            "moving_silk_angle_deg": 2.3016017149045775,
+            "moving_pearls_angle_deg": 0.6966091791806022,
+            "moving_tail.L_angle_deg": 3.510931530571763,
+            "moving_tail.R_angle_deg": 3.510931530571763
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 2.814730135028952,
+            "pearls_angle_deg": 0.8513324405926961,
+            "tail.L_angle_deg": 3.003876642723411,
+            "tail.R_angle_deg": 3.003876642723411,
+            "edge.L_angle_deg": 0.8411585536588447,
+            "edge.R_angle_deg": 0.8411585536588447,
+            "pearl_tail_clearance_mm": 39.38527777791023,
+            "moving_silk_angle_deg": 2.814730135028952,
+            "moving_pearls_angle_deg": 0.8513324405926961,
+            "moving_tail.L_angle_deg": 3.003876642723411,
+            "moving_tail.R_angle_deg": 3.003876642723411
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 2.8335774017133675,
+            "pearls_angle_deg": 0.8568309029571151,
+            "tail.L_angle_deg": 2.6053235787089424,
+            "tail.R_angle_deg": 2.6053235787089424,
+            "edge.L_angle_deg": 1.179669825918111,
+            "edge.R_angle_deg": 1.179669825918111,
+            "pearl_tail_clearance_mm": 39.85303267836571,
+            "moving_silk_angle_deg": 2.8335774017133675,
+            "moving_pearls_angle_deg": 0.8568309029571151,
+            "moving_tail.L_angle_deg": 2.6053235787089424,
+            "moving_tail.R_angle_deg": 2.6053235787089424
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 2.462929075552986,
+            "pearls_angle_deg": 0.7433541934473761,
+            "tail.L_angle_deg": 2.3393807718643873,
+            "tail.R_angle_deg": 2.3393807718643873,
+            "edge.L_angle_deg": 1.4049729004793847,
+            "edge.R_angle_deg": 1.4049729004793847,
+            "pearl_tail_clearance_mm": 41.78400710225105,
+            "moving_silk_angle_deg": 2.462929075552986,
+            "moving_pearls_angle_deg": 0.7433541934473761,
+            "moving_tail.L_angle_deg": 2.3393807718643873,
+            "moving_tail.R_angle_deg": 2.3393807718643873
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 1.8591394991502126,
+            "pearls_angle_deg": 0.5609267242663584,
+            "tail.L_angle_deg": 2.2145966308228395,
+            "tail.R_angle_deg": 2.2145966308228395,
+            "edge.L_angle_deg": 1.5097029657875405,
+            "edge.R_angle_deg": 1.5097029657875405,
+            "pearl_tail_clearance_mm": 44.553130865097046,
+            "moving_silk_angle_deg": 1.8591394991502126,
+            "moving_pearls_angle_deg": 0.5609267242663584,
+            "moving_tail.L_angle_deg": 2.2145966308228395,
+            "moving_tail.R_angle_deg": 2.2145966308228395
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 1.1967962050968008,
+            "pearls_angle_deg": 0.36261645058326947,
+            "tail.L_angle_deg": 2.2279870032472378,
+            "tail.R_angle_deg": 2.2279870032472378,
+            "edge.L_angle_deg": 1.4982536477478952,
+            "edge.R_angle_deg": 1.4982536477478952,
+            "pearl_tail_clearance_mm": 47.46727645397186,
+            "moving_silk_angle_deg": 1.1967962050968008,
+            "moving_pearls_angle_deg": 0.36261645058326947,
+            "moving_tail.L_angle_deg": 2.2279870032472378,
+            "moving_tail.R_angle_deg": 2.2279870032472378
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.619285994969063,
+            "pearls_angle_deg": 0.18557482568664485,
+            "tail.L_angle_deg": 2.364342125073022,
+            "tail.R_angle_deg": 2.364342125073022,
+            "edge.L_angle_deg": 1.3836413659277886,
+            "edge.R_angle_deg": 1.3836413659277886,
+            "pearl_tail_clearance_mm": 49.58494007587433,
+            "moving_silk_angle_deg": 0.619285994969063,
+            "moving_pearls_angle_deg": 0.18557482568664485,
+            "moving_tail.L_angle_deg": 2.364342125073022,
+            "moving_tail.R_angle_deg": 2.364342125073022
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.22381166540340428,
+            "pearls_angle_deg": 0.06852804166478502,
+            "tail.L_angle_deg": 2.598705338846612,
+            "tail.R_angle_deg": 2.598705338846612,
+            "edge.L_angle_deg": 1.1849658905675156,
+            "edge.R_angle_deg": 1.1849658905675156,
+            "pearl_tail_clearance_mm": 50.739895552396774,
+            "moving_silk_angle_deg": 0.22381166540340428,
+            "moving_pearls_angle_deg": 0.06852804166478502,
+            "moving_tail.L_angle_deg": 2.598705338846612,
+            "moving_tail.R_angle_deg": 2.598705338846612
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 2.9010078039640836,
+            "tail.R_angle_deg": 2.9010078039640836,
+            "edge.L_angle_deg": 0.92956206561229,
+            "edge.R_angle_deg": 0.92956206561229,
+            "pearl_tail_clearance_mm": 51.509056240320206,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 2.9010078039640836,
+            "moving_tail.R_angle_deg": 2.9010078039640836
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.2357148209382114,
+            "tail.R_angle_deg": 3.2357148209382114,
+            "edge.L_angle_deg": 0.6464930930324567,
+            "edge.R_angle_deg": 0.6464930930324567,
+            "pearl_tail_clearance_mm": 51.60121247172356,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.2357148209382114,
+            "moving_tail.R_angle_deg": 3.2357148209382114
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.5704047624394146,
+            "tail.R_angle_deg": 3.5704047624394146,
+            "edge.L_angle_deg": 0.36045154742063984,
+            "edge.R_angle_deg": 0.36045154742063984,
+            "pearl_tail_clearance_mm": 51.07562988996506,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.5704047624394146,
+            "moving_tail.R_angle_deg": 3.5704047624394146
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.8753024859980796,
+            "tail.R_angle_deg": 3.8753024859980796,
+            "edge.L_angle_deg": 0.10467831195095843,
+            "edge.R_angle_deg": 0.10467831195095843,
+            "pearl_tail_clearance_mm": 50.65563693642616,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.8753024859980796,
+            "moving_tail.R_angle_deg": 3.8753024859980796
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.1286231032564515,
+            "tail.R_angle_deg": 4.1286231032564515,
+            "edge.L_angle_deg": 0.09691328732904647,
+            "edge.R_angle_deg": 0.09691328732904647,
+            "pearl_tail_clearance_mm": 50.31023919582367,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.1286231032564515,
+            "moving_tail.R_angle_deg": 4.1286231032564515
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.314801253426305,
+            "tail.R_angle_deg": 4.314801253426305,
+            "edge.L_angle_deg": 0.2654080243768844,
+            "edge.R_angle_deg": 0.2654080243768844,
+            "pearl_tail_clearance_mm": 50.05739629268646,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.314801253426305,
+            "moving_tail.R_angle_deg": 4.314801253426305
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.428692950288975,
+            "tail.R_angle_deg": 4.428692950288975,
+            "edge.L_angle_deg": 0.36261645058326947,
+            "edge.R_angle_deg": 0.36261645058326947,
+            "pearl_tail_clearance_mm": 49.90353435277939,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.428692950288975,
+            "moving_tail.R_angle_deg": 4.428692950288975
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.473368363876382,
+            "tail.R_angle_deg": 4.473368363876382,
+            "edge.L_angle_deg": 0.397620342986365,
+            "edge.R_angle_deg": 0.397620342986365,
+            "pearl_tail_clearance_mm": 49.84331130981445,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.473368363876382,
+            "moving_tail.R_angle_deg": 4.473368363876382
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.459170108139219,
+            "tail.R_angle_deg": 4.459170108139219,
+            "edge.L_angle_deg": 0.38562901208348205,
+            "edge.R_angle_deg": 0.38562901208348205,
+            "pearl_tail_clearance_mm": 49.862489104270935,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.459170108139219,
+            "moving_tail.R_angle_deg": 4.459170108139219
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.40120784218202,
+            "tail.R_angle_deg": 4.40120784218202,
+            "edge.L_angle_deg": 0.34034837970258824,
+            "edge.R_angle_deg": 0.34034837970258824,
+            "pearl_tail_clearance_mm": 49.940675497055054,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.40120784218202,
+            "moving_tail.R_angle_deg": 4.40120784218202
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.317159376237252,
+            "tail.R_angle_deg": 4.317159376237252,
+            "edge.L_angle_deg": 0.2683407902126115,
+            "edge.R_angle_deg": 0.2683407902126115,
+            "pearl_tail_clearance_mm": 50.054050981998444,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.317159376237252,
+            "settled_tail.R_angle_deg": 4.317159376237252
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.224962067725835,
+            "tail.R_angle_deg": 4.224962067725835,
+            "edge.L_angle_deg": 0.18974557664965,
+            "edge.R_angle_deg": 0.18974557664965,
+            "pearl_tail_clearance_mm": 50.17904192209244,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.224962067725835,
+            "settled_tail.R_angle_deg": 4.224962067725835
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.139984269167122,
+            "tail.R_angle_deg": 4.139984269167122,
+            "edge.L_angle_deg": 0.10467831195095843,
+            "edge.R_angle_deg": 0.10467831195095843,
+            "pearl_tail_clearance_mm": 50.294775515794754,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.139984269167122,
+            "settled_tail.R_angle_deg": 4.139984269167122
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.0724947430914025,
+            "tail.R_angle_deg": 4.0724947430914025,
+            "edge.L_angle_deg": 0.055952909680744456,
+            "edge.R_angle_deg": 0.055952909680744456,
+            "pearl_tail_clearance_mm": 50.38660019636154,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.0724947430914025,
+            "settled_tail.R_angle_deg": 4.0724947430914025
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.028039603104728,
+            "tail.R_angle_deg": 4.028039603104728,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.447333604097366,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.028039603104728,
+            "settled_tail.R_angle_deg": 4.028039603104728
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.005627191116977,
+            "tail.R_angle_deg": 4.005627191116977,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.47782137989998,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.005627191116977,
+            "settled_tail.R_angle_deg": 4.005627191116977
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999564117568122,
+            "tail.R_angle_deg": 3.999564117568122,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.486210733652115,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999564117568122,
+            "settled_tail.R_angle_deg": 3.999564117568122
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.48557370901108,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.48557370901108,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.02289046096848324,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.48557370901108,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.022920263290870935,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 50.485629588365555,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            1.39995,
+            6.59992
+          ],
+          "edge.R_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "tail.R_angle_deg": [
+            1.39995,
+            6.59992
+          ],
+          "edge.L_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "floor_mm": [
+            -0.02294,
+            -0.02265
+          ],
+          "pearls_angle_deg": [
+            0.03956,
+            2.02441
+          ],
+          "pearl_tail_clearance_mm": [
+            17.10019,
+            63.95291
+          ],
+          "silk_angle_deg": [
+            0.13706,
+            6.71414
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            6.42032,
+            11.5794
+          ],
+          "edge.R_angle_deg": [
+            0.27695,
+            2.1822
+          ],
+          "tail.R_angle_deg": [
+            6.42032,
+            11.5794
+          ],
+          "edge.L_angle_deg": [
+            0.27695,
+            2.18256
+          ],
+          "floor_mm": [
+            -0.0232,
+            2.04289
+          ],
+          "pearls_angle_deg": [
+            0.11191,
+            2.02131
+          ],
+          "pearl_tail_clearance_mm": [
+            13.23204,
+            57.19094
+          ],
+          "silk_angle_deg": [
+            0.36903,
+            6.70492
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            1.40887,
+            6.59077
+          ],
+          "edge.R_angle_deg": [
+            0.17694,
+            2.19222
+          ],
+          "tail.R_angle_deg": [
+            1.40887,
+            6.59077
+          ],
+          "edge.L_angle_deg": [
+            0.17694,
+            2.19222
+          ],
+          "floor_mm": [
+            -0.02289,
+            -0.02213
+          ],
+          "pearls_angle_deg": [
+            0.03956,
+            2.02441
+          ],
+          "pearl_tail_clearance_mm": [
+            17.10016,
+            63.95295
+          ],
+          "silk_angle_deg": [
+            0.13706,
+            6.71414
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            3.40889,
+            8.59092
+          ],
+          "edge.R_angle_deg": [
+            0.03956,
+            2.19222
+          ],
+          "tail.R_angle_deg": [
+            3.40889,
+            8.59074
+          ],
+          "edge.L_angle_deg": [
+            0.03956,
+            2.19222
+          ],
+          "floor_mm": [
+            -0.02287,
+            -0.02237
+          ],
+          "pearls_angle_deg": [
+            0.09691,
+            2.02131
+          ],
+          "pearl_tail_clearance_mm": [
+            15.27541,
+            60.69859
+          ],
+          "silk_angle_deg": [
+            0.32626,
+            6.70492
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; independent sash and tail angle settling, actual pearl edge and coat contacts; not a live solver"
+  },
+  "120m": {
+    "sha256": "f79445614aeadabaad55dfb86d6a89a100fe81f5ad740d53f1228660dca5e3b3",
+    "triangles_by_section": {
+      "Outside pearls": 24,
+      "Right hand": 9,
+      "Iris sash": 96,
+      "Left leg": 26,
+      "Right square tail": 56,
+      "Left hand": 9,
+      "Right leg": 26,
+      "Inner pearls": 24,
+      "Left square tail": 56
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S404_approach_bench": {
+        "frames": 65,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "moving_tail.R_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "settled_pearls_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "moving_silk_angle_deg": [
+            0.0,
+            6.6386
+          ],
+          "settled_tail.R_angle_deg": [
+            3.99956,
+            4.31716
+          ],
+          "edge.R_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "tail.R_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "settled_tail.L_angle_deg": [
+            3.99956,
+            4.31716
+          ],
+          "edge.L_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "floor_mm": [
+            -1.59065,
+            -1.58967
+          ],
+          "pearls_angle_deg": [
+            0.0,
+            2.0248
+          ],
+          "settled_silk_angle_deg": [
+            0.0,
+            0.0
+          ],
+          "pearl_tail_clearance_mm": [
+            56.61099,
+            85.91126
+          ],
+          "silk_angle_deg": [
+            0.0,
+            6.6386
+          ],
+          "moving_tail.L_angle_deg": [
+            2.2146,
+            10.48187
+          ],
+          "moving_pearls_angle_deg": [
+            0.0,
+            2.0248
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 69.92405652999878,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.999955572784928,
+            "moving_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 1,
+            "floor_mm": -1.5903472667559981,
+            "silk_angle_deg": 0.7692267899408257,
+            "pearls_angle_deg": 0.22728182838859387,
+            "tail.L_angle_deg": 4.8402054444798965,
+            "tail.R_angle_deg": 4.8402054444798965,
+            "edge.L_angle_deg": 0.25333761269001737,
+            "edge.R_angle_deg": 0.25333761269001737,
+            "pearl_tail_clearance_mm": 73.01974296569824,
+            "moving_silk_angle_deg": 0.7692267899408257,
+            "moving_pearls_angle_deg": 0.22728182838859387,
+            "moving_tail.L_angle_deg": 4.8402054444798965,
+            "moving_tail.R_angle_deg": 4.8402054444798965
+          },
+          {
+            "frame": 2,
+            "floor_mm": -1.5905306208878756,
+            "silk_angle_deg": 1.5460747903349163,
+            "pearls_angle_deg": 0.4698049037449539,
+            "tail.L_angle_deg": 5.677940525899831,
+            "tail.R_angle_deg": 5.677940525899831,
+            "edge.L_angle_deg": 0.5097556940565634,
+            "edge.R_angle_deg": 0.5097556940565634,
+            "pearl_tail_clearance_mm": 76.38902962207794,
+            "moving_silk_angle_deg": 1.5460747903349163,
+            "moving_pearls_angle_deg": 0.4698049037449539,
+            "moving_tail.L_angle_deg": 5.677940525899831,
+            "moving_tail.R_angle_deg": 5.677940525899831
+          },
+          {
+            "frame": 3,
+            "floor_mm": -1.5903847524896264,
+            "silk_angle_deg": 2.296494654396112,
+            "pearls_angle_deg": 0.6977318381645702,
+            "tail.L_angle_deg": 6.492370574984859,
+            "tail.R_angle_deg": 6.492370574984859,
+            "edge.L_angle_deg": 0.7579516417250156,
+            "edge.R_angle_deg": 0.7579516417250156,
+            "pearl_tail_clearance_mm": 78.19022983312607,
+            "moving_silk_angle_deg": 2.296494654396112,
+            "moving_pearls_angle_deg": 0.6977318381645702,
+            "moving_tail.L_angle_deg": 6.492370574984859,
+            "moving_tail.R_angle_deg": 6.492370574984859
+          },
+          {
+            "frame": 4,
+            "floor_mm": -1.590436091646552,
+            "silk_angle_deg": 2.9850554161352063,
+            "pearls_angle_deg": 0.9074061058835323,
+            "tail.L_angle_deg": 7.264649819154446,
+            "tail.R_angle_deg": 7.264649819154446,
+            "edge.L_angle_deg": 0.9859498662440939,
+            "edge.R_angle_deg": 0.9859498662440939,
+            "pearl_tail_clearance_mm": 78.31002026796341,
+            "moving_silk_angle_deg": 2.9850554161352063,
+            "moving_pearls_angle_deg": 0.9074061058835323,
+            "moving_tail.L_angle_deg": 7.264649819154446,
+            "moving_tail.R_angle_deg": 7.264649819154446
+          },
+          {
+            "frame": 5,
+            "floor_mm": -1.5904308529570699,
+            "silk_angle_deg": 3.583972719782233,
+            "pearls_angle_deg": 1.090009292353119,
+            "tail.L_angle_deg": 7.977501294903044,
+            "tail.R_angle_deg": 7.977501294903044,
+            "edge.L_angle_deg": 1.1843051764870227,
+            "edge.R_angle_deg": 1.1843051764870227,
+            "pearl_tail_clearance_mm": 78.47503572702408,
+            "moving_silk_angle_deg": 3.583972719782233,
+            "moving_pearls_angle_deg": 1.090009292353119,
+            "moving_tail.L_angle_deg": 7.977501294903044,
+            "moving_tail.R_angle_deg": 7.977501294903044
+          },
+          {
+            "frame": 6,
+            "floor_mm": -1.5903899911791086,
+            "silk_angle_deg": 4.07076414391045,
+            "pearls_angle_deg": 1.2385764722497687,
+            "tail.L_angle_deg": 8.616234119099603,
+            "tail.R_angle_deg": 8.616234119099603,
+            "edge.L_angle_deg": 1.3446249775111487,
+            "edge.R_angle_deg": 1.3446249775111487,
+            "pearl_tail_clearance_mm": 78.6203145980835,
+            "moving_silk_angle_deg": 4.07076414391045,
+            "moving_pearls_angle_deg": 1.2385764722497687,
+            "moving_tail.L_angle_deg": 8.616234119099603,
+            "moving_tail.R_angle_deg": 8.616234119099603
+          },
+          {
+            "frame": 7,
+            "floor_mm": -1.590338652022183,
+            "silk_angle_deg": 4.42975333715762,
+            "pearls_angle_deg": 1.3481129630212039,
+            "tail.L_angle_deg": 9.169762894721192,
+            "tail.R_angle_deg": 9.169762894721192,
+            "edge.L_angle_deg": 1.464972163634833,
+            "edge.R_angle_deg": 1.464972163634833,
+            "pearl_tail_clearance_mm": 78.68729531764984,
+            "moving_silk_angle_deg": 4.42975333715762,
+            "moving_pearls_angle_deg": 1.3481129630212039,
+            "moving_tail.L_angle_deg": 9.169762894721192,
+            "moving_tail.R_angle_deg": 9.169762894721192
+          },
+          {
+            "frame": 8,
+            "floor_mm": -1.590413274243474,
+            "silk_angle_deg": 4.651988909729617,
+            "pearls_angle_deg": 1.4160708906635977,
+            "tail.L_angle_deg": 9.629416696616477,
+            "tail.R_angle_deg": 9.629416696616477,
+            "edge.L_angle_deg": 1.5384622243398198,
+            "edge.R_angle_deg": 1.5384622243398198,
+            "pearl_tail_clearance_mm": 78.63227277994156,
+            "moving_silk_angle_deg": 4.651988909729617,
+            "moving_pearls_angle_deg": 1.4160708906635977,
+            "moving_tail.L_angle_deg": 9.629416696616477,
+            "moving_tail.R_angle_deg": 9.629416696616477
+          },
+          {
+            "frame": 9,
+            "floor_mm": -1.590263214893639,
+            "silk_angle_deg": 4.736545370993905,
+            "pearls_angle_deg": 1.4423579409014495,
+            "tail.L_angle_deg": 9.990170213103626,
+            "tail.R_angle_deg": 9.990170213103626,
+            "edge.L_angle_deg": 1.5666936373353038,
+            "edge.R_angle_deg": 1.5666936373353038,
+            "pearl_tail_clearance_mm": 78.43297719955444,
+            "moving_silk_angle_deg": 4.736545370993905,
+            "moving_pearls_angle_deg": 1.4423579409014495,
+            "moving_tail.L_angle_deg": 9.990170213103626,
+            "moving_tail.R_angle_deg": 9.990170213103626
+          },
+          {
+            "frame": 10,
+            "floor_mm": -1.5901831211522222,
+            "silk_angle_deg": 4.689367973736158,
+            "pearls_angle_deg": 1.4276309858338443,
+            "tail.L_angle_deg": 10.250823038436007,
+            "tail.R_angle_deg": 10.250823038436007,
+            "edge.L_angle_deg": 1.55112902359902,
+            "edge.R_angle_deg": 1.55112902359902,
+            "pearl_tail_clearance_mm": 78.08959484100342,
+            "moving_silk_angle_deg": 4.689367973736158,
+            "moving_pearls_angle_deg": 1.4276309858338443,
+            "moving_tail.L_angle_deg": 10.250823038436007,
+            "moving_tail.R_angle_deg": 10.250823038436007
+          },
+          {
+            "frame": 11,
+            "floor_mm": -1.590327126905322,
+            "silk_angle_deg": 4.523663315603417,
+            "pearls_angle_deg": 1.376836469802046,
+            "tail.L_angle_deg": 10.413079304811538,
+            "tail.R_angle_deg": 10.413079304811538,
+            "edge.L_angle_deg": 1.4961625426448135,
+            "edge.R_angle_deg": 1.4961625426448135,
+            "pearl_tail_clearance_mm": 77.62490212917328,
+            "moving_silk_angle_deg": 4.523663315603417,
+            "moving_pearls_angle_deg": 1.376836469802046,
+            "moving_tail.L_angle_deg": 10.413079304811538,
+            "moving_tail.R_angle_deg": 10.413079304811538
+          },
+          {
+            "frame": 12,
+            "floor_mm": -1.59037159755826,
+            "silk_angle_deg": 4.258368096069544,
+            "pearls_angle_deg": 1.2948061113136045,
+            "tail.L_angle_deg": 10.481872970131906,
+            "tail.R_angle_deg": 10.481872970131906,
+            "edge.L_angle_deg": 1.4071995421488088,
+            "edge.R_angle_deg": 1.4071995421488088,
+            "pearl_tail_clearance_mm": 77.0784541964531,
+            "moving_silk_angle_deg": 4.258368096069544,
+            "moving_pearls_angle_deg": 1.2948061113136045,
+            "moving_tail.L_angle_deg": 10.481872970131906,
+            "moving_tail.R_angle_deg": 10.481872970131906
+          },
+          {
+            "frame": 13,
+            "floor_mm": -1.5903288731351495,
+            "silk_angle_deg": 3.9178934112281634,
+            "pearls_angle_deg": 1.1908956687058503,
+            "tail.L_angle_deg": 10.464810303811568,
+            "tail.R_angle_deg": 10.464810303811568,
+            "edge.L_angle_deg": 1.294201426128647,
+            "edge.R_angle_deg": 1.294201426128647,
+            "pearl_tail_clearance_mm": 76.4995589852333,
+            "moving_silk_angle_deg": 3.9178934112281634,
+            "moving_pearls_angle_deg": 1.1908956687058503,
+            "moving_tail.L_angle_deg": 10.464810303811568,
+            "moving_tail.R_angle_deg": 10.464810303811568
+          },
+          {
+            "frame": 14,
+            "floor_mm": -1.5903499443084002,
+            "silk_angle_deg": 3.53094121007555,
+            "pearls_angle_deg": 1.0733667893884427,
+            "tail.L_angle_deg": 10.371600419755696,
+            "tail.R_angle_deg": 10.371600419755696,
+            "edge.L_angle_deg": 1.165653317245893,
+            "edge.R_angle_deg": 1.165653317245893,
+            "pearl_tail_clearance_mm": 75.94175636768341,
+            "moving_silk_angle_deg": 3.53094121007555,
+            "moving_pearls_angle_deg": 1.0733667893884427,
+            "moving_tail.L_angle_deg": 10.371600419755696,
+            "moving_tail.R_angle_deg": 10.371600419755696
+          },
+          {
+            "frame": 15,
+            "floor_mm": -1.5898601850494742,
+            "silk_angle_deg": 3.1277096799230346,
+            "pearls_angle_deg": 0.9495550965299752,
+            "tail.L_angle_deg": 10.2136753470876,
+            "tail.R_angle_deg": 10.2136753470876,
+            "edge.L_angle_deg": 1.0317241932359327,
+            "edge.R_angle_deg": 1.0317241932359327,
+            "pearl_tail_clearance_mm": 75.45305043458939,
+            "moving_silk_angle_deg": 3.1277096799230346,
+            "moving_pearls_angle_deg": 0.9495550965299752,
+            "moving_tail.L_angle_deg": 10.2136753470876,
+            "moving_tail.R_angle_deg": 10.2136753470876
+          },
+          {
+            "frame": 16,
+            "floor_mm": -1.5898513374850154,
+            "silk_angle_deg": 2.7400443643323897,
+            "pearls_angle_deg": 0.8327420530540965,
+            "tail.L_angle_deg": 10.003418218772513,
+            "tail.R_angle_deg": 10.003418218772513,
+            "edge.L_angle_deg": 0.9048146894237471,
+            "edge.R_angle_deg": 0.9048146894237471,
+            "pearl_tail_clearance_mm": 75.07383078336716,
+            "moving_silk_angle_deg": 2.7400443643323897,
+            "moving_pearls_angle_deg": 0.8327420530540965,
+            "moving_tail.L_angle_deg": 10.003418218772513,
+            "moving_tail.R_angle_deg": 10.003418218772513
+          },
+          {
+            "frame": 17,
+            "floor_mm": -1.5898002311587334,
+            "silk_angle_deg": 2.3981987324585403,
+            "pearls_angle_deg": 0.7284642743350425,
+            "tail.L_angle_deg": 9.753531479119365,
+            "tail.R_angle_deg": 9.753531479119365,
+            "edge.L_angle_deg": 0.7903054474105726,
+            "edge.R_angle_deg": 0.7903054474105726,
+            "pearl_tail_clearance_mm": 74.83206689357758,
+            "moving_silk_angle_deg": 2.3981987324585403,
+            "moving_pearls_angle_deg": 0.7284642743350425,
+            "moving_tail.L_angle_deg": 9.753531479119365,
+            "moving_tail.R_angle_deg": 9.753531479119365
+          },
+          {
+            "frame": 18,
+            "floor_mm": -1.5898700803518295,
+            "silk_angle_deg": 2.13249007303647,
+            "pearls_angle_deg": 0.6477026234849308,
+            "tail.L_angle_deg": 9.47660316676849,
+            "tail.R_angle_deg": 9.47660316676849,
+            "edge.L_angle_deg": 0.7022045448538706,
+            "edge.R_angle_deg": 0.7022045448538706,
+            "pearl_tail_clearance_mm": 74.74536448717117,
+            "moving_silk_angle_deg": 2.13249007303647,
+            "moving_pearls_angle_deg": 0.6477026234849308,
+            "moving_tail.L_angle_deg": 9.47660316676849,
+            "moving_tail.R_angle_deg": 9.47660316676849
+          },
+          {
+            "frame": 19,
+            "floor_mm": -1.5897972043603659,
+            "silk_angle_deg": 1.965954906589338,
+            "pearls_angle_deg": 0.5974142885036541,
+            "tail.L_angle_deg": 9.184277900481115,
+            "tail.R_angle_deg": 9.184277900481115,
+            "edge.L_angle_deg": 0.6489099127815835,
+            "edge.R_angle_deg": 0.6489099127815835,
+            "pearl_tail_clearance_mm": 74.82273876667023,
+            "moving_silk_angle_deg": 1.965954906589338,
+            "moving_pearls_angle_deg": 0.5974142885036541,
+            "moving_tail.L_angle_deg": 9.184277900481115,
+            "moving_tail.R_angle_deg": 9.184277900481115
+          },
+          {
+            "frame": 20,
+            "floor_mm": -1.5899406280368567,
+            "silk_angle_deg": 1.9183995010497126,
+            "pearls_angle_deg": 0.5828247909930954,
+            "tail.L_angle_deg": 8.886590081921632,
+            "tail.R_angle_deg": 8.886590081921632,
+            "edge.L_angle_deg": 0.6330356993768276,
+            "edge.R_angle_deg": 0.6330356993768276,
+            "pearl_tail_clearance_mm": 75.06871968507767,
+            "moving_silk_angle_deg": 1.9183995010497126,
+            "moving_pearls_angle_deg": 0.5828247909930954,
+            "moving_tail.L_angle_deg": 8.886590081921632,
+            "moving_tail.R_angle_deg": 8.886590081921632
+          },
+          {
+            "frame": 21,
+            "floor_mm": -1.5896930126473308,
+            "silk_angle_deg": 2.0034210555077965,
+            "pearls_angle_deg": 0.6090912439417314,
+            "tail.L_angle_deg": 8.592105622082887,
+            "tail.R_angle_deg": 8.592105622082887,
+            "edge.L_angle_deg": 0.6608614098077835,
+            "edge.R_angle_deg": 0.6608614098077835,
+            "pearl_tail_clearance_mm": 75.48823952674866,
+            "moving_silk_angle_deg": 2.0034210555077965,
+            "moving_pearls_angle_deg": 0.6090912439417314,
+            "moving_tail.L_angle_deg": 8.592105622082887,
+            "moving_tail.R_angle_deg": 8.592105622082887
+          },
+          {
+            "frame": 22,
+            "floor_mm": -1.5896678669378161,
+            "silk_angle_deg": 2.2265812649386847,
+            "pearls_angle_deg": 0.6760825397340098,
+            "tail.L_angle_deg": 8.307104026133057,
+            "tail.R_angle_deg": 8.307104026133057,
+            "edge.L_angle_deg": 0.7348826244424447,
+            "edge.R_angle_deg": 0.7348826244424447,
+            "pearl_tail_clearance_mm": 76.08915865421295,
+            "moving_silk_angle_deg": 2.2265812649386847,
+            "moving_pearls_angle_deg": 0.6760825397340098,
+            "moving_tail.L_angle_deg": 8.307104026133057,
+            "moving_tail.R_angle_deg": 8.307104026133057
+          },
+          {
+            "frame": 23,
+            "floor_mm": -1.5898828860372305,
+            "silk_angle_deg": 2.586629137507206,
+            "pearls_angle_deg": 0.7863340659341804,
+            "tail.L_angle_deg": 8.035323115095434,
+            "tail.R_angle_deg": 8.035323115095434,
+            "edge.L_angle_deg": 0.854086074045269,
+            "edge.R_angle_deg": 0.854086074045269,
+            "pearl_tail_clearance_mm": 76.88327878713608,
+            "moving_silk_angle_deg": 2.586629137507206,
+            "moving_pearls_angle_deg": 0.7863340659341804,
+            "moving_tail.L_angle_deg": 8.035323115095434,
+            "moving_tail.R_angle_deg": 8.035323115095434
+          },
+          {
+            "frame": 24,
+            "floor_mm": -1.589817344211042,
+            "silk_angle_deg": 3.074703356538916,
+            "pearls_angle_deg": 0.9346003973422322,
+            "tail.L_angle_deg": 7.777941096601843,
+            "tail.R_angle_deg": 7.777941096601843,
+            "edge.L_angle_deg": 1.0156681260445253,
+            "edge.R_angle_deg": 1.0156681260445253,
+            "pearl_tail_clearance_mm": 77.88380235433578,
+            "moving_silk_angle_deg": 3.074703356538916,
+            "moving_pearls_angle_deg": 0.9346003973422322,
+            "moving_tail.L_angle_deg": 7.777941096601843,
+            "moving_tail.R_angle_deg": 7.777941096601843
+          },
+          {
+            "frame": 25,
+            "floor_mm": -1.5897807897999883,
+            "silk_angle_deg": 3.673498997441352,
+            "pearls_angle_deg": 1.1162614445931804,
+            "tail.L_angle_deg": 7.534247630978604,
+            "tail.R_angle_deg": 7.534247630978604,
+            "edge.L_angle_deg": 1.2130358336221523,
+            "edge.R_angle_deg": 1.2130358336221523,
+            "pearl_tail_clearance_mm": 79.1018083691597,
+            "moving_silk_angle_deg": 3.673498997441352,
+            "moving_pearls_angle_deg": 1.1162614445931804,
+            "moving_tail.L_angle_deg": 7.534247630978604,
+            "moving_tail.R_angle_deg": 7.534247630978604
+          },
+          {
+            "frame": 26,
+            "floor_mm": -1.5898022102192044,
+            "silk_angle_deg": 4.360283909996243,
+            "pearls_angle_deg": 1.3270471655170035,
+            "tail.L_angle_deg": 7.300569783999543,
+            "tail.R_angle_deg": 7.300569783999543,
+            "edge.L_angle_deg": 1.441815154305845,
+            "edge.R_angle_deg": 1.441815154305845,
+            "pearl_tail_clearance_mm": 80.53883910179138,
+            "moving_silk_angle_deg": 4.360283909996243,
+            "moving_pearls_angle_deg": 1.3270471655170035,
+            "moving_tail.L_angle_deg": 7.300569783999543,
+            "moving_tail.R_angle_deg": 7.300569783999543
+          },
+          {
+            "frame": 27,
+            "floor_mm": -1.5898671699687839,
+            "silk_angle_deg": 5.106106416415786,
+            "pearls_angle_deg": 1.5551606494783257,
+            "tail.L_angle_deg": 7.0716969751015855,
+            "tail.R_angle_deg": 7.0716969751015855,
+            "edge.L_angle_deg": 1.6897561438191855,
+            "edge.R_angle_deg": 1.6897561438191855,
+            "pearl_tail_clearance_mm": 82.18099921941757,
+            "moving_silk_angle_deg": 5.106106416415786,
+            "moving_pearls_angle_deg": 1.5551606494783257,
+            "moving_tail.L_angle_deg": 7.0716969751015855,
+            "moving_tail.R_angle_deg": 7.0716969751015855
+          },
+          {
+            "frame": 28,
+            "floor_mm": -1.5898703131824732,
+            "silk_angle_deg": 5.877431141648863,
+            "pearls_angle_deg": 1.7913853032441556,
+            "tail.L_angle_deg": 6.840672656615074,
+            "tail.R_angle_deg": 6.8409014679522695,
+            "edge.L_angle_deg": 1.9455439534718126,
+            "edge.R_angle_deg": 1.9455439534718126,
+            "pearl_tail_clearance_mm": 83.99204909801483,
+            "moving_silk_angle_deg": 5.877431141648863,
+            "moving_pearls_angle_deg": 1.7913853032441556,
+            "moving_tail.L_angle_deg": 6.840672656615074,
+            "moving_tail.R_angle_deg": 6.8409014679522695
+          },
+          {
+            "frame": 29,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 6.638603644454363,
+            "pearls_angle_deg": 2.0247950652982936,
+            "tail.L_angle_deg": 6.599917026108588,
+            "tail.R_angle_deg": 6.599917026108588,
+            "edge.L_angle_deg": 2.1997019092337458,
+            "edge.R_angle_deg": 2.1997019092337458,
+            "pearl_tail_clearance_mm": 85.91125905513763,
+            "moving_silk_angle_deg": 6.638603644454363,
+            "moving_pearls_angle_deg": 2.0247950652982936,
+            "moving_tail.L_angle_deg": 6.599917026108588,
+            "moving_tail.R_angle_deg": 6.599917026108588
+          },
+          {
+            "frame": 30,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 6.2678818937604035,
+            "pearls_angle_deg": 1.9110412528794933,
+            "tail.L_angle_deg": 6.508513300201361,
+            "tail.R_angle_deg": 6.508513300201361,
+            "edge.L_angle_deg": 2.122556630105744,
+            "edge.R_angle_deg": 2.122556630105744,
+            "pearl_tail_clearance_mm": 85.34151315689087,
+            "moving_silk_angle_deg": 6.2678818937604035,
+            "moving_pearls_angle_deg": 1.9110412528794933,
+            "moving_tail.L_angle_deg": 6.508513300201361,
+            "moving_tail.R_angle_deg": 6.508513300201361
+          },
+          {
+            "frame": 31,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 5.227035769444507,
+            "pearls_angle_deg": 1.5914771921821067,
+            "tail.L_angle_deg": 6.242844981584076,
+            "tail.R_angle_deg": 6.242844981584076,
+            "edge.L_angle_deg": 1.8978897236326338,
+            "edge.R_angle_deg": 1.8978897236326338,
+            "pearl_tail_clearance_mm": 83.88301730155945,
+            "moving_silk_angle_deg": 5.227035769444507,
+            "moving_pearls_angle_deg": 1.5914771921821067,
+            "moving_tail.L_angle_deg": 6.242844981584076,
+            "moving_tail.R_angle_deg": 6.242844981584076
+          },
+          {
+            "frame": 32,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 3.6987706973703993,
+            "pearls_angle_deg": 1.1239478620086778,
+            "tail.L_angle_deg": 5.827795303176734,
+            "tail.R_angle_deg": 5.827795303176734,
+            "edge.L_angle_deg": 1.5460747903349163,
+            "edge.R_angle_deg": 1.5460747903349163,
+            "pearl_tail_clearance_mm": 82.11653679609299,
+            "moving_silk_angle_deg": 3.6987706973703993,
+            "moving_pearls_angle_deg": 1.1239478620086778,
+            "moving_tail.L_angle_deg": 5.827795303176734,
+            "moving_tail.R_angle_deg": 5.827795303176734
+          },
+          {
+            "frame": 33,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 1.9322218829391145,
+            "pearls_angle_deg": 0.5841661761130623,
+            "tail.L_angle_deg": 5.300072689786746,
+            "tail.R_angle_deg": 5.300072689786746,
+            "edge.L_angle_deg": 1.1000162665391282,
+            "edge.R_angle_deg": 1.1000162665391282,
+            "pearl_tail_clearance_mm": 78.84221524000168,
+            "moving_silk_angle_deg": 1.9322218829391145,
+            "moving_pearls_angle_deg": 0.5841661761130623,
+            "moving_tail.L_angle_deg": 5.300072689786746,
+            "moving_tail.R_angle_deg": 5.300072689786746
+          },
+          {
+            "frame": 34,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.18974557664965,
+            "pearls_angle_deg": 0.055952909680744456,
+            "tail.L_angle_deg": 4.705201632892717,
+            "tail.R_angle_deg": 4.705201632892717,
+            "edge.L_angle_deg": 0.596102732100453,
+            "edge.R_angle_deg": 0.596102732100453,
+            "pearl_tail_clearance_mm": 69.93291527032852,
+            "moving_silk_angle_deg": 0.18974557664965,
+            "moving_pearls_angle_deg": 0.055952909680744456,
+            "moving_tail.L_angle_deg": 4.705201632892717,
+            "moving_tail.R_angle_deg": 4.705201632892717
+          },
+          {
+            "frame": 35,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 1.271627971086872,
+            "pearls_angle_deg": 0.38562901208348205,
+            "tail.L_angle_deg": 4.09243761480737,
+            "tail.R_angle_deg": 4.09243761480737,
+            "edge.L_angle_deg": 0.07912936237050427,
+            "edge.R_angle_deg": 0.07912936237050427,
+            "pearl_tail_clearance_mm": 63.03119659423828,
+            "moving_silk_angle_deg": 1.271627971086872,
+            "moving_pearls_angle_deg": 0.38562901208348205,
+            "moving_tail.L_angle_deg": 4.09243761480737,
+            "moving_tail.R_angle_deg": 4.09243761480737
+          },
+          {
+            "frame": 36,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 2.3016017149045775,
+            "pearls_angle_deg": 0.6966091791806022,
+            "tail.L_angle_deg": 3.510931530571763,
+            "tail.R_angle_deg": 3.510931530571763,
+            "edge.L_angle_deg": 0.4130676162071422,
+            "edge.R_angle_deg": 0.4130676162071422,
+            "pearl_tail_clearance_mm": 58.56913700699806,
+            "moving_silk_angle_deg": 2.3016017149045775,
+            "moving_pearls_angle_deg": 0.6966091791806022,
+            "moving_tail.L_angle_deg": 3.510931530571763,
+            "moving_tail.R_angle_deg": 3.510931530571763
+          },
+          {
+            "frame": 37,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 2.814730135028952,
+            "pearls_angle_deg": 0.8513324405926961,
+            "tail.L_angle_deg": 3.003876642723411,
+            "tail.R_angle_deg": 3.003876642723411,
+            "edge.L_angle_deg": 0.8411585536588447,
+            "edge.R_angle_deg": 0.8411585536588447,
+            "pearl_tail_clearance_mm": 56.610994040966034,
+            "moving_silk_angle_deg": 2.814730135028952,
+            "moving_pearls_angle_deg": 0.8513324405926961,
+            "moving_tail.L_angle_deg": 3.003876642723411,
+            "moving_tail.R_angle_deg": 3.003876642723411
+          },
+          {
+            "frame": 38,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 2.8335774017133675,
+            "pearls_angle_deg": 0.8568309029571151,
+            "tail.L_angle_deg": 2.6053235787089424,
+            "tail.R_angle_deg": 2.6053235787089424,
+            "edge.L_angle_deg": 1.179669825918111,
+            "edge.R_angle_deg": 1.179669825918111,
+            "pearl_tail_clearance_mm": 57.086121290922165,
+            "moving_silk_angle_deg": 2.8335774017133675,
+            "moving_pearls_angle_deg": 0.8568309029571151,
+            "moving_tail.L_angle_deg": 2.6053235787089424,
+            "moving_tail.R_angle_deg": 2.6053235787089424
+          },
+          {
+            "frame": 39,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 2.462929075552986,
+            "pearls_angle_deg": 0.7433541934473761,
+            "tail.L_angle_deg": 2.3393807718643873,
+            "tail.R_angle_deg": 2.3393807718643873,
+            "edge.L_angle_deg": 1.4049729004793847,
+            "edge.R_angle_deg": 1.4049729004793847,
+            "pearl_tail_clearance_mm": 59.65472385287285,
+            "moving_silk_angle_deg": 2.462929075552986,
+            "moving_pearls_angle_deg": 0.7433541934473761,
+            "moving_tail.L_angle_deg": 2.3393807718643873,
+            "moving_tail.R_angle_deg": 2.3393807718643873
+          },
+          {
+            "frame": 40,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 1.8591394991502126,
+            "pearls_angle_deg": 0.5609267242663584,
+            "tail.L_angle_deg": 2.2145966308228395,
+            "tail.R_angle_deg": 2.2145966308228395,
+            "edge.L_angle_deg": 1.5097029657875405,
+            "edge.R_angle_deg": 1.5097029657875405,
+            "pearl_tail_clearance_mm": 63.510872423648834,
+            "moving_silk_angle_deg": 1.8591394991502126,
+            "moving_pearls_angle_deg": 0.5609267242663584,
+            "moving_tail.L_angle_deg": 2.2145966308228395,
+            "moving_tail.R_angle_deg": 2.2145966308228395
+          },
+          {
+            "frame": 41,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 1.1967962050968008,
+            "pearls_angle_deg": 0.36261645058326947,
+            "tail.L_angle_deg": 2.2279870032472378,
+            "tail.R_angle_deg": 2.2279870032472378,
+            "edge.L_angle_deg": 1.4982536477478952,
+            "edge.R_angle_deg": 1.4982536477478952,
+            "pearl_tail_clearance_mm": 67.5361156463623,
+            "moving_silk_angle_deg": 1.1967962050968008,
+            "moving_pearls_angle_deg": 0.36261645058326947,
+            "moving_tail.L_angle_deg": 2.2279870032472378,
+            "moving_tail.R_angle_deg": 2.2279870032472378
+          },
+          {
+            "frame": 42,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.619285994969063,
+            "pearls_angle_deg": 0.18557482568664485,
+            "tail.L_angle_deg": 2.364342125073022,
+            "tail.R_angle_deg": 2.364342125073022,
+            "edge.L_angle_deg": 1.3836413659277886,
+            "edge.R_angle_deg": 1.3836413659277886,
+            "pearl_tail_clearance_mm": 70.70068269968033,
+            "moving_silk_angle_deg": 0.619285994969063,
+            "moving_pearls_angle_deg": 0.18557482568664485,
+            "moving_tail.L_angle_deg": 2.364342125073022,
+            "moving_tail.R_angle_deg": 2.364342125073022
+          },
+          {
+            "frame": 43,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.22381166540340428,
+            "pearls_angle_deg": 0.06852804166478502,
+            "tail.L_angle_deg": 2.598705338846612,
+            "tail.R_angle_deg": 2.598705338846612,
+            "edge.L_angle_deg": 1.1849658905675156,
+            "edge.R_angle_deg": 1.1849658905675156,
+            "pearl_tail_clearance_mm": 72.40369915962219,
+            "moving_silk_angle_deg": 0.22381166540340428,
+            "moving_pearls_angle_deg": 0.06852804166478502,
+            "moving_tail.L_angle_deg": 2.598705338846612,
+            "moving_tail.R_angle_deg": 2.598705338846612
+          },
+          {
+            "frame": 44,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 2.9010078039640836,
+            "tail.R_angle_deg": 2.9010078039640836,
+            "edge.L_angle_deg": 0.92956206561229,
+            "edge.R_angle_deg": 0.92956206561229,
+            "pearl_tail_clearance_mm": 72.6199522614479,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 2.9010078039640836,
+            "moving_tail.R_angle_deg": 2.9010078039640836
+          },
+          {
+            "frame": 45,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.2357148209382114,
+            "tail.R_angle_deg": 3.2357148209382114,
+            "edge.L_angle_deg": 0.6464930930324567,
+            "edge.R_angle_deg": 0.6464930930324567,
+            "pearl_tail_clearance_mm": 71.8439370393753,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.2357148209382114,
+            "moving_tail.R_angle_deg": 3.2357148209382114
+          },
+          {
+            "frame": 46,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.5704047624394146,
+            "tail.R_angle_deg": 3.5704047624394146,
+            "edge.L_angle_deg": 0.36045154742063984,
+            "edge.R_angle_deg": 0.36045154742063984,
+            "pearl_tail_clearance_mm": 70.86635380983353,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.5704047624394146,
+            "moving_tail.R_angle_deg": 3.5704047624394146
+          },
+          {
+            "frame": 47,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.8753024859980796,
+            "tail.R_angle_deg": 3.8753024859980796,
+            "edge.L_angle_deg": 0.10467831195095843,
+            "edge.R_angle_deg": 0.10467831195095843,
+            "pearl_tail_clearance_mm": 70.17214596271515,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 3.8753024859980796,
+            "moving_tail.R_angle_deg": 3.8753024859980796
+          },
+          {
+            "frame": 48,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.1286231032564515,
+            "tail.R_angle_deg": 4.1286231032564515,
+            "edge.L_angle_deg": 0.09691328732904647,
+            "edge.R_angle_deg": 0.09691328732904647,
+            "pearl_tail_clearance_mm": 69.6888118982315,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.1286231032564515,
+            "moving_tail.R_angle_deg": 4.1286231032564515
+          },
+          {
+            "frame": 49,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.314801253426305,
+            "tail.R_angle_deg": 4.314801253426305,
+            "edge.L_angle_deg": 0.2654080243768844,
+            "edge.R_angle_deg": 0.2654080243768844,
+            "pearl_tail_clearance_mm": 69.38708573579788,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.314801253426305,
+            "moving_tail.R_angle_deg": 4.314801253426305
+          },
+          {
+            "frame": 50,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.428692950288975,
+            "tail.R_angle_deg": 4.428692950288975,
+            "edge.L_angle_deg": 0.36261645058326947,
+            "edge.R_angle_deg": 0.36261645058326947,
+            "pearl_tail_clearance_mm": 69.22529637813568,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.428692950288975,
+            "moving_tail.R_angle_deg": 4.428692950288975
+          },
+          {
+            "frame": 51,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.473368363876382,
+            "tail.R_angle_deg": 4.473368363876382,
+            "edge.L_angle_deg": 0.397620342986365,
+            "edge.R_angle_deg": 0.397620342986365,
+            "pearl_tail_clearance_mm": 69.16655600070953,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.473368363876382,
+            "moving_tail.R_angle_deg": 4.473368363876382
+          },
+          {
+            "frame": 52,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.459170108139219,
+            "tail.R_angle_deg": 4.459170108139219,
+            "edge.L_angle_deg": 0.38562901208348205,
+            "edge.R_angle_deg": 0.38562901208348205,
+            "pearl_tail_clearance_mm": 69.18498873710632,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.459170108139219,
+            "moving_tail.R_angle_deg": 4.459170108139219
+          },
+          {
+            "frame": 53,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.40120784218202,
+            "tail.R_angle_deg": 4.40120784218202,
+            "edge.L_angle_deg": 0.34034837970258824,
+            "edge.R_angle_deg": 0.34034837970258824,
+            "pearl_tail_clearance_mm": 69.26282495260239,
+            "moving_silk_angle_deg": 0.0,
+            "moving_pearls_angle_deg": 0.0,
+            "moving_tail.L_angle_deg": 4.40120784218202,
+            "moving_tail.R_angle_deg": 4.40120784218202
+          },
+          {
+            "frame": 54,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.317159376237252,
+            "tail.R_angle_deg": 4.317159376237252,
+            "edge.L_angle_deg": 0.2683407902126115,
+            "edge.R_angle_deg": 0.2683407902126115,
+            "pearl_tail_clearance_mm": 69.38339024782181,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.317159376237252,
+            "settled_tail.R_angle_deg": 4.317159376237252
+          },
+          {
+            "frame": 55,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.224962067725835,
+            "tail.R_angle_deg": 4.224962067725835,
+            "edge.L_angle_deg": 0.18974557664965,
+            "edge.R_angle_deg": 0.18974557664965,
+            "pearl_tail_clearance_mm": 69.52663511037827,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.224962067725835,
+            "settled_tail.R_angle_deg": 4.224962067725835
+          },
+          {
+            "frame": 56,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.139984269167122,
+            "tail.R_angle_deg": 4.139984269167122,
+            "edge.L_angle_deg": 0.10467831195095843,
+            "edge.R_angle_deg": 0.10467831195095843,
+            "pearl_tail_clearance_mm": 69.66903060674667,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.139984269167122,
+            "settled_tail.R_angle_deg": 4.139984269167122
+          },
+          {
+            "frame": 57,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.0724947430914025,
+            "tail.R_angle_deg": 4.0724947430914025,
+            "edge.L_angle_deg": 0.055952909680744456,
+            "edge.R_angle_deg": 0.055952909680744456,
+            "pearl_tail_clearance_mm": 69.78865712881088,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.0724947430914025,
+            "settled_tail.R_angle_deg": 4.0724947430914025
+          },
+          {
+            "frame": 58,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.028039603104728,
+            "tail.R_angle_deg": 4.028039603104728,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 69.87093389034271,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.028039603104728,
+            "settled_tail.R_angle_deg": 4.028039603104728
+          },
+          {
+            "frame": 59,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 4.005627191116977,
+            "tail.R_angle_deg": 4.005627191116977,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 69.91320103406906,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 4.005627191116977,
+            "settled_tail.R_angle_deg": 4.005627191116977
+          },
+          {
+            "frame": 60,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999564117568122,
+            "tail.R_angle_deg": 3.999564117568122,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 69.92489844560623,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999564117568122,
+            "settled_tail.R_angle_deg": 3.999564117568122
+          },
+          {
+            "frame": 61,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 69.92405652999878,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 62,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 69.92405652999878,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 63,
+            "floor_mm": -1.5906242188066244,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 69.92405652999878,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          },
+          {
+            "frame": 64,
+            "floor_mm": -1.5906465705484152,
+            "silk_angle_deg": 0.0,
+            "pearls_angle_deg": 0.0,
+            "tail.L_angle_deg": 3.999955572784928,
+            "tail.R_angle_deg": 3.999955572784928,
+            "edge.L_angle_deg": 0.0,
+            "edge.R_angle_deg": 0.0,
+            "pearl_tail_clearance_mm": 69.92407143115997,
+            "settled_silk_angle_deg": 0.0,
+            "settled_pearls_angle_deg": 0.0,
+            "settled_tail.L_angle_deg": 3.999955572784928,
+            "settled_tail.R_angle_deg": 3.999955572784928
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            1.39995,
+            6.59992
+          ],
+          "edge.R_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "tail.R_angle_deg": [
+            1.39995,
+            6.59992
+          ],
+          "edge.L_angle_deg": [
+            0.0,
+            2.1997
+          ],
+          "floor_mm": [
+            -1.59054,
+            -1.59027
+          ],
+          "pearls_angle_deg": [
+            0.03956,
+            2.02441
+          ],
+          "pearl_tail_clearance_mm": [
+            40.00441,
+            77.88969
+          ],
+          "silk_angle_deg": [
+            0.13706,
+            6.71414
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            6.42032,
+            11.5794
+          ],
+          "edge.R_angle_deg": [
+            0.27695,
+            2.1822
+          ],
+          "tail.R_angle_deg": [
+            6.42032,
+            11.5794
+          ],
+          "edge.L_angle_deg": [
+            0.27695,
+            2.18256
+          ],
+          "floor_mm": [
+            -1.59044,
+            0.47534
+          ],
+          "pearls_angle_deg": [
+            0.11191,
+            2.02131
+          ],
+          "pearl_tail_clearance_mm": [
+            30.74995,
+            72.40172
+          ],
+          "silk_angle_deg": [
+            0.36903,
+            6.70492
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            1.40887,
+            6.59077
+          ],
+          "edge.R_angle_deg": [
+            0.17694,
+            2.19222
+          ],
+          "tail.R_angle_deg": [
+            1.40887,
+            6.59077
+          ],
+          "edge.L_angle_deg": [
+            0.17694,
+            2.19222
+          ],
+          "floor_mm": [
+            -1.59093,
+            -1.58963
+          ],
+          "pearls_angle_deg": [
+            0.03956,
+            2.02441
+          ],
+          "pearl_tail_clearance_mm": [
+            40.00439,
+            77.79945
+          ],
+          "silk_angle_deg": [
+            0.13706,
+            6.71414
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left square tail/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left square tail/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right square tail/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Left square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Iris sash/Right square tail": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Outside pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Inner pearls/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "tail.L_angle_deg": [
+            3.40889,
+            8.59092
+          ],
+          "edge.R_angle_deg": [
+            0.03956,
+            2.19222
+          ],
+          "tail.R_angle_deg": [
+            3.40889,
+            8.59074
+          ],
+          "edge.L_angle_deg": [
+            0.03956,
+            2.19222
+          ],
+          "floor_mm": [
+            -1.59058,
+            -1.58951
+          ],
+          "pearls_angle_deg": [
+            0.09691,
+            2.02131
+          ],
+          "pearl_tail_clearance_mm": [
+            39.84237,
+            75.52171
+          ],
+          "silk_angle_deg": [
+            0.32626,
+            6.70492
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; independent sash and tail angle settling, actual pearl edge and coat contacts; not a live solver"
+  }
+}

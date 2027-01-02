@@ -1,0 +1,56 @@
+{
+  "id": "V103",
+  "branch": "design/veyr-kit-1.5.1",
+  "source_head": "17d3e3069f931eb0e1583908a080d3dc44941dd4",
+  "source_tree": "f634ca986cb58444eeb84ff812a7f9755f101809",
+  "glb": {
+    "path": "design/veyr-wardrobe-3d/rigged/V103.glb",
+    "sha256": "c42ef678bf8945ee9477df6daefd12bd4381d641927e46a3124307420ee69ec0",
+    "bytes": 1886892
+  },
+  "model_source": {
+    "path": "design/veyr-wardrobe-3d/src/v103.py",
+    "sha256": "510c51043947768e74e113e4c091a0bd0338e838163a4f45b2df2fafbc2f6211",
+    "bytes": 8864
+  },
+  "concept": {
+    "path": "design/veyr-wardrobe/images/skeld-watch/V103.png",
+    "sha256": "96dd5908451abc4e98bd223af025c71895da3c9f7dbc68d73360890400da5e5b",
+    "bytes": 2326864
+  },
+  "existing_chain_patch": {
+    "path": "design/veyr-wardrobe-3d/response/live/chain-patches/V103.json",
+    "sha256": "1df497d1ce5e0f217e9b64841f421f2bdbf1224e19b8728a96905aabb1e98eb5",
+    "bytes": 829,
+    "handling": "Consumed and validated unchanged. This package neither overwrites nor duplicates the original path."
+  },
+  "capture_contract": {
+    "sample_rate_hz": 60,
+    "paired_poses_per_scenario": 809,
+    "clip_frames": {
+      "action_V103_overhead_inspect": 129,
+      "idle-loop": 145,
+      "run-loop": 41,
+      "turn": 73,
+      "walk-loop": 61,
+      "crossfade": 360
+    },
+    "published_capture_form": "Compact BVH reports and action measurements; raw f32 transform streams remain run-local."
+  },
+  "raw_capture_sha256": {
+    "gust_json": "4b4f48a3a0d71f2129c2b258643c4094224c99843c7c7b9d72329a79f527f285",
+    "gust_f32": "a20176b2187781829cb26f19504a68478c4e6e784cb147c5910fe0838b7c77f5",
+    "reverse_json": "418b2dc7bec958c17a4f1af3f8a52843b5dc25f57b879c1c7dd0e7ff6308dbb1",
+    "reverse_f32": "905922af377dc770adfd4cec5fb2c40aae2376f31f59cb39e7463ff1263b5561",
+    "still_json": "9cb375394c8170db80a9d0af7d5a789b2c33f2908f9cbfbaff8acb3e37bd8f9a",
+    "still_f32": "d3a7379b9c541786c1c743a4e5f1eb0db46f71d9d54d6d9b4dc89c7a1b136250",
+    "unguarded_json": "5d52b95a2cdd3fddb242e4d33b4b55b7425beaa80e8936c2492640b6dc36089a",
+    "unguarded_f32": "a20176b2187781829cb26f19504a68478c4e6e784cb147c5910fe0838b7c77f5",
+    "rejected_unguarded_large_json": "ce49f25d4117c2e2e87243feec898383fe04d134a5ec3bffc275e1e63db4c3d3",
+    "rejected_unguarded_large_f32": "0e778d1275adad936368ae0fe26978cd09ba2657ee3442327d9126d55b48e95f"
+  },
+  "tools": {
+    "godot": "4.8.stable.official.6b1d9928d",
+    "blender": "4.3.2"
+  }
+}

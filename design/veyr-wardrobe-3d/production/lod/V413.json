@@ -1,0 +1,30 @@
+{
+  "id": "V413",
+  "close_sha256": "42269a8cfbfbaedb549460a5bda5fb90e3faa5b353a9353ceecf14b48d4bc85d",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "c8aefcc1f18fa8e576f9c7cbd033dd2614b21bb61dde8c4a7d878ac1a55a735f",
+      "triangles": 4999,
+      "bytes": 675156
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "8796cbd4203193d5d3d4275202e8a1e2b63b85cf8ae76ba96d8e1e5feecc4df3",
+      "triangles": 899,
+      "bytes": 394336
+    }
+  },
+  "validation": "lod/evidence/V413-validation.json",
+  "silhouette": "lod/evidence/V413-silhouettes.json",
+  "render": "lod/evidence/V413-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V413-silhouettes.json",
+  "switch_measurements": "lod/evidence/V413-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Wine Importer at the Baths. 5,675 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V413-validation.json": "1043b4950632c9ff639f6f61122e62405b100bd5650aef293b7829e118735402",
+    "lod/evidence/V413-silhouettes.json": "0e3741721ccb261ec8e60050cf3541f24133a69a5154120417830af51f74027e",
+    "lod/evidence/V413-silhouettes.jpg": "f543060479bb87b7f01f3523b7581f5f15f420cf06c0b4dbb9cd5f97baec6479"
+  }
+}

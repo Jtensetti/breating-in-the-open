@@ -1,0 +1,60 @@
+{
+  "id": "V302",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "78b9e7b2f1941ba285a1cb065ec59e6b96d4391b2d189cea4bb0e9156e7351ec",
+  "evidence": {
+    "clips": {
+      "action_V302_make_lace": {
+        "seconds": 2.133,
+        "deform_m": 0.1956,
+        "shift_m": 0.2263
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0249,
+        "shift_m": 0.0356
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2008,
+        "shift_m": 0.2276
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1046,
+        "shift_m": 0.5104,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1303,
+        "shift_m": 0.1499
+      }
+    },
+    "action": "action_V302_make_lace",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00068
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V302_make_lace": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

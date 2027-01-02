@@ -1,0 +1,104 @@
+{
+  "id": "S301",
+  "source_sha256": "501507e3de80976ab08ee93201a878e54b88146ba3ea18c6e3b9c6e80e115838",
+  "clip": "action_S301_bell_swing",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "ownership": {
+    "live_owned_bones": [
+      "bell.L",
+      "bell.R"
+    ],
+    "animator_owned_rosette_bone": "hips",
+    "animator_owned_skirt_bones": [
+      "panel.L",
+      "hem.L",
+      "panel.R",
+      "hem.R",
+      "rear",
+      "train"
+    ],
+    "maximum_authored_to_live_rosette_vertex_displacement_mm": 0.0,
+    "maximum_authored_to_live_sash_vertex_displacement_mm": 0.0
+  },
+  "rosette_anchor": {
+    "centroid_relative_to_sash_mm": {
+      "minimum": [
+        114.24591064453125,
+        -79.96785736083984,
+        227.14599609375
+      ],
+      "maximum": [
+        114.2841567993164,
+        -79.95033264160156,
+        228.5543670654297
+      ],
+      "axis_range": [
+        0.03824615478515625,
+        0.01752471923828125,
+        1.4083709716796875
+      ]
+    },
+    "centroid_relative_to_skirt_mm": {
+      "minimum": [
+        137.4753875732422,
+        456.467041015625,
+        257.5975646972656
+      ],
+      "maximum": [
+        137.4754180908203,
+        458.910888671875,
+        278.4686584472656
+      ],
+      "axis_range": [
+        3.0517578125e-05,
+        2.44384765625,
+        20.87109375
+      ]
+    },
+    "front_of_sash_profile_margin_mm": {
+      "minimum": -56.07277297973633,
+      "maximum": -56.07277297973633
+    }
+  },
+  "bell_sleeves": {
+    "Left bell": {
+      "centroid_travel_mm": 154.21719360351562,
+      "live_peak_mm": 6.277163982391357,
+      "live_peak_frame": 0,
+      "sampled_rosette_nearest_vertex_mm": 0.0838976819456352
+    },
+    "Left flowers": {
+      "centroid_travel_mm": 193.69212341308594,
+      "live_peak_mm": 5.085209846496582,
+      "live_peak_frame": 0,
+      "sampled_rosette_nearest_vertex_mm": 0.08738940362804598
+    },
+    "Right bell": {
+      "centroid_travel_mm": 163.47422790527344,
+      "live_peak_mm": 6.31690788269043,
+      "live_peak_frame": 35,
+      "sampled_rosette_nearest_vertex_mm": 0.29370827449988673
+    },
+    "Right flowers": {
+      "centroid_travel_mm": 210.3584747314453,
+      "live_peak_mm": 4.968149185180664,
+      "live_peak_frame": 8,
+      "sampled_rosette_nearest_vertex_mm": 0.30016502456358746
+    }
+  },
+  "sampled_live_sleeve_rosette_triangle_intersection_frames": {
+    "Left bell": [],
+    "Left flowers": [],
+    "Right bell": [],
+    "Right flowers": []
+  },
+  "accepted": true,
+  "limits": [
+    "Profile readability is represented by the rosette's -Y front margin against the striped sash; it is a geometric proxy, not an image classifier.",
+    "Centroid offsets and nearest-vertex gaps are discrete 60 Hz geometry diagnostics, not fastener or cloth-tension measurements.",
+    "BVH intersections are sampled CPU-skinned triangle tests, not continuous collision.",
+    "The rosette, sash and skirt remain animator-owned; only the two bell joints receive bounded additive response.",
+    "No Godot GPU image, hardware-performance, crowd, global-system or game-client claim is made."
+  ]
+}

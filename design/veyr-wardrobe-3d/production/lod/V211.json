@@ -1,0 +1,30 @@
+{
+  "id": "V211",
+  "close_sha256": "b259636d39436b1a8064a7a41edd3127b03be0900936036ce6626f59ee689d45",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "166a9662b2222f527d99abfab35d9e38835fe854a1d7b1ee8a7617b056609ca3",
+      "triangles": 5000,
+      "bytes": 790972
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a4cff7cff021d234f735216019df78cb44ddc01a50b5c7cd05abd43ac4ab3028",
+      "triangles": 899,
+      "bytes": 501292
+    }
+  },
+  "validation": "lod/evidence/V211-validation.json",
+  "silhouette": "lod/evidence/V211-silhouettes.json",
+  "render": "lod/evidence/V211-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V211-silhouettes.json",
+  "switch_measurements": "lod/evidence/V211-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for At the Finish Line. 6,810 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V211-validation.json": "3d59bcdc8d1656453c4ab40ce5a491a1d4b6bf91558b24f6d0b46f8afaf46841",
+    "lod/evidence/V211-silhouettes.json": "aeb400c1a82848e067d72dfa6802d072cbeba5a6a7d6a46d1b99c7261a3a21bc",
+    "lod/evidence/V211-silhouettes.jpg": "58ef940d055818e711d918c93d9f8b79fb4538829a3c16846c424ed959d60364"
+  }
+}

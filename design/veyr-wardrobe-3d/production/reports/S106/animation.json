@@ -1,0 +1,60 @@
+{
+  "id": "S106",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "01f3c4bad652654507ec13b8903eeb46d5fce18a81f94beb58a5bf30fb00ccb3",
+  "evidence": {
+    "clips": {
+      "action_S106_braking_stroke": {
+        "seconds": 2.133,
+        "deform_m": 0.8896,
+        "shift_m": 0.5986
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1434,
+        "shift_m": 0.17
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2365,
+        "shift_m": 0.3245
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2943,
+        "shift_m": 1.1938,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1534,
+        "shift_m": 0.2337
+      }
+    },
+    "action": "action_S106_braking_stroke",
+    "frame": 30,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0008
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_S106_braking_stroke": [
+        -0.0,
+        0.2803
+      ]
+    }
+  }
+}

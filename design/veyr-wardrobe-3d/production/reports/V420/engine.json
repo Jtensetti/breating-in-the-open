@@ -1,0 +1,13 @@
+{
+  "id": "V420",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "93b0d5eb984427867b9146ae98aaa35cf245d53c2372942c96b0dcee9a8baced",
+  "evidence": {
+    "smoke": "V420.glb  42 bones  33 meshes  action_V420_theatre 77°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 28° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V420.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

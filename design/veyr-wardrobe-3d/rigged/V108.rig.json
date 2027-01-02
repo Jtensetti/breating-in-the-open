@@ -1,0 +1,625 @@
+{
+  "plate": "V108",
+  "triangles": 15411,
+  "bones": 48,
+  "materials": 1,
+  "fps": 30,
+  "ground_speed_mps": {
+    "walk-loop": 0.616,
+    "run-loop": 1.646
+  },
+  "turn": {
+    "yaw_deg": 90,
+    "direction": "left",
+    "carried_by": "hips"
+  },
+  "attachments": [
+    {
+      "node": "attach_case_front",
+      "bone": "hips",
+      "position_m": [
+        0.0,
+        -0.3978,
+        1.1981
+      ]
+    },
+    {
+      "node": "attach_case_side.L",
+      "bone": "hips",
+      "position_m": [
+        0.3171,
+        -0.2333,
+        1.1957
+      ]
+    },
+    {
+      "node": "attach_case_side.R",
+      "bone": "hips",
+      "position_m": [
+        -0.3171,
+        -0.2333,
+        1.1957
+      ]
+    },
+    {
+      "node": "attach_case_rear.L",
+      "bone": "hips",
+      "position_m": [
+        0.293,
+        0.2737,
+        1.1723
+      ]
+    },
+    {
+      "node": "attach_case_rear.R",
+      "bone": "hips",
+      "position_m": [
+        -0.293,
+        0.2737,
+        1.1723
+      ]
+    },
+    {
+      "node": "attach_dial",
+      "bone": "hips",
+      "position_m": [
+        -0.2652,
+        0.3185,
+        1.1489
+      ]
+    },
+    {
+      "node": "attach_knee.L",
+      "bone": "knee.L",
+      "position_m": [
+        0.1832,
+        -0.2654,
+        0.6318
+      ]
+    },
+    {
+      "node": "attach_grip.L",
+      "bone": "hand.L",
+      "position_m": [
+        0.4306,
+        -0.1217,
+        0.9641
+      ]
+    },
+    {
+      "node": "attach_knee.R",
+      "bone": "knee.R",
+      "position_m": [
+        -0.1832,
+        -0.2654,
+        0.6318
+      ]
+    },
+    {
+      "node": "attach_grip.R",
+      "bone": "hand.R",
+      "position_m": [
+        -0.4306,
+        -0.1217,
+        0.9641
+      ]
+    },
+    {
+      "node": "attach_collar_front",
+      "bone": "chest",
+      "position_m": [
+        0.0,
+        -0.2587,
+        1.7006
+      ]
+    },
+    {
+      "node": "attach_collar_back",
+      "bone": "chest",
+      "position_m": [
+        0.0,
+        0.2619,
+        1.8848
+      ]
+    },
+    {
+      "node": "attach_buckle_rear",
+      "bone": "hips",
+      "position_m": [
+        0.0,
+        0.2972,
+        1.2308
+      ]
+    }
+  ],
+  "attachment_space": "Blender rest pose: Z up, face -Y. The GLB nodes hold the converted transforms.",
+  "contact_pairs": [
+    [
+      "jaw",
+      "collar"
+    ],
+    [
+      "muzzle",
+      "collar"
+    ],
+    [
+      "head",
+      "collar"
+    ],
+    [
+      "leg.L",
+      "leg.R"
+    ],
+    [
+      "knee.L",
+      "knee.R"
+    ],
+    [
+      "boot.L",
+      "boot.R"
+    ],
+    [
+      "tail",
+      "seat"
+    ],
+    [
+      "seat",
+      "case_front"
+    ],
+    [
+      "sleeve_upper.L",
+      "sleeve_fore.L"
+    ],
+    [
+      "sleeve_upper.L",
+      "torso"
+    ],
+    [
+      "sleeve_upper.L",
+      "cape"
+    ],
+    [
+      "sleeve_upper.L",
+      "collar"
+    ],
+    [
+      "bellows.L",
+      "torso"
+    ],
+    [
+      "sleeve_fore.L",
+      "torso"
+    ],
+    [
+      "sleeve_fore.L",
+      "belt"
+    ],
+    [
+      "cuff.L",
+      "torso"
+    ],
+    [
+      "cuff.L",
+      "belt"
+    ],
+    [
+      "paw.L",
+      "torso"
+    ],
+    [
+      "paw.L",
+      "belt"
+    ],
+    [
+      "paw.L",
+      "leg.L"
+    ],
+    [
+      "paw.L",
+      "flap.L"
+    ],
+    [
+      "leg.L",
+      "case_front"
+    ],
+    [
+      "leg.L",
+      "case_side.L"
+    ],
+    [
+      "leg.L",
+      "case_rear.L"
+    ],
+    [
+      "knee.L",
+      "boot.L"
+    ],
+    [
+      "knee.L",
+      "case_front"
+    ],
+    [
+      "gaiter.L",
+      "boot.L"
+    ],
+    [
+      "sleeve_fore.L",
+      "case_front"
+    ],
+    [
+      "cuff.L",
+      "case_front"
+    ],
+    [
+      "paw.L",
+      "case_front"
+    ],
+    [
+      "sleeve_fore.L",
+      "case_side.L"
+    ],
+    [
+      "cuff.L",
+      "case_side.L"
+    ],
+    [
+      "paw.L",
+      "case_side.L"
+    ],
+    [
+      "sleeve_fore.L",
+      "case_rear.L"
+    ],
+    [
+      "cuff.L",
+      "case_rear.L"
+    ],
+    [
+      "paw.L",
+      "case_rear.L"
+    ],
+    [
+      "sleeve_upper.R",
+      "sleeve_fore.R"
+    ],
+    [
+      "sleeve_upper.R",
+      "torso"
+    ],
+    [
+      "sleeve_upper.R",
+      "cape"
+    ],
+    [
+      "sleeve_upper.R",
+      "collar"
+    ],
+    [
+      "bellows.R",
+      "torso"
+    ],
+    [
+      "sleeve_fore.R",
+      "torso"
+    ],
+    [
+      "sleeve_fore.R",
+      "belt"
+    ],
+    [
+      "cuff.R",
+      "torso"
+    ],
+    [
+      "cuff.R",
+      "belt"
+    ],
+    [
+      "paw.R",
+      "torso"
+    ],
+    [
+      "paw.R",
+      "belt"
+    ],
+    [
+      "paw.R",
+      "leg.R"
+    ],
+    [
+      "paw.R",
+      "flap.R"
+    ],
+    [
+      "leg.R",
+      "case_front"
+    ],
+    [
+      "leg.R",
+      "case_side.R"
+    ],
+    [
+      "leg.R",
+      "case_rear.R"
+    ],
+    [
+      "knee.R",
+      "boot.R"
+    ],
+    [
+      "knee.R",
+      "case_front"
+    ],
+    [
+      "gaiter.R",
+      "boot.R"
+    ],
+    [
+      "sleeve_fore.R",
+      "case_front"
+    ],
+    [
+      "cuff.R",
+      "case_front"
+    ],
+    [
+      "paw.R",
+      "case_front"
+    ],
+    [
+      "sleeve_fore.R",
+      "case_side.R"
+    ],
+    [
+      "cuff.R",
+      "case_side.R"
+    ],
+    [
+      "paw.R",
+      "case_side.R"
+    ],
+    [
+      "sleeve_fore.R",
+      "case_rear.R"
+    ],
+    [
+      "cuff.R",
+      "case_rear.R"
+    ],
+    [
+      "paw.R",
+      "case_rear.R"
+    ],
+    [
+      "sleeve_fore.R",
+      "case_side.L"
+    ],
+    [
+      "paw.R",
+      "case_side.L"
+    ],
+    [
+      "front_flap",
+      "paw.R"
+    ],
+    [
+      "front_flap",
+      "sleeve_fore.R"
+    ]
+  ],
+  "rigid": {
+    "hips": "belt, all cases, dial, rear buckle",
+    "chest": "pressure seal",
+    "knee.L / knee.R": "knee shells and rivets",
+    "forearm_twist2": "cuff buckles",
+    "shin": "ankle buckles"
+  },
+  "wind": {
+    "baked_strength_mps2": 2.5,
+    "direction_blender": [
+      0.243,
+      0.97,
+      0.0
+    ],
+    "chains": [
+      {
+        "bone": "tail",
+        "parent": "hips",
+        "frequency_hz": 2.6,
+        "damping_ratio": 0.22,
+        "gain": 0.55,
+        "min_deg": [
+          -15,
+          -3,
+          -20
+        ],
+        "max_deg": [
+          15,
+          3,
+          20
+        ]
+      },
+      {
+        "bone": "cape_a",
+        "parent": "chest",
+        "frequency_hz": 2.1,
+        "damping_ratio": 0.4,
+        "gain": 0.5,
+        "min_deg": [
+          -1,
+          -7,
+          -6
+        ],
+        "max_deg": [
+          20,
+          7,
+          6
+        ]
+      },
+      {
+        "bone": "cape_b",
+        "parent": "cape_a",
+        "frequency_hz": 2.9,
+        "damping_ratio": 0.3,
+        "gain": 0.6,
+        "min_deg": [
+          -2,
+          -9,
+          -6
+        ],
+        "max_deg": [
+          24,
+          9,
+          6
+        ]
+      },
+      {
+        "bone": "ear.L",
+        "parent": "head",
+        "frequency_hz": 5.4,
+        "damping_ratio": 0.25,
+        "gain": 0.5,
+        "min_deg": [
+          -8,
+          -8,
+          -6
+        ],
+        "max_deg": [
+          8,
+          8,
+          6
+        ]
+      },
+      {
+        "bone": "cape_a.L",
+        "parent": "chest",
+        "frequency_hz": 2.45,
+        "damping_ratio": 0.38,
+        "gain": 0.5,
+        "min_deg": [
+          -1,
+          -7,
+          -6
+        ],
+        "max_deg": [
+          18,
+          7,
+          6
+        ]
+      },
+      {
+        "bone": "cape_b.L",
+        "parent": "cape_a.L",
+        "frequency_hz": 3.0,
+        "damping_ratio": 0.28,
+        "gain": 0.6,
+        "min_deg": [
+          -2,
+          -10,
+          -6
+        ],
+        "max_deg": [
+          24,
+          10,
+          6
+        ]
+      },
+      {
+        "bone": "flap.L",
+        "parent": "thigh.L",
+        "frequency_hz": 3.25,
+        "damping_ratio": 0.3,
+        "gain": 0.6,
+        "min_deg": [
+          -5,
+          -26,
+          -3
+        ],
+        "max_deg": [
+          5,
+          1,
+          3
+        ]
+      },
+      {
+        "bone": "ear.R",
+        "parent": "head",
+        "frequency_hz": 4.6,
+        "damping_ratio": 0.25,
+        "gain": 0.5,
+        "min_deg": [
+          -8,
+          -8,
+          -6
+        ],
+        "max_deg": [
+          8,
+          8,
+          6
+        ]
+      },
+      {
+        "bone": "cape_a.R",
+        "parent": "chest",
+        "frequency_hz": 2.15,
+        "damping_ratio": 0.38,
+        "gain": 0.5,
+        "min_deg": [
+          -1,
+          -7,
+          -6
+        ],
+        "max_deg": [
+          18,
+          7,
+          6
+        ]
+      },
+      {
+        "bone": "cape_b.R",
+        "parent": "cape_a.R",
+        "frequency_hz": 3.4,
+        "damping_ratio": 0.28,
+        "gain": 0.6,
+        "min_deg": [
+          -2,
+          -10,
+          -6
+        ],
+        "max_deg": [
+          24,
+          10,
+          6
+        ]
+      },
+      {
+        "bone": "flap.R",
+        "parent": "thigh.R",
+        "frequency_hz": 2.75,
+        "damping_ratio": 0.3,
+        "gain": 0.6,
+        "min_deg": [
+          -5,
+          -1,
+          -3
+        ],
+        "max_deg": [
+          5,
+          26,
+          3
+        ]
+      }
+    ],
+    "mask": "TEXCOORD_1.x: 0 fixed, 1 free. Change WIND and rebuild, or drive the listed bones live.",
+    "rule": "A chain is baked or live during a clip, never both."
+  },
+  "fur": {
+    "baked_sway": 1.0,
+    "mask": "TEXCOORD_1.y: 0 cloth or metal, 1 loose fur",
+    "bones": [
+      "tail",
+      "ear.L",
+      "ear.R"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "433",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "ff607f1e78b19eb812247ccda41b4fbd41a52dabd018ed27b6303a0ea430ad95",
+  "evidence": {
+    "smoke": "433.glb  40 bones  33 meshes  action_433_climb 95°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/433.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

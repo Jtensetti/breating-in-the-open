@@ -1,0 +1,32 @@
+{
+  "id": "941",
+  "close_sha256": "5e6cdb5823fae9cb5c62a8cb1640a6fa01cbfe9eac1c870cb777fb47443904d5",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "7b5deecc84bb1e222f6425fae6b92bb7760d3172967833afbdf1d4f6baef0129",
+      "triangles": 4932,
+      "bytes": 768472
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "4eb8e6a75b474c4743f1181d99b8b03b2db72c889225d419f9cd77b7d1dc263d",
+      "triangles": 857,
+      "bytes": 353592
+    }
+  },
+  "validation": "lod/evidence/941-validation.json",
+  "silhouette": "lod/evidence/941-silhouettes.json",
+  "render": "lod/evidence/941-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/941-motion.json",
+  "switch_measurements": "lod/evidence/941-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Merefolk forest guardian with split skirt, diagonal overskirt, saffron lining, asymmetric navy mantle and pale branching motifs, independently articulated rope hair and antler foliage. Twelve named contact pairs sampled at 227 integer frames per distance tier; individual results and remaining contacts recorded. 29 silhouettes, seven visually reviewed rows, 675 exact animation channels, 45 joints, Blender 5.3.1 and Godot 4.8 five clips and sixteen switches. Live/weather, physical hair sliding, continuous contact, close-art and hardware-rendering tests are not part of acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/941-validation.json": "7d8661791d86454c244b917853bf94dcd94db6acf9140a1036ed1d7978065454",
+    "lod/evidence/941-silhouettes.json": "b1903c4b80ef8cdcb6def4cc7ff98da7ee719b1fcd08318253914dbd2c7ed387",
+    "lod/evidence/941-silhouettes.jpg": "d590ba3b82fede472e9820cf0ec427f3c4ee60c9fc0673d782ea4e53b84c916e",
+    "lod/evidence/941-motion.json": "ddb2245d74429e48246913ccfd469fcdf5a8df30aed85d3a1efaf259465d5437",
+    "lod/evidence/941-switch.json": "59c88cce7389cd321d54fb4e750f5331bf62bf64893f6db43839f1852669292e"
+  }
+}

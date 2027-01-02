@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "143",
+    "errors": [],
+    "warnings": [],
+    "joints": 53,
+    "weighted_joints": 45,
+    "meshes": 23,
+    "vertices": 17148,
+    "clips": {
+      "action_143_climb": {
+        "seconds": 2.133,
+        "deform_m": 0.336,
+        "shift_m": 0.3289
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.074,
+        "shift_m": 0.0705
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3242,
+        "shift_m": 0.3528
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1145,
+        "shift_m": 0.4641,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2302,
+        "shift_m": 0.2475
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/143.png": "645ec92af815b9ec4889a4d414a9ea77e9777f8a84fcf4bfdf990c9fd181d0bc",
+    "production/poses/143.json": "56bbfb409cc4b3acb4e104da676c3ecf22331c5bfd53d23d08afae197ca2420e",
+    "rigged/143.glb": "5ec0c322b8189668695f1b0503c522a3b302db7e7390bc14a07c71e7c6534b62"
+  },
+  "godot": "143.glb  53 bones  23 meshes  action_143_climb 72°, idle-loop 6° loop, run-loop 53° loop, turn 90°, walk-loop 32° loop"
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "342",
+    "errors": [],
+    "warnings": [],
+    "joints": 42,
+    "weighted_joints": 39,
+    "meshes": 32,
+    "vertices": 29877,
+    "clips": {
+      "action_342_dock_launch": {
+        "seconds": 2.133,
+        "deform_m": 1.3225,
+        "shift_m": 1.2445
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1456,
+        "shift_m": 0.1088
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3695,
+        "shift_m": 0.3858
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2465,
+        "shift_m": 0.8009,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2492,
+        "shift_m": 0.2573
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/342.png": "27be2806e6acec8977c7df5d76bf9138b10a8ce4c7c84d653213afd135e3631b",
+    "production/poses/342.json": "f593963c8862d83adab3a14d64b6f4fd729def8f1da7092a1269ace3f62d4485",
+    "rigged/342.glb": "1748811010770e82f3ba8294c37b90424ca6d0f4f3ed595b5cc34a92fb85a5ac"
+  },
+  "godot": "342.glb  42 bones  32 meshes  action_342_dock_launch 76°, idle-loop 9° loop, run-loop 34° loop, turn 90°, walk-loop 22° loop"
+}

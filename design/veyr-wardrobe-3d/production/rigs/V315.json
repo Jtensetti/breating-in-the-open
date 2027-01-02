@@ -1,0 +1,47 @@
+{
+  "validator": {
+    "plate": "V315",
+    "errors": [],
+    "warnings": [],
+    "joints": 48,
+    "weighted_joints": 35,
+    "meshes": 27,
+    "vertices": 20298,
+    "clips": {
+      "action_V315_banquet": {
+        "seconds": 2.133,
+        "deform_m": 0.814,
+        "shift_m": 0.7992
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.127,
+        "shift_m": 0.28
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.6355,
+        "shift_m": 0.6927
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2286,
+        "shift_m": 0.7617,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.4339,
+        "shift_m": 0.486
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V315.png": "b77699a653a48bfc61ad8c6ad214390bf41f4b56f903d1c2cf6d6f5d98b8077c",
+    "production/poses/V315.json": "4ca16414737cc49c30a4f095b8f0fcd886793512ceb57d6877461f4446ade44b",
+    "production/poses/tables.json": "0821a5a764294f51c8678e5b9a3b414e61f0f48e91935b9f5891d37719f8bbb1",
+    "production/poses/V315-candle.png": "800a9caaa12c084efbdfe1fe2134cf2af8e64ad5113dc185a269e6262338eb10",
+    "rigged/V315.glb": "cd3db00914dda60d21e6d12176e0c06d5858cb705a5755284f077f3b3a03810b"
+  },
+  "godot": "V315.glb  48 bones  27 meshes  action_V315_banquet 75°, idle-loop 20° loop, run-loop 63° loop, turn 90°, walk-loop 40° loop"
+}

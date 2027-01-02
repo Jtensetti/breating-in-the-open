@@ -1,0 +1,55 @@
+{
+  "id": "V109",
+  "sheet": "concept-comparison.jpg",
+  "concept_source": {
+    "path": "design/veyr-wardrobe/images/skeld-watch/V109.png",
+    "sha256": "0c664900624e5a76bc2d9ef23f00aea9774276aa41c0abdce145d2c61dc08a00",
+    "views": ["neutral front", "neutral left profile", "neutral rear", "neutral right profile"]
+  },
+  "model_source": {
+    "neutral_pose_sheet": "design/veyr-wardrobe-3d/production/poses/V109.png",
+    "neutral_pose_sheet_sha256": "14dbd9bef230ebadd72adddc3261c8dfae5b6861279f0f1ce156c7b82d7829fa",
+    "selected_action_views": ["visual/front-Authored.jpg", "visual/rear-Authored.jpg", "visual/tattoo-harness-close-Authored.jpg", "visual/claw-cable-close-Authored.jpg"]
+  },
+  "comparison": [
+    {
+      "read": "red undercut and trailing locks",
+      "concept": "Swept red undercut with loose curls and long rear locks.",
+      "model": "Shorter block-built crest with a compact two-joint rear lock mass.",
+      "deviation": "Hair volume, strand density and curl breakup are substantially simplified."
+    },
+    {
+      "read": "long elf ears",
+      "concept": "Very long horizontal ears with integrated dark plugs.",
+      "model": "Long pointed ears and plugs remain immediately readable, with simpler rim anatomy.",
+      "deviation": "Ear surface detail and plug construction are reduced."
+    },
+    {
+      "read": "tattoo field",
+      "concept": "Dense organic full-body filigree with a large branching rear field.",
+      "model": "Branching rear field and asymmetric sleeves are preserved as sparse angular strips.",
+      "deviation": "Coverage, line density and organic curvature are materially lower than the concept."
+    },
+    {
+      "read": "diagonal harness and single shoulder cap",
+      "concept": "Layered leather harness, multiple buckles and segmented silver shoulder armour.",
+      "model": "Asymmetric cross-body harness and one metal cap preserve the silhouette.",
+      "deviation": "Leather layering, buckle count, edge finishing and metal segmentation are simplified."
+    },
+    {
+      "read": "cropped mauve trousers and drawstrings",
+      "concept": "Very loose cargo trousers with strong folds, panels, pockets and ankle gathers.",
+      "model": "Mauve volume, calf crop, thigh straps, case and two free gather ties remain readable.",
+      "deviation": "Fold density, cargo construction, seams and pocket detail are reduced."
+    },
+    {
+      "read": "strapped shoes and cable claws",
+      "concept": "Layered strapped footwear with fine curved metal gripping hardware.",
+      "model": "Strapped shoes and repeated metal toe claws clearly communicate cable grip.",
+      "deviation": "Shoe panels and claw hardware are thicker, more regular and less mechanically detailed."
+    }
+  ],
+  "pose_note": "The sheet places the exact four-view neutral concept above the verified neutral/source pose sheet, then adds selected authored action close views. Concept and action rows are not falsely presented as the same body pose.",
+  "response_note": "The comparison concerns the existing source model. The live package changes only the rear locks and free gather ties and does not repair or conceal the listed concept deviations.",
+  "evidence_boundary": "The comparison sheet is a review composite. It is not a hardware render or a claim that the concept and action image share identical projection, lighting or pose."
+}

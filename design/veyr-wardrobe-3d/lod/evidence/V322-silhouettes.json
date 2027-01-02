@@ -1,0 +1,280 @@
+{
+ "10m": {
+  "sha256": "8f0d6aec7547f878a541414be192dcad35dea103a44d6ce00c30b7af95040c2b",
+  "contact_source": "production/poses/V322.json",
+  "section_triangles": {
+   "Between ribs": 288,
+   "Cross lashings": 1152,
+   "Flowered wrap": 1140,
+   "Left hand": 336,
+   "Left shoe": 248,
+   "Petal apron": 200,
+   "Petal piping": 428,
+   "Right hand": 336,
+   "Right shoe": 248,
+   "Upper bindings": 1152,
+   "Upright rods": 1584,
+   "Woven rim": 576,
+   "antler": 372,
+   "hand": 672,
+   "leg": 1144,
+   "shoe": 496,
+   "sleeve": 1016
+  },
+  "clips": {
+   "action_V322_spring": {
+    "frames": 65,
+    "pairs": 22,
+    "lowest_mm": [
+     0.0001,
+     0.0006
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 22,
+    "lowest_mm": [
+     0.0,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0,
+     2.3373
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "c6362a6fa4781d39c2d8d3726c8b23a538b25a953be37f6e2bbf5749c22c1fa6",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Between ribs": 236,
+   "Cross lashings": 4,
+   "Flowered wrap": 128,
+   "Left hand": 32,
+   "Left shoe": 86,
+   "Petal apron": 38,
+   "Petal piping": 32,
+   "Right hand": 32,
+   "Right shoe": 90,
+   "Upper bindings": 436,
+   "Upright rods": 812,
+   "Woven rim": 336,
+   "antler": 44,
+   "hand": 64,
+   "leg": 500,
+   "shoe": 176,
+   "sleeve": 294
+  },
+  "clips": {
+   "action_V322_spring": {
+    "frames": 65,
+    "pairs": 22,
+    "lowest_mm": [
+     0.0001,
+     0.0006
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 22,
+    "lowest_mm": [
+     0.0,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0,
+     2.3373
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.94869,
+   "mean": 0.965545,
+   "views": {
+    "action_V322_spring@16:0": 0.957627,
+    "action_V322_spring@16:90": 0.973761,
+    "action_V322_spring@16:180": 0.957627,
+    "action_V322_spring@16:270": 0.973761,
+    "action_V322_spring@32:0": 0.94869,
+    "action_V322_spring@32:90": 0.974963,
+    "action_V322_spring@32:180": 0.94869,
+    "action_V322_spring@32:270": 0.974963,
+    "action_V322_spring@48:0": 0.973442,
+    "action_V322_spring@48:90": 0.964809,
+    "action_V322_spring@48:180": 0.973442,
+    "action_V322_spring@48:270": 0.964809,
+    "idle-loop@18:0": 0.959058,
+    "idle-loop@18:90": 0.962349,
+    "idle-loop@18:180": 0.959058,
+    "idle-loop@18:270": 0.962349,
+    "run-loop@7:0": 0.961618,
+    "run-loop@7:90": 0.970588,
+    "run-loop@7:180": 0.961618,
+    "run-loop@7:270": 0.970588,
+    "turn@15:0": 0.968107,
+    "turn@15:90": 0.975401,
+    "turn@15:180": 0.968107,
+    "turn@15:270": 0.975401,
+    "walk-loop@15:0": 0.959391,
+    "walk-loop@15:90": 0.967822,
+    "walk-loop@15:180": 0.959391,
+    "walk-loop@15:270": 0.967822
+   }
+  }
+ },
+ "120m": {
+  "sha256": "7b4668255ded34a3fba60bdcf3906368e862614f5c6867cbfb69e62b84313824",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Between ribs": 66,
+   "Cross lashings": 4,
+   "Flowered wrap": 6,
+   "Left hand": 6,
+   "Left shoe": 22,
+   "Petal apron": 10,
+   "Petal piping": 8,
+   "Right hand": 10,
+   "Right shoe": 22,
+   "Upper bindings": 140,
+   "Upright rods": 8,
+   "Woven rim": 80,
+   "antler": 14,
+   "hand": 16,
+   "leg": 136,
+   "shoe": 44,
+   "sleeve": 78
+  },
+  "clips": {
+   "action_V322_spring": {
+    "frames": 65,
+    "pairs": 22,
+    "lowest_mm": [
+     0.0001,
+     0.0006
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 22,
+    "lowest_mm": [
+     0.0,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0,
+     2.3373
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.833333,
+   "mean": 0.880011,
+   "views": {
+    "action_V322_spring@16:0": 0.87619,
+    "action_V322_spring@16:90": 0.906667,
+    "action_V322_spring@16:180": 0.87619,
+    "action_V322_spring@16:270": 0.906667,
+    "action_V322_spring@32:0": 0.864078,
+    "action_V322_spring@32:90": 0.887324,
+    "action_V322_spring@32:180": 0.864078,
+    "action_V322_spring@32:270": 0.887324,
+    "action_V322_spring@48:0": 0.905263,
+    "action_V322_spring@48:90": 0.855263,
+    "action_V322_spring@48:180": 0.905263,
+    "action_V322_spring@48:270": 0.855263,
+    "idle-loop@18:0": 0.858491,
+    "idle-loop@18:90": 0.833333,
+    "idle-loop@18:180": 0.858491,
+    "idle-loop@18:270": 0.833333,
+    "run-loop@7:0": 0.911765,
+    "run-loop@7:90": 0.848485,
+    "run-loop@7:180": 0.911765,
+    "run-loop@7:270": 0.848485,
+    "turn@15:0": 0.896226,
+    "turn@15:90": 0.904762,
+    "turn@15:180": 0.896226,
+    "turn@15:270": 0.904762,
+    "walk-loop@15:0": 0.851852,
+    "walk-loop@15:90": 0.920455,
+    "walk-loop@15:180": 0.851852,
+    "walk-loop@15:270": 0.920455
+   }
+  }
+ }
+}

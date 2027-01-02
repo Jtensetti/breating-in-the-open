@@ -1,0 +1,20 @@
+{
+  "id": "V115",
+  "concept_sha256": "76e06993880d02eeb9e19612fe7237b67e86a89e2cf5a184e2f86713d7ce78ef",
+  "comparison": "Exact concept plate beside exact rigged-GLB authored/live offline proxy at one selected drive-action pose; authored/live use identical cameras.",
+  "approval": "Response-only inspection evidence, not visual approval of the source model.",
+  "observed_deviations": [
+    "The source model is substantially more compact, faceted and toy-like than the tall, naturalistic fox anatomy on the concept plate.",
+    "The lime jacket retains the faction colour and split short hem, but the concept's fabric bulk, diagonal closure, seam work, pocket construction and pink/black panel tailoring are simplified.",
+    "Goggles, knee guards, boots, paw shapes and hood padding are present but use coarse geometry and reduced material/fabric detail.",
+    "The brush preserves the orange/white division but lacks the concept's dense tapered fur volume and fibre direction.",
+    "The offline proxy does not reproduce groomed fur, snow/wetness shading, translucent lenses or engine shader effects."
+  ],
+  "review_targets": [
+    "ear-tip motion against guard hair and goggles",
+    "deep hood and goggle envelope during shoulder glance",
+    "split jacket hem above the animator-owned brush",
+    "seated silhouette and rear brush clearance"
+  ],
+  "headrest_limit": "The GLB contains a Seat control but no headrest mesh, so hood-to-headrest clearance is not measurable from these bytes."
+}

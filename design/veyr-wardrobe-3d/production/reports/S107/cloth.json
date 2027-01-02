@@ -1,0 +1,24 @@
+{
+  "id": "S107",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "5b2d30dbdd70117aa53dd58ba69ce1ed43845485ee76d471ea237b89ec72f926",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/S107.json",
+    "pairs": [
+      "White tipped brush / rear case",
+      "White tipped brush / side case",
+      "White tipped brush / front case",
+      "side case / working paw",
+      "front case / working paw",
+      "rear case / working paw",
+      "White tipped brush / heeled boot",
+      "rear case / Joined seat and folded trousers",
+      "side case / Joined seat and folded trousers",
+      "front case / Joined seat and folded trousers"
+    ],
+    "notes": "fox-womenswear-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

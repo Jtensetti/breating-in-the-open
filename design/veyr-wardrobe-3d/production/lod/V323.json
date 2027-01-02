@@ -1,0 +1,30 @@
+{
+  "id": "V323",
+  "close_sha256": "67a3079e7744dda50789d581e8baae96347789c1ad8000949f86bd6b679de832",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "630c6f6c4f145c03351eeeb2b08c87f6ee75b0439f49355ced934be69e412ccb",
+      "triangles": 5000,
+      "bytes": 767348
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "f40c77c6509b95dde4af31b3ab7122ca5237c2aae201d51240c507c2e371854b",
+      "triangles": 898,
+      "bytes": 467884
+    }
+  },
+  "validation": "lod/evidence/V323-validation.json",
+  "silhouette": "lod/evidence/V323-silhouettes.json",
+  "render": "lod/evidence/V323-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V323-silhouettes.json",
+  "switch_measurements": "lod/evidence/V323-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The First Dance on Ice. 2,951 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V323-validation.json": "5c4a0ee8cd28d5819ef46944f01d18792c8f94f0a32256e734d527cb98bf4196",
+    "lod/evidence/V323-silhouettes.json": "8fd7f0480f1c82c83de15f6d86d534065b3131f2846cbce2f2774ffe693bc89c",
+    "lod/evidence/V323-silhouettes.jpg": "a7538bed77ec18076480aec6c877cb2a178e77ac7e58faae6e7ecf004ddbab74"
+  }
+}

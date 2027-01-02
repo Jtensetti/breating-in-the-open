@@ -1,0 +1,938 @@
+{
+  "id": "V120",
+  "source_head": "4f632245ca5c8b34b76c283f2a8523125fcec7a1",
+  "glb_sha256": "f16d746e7d05b8d2ca303214a6fd0ed6b411eabe491ab8c2d2a2eac007384287",
+  "concept_sha256": "c654f38b733be9c7f55677e601af58b874c1898acf2b34941b5157fd5aa2b7ee",
+  "joint_count": 47,
+  "geometry_influencing_joint_count": 35,
+  "clips": [
+    "action_V120_crosswind",
+    "idle-loop",
+    "run-loop",
+    "turn",
+    "walk-loop"
+  ],
+  "safe_unkeyed_geometry_joints": [],
+  "zero_weight_joints": [
+    "root",
+    "Seat",
+    "ear.L",
+    "ear.R",
+    "shoulder.L",
+    "GripL",
+    "shoulder.R",
+    "GripR",
+    "Sole.L",
+    "toe.L",
+    "Sole.R",
+    "toe.R"
+  ],
+  "focus_point_joints": [
+    {
+      "name": "point2.L",
+      "weighted_vertex_influences": 295,
+      "weighted_meshes": [
+        "Left point 2"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point2.R",
+      "weighted_vertex_influences": 293,
+      "weighted_meshes": [
+        "Right point 2"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point0.L",
+      "weighted_vertex_influences": 299,
+      "weighted_meshes": [
+        "Left point 0"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point0.R",
+      "weighted_vertex_influences": 301,
+      "weighted_meshes": [
+        "Right point 0"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point1.L",
+      "weighted_vertex_influences": 291,
+      "weighted_meshes": [
+        "Left point 1"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point1.R",
+      "weighted_vertex_influences": 319,
+      "weighted_meshes": [
+        "Right point 1"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    }
+  ],
+  "decision": "no live ownership accepted",
+  "required_repair": "Export a dedicated visibly weighted outer-point chain that is unkeyed in every gameplay clip, or separate additive tracks from animator-owned base motion; then rerun the plate action, exact BVH, Godot lifecycle, LOD, portrait, and material checks.",
+  "checks": 53,
+  "failures": [],
+  "passed": true,
+  "scope": "Exact static GLB ownership audit; no model mutation, installed response, live collision, cloth, or performance claim.",
+  "joints": [
+    {
+      "name": "root",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "hips",
+      "weighted_vertex_influences": 1966,
+      "weighted_meshes": [
+        "Back quilt",
+        "Closed cape",
+        "Diagonal facing",
+        "Left leg",
+        "Left point 2",
+        "Right leg",
+        "Right point 2",
+        "Square field pocket",
+        "Zip and pull"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "back",
+      "weighted_vertex_influences": 563,
+      "weighted_meshes": [
+        "Back quilt",
+        "Closed cape"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "front",
+      "weighted_vertex_influences": 1086,
+      "weighted_meshes": [
+        "Closed cape",
+        "Diagonal facing",
+        "Square field pocket",
+        "Zip and pull"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point2.L",
+      "weighted_vertex_influences": 295,
+      "weighted_meshes": [
+        "Left point 2"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point2.R",
+      "weighted_vertex_influences": 293,
+      "weighted_meshes": [
+        "Right point 2"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "Seat",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "spine",
+      "weighted_vertex_influences": 1695,
+      "weighted_meshes": [
+        "Back quilt",
+        "Closed cape",
+        "Diagonal facing",
+        "Left point 1",
+        "Right point 1",
+        "Zip and pull"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "chest",
+      "weighted_vertex_influences": 2068,
+      "weighted_meshes": [
+        "Back quilt",
+        "Closed cape",
+        "Diagonal facing",
+        "Left mantle sleeve",
+        "Left point 0",
+        "Left sleeve",
+        "Nape",
+        "Right mantle sleeve",
+        "Right point 0",
+        "Right sleeve",
+        "Storm collar",
+        "Zip and pull"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "neck",
+      "weighted_vertex_influences": 46,
+      "weighted_meshes": [
+        "Nape"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "head",
+      "weighted_vertex_influences": 6802,
+      "weighted_meshes": [
+        "Braided knot",
+        "Brows and mouth",
+        "Cheeks and nose bridge",
+        "Combed hair",
+        "Left horn",
+        "Left tapered ear",
+        "Left temple curl",
+        "Left temple wave",
+        "Nape",
+        "Right horn",
+        "Right tapered ear",
+        "Right temple curl",
+        "Right temple wave"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "curl.L",
+      "weighted_vertex_influences": 175,
+      "weighted_meshes": [
+        "Left temple curl"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "curl.R",
+      "weighted_vertex_influences": 179,
+      "weighted_meshes": [
+        "Right temple curl"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "ear.L",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "ear.R",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "point0.L",
+      "weighted_vertex_influences": 299,
+      "weighted_meshes": [
+        "Left point 0"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point0.R",
+      "weighted_vertex_influences": 301,
+      "weighted_meshes": [
+        "Right point 0"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "shoulder.L",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm.L",
+      "weighted_vertex_influences": 319,
+      "weighted_meshes": [
+        "Left cuff lining",
+        "Left mantle sleeve",
+        "Left sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm.L",
+      "weighted_vertex_influences": 293,
+      "weighted_meshes": [
+        "Left cuff lining",
+        "Left hand",
+        "Left mantle sleeve",
+        "Left sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm_twist1.L",
+      "weighted_vertex_influences": 207,
+      "weighted_meshes": [
+        "Left cuff lining",
+        "Left mantle sleeve",
+        "Left sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm_twist2.L",
+      "weighted_vertex_influences": 184,
+      "weighted_meshes": [
+        "Left cuff lining",
+        "Left mantle sleeve",
+        "Left sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hand.L",
+      "weighted_vertex_influences": 450,
+      "weighted_meshes": [
+        "Left hand",
+        "Left sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "GripL",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm_twist1.L",
+      "weighted_vertex_influences": 89,
+      "weighted_meshes": [
+        "Left mantle sleeve",
+        "Left sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm_twist2.L",
+      "weighted_vertex_influences": 91,
+      "weighted_meshes": [
+        "Left mantle sleeve",
+        "Left sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "shoulder.R",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm.R",
+      "weighted_vertex_influences": 319,
+      "weighted_meshes": [
+        "Right cuff lining",
+        "Right mantle sleeve",
+        "Right sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm.R",
+      "weighted_vertex_influences": 293,
+      "weighted_meshes": [
+        "Right cuff lining",
+        "Right hand",
+        "Right mantle sleeve",
+        "Right sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm_twist1.R",
+      "weighted_vertex_influences": 207,
+      "weighted_meshes": [
+        "Right cuff lining",
+        "Right mantle sleeve",
+        "Right sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm_twist2.R",
+      "weighted_vertex_influences": 184,
+      "weighted_meshes": [
+        "Right cuff lining",
+        "Right mantle sleeve",
+        "Right sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hand.R",
+      "weighted_vertex_influences": 443,
+      "weighted_meshes": [
+        "Right hand",
+        "Right sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "GripR",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm_twist1.R",
+      "weighted_vertex_influences": 89,
+      "weighted_meshes": [
+        "Right mantle sleeve",
+        "Right sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm_twist2.R",
+      "weighted_vertex_influences": 91,
+      "weighted_meshes": [
+        "Right mantle sleeve",
+        "Right sleeve"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point1.L",
+      "weighted_vertex_influences": 291,
+      "weighted_meshes": [
+        "Left point 1"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "point1.R",
+      "weighted_vertex_influences": 319,
+      "weighted_meshes": [
+        "Right point 1"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "thigh.L",
+      "weighted_vertex_influences": 295,
+      "weighted_meshes": [
+        "Left leg",
+        "Left zip seam"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "shin.L",
+      "weighted_vertex_influences": 714,
+      "weighted_meshes": [
+        "Left buckle",
+        "Left leg",
+        "Left shoe",
+        "Left zip seam"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "foot.L",
+      "weighted_vertex_influences": 417,
+      "weighted_meshes": [
+        "Left buckle",
+        "Left shoe"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "Sole.L",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "toe.L",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "thigh.R",
+      "weighted_vertex_influences": 295,
+      "weighted_meshes": [
+        "Right leg",
+        "Right zip seam"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "shin.R",
+      "weighted_vertex_influences": 714,
+      "weighted_meshes": [
+        "Right buckle",
+        "Right leg",
+        "Right shoe",
+        "Right zip seam"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "foot.R",
+      "weighted_vertex_influences": 417,
+      "weighted_meshes": [
+        "Right buckle",
+        "Right shoe"
+      ],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "Sole.R",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "toe.R",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V120_crosswind",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    }
+  ]
+}

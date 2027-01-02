@@ -1,0 +1,30 @@
+{
+  "id": "V206",
+  "close_sha256": "82ebecce7bd648a6bd1d1ac17a3dc852f9864e97053b6cf67ab14a2312626e88",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "230a4c9aa2db1611373fa1fb2f1dce3ff52441868791ecbcb0c65748f82b161c",
+      "triangles": 4989,
+      "bytes": 700392
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "831a735fd97256c5c4be2594962716281a1f2d96b715235f65cbcd727936c3d0",
+      "triangles": 899,
+      "bytes": 408004
+    }
+  },
+  "validation": "lod/evidence/V206-validation.json",
+  "silhouette": "lod/evidence/V206-silhouettes.json",
+  "render": "lod/evidence/V206-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V206-silhouettes.json",
+  "switch_measurements": "lod/evidence/V206-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Standard Bearer. 11,350 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V206-validation.json": "e5212ef988bcbca5c399014564d06953f03d0f72a9c5fd60b272eabaf17c12b0",
+    "lod/evidence/V206-silhouettes.json": "3e498b28cb6ee944cf17fdc316e1a1064b892656c5c37ad9496f12dd9ac9f299",
+    "lod/evidence/V206-silhouettes.jpg": "2e2194ee1288a619cbad00b30a10a621ea01b81687130f105791a143d4da1e8d"
+  }
+}

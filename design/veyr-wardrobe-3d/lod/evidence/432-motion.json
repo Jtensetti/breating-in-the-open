@@ -1,0 +1,3536 @@
+{
+  "10m": {
+    "sha256": "2fe53d828557be9d8635ffe3ec783a15ad6c490abd62acbdfb00808e0f292e83",
+    "triangles_by_section": {
+      "crescent hand": 1004,
+      "Ivory mask": 1784,
+      "Right protective boot": 656,
+      "Left protective boot": 656,
+      "Rear apron": 968,
+      "Right crescent hand": 498,
+      "Rust folded hood": 2094,
+      "open ear": 364,
+      "Knotted sash ends": 684,
+      "side lacing": 1616,
+      "Left side lacing": 808,
+      "Right side lacing": 808,
+      "Striped sash": 1676,
+      "Carrying face": 968,
+      "Horn mask seat": 640,
+      "gathered breeches": 632,
+      "Left crescent hand": 506
+    },
+    "sheet_fixture": {
+      "width_m": 0.6,
+      "height_m": 0.42,
+      "motion": "continuous orientation from animated hips; translated per pose to maximal front projection on measured apron",
+      "contact": "two triangles centered at the sampled bearing point; conservative infinite-plane setback also calculated"
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_432_carry": {
+        "frames": 65,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0005,
+            1e-05
+          ],
+          "plane_front_mm": [
+            370.78017,
+            392.55285
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            252.42798,
+            265.21594
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            239.9545,
+            271.01316
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00023649164404559997,
+            "plane_front_mm": 392.55285263061523,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 254.6934187412262,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 271.01316303014755,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 1,
+            "floor_mm": 1.436600882698258e-05,
+            "plane_front_mm": 390.7375633716583,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 254.45733964443207,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 267.618827521801,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0001434255523236061,
+            "plane_front_mm": 388.8400197029114,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 254.20665740966797,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 264.07475769519806,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0002029708241479966,
+            "plane_front_mm": 386.8776559829712,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 253.94317507743835,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 260.41431725025177,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 4,
+            "floor_mm": -7.473147434211569e-05,
+            "plane_front_mm": 384.86966490745544,
+            "bearing_sheet_gap_mm": 2.9802322387695312e-05,
+            "Left_lacing_setback_mm": 253.66930663585663,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.6734552383423,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00016665666180415428,
+            "plane_front_mm": 382.8291893005371,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.38715314865112,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.88671255111694,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0003258986112086859,
+            "plane_front_mm": 380.75870275497437,
+            "bearing_sheet_gap_mm": 2.9802322387695312e-05,
+            "Left_lacing_setback_mm": 253.10105085372925,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 249.11049008369446,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 7,
+            "floor_mm": -9.704672265797853e-05,
+            "plane_front_mm": 378.7008225917816,
+            "bearing_sheet_gap_mm": 2.9802322387695312e-05,
+            "Left_lacing_setback_mm": 252.81745195388794,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 245.4276978969574,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00019957329300268611,
+            "plane_front_mm": 376.70111656188965,
+            "bearing_sheet_gap_mm": 3.071953003086492e-05,
+            "Left_lacing_setback_mm": 252.54293531179428,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 241.9188916683197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.000146694077329812,
+            "plane_front_mm": 376.0989308357239,
+            "bearing_sheet_gap_mm": 5.587935447692871e-06,
+            "Left_lacing_setback_mm": 253.58104705810547,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 239.95450139045715,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00012691063489000953,
+            "plane_front_mm": 377.4638772010803,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 256.47054612636566,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.13087153434753,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00022209061967259913,
+            "plane_front_mm": 378.6086440086365,
+            "bearing_sheet_gap_mm": 1.1175870895385742e-05,
+            "Left_lacing_setback_mm": 258.99727642536163,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.28280377388,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00020687994606305438,
+            "plane_front_mm": 379.515141248703,
+            "bearing_sheet_gap_mm": 1.30385160446167e-05,
+            "Left_lacing_setback_mm": 261.1221373081207,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.4090166091919,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00022813887312622683,
+            "plane_front_mm": 380.1710307598114,
+            "bearing_sheet_gap_mm": 1.1175870895385742e-05,
+            "Left_lacing_setback_mm": 262.816920876503,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.50861597061157,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00020225706975907087,
+            "plane_front_mm": 380.570650100708,
+            "bearing_sheet_gap_mm": 1.4901161193847656e-05,
+            "Left_lacing_setback_mm": 264.06553387641907,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.58136343955994,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0002004275927447452,
+            "plane_front_mm": 380.7135224342346,
+            "bearing_sheet_gap_mm": 3.725290298461914e-06,
+            "Left_lacing_setback_mm": 264.8630440235138,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.62760174274445,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.000260746020330771,
+            "plane_front_mm": 380.60539960861206,
+            "bearing_sheet_gap_mm": 1.862645149230957e-06,
+            "Left_lacing_setback_mm": 265.2159407734871,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.64795672893524,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0004521084804309794,
+            "plane_front_mm": 380.25736808776855,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 265.14051109552383,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.64362049102783,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0003118767892829055,
+            "plane_front_mm": 379.68575954437256,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 264.663964509964,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.6160533428192,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00020833033431699732,
+            "plane_front_mm": 378.91101837158203,
+            "bearing_sheet_gap_mm": 3.725290298461914e-06,
+            "Left_lacing_setback_mm": 263.8210728764534,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.567147731781,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0003701156572333275,
+            "plane_front_mm": 377.9580593109131,
+            "bearing_sheet_gap_mm": 1.30385160446167e-05,
+            "Left_lacing_setback_mm": 262.6548111438751,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.4991239309311,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00019503366388562426,
+            "plane_front_mm": 376.8540024757385,
+            "bearing_sheet_gap_mm": 1.862645149230957e-06,
+            "Left_lacing_setback_mm": 261.2133398652077,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.41438102722168,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00024924233343881497,
+            "plane_front_mm": 375.62912702560425,
+            "bearing_sheet_gap_mm": 5.587935447692871e-06,
+            "Left_lacing_setback_mm": 259.54991579055786,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.3157502412796,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0002562657357429998,
+            "plane_front_mm": 374.31520223617554,
+            "bearing_sheet_gap_mm": 3.122362102203624e-05,
+            "Left_lacing_setback_mm": 257.7209323644638,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.20633101463318,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0004257996977230505,
+            "plane_front_mm": 372.9443848133087,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 255.78315556049347,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.08913338184357,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00025993634267251764,
+            "plane_front_mm": 371.54901027679443,
+            "bearing_sheet_gap_mm": 1.1175870895385742e-05,
+            "Left_lacing_setback_mm": 253.79400700330734,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 239.96758460998535,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00037267031416376994,
+            "plane_front_mm": 370.78016996383667,
+            "bearing_sheet_gap_mm": 2.9802322387695312e-05,
+            "Left_lacing_setback_mm": 252.42798030376434,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 240.46479165554047,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0004385252339034196,
+            "plane_front_mm": 371.5140223503113,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 252.58326530456543,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 242.43074655532837,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0003793226994730503,
+            "plane_front_mm": 372.200071811676,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 252.72895395755768,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 244.2910373210907,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0003420137488774344,
+            "plane_front_mm": 372.81912565231323,
+            "bearing_sheet_gap_mm": 3.071953003086492e-05,
+            "Left_lacing_setback_mm": 252.86225974559784,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.00587785243988,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0004296357758448721,
+            "plane_front_mm": 373.35628271102905,
+            "bearing_sheet_gap_mm": 2.9802322387695312e-05,
+            "Left_lacing_setback_mm": 252.98094749450684,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 247.54339456558228,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.000389139501066893,
+            "plane_front_mm": 373.80075454711914,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 253.08336317539215,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 248.87897074222565,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0004380616189791908,
+            "plane_front_mm": 374.1472363471985,
+            "bearing_sheet_gap_mm": 3.071953003086492e-05,
+            "Left_lacing_setback_mm": 253.16883623600006,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 249.999038875103,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00039913334148877766,
+            "plane_front_mm": 374.39554929733276,
+            "bearing_sheet_gap_mm": 2.9802322387695312e-05,
+            "Left_lacing_setback_mm": 253.23718786239624,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 250.89844316244125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00046071141923675896,
+            "plane_front_mm": 374.5502829551697,
+            "bearing_sheet_gap_mm": 3.071953003086492e-05,
+            "Left_lacing_setback_mm": 253.2888725399971,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.58198177814484,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00046996865421533585,
+            "plane_front_mm": 374.62177872657776,
+            "bearing_sheet_gap_mm": 3.071953003086492e-05,
+            "Left_lacing_setback_mm": 253.32530587911606,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.06415355205536,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00039935835616233817,
+            "plane_front_mm": 374.6243715286255,
+            "bearing_sheet_gap_mm": 2.9802322387695312e-05,
+            "Left_lacing_setback_mm": 253.3482164144516,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.36814469099045,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00037267031416376994,
+            "plane_front_mm": 374.57743287086487,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36003303527832,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.5257170200348,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0002700146808365389,
+            "plane_front_mm": 374.5041489601135,
+            "bearing_sheet_gap_mm": 7.450580596923828e-06,
+            "Left_lacing_setback_mm": 253.36382538080215,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.57569551467896,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0004161005051628308,
+            "plane_front_mm": 374.4305968284607,
+            "bearing_sheet_gap_mm": 3.071953003086492e-05,
+            "Left_lacing_setback_mm": 253.36283445358276,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.5627613067627,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0003310217095986445,
+            "plane_front_mm": 374.3858337402344,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36088240146637,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53695249557495,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0004815397005586419,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00029845111271242786,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0003626171292125946,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0003554394538696215,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00020062967109879537,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00039503348148173245,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00043436600094537425,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00023512578195550304,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0001352383662833745,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.000244417293515653,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00022487034812002094,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00021783549186693563,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00023991205466700194,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0002909868328515586,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0001729183622956043,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0002516063659641077,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0002625504009756696,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00020668932165790466,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0002370512390825752,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00018595352457850822,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00017786220496418537,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0001382796597226843,
+            "plane_front_mm": 374.3826150894165,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36074829101562,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53425538539886,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0002343869596188597,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.360778093338,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53428518772125,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0005004939680475218,
+            "plane_front_mm": 374.3826746940613,
+            "bearing_sheet_gap_mm": 0.0,
+            "Left_lacing_setback_mm": 253.36076319217682,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.53427028656006,
+            "Right_sheet_triangle_pairs": 0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -5e-05,
+            0.00024
+          ],
+          "plane_front_mm": [
+            356.59915,
+            384.09963
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            247.88217,
+            273.74909
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            235.79486,
+            286.54891
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00179,
+            2.81224
+          ],
+          "plane_front_mm": [
+            450.42726,
+            475.2602
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            1e-05
+          ],
+          "Left_lacing_setback_mm": [
+            272.43918,
+            294.57235
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            257.41629,
+            308.08349
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -6e-05,
+            0.00034
+          ],
+          "plane_front_mm": [
+            356.96122,
+            398.23401
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            247.97274,
+            273.74908
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            235.79489,
+            286.5489
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00135,
+            0.00047
+          ],
+          "plane_front_mm": [
+            404.46809,
+            431.02306
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            263.14625,
+            287.69818
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            249.82747,
+            300.86422
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "aa198ee00e804355440997c457bd145cbb54a528772f00e086a72eb497a1f7b8",
+    "triangles_by_section": {
+      "crescent hand": 319,
+      "Ivory mask": 499,
+      "Right protective boot": 132,
+      "Left protective boot": 132,
+      "Rear apron": 206,
+      "Right crescent hand": 160,
+      "Rust folded hood": 510,
+      "open ear": 56,
+      "Knotted sash ends": 179,
+      "side lacing": 192,
+      "Left side lacing": 96,
+      "Right side lacing": 96,
+      "Striped sash": 384,
+      "Carrying face": 206,
+      "Horn mask seat": 115,
+      "gathered breeches": 328,
+      "Left crescent hand": 159
+    },
+    "sheet_fixture": {
+      "width_m": 0.6,
+      "height_m": 0.42,
+      "motion": "continuous orientation from animated hips; translated per pose to maximal front projection on measured apron",
+      "contact": "two triangles centered at the sampled bearing point; conservative infinite-plane setback also calculated"
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_432_carry": {
+        "frames": 65,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00061,
+            -0.00023
+          ],
+          "plane_front_mm": [
+            367.75962,
+            379.35665
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            251.59175,
+            270.1973
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            246.13141,
+            267.9821
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0004952851782036305,
+            "plane_front_mm": 379.3566524982429,
+            "bearing_sheet_gap_mm": 8.278959739982383e-06,
+            "Left_lacing_setback_mm": 251.59175468322059,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 267.98209769519264,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00037131309227333986,
+            "plane_front_mm": 378.75169515609485,
+            "bearing_sheet_gap_mm": 1.484544043250935e-05,
+            "Left_lacing_setback_mm": 252.5480963074803,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 265.81356150897415,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00027404831826061127,
+            "plane_front_mm": 378.1165182590464,
+            "bearing_sheet_gap_mm": 3.128945991193177e-07,
+            "Left_lacing_setback_mm": 253.54131830569287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 263.54825718196446,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00034159575079684146,
+            "plane_front_mm": 377.45642662048033,
+            "bearing_sheet_gap_mm": 5.699547500626068e-07,
+            "Left_lacing_setback_mm": 254.56146670218655,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 261.2073741653763,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0002695020384635427,
+            "plane_front_mm": 376.7777085304231,
+            "bearing_sheet_gap_mm": 4.916657303510874e-06,
+            "Left_lacing_setback_mm": 255.5981106841212,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 258.81364418061617,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0003278167923781439,
+            "plane_front_mm": 376.08119845390104,
+            "bearing_sheet_gap_mm": 3.6289549143475597e-06,
+            "Left_lacing_setback_mm": 256.64128137465843,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.38929976018204,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0003041137119907944,
+            "plane_front_mm": 375.34919381141526,
+            "bearing_sheet_gap_mm": 1.0334275657442049e-05,
+            "Left_lacing_setback_mm": 257.6755709731233,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 253.9701930979112,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0003145802054405067,
+            "plane_front_mm": 374.5951354503603,
+            "bearing_sheet_gap_mm": 3.0475547418973292e-05,
+            "Left_lacing_setback_mm": 258.67844892379105,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.6097672084177,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0002742900733210263,
+            "plane_front_mm": 374.8126626014684,
+            "bearing_sheet_gap_mm": 1.4241571477668913e-05,
+            "Left_lacing_setback_mm": 260.6048859440905,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 250.3360084989855,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00024998453795888054,
+            "plane_front_mm": 375.25877356529,
+            "bearing_sheet_gap_mm": 8.393215011892607e-06,
+            "Left_lacing_setback_mm": 262.67654968138953,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 249.4367830255836,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0003512780892833689,
+            "plane_front_mm": 375.6165206432323,
+            "bearing_sheet_gap_mm": 2.7253399537130463e-06,
+            "Left_lacing_setback_mm": 264.54564703341873,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 248.62139148505662,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00030675494144816184,
+            "plane_front_mm": 375.87955594062566,
+            "bearing_sheet_gap_mm": 9.838359460445645e-06,
+            "Left_lacing_setback_mm": 266.17935074206605,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 247.90530128272465,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0003994757094005763,
+            "plane_front_mm": 376.04400515556074,
+            "bearing_sheet_gap_mm": 1.3667396103755891e-05,
+            "Left_lacing_setback_mm": 267.5527386152368,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 247.3010591963139,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00035424386624072213,
+            "plane_front_mm": 376.10760331153733,
+            "bearing_sheet_gap_mm": 3.14671950718548e-05,
+            "Left_lacing_setback_mm": 268.6477504455706,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.8177251318297,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0004369704242890293,
+            "plane_front_mm": 376.07058882713073,
+            "bearing_sheet_gap_mm": 1.248334768888526e-05,
+            "Left_lacing_setback_mm": 269.4543577515731,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.4607678154327,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00029336354145925725,
+            "plane_front_mm": 375.93451142310835,
+            "bearing_sheet_gap_mm": 1.3126552289577376e-05,
+            "Left_lacing_setback_mm": 269.9693865859159,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.23249692710309,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0004242522209096933,
+            "plane_front_mm": 375.7029175758349,
+            "bearing_sheet_gap_mm": 3.13225534398498e-05,
+            "Left_lacing_setback_mm": 270.19729984637263,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.1314074495653,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0004768157566559239,
+            "plane_front_mm": 375.3812313079815,
+            "bearing_sheet_gap_mm": 4.5465426978807955e-06,
+            "Left_lacing_setback_mm": 270.1486103021721,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.15299923213462,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0005103540274831175,
+            "plane_front_mm": 374.9763965606666,
+            "bearing_sheet_gap_mm": 3.1024185886963096e-05,
+            "Left_lacing_setback_mm": 269.84087152119895,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.2895385721543,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0004946700187247188,
+            "plane_front_mm": 374.49643015861324,
+            "bearing_sheet_gap_mm": 3.895731737202368e-06,
+            "Left_lacing_setback_mm": 269.29640544291624,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.5307138660745,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0005583011670751148,
+            "plane_front_mm": 373.9513158798191,
+            "bearing_sheet_gap_mm": 3.199964737632399e-05,
+            "Left_lacing_setback_mm": 268.5430697881799,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.8639783361759,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00040330925799025863,
+            "plane_front_mm": 373.3509480953191,
+            "bearing_sheet_gap_mm": 1.4406893455998215e-05,
+            "Left_lacing_setback_mm": 267.6116429054379,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 247.2750268677083,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00042283943457732676,
+            "plane_front_mm": 372.7071285247781,
+            "bearing_sheet_gap_mm": 4.025594080303563e-06,
+            "Left_lacing_setback_mm": 266.5366656863318,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 247.74836225303127,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0005285476731842209,
+            "plane_front_mm": 372.03162908553986,
+            "bearing_sheet_gap_mm": 3.0066161116337753e-05,
+            "Left_lacing_setback_mm": 265.35421384211764,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 248.26736224683367,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0004620125935161923,
+            "plane_front_mm": 371.33669853210296,
+            "bearing_sheet_gap_mm": 1.34900730586196e-05,
+            "Left_lacing_setback_mm": 264.1010783397786,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 248.81567282470064,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0005167683525542088,
+            "plane_front_mm": 370.6346154212927,
+            "bearing_sheet_gap_mm": 1.125235371546296e-05,
+            "Left_lacing_setback_mm": 262.81429601546535,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 249.37681330235705,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00040627503494761186,
+            "plane_front_mm": 369.9376285076122,
+            "bearing_sheet_gap_mm": 2.710720536924782e-06,
+            "Left_lacing_setback_mm": 261.52923477527054,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 249.93534607680596,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.000498344547850138,
+            "plane_front_mm": 369.25718188285623,
+            "bearing_sheet_gap_mm": 2.3720758690615185e-07,
+            "Left_lacing_setback_mm": 260.27920616504,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 250.47688407691265,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0004542561669040879,
+            "plane_front_mm": 368.60412359237426,
+            "bearing_sheet_gap_mm": 1.1159549728745333e-05,
+            "Left_lacing_setback_mm": 259.09437758561205,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 250.98858995230898,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0005698759082406468,
+            "plane_front_mm": 368.5088753700224,
+            "bearing_sheet_gap_mm": 4.6945274334575515e-06,
+            "Left_lacing_setback_mm": 258.5213385307433,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.98044104369487,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0005766477215729537,
+            "plane_front_mm": 368.501842021939,
+            "bearing_sheet_gap_mm": 7.65680852055084e-07,
+            "Left_lacing_setback_mm": 258.103085287773,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.96603364737845,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.000614119073816255,
+            "plane_front_mm": 368.4732317924471,
+            "bearing_sheet_gap_mm": 6.436550847865874e-06,
+            "Left_lacing_setback_mm": 257.7388115012285,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 253.82187438996678,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0005833154546053265,
+            "plane_front_mm": 368.42298507690236,
+            "bearing_sheet_gap_mm": 3.0024889241531127e-05,
+            "Left_lacing_setback_mm": 257.432778903209,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 254.53962607177232,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0004862160949414829,
+            "plane_front_mm": 368.3524727821319,
+            "bearing_sheet_gap_mm": 1.2795311477020732e-06,
+            "Left_lacing_setback_mm": 257.1866638743496,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 255.1157347658477,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.000559869249627809,
+            "plane_front_mm": 368.2650029659241,
+            "bearing_sheet_gap_mm": 1.9630590486485744e-06,
+            "Left_lacing_setback_mm": 256.9993860804681,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 255.5536351898514,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0005976141324026685,
+            "plane_front_mm": 368.16543340682784,
+            "bearing_sheet_gap_mm": 1.5767511740705231e-06,
+            "Left_lacing_setback_mm": 256.8671531760323,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 255.86246175559313,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0005694262767974578,
+            "plane_front_mm": 368.0602610111208,
+            "bearing_sheet_gap_mm": 3.0706505782518434e-05,
+            "Left_lacing_setback_mm": 256.78378117915184,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.0571528771723,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00043180904185646796,
+            "plane_front_mm": 367.95738339423946,
+            "bearing_sheet_gap_mm": 3.0178789245383086e-05,
+            "Left_lacing_setback_mm": 256.7404188000787,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.15804118903617,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0005429905627352127,
+            "plane_front_mm": 367.86642670631113,
+            "bearing_sheet_gap_mm": 3.7976377598170075e-06,
+            "Left_lacing_setback_mm": 256.72679168816586,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1900563338583,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0005528861493075965,
+            "plane_front_mm": 367.7975237369511,
+            "bearing_sheet_gap_mm": 3.2406056504896696e-05,
+            "Left_lacing_setback_mm": 256.73030091162735,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1818606952038,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0004936092636853573,
+            "plane_front_mm": 367.76185035705373,
+            "bearing_sheet_gap_mm": 2.597033699203166e-06,
+            "Left_lacing_setback_mm": 256.7373789631951,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1652459004716,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0005054683924754499,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 4.192756364318484e-06,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.000492958008635469,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0004919126013191999,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0005659379098688078,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00044975143964620656,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0005538652203540551,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0005227603310231643,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0003337844987072458,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00036973483474866953,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0005484999974214588,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0004915492581858416,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0004403456728141464,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00041476283740848885,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0004098220927062357,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0004267470501417847,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 3.0095808511987343e-05,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00029004417001488036,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 4.192756364318484e-06,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00030843676768199657,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 4.192756364318484e-06,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00039144796915024926,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 4.192756364318484e-06,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00032222703794104746,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 4.192756364318484e-06,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0004379950269139954,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 4.192756364318484e-06,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0003778981465529796,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 4.192756364318484e-06,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00023356432166110608,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 4.192756364318484e-06,
+            "Left_lacing_setback_mm": 256.73816872473753,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635769704197,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00040098387898979126,
+            "plane_front_mm": 367.7596151828747,
+            "bearing_sheet_gap_mm": 4.192756364318484e-06,
+            "Left_lacing_setback_mm": 256.73813892241515,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1635471680973,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0005772288886873866,
+            "plane_front_mm": 367.75970458984233,
+            "bearing_sheet_gap_mm": 1.2173018149042036e-05,
+            "Left_lacing_setback_mm": 256.7381687247371,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.16358442100164,
+            "Right_sheet_triangle_pairs": 0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00022,
+            8e-05
+          ],
+          "plane_front_mm": [
+            355.29315,
+            367.63703
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            244.19547,
+            270.53335
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            238.16173,
+            275.15602
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00196,
+            2.81211
+          ],
+          "plane_front_mm": [
+            448.37692,
+            459.01489
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            1e-05
+          ],
+          "Left_lacing_setback_mm": [
+            270.37332,
+            300.23809
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            263.54724,
+            305.49864
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00033,
+            0.00022
+          ],
+          "plane_front_mm": [
+            351.78901,
+            381.77317
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            4e-05
+          ],
+          "Left_lacing_setback_mm": [
+            244.28174,
+            270.53336
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            238.16172,
+            275.1561
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00154,
+            0.00029
+          ],
+          "plane_front_mm": [
+            403.38266,
+            414.60734
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            260.94953,
+            290.73423
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            254.0211,
+            294.92694
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "5d6e1e2095f537cee099413d11bda6b65f8d18d27797122868bd911762ca573a",
+    "triangles_by_section": {
+      "crescent hand": 26,
+      "Ivory mask": 80,
+      "Right protective boot": 56,
+      "Left protective boot": 56,
+      "Rear apron": 48,
+      "Right crescent hand": 14,
+      "Rust folded hood": 80,
+      "open ear": 12,
+      "Knotted sash ends": 16,
+      "side lacing": 48,
+      "Left side lacing": 24,
+      "Right side lacing": 24,
+      "Striped sash": 64,
+      "Carrying face": 48,
+      "Horn mask seat": 14,
+      "gathered breeches": 80,
+      "Left crescent hand": 12
+    },
+    "sheet_fixture": {
+      "width_m": 0.6,
+      "height_m": 0.42,
+      "motion": "continuous orientation from animated hips; translated per pose to maximal front projection on measured apron",
+      "contact": "two triangles centered at the sampled bearing point; conservative infinite-plane setback also calculated"
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_432_carry": {
+        "frames": 65,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00057,
+            -0.00019
+          ],
+          "plane_front_mm": [
+            364.84271,
+            376.1076
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            239.66472,
+            267.98868
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            244.07037,
+            256.18129
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0004547347884908959,
+            "plane_front_mm": 369.62810158729263,
+            "bearing_sheet_gap_mm": 3.0152136787364725e-05,
+            "Left_lacing_setback_mm": 239.66471623985686,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 256.1812870289193,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00033993200077020447,
+            "plane_front_mm": 370.27776241302246,
+            "bearing_sheet_gap_mm": 1.1245049336139346e-05,
+            "Left_lacing_setback_mm": 241.87449884026015,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 255.26787565005927,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00023357168288384855,
+            "plane_front_mm": 370.95087766647123,
+            "bearing_sheet_gap_mm": 3.836390760625363e-06,
+            "Left_lacing_setback_mm": 244.17486559955887,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 254.3114669705751,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0003017544827343954,
+            "plane_front_mm": 371.6402351856205,
+            "bearing_sheet_gap_mm": 1.0834078523203061e-05,
+            "Left_lacing_setback_mm": 246.54336046783865,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 253.32071111453658,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00022974938929110067,
+            "plane_front_mm": 372.3389208316779,
+            "bearing_sheet_gap_mm": 9.930346323017147e-06,
+            "Left_lacing_setback_mm": 248.95635020344403,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 252.30513737453137,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00028691675879599643,
+            "plane_front_mm": 373.0348050594306,
+            "bearing_sheet_gap_mm": 9.842089809808385e-06,
+            "Left_lacing_setback_mm": 251.3909093698737,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.2740366245601,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00026366677730038646,
+            "plane_front_mm": 373.6895918846116,
+            "bearing_sheet_gap_mm": 1.195637722162246e-05,
+            "Left_lacing_setback_mm": 253.811088915754,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 250.24263785136947,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0002680223190054676,
+            "plane_front_mm": 374.28623437881157,
+            "bearing_sheet_gap_mm": 1.1516050335558248e-06,
+            "Left_lacing_setback_mm": 256.1638630589722,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 249.23387394202788,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00023516309965998516,
+            "plane_front_mm": 374.8126626014684,
+            "bearing_sheet_gap_mm": 1.4241571477668913e-05,
+            "Left_lacing_setback_mm": 258.3984933456646,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 248.26999233020263,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00020934049871357274,
+            "plane_front_mm": 375.25877356529,
+            "bearing_sheet_gap_mm": 8.393215011892607e-06,
+            "Left_lacing_setback_mm": 260.46959083883735,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 247.3717503334395,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00031121516030907515,
+            "plane_front_mm": 375.6165206432323,
+            "bearing_sheet_gap_mm": 2.7253399537130463e-06,
+            "Left_lacing_setback_mm": 262.33818900196655,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.55728266490655,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0002670022922757198,
+            "plane_front_mm": 375.87955594062566,
+            "bearing_sheet_gap_mm": 9.838359460445645e-06,
+            "Left_lacing_setback_mm": 263.971520181584,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 245.84205672992383,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0003613629928622686,
+            "plane_front_mm": 376.04400515556074,
+            "bearing_sheet_gap_mm": 1.3667396103755891e-05,
+            "Left_lacing_setback_mm": 265.3446174821124,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 245.23852989925038,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0003133043833258853,
+            "plane_front_mm": 376.10760331153733,
+            "bearing_sheet_gap_mm": 3.14671950718548e-05,
+            "Left_lacing_setback_mm": 266.43941324560797,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 244.75579188121392,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00039756744740770955,
+            "plane_front_mm": 376.07058882713073,
+            "bearing_sheet_gap_mm": 1.248334768888526e-05,
+            "Left_lacing_setback_mm": 267.245864089418,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 244.39929650081393,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0002462245447532041,
+            "plane_front_mm": 375.93451142310835,
+            "bearing_sheet_gap_mm": 1.3126552289577376e-05,
+            "Left_lacing_setback_mm": 267.7608184179539,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 244.1713385368694,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0003843321110252873,
+            "plane_front_mm": 375.7029175758349,
+            "bearing_sheet_gap_mm": 3.13225534398498e-05,
+            "Left_lacing_setback_mm": 267.98867952434915,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 244.07036826862117,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0004378116500447504,
+            "plane_front_mm": 375.3812313079815,
+            "bearing_sheet_gap_mm": 4.5465426978807955e-06,
+            "Left_lacing_setback_mm": 267.9400123318895,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 244.0919302488681,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0004720098445432086,
+            "plane_front_mm": 374.9763965606666,
+            "bearing_sheet_gap_mm": 3.1024185886963096e-05,
+            "Left_lacing_setback_mm": 267.63230335323783,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 244.22830567611464,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00045668531356568565,
+            "plane_front_mm": 374.49643015861324,
+            "bearing_sheet_gap_mm": 3.895731737202368e-06,
+            "Left_lacing_setback_mm": 267.08795648424467,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 244.46915314449035,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0005199816541789914,
+            "plane_front_mm": 373.9513158798191,
+            "bearing_sheet_gap_mm": 3.199964737632399e-05,
+            "Left_lacing_setback_mm": 266.3347474893802,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 244.80201528323775,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00036644735246227356,
+            "plane_front_mm": 373.3509480953191,
+            "bearing_sheet_gap_mm": 1.4406893455998215e-05,
+            "Left_lacing_setback_mm": 265.4035068711514,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 245.21252737296717,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00038497296372952405,
+            "plane_front_mm": 372.7071285247781,
+            "bearing_sheet_gap_mm": 4.025594080303563e-06,
+            "Left_lacing_setback_mm": 264.3287531694632,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 245.68528161300358,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0004905235755359172,
+            "plane_front_mm": 372.03162908553986,
+            "bearing_sheet_gap_mm": 3.0066161116337753e-05,
+            "Left_lacing_setback_mm": 263.14656209556995,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.20366320861643,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0004178726840109448,
+            "plane_front_mm": 371.33669853210296,
+            "bearing_sheet_gap_mm": 1.34900730586196e-05,
+            "Left_lacing_setback_mm": 261.89373206703715,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 246.75134793771326,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0004710870769031317,
+            "plane_front_mm": 370.6346154212927,
+            "bearing_sheet_gap_mm": 1.125235371546296e-05,
+            "Left_lacing_setback_mm": 260.6072999200102,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 247.31184766543834,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0003685365754790837,
+            "plane_front_mm": 369.9376285076122,
+            "bearing_sheet_gap_mm": 2.710720536924782e-06,
+            "Left_lacing_setback_mm": 259.3225814065219,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 247.8697769428589,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00046262027808552375,
+            "plane_front_mm": 369.25718188285623,
+            "bearing_sheet_gap_mm": 2.3720758690615185e-07,
+            "Left_lacing_setback_mm": 258.07292532532216,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 248.41073379767903,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.000415966269429191,
+            "plane_front_mm": 368.60412359237426,
+            "bearing_sheet_gap_mm": 1.1159549728745333e-05,
+            "Left_lacing_setback_mm": 256.8884543737646,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 248.92193303359656,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0005318123612596537,
+            "plane_front_mm": 367.98802018165276,
+            "bearing_sheet_gap_mm": 2.98627220729486e-05,
+            "Left_lacing_setback_mm": 255.79493265955344,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 249.3924446488722,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0005399829205998685,
+            "plane_front_mm": 367.4171566963172,
+            "bearing_sheet_gap_mm": 9.765884101398115e-06,
+            "Left_lacing_setback_mm": 254.81317710487812,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 249.8137824322096,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0005692701279258472,
+            "plane_front_mm": 366.8985664844488,
+            "bearing_sheet_gap_mm": 3.2940015159965697e-05,
+            "Left_lacing_setback_mm": 253.959221359181,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 250.17932281745576,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.000547010131413117,
+            "plane_front_mm": 366.4371669292434,
+            "bearing_sheet_gap_mm": 3.2138640193579704e-05,
+            "Left_lacing_setback_mm": 253.24229669182168,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 250.48563853753797,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0004512010605139949,
+            "plane_front_mm": 366.0364747047397,
+            "bearing_sheet_gap_mm": 9.878220907921786e-06,
+            "Left_lacing_setback_mm": 252.6662178000682,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 250.7313512350428,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0005154978452992509,
+            "plane_front_mm": 365.69797992706026,
+            "bearing_sheet_gap_mm": 9.147989032953774e-06,
+            "Left_lacing_setback_mm": 252.2280715069058,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 250.91805533422112,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.000561978538371477,
+            "plane_front_mm": 365.42126536369096,
+            "bearing_sheet_gap_mm": 3.059300013319444e-05,
+            "Left_lacing_setback_mm": 251.91882025806794,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.04962513698086,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0005333671992957534,
+            "plane_front_mm": 365.2044236659981,
+            "bearing_sheet_gap_mm": 3.0471486667238423e-05,
+            "Left_lacing_setback_mm": 251.72385346500852,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.1325724507682,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.000395695650468042,
+            "plane_front_mm": 365.04366993903926,
+            "bearing_sheet_gap_mm": 3.0038261655818133e-05,
+            "Left_lacing_setback_mm": 251.62264477817942,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.17555485023223,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0005037550181441475,
+            "plane_front_mm": 364.93432521819796,
+            "bearing_sheet_gap_mm": 3.167571094309096e-05,
+            "Left_lacing_setback_mm": 251.5906445345148,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.18915961039963,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.000507785955505824,
+            "plane_front_mm": 364.87013101577503,
+            "bearing_sheet_gap_mm": 3.324015551697812e-05,
+            "Left_lacing_setback_mm": 251.59886997549486,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.1856801892628,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0004550828407445806,
+            "plane_front_mm": 364.8439943790424,
+            "bearing_sheet_gap_mm": 3.0182160770664268e-05,
+            "Left_lacing_setback_mm": 251.6154624184847,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.17860958827592,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00046854756874381565,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00045480589960789075,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.000447757940946758,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0005190549927647226,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0004037352141494921,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0005149645403434988,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00048460822199558606,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00029332267104109633,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0003300216349089169,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0005084913254904677,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.000450338916380133,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0004009821168438066,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0003734787696885178,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00036111708823227673,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00038663495161017636,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0002495331727914163,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0002605290774226887,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00035021304256588337,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00028538335072880727,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0003969423687522067,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0003362101210768742,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00019116720295642153,
+            "plane_front_mm": 364.8427128791785,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61720585434227,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00035864098890669993,
+            "plane_front_mm": 364.8427426815009,
+            "bearing_sheet_gap_mm": 1.0378123249665805e-05,
+            "Left_lacing_setback_mm": 251.61721330492287,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.177879431378,
+            "Right_sheet_triangle_pairs": 0
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0005385744543673354,
+            "plane_front_mm": 364.8428320884672,
+            "bearing_sheet_gap_mm": 4.85376006054139e-06,
+            "Left_lacing_setback_mm": 251.61725055782412,
+            "Left_sheet_triangle_pairs": 0,
+            "Right_lacing_setback_mm": 251.17791668428103,
+            "Right_sheet_triangle_pairs": 0
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00019,
+            9e-05
+          ],
+          "plane_front_mm": [
+            346.29646,
+            360.79657
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            221.52074,
+            271.2238
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            235.64764,
+            256.26668
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00188,
+            2.81211
+          ],
+          "plane_front_mm": [
+            439.95434,
+            452.87222
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            1e-05
+          ],
+          "Left_lacing_setback_mm": [
+            249.32571,
+            298.0635
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            261.54782,
+            284.39695
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00028,
+            0.00025
+          ],
+          "plane_front_mm": [
+            349.36815,
+            368.89031
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            221.52071,
+            271.22378
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            235.64758,
+            256.26665
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Carrying face/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carrying face/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear apron/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/gathered breeches": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Knotted sash ends": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side lacing/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/Horn mask seat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Horn mask seat/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rust folded hood/open ear": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Ivory mask/Rust folded hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right protective boot/Left protective boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00148,
+            0.00031
+          ],
+          "plane_front_mm": [
+            394.22756,
+            408.04088
+          ],
+          "bearing_sheet_gap_mm": [
+            0.0,
+            3e-05
+          ],
+          "Left_lacing_setback_mm": [
+            238.75241,
+            288.53598
+          ],
+          "Left_sheet_triangle_pairs": [
+            0,
+            0
+          ],
+          "Right_lacing_setback_mm": [
+            251.98263,
+            274.08773
+          ],
+          "Right_sheet_triangle_pairs": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

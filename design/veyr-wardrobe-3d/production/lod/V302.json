@@ -1,0 +1,30 @@
+{
+  "id": "V302",
+  "close_sha256": "78b9e7b2f1941ba285a1cb065ec59e6b96d4391b2d189cea4bb0e9156e7351ec",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "7f89a8e6af76268c8059fbb54e615efae25b3a19b33c2ac1646fecdb508a3c13",
+      "triangles": 5000,
+      "bytes": 671284
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "9765bbb4f37aee6a052a7839814a5ba9db854a8d4a42ec892ecd998068b75ab3",
+      "triangles": 900,
+      "bytes": 366536
+    }
+  },
+  "validation": "lod/evidence/V302-validation.json",
+  "silhouette": "lod/evidence/V302-silhouettes.json",
+  "render": "lod/evidence/V302-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V302-silhouettes.json",
+  "switch_measurements": "lod/evidence/V302-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Lacemaker Beneath the Square. 2,724 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V302-validation.json": "0a8e554b39824717080bac1405f19130dc69593cd86d23094b91ca41e8b84fb4",
+    "lod/evidence/V302-silhouettes.json": "4af735df085ba3c07ab7ba0d6d5031ca86434bc3c6cd86f24303fb00519768cd",
+    "lod/evidence/V302-silhouettes.jpg": "4b5978fd1088ffed0723f66ecad7ea22d11b1e7a987bcb8aba965177d4c64222"
+  }
+}

@@ -1,0 +1,3195 @@
+{
+  "id": "V107",
+  "scenario": "unguarded",
+  "sha256": "c693c8e4f464bb1428d18ab5cc4e55cd76095020ca6bfd78e97a849523f568f5",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V107_deploy": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "White tipped brush": {
+      "peak_mm": 16.125328063964844,
+      "over_0_1mm": 809,
+      "over_1mm": 801,
+      "phase_peak_mm": {
+        "0": 16.125328063964844,
+        "2": 16.007150650024414,
+        "6": 15.215897560119629
+      }
+    },
+    "Left hinged silk 2": {
+      "peak_mm": 18.75328826904297,
+      "over_0_1mm": 809,
+      "over_1mm": 809,
+      "phase_peak_mm": {
+        "0": 18.75328826904297,
+        "2": 18.170209884643555,
+        "6": 16.055702209472656
+      }
+    },
+    "Left hinged silk 3": {
+      "peak_mm": 17.7268123626709,
+      "over_0_1mm": 809,
+      "over_1mm": 809,
+      "phase_peak_mm": {
+        "0": 17.7268123626709,
+        "2": 17.14531707763672,
+        "6": 14.938650131225586
+      }
+    },
+    "Left hinged silk 4": {
+      "peak_mm": 15.039188385009766,
+      "over_0_1mm": 809,
+      "over_1mm": 809,
+      "phase_peak_mm": {
+        "0": 15.039188385009766,
+        "2": 14.484732627868652,
+        "6": 12.401405334472656
+      }
+    },
+    "Left hinged silk 5": {
+      "peak_mm": 16.058666229248047,
+      "over_0_1mm": 809,
+      "over_1mm": 809,
+      "phase_peak_mm": {
+        "0": 16.058666229248047,
+        "2": 15.42385196685791,
+        "6": 13.15077018737793
+      }
+    },
+    "Right hinged silk 2": {
+      "peak_mm": 20.590431213378906,
+      "over_0_1mm": 809,
+      "over_1mm": 808,
+      "phase_peak_mm": {
+        "0": 20.590431213378906,
+        "2": 19.83617401123047,
+        "6": 17.795429229736328
+      }
+    },
+    "Right hinged silk 3": {
+      "peak_mm": 19.474061965942383,
+      "over_0_1mm": 809,
+      "over_1mm": 807,
+      "phase_peak_mm": {
+        "0": 19.474061965942383,
+        "2": 18.673402786254883,
+        "6": 16.620128631591797
+      }
+    },
+    "Right hinged silk 4": {
+      "peak_mm": 16.949752807617188,
+      "over_0_1mm": 809,
+      "over_1mm": 806,
+      "phase_peak_mm": {
+        "0": 16.949752807617188,
+        "2": 16.133922576904297,
+        "6": 14.130757331848145
+      }
+    },
+    "Right hinged silk 5": {
+      "peak_mm": 18.49570655822754,
+      "over_0_1mm": 809,
+      "over_1mm": 806,
+      "phase_peak_mm": {
+        "0": 18.49570655822754,
+        "2": 17.55911636352539,
+        "6": 15.089797973632812
+      }
+    }
+  },
+  "pairs": {
+    "White tipped brush / Left hinged silk 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left hinged silk 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left hinged silk 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right hinged silk 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right hinged silk 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right hinged silk 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left hinged silk 3": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left hinged silk 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right hinged silk 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right hinged silk 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right hinged silk 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left hinged silk 4": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right hinged silk 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right hinged silk 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right hinged silk 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left hinged silk 5": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right hinged silk 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right hinged silk 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right hinged silk 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right hinged silk 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right hinged silk 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right hinged silk 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right hinged silk 3": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right hinged silk 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right hinged silk 4": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right hinged silk 5": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right hinged silk 5": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Cartridge belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Joined seat and folded trousers": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 101,
+      "examples": [
+        {
+          "sample": [
+            "action_V107_deploy",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              711,
+              121
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              680,
+              166
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              680,
+              166
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            15,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              577,
+              121
+            ],
+            [
+              622,
+              121
+            ],
+            [
+              623,
+              121
+            ],
+            [
+              683,
+              166
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            16,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              577,
+              121
+            ],
+            [
+              622,
+              121
+            ],
+            [
+              623,
+              121
+            ],
+            [
+              683,
+              166
+            ]
+          ]
+        }
+      ]
+    },
+    "White tipped brush / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Orange hinge plates": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Plum yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / Tall zip collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "White tipped brush / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left hinged silk 1": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 211,
+      "examples": [
+        {
+          "sample": [
+            "action_V107_deploy",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              15
+            ],
+            [
+              8,
+              109
+            ],
+            [
+              9,
+              15
+            ],
+            [
+              9,
+              100
+            ],
+            [
+              9,
+              101
+            ],
+            [
+              9,
+              103
+            ],
+            [
+              9,
+              108
+            ],
+            [
+              9,
+              109
+            ],
+            [
+              10,
+              103
+            ],
+            [
+              10,
+              110
+            ],
+            [
+              10,
+              113
+            ],
+            [
+              16,
+              23
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              109
+            ],
+            [
+              9,
+              100
+            ],
+            [
+              9,
+              101
+            ],
+            [
+              9,
+              103
+            ],
+            [
+              9,
+              108
+            ],
+            [
+              9,
+              109
+            ],
+            [
+              9,
+              110
+            ],
+            [
+              10,
+              110
+            ],
+            [
+              10,
+              113
+            ],
+            [
+              16,
+              23
+            ],
+            [
+              16,
+              117
+            ],
+            [
+              16,
+              121
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              109
+            ],
+            [
+              9,
+              100
+            ],
+            [
+              9,
+              101
+            ],
+            [
+              9,
+              103
+            ],
+            [
+              9,
+              108
+            ],
+            [
+              9,
+              109
+            ],
+            [
+              9,
+              110
+            ],
+            [
+              10,
+              110
+            ],
+            [
+              16,
+              117
+            ],
+            [
+              16,
+              121
+            ],
+            [
+              17,
+              14
+            ],
+            [
+              17,
+              15
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              108
+            ],
+            [
+              8,
+              109
+            ],
+            [
+              9,
+              100
+            ],
+            [
+              9,
+              101
+            ],
+            [
+              9,
+              103
+            ],
+            [
+              9,
+              108
+            ],
+            [
+              9,
+              110
+            ],
+            [
+              10,
+              110
+            ],
+            [
+              16,
+              117
+            ],
+            [
+              16,
+              118
+            ],
+            [
+              17,
+              14
+            ],
+            [
+              17,
+              15
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              108
+            ],
+            [
+              8,
+              111
+            ],
+            [
+              9,
+              108
+            ],
+            [
+              9,
+              111
+            ],
+            [
+              16,
+              116
+            ],
+            [
+              16,
+              118
+            ],
+            [
+              16,
+              119
+            ],
+            [
+              17,
+              14
+            ],
+            [
+              17,
+              15
+            ],
+            [
+              17,
+              23
+            ],
+            [
+              17,
+              108
+            ],
+            [
+              17,
+              109
+            ]
+          ]
+        }
+      ]
+    },
+    "Left hinged silk 2 / Right hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Cartridge belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left hinge tab": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 414,
+      "examples": [
+        {
+          "sample": [
+            "action_V107_deploy",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              27
+            ],
+            [
+              8,
+              28
+            ],
+            [
+              8,
+              90
+            ],
+            [
+              168,
+              107
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              27
+            ],
+            [
+              8,
+              28
+            ],
+            [
+              8,
+              90
+            ],
+            [
+              168,
+              107
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              89
+            ],
+            [
+              8,
+              90
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              79
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              79
+            ]
+          ]
+        }
+      ]
+    },
+    "Left hinged silk 2 / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Orange hinge plates": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Plum yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / Tall zip collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 2 / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Cartridge belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Orange hinge plates": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Plum yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / Tall zip collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 3 / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Cartridge belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Orange hinge plates": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Plum yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / Tall zip collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 4 / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Cartridge belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Orange hinge plates": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Plum yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / Tall zip collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left hinged silk 5 / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right hinged silk 1": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 256,
+      "examples": [
+        {
+          "sample": [
+            "action_V107_deploy",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              100
+            ],
+            [
+              8,
+              101
+            ],
+            [
+              8,
+              103
+            ],
+            [
+              8,
+              108
+            ],
+            [
+              8,
+              110
+            ],
+            [
+              8,
+              111
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              100
+            ],
+            [
+              8,
+              101
+            ],
+            [
+              8,
+              103
+            ],
+            [
+              8,
+              108
+            ],
+            [
+              8,
+              110
+            ],
+            [
+              8,
+              111
+            ],
+            [
+              9,
+              108
+            ],
+            [
+              9,
+              111
+            ],
+            [
+              11,
+              101
+            ],
+            [
+              11,
+              108
+            ],
+            [
+              16,
+              108
+            ],
+            [
+              16,
+              111
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              9,
+              111
+            ],
+            [
+              11,
+              101
+            ],
+            [
+              11,
+              108
+            ],
+            [
+              11,
+              109
+            ],
+            [
+              16,
+              108
+            ],
+            [
+              16,
+              111
+            ],
+            [
+              18,
+              109
+            ],
+            [
+              19,
+              108
+            ],
+            [
+              19,
+              109
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              14
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              9,
+              110
+            ],
+            [
+              9,
+              113
+            ],
+            [
+              11,
+              14
+            ],
+            [
+              11,
+              109
+            ],
+            [
+              11,
+              114
+            ],
+            [
+              16,
+              14
+            ],
+            [
+              16,
+              108
+            ],
+            [
+              16,
+              109
+            ],
+            [
+              16,
+              110
+            ],
+            [
+              16,
+              111
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              7
+            ],
+            [
+              8,
+              14
+            ],
+            [
+              8,
+              102
+            ],
+            [
+              8,
+              105
+            ],
+            [
+              8,
+              112
+            ],
+            [
+              8,
+              171
+            ],
+            [
+              9,
+              14
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              11,
+              7
+            ],
+            [
+              11,
+              106
+            ],
+            [
+              11,
+              107
+            ],
+            [
+              11,
+              112
+            ]
+          ]
+        }
+      ]
+    },
+    "Right hinged silk 2 / Cartridge belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Orange hinge plates": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Plum yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right hinge tab": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 446,
+      "examples": [
+        {
+          "sample": [
+            "action_V107_deploy",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              48
+            ],
+            [
+              8,
+              49
+            ],
+            [
+              9,
+              48
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              9,
+              97
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              48
+            ],
+            [
+              9,
+              97
+            ],
+            [
+              169,
+              49
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              168,
+              63
+            ],
+            [
+              168,
+              99
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V107_deploy",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              8,
+              50
+            ]
+          ]
+        }
+      ]
+    },
+    "Right hinged silk 2 / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / Tall zip collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 2 / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Cartridge belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Orange hinge plates": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Plum yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / Tall zip collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 3 / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Cartridge belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Orange hinge plates": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Plum yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / Tall zip collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 4 / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right hinged silk 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right hinged silk 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Cartridge belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Orange hinge plates": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Plum yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right boot detail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right cuff zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right elbow guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right hinge tab": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right knee shield": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right retracting studs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / Tall zip collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right hinged silk 5 / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 9,
+  "all_named_sections": 41,
+  "section_pairs": 324,
+  "pair_pose_count": 262116,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "V412",
+  "close_sha256": "d83bfe9fcbe488773a2ea4d127c282b695a491b19ddeed10456489d9738c1b54",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "3cbfad9ba18342b64467a80331927cc5fcb7972f027f110675372810aeaf84f6",
+      "triangles": 5000,
+      "bytes": 660096
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "0b9474f81b9eefd224266b78b81017b4c2bfdf62f8fd4adcec99f5d1ee09cc07",
+      "triangles": 900,
+      "bytes": 315524
+    }
+  },
+  "validation": "lod/evidence/V412-validation.json",
+  "silhouette": "lod/evidence/V412-silhouettes.json",
+  "render": "lod/evidence/V412-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V412-silhouettes.json",
+  "switch_measurements": "lod/evidence/V412-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Guest at the Memorial. 4,767 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V412-validation.json": "0894593e97ac3baabea0d4797aeb921408b2d7980adcb49d00f5754091f4abc8",
+    "lod/evidence/V412-silhouettes.json": "d54de547938b0a3867385fbdcd0a66faf0f7f8276b7891c8f444cb7494ec5c0e",
+    "lod/evidence/V412-silhouettes.jpg": "e039fc1a90524e71670de11e1d50128d565a7da796f2de57b860aa9d7a311dec"
+  }
+}

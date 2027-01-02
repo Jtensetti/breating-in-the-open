@@ -1,0 +1,126 @@
+{
+  "id": "V125",
+  "verified": true,
+  "decision": "ACCEPT_BOUNDED_SLEEVE_RESPONSE",
+  "source_head": "ab1c10284d62625e7b0269adbfca33ebc8e1c482",
+  "close_glb_sha256": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456",
+  "retained_limit_degrees": 12.5,
+  "bvh_fitted_guard_degrees": 10.0,
+  "guard_probe_count": 37,
+  "explicit_guard_targets": [
+    "Fitted torso",
+    "Left horn",
+    "Left inner arm",
+    "Left racing panel",
+    "Raised collar",
+    "Right horn",
+    "Right racing panel"
+  ],
+  "positive_scenarios": {
+    "gust_peak_mm": 18.64498519897461,
+    "reverse_peak_mm": 18.641984939575195,
+    "still_peak_mm": 0.00012310378951951861,
+    "poses_each": 809,
+    "named_pairs_each": 31,
+    "pair_pose_checks_each": 25079,
+    "introduced_contacts": 0
+  },
+  "progressive_controls": [
+    {
+      "degrees": 25.0,
+      "introduced_pair_poses": 98,
+      "peak_mm": 37.191490173339844,
+      "decision": "FAIL"
+    },
+    {
+      "degrees": 12.5,
+      "introduced_pair_poses": 0,
+      "peak_mm": 18.64498519897461,
+      "decision": "PASS"
+    },
+    {
+      "degrees": 6.0,
+      "introduced_pair_poses": 0,
+      "peak_mm": 8.955657958984375,
+      "decision": "PASS"
+    },
+    {
+      "degrees": 3.0,
+      "introduced_pair_poses": 0,
+      "peak_mm": 4.47847843170166,
+      "decision": "PASS"
+    },
+    {
+      "degrees": 1.5,
+      "introduced_pair_poses": 0,
+      "peak_mm": 2.239312171936035,
+      "decision": "PASS"
+    },
+    {
+      "degrees": 0.75,
+      "introduced_pair_poses": 0,
+      "peak_mm": 1.1196186542510986,
+      "decision": "PASS"
+    }
+  ],
+  "negative_control": {
+    "degrees": 25.0,
+    "introduced_pair_poses": 98,
+    "pair": "Left sleeve / Left inner arm",
+    "peak_mm": 37.191490173339844,
+    "runtime_guard_rejections": 8
+  },
+  "launch_mechanics": {
+    "frames_60hz": 129,
+    "protected_transform_delta": 0.0,
+    "first_two_strides": [
+      {
+        "frames": [
+          12,
+          38
+        ],
+        "compression_m": 0.040318,
+        "bow_m": [
+          0.038074,
+          0.096931
+        ],
+        "right_ankle_deg": [
+          82.084606,
+          131.80798
+        ],
+        "foot_pitch_deg": [
+          -7.6e-05,
+          24.000006
+        ]
+      },
+      {
+        "frames": [
+          38,
+          64
+        ],
+        "compression_m": 0.02548,
+        "bow_m": [
+          0.038074,
+          0.07526
+        ],
+        "right_ankle_deg": [
+          84.405367,
+          131.759731
+        ],
+        "foot_pitch_deg": [
+          -6.6e-05,
+          23.999976
+        ]
+      }
+    ]
+  },
+  "lifecycle": {
+    "checks": 28949,
+    "failures": 0,
+    "dry_degrees": 6.14573676705942,
+    "wet_degrees": 5.0178215256383165,
+    "frozen_drift_degrees": 0.0,
+    "thaw_change_degrees": 2.2991652583615867
+  },
+  "limits": "Discrete exact-topology 60 Hz Blender 4.3.2 BVH plus fitted runtime proxies; no continuous collision, physical cloth/spring load, Godot GPU, alpha-sort, client, LOD, crowd or hardware claim."
+}

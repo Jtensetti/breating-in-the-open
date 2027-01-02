@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V319",
+    "errors": [],
+    "warnings": [],
+    "joints": 59,
+    "weighted_joints": 49,
+    "meshes": 32,
+    "vertices": 18998,
+    "clips": {
+      "action_V319_solo_liftoff": {
+        "seconds": 2.133,
+        "deform_m": 1.1098,
+        "shift_m": 0.9084
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.2171,
+        "shift_m": 0.1389
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3961,
+        "shift_m": 0.3997
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2991,
+        "shift_m": 0.9305,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.268,
+        "shift_m": 0.261
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V319.png": "7db6d04e900e5ba739d7ef140da8321296d44d4b3ea5436fb50fbb904f2f5e50",
+    "production/poses/V319.json": "f7c8597113563839718e6545a5cf729c7ca55777312e40055d0bb59c3d34d8de",
+    "rigged/V319.glb": "c2dfebd22d73c08ae02d84733ee93143658edb6d86038234c7a810d1e97784e0"
+  },
+  "godot": "V319.glb  59 bones  32 meshes  action_V319_solo_liftoff 68°, idle-loop 10° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

@@ -1,0 +1,85 @@
+{
+  "id": "833",
+  "source_sha256": "e8dac18dd680d8d2e3e4923c8d1ad902433112517d405779909c9591ee315114",
+  "clip": "action_833_pockets",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "cross_reaches": {
+    "left_paw_to_right_pocket": {
+      "authored_minimum": {
+        "value_mm": 8.531166277356037,
+        "frame": 69
+      },
+      "live_minimum": {
+        "value_mm": 8.371228229841861,
+        "frame": 69
+      },
+      "own_side_minimum": {
+        "value_mm": 2.928287241755847,
+        "frame": 75
+      },
+      "live_rim_clearance_change_at_closest_mm": -0.15993804751417606
+    },
+    "right_paw_to_left_pocket": {
+      "authored_minimum": {
+        "value_mm": 9.060732702652528,
+        "frame": 113
+      },
+      "live_minimum": {
+        "value_mm": 9.294185243940088,
+        "frame": 113
+      },
+      "own_side_minimum": {
+        "value_mm": 14.44130842130227,
+        "frame": 89
+      },
+      "live_rim_clearance_change_at_closest_mm": 0.23345254128756032
+    }
+  },
+  "pockets": {
+    "left": {
+      "rim_vertices": 166,
+      "stitched_boundary_edges": 134,
+      "opening_principal_span_mm": [
+        163.9647216796875,
+        163.96475219726562
+      ],
+      "opposite_paw_knuckle_principal_span_mm": [
+        115.98758697509766,
+        117.95542907714844
+      ],
+      "minimum_geometric_width_allowance_mm": 46.009307861328125,
+      "maximum_authored_to_live_opening_span_delta_mm": 3.0517578125e-05,
+      "maximum_stitched_edge_length_change_mm": 0.000133514404296875,
+      "maximum_vertex_delta_mm": 1.1029486656188965
+    },
+    "right": {
+      "rim_vertices": 157,
+      "stitched_boundary_edges": 128,
+      "opening_principal_span_mm": [
+        163.99256896972656,
+        163.99261474609375
+      ],
+      "opposite_paw_knuckle_principal_span_mm": [
+        115.03091430664062,
+        118.03697204589844
+      ],
+      "minimum_geometric_width_allowance_mm": 45.95561218261719,
+      "maximum_authored_to_live_opening_span_delta_mm": 3.0517578125e-05,
+      "maximum_stitched_edge_length_change_mm": 0.000118255615234375,
+      "maximum_vertex_delta_mm": 1.0579952001571655
+    }
+  },
+  "alternating_reach": {
+    "left_paw_closest_frame": 69,
+    "right_paw_closest_frame": 113,
+    "frame_separation": 44,
+    "seconds": 0.7333333333333333
+  },
+  "limits": [
+    "Pocket mouth is an upper boundary-band proxy selected from the actual mesh; semantic stitch tags are not exported.",
+    "Positive geometric width allowance compares principal spans and does not prove a deformable paw can enter the full pocket volume.",
+    "Clearances are vertex samples at 60 Hz and do not establish continuous triangle separation.",
+    "The child rig, proportions, clothing cut and source GLB are not modified by this isolated controller trial."
+  ]
+}

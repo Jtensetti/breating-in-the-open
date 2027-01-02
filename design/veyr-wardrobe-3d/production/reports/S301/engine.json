@@ -1,0 +1,13 @@
+{
+  "id": "S301",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "501507e3de80976ab08ee93201a878e54b88146ba3ea18c6e3b9c6e80e115838",
+  "evidence": {
+    "smoke": "S301.glb  51 bones  36 meshes  action_S301_bell_swing 40°, idle-loop 11° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S301.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "541",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "0a3d01bc2742491a6154bcc72721215d0b7bcbe56caafd8fd3699e357dffe2c8",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/541.json",
+    "pairs": [
+      "ridged horn / Pilot clasp",
+      "ridged horn / Double shoulder mantle",
+      "ridged horn / Crossover bodice",
+      "ridged horn / arm",
+      "Fringed sash ends / leg",
+      "Fringed sash ends / sandal",
+      "Stepped skirt / leg",
+      "Stepped skirt / sandal",
+      "Overlapping hip pleats / leg",
+      "hand / Stepped skirt",
+      "hand / Fringed sash ends",
+      "Left sandal / Right sandal"
+    ],
+    "notes": "forge-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

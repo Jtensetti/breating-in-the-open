@@ -1,0 +1,1432 @@
+{
+  "id": "723",
+  "scenario": "gust",
+  "sha256": "40fbdefb5f348b00333304b789cf80fc7d9fedfcb3efe59400547e42bd256b5f",
+  "hz": 60,
+  "profile": {
+    "coat": {
+      "absorbency": 0.88,
+      "char_affinity": 0.8,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.75,
+      "dye_variation": 0.29,
+      "flexibility": 0.72,
+      "frost_affinity": 0.93,
+      "map": "wool",
+      "metallic": 0.0,
+      "normal_strength": 0.66,
+      "roughness": 0.89,
+      "tile_m": 0.075,
+      "water_film": 0.18
+    },
+    "hat_ribbon": {
+      "absorbency": 0.42,
+      "char_affinity": 0.71,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.33,
+      "dye_variation": 0.13,
+      "flexibility": 0.93,
+      "frost_affinity": 0.42,
+      "map": "silk",
+      "metallic": 0.0,
+      "normal_strength": 0.3,
+      "roughness": 0.42,
+      "tile_m": 0.1,
+      "water_film": 0.55
+    },
+    "tail_fur": {
+      "absorbency": 0.72,
+      "char_affinity": 0.77,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.62,
+      "dye_variation": 0.29,
+      "flexibility": 0.78,
+      "frost_affinity": 0.8,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.72,
+      "roughness": 0.88,
+      "tile_m": 0.075,
+      "water_film": 0.24
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_723_highstep": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "White-tipped brush": {
+      "peak_mm": 8.074374198913574,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 8.074374198913574,
+        "2": 7.253274440765381,
+        "6": 4.348248481750488
+      }
+    },
+    "Tufted ears": {
+      "peak_mm": 0.1375129222869873,
+      "over_0_1mm": 374,
+      "phase_peak_mm": {
+        "0": 0.1375129222869873,
+        "2": 0.13255223631858826,
+        "6": 0.09953082352876663
+      }
+    },
+    "Overlapping wool coat": {
+      "peak_mm": 0.43594932556152344,
+      "over_0_1mm": 788,
+      "phase_peak_mm": {
+        "0": 0.43594932556152344,
+        "2": 0.4159604609012604,
+        "6": 0.2995588183403015
+      }
+    },
+    "Clover and daisy embroidery": {
+      "peak_mm": 0.2819504737854004,
+      "over_0_1mm": 619,
+      "phase_peak_mm": {
+        "0": 0.2819504737854004,
+        "2": 0.2710326910018921,
+        "6": 0.19280299544334412
+      }
+    },
+    "Wooden buttons": {
+      "peak_mm": 0.17540737986564636,
+      "over_0_1mm": 397,
+      "phase_peak_mm": {
+        "0": 0.17540737986564636,
+        "2": 0.16748358309268951,
+        "6": 0.12091658264398575
+      }
+    },
+    "Red hat band and knot": {
+      "peak_mm": 0.3463473916053772,
+      "over_0_1mm": 803,
+      "phase_peak_mm": {
+        "0": 0.3463473916053772,
+        "2": 0.3373085856437683,
+        "6": 0.2664491832256317
+      }
+    }
+  },
+  "pairs": {
+    "White-tipped brush / Tufted ears": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Overlapping wool coat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 748,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 254
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 252
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 252
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 249
+        }
+      ],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Clover and daisy embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Wooden buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Red hat band and knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Overlapping wool coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Clover and daisy embroidery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Wooden buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Red hat band and knot": {
+      "authored": 342,
+      "candidate": 341,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Clover and daisy embroidery": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 9,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 22
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Wooden buttons": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 39,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 104
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 104
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 104
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 104
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Red hat band and knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Wooden buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Red hat band and knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Red hat band and knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Chestnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Cream shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Fox cub and cheek ruffs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Gathered blue trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Left tucked trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Olive shawl collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White-tipped brush / Soft olive hat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Chestnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Cream shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Fox cub and cheek ruffs": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 118,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 155
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 155
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 155
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 155
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Tufted ears / Gathered blue trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Left tucked trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Olive shawl collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Tufted ears / Soft olive hat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 448,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 483
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 483
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 481
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 481
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Chestnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Cream shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Fox cub and cheek ruffs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Gathered blue trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Left boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Left paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Left sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 66
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 66
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 66
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 66
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Left tucked trouser": {
+      "authored": 53,
+      "candidate": 52,
+      "introduced": 0,
+      "changed_triangle_pairs": 29,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            46,
+            2
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            47,
+            2
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            48,
+            2
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            49,
+            2
+          ],
+          "triangle_pair_count": 24
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Olive shawl collar": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 447
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 447
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 447
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 447
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Right boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Right paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Right sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 51
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Overlapping wool coat / Soft olive hat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Chestnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Cream shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Fox cub and cheek ruffs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Gathered blue trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Left boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Left paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Left tucked trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Olive shawl collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Right boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Right paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Clover and daisy embroidery / Soft olive hat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Chestnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Cream shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Fox cub and cheek ruffs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Gathered blue trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Left boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Left paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Left tucked trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Olive shawl collar": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 38
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 38
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 38
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 38
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Right boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Right paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Wooden buttons / Soft olive hat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Chestnut eyes": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Cream shirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Fox cub and cheek ruffs": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 299
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 299
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 299
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 299
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Gathered blue trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Left boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Left paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Left tucked trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Olive shawl collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Right boot turnup": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Right paddock boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Red hat band and knot / Soft olive hat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 420,
+      "peaks": [
+        {
+          "sample": [
+            "action_723_highstep",
+            0,
+            0
+          ],
+          "triangle_pair_count": 615
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            1,
+            0
+          ],
+          "triangle_pair_count": 613
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            2,
+            0
+          ],
+          "triangle_pair_count": 605
+        },
+        {
+          "sample": [
+            "action_723_highstep",
+            3,
+            0
+          ],
+          "triangle_pair_count": 604
+        }
+      ],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_723_highstep": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 84945
+}

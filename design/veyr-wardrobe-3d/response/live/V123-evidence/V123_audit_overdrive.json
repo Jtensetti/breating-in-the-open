@@ -1,0 +1,520 @@
+{
+  "id": "V123",
+  "scenario": "overdrive",
+  "sha256": "6f6109d752cf3fb1f6ad486b520a77f4dc5bdcecb9e7533d4c749fa5c427dbca",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V123_seal": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Grasping tail": {
+      "peak_mm": 4.275102138519287,
+      "over_0_1mm": 809,
+      "over_1mm": 750
+    },
+    "Tail scutes": {
+      "peak_mm": 4.449284553527832,
+      "over_0_1mm": 809,
+      "over_1mm": 730
+    }
+  },
+  "pairs": {
+    "Grasping tail / Tail scutes": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 10,
+      "examples": [
+        {
+          "sample": [
+            "action_V123_seal",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              452,
+              169
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V123_seal",
+            12,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              699,
+              194
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V123_seal",
+            116,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              699,
+              194
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V123_seal",
+            122,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              455,
+              179
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V123_seal",
+            123,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              455,
+              179
+            ]
+          ]
+        }
+      ]
+    },
+    "Grasping tail / Air tank": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Breathing tube": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Cheek scales": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Goggles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Jacket body": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Left buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Left eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Left guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Pressure dial": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Right buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Right eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Right guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Skull": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Suit seams": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Tank harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Thigh plate": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Tool pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Tube ribs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Grasping tail / Visor strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Air tank": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Breathing tube": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Cheek scales": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Goggles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Jacket body": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Left buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Left eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Left guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Left sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Pressure dial": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Right buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Right eye": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Right guard": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Right sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Skull": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Suit seams": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Tank harness": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Thigh plate": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Tool pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Tube ribs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Tail scutes / Visor strap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 2,
+  "all_named_sections": 31,
+  "section_pairs": 59,
+  "pair_pose_count": 47731,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}

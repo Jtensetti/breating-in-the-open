@@ -1,0 +1,32 @@
+{
+  "id": "541",
+  "close_sha256": "0a3d01bc2742491a6154bcc72721215d0b7bcbe56caafd8fd3699e357dffe2c8",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "2e97b52ac2ad85ceda49c71df8fc9d80156d2afe1f1807073555d1aaa2b2b3eb",
+      "triangles": 4410,
+      "bytes": 652672
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "4777ca4bf2b4242d2bd78595906ccad62ecce9c8d58941c277ddaa94d46ee0ff",
+      "triangles": 865,
+      "bytes": 349392
+    }
+  },
+  "validation": "lod/evidence/541-validation.json",
+  "silhouette": "lod/evidence/541-silhouettes.json",
+  "render": "lod/evidence/541-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/541-motion.json",
+  "switch_measurements": "lod/evidence/541-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Merefolk Hornfolk pilot, with separately tailored horn shells, crossover bodice, high open skirt, hip pleat, pinned shoulder mantle and ivory sash. 40m retains inherited source mantle/arm contact at fewer frames/pairs; no new named contacts. 120m refined upper mantle loft and increased skirt ease give zero sampled overlaps across eleven pairs and all 227 integer frames across five clips. Exact 43 joints and 645 channels, validates Godot five clips and sixteen switches, and 28 visual projections. Close art, whole-body collision, live weather and GPU profiling remain separate.",
+  "evidence_sha256": {
+    "lod/evidence/541-validation.json": "608e5f60c683fb8ddc3b97e4e7971d58d3ab80260cfa5f1756f03b4d8b42a3ee",
+    "lod/evidence/541-silhouettes.json": "404d879af08ef5dd329eb5324b1439c547d0b0948aebadb7dbef0635e08a3c96",
+    "lod/evidence/541-silhouettes.jpg": "b6238183c709380b6ee550baefd88d9c5c56542093c0c961abd8c39ac3d547a1",
+    "lod/evidence/541-motion.json": "823706bdf63161980d4ba180bc3cd8f79d65140bcb76ec3e52e8e88389e3bcc4",
+    "lod/evidence/541-switch.json": "0f6ba3e49bf6c522b55c4e7df389b2220a14d7ee6684f1c12409c5c1f976bb39"
+  }
+}

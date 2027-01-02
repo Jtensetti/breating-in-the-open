@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "433",
+    "errors": [],
+    "warnings": [],
+    "joints": 40,
+    "weighted_joints": 30,
+    "meshes": 33,
+    "vertices": 23706,
+    "clips": {
+      "action_433_climb": {
+        "seconds": 2.133,
+        "deform_m": 0.3265,
+        "shift_m": 0.566
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0271,
+        "shift_m": 0.0407
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1981,
+        "shift_m": 0.2755
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1085,
+        "shift_m": 0.4433,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1268,
+        "shift_m": 0.1795
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/433.png": "79cd8c0b943320e12cb8e2131833db274917bff5bbe94f052bbd8be96db11fdc",
+    "production/poses/433.json": "afc931e814a587a22f1151928c11cfc12a2a5c69dbbc34165cf60296093f2446",
+    "rigged/433.glb": "ff607f1e78b19eb812247ccda41b4fbd41a52dabd018ed27b6303a0ea430ad95"
+  },
+  "godot": "433.glb  40 bones  33 meshes  action_433_climb 95°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

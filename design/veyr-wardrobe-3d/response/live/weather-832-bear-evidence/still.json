@@ -1,0 +1,2680 @@
+{
+  "id": "832",
+  "scenario": "still",
+  "sha256": "44633ae6f652f30deae946188f1cc7f1c8e9690f70ef6997d8908c5e63e43777",
+  "hz": 60,
+  "profile": {
+    "apron_hide": {
+      "absorbency": 0.32,
+      "char_affinity": 0.63,
+      "contact_cue": "leather",
+      "corrosion_affinity": 0.0,
+      "damping": 0.78,
+      "dye_variation": 0.28,
+      "flexibility": 0.34,
+      "frost_affinity": 0.48,
+      "map": "leather",
+      "metallic": 0.0,
+      "normal_strength": 0.63,
+      "roughness": 0.65,
+      "tile_m": 0.12,
+      "water_film": 0.6
+    },
+    "bear_fur": {
+      "absorbency": 0.82,
+      "char_affinity": 0.82,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.72,
+      "dye_variation": 0.32,
+      "flexibility": 0.57,
+      "frost_affinity": 0.9,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.78,
+      "roughness": 0.92,
+      "tile_m": 0.12,
+      "water_film": 0.18
+    },
+    "woven_sash": {
+      "absorbency": 0.72,
+      "char_affinity": 0.87,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.8,
+      "dye_variation": 0.29,
+      "flexibility": 0.37,
+      "frost_affinity": 0.74,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.64,
+      "roughness": 0.83,
+      "tile_m": 0.1,
+      "water_film": 0.22
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_832_strike": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 809
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Hammer apron": {
+      "peak_mm": 0.00030392524786293507,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00030392524786293507
+      }
+    },
+    "Left apron closure": {
+      "peak_mm": 0.0002402740065008402,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0002402740065008402
+      }
+    },
+    "Left apron return": {
+      "peak_mm": 0.00024211521667893976,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00024211521667893976
+      }
+    },
+    "Right apron closure": {
+      "peak_mm": 0.00029950961470603943,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00029950961470603943
+      }
+    },
+    "Right apron return": {
+      "peak_mm": 0.00024755665799602866,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00024755665799602866
+      }
+    },
+    "Long sash fall": {
+      "peak_mm": 0.0002665600914042443,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0002665600914042443
+      }
+    },
+    "Short sash fall": {
+      "peak_mm": 0.00025474015274085104,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00025474015274085104
+      }
+    },
+    "Soot black tail": {
+      "peak_mm": 0.00012377832899801433,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00012377832899801433
+      }
+    }
+  },
+  "pairs": {
+    "Hammer apron / Left apron closure": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Left apron return": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 118
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 118
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 118
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 118
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hammer apron / Right apron closure": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 17,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 108
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 108
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 108
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 108
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hammer apron / Right apron return": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 123
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 123
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 123
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 123
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hammer apron / Long sash fall": {
+      "authored": 42,
+      "candidate": 42,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            7,
+            0
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "run-loop",
+            8,
+            0
+          ],
+          "triangle_pair_count": 71
+        },
+        {
+          "sample": [
+            "run-loop",
+            9,
+            0
+          ],
+          "triangle_pair_count": 98
+        },
+        {
+          "sample": [
+            "run-loop",
+            10,
+            0
+          ],
+          "triangle_pair_count": 100
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hammer apron / Short sash fall": {
+      "authored": 110,
+      "candidate": 110,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            0,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "run-loop",
+            1,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "run-loop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 11
+        },
+        {
+          "sample": [
+            "run-loop",
+            3,
+            0
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hammer apron / Soot black tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Left apron return": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left apron closure / Right apron closure": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Right apron return": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Long sash fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Short sash fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Soot black tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Right apron closure": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 16
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left apron return / Right apron return": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Long sash fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Short sash fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Soot black tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Right apron return": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 14
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right apron closure / Long sash fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Short sash fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Soot black tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Long sash fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Short sash fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Soot black tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Short sash fall": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 34
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 34
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Long sash fall / Soot black tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Soot black tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Belt knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 8
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hammer apron / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Forge jacket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 78
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Hammer apron / Gilt branches and rear yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Left boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Left forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Left lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Left round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Left welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Linen insert": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Muzzle and lips": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Nape and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Right boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Right forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Right lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Right round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Right welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Three breast buckles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Hammer apron / Wound belt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 45
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 45
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 41
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left apron closure / Belt knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Forge jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Gilt branches and rear yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Left boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Left forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Left lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Left round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Left welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Linen insert": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Muzzle and lips": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Nape and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Right boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Right forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Right lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Right round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Right welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Three breast buckles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron closure / Wound belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Belt knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Forge jacket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 69
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 69
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 69
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 69
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left apron return / Gilt branches and rear yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Left boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Left forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Left lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Left round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Left welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Linen insert": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Muzzle and lips": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Nape and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Right boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Right forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Right lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Right round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Right welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Three breast buckles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left apron return / Wound belt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 29
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 29
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 29
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 28
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right apron closure / Belt knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Forge jacket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right apron closure / Gilt branches and rear yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Left boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Left forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Left lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Left round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Left welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Linen insert": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Muzzle and lips": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Nape and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Right boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Right forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Right lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Right round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Right welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Three breast buckles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron closure / Wound belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Belt knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Forge jacket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 67
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right apron return / Gilt branches and rear yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Left boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Left forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Left lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Left round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Left welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Linen insert": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Muzzle and lips": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Nape and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Right boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Right forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Right lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Right round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Right welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Three breast buckles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right apron return / Wound belt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 78
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Long sash fall / Belt knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 93
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 93
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 93
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 93
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Long sash fall / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Forge jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Gilt branches and rear yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Left boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Left forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Left lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Left round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Left welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Linen insert": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Muzzle and lips": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Nape and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Right boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Right forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Right lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Right round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Right welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Three breast buckles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Long sash fall / Wound belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Belt knot": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 99
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 99
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 99
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 99
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Short sash fall / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Forge jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Gilt branches and rear yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Left boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Left forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Left lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Left round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Left welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Linen insert": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Muzzle and lips": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Nape and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Right boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Right forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Right lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Right round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Right welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Three breast buckles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Short sash fall / Wound belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Belt knot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Eyes and brows": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Forge jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Gilt branches and rear yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Left boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Left forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Left lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Left paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Left round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Left trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Left welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Linen insert": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Muzzle and lips": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Nape and cheek ruff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Nose": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Right boot fastenings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Right forge sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Right lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Right paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Right round ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Right trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Right welted boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Seat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 41
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 41
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 41
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 41
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Soot black tail / Three breast buckles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Soot black tail / Wound belt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_832_strike",
+            0,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            1,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            2,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_832_strike",
+            3,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_832_strike": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 184452
+}

@@ -1,0 +1,61 @@
+{
+  "id": "V106",
+  "branch": "design/veyr-kit-1.5.1",
+  "source_head": "724c9772723189a466bb1cdb9726a0e726bea6d2",
+  "glb": {
+    "path": "design/veyr-wardrobe-3d/rigged/V106.glb",
+    "sha256": "cc26a23eaff10f9eb0844c7f64937ca78ebc4167e4d2ecd94a5c796c8f267db6",
+    "bytes": 1558372
+  },
+  "model_source": {
+    "path": "design/veyr-wardrobe-3d/src/v106.py",
+    "sha256": "df58835abcd9ac7cc2ab8b41e72d562c6c26f2c5cf15af20e886ce210c92c4df",
+    "bytes": 4456
+  },
+  "concept": {
+    "path": "design/veyr-wardrobe/images/skeld-watch/V106.png",
+    "sha256": "1ca6a9cb3cde0591457da070c8b889ef9da6082de025c0d90f771f1e0ee7bf6d",
+    "bytes": 2501142
+  },
+  "production_pose": {
+    "json_sha256": "fbdaaa6262181102754a8d36ad31a984614fced878b18024969d9bf2d8a0cd84",
+    "json_bytes": 8921,
+    "png_sha256": "cdccf046a0196eae1d4418d0727530181c0fd9c8f09acb9365722bcc74bec1b9",
+    "png_bytes": 1151834
+  },
+  "existing_chain_patch": {
+    "path": "design/veyr-wardrobe-3d/response/live/chain-patches/V106.json",
+    "sha256": "02eade3c7c1c9bec14366791bd4504e649fd31bddb62921301b511c5ab941e72",
+    "bytes": 840,
+    "handling": "Consumed and validated unchanged. Its two fan4.L/fan2.L triangles are retained as fitted provenance and an exact negative control; fan4.L and fan2.L are not live-owned in the accepted four-chain fit."
+  },
+  "capture_contract": {
+    "sample_rate_hz": 60,
+    "paired_poses_per_scenario": 809,
+    "clip_frames": {
+      "action_V106_thermal_scan": 129,
+      "idle-loop": 145,
+      "run-loop": 41,
+      "turn": 73,
+      "walk-loop": 61,
+      "crossfade": 360
+    },
+    "published_capture_form": "Compact BVH reports and action measurements; raw f32 transform streams remain run-local."
+  },
+  "raw_capture_sha256": {
+    "gust_json": "99fcaa3d9b75b5c1851b27177ba1a1e7cce00073b3174d1da577d1830e5be81e",
+    "gust_f32": "6a98399798977af38272ef1216d3e8339cb0283c55e477969c19da90a148e835",
+    "reverse_json": "a75e5b2d397ee3e1f2459b40eca5bd2d2a103a3f990268408426608734a958c5",
+    "reverse_f32": "1c090e384d1490ecca00d2503142ef1f94108789cdb4d204a86e02b159a472fb",
+    "still_json": "afd32c1bde8e949f38b50b770d4701fbb2c7eedfb46edd54d9736133da060d38",
+    "still_f32": "2fe3c1b846db4465d9b2ad549a82a5d910618eb48404f5548d74d8f2cfc10d65",
+    "unguarded_json": "11031d5b5dbeb75bc0ad08d68d5b02d5fd27b9e6243f56b19ebc5fd690c875d9",
+    "unguarded_f32": "19a1f32ee16ea5b97f2dff23da0f087d3b919e48af7b1e75dca0e4d94ce2c1d4",
+    "rejected_unguarded_large_json": "8e504072b18c4780cd04ea4e446be90c7dc7b45268140e2eae0ad20264e28b64",
+    "rejected_unguarded_large_f32": "659110854fb11ec02f1cbbe170bc629e88e5a55a57acca09d5fee6c9083254d4"
+  },
+  "tools": {
+    "godot": "4.8.stable.official.6b1d9928d",
+    "blender": "4.3.2"
+  }
+}

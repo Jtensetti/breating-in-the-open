@@ -1,0 +1,25 @@
+{
+  "id": "V103",
+  "reviewed": true,
+  "review_asset": "authored-live-montage.jpg",
+  "layout": "Each row is one shared camera. Left is authored and right is live. Rows: front, rear, left profile, left wing-opening close-up.",
+  "sample": [
+    "action_V103_overhead_inspect",
+    124,
+    0,
+    0,
+    0
+  ],
+  "observations": [
+    "All four wings are distinguishable in rear and profile views and remain seated through their two authored back openings.",
+    "The live pose preserves the character silhouette, high rope bun, glasses and all three collar layers.",
+    "No visible new wing-to-collar, wing-to-tail or wing-to-body clipping appears in the matched montage.",
+    "The authored/live difference is intentionally small at the accepted two-degree per-chain limit and is clearest at the wing tips and opening close-up.",
+    "The left and right columns use identical camera framing and the same animation sample."
+  ],
+  "limitations": [
+    "This is a Blender proxy render reconstructed from captured Godot CPU-skinned geometry, not a Godot GPU frame.",
+    "Proxy section colors do not reproduce the source membrane transparency, material library or weather shader.",
+    "A single matched visual sample supplements, but does not replace, the 809-pose per-scenario BVH audit."
+  ]
+}

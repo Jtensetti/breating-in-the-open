@@ -1,0 +1,72 @@
+{
+  "id": "S108",
+  "sha256": "b2ef14d2d88323b1a02150f7dbce3017808f0508bf7bd52ddfb7dd921af990d7",
+  "clip": "action_S108_snow",
+  "hz": 60,
+  "frames": 129,
+  "guide_light_meshes": {
+    "amber_vertex_count": 694,
+    "cyan_vertex_count": 270,
+    "materials": {
+      "Amber strips": [
+        {
+          "emission_enabled": true,
+          "emission": [
+            1.0,
+            0.61803138256073,
+            0.20906561613082886
+          ],
+          "emission_energy": 1.0
+        }
+      ],
+      "Cyan guidance": [
+        {
+          "emission_enabled": true,
+          "emission": [
+            0.22091636061668396,
+            0.9113205671310425,
+            1.0
+          ],
+          "emission_energy": 1.0
+        }
+      ]
+    }
+  },
+  "shell_alignment": {
+    "minimum_authored_amber_to_shell_gap": {
+      "value_mm": 3.205054,
+      "frame": 79,
+      "state": 6
+    },
+    "minimum_live_amber_to_shell_gap": {
+      "value_mm": 3.205054,
+      "frame": 79,
+      "state": 6
+    },
+    "maximum_live_change_in_nearest_gap": {
+      "value_mm": 0.0,
+      "frame": 0,
+      "state": 0
+    },
+    "maximum_amber_live_displacement": {
+      "value_mm": 0.0,
+      "frame": 0,
+      "state": 0
+    },
+    "maximum_animator_owned_cyan_displacement": {
+      "value_mm": 0.0,
+      "frame": 0,
+      "state": 0
+    }
+  },
+  "short_stride_proxy": {
+    "left_boot_centroid_path_mm": 908.694519,
+    "right_boot_centroid_path_mm": 677.399292,
+    "stance_width_range_mm": 47.212952
+  },
+  "limits": [
+    "Nearest-vertex shell alignment is a discrete proxy, not a seam or continuous-collision proof.",
+    "Boot-centroid paths do not prove foot planting or gameplay displacement.",
+    "Imported emissive fields do not establish GPU brightness, bloom or all-exposure visibility."
+  ]
+}

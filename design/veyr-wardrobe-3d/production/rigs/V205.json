@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V205",
+    "errors": [],
+    "warnings": [],
+    "joints": 42,
+    "weighted_joints": 30,
+    "meshes": 38,
+    "vertices": 17240,
+    "clips": {
+      "action_V205_cast": {
+        "seconds": 2.133,
+        "deform_m": 1.1316,
+        "shift_m": 1.3454
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0399,
+        "shift_m": 0.0532
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.62,
+        "shift_m": 0.5154
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1376,
+        "shift_m": 1.0557,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.4124,
+        "shift_m": 0.3311
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V205.png": "503c1a28b6d35011f705bbe46171e6a6da2a617f66de241a04ea6d61cbe3a820",
+    "production/poses/V205.json": "43c97f9ef597743496ca82e35a3965ab218d5b5401398f727912265b0f2b88e2",
+    "rigged/V205.glb": "432e63951b8042f702e05b141c74373dae1c0eb6512f9b3b7944c4b21a2aa424"
+  },
+  "godot": "V205.glb  42 bones  38 meshes  action_V205_cast 176°, idle-loop 7° loop, run-loop 38° loop, turn 90°, walk-loop 27° loop"
+}

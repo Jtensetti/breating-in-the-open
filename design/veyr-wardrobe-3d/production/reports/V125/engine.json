@@ -1,0 +1,13 @@
+{
+  "id": "V125",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456",
+  "evidence": {
+    "smoke": "V125.glb  44 bones  32 meshes  action_V125_launch 75°, idle-loop 4° loop, run-loop 56° loop, turn 90°, walk-loop 33° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V125.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "V101",
+  "source_sha256": "5afde9eddae4da71f4a435907c7e43c427da5126bc5b2956cb55468f927b9df6",
+  "source_model_sha256": "6480f2975d0d63b3ddcc99ce056f22a1b3339559f2bee51e557193996ec96826",
+  "clip": "action_V101_measure",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "ownership": {
+    "live_owned_bones": [
+      "map",
+      "crease",
+      "cross"
+    ],
+    "animator_owned_grip_bones": [
+      "hand.L",
+      "GripL",
+      "index",
+      "middle",
+      "ring",
+      "little",
+      "thumb"
+    ],
+    "animator_owned_body_bones": [
+      "hips",
+      "Seat",
+      "forearm.L"
+    ]
+  },
+  "panel_hinge": {
+    "maximum_normal_change_degrees": 73.774169921875,
+    "peak_frame": 50,
+    "centroid_path_length_mm": 597.767822265625,
+    "maximum_live_additive_displacement_mm": 0.1163225919008255
+  },
+  "raised_knee": {
+    "minimum_panel_to_trouser_vertex_gap_mm": 14.87523657929423,
+    "closest_frame": 64,
+    "sampled_triangle_contact_frames": []
+  },
+  "mechanical_grip": {
+    "minimum_finger_to_panel_vertex_gap_mm": 1.5328998949762047,
+    "closest_finger": "Left index",
+    "closest_frame": 86,
+    "per_finger_minimum_gap_mm": {
+      "Left index": 1.5328998949762047,
+      "Left middle": 19.78866299296113,
+      "Left ring": 11.941921427958393,
+      "Left little": 10.985322157188689,
+      "Left thumb": 2.751166389612054
+    },
+    "note": "The authored action keys the mechanical fingers; the live layer does not own or synthesize the grip."
+  },
+  "maximum_authored_to_live_vertex_displacement_mm": {
+    "Detachable map": 0.1163225919008255,
+    "Ivory crossing fold": 0.22849296033382416
+  },
+  "accepted": true,
+  "limits": [
+    "Panel-normal change is a geometry proxy for the authored hinge, not a physical hinge constraint.",
+    "Finger-to-panel vertex gap proves proximity, not force, friction or continuous grasp stability.",
+    "All results are discrete 60 Hz CPU-skinned samples.",
+    "No GPU image, hardware-performance, crowd, global-system or game-client claim is made."
+  ]
+}

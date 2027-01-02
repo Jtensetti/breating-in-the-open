@@ -1,0 +1,1236 @@
+{
+  "id": "V112",
+  "scenario": "gust",
+  "sha256": "da2c94ed01a74da317b7512bded53c69fe039197d2eb8e9172971caa9dbe79bb",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V112_stairs": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 7,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left back zip": {
+      "peak_mm": 1.1013051271438599,
+      "over_0_1mm": 806,
+      "over_1mm": 153,
+      "phase_peak_mm": {
+        "0": 1.0881166458129883,
+        "2": 1.1013051271438599,
+        "6": 1.0892027616500854
+      }
+    },
+    "Left front zip": {
+      "peak_mm": 1.0898849964141846,
+      "over_0_1mm": 800,
+      "over_1mm": 143,
+      "phase_peak_mm": {
+        "0": 1.0758296251296997,
+        "2": 1.0898849964141846,
+        "6": 1.0768828392028809
+      }
+    },
+    "Left side gusset": {
+      "peak_mm": 1.1117078065872192,
+      "over_0_1mm": 809,
+      "over_1mm": 159,
+      "phase_peak_mm": {
+        "0": 1.0984888076782227,
+        "2": 1.1117078065872192,
+        "6": 1.099552035331726
+      }
+    }
+  },
+  "pairs": {
+    "Left back zip / Left front zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left side gusset": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 143,
+      "examples": [
+        {
+          "sample": [
+            "action_V112_stairs",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              167,
+              174
+            ],
+            [
+              167,
+              175
+            ],
+            [
+              347,
+              174
+            ],
+            [
+              347,
+              175
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V112_stairs",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              351,
+              174
+            ],
+            [
+              351,
+              175
+            ],
+            [
+              357,
+              174
+            ],
+            [
+              357,
+              175
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V112_stairs",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              166,
+              174
+            ],
+            [
+              344,
+              174
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V112_stairs",
+            12,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              362,
+              175
+            ],
+            [
+              377,
+              175
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V112_stairs",
+            16,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              44,
+              175
+            ]
+          ]
+        }
+      ]
+    },
+    "Left front zip / Left side gusset": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 370,
+      "examples": [
+        {
+          "sample": [
+            "action_V112_stairs",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              16,
+              156
+            ],
+            [
+              16,
+              157
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V112_stairs",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              160
+            ],
+            [
+              56,
+              161
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V112_stairs",
+            10,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              51,
+              81
+            ],
+            [
+              69,
+              157
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V112_stairs",
+            18,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              51,
+              106
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V112_stairs",
+            19,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              9,
+              178
+            ]
+          ]
+        }
+      ]
+    },
+    "Left back zip / Azure sockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Carved mask": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Hood point": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left front skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left gauntlet": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left turquoise pockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left turquoise shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left turquoise waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left upper arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Left wash boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Mask seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Nape and speckled head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Pointed front overlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Rear skirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 32,
+      "examples": [
+        {
+          "sample": [
+            "idle-loop",
+            75,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              58,
+              130
+            ],
+            [
+              63,
+              130
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            76,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              58,
+              130
+            ],
+            [
+              63,
+              130
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            77,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              58,
+              130
+            ],
+            [
+              63,
+              130
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            78,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              58,
+              130
+            ],
+            [
+              63,
+              130
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            87,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              65,
+              130
+            ]
+          ]
+        }
+      ]
+    },
+    "Left back zip / Red sweep": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right back zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right front skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right front zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right gauntlet": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right side gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right swab bag": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right turquoise pockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right turquoise shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right turquoise waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right upper arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Right wash boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Rinse seams": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Rolled hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / Snap placket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left back zip / White wrap coat": {
+      "authored": 488,
+      "candidate": 488,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Azure sockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Carved mask": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Hood point": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Left front skirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 24,
+      "examples": [
+        {
+          "sample": [
+            "turn",
+            31,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              47,
+              755
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            32,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              755
+            ],
+            [
+              2,
+              767
+            ],
+            [
+              2,
+              768
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            33,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              49,
+              137
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            34,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              49,
+              8
+            ],
+            [
+              49,
+              194
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            35,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              753
+            ],
+            [
+              2,
+              762
+            ],
+            [
+              47,
+              753
+            ],
+            [
+              47,
+              762
+            ]
+          ]
+        }
+      ]
+    },
+    "Left front zip / Left gauntlet": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Left trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Left turquoise pockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Left turquoise shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Left turquoise waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Left upper arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Left wash boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Mask seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Nape and speckled head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Pointed front overlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Rear skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Red sweep": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right back zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right front skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right front zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right gauntlet": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right side gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right swab bag": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right turquoise pockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right turquoise shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right turquoise waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right upper arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Right wash boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Rinse seams": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Rolled hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / Snap placket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left front zip / White wrap coat": {
+      "authored": 70,
+      "candidate": 70,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Azure sockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Carved mask": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Hood point": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Left front skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Left gauntlet": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Left trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Left turquoise pockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Left turquoise shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Left turquoise waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Left upper arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Left wash boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Mask seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Nape and speckled head": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Pointed front overlap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Rear skirt": {
+      "authored": 423,
+      "candidate": 423,
+      "introduced": 0,
+      "changed_triangle_pairs": 173,
+      "examples": [
+        {
+          "sample": [
+            "idle-loop",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              358,
+              258
+            ],
+            [
+              361,
+              258
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              361,
+              258
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              361,
+              258
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              361,
+              258
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              361,
+              258
+            ]
+          ]
+        }
+      ]
+    },
+    "Left side gusset / Red sweep": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right back zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right front skirt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right front zip": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right gauntlet": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right side gusset": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right swab bag": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right trouser": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right turquoise pockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right turquoise shoulder": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right turquoise waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right upper arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Right wash boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Rinse seams": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Rolled hood": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / Snap placket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left side gusset / White wrap coat": {
+      "authored": 198,
+      "candidate": 198,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 3,
+  "all_named_sections": 38,
+  "section_pairs": 108,
+  "pair_pose_count": 87372,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}
+

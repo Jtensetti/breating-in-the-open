@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "622",
+    "errors": [],
+    "warnings": [],
+    "joints": 53,
+    "weighted_joints": 52,
+    "meshes": 39,
+    "vertices": 16428,
+    "clips": {
+      "action_622_fold_headwind": {
+        "seconds": 2.133,
+        "deform_m": 0.5063,
+        "shift_m": 0.6248
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1889,
+        "shift_m": 0.1687
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.299,
+        "shift_m": 0.2837
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2448,
+        "shift_m": 1.1574,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1965,
+        "shift_m": 0.1869
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/622.png": "5ef482e5a993d1486e69d57d33bb52789ae9530bd7d507f2456e98c2ed53c540",
+    "production/poses/622.json": "03e461b82ca9dd0a4c15336b77b4754d5b97c6efd521e6c8976d7b09e2e0f3dc",
+    "rigged/622.glb": "625c4e4c6cc384accc9cf92ffda310b17c2140c2b9d0f91959937762c7079da8"
+  },
+  "godot": "622.glb  53 bones  39 meshes  action_622_fold_headwind 47°, idle-loop 7° loop, run-loop 55° loop, turn 89°, walk-loop 41° loop"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "V208",
+  "close_sha256": "2e17904d258382ebd173694118919ddf4c2cd29a950875bb599bb06c1af3ebc4",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "1f4be4ad95945a385c8bdab64d8c23e8e550490c555feb09a2ffca1c6cdcca1a",
+      "triangles": 5000,
+      "bytes": 632212
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "95c7e37680d9139272b7337da3ced12fb23ffb7345d249579abf087dad6f0e40",
+      "triangles": 899,
+      "bytes": 326984
+    }
+  },
+  "validation": "lod/evidence/V208-validation.json",
+  "silhouette": "lod/evidence/V208-silhouettes.json",
+  "render": "lod/evidence/V208-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V208-silhouettes.json",
+  "switch_measurements": "lod/evidence/V208-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Winter Well Keeper. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V208-validation.json": "df67739e3fdd525d168d4fc381d5b53b913739ab8ae8a8edb9ff31eb8d04a53e",
+    "lod/evidence/V208-silhouettes.json": "da75a5f13c5f2949a5060beaee7a174cbe8f337244383648e4cb7e92e6921ea6",
+    "lod/evidence/V208-silhouettes.jpg": "d91912b000e9440b88ffd99efeb383ffb5bee1e386d7946316a80627f6bc09e7"
+  }
+}

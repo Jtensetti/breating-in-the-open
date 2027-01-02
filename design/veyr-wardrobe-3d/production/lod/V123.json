@@ -1,0 +1,30 @@
+{
+  "id": "V123",
+  "close_sha256": "6f6109d752cf3fb1f6ad486b520a77f4dc5bdcecb9e7533d4c749fa5c427dbca",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "90a3c8a56ada242bdcc17c562ab36cf7509659cee4d92ad3dbe5182196088b07",
+      "triangles": 5000,
+      "bytes": 720800
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a51292661769240854c9b24f3d2fc779e4132cd188622eddd145ad5b991fe536",
+      "triangles": 900,
+      "bytes": 426392
+    }
+  },
+  "validation": "lod/evidence/V123-validation.json",
+  "silhouette": "lod/evidence/V123-silhouettes.json",
+  "render": "lod/evidence/V123-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V123-silhouettes.json",
+  "switch_measurements": "lod/evidence/V123-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Pipe Sealer. 3,859 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V123-validation.json": "cc24e9fb41753965636fc7beb7b7adf408711a7710ca62cffa193cfd758f039d",
+    "lod/evidence/V123-silhouettes.json": "1ae3019dae8d2054123beac8e1fca6f55ab26fdcee7f4d9680bc2b4e8fb7465d",
+    "lod/evidence/V123-silhouettes.jpg": "e0986a0c88081d90bd7cff007173a7d4ea8bba3f22b1a9077c6afb8dab7788d5"
+  }
+}

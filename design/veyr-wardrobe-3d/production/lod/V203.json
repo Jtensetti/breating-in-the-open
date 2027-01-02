@@ -1,0 +1,30 @@
+{
+  "id": "V203",
+  "close_sha256": "0f2fc7af48306280296225c859f2d543ce2d8d0a7159258de98f8487facb7986",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "0ab359ddc1ec46a65e496b7893f3ae9e5de3fcbb0c5bab069710256153c86f49",
+      "triangles": 5000,
+      "bytes": 818396
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "f469d71e6ab40d05033550f3acfae20f13269a6257d98285db6bca5fe6652436",
+      "triangles": 900,
+      "bytes": 518492
+    }
+  },
+  "validation": "lod/evidence/V203-validation.json",
+  "silhouette": "lod/evidence/V203-silhouettes.json",
+  "render": "lod/evidence/V203-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V203-silhouettes.json",
+  "switch_measurements": "lod/evidence/V203-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Scout in a Crosswind. 8,172 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V203-validation.json": "bb4063064b081fc4b965dbc0236d23d2579b0b8dbf0e7fbe99cf47d111956b2e",
+    "lod/evidence/V203-silhouettes.json": "3e09e0368f6e7f649ce0697cd41d0168105490b371798743717ca5b34808dfae",
+    "lod/evidence/V203-silhouettes.jpg": "e3765c033c0a5cb6bdb13dda3b4f9b3d2fc20e3033ee9b5fa4eee28ab2436721"
+  }
+}

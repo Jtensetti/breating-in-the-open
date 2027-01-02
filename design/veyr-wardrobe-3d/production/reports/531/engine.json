@@ -1,0 +1,13 @@
+{
+  "id": "531",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "2630c3cb981e322d3e1ccc3736eb3888c38d92563ade9bd2090c5743c23212c2",
+  "evidence": {
+    "smoke": "531.glb  42 bones  31 meshes  action_531_dance 176°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 27° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/531.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "id": "V206",
+  "title": "The Standard Bearer",
+  "close_sha256": "82ebecce7bd648a6bd1d1ac17a3dc852f9864e97053b6cf67ab14a2312626e88",
+  "passed": true,
+  "decision": "Accept bounded post-animation response on the rigid crest-crescent carrier, both riding-panel-to-hem chains and both ruby drops. Wings, tail, rigid shoulders and the rider turn remain animator-owned.",
+  "tests": [
+    {
+      "name": "godot_lifecycle",
+      "passed": true,
+      "checks": 30217,
+      "failures": 0,
+      "forced_guard_cases": 252,
+      "forced_rotation_probe_rejections": 251,
+      "collision_x_90_guard_rejected": true,
+      "evidence": "response/live/V206-evidence/V206_lifecycle.json"
+    },
+    {
+      "name": "exact_mesh_bvh",
+      "passed": true,
+      "poses_per_scenario": 809,
+      "scenarios": 3,
+      "named_pairs_per_pose": 308,
+      "pair_pose_checks_per_scenario": 249172,
+      "introduced_contact_pair_poses": 0,
+      "peak_deformation_mm": 36.515281677246094,
+      "unguarded_contact_pair_poses": 1,
+      "evidence": "response/live/V206-evidence/V206_verification.json"
+    },
+    {
+      "name": "negative_collision_control",
+      "passed": true,
+      "overdrive_degrees": 90.0,
+      "axis": "local X on all seven owned crest, panel, hem and drop joints",
+      "peak_deformation_mm": 1490.3909912109375,
+      "introduced_contact_pair_poses": 10631,
+      "runtime_guard_rejected": true,
+      "evidence": "response/live/V206-evidence/V206_audit_collision_x90.json"
+    },
+    {
+      "name": "plate_action_preservation",
+      "passed": true,
+      "frames": 129,
+      "protected_transform_delta": 0.0,
+      "evidence": "response/live/V206-evidence/V206_action.json"
+    },
+    {
+      "name": "visual_response_review",
+      "passed": true,
+      "scope": "Response-only same-camera comparison; not visual approval of the source model.",
+      "evidence": "response/live/V206-evidence/V206_visual_review.json"
+    }
+  ],
+  "evidence": [
+    "response/live/V206_live_response.md",
+    "response/live/V206_manifest.json",
+    "response/live/V206-evidence/V206_verification.json",
+    "response/live/V206-evidence/V206_authored_live_montage.jpg",
+    "response/live/V206-evidence/V206_concept_comparison.jpg",
+    "response/live/V206-evidence/V206_lifecycle.json",
+    "response/live/V206-evidence/V206_audit_unguarded.json",
+    "response/live/V206-evidence/V206_audit_collision_x90.json",
+    "response/live/V206-evidence/V206_action.json"
+  ],
+  "limitations": [
+    "The source remains simpler than the concept in crown lattice, face plumage, embroidery, individual feather edges, cloth folds and material finish.",
+    "The earlier fan4.L calibration belongs to a wrist primary; this acceptance instead maps the plate-requested high crest to the real crest bone while keeping the crown-crescent unit internally rigid.",
+    "Testing uses discrete 60 Hz Blender BVH plus fitted runtime point guards, not continuous collision detection.",
+    "No physical cloth, shader, audio, Godot GPU, client, crowd, LOD or rendered hardware-performance approval is claimed.",
+    "The BVH audit used available Blender 4.3.2 rather than the production-preferred Blender 5.3.1."
+  ],
+  "reviewed_at": "2027-01-01"
+}

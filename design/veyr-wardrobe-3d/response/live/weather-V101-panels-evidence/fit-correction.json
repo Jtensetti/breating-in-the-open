@@ -1,0 +1,8 @@
+{
+  "id": "V101",
+  "initial_classification": ["Detachable map", "Ivory crossing fold", "Back map fold"],
+  "observed_failure": "The first audit correctly failed its moving-section invariant because Back map fold had 0.0 mm live displacement: it is not weighted to map, crease or cross.",
+  "correction": "Back map fold was moved to the animator-owned comparison set. The guard was not weakened and the accepted scenarios were captured and audited again from scratch.",
+  "accepted_live_sections": ["Detachable map", "Ivory crossing fold"],
+  "accepted_animator_owned_section": "Back map fold"
+}

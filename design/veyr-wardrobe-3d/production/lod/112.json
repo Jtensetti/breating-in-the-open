@@ -1,0 +1,24 @@
+{
+  "id": "112",
+  "close_sha256": "e8114e64792652d938dd9eae10eca394573beb1859149c50f0b75510b6dfa76e",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "9e413df03e4b8f4767ecf99dc838c984cd49583c6161f1f4ddd094563efad431",
+      "triangles": 4851,
+      "bytes": 755004
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "967825596d534d4bb12f189244b595ad9e6eee49aeb4a7446f33a5b23087e3f6",
+      "triangles": 889,
+      "bytes": 353452
+    }
+  },
+  "validation": "lod/evidence/112-validation.json",
+  "silhouette": "lod/evidence/112-silhouettes.json",
+  "render": "lod/evidence/112-silhouettes.jpg",
+  "scope": "Standalone skinned distance cuts: evaluated meshes, three enlarged pose/view samples, 1080p projected silhouette masks, Python and Godot 4.8 five-clip playback and LOD switch phase. Simplified far hair shell, no fine facial features/digits/individual toe motion. No claim of live cloth or mixed crowd rendering performance.",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/112-switch.json"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "V315",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "cd3db00914dda60d21e6d12176e0c06d5858cb705a5755284f077f3b3a03810b",
+  "evidence": {
+    "clips": {
+      "action_V315_banquet": {
+        "seconds": 2.133,
+        "deform_m": 0.814,
+        "shift_m": 0.7992
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.127,
+        "shift_m": 0.28
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.6355,
+        "shift_m": 0.6927
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2286,
+        "shift_m": 0.7617,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.4339,
+        "shift_m": 0.486
+      }
+    },
+    "action": "action_V315_banquet",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        -0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0118
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_V315_banquet": [
+        -0.0,
+        -0.0
+      ]
+    }
+  }
+}

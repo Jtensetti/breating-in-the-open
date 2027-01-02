@@ -1,0 +1,32 @@
+{
+  "id": "621",
+  "close_sha256": "c5c6db0ead337c138c9c0c2edbb906e021df23a11cd28d50484ef708751e38a9",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "23a3c6ae68f73da4bf87a3bb9be31b239da07881a4a7131e424065776ec9fb37",
+      "triangles": 4490,
+      "bytes": 782312
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "0de02b2ed50352a4133085d7b455c6c8891a1270b7a36e0625e0e2c746ee5e4e",
+      "triangles": 894,
+      "bytes": 436032
+    }
+  },
+  "validation": "lod/evidence/621-validation.json",
+  "silhouette": "lod/evidence/621-silhouettes.json",
+  "render": "lod/evidence/621-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/621-motion.json",
+  "switch_measurements": "lod/evidence/621-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Stormkin Birdfolk mounted scout. Individually split gold-edged emerald poppy coat, flight vanes and composite tail fans preserve the deep saddle fan. Zero overlaps across 41 original named pairs in 227 integer frames per tier. Exact 50 joints and 750 channels; five Godot clips, sixteen error-free switches and 28 visual silhouettes. Close art, whole-body collision, live mounted saddle, weather and GPU profiling remain separate.",
+  "evidence_sha256": {
+    "lod/evidence/621-validation.json": "f02ec4f509d0154c34abc81fa8fbcb290238f04823aeed1547c094275475a617",
+    "lod/evidence/621-silhouettes.json": "941255ac62a48e1b3c56bf19aef92b4cde2b3aa6a621ed3fe8468565736e4119",
+    "lod/evidence/621-silhouettes.jpg": "497cfb2b921d5b971a65cc807b87415c0c74bc04cf792f9b4df6b3d1a5983adb",
+    "lod/evidence/621-motion.json": "249e28fc714080ceb6db6578f5a21adfe6a543b22a4053aff7a1893d5fcc344c",
+    "lod/evidence/621-switch.json": "719fac070bceacd85ffa9edf1a6c8777a3a6c2d1667e3afe3d7844eb38b59ab8"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "V115",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "4a399f44fa1f6cf222160840c37ecdddc31ee7aa19707fcad54f0b7dcae33650",
+  "evidence": {
+    "smoke": "V115.glb  45 bones  26 meshes  action_V115_drive 23°, idle-loop 12° loop, run-loop 63° loop, turn 90°, walk-loop 40° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V115.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

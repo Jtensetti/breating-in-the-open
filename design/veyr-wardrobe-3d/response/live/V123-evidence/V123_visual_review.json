@@ -1,0 +1,17 @@
+{
+  "id": "V123",
+  "concept_sha256": "0dcfe7b08090a7a5415edc99b16d79920fda34bf5db179c58b99bb5e051c0c47",
+  "comparison": "Exact concept plate beside exact rigged-GLB authored/live offline proxy at one selected sealing-action pose; authored/live use identical cameras.",
+  "approval": "Response-only inspection evidence, not visual approval of the source model.",
+  "observed_deviations": [
+    "The source model preserves the plum suit, goggles, clear tube, yellow pouch, back tank and green grasping tail, but uses simplified compact geometry.",
+    "The concept's ribbed transparent hose and work-suit tailoring are represented with fewer material and surface cues.",
+    "The offline proxy does not reproduce engine transparency, wetness or lens effects."
+  ],
+  "review_targets": [
+    "distal tail motion against tank and harness",
+    "tail motion against hips, suit, pouch and both legs",
+    "tank stability and two-hand sealing silhouette"
+  ],
+  "fixture_limit": "The review pipe is an analytic collision fixture, not a mesh embedded in the GLB; the visual proxy therefore shows tail deformation but not pipe shading."
+}

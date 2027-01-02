@@ -1,0 +1,43 @@
+{
+  "id": "823",
+  "branch": "design/veyr-kit-1.5.1",
+  "source_head": "dd2e19a140734f122178138918f9d2a7090f9e11",
+  "sources": {
+    "design/veyr-wardrobe-3d/rigged/823.glb": {
+      "git_blob": "557e6f1407b8fc60e08383c6c93c4576b78127e4",
+      "sha256": "ff093b3dcc52419c61073211da898122944eca615c1c19e0a4d49a19983ae8be",
+      "bytes": 1602908
+    },
+    "design/veyr-wardrobe-3d/src/m823.py": {
+      "git_blob": "57ada5dc18cef69623fbd43a9a4b1c72315a1d8d",
+      "sha256": "233750652acb8a396ac147d6cd96e5e8fa70dc740b1db13e63b0a35a042309ae"
+    },
+    "plate_823_markdown": {
+      "git_blob": "e4c9ca8e236013b5b899e4f2b5f1b3f1d0455449"
+    },
+    "atlas_823_image": {
+      "git_blob": "a7f1fca11677fd5ccf60fe3f420b789d3a598665",
+      "sha256": "a3b0807f56b3010eadbbc6cad4ac8cc474a857e160c1375bd430e286a5f48fac"
+    }
+  },
+  "dependencies": {
+    "wardrobe_live_layer.gd": "252f81015d79d3ece438ef236e7296a425b93fa0",
+    "courier_fit_342.gd": "2fd99064e973bab3db2e0cff15522401fbcc784e",
+    "audit_hair_stress.py": "2e49cca350daca8141ad607734e274b19de76ad0",
+    "materials/library.json": "b11b9c48f6f57cc2641b617e84aba021a5bb329e",
+    "materials/profiles.json": "909cd6378992e5e919c898dbb41aaa83ff791070",
+    "materials/bindings/close-8.json": "9a27fc843f4045c44ed4e633c5c400cc34bfd0ad"
+  },
+  "tools": {
+    "blender": "4.3.2",
+    "godot": "4.8.stable"
+  },
+  "verification": {
+    "probe_refit": "byte-identical",
+    "probe_count": 88,
+    "python_compile": "pass",
+    "trace_float32_bytes_each": 2873568,
+    "trace_layout": "809 samples x 2 poses x 37 bones x 12 little-endian float32",
+    "producer_exit_codes": [0, 0, 0, 0, 0]
+  }
+}

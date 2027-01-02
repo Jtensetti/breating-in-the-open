@@ -1,0 +1,32 @@
+{
+  "id": "V106",
+  "close_sha256": "cc26a23eaff10f9eb0844c7f64937ca78ebc4167e4d2ecd94a5c796c8f267db6",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "3c418c04374c0d83ff1e7af44f7fb65eb344e18c9e78814998ef88cf76b6ccdd",
+      "triangles": 4824,
+      "bytes": 786312
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "51bfc58e9075434d9d061a29f793244d31e3992fb0034cbec5108bc970eb781a",
+      "triangles": 900,
+      "bytes": 392064
+    }
+  },
+  "validation": "lod/evidence/V106-validation.json",
+  "silhouette": "lod/evidence/V106-silhouettes.json",
+  "render": "lod/evidence/V106-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V106-motion.json",
+  "switch_measurements": "lod/evidence/V106-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Skeld Watch adult female Birdfolk Thermal Camera: reconstructed exact bill and optic rings, physical camera rail, layered separate joint-bound copper flight and tail vanes, upper crest envelope without collar clipping, fitted cargo boxes and hip belt. 45 named actual BVH pairs and 227 frames per tier; zero new overlaps, 44 no-intersection pairs and preserved physical camera/head mount. Actual ring axis error under 0.001 degree and unoccluded forward center ray each sampled frame. 45 joints, 675 exact animation channels, five clips and sixteen Godot switches. No live solver/weather, thermal sensing, close-art, hardware or client acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/V106-validation.json": "99b40291842557955700616b981e125a4830b3d2c684c5fd9d91bfdb58b8a5b4",
+    "lod/evidence/V106-silhouettes.json": "bdc3b1ea00399eca971b239ce3268a73f88c55b4e104de9ba545d37e4d585deb",
+    "lod/evidence/V106-silhouettes.jpg": "2b05090df6171fc579bdfc26d0e1d9d4842d71de0b4adebca4143d38c217af87",
+    "lod/evidence/V106-motion.json": "7a27198394d8f54268c75d11d278204c065322c4e0aee2bfe45bd71a477f2ced",
+    "lod/evidence/V106-switch.json": "101fbadf0d4bbc7cefc40ef2e047e618ffe5e53db731faa63b47820754c4ccf2"
+  }
+}

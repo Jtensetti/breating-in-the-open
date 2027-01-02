@@ -1,0 +1,81 @@
+{
+  "id": "V202",
+  "verified": true,
+  "decision": "ACCEPT_BOUNDED_PEARL_RESPONSE",
+  "source_head": "45d9d1cbc2be0ac5f582470efc6a73c7a92ac849",
+  "close_glb_sha256": "dcf0f2db81cdce50846a1efa97d489b9aaa6058130ac204dafa1c7cf96608346",
+  "retained_limit_degrees": 25,
+  "guard_degrees_per_owned_joint": 11,
+  "guard_probe_count": 63,
+  "guard_targets": [
+    "Bridal cap",
+    "Cheek scales",
+    "Left cap spiral",
+    "Left eye",
+    "Right cap spiral",
+    "Right eye",
+    "Skull",
+    "Standing collar"
+  ],
+  "positive_scenarios": {
+    "gust_peak_mm": 28.45358657836914,
+    "reverse_peak_mm": 33.84539031982422,
+    "still_peak_mm": 0.0001812804548535496,
+    "poses_each": 809,
+    "named_pairs_each": 69,
+    "pair_pose_checks_each": 55821,
+    "introduced_contacts": 0,
+    "guard_backoffs": {
+      "gust": 46,
+      "reverse": 55
+    }
+  },
+  "clean_supported_ladder": [
+    {
+      "degrees": 8,
+      "peak_mm": 10.868924140930176
+    },
+    {
+      "degrees": 16,
+      "peak_mm": 21.695560455322266
+    },
+    {
+      "degrees": 25,
+      "peak_mm": 33.80704116821289
+    }
+  ],
+  "negative_control": {
+    "degrees": 90,
+    "axis": "local X on all four owned pearl joints",
+    "introduced_pair_poses": 3064,
+    "pairs": {
+      "Left pearls / Bridal cap": 809,
+      "Left pearls / Cheek scales": 638,
+      "Right pearls / Bridal cap": 809,
+      "Right pearls / Cheek scales": 808
+    },
+    "peak_mm": 323.25537109375,
+    "same_runtime_guard_rejected": true
+  },
+  "wedding_action": {
+    "frames_60hz": 129,
+    "protected_transform_delta": 0,
+    "tail_roll_deg": [
+      0,
+      359.999986
+    ],
+    "spiral_drift_m": [
+      0,
+      0
+    ]
+  },
+  "lifecycle": {
+    "checks": 32649,
+    "failures": 0,
+    "dry_degrees": 2.536940164965811,
+    "wet_degrees": 15.506602164898633,
+    "frozen_drift_degrees": 0.0,
+    "thaw_change_degrees": 0.03956468118525214
+  },
+  "limits": "Exact discrete 60 Hz Blender BVH and fitted runtime point guards; no continuous collision, Godot GPU, client, LOD, crowd or hardware claim."
+}

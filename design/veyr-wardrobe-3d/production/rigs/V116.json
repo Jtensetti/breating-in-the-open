@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V116",
+    "errors": [],
+    "warnings": [],
+    "joints": 57,
+    "weighted_joints": 43,
+    "meshes": 46,
+    "vertices": 17507,
+    "clips": {
+      "action_V116_kneel": {
+        "seconds": 2.133,
+        "deform_m": 0.9761,
+        "shift_m": 0.8907
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0512,
+        "shift_m": 0.0954
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.5815,
+        "shift_m": 0.674
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2908,
+        "shift_m": 1.0498,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3817,
+        "shift_m": 0.3865
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V116.png": "f26a2f5c4e8ebc4a233a511226ecad5030c70acea84034ca39d1f784f48be1b6",
+    "production/poses/V116.json": "4d1fb932452bbb2b179eeeccfa11a5ce0f829c5cd7cb281440b94173d3458035",
+    "rigged/V116.glb": "cfb8b49639f8970c2deffd26ef7773d96473c2e32b79526d17a28cd048c29d5c"
+  },
+  "godot": "V116.glb  57 bones  46 meshes  action_V116_kneel 98°, idle-loop 12° loop, run-loop 48° loop, turn 90°, walk-loop 42° loop"
+}

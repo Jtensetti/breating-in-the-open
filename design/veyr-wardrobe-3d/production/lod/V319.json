@@ -1,0 +1,30 @@
+{
+  "id": "V319",
+  "close_sha256": "c2dfebd22d73c08ae02d84733ee93143658edb6d86038234c7a810d1e97784e0",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "693e499e6b27f52fd6937bfc43142b02fd83bc742df414487d261c9c7d3a3dba",
+      "triangles": 4999,
+      "bytes": 837004
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "700238823140f0d8fdf58fa246ed866bfc8293ef63973ee469a36fe85a933a56",
+      "triangles": 900,
+      "bytes": 539552
+    }
+  },
+  "validation": "lod/evidence/V319-validation.json",
+  "silhouette": "lod/evidence/V319-silhouettes.json",
+  "render": "lod/evidence/V319-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V319-silhouettes.json",
+  "switch_measurements": "lod/evidence/V319-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Dawn Soloist at Apple Blossom Time. 10,215 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V319-validation.json": "5a69cfc51b731938e42482f7d6dc697aee2d0b1a0c1e29b5916a77a479db7498",
+    "lod/evidence/V319-silhouettes.json": "243d86ce5088a6613dd77eaaede837d75810e3055337b16805333cad75ed105f",
+    "lod/evidence/V319-silhouettes.jpg": "5b0b202f73753ea356f3ff8909008dade0ecbd62f1e56139f0a1c0c0bcd5f997"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "V225",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "df27ddb58ee7b1a6afeab7a3bd87659a99024df4d5316eb93244c88ab09accfe",
+  "evidence": {
+    "smoke": "V225.glb  40 bones  32 meshes  action_V225_gallop 80°, idle-loop 4° loop, run-loop 57° loop, turn 90°, walk-loop 34° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V225.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

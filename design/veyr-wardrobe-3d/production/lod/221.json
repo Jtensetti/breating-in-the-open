@@ -1,0 +1,32 @@
+{
+  "id": "221",
+  "close_sha256": "7085f320b7f780ca8db879067af3d424a5e5cacb5cbfbdfa60a9bd617e764bb8",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "59d2e9f8e81c7baff63fce51df0ac9ad73b1db1e25639a725663a403851ddc90",
+      "triangles": 4942,
+      "bytes": 819332
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "33d2bb0edaaf7b1935c44943feba10dbf5bd14f7e8baac0a2f419c5983656b06",
+      "triangles": 893,
+      "bytes": 343912
+    }
+  },
+  "validation": "lod/evidence/221-validation.json",
+  "silhouette": "lod/evidence/221-silhouettes.json",
+  "render": "lod/evidence/221-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/221-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/221-switch.json",
+  "scope": "Standalone individually fitted adult Stormkin Knytling saddler distance cuts, red-banded upturned straw hat, independently articulated split coat points and fitted poppy shapes, ring-built curl, exact baked clips, five enlarged reimported view/pose samples, projected silhouettes, 17 selected BVH contact pairs over 227 actual exported clip frames per tier (all zero overlaps), floor and independent tail/coat control motion, and Godot 4.8 switch continuity. Far face detail, embroidery, hand/boot shape and fine trim are simplified. No claim of whole-body continuous collision, physical saddle contact, live cloth or mixed crowd rendering performance.",
+  "evidence_sha256": {
+    "lod/evidence/221-validation.json": "a5d844a556871a66c239510026ce6f374663b831ab6313410d496d650f05ce4f",
+    "lod/evidence/221-silhouettes.json": "c7389dc832d08e75963ffd32b514b8ca3ed35c0ea3b5f28bcb242c679ad81efe",
+    "lod/evidence/221-silhouettes.jpg": "5532cc8140f4939b4091dd7fd937712f3bb38f29d902287abbe2a73c3b90a9e9",
+    "lod/evidence/221-motion.json": "66a654eaf43c7dcd1c44faabdd66a4128460a6249a268cf7b4d661752219b966",
+    "lod/evidence/221-switch.json": "0184e30d5ec30947f406b2ed8d66ad241f227bae8275f8d65e57c16ba74f25d5"
+  }
+}

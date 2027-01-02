@@ -1,0 +1,24 @@
+{
+  "id": "211",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "1ab0456f9839120eb8b4411886811b6b0bed4641046e5564932f6eb8ab3c059d",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/211.json",
+    "pairs": [
+      "Tail socket and upward coil / Canvas line satchel",
+      "Tail socket and upward coil / climbing hand",
+      "Tail socket and upward coil / puttees",
+      "Tail socket and upward coil / open shoe",
+      "climbing hand / Canvas line satchel",
+      "climbing hand / Waist belt and pocket",
+      "climbing hand / quilted knee",
+      "climbing hand / pleated trousers",
+      "Left open shoe / Right open shoe",
+      "Left puttees / Right puttees"
+    ],
+    "notes": "harbour-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

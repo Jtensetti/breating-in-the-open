@@ -1,0 +1,13 @@
+{
+  "id": "S401",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "e8caafdcd2c58caa686c06cfaa01f6bf20a7a31ae7f1aa4d3bdf49b93a2d8efb",
+  "evidence": {
+    "smoke": "S401.glb  54 bones  37 meshes  action_S401_pearl_turn 102°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S401.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

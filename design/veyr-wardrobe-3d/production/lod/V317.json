@@ -1,0 +1,30 @@
+{
+  "id": "V317",
+  "close_sha256": "b86d4f5a6a34de7c6f5b9bf90a4604d73430e0a1bbd6460f3dfe4765925be43c",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "70b9d9c273f1f11eb4d532431b998ee06be75b3ef5b66ed19d00dbbbc8ef51c6",
+      "triangles": 5000,
+      "bytes": 716268
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "1dfdcd372ddbe6e4380cc9b0f49af8b02ecab27d1f249cb9123956af8b90d20f",
+      "triangles": 899,
+      "bytes": 421776
+    }
+  },
+  "validation": "lod/evidence/V317-validation.json",
+  "silhouette": "lod/evidence/V317-silhouettes.json",
+  "render": "lod/evidence/V317-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V317-silhouettes.json",
+  "switch_measurements": "lod/evidence/V317-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for She Who Opens the Cones. 4,119 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V317-validation.json": "a037b1233ec864d6a13b24ae7debf80217cc14feddae0a2a1520a886904c29c8",
+    "lod/evidence/V317-silhouettes.json": "f915249fbc7179fc019f734edf476b88d7931934b6069f57eb67bcb1b13e4ba7",
+    "lod/evidence/V317-silhouettes.jpg": "cce547b1793ff08d0f654a58a9222d860dc03d4ae316b048f6afde69a3a8f82f"
+  }
+}

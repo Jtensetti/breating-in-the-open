@@ -1,0 +1,98 @@
+{
+  "id": "S106",
+  "source_sha256": "01f3c4bad652654507ec13b8903eeb46d5fce18a81f94beb58a5bf30fb00ccb3",
+  "candidate_sha256": "fd159cbd18faed351e42f83a71171ddba63182281daa8dcfe5ee9d9eae27bc78",
+  "sections": {
+    "Joined chest and wing roots": {
+      "triangle_dyes": {
+        "373139": 556,
+        "dc9275": 64,
+        "f8e6d3": 860
+      },
+      "source_triangles": 1480,
+      "source_vertices": 1105,
+      "groups": [
+        {
+          "name": "vest or coat textile",
+          "family": "canvas",
+          "dyes": [
+            "373139"
+          ],
+          "triangles": 556,
+          "vertices": 417
+        },
+        {
+          "name": "exposed shoulder transition",
+          "family": "skin",
+          "dyes": [
+            "dc9275"
+          ],
+          "triangles": 64,
+          "vertices": 90
+        },
+        {
+          "name": "wing root plumage",
+          "family": "feather",
+          "dyes": [
+            "f8e6d3"
+          ],
+          "triangles": 860,
+          "vertices": 598
+        }
+      ],
+      "compact_vertices": 1105,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ]
+    },
+    "Joined legs and scaled ankles": {
+      "triangle_dyes": {
+        "443235": 918,
+        "745549": 604,
+        "907769": 576
+      },
+      "source_triangles": 2098,
+      "source_vertices": 2121,
+      "groups": [
+        {
+          "name": "trouser textile",
+          "family": "linen",
+          "dyes": [
+            "443235"
+          ],
+          "triangles": 918,
+          "vertices": 645
+        },
+        {
+          "name": "scaled tarsus",
+          "family": "scale",
+          "dyes": [
+            "745549",
+            "907769"
+          ],
+          "triangles": 1180,
+          "vertices": 1476
+        }
+      ],
+      "compact_vertices": 2121,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ]
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1326176,
+  "animation_and_skin_data_unchanged": true,
+  "source_provenance": "S106 uses bird_first.start(0), including the exact recoloured shoulder ring and trousers. Material profile names are conservative artistic proxies; not laboratory measurements."
+}

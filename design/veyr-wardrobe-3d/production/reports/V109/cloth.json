@@ -1,0 +1,26 @@
+{
+  "id": "V109",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "b58114118f0135357f5fda2d690761d3d1f524e5240756b60e5b54e7cc800c54",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V109.json",
+    "pairs": [
+      "claws / leg",
+      "claws / Gather ties",
+      "claws / ankle bands",
+      "Left claws / Right claws",
+      "Gather ties / shoe",
+      "Shoulder shell / long ear",
+      "Shoulder shell / Nape",
+      "hand / Cargo case",
+      "hand / Thigh straps",
+      "Shoulder shell / Red locks",
+      "Shoulder shell / Neck band",
+      "Harness / hand"
+    ],
+    "notes": "elf-men-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

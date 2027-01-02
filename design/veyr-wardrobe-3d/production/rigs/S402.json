@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S402",
+    "errors": [],
+    "warnings": [],
+    "joints": 50,
+    "weighted_joints": 40,
+    "meshes": 33,
+    "vertices": 22468,
+    "clips": {
+      "action_S402_procession": {
+        "seconds": 2.133,
+        "deform_m": 0.1644,
+        "shift_m": 0.1596
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0911,
+        "shift_m": 0.0987
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2342,
+        "shift_m": 0.2221
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2263,
+        "shift_m": 0.5714,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1458,
+        "shift_m": 0.1343
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S402.png": "bc40084c78e775d598f01b139b97d7cc3336f289b15deae10f56deff3ed2f39e",
+    "production/poses/S402.json": "71e77b7467a05cae691c08e79874469ecfc8db406c756b4852d0142324b82146",
+    "rigged/S402.glb": "e853de1866fdb4d0932986ff817d85f701f000b3d8bffd573baaf794827a7630"
+  },
+  "godot": "S402.glb  50 bones  33 meshes  action_S402_procession 22°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 22° loop"
+}

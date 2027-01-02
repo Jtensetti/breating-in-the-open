@@ -1,0 +1,60 @@
+{
+  "id": "842",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "7d321b7674aa0a6ceddd362211e9c85c58a1a26ba35991c468e35a55ab89ad74",
+  "evidence": {
+    "clips": {
+      "action_842_lever": {
+        "seconds": 2.133,
+        "deform_m": 1.5125,
+        "shift_m": 1.5617
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0458,
+        "shift_m": 0.0893
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.6457,
+        "shift_m": 0.6657
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.279,
+        "shift_m": 0.9558,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.4283,
+        "shift_m": 0.4044
+      }
+    },
+    "action": "action_842_lever",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_842_lever": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

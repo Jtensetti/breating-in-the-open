@@ -1,0 +1,15 @@
+{
+  "id": "S202",
+  "stage": "first full-mesh audit",
+  "observed_failure": "Tail scutes changed between authored and live samples while classified as a static section.",
+  "cause": "Tail scutes is a separate named mesh skinned to the same tail chain as Grasping tail.",
+  "correction": "Moved Tail scutes into the live-owned moving-section set, regenerated all captures and probes, and reran all four Blender BVH audits.",
+  "guard_weakened": false,
+  "final_result": {
+    "poses_per_scenario": 809,
+    "named_surface_pairs": 284,
+    "pair_poses_per_scenario": 229756,
+    "introduced_contact_poses": 0,
+    "unsafe_authored_bases": 0
+  }
+}

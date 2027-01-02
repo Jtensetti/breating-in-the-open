@@ -1,0 +1,60 @@
+{
+  "id": "612",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "41af2df4016ccd96db6b01fb33a2ddaa80c11426a28231626799583c75132051",
+  "evidence": {
+    "clips": {
+      "action_612_release_fleece": {
+        "seconds": 2.133,
+        "deform_m": 0.4923,
+        "shift_m": 0.533
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1449,
+        "shift_m": 0.1707
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2455,
+        "shift_m": 0.2881
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3044,
+        "shift_m": 1.1727,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.151,
+        "shift_m": 0.1907
+      }
+    },
+    "action": "action_612_release_fleece",
+    "frame": 34,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0008
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_612_release_fleece": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

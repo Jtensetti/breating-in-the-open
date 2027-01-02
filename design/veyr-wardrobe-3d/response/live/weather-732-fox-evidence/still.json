@@ -1,0 +1,2736 @@
+{
+  "id": "732",
+  "scenario": "still",
+  "sha256": "ac3994cd1cfdfc597ea63b4ea6b0912186566379374b17bc5570b11e563827a8",
+  "hz": 60,
+  "profile": {
+    "jacket_and_back_apron": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    },
+    "sash_ends": {
+      "absorbency": 0.42,
+      "char_affinity": 0.71,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.33,
+      "dye_variation": 0.13,
+      "flexibility": 0.93,
+      "frost_affinity": 0.42,
+      "map": "silk",
+      "metallic": 0.0,
+      "normal_strength": 0.3,
+      "roughness": 0.42,
+      "tile_m": 0.1,
+      "water_film": 0.55
+    },
+    "split_apron": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    },
+    "tail_fur": {
+      "absorbency": 0.72,
+      "char_affinity": 0.77,
+      "contact_cue": "fur",
+      "corrosion_affinity": 0.0,
+      "damping": 0.62,
+      "dye_variation": 0.29,
+      "flexibility": 0.78,
+      "frost_affinity": 0.8,
+      "map": "fur",
+      "metallic": 0.0,
+      "normal_strength": 0.72,
+      "roughness": 0.88,
+      "tile_m": 0.075,
+      "water_film": 0.24
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_732_wheel": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 809
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "White tipped brush": {
+      "peak_mm": 0.0003475518024060875,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0003475518024060875
+      }
+    },
+    "Left cupped ear": {
+      "peak_mm": 0.00023853496531955898,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00023853496531955898
+      }
+    },
+    "Right cupped ear": {
+      "peak_mm": 0.00023853496531955898,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00023853496531955898
+      }
+    },
+    "Knotted silk ends": {
+      "peak_mm": 0.00024257332552224398,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00024257332552224398
+      }
+    },
+    "Left split apron": {
+      "peak_mm": 0.00040011765668168664,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00040011765668168664
+      }
+    },
+    "Right split apron": {
+      "peak_mm": 0.00028272965573705733,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00028272965573705733
+      }
+    },
+    "Left back apron": {
+      "peak_mm": 0.00024211521667893976,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00024211521667893976
+      }
+    },
+    "Right back apron": {
+      "peak_mm": 0.00024620757903903723,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00024620757903903723
+      }
+    },
+    "Left vented jacket": {
+      "peak_mm": 0.0002502330462448299,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0002502330462448299
+      }
+    },
+    "Right vented jacket": {
+      "peak_mm": 0.0002413114270893857,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0002413114270893857
+      }
+    }
+  },
+  "pairs": {
+    "White tipped brush / Left cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Knotted silk ends": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left split apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right split apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right cupped ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Knotted silk ends": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left split apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right split apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Knotted silk ends": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left split apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right split apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left split apron": {
+      "authored": 785,
+      "candidate": 785,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 15
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 28
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 32
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right split apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left vented jacket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 81
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 81
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 80
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 76
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Right split apron": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 49
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 46
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 51
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 50
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left split apron / Left back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Right back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Left vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Right vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Left back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Right back apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Left vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Right vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Right back apron": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 25
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 26
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left back apron / Left vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Right vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Left vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Right vented jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Right vented jacket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 43
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 43
+        }
+      ],
+      "introduced_samples": []
+    },
+    "White tipped brush / Bias wrapped sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Embroidered tree of Kharoven": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Joined seat and folded trousers": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 62
+        }
+      ],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / Standing piped collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "White tipped brush / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Bias wrapped sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Embroidered tree of Kharoven": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Guard hair and throat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 279
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 279
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 277
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 277
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / Standing piped collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left cupped ear / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Bias wrapped sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Embroidered tree of Kharoven": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Guard hair and throat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 294
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 294
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 294
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 295
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / Standing piped collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right cupped ear / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 65
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 65
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Embroidered tree of Kharoven": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Joined seat and folded trousers": {
+      "authored": 134,
+      "candidate": 134,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            19,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            20,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            21,
+            0
+          ],
+          "triangle_pair_count": 18
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            22,
+            0
+          ],
+          "triangle_pair_count": 18
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / Standing piped collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Knotted silk ends / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 67
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left split apron / Embroidered tree of Kharoven": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Left gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / Standing piped collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split apron / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 64
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 64
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 64
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 64
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right split apron / Embroidered tree of Kharoven": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Left gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / Standing piped collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split apron / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 49
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 49
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 49
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 49
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left back apron / Embroidered tree of Kharoven": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Joined seat and folded trousers": {
+      "authored": 6,
+      "candidate": 6,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            14,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "run-loop",
+            15,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "crossfade",
+            133,
+            0
+          ],
+          "triangle_pair_count": 37
+        },
+        {
+          "sample": [
+            "crossfade",
+            134,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left back apron / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Left gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / Standing piped collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left back apron / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 57
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 57
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 57
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 57
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right back apron / Embroidered tree of Kharoven": {
+      "authored": 70,
+      "candidate": 70,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            98,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            99,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            100,
+            0
+          ],
+          "triangle_pair_count": 7
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            101,
+            0
+          ],
+          "triangle_pair_count": 8
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right back apron / Guard hair and throat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 57
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 64
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 63
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 63
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right back apron / Joined seat and folded trousers": {
+      "authored": 2,
+      "candidate": 2,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "run-loop",
+            34,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "crossfade",
+            153,
+            0
+          ],
+          "triangle_pair_count": 6
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right back apron / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Left gilt jacket vine": {
+      "authored": 268,
+      "candidate": 268,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 42
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 40
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 27
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 16
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right back apron / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right back apron / Shoulders and continuous sleeves": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 78
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 77
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 81
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 99
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right back apron / Standing piped collar": {
+      "authored": 153,
+      "candidate": 153,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            115,
+            0
+          ],
+          "triangle_pair_count": 8
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            116,
+            0
+          ],
+          "triangle_pair_count": 13
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right back apron / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 61
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 61
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 61
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 61
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Embroidered tree of Kharoven": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Left gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / Standing piped collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left vented jacket / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Bias wrapped sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_732_wheel",
+            0,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            1,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            2,
+            0
+          ],
+          "triangle_pair_count": 67
+        },
+        {
+          "sample": [
+            "action_732_wheel",
+            3,
+            0
+          ],
+          "triangle_pair_count": 67
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Embroidered tree of Kharoven": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Guard hair and throat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Left amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Left gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Left heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Left rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Left working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Right amber gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Right gilt jacket vine": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Right heeled boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Right rolled shirt cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Right working paw": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Shirt buttons": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / Standing piped collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right vented jacket / White jaw and tapered muzzle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_732_wheel": {
+      "baseline_hits": 267,
+      "candidate_checks": 76867224,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 2970,
+      "candidate_checks": 170682960,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 568,
+      "candidate_checks": 83358912,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 5689,
+      "candidate_checks": 40766600,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 839,
+      "candidate_checks": 54055288,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 631,
+      "candidate_checks": 49185528,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 182025
+}

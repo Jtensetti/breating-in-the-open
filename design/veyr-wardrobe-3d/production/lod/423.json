@@ -1,0 +1,38 @@
+{
+  "id": "423",
+  "close_sha256": "71dd412087a40c5a7e6cd03b650408fbadcc7cf707630b425da206ec64d9d0d7",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "dcfbf5ff893d91e3561c31dbfc7df402019981ab0cdbceb93ee36ee3c7057475",
+      "triangles": 4727,
+      "bytes": 668552
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "777d3d36a6ec23c907c37242761e835e668ec4f45619fd0cda5e46446878e375",
+      "triangles": 883,
+      "bytes": 348400
+    }
+  },
+  "validation": "lod/evidence/423-validation.json",
+  "silhouette": "lod/evidence/423-silhouettes.json",
+  "render": "lod/evidence/423-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/423-motion.json",
+  "switch_measurements": "lod/evidence/423-switch.json",
+  "hood_measurements": "lod/evidence/423-hood.json",
+  "hood_render": "lod/evidence/423-hood-review.jpg",
+  "godot_hood": "lod/evidence/423-hood-godot.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "The First Riding Lesson: Stormkin Shadowfolk child with independently fitted split riding skirt, projected gold foals, swept horn-button closure, closed boots and quilted breeches, fitted rust hood (named Lowered and Clearance morphs) and ivory aperture mask. 32 geometric silhouette comparisons per tier, enlarged nine-pose and six-state-view reviews. No overlaps in 227 motion samples x selected 16/16/15 surface pairs, no selected hood/hand/button overlaps in 195 action-state and 42 transition samples per tier. 41 joints, exact 615 animation channels, five Godot clips, 16 error-free switches. Both named hood morphs reimported and mutable. Reduced far cuff/quilt relief, faceted mask/crown and 9.60 mm far finger/button hold gap approximate at distance. No final concept, full-body or collision-aware weather, GPU or client approval.",
+  "evidence_sha256": {
+    "lod/evidence/423-validation.json": "6e54cf09d6dfcbc7f8cbff3eb65495605fd21bce27e1779cf84dbd7eacad7895",
+    "lod/evidence/423-silhouettes.json": "3853965d5d43e6e1dfc9cce6edd37863459764e654bbda7f9fa7741461f2a794",
+    "lod/evidence/423-silhouettes.jpg": "7793f7f98ccd9872764a6fd3f7e9bcb9bf1104231332f2adcf5823caca39550a",
+    "lod/evidence/423-motion.json": "c6503f2e5b61349d6991f596cd671b8617baa5abf10529581807b4c7a8b1b781",
+    "lod/evidence/423-switch.json": "a1a2b010f7f9d481e99c1810e74cee0f451225421225a0e37961fd5271caca3d",
+    "lod/evidence/423-hood.json": "34430c856b349c60cf4cc9ad16dff2df8734684080f501b8123460d803906a3b",
+    "lod/evidence/423-hood-review.jpg": "6345c9339452ad363ea8a1014871465566741deb74792a37c6658b65e5dfd0f8",
+    "lod/evidence/423-hood-godot.json": "a551f7225c186acc86cc6aabcccd23e3b0c00d4219785fe99f529b3e0d713596"
+  }
+}

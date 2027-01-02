@@ -1,0 +1,511 @@
+{
+  "opencv": "4.14.0",
+  "figures": 21,
+  "clips": 48,
+  "models": {
+    "Bellowram": {
+      "sha256": "9e37a985def4c2dbb7f9e9ea7fc8fcba3fea576dd404a77170601de0c60250ca",
+      "height_m": 3.7989,
+      "triangles": 4270,
+      "joints": 17,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.09062
+        },
+        "Rumble": {
+          "s": 2.4,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.26214
+        },
+        "Walk": {
+          "s": 1.2,
+          "min_y_mm": -0.051,
+          "max_displacement_m": 0.75211
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.0825,
+      "hoof_stance": {
+        "HindL": {
+          "slip_mm": 0.0155,
+          "vertical_mm": 0.0426
+        },
+        "ForeL": {
+          "slip_mm": 0.0184,
+          "vertical_mm": 0.0457
+        },
+        "HindR": {
+          "slip_mm": 0.0165,
+          "vertical_mm": 0.0398
+        },
+        "ForeR": {
+          "slip_mm": 0.018,
+          "vertical_mm": 0.0509
+        }
+      }
+    },
+    "Brindlehorn": {
+      "sha256": "bafa4f016ac7d07c8f18fdb0a9a6f7101069a16c0086096cd8f3dda4847d0071",
+      "height_m": 3.077,
+      "triangles": 2404,
+      "joints": 17,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.18385
+        },
+        "StormWarning": {
+          "s": 1.8,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.35576
+        },
+        "Walk": {
+          "s": 0.96,
+          "min_y_mm": -0.049,
+          "max_displacement_m": 0.64471
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.1395,
+      "hoof_stance": {
+        "HindL": {
+          "slip_mm": 0.0152,
+          "vertical_mm": 0.0401
+        },
+        "ForeL": {
+          "slip_mm": 0.0189,
+          "vertical_mm": 0.0393
+        },
+        "HindR": {
+          "slip_mm": 0.0142,
+          "vertical_mm": 0.0315
+        },
+        "ForeR": {
+          "slip_mm": 0.0166,
+          "vertical_mm": 0.0494
+        }
+      }
+    },
+    "Copperjaw": {
+      "sha256": "06540dc51f927df9a7075c88594fdde587c4fe19320fbfb1d75f1c72d53e5e78",
+      "height_m": 1.394,
+      "triangles": 2164,
+      "joints": 16,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.12522
+        },
+        "BiteOre": {
+          "s": 1.32,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.46697
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.0791
+    },
+    "CradleRay": {
+      "sha256": "5dec1c3f6637aec5caddb1428591fd213490f70cae6b8b627d588ecef696ebf6",
+      "height_m": 1.7948,
+      "triangles": 1452,
+      "joints": 5,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": -422.39,
+          "max_displacement_m": 1.10537
+        },
+        "Bank": {
+          "s": 4.8,
+          "min_y_mm": -321.065,
+          "max_displacement_m": 2.8065
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.7005
+    },
+    "Drellak": {
+      "sha256": "93e5f5549857a608b90584f039d2ecf233ada94f7bed6ce9a4e95fc57d4f4dec",
+      "height_m": 1.647,
+      "triangles": 1862,
+      "joints": 20,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.15149
+        },
+        "TestGrip": {
+          "s": 2.1,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.58654
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.1653
+    },
+    "Duneskip": {
+      "sha256": "9583cdbbeb6a0648bc02ee74fa3716ea195fc62386b6bdbc8ebca4fd5bf39e74",
+      "height_m": 1.3453,
+      "triangles": 1244,
+      "joints": 6,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.11357
+        },
+        "SandSweep": {
+          "s": 1.4,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.45647
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.165
+    },
+    "Ferryback": {
+      "sha256": "f719784a82174a30b0d332f050bac11d857a49d8f90d83f1a66925d1e7efb0c4",
+      "height_m": 1.7612,
+      "triangles": 2474,
+      "joints": 10,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": -81.565,
+          "max_displacement_m": 0.4344
+        },
+        "Paddle": {
+          "s": 3.2,
+          "min_y_mm": -302.982,
+          "max_displacement_m": 1.62783
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.1598
+    },
+    "Gallopenny": {
+      "sha256": "ec22867e314fdd80be5e5568b0f539dc8353d807e31e35fbeb7bed6be03ca1a4",
+      "height_m": 1.915,
+      "triangles": 12000,
+      "joints": 21,
+      "primitives": 2,
+      "clips": {
+        "Idle": {
+          "s": 4.0,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.4484
+        },
+        "Listen": {
+          "s": 2.5,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.44856
+        },
+        "Walk": {
+          "s": 1.0,
+          "min_y_mm": -0.059,
+          "max_displacement_m": 0.70112
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.1771,
+      "hoof_stance": {
+        "HindL": {
+          "slip_mm": 0.0103,
+          "vertical_mm": 0.0944
+        },
+        "ForeL": {
+          "slip_mm": 0.0191,
+          "vertical_mm": 0.0728
+        },
+        "HindR": {
+          "slip_mm": 0.0103,
+          "vertical_mm": 0.0944
+        },
+        "ForeR": {
+          "slip_mm": 0.0191,
+          "vertical_mm": 0.0728
+        }
+      }
+    },
+    "Gullump": {
+      "sha256": "e455daf946b30d0f94ea73c5d8afe77ae756e51fe6e750cc1a98ee652a5b48c3",
+      "height_m": 1.748,
+      "triangles": 2618,
+      "joints": 15,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.05662
+        },
+        "FillPouch": {
+          "s": 1.65,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.34101
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.0938
+    },
+    "Knellworm": {
+      "sha256": "4eca6c575fcda43de935136d442845722a7c47f663ad4a1452390cf4990bcd81",
+      "height_m": 2.107,
+      "triangles": 15316,
+      "joints": 19,
+      "primitives": 2,
+      "clips": {
+        "Bore": {
+          "s": 3.0,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 1.04392
+        },
+        "Crawl": {
+          "s": 2.5,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 1.49698
+        },
+        "Idle": {
+          "s": 4.0,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.36894
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.3141
+    },
+    "Mosswick": {
+      "sha256": "82ab37bd4709bd7e275f8d37c56e19307a55e70924cf9416e420789ff0a0ea2f",
+      "height_m": 0.7911,
+      "triangles": 2348,
+      "joints": 7,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.04939
+        },
+        "BrushSeed": {
+          "s": 2.4,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.13484
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.1437
+    },
+    "Orrek": {
+      "sha256": "f942ba9cf7c5b55ea1fbb5d50fa394369d028394aa0e77eba60452e7ba0e9f98",
+      "height_m": 6.0,
+      "triangles": 12482,
+      "joints": 24,
+      "primitives": 4,
+      "clips": {
+        "Idle": {
+          "s": 4.6,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.2875
+        },
+        "Draw": {
+          "s": 4.0,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 1.96587
+        },
+        "Pour": {
+          "s": 2.6,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 3.35978
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.2839
+    },
+    "Orrumbel": {
+      "sha256": "67a6d730803b19273f61a1e1a1f5f8a5e1a77a596415478ae6638f86377e97df",
+      "height_m": 10.4697,
+      "triangles": 2892,
+      "joints": 10,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.19808
+        },
+        "ShiftLoad": {
+          "s": 5.2,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.89344
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.0565
+    },
+    "Pibble": {
+      "sha256": "421b0963863734dc1b45f94194bd0ae1b94340d616dbd12b5025e145a46145fe",
+      "height_m": 0.33,
+      "triangles": 4006,
+      "joints": 24,
+      "primitives": 2,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.02902
+        },
+        "SetDown": {
+          "s": 1.8,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.12875
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.1011
+    },
+    "Siltwhale": {
+      "sha256": "dd5f4bfb769085840ff191a4e72003b06e8d1a7e37b5320c075d48babdb114f2",
+      "height_m": 4.25,
+      "triangles": 1262,
+      "joints": 5,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.41455
+        },
+        "Dive": {
+          "s": 3.6,
+          "min_y_mm": -604.802,
+          "max_displacement_m": 1.8942
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.7147
+    },
+    "Skerrick": {
+      "sha256": "498acf6fbf9b9562d41cd1d57db8172fc8da7806089553d69a7db75234a5c72d",
+      "height_m": 2.924,
+      "triangles": 1856,
+      "joints": 12,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.25662
+        },
+        "Spread": {
+          "s": 1.8,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 1.30545
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.5549
+    },
+    "Snowmantle": {
+      "sha256": "d7eca7fb6a21cc30143ee133fc9be0e8192a1014fb6465b0e5a4d471aadb663d",
+      "height_m": 2.361,
+      "triangles": 2294,
+      "joints": 10,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.15697
+        },
+        "Scent": {
+          "s": 2.8,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.7236
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.024
+    },
+    "Stifling": {
+      "sha256": "81649ff6c3ca2e72bfab580e747c33e41a1e155ce04252e10363e3b3caa413a9",
+      "height_m": 1.2,
+      "triangles": 5964,
+      "joints": 28,
+      "primitives": 2,
+      "clips": {
+        "Idle": {
+          "s": 2.45,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.11236
+        },
+        "Claw": {
+          "s": 1.95,
+          "min_y_mm": -0.0,
+          "max_displacement_m": 0.93682
+        },
+        "Rush": {
+          "s": 0.32,
+          "min_y_mm": -0.127,
+          "max_displacement_m": 0.50677
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.6154
+    },
+    "Vaskyr": {
+      "sha256": "4f1c729a420278557ff4fa890b44cd499b74159f70d3ca38b9cebb90a9b237ad",
+      "height_m": 1.8825,
+      "triangles": 1778,
+      "joints": 9,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 1.32754
+        },
+        "RaiseQuills": {
+          "s": 2.0,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 2.15238
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.714
+    },
+    "Whifflet": {
+      "sha256": "5c383ac30338f812d05ca0f6ff82dbe8ce666e5b5c0f6bd1985ae8c54dab376e",
+      "height_m": 0.655,
+      "triangles": 1332,
+      "joints": 4,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 3.6,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.16267
+        },
+        "CatchUpdraft": {
+          "s": 1.65,
+          "min_y_mm": 0.0,
+          "max_displacement_m": 0.53143
+        }
+      },
+      "peak_mask_xor_over_initial_area": 1.6682
+    },
+    "Wickmoth": {
+      "sha256": "bc64892746c09b98532e254402d84f2ac50f93ed714b94e3ab7ce3d851e9f851",
+      "height_m": 0.272,
+      "triangles": 952,
+      "joints": 5,
+      "primitives": 1,
+      "clips": {
+        "Idle": {
+          "s": 2.4,
+          "min_y_mm": -12.0,
+          "max_displacement_m": 0.11798
+        },
+        "SeekAir": {
+          "s": 1.2,
+          "min_y_mm": -5.837,
+          "max_displacement_m": 0.24996
+        }
+      },
+      "peak_mask_xor_over_initial_area": 0.81
+    }
+  }
+}

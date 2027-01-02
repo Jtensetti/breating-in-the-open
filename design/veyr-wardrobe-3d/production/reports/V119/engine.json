@@ -1,0 +1,13 @@
+{
+  "id": "V119",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "93ba4e767a4924a0a116f919ce04b02cbcc9ae6e8a47985bd90a17e0b443ae50",
+  "evidence": {
+    "smoke": "V119.glb  59 bones  30 meshes  action_V119_spread_to_tuck 83°, idle-loop 8° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V119.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

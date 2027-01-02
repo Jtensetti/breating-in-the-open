@@ -1,0 +1,3161 @@
+{
+  "10m": {
+    "sha256": "501507e3de80976ab08ee93201a878e54b88146ba3ea18c6e3b9c6e80e115838",
+    "triangles_by_section": {
+      "Right bell": 912,
+      "Slit skirt": 1280,
+      "Sash tails": 552,
+      "Left bell": 912,
+      "Right leg": 752,
+      "Striped sash": 724,
+      "Silk brush": 144,
+      "Left hand": 376,
+      "Right hand": 376,
+      "Braided hair": 708,
+      "Left leg": 752,
+      "Rosette": 678
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_S301_bell_swing": {
+        "frames": 65,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            115.56693,
+            115.56693
+          ],
+          "bell_span_mm": [
+            1226.58765,
+            1254.77076
+          ],
+          "floor_mm": [
+            -0.00031,
+            -4e-05
+          ],
+          "right_bell_angle_deg": [
+            1.29057,
+            3.04863
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "right_profile_rosette_visible_fraction": [
+            0.00442,
+            0.26991
+          ],
+          "left_bell_angle_deg": [
+            1.29057,
+            3.04863
+          ],
+          "left_profile_rosette_visible_fraction": [
+            0.00442,
+            0.24779
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0002804984831072943,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1248.9428520202637,
+            "left_bell_angle_deg": 1.703595707903218,
+            "right_bell_angle_deg": 1.7031362709598288,
+            "left_profile_rosette_visible_fraction": 0.01327433628318584,
+            "right_profile_rosette_visible_fraction": 0.24631268436578171
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00016628473531454802,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1246.6022968292236,
+            "left_bell_angle_deg": 1.549109315317106,
+            "right_bell_angle_deg": 1.5501195429840333
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0002778340046916128,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1244.0588474273682,
+            "left_bell_angle_deg": 1.4215874423571466,
+            "right_bell_angle_deg": 1.4204858609100703
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0001574291559336416,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1241.4066791534424,
+            "left_bell_angle_deg": 1.3311693981245178,
+            "right_bell_angle_deg": 1.3311693981245178
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00022072126171224227,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1238.740622997284,
+            "left_bell_angle_deg": 1.2905676587684942,
+            "right_bell_angle_deg": 1.2905676587684942
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00024167874812519585,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1236.153483390808,
+            "left_bell_angle_deg": 1.3056415661015952,
+            "right_bell_angle_deg": 1.3056415661015952
+          },
+          {
+            "frame": 6,
+            "floor_mm": -5.770854727416008e-05,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1233.7353825569153,
+            "left_bell_angle_deg": 1.3745606294262567,
+            "right_bell_angle_deg": 1.3745606294262567,
+            "left_profile_rosette_visible_fraction": 0.04129793510324484,
+            "right_profile_rosette_visible_fraction": 0.26991150442477874
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00021336538225114055,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1231.5689325332642,
+            "left_bell_angle_deg": 1.4877687737633967,
+            "right_bell_angle_deg": 1.4877687737633967
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00011134025612591358,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1229.7300100326538,
+            "left_bell_angle_deg": 1.630827512816137,
+            "right_bell_angle_deg": 1.630827512816137
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00015049548096612853,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1228.2870411872864,
+            "left_bell_angle_deg": 1.793568829344444,
+            "right_bell_angle_deg": 1.7940051076776786
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0001041279062974354,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1227.2935509681702,
+            "left_bell_angle_deg": 1.9651585492207968,
+            "right_bell_angle_deg": 1.9647600503714089
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0003144981235436717,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1226.792812347412,
+            "left_bell_angle_deg": 2.1372562644166693,
+            "right_bell_angle_deg": 2.1372562644166693
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00022434940660787106,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1226.8099188804626,
+            "left_bell_angle_deg": 2.303980968613269,
+            "right_bell_angle_deg": 2.3043207705244773,
+            "left_profile_rosette_visible_fraction": 0.22418879056047197,
+            "right_profile_rosette_visible_fraction": 0.2669616519174041
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00022362706886269734,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1227.353572845459,
+            "left_bell_angle_deg": 2.461021318340437,
+            "right_bell_angle_deg": 2.461021318340437
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00016455453533126274,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1228.4119129180908,
+            "left_bell_angle_deg": 2.6038209370915397,
+            "right_bell_angle_deg": 2.6038209370915397
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00019142063933941245,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1229.9537062644958,
+            "left_bell_angle_deg": 2.7308876419763415,
+            "right_bell_angle_deg": 2.7308876419763415
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00023685367978032446,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1231.9260239601135,
+            "left_bell_angle_deg": 2.838269741673166,
+            "right_bell_angle_deg": 2.8385455105609054
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00019142063933941245,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1234.2572808265686,
+            "left_bell_angle_deg": 2.9249237113428834,
+            "right_bell_angle_deg": 2.925191369380983
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00016455453533126274,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1236.8581891059875,
+            "left_bell_angle_deg": 2.9897718752005114,
+            "right_bell_angle_deg": 2.9897718752005114,
+            "left_profile_rosette_visible_fraction": 0.20943952802359883,
+            "right_profile_rosette_visible_fraction": 0.2669616519174041
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00022362706886269734,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1239.6254539489746,
+            "left_bell_angle_deg": 3.031114796803187,
+            "right_bell_angle_deg": 3.031114796803187
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00022434940660787106,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1242.4458265304565,
+            "left_bell_angle_deg": 3.0486250539575726,
+            "right_bell_angle_deg": 3.0486250539575726
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0003144981235436717,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1245.2033162117004,
+            "left_bell_angle_deg": 3.041684514543782,
+            "right_bell_angle_deg": 3.04219912660906
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0001041279062974354,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1247.780978679657,
+            "left_bell_angle_deg": 3.0114242151996864,
+            "right_bell_angle_deg": 3.011164241124403
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00015049548096612853,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1250.0718235969543,
+            "left_bell_angle_deg": 2.9573931499966544,
+            "right_bell_angle_deg": 2.9568638103359786
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00011134025612591358,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1251.9800066947937,
+            "left_bell_angle_deg": 2.8804282305514235,
+            "right_bell_angle_deg": 2.8804282305514235,
+            "left_profile_rosette_visible_fraction": 0.004424778761061947,
+            "right_profile_rosette_visible_fraction": 0.2669616519174041
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00021336538225114055,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1253.428339958191,
+            "left_bell_angle_deg": 2.7820028567340125,
+            "right_bell_angle_deg": 2.781721538317573
+          },
+          {
+            "frame": 26,
+            "floor_mm": -5.770854727416008e-05,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1254.3610334396362,
+            "left_bell_angle_deg": 2.663853390697486,
+            "right_bell_angle_deg": 2.663853390697486
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00024167874812519585,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1254.7454833984375,
+            "left_bell_angle_deg": 2.5278598420108893,
+            "right_bell_angle_deg": 2.5278598420108893
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00022072126171224227,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1254.573941230774,
+            "left_bell_angle_deg": 2.376888969134924,
+            "right_bell_angle_deg": 2.376888969134924
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0001574291559336416,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1253.8621425628662,
+            "left_bell_angle_deg": 2.213889706243743,
+            "right_bell_angle_deg": 2.214243168533291
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0002778340046916128,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1252.6469826698303,
+            "left_bell_angle_deg": 2.0436491621718793,
+            "right_bell_angle_deg": 2.0436491621718793,
+            "left_profile_rosette_visible_fraction": 0.08997050147492626,
+            "right_profile_rosette_visible_fraction": 0.035398230088495575
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00016628473531454802,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1250.983715057373,
+            "left_bell_angle_deg": 1.8713089752604712,
+            "right_bell_angle_deg": 1.8713089752604712
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0002804984831072943,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1248.9429712295532,
+            "left_bell_angle_deg": 1.7031362709598288,
+            "right_bell_angle_deg": 1.703595707903218
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00014812846416134562,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1246.605932712555,
+            "left_bell_angle_deg": 1.5501195429840333,
+            "right_bell_angle_deg": 1.549109315317106
+          },
+          {
+            "frame": 34,
+            "floor_mm": -8.395122108595388e-05,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1244.0614104270935,
+            "left_bell_angle_deg": 1.4204858609100703,
+            "right_bell_angle_deg": 1.4215874423571466
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0001244255258825433,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1241.4024472236633,
+            "left_bell_angle_deg": 1.3311693981245178,
+            "right_bell_angle_deg": 1.3311693981245178
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00011824033663287992,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1238.723635673523,
+            "left_bell_angle_deg": 1.2905676587684942,
+            "right_bell_angle_deg": 1.2905676587684942,
+            "left_profile_rosette_visible_fraction": 0.24778761061946902,
+            "right_profile_rosette_visible_fraction": 0.019174041297935103
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00021865045596314303,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1236.1176013946533,
+            "left_bell_angle_deg": 1.3056415661015952,
+            "right_bell_angle_deg": 1.3056415661015952
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00019960074837399588,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1233.675241470337,
+            "left_bell_angle_deg": 1.3751299897266007,
+            "right_bell_angle_deg": 1.3745606294262567
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00013609266602543357,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1231.4808368682861,
+            "left_bell_angle_deg": 1.4877687737633967,
+            "right_bell_angle_deg": 1.4877687737633967
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00021429249841276032,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1229.6122312545776,
+            "left_bell_angle_deg": 1.630827512816137,
+            "right_bell_angle_deg": 1.630827512816137
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00012018219308629341,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1228.138506412506,
+            "left_bell_angle_deg": 1.7940051076776786,
+            "right_bell_angle_deg": 1.793568829344444
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00022647608943771047,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1227.1162271499634,
+            "left_bell_angle_deg": 1.9647600503714089,
+            "right_bell_angle_deg": 1.9655566211833615,
+            "left_profile_rosette_visible_fraction": 0.24778761061946902,
+            "right_profile_rosette_visible_fraction": 0.24336283185840707
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00010529541327741754,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1226.59033536911,
+            "left_bell_angle_deg": 2.1372562644166693,
+            "right_bell_angle_deg": 2.1372562644166693
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00020272895540074387,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1226.5876531600952,
+            "left_bell_angle_deg": 2.3043207705244773,
+            "right_bell_angle_deg": 2.3043207705244773
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00017663077755969425,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1227.1172404289246,
+            "left_bell_angle_deg": 2.461021318340437,
+            "right_bell_angle_deg": 2.461021318340437
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00022720084302818577,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1228.1694412231445,
+            "left_bell_angle_deg": 2.6041214654150204,
+            "right_bell_angle_deg": 2.6038209370915397
+          },
+          {
+            "frame": 47,
+            "floor_mm": -9.892781349662982e-05,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1229.7132015228271,
+            "left_bell_angle_deg": 2.7308876419763415,
+            "right_bell_angle_deg": 2.7308876419763415
+          },
+          {
+            "frame": 48,
+            "floor_mm": -3.813448756773141e-05,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1231.6952347755432,
+            "left_bell_angle_deg": 2.8385455105609054,
+            "right_bell_angle_deg": 2.8385455105609054,
+            "left_profile_rosette_visible_fraction": 0.24778761061946902,
+            "right_profile_rosette_visible_fraction": 0.25663716814159293
+          },
+          {
+            "frame": 49,
+            "floor_mm": -9.892781349662982e-05,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1234.0434193611145,
+            "left_bell_angle_deg": 2.925191369380983,
+            "right_bell_angle_deg": 2.925191369380983
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00022720084302818577,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1236.6677522659302,
+            "left_bell_angle_deg": 2.9897718752005114,
+            "right_bell_angle_deg": 2.9897718752005114
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00017663077755969425,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1239.4633293151855,
+            "left_bell_angle_deg": 3.031114796803187,
+            "right_bell_angle_deg": 3.031114796803187
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00020272895540074387,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1242.3155903816223,
+            "left_bell_angle_deg": 3.0486250539575726,
+            "right_bell_angle_deg": 3.0486250539575726
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00010529541327741754,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1245.105504989624,
+            "left_bell_angle_deg": 3.0419419272981267,
+            "right_bell_angle_deg": 3.041684514543782
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00022647608943771047,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1247.7149367332458,
+            "left_bell_angle_deg": 3.0114242151996864,
+            "right_bell_angle_deg": 3.011164241124403,
+            "left_profile_rosette_visible_fraction": 0.24778761061946902,
+            "right_profile_rosette_visible_fraction": 0.0471976401179941
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00012018219308629341,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1250.0351071357727,
+            "left_bell_angle_deg": 2.9568638103359786,
+            "right_bell_angle_deg": 2.9573931499966544
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00021429249841276032,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1251.9677877426147,
+            "left_bell_angle_deg": 2.8804282305514235,
+            "right_bell_angle_deg": 2.8804282305514235
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00013609266602543357,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1253.4351348876953,
+            "left_bell_angle_deg": 2.7820028567340125,
+            "right_bell_angle_deg": 2.781721538317573
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00019960074837399588,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1254.3801069259644,
+            "left_bell_angle_deg": 2.663853390697486,
+            "right_bell_angle_deg": 2.663853390697486
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00021865045596314303,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1254.7707557678223,
+            "left_bell_angle_deg": 2.5278598420108893,
+            "right_bell_angle_deg": 2.5278598420108893
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00011824033663287992,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1254.5998692512512,
+            "left_bell_angle_deg": 2.376888969134924,
+            "right_bell_angle_deg": 2.376888969134924,
+            "left_profile_rosette_visible_fraction": 0.22418879056047197,
+            "right_profile_rosette_visible_fraction": 0.004424778761061947
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0001244255258825433,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1253.883719444275,
+            "left_bell_angle_deg": 2.213889706243743,
+            "right_bell_angle_deg": 2.213889706243743
+          },
+          {
+            "frame": 62,
+            "floor_mm": -8.395122108595388e-05,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1252.6615858078003,
+            "left_bell_angle_deg": 2.0436491621718793,
+            "right_bell_angle_deg": 2.0436491621718793
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00014812846416134562,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1250.9905099868774,
+            "left_bell_angle_deg": 1.8713089752604712,
+            "right_bell_angle_deg": 1.8713089752604712
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0002804984831072943,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 115.5669316649437,
+            "bell_span_mm": 1248.9428520202637,
+            "left_bell_angle_deg": 1.703595707903218,
+            "right_bell_angle_deg": 1.7031362709598288
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            115.56693,
+            115.56693
+          ],
+          "bell_span_mm": [
+            1195.10913,
+            1200.93268
+          ],
+          "floor_mm": [
+            -0.00029,
+            -4e-05
+          ],
+          "right_bell_angle_deg": [
+            1.28935,
+            3.04863
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "left_bell_angle_deg": [
+            1.28935,
+            3.04863
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            115.56671,
+            115.56705
+          ],
+          "bell_span_mm": [
+            1141.38544,
+            1202.187
+          ],
+          "floor_mm": [
+            -0.00042,
+            2.1523
+          ],
+          "right_bell_angle_deg": [
+            1.31876,
+            3.03653
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "left_bell_angle_deg": [
+            1.31876,
+            3.03653
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            115.56693,
+            255.12803
+          ],
+          "bell_span_mm": [
+            322.2791,
+            1200.9232
+          ],
+          "floor_mm": [
+            -0.00029,
+            -4e-05
+          ],
+          "right_bell_angle_deg": [
+            1.30084,
+            3.04374
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.00012
+          ],
+          "left_bell_angle_deg": [
+            1.30084,
+            3.04374
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            115.56665,
+            115.56707
+          ],
+          "bell_span_mm": [
+            1189.08083,
+            1205.21587
+          ],
+          "floor_mm": [
+            -0.00025,
+            5e-05
+          ],
+          "right_bell_angle_deg": [
+            1.28875,
+            3.03653
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "left_bell_angle_deg": [
+            1.28875,
+            3.03653
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; rosette/hips mount drift, bell angles, skirt/limb clearances and profile rosette centroid-ray visibility; not a live solver"
+  },
+  "40m": {
+    "sha256": "0ccaa046a0fa16f2475d9d7a806c6554db5e4788fb5537abea365a37c7ce2a27",
+    "triangles_by_section": {
+      "Right bell": 336,
+      "Slit skirt": 550,
+      "Sash tails": 150,
+      "Left bell": 336,
+      "Right leg": 174,
+      "Striped sash": 364,
+      "Silk brush": 44,
+      "Left hand": 100,
+      "Right hand": 100,
+      "Braided hair": 188,
+      "Left leg": 174,
+      "Rosette": 188
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S301_bell_swing": {
+        "frames": 65,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.05985,
+            116.05985
+          ],
+          "bell_span_mm": [
+            1228.09905,
+            1256.65748
+          ],
+          "floor_mm": [
+            -0.10464,
+            -0.10441
+          ],
+          "right_bell_angle_deg": [
+            1.29057,
+            3.04863
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            1e-05
+          ],
+          "right_profile_rosette_visible_fraction": [
+            0.01596,
+            0.10638
+          ],
+          "left_bell_angle_deg": [
+            1.29057,
+            3.04863
+          ],
+          "left_profile_rosette_visible_fraction": [
+            0.00532,
+            0.12766
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.10449412366142496,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1250.572681427002,
+            "left_bell_angle_deg": 1.703595707903218,
+            "right_bell_angle_deg": 1.7031362709598288,
+            "left_profile_rosette_visible_fraction": 0.005319148936170213,
+            "right_profile_rosette_visible_fraction": 0.07446808510638298
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.10444459621794522,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1248.1801509857178,
+            "left_bell_angle_deg": 1.549109315317106,
+            "right_bell_angle_deg": 1.5501195429840333
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.1045465178322047,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1245.5900311470032,
+            "left_bell_angle_deg": 1.4215874423571466,
+            "right_bell_angle_deg": 1.4204858609100703
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.10445091902511194,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1242.897868156433,
+            "left_bell_angle_deg": 1.3311693981245178,
+            "right_bell_angle_deg": 1.3311693981245178
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.10449564433656633,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1240.200936794281,
+            "left_bell_angle_deg": 1.2905676587684942,
+            "right_bell_angle_deg": 1.2905676587684942
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.10463753278600052,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1237.5921607017517,
+            "left_bell_angle_deg": 1.3056415661015952,
+            "right_bell_angle_deg": 1.3056415661015952
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.10447345266584307,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1235.1624965667725,
+            "left_bell_angle_deg": 1.3745606294262567,
+            "right_bell_angle_deg": 1.3745606294262567,
+            "left_profile_rosette_visible_fraction": 0.0425531914893617,
+            "right_profile_rosette_visible_fraction": 0.10638297872340426
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.10444490908412263,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1232.9952120780945,
+            "left_bell_angle_deg": 1.4877687737633967,
+            "right_bell_angle_deg": 1.4877687737633967
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.10449427645653486,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1231.1660051345825,
+            "left_bell_angle_deg": 1.630827512816137,
+            "right_bell_angle_deg": 1.630827512816137
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.10452586138853803,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1229.7418117523193,
+            "left_bell_angle_deg": 1.793568829344444,
+            "right_bell_angle_deg": 1.7940051076776786
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.1044957316480577,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1228.7765741348267,
+            "left_bell_angle_deg": 1.9651585492207968,
+            "right_bell_angle_deg": 1.9647600503714089
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.10456317977514118,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1228.311538696289,
+            "left_bell_angle_deg": 2.1372562644166693,
+            "right_bell_angle_deg": 2.1372562644166693
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.10456648305989802,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1228.3709645271301,
+            "left_bell_angle_deg": 2.303980968613269,
+            "right_bell_angle_deg": 2.3043207705244773,
+            "left_profile_rosette_visible_fraction": 0.09574468085106383,
+            "right_profile_rosette_visible_fraction": 0.10638297872340426
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.10448907414684072,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1228.9615869522095,
+            "left_bell_angle_deg": 2.461021318340437,
+            "right_bell_angle_deg": 2.461021318340437
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.10445737279951572,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1230.0702929496765,
+            "left_bell_angle_deg": 2.6038209370915397,
+            "right_bell_angle_deg": 2.6038209370915397
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.1044854216161184,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1231.663703918457,
+            "left_bell_angle_deg": 2.7308876419763415,
+            "right_bell_angle_deg": 2.7308876419763415
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.10444282088428736,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1233.6877584457397,
+            "left_bell_angle_deg": 2.838269741673166,
+            "right_bell_angle_deg": 2.8385455105609054
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.1044854216161184,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1236.0684275627136,
+            "left_bell_angle_deg": 2.9249237113428834,
+            "right_bell_angle_deg": 2.925191369380983
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.10445737279951572,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1238.7149930000305,
+            "left_bell_angle_deg": 2.9897718752005114,
+            "right_bell_angle_deg": 2.9897718752005114,
+            "left_profile_rosette_visible_fraction": 0.0851063829787234,
+            "right_profile_rosette_visible_fraction": 0.10638297872340426
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.10448907414684072,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1241.5225505828857,
+            "left_bell_angle_deg": 3.031114796803187,
+            "right_bell_angle_deg": 3.031114796803187
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.10456648305989802,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1244.3761825561523,
+            "left_bell_angle_deg": 3.0486250539575726,
+            "right_bell_angle_deg": 3.0486250539575726
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.10456317977514118,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1247.1580505371094,
+            "left_bell_angle_deg": 3.041684514543782,
+            "right_bell_angle_deg": 3.04219912660906
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.1044957316480577,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1249.7507333755493,
+            "left_bell_angle_deg": 3.0114242151996864,
+            "right_bell_angle_deg": 3.011164241124403
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.10452586138853803,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1252.0461082458496,
+            "left_bell_angle_deg": 2.9573931499966544,
+            "right_bell_angle_deg": 2.9568638103359786
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.10449427645653486,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1253.9480924606323,
+            "left_bell_angle_deg": 2.8804282305514235,
+            "right_bell_angle_deg": 2.8804282305514235,
+            "left_profile_rosette_visible_fraction": 0.005319148936170213,
+            "right_profile_rosette_visible_fraction": 0.10638297872340426
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.10444490908412263,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1255.3794384002686,
+            "left_bell_angle_deg": 2.7820028567340125,
+            "right_bell_angle_deg": 2.781721538317573
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.10447345266584307,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1256.2851309776306,
+            "left_bell_angle_deg": 2.663853390697486,
+            "right_bell_angle_deg": 2.663853390697486
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.10463753278600052,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1256.6332817077637,
+            "left_bell_angle_deg": 2.5278598420108893,
+            "right_bell_angle_deg": 2.5278598420108893
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.10449564433656633,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1256.417989730835,
+            "left_bell_angle_deg": 2.376888969134924,
+            "right_bell_angle_deg": 2.376888969134924
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.10445091902511194,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1255.6559443473816,
+            "left_bell_angle_deg": 2.213889706243743,
+            "right_bell_angle_deg": 2.214243168533291
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.1045465178322047,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1254.3870210647583,
+            "left_bell_angle_deg": 2.0436491621718793,
+            "right_bell_angle_deg": 2.0436491621718793,
+            "left_profile_rosette_visible_fraction": 0.05319148936170213,
+            "right_profile_rosette_visible_fraction": 0.03723404255319149
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.10444459621794522,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1252.6682615280151,
+            "left_bell_angle_deg": 1.8713089752604712,
+            "right_bell_angle_deg": 1.8713089752604712
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.10449412366142496,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1250.5726218223572,
+            "left_bell_angle_deg": 1.7031362709598288,
+            "right_bell_angle_deg": 1.703595707903218
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.10445042425999418,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1248.1839060783386,
+            "left_bell_angle_deg": 1.5501195429840333,
+            "right_bell_angle_deg": 1.549109315317106
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.10448378452565521,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1245.592713356018,
+            "left_bell_angle_deg": 1.4204858609100703,
+            "right_bell_angle_deg": 1.4215874423571466
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.10440670303069055,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1242.893934249878,
+            "left_bell_angle_deg": 1.3311693981245178,
+            "right_bell_angle_deg": 1.3311693981245178
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.10441444464959204,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1240.1832342147827,
+            "left_bell_angle_deg": 1.2905676587684942,
+            "right_bell_angle_deg": 1.2905676587684942,
+            "left_profile_rosette_visible_fraction": 0.1276595744680851,
+            "right_profile_rosette_visible_fraction": 0.026595744680851064
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.10457420285092667,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1237.5550866127014,
+            "left_bell_angle_deg": 1.3056415661015952,
+            "right_bell_angle_deg": 1.3056415661015952
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.10456217569299042,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1235.100269317627,
+            "left_bell_angle_deg": 1.3751299897266007,
+            "right_bell_angle_deg": 1.3745606294262567
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.10452311835251749,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1232.9038381576538,
+            "left_bell_angle_deg": 1.4877687737633967,
+            "right_bell_angle_deg": 1.4877687737633967
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.1046033576130867,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1231.0431003570557,
+            "left_bell_angle_deg": 1.630827512816137,
+            "right_bell_angle_deg": 1.630827512816137
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.10444468352943659,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1229.5868396759033,
+            "left_bell_angle_deg": 1.7940051076776786,
+            "right_bell_angle_deg": 1.793568829344444
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.10455280425958335,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1228.5908460617065,
+            "left_bell_angle_deg": 1.9647600503714089,
+            "right_bell_angle_deg": 1.9655566211833615,
+            "left_profile_rosette_visible_fraction": 0.1276595744680851,
+            "right_profile_rosette_visible_fraction": 0.09042553191489362
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.10442045459058136,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1228.0990481376648,
+            "left_bell_angle_deg": 2.1372562644166693,
+            "right_bell_angle_deg": 2.1372562644166693
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.10444179497426376,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1228.136658668518,
+            "left_bell_angle_deg": 2.3043207705244773,
+            "right_bell_angle_deg": 2.3043207705244773
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.10443701467011124,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1228.7121415138245,
+            "left_bell_angle_deg": 2.461021318340437,
+            "right_bell_angle_deg": 2.461021318340437
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.10451616981299594,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1229.8137545585632,
+            "left_bell_angle_deg": 2.6041214654150204,
+            "right_bell_angle_deg": 2.6038209370915397
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.10443467181175947,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1231.4085960388184,
+            "left_bell_angle_deg": 2.7308876419763415,
+            "right_bell_angle_deg": 2.7308876419763415
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.10447522799950093,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1233.4418892860413,
+            "left_bell_angle_deg": 2.8385455105609054,
+            "right_bell_angle_deg": 2.8385455105609054,
+            "left_profile_rosette_visible_fraction": 0.1276595744680851,
+            "right_profile_rosette_visible_fraction": 0.10106382978723404
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.10443467181175947,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1235.8401417732239,
+            "left_bell_angle_deg": 2.925191369380983,
+            "right_bell_angle_deg": 2.925191369380983
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.10451616981299594,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1238.5109066963196,
+            "left_bell_angle_deg": 2.9897718752005114,
+            "right_bell_angle_deg": 2.9897718752005114
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.10443701467011124,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1241.3474917411804,
+            "left_bell_angle_deg": 3.031114796803187,
+            "right_bell_angle_deg": 3.031114796803187
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.10444179497426376,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1244.234025478363,
+            "left_bell_angle_deg": 3.0486250539575726,
+            "right_bell_angle_deg": 3.0486250539575726
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.10442045459058136,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1247.050166130066,
+            "left_bell_angle_deg": 3.0419419272981267,
+            "right_bell_angle_deg": 3.041684514543782
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.10455280425958335,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1249.6763467788696,
+            "left_bell_angle_deg": 3.0114242151996864,
+            "right_bell_angle_deg": 3.011164241124403,
+            "left_profile_rosette_visible_fraction": 0.1276595744680851,
+            "right_profile_rosette_visible_fraction": 0.05319148936170213
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.10444468352943659,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1252.0027160644531,
+            "left_bell_angle_deg": 2.9568638103359786,
+            "right_bell_angle_deg": 2.9573931499966544
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.1046033576130867,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1253.930926322937,
+            "left_bell_angle_deg": 2.8804282305514235,
+            "right_bell_angle_deg": 2.8804282305514235
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.10452311835251749,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1255.383014678955,
+            "left_bell_angle_deg": 2.7820028567340125,
+            "right_bell_angle_deg": 2.781721538317573
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.10456217569299042,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1256.3024163246155,
+            "left_bell_angle_deg": 2.663853390697486,
+            "right_bell_angle_deg": 2.663853390697486
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.10457420285092667,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1256.6574811935425,
+            "left_bell_angle_deg": 2.5278598420108893,
+            "right_bell_angle_deg": 2.5278598420108893
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.10441444464959204,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1256.4431428909302,
+            "left_bell_angle_deg": 2.376888969134924,
+            "right_bell_angle_deg": 2.376888969134924,
+            "left_profile_rosette_visible_fraction": 0.12234042553191489,
+            "right_profile_rosette_visible_fraction": 0.015957446808510637
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.10440670303069055,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1255.6777000427246,
+            "left_bell_angle_deg": 2.213889706243743,
+            "right_bell_angle_deg": 2.213889706243743
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.10448378452565521,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1254.401683807373,
+            "left_bell_angle_deg": 2.0436491621718793,
+            "right_bell_angle_deg": 2.0436491621718793
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.10445042425999418,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1252.675175666809,
+            "left_bell_angle_deg": 1.8713089752604712,
+            "right_bell_angle_deg": 1.8713089752604712
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.10449412366142496,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 116.05985462665558,
+            "bell_span_mm": 1250.572681427002,
+            "left_bell_angle_deg": 1.703595707903218,
+            "right_bell_angle_deg": 1.7031362709598288
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.05985,
+            116.05985
+          ],
+          "bell_span_mm": [
+            1196.9983,
+            1202.82453
+          ],
+          "floor_mm": [
+            -0.10468,
+            -0.10437
+          ],
+          "right_bell_angle_deg": [
+            1.28935,
+            3.04863
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            1e-05
+          ],
+          "left_bell_angle_deg": [
+            1.28935,
+            3.04863
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.05978,
+            116.05991
+          ],
+          "bell_span_mm": [
+            1142.45975,
+            1203.32837
+          ],
+          "floor_mm": [
+            -0.10472,
+            2.04794
+          ],
+          "right_bell_angle_deg": [
+            1.31876,
+            3.03653
+          ],
+          "rosette_mount_drift_mm": [
+            1e-05,
+            2e-05
+          ],
+          "left_bell_angle_deg": [
+            1.31876,
+            3.03653
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.05985,
+            249.67316
+          ],
+          "bell_span_mm": [
+            314.94072,
+            1202.81458
+          ],
+          "floor_mm": [
+            -0.10452,
+            -0.10427
+          ],
+          "right_bell_angle_deg": [
+            1.30084,
+            3.04374
+          ],
+          "rosette_mount_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "left_bell_angle_deg": [
+            1.30084,
+            3.04374
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.05976,
+            116.05994
+          ],
+          "bell_span_mm": [
+            1190.94622,
+            1207.13681
+          ],
+          "floor_mm": [
+            -0.10457,
+            -0.10423
+          ],
+          "right_bell_angle_deg": [
+            1.28875,
+            3.03653
+          ],
+          "rosette_mount_drift_mm": [
+            1e-05,
+            2e-05
+          ],
+          "left_bell_angle_deg": [
+            1.28875,
+            3.03653
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; rosette/hips mount drift, bell angles, skirt/limb clearances and profile rosette centroid-ray visibility; not a live solver"
+  },
+  "120m": {
+    "sha256": "d54ee93feae899ad67a7ce0e4f8332f94eee0c89b8d7cdce487fb0e11e06e444",
+    "triangles_by_section": {
+      "Right bell": 60,
+      "Slit skirt": 100,
+      "Sash tails": 24,
+      "Left bell": 60,
+      "Right leg": 34,
+      "Striped sash": 70,
+      "Silk brush": 4,
+      "Left hand": 13,
+      "Right hand": 13,
+      "Braided hair": 46,
+      "Left leg": 34,
+      "Rosette": 56
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S301_bell_swing": {
+        "frames": 65,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.32255,
+            116.32255
+          ],
+          "bell_span_mm": [
+            1194.37635,
+            1209.10746
+          ],
+          "floor_mm": [
+            1.77374,
+            1.77404
+          ],
+          "right_bell_angle_deg": [
+            1.29057,
+            3.04863
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "right_profile_rosette_visible_fraction": [
+            0.01786,
+            0.42857
+          ],
+          "left_bell_angle_deg": [
+            1.29057,
+            3.04863
+          ],
+          "left_profile_rosette_visible_fraction": [
+            0.03571,
+            0.625
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 1.7739100148901343,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1203.7693858146667,
+            "left_bell_angle_deg": 1.703595707903218,
+            "right_bell_angle_deg": 1.7031362709598288,
+            "left_profile_rosette_visible_fraction": 0.05357142857142857,
+            "right_profile_rosette_visible_fraction": 0.4107142857142857
+          },
+          {
+            "frame": 1,
+            "floor_mm": 1.7739628674462438,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1202.573835849762,
+            "left_bell_angle_deg": 1.549109315317106,
+            "right_bell_angle_deg": 1.5501195429840333
+          },
+          {
+            "frame": 2,
+            "floor_mm": 1.7738492460921407,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1201.6438245773315,
+            "left_bell_angle_deg": 1.4215874423571466,
+            "right_bell_angle_deg": 1.4204858609100703
+          },
+          {
+            "frame": 3,
+            "floor_mm": 1.7739480827003717,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1200.5387544631958,
+            "left_bell_angle_deg": 1.3311693981245178,
+            "right_bell_angle_deg": 1.3311693981245178
+          },
+          {
+            "frame": 4,
+            "floor_mm": 1.7739336472004652,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1199.3467211723328,
+            "left_bell_angle_deg": 1.2905676587684942,
+            "right_bell_angle_deg": 1.2905676587684942
+          },
+          {
+            "frame": 5,
+            "floor_mm": 1.7737406305968761,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1198.1507539749146,
+            "left_bell_angle_deg": 1.3056415661015952,
+            "right_bell_angle_deg": 1.3056415661015952
+          },
+          {
+            "frame": 6,
+            "floor_mm": 1.7738696187734604,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1197.030484676361,
+            "left_bell_angle_deg": 1.3745606294262567,
+            "right_bell_angle_deg": 1.3745606294262567,
+            "left_profile_rosette_visible_fraction": 0.125,
+            "right_profile_rosette_visible_fraction": 0.42857142857142855
+          },
+          {
+            "frame": 7,
+            "floor_mm": 1.77390209864825,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1196.0566639900208,
+            "left_bell_angle_deg": 1.4877687737633967,
+            "right_bell_angle_deg": 1.4877687737633967
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.7739320173859596,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1195.2911019325256,
+            "left_bell_angle_deg": 1.630827512816137,
+            "right_bell_angle_deg": 1.630827512816137
+          },
+          {
+            "frame": 9,
+            "floor_mm": 1.773838303051889,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1194.7863101959229,
+            "left_bell_angle_deg": 1.793568829344444,
+            "right_bell_angle_deg": 1.7940051076776786
+          },
+          {
+            "frame": 10,
+            "floor_mm": 1.773865893483162,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1194.5816278457642,
+            "left_bell_angle_deg": 1.9651585492207968,
+            "right_bell_angle_deg": 1.9647600503714089
+          },
+          {
+            "frame": 11,
+            "floor_mm": 1.773799303919077,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1194.7032809257507,
+            "left_bell_angle_deg": 2.1372562644166693,
+            "right_bell_angle_deg": 2.1372562644166693
+          },
+          {
+            "frame": 12,
+            "floor_mm": 1.7738868482410908,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1195.1615810394287,
+            "left_bell_angle_deg": 2.303980968613269,
+            "right_bell_angle_deg": 2.3043207705244773,
+            "left_profile_rosette_visible_fraction": 0.5178571428571429,
+            "right_profile_rosette_visible_fraction": 0.42857142857142855
+          },
+          {
+            "frame": 13,
+            "floor_mm": 1.7738990718498826,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1195.950448513031,
+            "left_bell_angle_deg": 2.461021318340437,
+            "right_bell_angle_deg": 2.461021318340437
+          },
+          {
+            "frame": 14,
+            "floor_mm": 1.7739537870511413,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1197.0458030700684,
+            "left_bell_angle_deg": 2.6038209370915397,
+            "right_bell_angle_deg": 2.6038209370915397
+          },
+          {
+            "frame": 15,
+            "floor_mm": 1.7738990718498826,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1198.405921459198,
+            "left_bell_angle_deg": 2.7308876419763415,
+            "right_bell_angle_deg": 2.7308876419763415
+          },
+          {
+            "frame": 16,
+            "floor_mm": 1.773899421095848,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1199.9711394309998,
+            "left_bell_angle_deg": 2.838269741673166,
+            "right_bell_angle_deg": 2.8385455105609054
+          },
+          {
+            "frame": 17,
+            "floor_mm": 1.7738990718498826,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1201.6651630401611,
+            "left_bell_angle_deg": 2.9249237113428834,
+            "right_bell_angle_deg": 2.925191369380983
+          },
+          {
+            "frame": 18,
+            "floor_mm": 1.7739537870511413,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1203.3988237380981,
+            "left_bell_angle_deg": 2.9897718752005114,
+            "right_bell_angle_deg": 2.9897718752005114,
+            "left_profile_rosette_visible_fraction": 0.4642857142857143,
+            "right_profile_rosette_visible_fraction": 0.4107142857142857
+          },
+          {
+            "frame": 19,
+            "floor_mm": 1.7738990718498826,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1205.0727009773254,
+            "left_bell_angle_deg": 3.031114796803187,
+            "right_bell_angle_deg": 3.031114796803187
+          },
+          {
+            "frame": 20,
+            "floor_mm": 1.7738868482410908,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1206.5816521644592,
+            "left_bell_angle_deg": 3.0486250539575726,
+            "right_bell_angle_deg": 3.0486250539575726
+          },
+          {
+            "frame": 21,
+            "floor_mm": 1.773799303919077,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1207.8214883804321,
+            "left_bell_angle_deg": 3.041684514543782,
+            "right_bell_angle_deg": 3.04219912660906
+          },
+          {
+            "frame": 22,
+            "floor_mm": 1.773865893483162,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1208.6922526359558,
+            "left_bell_angle_deg": 3.0114242151996864,
+            "right_bell_angle_deg": 3.011164241124403
+          },
+          {
+            "frame": 23,
+            "floor_mm": 1.773838303051889,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1209.1074585914612,
+            "left_bell_angle_deg": 2.9573931499966544,
+            "right_bell_angle_deg": 2.9568638103359786
+          },
+          {
+            "frame": 24,
+            "floor_mm": 1.7739320173859596,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1208.995521068573,
+            "left_bell_angle_deg": 2.8804282305514235,
+            "right_bell_angle_deg": 2.8804282305514235,
+            "left_profile_rosette_visible_fraction": 0.03571428571428571,
+            "right_profile_rosette_visible_fraction": 0.4107142857142857
+          },
+          {
+            "frame": 25,
+            "floor_mm": 1.77390209864825,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1208.3063125610352,
+            "left_bell_angle_deg": 2.7820028567340125,
+            "right_bell_angle_deg": 2.781721538317573
+          },
+          {
+            "frame": 26,
+            "floor_mm": 1.7738696187734604,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1207.3903679847717,
+            "left_bell_angle_deg": 2.663853390697486,
+            "right_bell_angle_deg": 2.663853390697486
+          },
+          {
+            "frame": 27,
+            "floor_mm": 1.7737406305968761,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1207.982063293457,
+            "left_bell_angle_deg": 2.5278598420108893,
+            "right_bell_angle_deg": 2.5278598420108893
+          },
+          {
+            "frame": 28,
+            "floor_mm": 1.7739336472004652,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1208.0709338188171,
+            "left_bell_angle_deg": 2.376888969134924,
+            "right_bell_angle_deg": 2.376888969134924
+          },
+          {
+            "frame": 29,
+            "floor_mm": 1.7739480827003717,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1207.6613903045654,
+            "left_bell_angle_deg": 2.213889706243743,
+            "right_bell_angle_deg": 2.214243168533291
+          },
+          {
+            "frame": 30,
+            "floor_mm": 1.7738492460921407,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1206.7781686782837,
+            "left_bell_angle_deg": 2.0436491621718793,
+            "right_bell_angle_deg": 2.0436491621718793,
+            "left_profile_rosette_visible_fraction": 0.25,
+            "right_profile_rosette_visible_fraction": 0.10714285714285714
+          },
+          {
+            "frame": 31,
+            "floor_mm": 1.7739628674462438,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1205.4622173309326,
+            "left_bell_angle_deg": 1.8713089752604712,
+            "right_bell_angle_deg": 1.8713089752604712
+          },
+          {
+            "frame": 32,
+            "floor_mm": 1.7739100148901343,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1203.7693858146667,
+            "left_bell_angle_deg": 1.7031362709598288,
+            "right_bell_angle_deg": 1.703595707903218
+          },
+          {
+            "frame": 33,
+            "floor_mm": 1.7740034963935614,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1202.5773525238037,
+            "left_bell_angle_deg": 1.5501195429840333,
+            "right_bell_angle_deg": 1.549109315317106
+          },
+          {
+            "frame": 34,
+            "floor_mm": 1.7739188624545932,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1201.6462683677673,
+            "left_bell_angle_deg": 1.4204858609100703,
+            "right_bell_angle_deg": 1.4215874423571466
+          },
+          {
+            "frame": 35,
+            "floor_mm": 1.774040050804615,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1200.5349397659302,
+            "left_bell_angle_deg": 1.3311693981245178,
+            "right_bell_angle_deg": 1.3311693981245178
+          },
+          {
+            "frame": 36,
+            "floor_mm": 1.7739651957526803,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1199.3289589881897,
+            "left_bell_angle_deg": 1.2905676587684942,
+            "right_bell_angle_deg": 1.2905676587684942,
+            "left_profile_rosette_visible_fraction": 0.625,
+            "right_profile_rosette_visible_fraction": 0.07142857142857142
+          },
+          {
+            "frame": 37,
+            "floor_mm": 1.7738814931362867,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1198.112666606903,
+            "left_bell_angle_deg": 1.3056415661015952,
+            "right_bell_angle_deg": 1.3056415661015952
+          },
+          {
+            "frame": 38,
+            "floor_mm": 1.7738122260197997,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1196.9653367996216,
+            "left_bell_angle_deg": 1.3751299897266007,
+            "right_bell_angle_deg": 1.3745606294262567
+          },
+          {
+            "frame": 39,
+            "floor_mm": 1.7739313188940287,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1195.959210395813,
+            "left_bell_angle_deg": 1.4877687737633967,
+            "right_bell_angle_deg": 1.4877687737633967
+          },
+          {
+            "frame": 40,
+            "floor_mm": 1.7738527385517955,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1195.1582431793213,
+            "left_bell_angle_deg": 1.630827512816137,
+            "right_bell_angle_deg": 1.630827512816137
+          },
+          {
+            "frame": 41,
+            "floor_mm": 1.7739764880388975,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1194.6167945861816,
+            "left_bell_angle_deg": 1.7940051076776786,
+            "right_bell_angle_deg": 1.793568829344444
+          },
+          {
+            "frame": 42,
+            "floor_mm": 1.7739040777087212,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1194.3763494491577,
+            "left_bell_angle_deg": 1.9647600503714089,
+            "right_bell_angle_deg": 1.9655566211833615,
+            "left_profile_rosette_visible_fraction": 0.625,
+            "right_profile_rosette_visible_fraction": 0.375
+          },
+          {
+            "frame": 43,
+            "floor_mm": 1.7740027979016304,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1194.4659352302551,
+            "left_bell_angle_deg": 2.1372562644166693,
+            "right_bell_angle_deg": 2.1372562644166693
+          },
+          {
+            "frame": 44,
+            "floor_mm": 1.773968804627657,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1194.8975920677185,
+            "left_bell_angle_deg": 2.3043207705244773,
+            "right_bell_angle_deg": 2.3043207705244773
+          },
+          {
+            "frame": 45,
+            "floor_mm": 1.773957279510796,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1195.6672072410583,
+            "left_bell_angle_deg": 2.461021318340437,
+            "right_bell_angle_deg": 2.461021318340437
+          },
+          {
+            "frame": 46,
+            "floor_mm": 1.7739372560754418,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1196.752429008484,
+            "left_bell_angle_deg": 2.6041214654150204,
+            "right_bell_angle_deg": 2.6038209370915397
+          },
+          {
+            "frame": 47,
+            "floor_mm": 1.7740201437845826,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1198.1122493743896,
+            "left_bell_angle_deg": 2.7308876419763415,
+            "right_bell_angle_deg": 2.7308876419763415
+          },
+          {
+            "frame": 48,
+            "floor_mm": 1.773981493897736,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1199.6864676475525,
+            "left_bell_angle_deg": 2.8385455105609054,
+            "right_bell_angle_deg": 2.8385455105609054,
+            "left_profile_rosette_visible_fraction": 0.625,
+            "right_profile_rosette_visible_fraction": 0.39285714285714285
+          },
+          {
+            "frame": 49,
+            "floor_mm": 1.7740201437845826,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1201.3993859291077,
+            "left_bell_angle_deg": 2.925191369380983,
+            "right_bell_angle_deg": 2.925191369380983
+          },
+          {
+            "frame": 50,
+            "floor_mm": 1.7739372560754418,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1203.160047531128,
+            "left_bell_angle_deg": 2.9897718752005114,
+            "right_bell_angle_deg": 2.9897718752005114
+          },
+          {
+            "frame": 51,
+            "floor_mm": 1.773957279510796,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1204.86718416214,
+            "left_bell_angle_deg": 3.031114796803187,
+            "right_bell_angle_deg": 3.031114796803187
+          },
+          {
+            "frame": 52,
+            "floor_mm": 1.773968804627657,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1206.4141631126404,
+            "left_bell_angle_deg": 3.0486250539575726,
+            "right_bell_angle_deg": 3.0486250539575726
+          },
+          {
+            "frame": 53,
+            "floor_mm": 1.7740027979016304,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1207.6938152313232,
+            "left_bell_angle_deg": 3.0419419272981267,
+            "right_bell_angle_deg": 3.041684514543782
+          },
+          {
+            "frame": 54,
+            "floor_mm": 1.7739040777087212,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1208.6039781570435,
+            "left_bell_angle_deg": 3.0114242151996864,
+            "right_bell_angle_deg": 3.011164241124403,
+            "left_profile_rosette_visible_fraction": 0.625,
+            "right_profile_rosette_visible_fraction": 0.14285714285714285
+          },
+          {
+            "frame": 55,
+            "floor_mm": 1.7739764880388975,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1209.0559005737305,
+            "left_bell_angle_deg": 2.9568638103359786,
+            "right_bell_angle_deg": 2.9573931499966544
+          },
+          {
+            "frame": 56,
+            "floor_mm": 1.7738527385517955,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1208.975076675415,
+            "left_bell_angle_deg": 2.8804282305514235,
+            "right_bell_angle_deg": 2.8804282305514235
+          },
+          {
+            "frame": 57,
+            "floor_mm": 1.7739313188940287,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1208.3104848861694,
+            "left_bell_angle_deg": 2.7820028567340125,
+            "right_bell_angle_deg": 2.781721538317573
+          },
+          {
+            "frame": 58,
+            "floor_mm": 1.7738122260197997,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1207.4205875396729,
+            "left_bell_angle_deg": 2.663853390697486,
+            "right_bell_angle_deg": 2.663853390697486
+          },
+          {
+            "frame": 59,
+            "floor_mm": 1.7738814931362867,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1208.012580871582,
+            "left_bell_angle_deg": 2.5278598420108893,
+            "right_bell_angle_deg": 2.5278598420108893
+          },
+          {
+            "frame": 60,
+            "floor_mm": 1.7739651957526803,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1208.0981731414795,
+            "left_bell_angle_deg": 2.376888969134924,
+            "right_bell_angle_deg": 2.376888969134924,
+            "left_profile_rosette_visible_fraction": 0.625,
+            "right_profile_rosette_visible_fraction": 0.017857142857142856
+          },
+          {
+            "frame": 61,
+            "floor_mm": 1.774040050804615,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1207.6826095581055,
+            "left_bell_angle_deg": 2.213889706243743,
+            "right_bell_angle_deg": 2.213889706243743
+          },
+          {
+            "frame": 62,
+            "floor_mm": 1.7739188624545932,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1206.7915201187134,
+            "left_bell_angle_deg": 2.0436491621718793,
+            "right_bell_angle_deg": 2.0436491621718793
+          },
+          {
+            "frame": 63,
+            "floor_mm": 1.7740034963935614,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1205.4680585861206,
+            "left_bell_angle_deg": 1.8713089752604712,
+            "right_bell_angle_deg": 1.8713089752604712
+          },
+          {
+            "frame": 64,
+            "floor_mm": 1.7739100148901343,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 116.32255464792252,
+            "bell_span_mm": 1203.7693858146667,
+            "left_bell_angle_deg": 1.703595707903218,
+            "right_bell_angle_deg": 1.7031362709598288
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.32255,
+            116.32255
+          ],
+          "bell_span_mm": [
+            1153.87696,
+            1155.52485
+          ],
+          "floor_mm": [
+            1.77372,
+            1.77399
+          ],
+          "right_bell_angle_deg": [
+            1.28935,
+            3.04863
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "left_bell_angle_deg": [
+            1.28935,
+            3.04863
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.32252,
+            116.32261
+          ],
+          "bell_span_mm": [
+            1109.56007,
+            1159.95097
+          ],
+          "floor_mm": [
+            1.77367,
+            3.92629
+          ],
+          "right_bell_angle_deg": [
+            1.31876,
+            3.03653
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            2e-05
+          ],
+          "left_bell_angle_deg": [
+            1.31876,
+            3.03653
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.32255,
+            261.43315
+          ],
+          "bell_span_mm": [
+            314.11928,
+            1157.57889
+          ],
+          "floor_mm": [
+            1.77384,
+            1.77419
+          ],
+          "right_bell_angle_deg": [
+            1.30084,
+            3.04374
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.00012
+          ],
+          "left_bell_angle_deg": [
+            1.30084,
+            3.04374
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left bell/Right bell": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Rosette": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Slit skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left bell/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right bell/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Braided hair/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Silk brush/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Slit skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "rosette_lateral_offset_mm": [
+            116.32254,
+            116.32261
+          ],
+          "bell_span_mm": [
+            1149.71113,
+            1158.42807
+          ],
+          "floor_mm": [
+            1.77388,
+            1.77416
+          ],
+          "right_bell_angle_deg": [
+            1.28875,
+            3.03653
+          ],
+          "rosette_mount_drift_mm": [
+            1e-05,
+            2e-05
+          ],
+          "left_bell_angle_deg": [
+            1.28875,
+            3.03653
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; rosette/hips mount drift, bell angles, skirt/limb clearances and profile rosette centroid-ray visibility; not a live solver"
+  }
+}

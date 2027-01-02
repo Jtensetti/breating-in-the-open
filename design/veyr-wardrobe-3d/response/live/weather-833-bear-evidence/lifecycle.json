@@ -1,0 +1,26 @@
+{
+  "id": "833",
+  "sha256": "e8dac18dd680d8d2e3e4923c8d1ad902433112517d405779909c9591ee315114",
+  "engine": "Godot 4.8.stable.official.6b1d9928d",
+  "checks": 19218,
+  "failures": 0,
+  "dry_sum_degrees": 2.13030039709789,
+  "wet_sum_degrees": 1.24396560489672,
+  "dry_sections_degrees": [0.426125657239737, 0.335717938332143, 0.340348753228559, 0.201741189760977, 0.201741189760977, 0.172458514602693, 0.172458514602693, 0.137056110009996, 0.14265252956011],
+  "wet_sections_degrees": [0.247081559616682, 0.193826654699372, 0.197823502642807, 0.125114538102434, 0.11869406690113, 0.0969132939991531, 0.0884693258953794, 0.0969132939991531, 0.0791293690406109],
+  "freeze_max_relative_drift_deg": 0.0395646811852521,
+  "thaw_max_relative_change_deg": 0.676085527941772,
+  "forced_guard_cases": 972,
+  "forced_guard_rejections": 108,
+  "collapsed_probe_cases": 70,
+  "collapsed_probe_rejections": 70,
+  "patch_baseline_hits": 10101,
+  "patch_candidate_checks": 3951360,
+  "patch_rejections": 0,
+  "observations": [
+    "The stale source digest was rejected before controller installation.",
+    "Every unowned local bone rotation was preserved during dry, wet, frozen and thawed stages.",
+    "All 70 weighted vertex-coincidence negative controls that reached coincidence were rejected.",
+    "A one-second integration hitch was rejected and restored the authored pose."
+  ]
+}

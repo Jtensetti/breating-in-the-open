@@ -1,0 +1,30 @@
+{
+  "id": "V223",
+  "close_sha256": "6f129cba519eb9ec5a7bf5cb4e0e547b7469dc11c6e62c98bc6887461ebf8cfb",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "614b498b62c8fc92cc48bcacbe64a274d7c03f0d7bdbdfe4de3cb1cf08f153d3",
+      "triangles": 4999,
+      "bytes": 775304
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "825877c4bf4cf102641875c55de55444e60c52dab0177330877451e1fa298247",
+      "triangles": 899,
+      "bytes": 475268
+    }
+  },
+  "validation": "lod/evidence/V223-validation.json",
+  "silhouette": "lod/evidence/V223-silhouettes.json",
+  "render": "lod/evidence/V223-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V223-silhouettes.json",
+  "switch_measurements": "lod/evidence/V223-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Bride of the Little House. 2,724 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V223-validation.json": "c21b79c6b9a58c2e2f041d998148669b22e0485c27997971279719824bc26154",
+    "lod/evidence/V223-silhouettes.json": "d53f6ba4190b2d2f0aa8ed870cb1062973858a5247b65a0459b84aaccaff7669",
+    "lod/evidence/V223-silhouettes.jpg": "e89f2cef370a3ca7835dc42f638860697991ab49937dc4a154e8c3df832b9bd0"
+  }
+}

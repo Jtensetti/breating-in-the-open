@@ -1,0 +1,33 @@
+{
+  "id": "V403",
+  "sha256": "acbd8e2c517d124548d4198e125fdf2c27b472d836ddae408a9c1cc486f97313",
+  "motion": {
+    "clip": "action_V403_pour",
+    "id": "V403",
+    "joint_max_degrees": {
+      "fore_root.L": 30.0078897033174,
+      "fore_root.R": 30.0049663823527,
+      "hand.L": 30.6407442959595,
+      "head": 14.4140948375783,
+      "hind_root.L": 21.3167369467592,
+      "hind_root.R": 21.3167369467592,
+      "lace.L": 78.4660396379961,
+      "lace.R": 122.38282411429
+    },
+    "min_lace_drop_m": 0.278879821300507,
+    "min_support_gap_m": 0.0844712927937508,
+    "passed": true,
+    "samples": 65
+  },
+  "wind_response": {
+    "chain": [
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L"
+    ],
+    "clip_samples": 5,
+    "dry_deg": 5.587,
+    "id": "V403",
+    "wet_deg": 3.352
+  }
+}

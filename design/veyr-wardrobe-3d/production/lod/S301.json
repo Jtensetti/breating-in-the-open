@@ -1,0 +1,32 @@
+{
+  "id": "S301",
+  "close_sha256": "501507e3de80976ab08ee93201a878e54b88146ba3ea18c6e3b9c6e80e115838",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "0ccaa046a0fa16f2475d9d7a806c6554db5e4788fb5537abea365a37c7ce2a27",
+      "triangles": 4839,
+      "bytes": 754636
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "d54ee93feae899ad67a7ce0e4f8332f94eee0c89b8d7cdce487fb0e11e06e444",
+      "triangles": 897,
+      "bytes": 422424
+    }
+  },
+  "validation": "lod/evidence/S301-validation.json",
+  "silhouette": "lod/evidence/S301-silhouettes.json",
+  "render": "lod/evidence/S301-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S301-motion.json",
+  "switch_measurements": "lod/evidence/S301-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Hearthbound adult female elf Blue Dyer. Split red skirt, striped waist wrap, rosette, three sash tails, flared floral teal bells, dark plait and fitted face. Thirteen named contact pairs across 227 integer frames per tier; exact 765 animation channels, 51 joints, five clips and sixteen switches. Actual profile rosette rays; no continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S301-validation.json": "203c64c59dca349c7d6682d591a97670a1cd4a61b5e33f80806cf56aecd14978",
+    "lod/evidence/S301-silhouettes.json": "61bb9c8f4ecd2139a8c3c1601bd6a8c1ba374eeeb7cfeabc7c1bac0cda1f5f7b",
+    "lod/evidence/S301-silhouettes.jpg": "e2ce25135d1269c07c8b93d324f20b25d689275daf9cd2f3ce026ee028d68cec",
+    "lod/evidence/S301-motion.json": "35a9333f3ad341b2363fda2a3a1a2d558207f7ed0055c5a61e34874fd5c794f1",
+    "lod/evidence/S301-switch.json": "229551fd0422d2dc42f4d6cae6e813ca23d39dd2ab5f6d3453ad230682e77e27"
+  }
+}

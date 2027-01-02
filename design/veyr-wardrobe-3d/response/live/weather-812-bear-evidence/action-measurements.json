@@ -1,0 +1,343 @@
+{
+  "id": "812",
+  "source_sha256": "2f9b205858b9342c91e85c780a10ca82574a729b3ec6748b844bfe9921038e1e",
+  "scenario": "gust",
+  "clip": "action_812_runoff",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "method": "lowest actual cape vertex predominantly weighted to each panel/vent side; vertical -Y ray versus actual CPU-skinned map-case triangles",
+  "runoff_points": {
+    "left": {
+      "eligible_vertices": 167,
+      "authored": {
+        "distinct_lowest_vertex_index_sets": [
+          [
+            511,
+            512,
+            513
+          ],
+          [
+            645,
+            646,
+            647,
+            648
+          ]
+        ],
+        "minimum_drip_height_m": 0.8206748962402344,
+        "maximum_drip_height_m": 0.886064350605011,
+        "map_cases": {
+          "Left map case": {
+            "vertical_triangle_intersections": 0,
+            "projected_aabb_overlaps": 0,
+            "minimum_horizontal_aabb_clearance_m": 0.15010108053684235,
+            "minimum_3d_vertex_clearance_m": 0.22466686367988586,
+            "worst_frame": {
+              "frame": 64,
+              "drip_vertex_indices": [
+                511,
+                512,
+                513
+              ],
+              "drip_point_m": [
+                0.04407800734043121,
+                0.8420608043670654,
+                0.47281455993652344
+              ],
+              "map_case_xz_aabb_m": [
+                [
+                  0.19409394264221191,
+                  0.1635487675666809
+                ],
+                [
+                  0.4550360441207886,
+                  0.4677594006061554
+                ]
+              ]
+            }
+          },
+          "Right map case": {
+            "vertical_triangle_intersections": 0,
+            "projected_aabb_overlaps": 0,
+            "minimum_horizontal_aabb_clearance_m": 0.17097054421901703,
+            "minimum_3d_vertex_clearance_m": 0.25106489658355713,
+            "worst_frame": {
+              "frame": 32,
+              "drip_vertex_indices": [
+                511,
+                512,
+                513
+              ],
+              "drip_point_m": [
+                -0.023123398423194885,
+                0.8331999778747559,
+                0.4605823755264282
+              ],
+              "map_case_xz_aabb_m": [
+                [
+                  -0.4550360441207886,
+                  0.16354875266551971
+                ],
+                [
+                  -0.19409394264221191,
+                  0.467759370803833
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "live": {
+        "distinct_lowest_vertex_index_sets": [
+          [
+            511,
+            512,
+            513
+          ],
+          [
+            645,
+            646,
+            647,
+            648
+          ]
+        ],
+        "minimum_drip_height_m": 0.8207266926765442,
+        "maximum_drip_height_m": 0.8861390948295593,
+        "map_cases": {
+          "Left map case": {
+            "vertical_triangle_intersections": 0,
+            "projected_aabb_overlaps": 0,
+            "minimum_horizontal_aabb_clearance_m": 0.14928537607192993,
+            "minimum_3d_vertex_clearance_m": 0.2245578020811081,
+            "worst_frame": {
+              "frame": 128,
+              "drip_vertex_indices": [
+                511,
+                512,
+                513
+              ],
+              "drip_point_m": [
+                0.044886618852615356,
+                0.8415526747703552,
+                0.47258639335632324
+              ],
+              "map_case_xz_aabb_m": [
+                [
+                  0.19409394264221191,
+                  0.1635487675666809
+                ],
+                [
+                  0.4550360441207886,
+                  0.4677594006061554
+                ]
+              ]
+            }
+          },
+          "Right map case": {
+            "vertical_triangle_intersections": 0,
+            "projected_aabb_overlaps": 0,
+            "minimum_horizontal_aabb_clearance_m": 0.17017754912376404,
+            "minimum_3d_vertex_clearance_m": 0.2502080500125885,
+            "worst_frame": {
+              "frame": 32,
+              "drip_vertex_indices": [
+                511,
+                512,
+                513
+              ],
+              "drip_point_m": [
+                -0.023916393518447876,
+                0.8336532711982727,
+                0.4607659578323364
+              ],
+              "map_case_xz_aabb_m": [
+                [
+                  -0.4550360441207886,
+                  0.16354875266551971
+                ],
+                [
+                  -0.19409394264221191,
+                  0.467759370803833
+                ]
+              ]
+            }
+          }
+        }
+      }
+    },
+    "right": {
+      "eligible_vertices": 151,
+      "authored": {
+        "distinct_lowest_vertex_index_sets": [
+          [
+            507,
+            508,
+            509,
+            510
+          ],
+          [
+            693,
+            694,
+            695
+          ]
+        ],
+        "minimum_drip_height_m": 0.8258698582649231,
+        "maximum_drip_height_m": 0.8810641169548035,
+        "map_cases": {
+          "Left map case": {
+            "vertical_triangle_intersections": 0,
+            "projected_aabb_overlaps": 0,
+            "minimum_horizontal_aabb_clearance_m": 0.17051969468593597,
+            "minimum_3d_vertex_clearance_m": 0.24500814080238342,
+            "worst_frame": {
+              "frame": 0,
+              "drip_vertex_indices": [
+                507,
+                508,
+                509,
+                510
+              ],
+              "drip_point_m": [
+                0.023731663823127747,
+                0.8477436900138855,
+                0.4750846028327942
+              ],
+              "map_case_xz_aabb_m": [
+                [
+                  0.19409394264221191,
+                  0.1635487675666809
+                ],
+                [
+                  0.4550360441207886,
+                  0.4677594006061554
+                ]
+              ]
+            }
+          },
+          "Right map case": {
+            "vertical_triangle_intersections": 0,
+            "projected_aabb_overlaps": 0,
+            "minimum_horizontal_aabb_clearance_m": 0.15012702345848083,
+            "minimum_3d_vertex_clearance_m": 0.23365290462970734,
+            "worst_frame": {
+              "frame": 32,
+              "drip_vertex_indices": [
+                507,
+                508,
+                509,
+                510
+              ],
+              "drip_point_m": [
+                -0.04396691918373108,
+                0.8388036489486694,
+                0.46304184198379517
+              ],
+              "map_case_xz_aabb_m": [
+                [
+                  -0.4550360441207886,
+                  0.16354875266551971
+                ],
+                [
+                  -0.19409394264221191,
+                  0.467759370803833
+                ]
+              ]
+            }
+          }
+        }
+      },
+      "live": {
+        "distinct_lowest_vertex_index_sets": [
+          [
+            507,
+            508,
+            509,
+            510
+          ],
+          [
+            693,
+            694,
+            695
+          ]
+        ],
+        "minimum_drip_height_m": 0.8261370062828064,
+        "maximum_drip_height_m": 0.8809807300567627,
+        "map_cases": {
+          "Left map case": {
+            "vertical_triangle_intersections": 0,
+            "projected_aabb_overlaps": 0,
+            "minimum_horizontal_aabb_clearance_m": 0.16977499425411224,
+            "minimum_3d_vertex_clearance_m": 0.2447652816772461,
+            "worst_frame": {
+              "frame": 128,
+              "drip_vertex_indices": [
+                507,
+                508,
+                509,
+                510
+              ],
+              "drip_point_m": [
+                0.024455606937408447,
+                0.8476641774177551,
+                0.4745701551437378
+              ],
+              "map_case_xz_aabb_m": [
+                [
+                  0.19409394264221191,
+                  0.1635487675666809
+                ],
+                [
+                  0.4550360441207886,
+                  0.4677594006061554
+                ]
+              ]
+            }
+          },
+          "Right map case": {
+            "vertical_triangle_intersections": 0,
+            "projected_aabb_overlaps": 0,
+            "minimum_horizontal_aabb_clearance_m": 0.14932583272457123,
+            "minimum_3d_vertex_clearance_m": 0.23296037316322327,
+            "worst_frame": {
+              "frame": 32,
+              "drip_vertex_indices": [
+                507,
+                508,
+                509,
+                510
+              ],
+              "drip_point_m": [
+                -0.044768109917640686,
+                0.8387599587440491,
+                0.46345055103302
+              ],
+              "map_case_xz_aabb_m": [
+                [
+                  -0.4550360441207886,
+                  0.16354875266551971
+                ],
+                [
+                  -0.19409394264221191,
+                  0.467759370803833
+                ]
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "total_vertical_triangle_intersections": 0,
+  "representative_worst_clearance": {
+    "clearance_m": 0.14928537607192993,
+    "frame": 128,
+    "side": "L",
+    "state": "live",
+    "map_case": "Left map case"
+  },
+  "accepted": true,
+  "limits": [
+    "Gravity-only runoff rays are a geometric proxy, not a fluid or wetting simulation.",
+    "The test samples the imported action at 60 Hz and is not continuous collision detection.",
+    "The conservative XZ AABB footprint check is reported alongside exact ray/triangle intersections."
+  ]
+}

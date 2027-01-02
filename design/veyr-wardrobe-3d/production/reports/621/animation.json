@@ -1,0 +1,60 @@
+{
+  "id": "621",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "c5c6db0ead337c138c9c0c2edbb906e021df23a11cd28d50484ef708751e38a9",
+  "evidence": {
+    "clips": {
+      "action_621_saddle_fan": {
+        "seconds": 2.133,
+        "deform_m": 0.6406,
+        "shift_m": 0.4231
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1373,
+        "shift_m": 0.1603
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.284,
+        "shift_m": 0.2815
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2909,
+        "shift_m": 1.0959,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2181,
+        "shift_m": 0.2068
+      }
+    },
+    "action": "action_621_saddle_fan",
+    "frame": 38,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        0.0,
+        0.0
+      ],
+      "run-loop": [
+        0.0,
+        0.0007
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_621_saddle_fan": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

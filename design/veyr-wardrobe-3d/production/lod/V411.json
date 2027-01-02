@@ -1,0 +1,30 @@
+{
+  "id": "V411",
+  "close_sha256": "008a0ffc7931e33bd6891cf3eff806386d553e9b45be0759386960aadc97e101",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "f706ed188ea35073241d5b4ffaa09dceab537e63f8eba727dd53eb2857b5e344",
+      "triangles": 4999,
+      "bytes": 810520
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "ecacc7ec07db9388ff2b048720384a313415b2c8343843c5577e1f82ff7f5137",
+      "triangles": 900,
+      "bytes": 523040
+    }
+  },
+  "validation": "lod/evidence/V411-validation.json",
+  "silhouette": "lod/evidence/V411-silhouettes.json",
+  "render": "lod/evidence/V411-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V411-silhouettes.json",
+  "switch_measurements": "lod/evidence/V411-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Owner of the Air Post. 8,853 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V411-validation.json": "7950d19c45a7fc2cdf27f8285ef5ff439bb4d4ab4421e99a7de9c28a6f0c50b7",
+    "lod/evidence/V411-silhouettes.json": "28aa567026fc887a2a8af8778d8fbb2cb295a052d18f45476b13a800b865d7c8",
+    "lod/evidence/V411-silhouettes.jpg": "9cca8d7f43ac2fad46f2ab2f56be3bf296a208663bf8bd6cd3716585ea09ecd1"
+  }
+}

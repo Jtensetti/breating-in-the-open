@@ -1,0 +1,28 @@
+{
+  "id": "V310",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "4ee7eb242cdfa3a3234eed2c974b7615376fcb6fb8e3e70c2cebd8c2c6585fd8",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V310.json",
+    "pairs": [
+      "Grasping tail / Jacket body",
+      "Grasping tail / Coat braid",
+      "hand / Jacket body",
+      "hand / Bird apron",
+      "Bird apron / leg",
+      "Sample 1 / Bird apron",
+      "Sample 1 / Apron embroidery",
+      "Sample 1 / Sample 2",
+      "Sample 2 / Sample 3",
+      "Sample 3 / Sample 4",
+      "Sample 4 / Sample 5",
+      "Sample 5 / Sample 6",
+      "Coat braid / leg",
+      "Sample 6 / Scaly skull"
+    ],
+    "notes": "knyt-men-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "V310",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "4ee7eb242cdfa3a3234eed2c974b7615376fcb6fb8e3e70c2cebd8c2c6585fd8",
+  "evidence": {
+    "smoke": "V310.glb  56 bones  37 meshes  action_V310_seated_bend 72°, idle-loop 5° loop, run-loop 45° loop, turn 90°, walk-loop 26° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V310.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

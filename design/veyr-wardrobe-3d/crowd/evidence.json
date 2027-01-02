@@ -1,0 +1,93 @@
+{
+  "atlas_only": [
+    "V108"
+  ],
+  "atlas_only_residents": 1080,
+  "close_rigs": 213,
+  "distinct_plate_and_active_gain_keys": 209706,
+  "fixture": "resident/0 to resident/229999, sorted plate round-robin, gains only on eligible layers. Different keys can look alike. No game population or GPU load is measured.",
+  "fixture_size": 230000,
+  "godot": "4.8-stable (official)",
+  "layers": {
+    "canvas": 1,
+    "cordage": 2,
+    "embroidery": 2,
+    "fur_trim": 2,
+    "hair": 3,
+    "leather": 2,
+    "linen": 1,
+    "silk": 1,
+    "wool": 1
+  },
+  "phase_bins": [
+    14561,
+    14301,
+    14294,
+    14242,
+    14428,
+    14380,
+    14357,
+    14261,
+    14437,
+    14338,
+    14263,
+    14395,
+    14295,
+    14521,
+    14318,
+    14609
+  ],
+  "preview_marks": {
+    "resident/28": false,
+    "resident/29": true
+  },
+  "preview_rgb_gains": {
+    "resident/28": [
+      [
+        0.4315999746322632,
+        0.5251999497413635,
+        0.6031999588012695
+      ],
+      [
+        1.380599856376648,
+        1.0856000185012817,
+        0.8967999219894409
+      ],
+      [
+        0.5044000148773193,
+        0.4731999933719635,
+        0.6083999276161194
+      ]
+    ],
+    "resident/29": [
+      [
+        1.4652000665664673,
+        1.1748000383377075,
+        1.3068000078201294
+      ],
+      [
+        1.059999942779541,
+        1.059999942779541,
+        1.059999942779541
+      ],
+      [
+        0.7400000095367432,
+        0.7400000095367432,
+        0.7400000095367432
+      ]
+    ]
+  },
+  "same_plate_consecutive_gain_matches_excluding_atlas": 109,
+  "shared_resident_materials": 21,
+  "staggered_loops": 639,
+  "surfaces_unchanged_cloth_trim_hair": [
+    4284,
+    2478,
+    1132,
+    329
+  ],
+  "toggle_meshes": {
+    "Cheek paint": 19,
+    "Freckles": 8
+  }
+}

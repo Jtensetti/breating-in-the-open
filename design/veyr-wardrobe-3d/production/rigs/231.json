@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "231",
+    "errors": [],
+    "warnings": [],
+    "joints": 49,
+    "weighted_joints": 38,
+    "meshes": 26,
+    "vertices": 29401,
+    "clips": {
+      "action_231_squat": {
+        "seconds": 2.133,
+        "deform_m": 0.2186,
+        "shift_m": 0.2198
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0286,
+        "shift_m": 0.0315
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.219,
+        "shift_m": 0.2401
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2073,
+        "shift_m": 0.5475,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1438,
+        "shift_m": 0.1564
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/231.png": "1c3c7e7a549e58f5254e9ffde0f871c8b883350b97bb796c11668fe527dd1cb1",
+    "production/poses/231.json": "c9eef9470dc6de7c51b96edb0e17e55113233a6a8e071deb73cd7608f7cdf04a",
+    "rigged/231.glb": "697f12cb6c4e8a475df6b102328d12ea0f9dd7f4105003e0bb7bdbe151cd9b85"
+  },
+  "godot": "231.glb  49 bones  26 meshes  action_231_squat 76°, idle-loop 6° loop, run-loop 41° loop, turn 90°, walk-loop 24° loop"
+}

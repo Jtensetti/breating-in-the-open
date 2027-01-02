@@ -1,0 +1,33 @@
+{
+  "id": "223",
+  "close_sha256": "3f9f3b349e5c91aa2edc540c390af9d7cf69ad88f0917ac9d45c2b9796bf341f",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "9cefaa45e6a81ba0a4f04300bbea54b616dc48838d5c35da908034d502a75f1c",
+      "triangles": 4652,
+      "bytes": 700792
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "49ec41130eb21a51b669d29dfbe09eab058f3effb1599f5f98c3c5bf36045e61",
+      "triangles": 898,
+      "bytes": 287316
+    }
+  },
+  "validation": "lod/evidence/223-validation.json",
+  "silhouette": "lod/evidence/223-silhouettes.json",
+  "render": "lod/evidence/223-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/223-buttons.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/223-switch.json",
+  "scope": "Standalone individually redrafted child Knytling distance meshes; layered full-coverage scarlet jacket and linen shirt, crooked felt hat, gold ferns and spiral tail. All 65 baked button/crouch samples zero selected pair overlaps, distal tail clearance and button gaps measured with merged geometry subsets. Exact joint and sample parity, Godot 4.8 five-clip and 16 switches; no whole-body, live collision or crowd verification claim.",
+  "source": "src/lod_223.py",
+  "evidence_sha256": {
+    "lod/evidence/223-validation.json": "878a53686de05cc96284be9382a155b97ea90238870ab4a2dee1cf48e90a81d8",
+    "lod/evidence/223-silhouettes.json": "b00bccef7df417230fa3cb7c8bd260ecfc98d34ee0ec20ad78416471efb6945a",
+    "lod/evidence/223-silhouettes.jpg": "d42c296e0a70d04d35501adf9c4bfb3ac74627efd51b08e40783d9eba6088edc",
+    "lod/evidence/223-buttons.json": "ae479eee65537c7ccf09b4d467d45660597243bd40b364afc0343e410d8240b4",
+    "lod/evidence/223-switch.json": "c3d2a16262eaf5a7fabe6d41007c8f74f21b2e5b27ad45663d7ba402e7c3b775"
+  }
+}

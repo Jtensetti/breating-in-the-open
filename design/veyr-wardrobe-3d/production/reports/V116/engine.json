@@ -1,0 +1,13 @@
+{
+  "id": "V116",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "cfb8b49639f8970c2deffd26ef7773d96473c2e32b79526d17a28cd048c29d5c",
+  "evidence": {
+    "smoke": "V116.glb  57 bones  46 meshes  action_V116_kneel 98°, idle-loop 12° loop, run-loop 48° loop, turn 90°, walk-loop 42° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V116.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

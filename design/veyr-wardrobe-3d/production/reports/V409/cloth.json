@@ -1,0 +1,27 @@
+{
+  "id": "V409",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "2102a7a225c6b00fadabad77e028ed2d0949beaf9110fa8033a7c0f8ccafcd69",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V409.json",
+    "pairs": [
+      "Mantle / sleeve",
+      "Mantle / hand",
+      "Mantle / leg",
+      "Mantle / Nape",
+      "Mantle / Ringlets",
+      "Mantle / long ear",
+      "Yellow cap / long ear",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Mantle braid / sleeve",
+      "Mantle braid / hand",
+      "Mantle braid / leg",
+      "Mantle lining / sleeve"
+    ],
+    "notes": "elf-men-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

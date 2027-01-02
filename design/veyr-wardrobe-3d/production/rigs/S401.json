@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S401",
+    "errors": [],
+    "warnings": [],
+    "joints": 54,
+    "weighted_joints": 44,
+    "meshes": 37,
+    "vertices": 19871,
+    "clips": {
+      "action_S401_pearl_turn": {
+        "seconds": 2.133,
+        "deform_m": 0.2801,
+        "shift_m": 0.8876
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1618,
+        "shift_m": 0.163
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4113,
+        "shift_m": 0.5237
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2748,
+        "shift_m": 0.8091,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2992,
+        "shift_m": 0.3248
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S401.png": "fb185599322a6a5530a6ce54ae427a29d005f3ef383ef0302c30a27256ced947",
+    "production/poses/S401.json": "16a4338742bf131bbee25f063884585644286d16a386de1baad86de316c1b468",
+    "rigged/S401.glb": "e8caafdcd2c58caa686c06cfaa01f6bf20a7a31ae7f1aa4d3bdf49b93a2d8efb"
+  },
+  "godot": "S401.glb  54 bones  37 meshes  action_S401_pearl_turn 102°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop"
+}

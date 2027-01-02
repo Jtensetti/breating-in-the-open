@@ -1,0 +1,30 @@
+{
+  "id": "V118",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "ed6798914af44dd7c76b5416a92cc39a6c564e494a007b065a79313ac91edfcd",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V118.json",
+    "pairs": [
+      "Patent point / leg",
+      "Patent point / shoe",
+      "Patent point / hand",
+      "Zip teeth / hand",
+      "Zip teeth / Forearm casing",
+      "Shoulder cup / Ear drops",
+      "Upper casing / Forearm casing",
+      "Ear drops / Zip teeth",
+      "hand / Patent overlap",
+      "Patent point / leg zip",
+      "Shoulder cup / Patent collar",
+      "Patent overlap / leg",
+      "Left heel / Right heel",
+      "Left shoe / Right shoe",
+      "Left heel / Right shoe",
+      "Right heel / Left shoe"
+    ],
+    "notes": "elf-river-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

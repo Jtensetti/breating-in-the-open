@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "443",
+    "errors": [],
+    "warnings": [],
+    "joints": 41,
+    "weighted_joints": 31,
+    "meshes": 29,
+    "vertices": 19234,
+    "clips": {
+      "action_443_rail": {
+        "seconds": 2.133,
+        "deform_m": 0.3094,
+        "shift_m": 0.4692
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0456,
+        "shift_m": 0.042
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1961,
+        "shift_m": 0.3029
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1516,
+        "shift_m": 0.4775,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1355,
+        "shift_m": 0.1982
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/443.png": "2dd9f764c9b709d052fb173b9dd290ae264b413f4e1c5ce37c18ea6f5c0c728a",
+    "production/poses/443.json": "1ba9125b91d708ce81abe910df6f50aaf2d308802d20fb66641042e0930c7f9c",
+    "rigged/443.glb": "bed14ef0c12dc600e2434a7ce835b9fe2d7809cc16225a3684d326d78d36b411"
+  },
+  "godot": "443.glb  41 bones  29 meshes  action_443_rail 39°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

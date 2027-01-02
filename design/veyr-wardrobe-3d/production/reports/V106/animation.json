@@ -1,0 +1,60 @@
+{
+  "id": "V106",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "cc26a23eaff10f9eb0844c7f64937ca78ebc4167e4d2ecd94a5c796c8f267db6",
+  "evidence": {
+    "clips": {
+      "action_V106_thermal_scan": {
+        "seconds": 2.133,
+        "deform_m": 0.2131,
+        "shift_m": 0.2321
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1303,
+        "shift_m": 0.1513
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3417,
+        "shift_m": 0.3484
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3088,
+        "shift_m": 0.9512,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1994,
+        "shift_m": 0.2094
+      }
+    },
+    "action": "action_V106_thermal_scan",
+    "frame": 16,
+    "lowest_sole_m": {
+      "idle-loop": [
+        0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0011
+      ],
+      "turn": [
+        0.0,
+        0.0
+      ],
+      "action_V106_thermal_scan": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

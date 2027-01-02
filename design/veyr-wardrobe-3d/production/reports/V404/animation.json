@@ -1,0 +1,60 @@
+{
+  "id": "V404",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "9f70978ccd43e2e8c3d6c13d036d09183c0802ac0a3e62e640664fd47261de5b",
+  "evidence": {
+    "clips": {
+      "action_V404_stair": {
+        "seconds": 2.133,
+        "deform_m": 0.3032,
+        "shift_m": 1.043
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0298,
+        "shift_m": 0.0403
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.38,
+        "shift_m": 0.3672
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2824,
+        "shift_m": 0.6524,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2637,
+        "shift_m": 0.2685
+      }
+    },
+    "action": "action_V404_stair",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        0.0182,
+        0.0182
+      ],
+      "walk-loop": [
+        0.0182,
+        0.0182
+      ],
+      "run-loop": [
+        0.0182,
+        0.0209
+      ],
+      "turn": [
+        0.0182,
+        0.0182
+      ],
+      "action_V404_stair": [
+        0.0182,
+        0.3978
+      ]
+    }
+  }
+}

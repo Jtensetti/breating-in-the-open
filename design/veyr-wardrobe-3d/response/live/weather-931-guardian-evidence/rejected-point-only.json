@@ -1,0 +1,8911 @@
+{
+  "id": "931",
+  "scenario": "point-only",
+  "sha256": "778f6697dd94a66b1a82a5f778439dbee54d6a864d3a4c51135a3f1ecc7e6fe9",
+  "hz": 60,
+  "profile": {
+    "canvas": {
+      "absorbency": 0.72,
+      "char_affinity": 0.87,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.8,
+      "dye_variation": 0.29,
+      "flexibility": 0.37,
+      "frost_affinity": 0.74,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.64,
+      "roughness": 0.83,
+      "tile_m": 0.1,
+      "water_film": 0.22
+    },
+    "foliage": {
+      "absorbency": 0.16,
+      "char_affinity": 0.67,
+      "contact_cue": "soft",
+      "corrosion_affinity": 0.0,
+      "damping": 0.47,
+      "dye_variation": 0.12,
+      "flexibility": 0.68,
+      "frost_affinity": 0.41,
+      "map": "skin",
+      "metallic": 0.0,
+      "normal_strength": 0.17,
+      "roughness": 0.53,
+      "tile_m": 0.13,
+      "water_film": 0.69
+    },
+    "hair": {
+      "absorbency": 0.58,
+      "char_affinity": 0.76,
+      "contact_cue": "hair",
+      "corrosion_affinity": 0.0,
+      "damping": 0.48,
+      "dye_variation": 0.25,
+      "flexibility": 0.86,
+      "frost_affinity": 0.72,
+      "map": "hair",
+      "metallic": 0.0,
+      "normal_strength": 0.62,
+      "roughness": 0.59,
+      "tile_m": 0.1,
+      "water_film": 0.48
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_931_sow": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 57,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Pale seed pocket": {
+      "peak_mm": 0.37559840083122253,
+      "over_0_1mm": 791,
+      "phase_peak_mm": {
+        "0": 0.37559840083122253,
+        "2": 0.36321407556533813,
+        "6": 0.27047672867774963
+      }
+    },
+    "Pale seeds": {
+      "peak_mm": 0.31335583329200745,
+      "over_0_1mm": 778,
+      "phase_peak_mm": {
+        "0": 0.31335583329200745,
+        "2": 0.3028309941291809,
+        "6": 0.22518190741539001
+      }
+    },
+    "Dark seed pocket": {
+      "peak_mm": 0.5382341146469116,
+      "over_0_1mm": 800,
+      "phase_peak_mm": {
+        "0": 0.5382341146469116,
+        "2": 0.5216193199157715,
+        "6": 0.39225295186042786
+      }
+    },
+    "Dark seeds": {
+      "peak_mm": 0.46684104204177856,
+      "over_0_1mm": 797,
+      "phase_peak_mm": {
+        "0": 0.46684104204177856,
+        "2": 0.45200854539871216,
+        "6": 0.33890876173973083
+      }
+    },
+    "Amber seed pocket": {
+      "peak_mm": 0.37533777952194214,
+      "over_0_1mm": 791,
+      "phase_peak_mm": {
+        "0": 0.37533777952194214,
+        "2": 0.3630334436893463,
+        "6": 0.27055397629737854
+      }
+    },
+    "Amber seeds": {
+      "peak_mm": 0.31346556544303894,
+      "over_0_1mm": 778,
+      "phase_peak_mm": {
+        "0": 0.31346556544303894,
+        "2": 0.3029315173625946,
+        "6": 0.2251565158367157
+      }
+    },
+    "Front saffron apron": {
+      "peak_mm": 1.185926914215088,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 1.185926914215088,
+        "2": 1.1484991312026978,
+        "6": 0.8620285987854004
+      }
+    },
+    "Left falling hair": {
+      "peak_mm": 4.54597282409668,
+      "over_0_1mm": 807,
+      "phase_peak_mm": {
+        "0": 4.54597282409668,
+        "2": 4.272860527038574,
+        "6": 3.0277798175811768
+      }
+    },
+    "Right falling hair": {
+      "peak_mm": 4.6472930908203125,
+      "over_0_1mm": 808,
+      "phase_peak_mm": {
+        "0": 4.6472930908203125,
+        "2": 4.60045051574707,
+        "6": 3.2050604820251465
+      }
+    },
+    "Woven roots": {
+      "peak_mm": 2.517000436782837,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 2.517000436782837,
+        "2": 2.328784465789795,
+        "6": 1.8026496171951294
+      }
+    },
+    "Left autumn leaves": {
+      "peak_mm": 2.3326940536499023,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 2.3326940536499023,
+        "2": 2.2501819133758545,
+        "6": 2.122540235519409
+      }
+    },
+    "Right autumn leaves": {
+      "peak_mm": 2.345876455307007,
+      "over_0_1mm": 796,
+      "phase_peak_mm": {
+        "0": 2.345876455307007,
+        "2": 2.3159773349761963,
+        "6": 2.135148525238037
+      }
+    }
+  },
+  "pairs": {
+    "Pale seed pocket / Pale seeds": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Dark seed pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Dark seeds": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Amber seed pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Amber seeds": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Front saffron apron": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 7,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 6
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Woven roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Dark seed pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Dark seeds": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Amber seed pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Amber seeds": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Front saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Woven roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Dark seeds": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Amber seed pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Amber seeds": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Front saffron apron": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 1,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 10
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Woven roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Amber seed pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Amber seeds": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Front saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Woven roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Amber seeds": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Front saffron apron": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 5,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 10
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Woven roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Front saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Woven roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right falling hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Woven roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right falling hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 780,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 621
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 596
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 589
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 592
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left falling hair / Woven roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 749,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 273
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 267
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 264
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 262
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left autumn leaves": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 795,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 108
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 106
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 108
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 114
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Woven roots": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 734,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 325
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 335
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 348
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 352
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Right autumn leaves": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 805,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 180
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 182
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 186
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 187
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven roots / Left autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right autumn leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Brown eyes and markings": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Cross lacing": {
+      "authored": 77,
+      "candidate": 77,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            40,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            41,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            42,
+            2
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            43,
+            2
+          ],
+          "triangle_pair_count": 5
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left falling hair / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Cross lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Dark ringlets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Dark ringlets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Dark ringlets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Dark ringlets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Dark ringlets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Dark ringlets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Dark ringlets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Dark ringlets": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 18,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 169
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 169
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 169
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 169
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right falling hair / Dark ringlets": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 32,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 123
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 123
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 123
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 123
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven roots / Dark ringlets": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 105
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 105
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 105
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 105
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Dark ringlets": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 3
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Dark ringlets": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 6
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Dark underlayer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Laced bodice": {
+      "authored": 80,
+      "candidate": 87,
+      "introduced": 8,
+      "changed_triangle_pairs": 54,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            47,
+            2
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            48,
+            2
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            49,
+            2
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            50,
+            2
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "action_931_sow",
+            47,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              100,
+              95
+            ],
+            [
+              100,
+              97
+            ],
+            [
+              101,
+              95
+            ],
+            [
+              101,
+              97
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            48,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              100,
+              95
+            ],
+            [
+              100,
+              97
+            ],
+            [
+              101,
+              95
+            ],
+            [
+              101,
+              97
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            49,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              100,
+              95
+            ],
+            [
+              100,
+              97
+            ],
+            [
+              101,
+              95
+            ],
+            [
+              101,
+              97
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            28,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              100,
+              95
+            ],
+            [
+              100,
+              97
+            ],
+            [
+              101,
+              95
+            ],
+            [
+              101,
+              97
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            34,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              100,
+              95
+            ],
+            [
+              100,
+              97
+            ],
+            [
+              101,
+              95
+            ],
+            [
+              101,
+              97
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            147,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              100,
+              95
+            ],
+            [
+              100,
+              97
+            ],
+            [
+              101,
+              95
+            ],
+            [
+              101,
+              97
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            153,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              100,
+              95
+            ],
+            [
+              100,
+              97
+            ],
+            [
+              101,
+              95
+            ],
+            [
+              101,
+              97
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            288,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              100,
+              95
+            ],
+            [
+              100,
+              97
+            ],
+            [
+              101,
+              95
+            ],
+            [
+              101,
+              97
+            ]
+          ]
+        }
+      ]
+    },
+    "Right falling hair / Laced bodice": {
+      "authored": 56,
+      "candidate": 58,
+      "introduced": 3,
+      "changed_triangle_pairs": 41,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            37,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            38,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            39,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            40,
+            0
+          ],
+          "triangle_pair_count": 14
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "action_931_sow",
+            66,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              366,
+              105
+            ],
+            [
+              366,
+              294
+            ],
+            [
+              366,
+              295
+            ],
+            [
+              755,
+              105
+            ],
+            [
+              755,
+              294
+            ],
+            [
+              755,
+              295
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            67,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              366,
+              105
+            ],
+            [
+              366,
+              294
+            ],
+            [
+              366,
+              295
+            ],
+            [
+              755,
+              105
+            ],
+            [
+              755,
+              294
+            ],
+            [
+              755,
+              295
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            274,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              366,
+              105
+            ],
+            [
+              366,
+              154
+            ],
+            [
+              366,
+              155
+            ],
+            [
+              366,
+              298
+            ],
+            [
+              366,
+              300
+            ],
+            [
+              366,
+              347
+            ],
+            [
+              366,
+              349
+            ],
+            [
+              755,
+              105
+            ],
+            [
+              755,
+              154
+            ],
+            [
+              755,
+              155
+            ],
+            [
+              755,
+              298
+            ],
+            [
+              755,
+              300
+            ],
+            [
+              755,
+              347
+            ],
+            [
+              755,
+              349
+            ]
+          ]
+        }
+      ]
+    },
+    "Woven roots / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Laced bodice": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Left ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Left antler": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 244,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Left antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left arm": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 313,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 16
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 18
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left ear": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 2,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 33
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 33
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left embroidered sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 673,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 24
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Left embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left shoulder piece": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 808,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 170
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 176
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 183
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 186
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left shoulder piece": {
+      "authored": 92,
+      "candidate": 93,
+      "introduced": 7,
+      "changed_triangle_pairs": 39,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            33,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            34,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            35,
+            0
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            36,
+            0
+          ],
+          "triangle_pair_count": 2
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "action_931_sow",
+            85,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              327,
+              140
+            ],
+            [
+              330,
+              140
+            ],
+            [
+              330,
+              352
+            ],
+            [
+              331,
+              140
+            ],
+            [
+              704,
+              352
+            ],
+            [
+              706,
+              140
+            ],
+            [
+              706,
+              352
+            ],
+            [
+              707,
+              140
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            86,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              330,
+              140
+            ],
+            [
+              330,
+              352
+            ],
+            [
+              704,
+              140
+            ],
+            [
+              704,
+              352
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              330,
+              132
+            ],
+            [
+              704,
+              132
+            ],
+            [
+              704,
+              352
+            ],
+            [
+              706,
+              132
+            ],
+            [
+              706,
+              140
+            ],
+            [
+              706,
+              341
+            ],
+            [
+              706,
+              352
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              327,
+              132
+            ],
+            [
+              330,
+              132
+            ],
+            [
+              331,
+              132
+            ],
+            [
+              706,
+              132
+            ],
+            [
+              706,
+              140
+            ],
+            [
+              706,
+              341
+            ],
+            [
+              706,
+              352
+            ],
+            [
+              707,
+              132
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            9,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              327,
+              132
+            ],
+            [
+              330,
+              132
+            ],
+            [
+              331,
+              132
+            ],
+            [
+              706,
+              132
+            ],
+            [
+              706,
+              140
+            ],
+            [
+              706,
+              341
+            ],
+            [
+              706,
+              352
+            ],
+            [
+              707,
+              132
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            265,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              327,
+              132
+            ],
+            [
+              330,
+              132
+            ],
+            [
+              331,
+              132
+            ],
+            [
+              706,
+              132
+            ],
+            [
+              707,
+              132
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            270,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              366,
+              149
+            ],
+            [
+              755,
+              149
+            ],
+            [
+              755,
+              352
+            ]
+          ]
+        }
+      ]
+    },
+    "Woven roots / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Left shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Left temple curls": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 89
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 89
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 89
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 89
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right falling hair / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Left temple curls": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 131
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 131
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 131
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 131
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Left temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Middle tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Mycelium cheek marks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Mycelium tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Portrait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Portrait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Portrait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Portrait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Portrait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Portrait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Portrait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Portrait": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 209,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 172
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 172
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 172
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 172
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right falling hair / Portrait": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 202,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 99
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 99
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 99
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 99
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven roots / Portrait": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Portrait": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 18,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 6
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Portrait": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 5
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 5
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Rear saffron apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Right ankle boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right antler": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Right antler": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 360,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 11
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 11
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 11
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 11
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Right arm": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 372,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 17
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 17
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven roots / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Right ear": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 27,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 14
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven roots / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Right embroidered sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 754,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 41
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 39
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 39
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 39
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven roots / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Right embroidered sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right shoulder piece": {
+      "authored": 92,
+      "candidate": 98,
+      "introduced": 7,
+      "changed_triangle_pairs": 10,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            44,
+            2
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            45,
+            2
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            46,
+            2
+          ],
+          "triangle_pair_count": 2
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            47,
+            2
+          ],
+          "triangle_pair_count": 2
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "run-loop",
+            28,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              357,
+              344
+            ],
+            [
+              756,
+              344
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            34,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              357,
+              344
+            ],
+            [
+              756,
+              344
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            35,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              357,
+              344
+            ],
+            [
+              756,
+              344
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            147,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              357,
+              344
+            ],
+            [
+              756,
+              344
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            153,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              357,
+              344
+            ],
+            [
+              756,
+              344
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            154,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              357,
+              344
+            ],
+            [
+              756,
+              344
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            282,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              357,
+              344
+            ],
+            [
+              756,
+              344
+            ]
+          ]
+        }
+      ]
+    },
+    "Right falling hair / Right shoulder piece": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 799,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 264
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 268
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 273
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 282
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven roots / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Right shoulder piece": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Right temple curls": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 21
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 21
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 21
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 21
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Woven roots / Right temple curls": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 154
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 154
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 154
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 154
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Right temple curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Short upper tier": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Shoulders and chest": {
+      "authored": 753,
+      "candidate": 803,
+      "introduced": 51,
+      "changed_triangle_pairs": 523,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 12
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 12
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "idle-loop",
+            31,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            32,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            33,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            34,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            35,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            36,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            37,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            38,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            39,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            40,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            41,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            42,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            43,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            44,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            16,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            17,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            18,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            19,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            20,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            21,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            22,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            30,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            31,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            32,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            33,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            34,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            35,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            36,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            37,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            38,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            39,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            40,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            41,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            42,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            43,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            200,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            201,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            330,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            331,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            332,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            333,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            334,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            335,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            336,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            337,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            338,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            339,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            340,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            341,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            342,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            343,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              400,
+              37
+            ],
+            [
+              400,
+              49
+            ],
+            [
+              400,
+              50
+            ],
+            [
+              400,
+              219
+            ],
+            [
+              400,
+              220
+            ],
+            [
+              400,
+              231
+            ],
+            [
+              400,
+              232
+            ]
+          ]
+        }
+      ]
+    },
+    "Right falling hair / Shoulders and chest": {
+      "authored": 421,
+      "candidate": 417,
+      "introduced": 57,
+      "changed_triangle_pairs": 110,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 3
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 3
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            74,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              54
+            ],
+            [
+              56,
+              234
+            ],
+            [
+              444,
+              54
+            ],
+            [
+              445,
+              54
+            ],
+            [
+              445,
+              234
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            75,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              54
+            ],
+            [
+              56,
+              234
+            ],
+            [
+              444,
+              54
+            ],
+            [
+              444,
+              234
+            ],
+            [
+              445,
+              234
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            76,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              234
+            ],
+            [
+              444,
+              234
+            ],
+            [
+              445,
+              234
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            77,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              233
+            ],
+            [
+              56,
+              234
+            ],
+            [
+              444,
+              234
+            ],
+            [
+              445,
+              233
+            ],
+            [
+              445,
+              234
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            78,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              233
+            ],
+            [
+              444,
+              233
+            ],
+            [
+              445,
+              233
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            9,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            58,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            59,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            60,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            61,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            62,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            63,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            64,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            65,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            85,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            86,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            142,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              54
+            ],
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              54
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              54
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            183,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            184,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            185,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            186,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            187,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            207,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            249,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              56,
+              222
+            ],
+            [
+              444,
+              222
+            ],
+            [
+              445,
+              222
+            ]
+          ]
+        }
+      ]
+    },
+    "Woven roots / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Shoulders and chest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left falling hair / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Smile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seed pocket / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Pale seeds / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seed pocket / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Dark seeds / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seed pocket / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Amber seeds / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front saffron apron / Wound ochre sash": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 3,
+      "peaks": [
+        {
+          "sample": [
+            "action_931_sow",
+            0,
+            0
+          ],
+          "triangle_pair_count": 178
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            1,
+            0
+          ],
+          "triangle_pair_count": 178
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            2,
+            0
+          ],
+          "triangle_pair_count": 176
+        },
+        {
+          "sample": [
+            "action_931_sow",
+            3,
+            0
+          ],
+          "triangle_pair_count": 176
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left falling hair / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right falling hair / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Woven roots / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left autumn leaves / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right autumn leaves / Wound ochre sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_931_sow": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "crossfade": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "idle-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "run-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "turn": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    },
+    "walk-loop": {
+      "baseline_hits": 0,
+      "candidate_checks": 0,
+      "rejections": 0
+    }
+  },
+  "pair_pose_count": 364050
+}

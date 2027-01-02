@@ -1,0 +1,18 @@
+{
+  "id": "811",
+  "remote_head": "9993dc2a7111359f4dab8a23996d6f4043ce8ada",
+  "rig": {
+    "git_blob_expected": "5f0dab0a9829c357f4384f4616af0b59a402cc6a",
+    "git_blob_observed": "5f0dab0a9829c357f4384f4616af0b59a402cc6a",
+    "sha256_expected": "10f5ee00ae434cb87489f765bcfb732fef71ddfbbb45779d70614076b93b45ba",
+    "sha256_observed": "10f5ee00ae434cb87489f765bcfb732fef71ddfbbb45779d70614076b93b45ba"
+  },
+  "model_source_git_blob": "e9a969a8f6ad3743b7f2a06591ab6648c3d50c99",
+  "plate_git_blob": "33bc1c6efe2495f886e76dace7f878adb06101f6",
+  "atlas_image": {
+    "git_blob_expected": "13d283c9117fd70d7562ae7eead718e341203444",
+    "git_blob_observed": "13d283c9117fd70d7562ae7eead718e341203444",
+    "sha256_observed": "be0ecb02bfb6f4b53fa33ab9cc6b80b3c59de26ad67a46174fb5cc56830ad77f"
+  },
+  "verification": "git hash-object matched the expected rig and atlas-image blobs; the rig SHA-256 also matched."
+}

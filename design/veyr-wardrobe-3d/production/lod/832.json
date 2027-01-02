@@ -1,0 +1,32 @@
+{
+  "id": "832",
+  "close_sha256": "44633ae6f652f30deae946188f1cc7f1c8e9690f70ef6997d8908c5e63e43777",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "30a67e696dee293abf02d368f6cb07c8c3b2d21036b424c6e3f11937b40b3095",
+      "triangles": 4815,
+      "bytes": 757616
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "01250e13609ec3b1d2e9e10c24fb7f504d748a30880b22dc3825ce968de3dc92",
+      "triangles": 879,
+      "bytes": 365676
+    }
+  },
+  "validation": "lod/evidence/832-validation.json",
+  "silhouette": "lod/evidence/832-silhouettes.json",
+  "render": "lod/evidence/832-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/832-motion.json",
+  "switch_measurements": "lod/evidence/832-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Bearfolk Hearthbound coppersmith. Curved hammer apron, independent side returns with tail port, branched red jacket, broad laced sleeves and paws, striped sash and articulated boots; seven named contact groups across 227 integer frames per tier; action grip proxy, cuff-lacing distance and apron alignment. 29 projected silhouette comparisons, seven visual rows, 44 joints and 660 exact channels; Blender 5.3.1 and actual Godot 4.8 five clips and sixteen error-free distance switches. Continuous contact/live weather, close-art and device performance excluded.",
+  "evidence_sha256": {
+    "lod/evidence/832-validation.json": "6db29886ea0fdb58a1ce0e5d7efd0648c06ba32e1c37cc1f85b6ebeadcdc9c50",
+    "lod/evidence/832-silhouettes.json": "d627ed9b0374b71982b7ead2f2573793a3b67c687ff838c8f16ad16fafe84a8e",
+    "lod/evidence/832-silhouettes.jpg": "e710f0570573a6284bec044c73f9116bc817a0e22ab6da65001922685cdf14e6",
+    "lod/evidence/832-motion.json": "a6e1f142cd76f187dc00340dbc03ef23358805997333423ddbbe8e8d1e1daad7",
+    "lod/evidence/832-switch.json": "946c178fc52c840c90bcc81b4bd442773cc3c7e9d2b957e8a4c5e5ea9ee14316"
+  }
+}

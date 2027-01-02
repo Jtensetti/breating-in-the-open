@@ -1,0 +1,34 @@
+{
+  "id": "911",
+  "source_sha256": "e535b38eea05e588363b1550aed72967aa68a1854b129414cadcef0161571f42",
+  "clip": "action_911_lookout",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "authored_scan": {
+    "antler_centroid_vertical_excursion_mm": 19.81866455078125,
+    "antler_centroid_depth_excursion_mm": 142.62132263183594
+  },
+  "states": {
+    "authored": {
+      "antler_to_pack_min_mm": 317.7424360557783,
+      "antler_to_pack_frame": 80,
+      "antler_to_berry_stems_min_mm": 159.5626822621976,
+      "antler_to_berry_stems_frame": 80
+    },
+    "live": {
+      "antler_to_pack_min_mm": 317.73970800647425,
+      "antler_to_pack_frame": 80,
+      "antler_to_berry_stems_min_mm": 159.55067692073297,
+      "antler_to_berry_stems_frame": 80
+    }
+  },
+  "maximum_live_berry_stem_vertex_delta_mm": 0.2588415741920471,
+  "maximum_live_pack_vertex_delta_mm": 0.20418737828731537,
+  "accepted": true,
+  "limits": [
+    "Antler, pack and berry distances are nearest sampled vertices; the full named-pair BVH audit checks sampled intersections.",
+    "The authored action owns the head and antler scan. The response layer does not rotate antlers or rewrite the action.",
+    "Berry-stem displacement is a bounded visual response, not measured botanical elasticity or force.",
+    "Discrete 60 Hz samples do not establish between-sample clearance or renderer performance."
+  ]
+}

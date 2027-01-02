@@ -1,0 +1,60 @@
+{
+  "id": "V319",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "c2dfebd22d73c08ae02d84733ee93143658edb6d86038234c7a810d1e97784e0",
+  "evidence": {
+    "clips": {
+      "action_V319_solo_liftoff": {
+        "seconds": 2.133,
+        "deform_m": 1.1098,
+        "shift_m": 0.9084
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.2171,
+        "shift_m": 0.1389
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3961,
+        "shift_m": 0.3997
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2991,
+        "shift_m": 0.9305,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.268,
+        "shift_m": 0.261
+      }
+    },
+    "action": "action_V319_solo_liftoff",
+    "frame": 36,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0023
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_V319_solo_liftoff": [
+        0.0011,
+        0.256
+      ]
+    }
+  }
+}

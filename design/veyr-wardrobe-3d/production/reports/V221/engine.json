@@ -1,0 +1,23 @@
+{
+  "id": "V221",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "69d3aae0021c635e78e96d9bdf74711a6a1696ff98e5c8bd11fc97301ed5c19e",
+  "evidence": {
+    "smoke": "V221.glb  39 bones  40 meshes  action_V221_saddle 81°, idle-loop 13° loop, run-loop 41° loop, turn 90°, walk-loop 30° loop",
+    "version": "4.8-stable (official)",
+    "evidence": "poses/V221-godot.json",
+    "check": "src/test_v221.gd",
+    "preview": "src/preview_v221.gd",
+    "wind_response": {
+      "chain": [
+        "tent"
+      ],
+      "clip_samples": 5,
+      "dry_deg": 2.048,
+      "id": "V221",
+      "wet_deg": 1.228
+    },
+    "scope": "Actual skin arrays sampled across 5 clips, 46.304 mm cantle gap and 50.018 degree independent head travel; bounded released hinge calibration. Wind is not simultaneously layered over keyed ridge animation, no client benchmark."
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "id": "S202",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "bdb27bef4cae18f5248694a7e658fd789dd55e9e1ac82ba7754b3ae0338c255a",
+  "evidence": {
+    "clips": {
+      "action_S202_reach_below_ribbons": {
+        "seconds": 2.133,
+        "deform_m": 0.2739,
+        "shift_m": 0.2787
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0656,
+        "shift_m": 0.0816
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1946,
+        "shift_m": 0.2341
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.166,
+        "shift_m": 0.496,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1393,
+        "shift_m": 0.1435
+      }
+    },
+    "action": "action_S202_reach_below_ribbons",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        0.0485,
+        0.0485
+      ],
+      "walk-loop": [
+        0.0485,
+        0.0485
+      ],
+      "run-loop": [
+        0.0485,
+        0.0492
+      ],
+      "turn": [
+        0.0485,
+        0.0485
+      ],
+      "action_S202_reach_below_ribbons": [
+        0.0485,
+        0.0485
+      ]
+    }
+  }
+}

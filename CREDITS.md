@@ -55,3 +55,15 @@ The [model archive](design/veyr-kit/) contains original geometry and vertex colo
 The original eight prop models in `spel/verkstad/` are game copies from the project's own `design/veyr-kit/`. The residents, animals and equipment in `klient/src/kit.rs` are also based on the same archive. The villages, trees, bells, sails and foundry mechanics are built with the project's code. Parts of the code, tools and review in this stage were produced with Codex and Claude Code. The artistic influences are references. No models or recordings from them are included.
 
 The harbour signal lantern in `spel/verkstad/Signal.glb` was modelled for Veyr with Sculta. Its source is `design/verkstad/Signal.sculta`.
+
+## Veyr wardrobe atlas
+
+The 213 [character turnarounds](design/veyr-wardrobe/README.md) were generated for Veyr with OpenAI’s image generator. The English visual notes and design studies were written with AI assistance. The numbered references identify the project owner’s research collections. Those source photographs are excluded. The [rear-view study](design/veyr-wardrobe/recognition.md) records an AI review of still images. The game client does not load these drawings.
+
+## Veyr character models
+
+The [eight character studies](design/veyr-wardrobe-3d/README.md) interpret eight original plates from the wardrobe atlas. The mesh geometry, materials and display case were authored with AI assistance using Blender 4.3.2 and the included Python sources. All nine previews are Blender renders. The eight GLB exports were checked in Godot 4.8. No third-party character meshes, textures or reference photographs are embedded. The models are design studies outside the playable client.
+
+The [production register](design/veyr-wardrobe-3d/production/index.md) extends the same collection with individual Blender models, mesh scripts, rendered sheets and Godot-tested GLBs. These are AI-assisted originals based on the Veyr wardrobe drawings. The register distinguishes static studies from characters tested in motion.
+
+The creature design studies listed in the [concept register](design/veyr-kit/fauna/concepts/concepts.json) were made for Veyr with OpenAI’s image generator.

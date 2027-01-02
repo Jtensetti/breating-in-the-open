@@ -1,0 +1,41 @@
+{
+  "scope": "candidate subset, published packed portrait checker; no visual acceptance",
+  "manifest_sha256": "e21d2512900ec328140ca57b26b412b33944e98502659cbce4bb52202aae69f9",
+  "models": 1,
+  "failed": 0,
+  "results": [
+    {
+      "code": "941",
+      "errors": [],
+      "counts": {
+        "source_and_output_hash_pairs": 1,
+        "master_hashes": 1,
+        "source_nodes": 79,
+        "fibre_nodes": 1,
+        "skins": 1,
+        "joints": 45,
+        "clips": 5,
+        "channels": 675,
+        "samplers": 675,
+        "source_vertices": 31707,
+        "source_surfaces": 46,
+        "source_triangles": 17347,
+        "portrait_triangles": 56300,
+        "source_backfacing_vertex_normals": 1141,
+        "added_vertices": 31864,
+        "restored_rigid_surfaces": 1,
+        "replaced_reduced_vertices": 200,
+        "restored_master_vertices": 440,
+        "restored_master_triangles": 840,
+        "refined_input_triangles": 11775,
+        "cards": 720
+      },
+      "examples": {
+        "source_backfacing_vertex_normals": {
+          "surface": "Cheek and temple filaments/0",
+          "element": 17
+        }
+      }
+    }
+  ]
+}

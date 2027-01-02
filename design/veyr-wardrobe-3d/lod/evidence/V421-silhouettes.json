@@ -1,0 +1,306 @@
+{
+ "10m": {
+  "sha256": "74d018592bc769baac375daa03a8018bcd841e09e57dcb383bd4c08230f280c3",
+  "contact_source": "production/poses/V421.json",
+  "section_triangles": {
+   "Brocade": 152,
+   "Collar": 178,
+   "Cross wrap": 2869,
+   "Hood": 368,
+   "House seal 1": 326,
+   "House seal 2": 332,
+   "House seal 3": 336,
+   "House seal 4": 342,
+   "House seal 5": 346,
+   "Left gathers": 394,
+   "Left hand": 378,
+   "Left sole": 60,
+   "Porcelain": 428,
+   "Right arm": 142,
+   "Right gathers": 394,
+   "Right hand": 378,
+   "Right sole": 60,
+   "Sash": 122,
+   "West fall": 3117,
+   "arm": 284,
+   "gathers": 788,
+   "hand": 756,
+   "sole": 120
+  },
+  "clips": {
+   "action_V421_procession": {
+    "frames": 65,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0002,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0005,
+     6.164
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0002,
+     0.0004
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "c83f178d36b65a8b077b67444ec7fa83b68eb61b141d5c16e3e4cd415ea519f7",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Brocade": 152,
+   "Collar": 176,
+   "Cross wrap": 954,
+   "Hood": 359,
+   "House seal 1": 42,
+   "House seal 2": 40,
+   "House seal 3": 36,
+   "House seal 4": 38,
+   "House seal 5": 38,
+   "Left gathers": 302,
+   "Left hand": 122,
+   "Left sole": 60,
+   "Porcelain": 94,
+   "Right arm": 104,
+   "Right gathers": 294,
+   "Right hand": 116,
+   "Right sole": 60,
+   "Sash": 122,
+   "West fall": 669,
+   "arm": 210,
+   "gathers": 596,
+   "hand": 238,
+   "sole": 120
+  },
+  "clips": {
+   "action_V421_procession": {
+    "frames": 65,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0002,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0005,
+     6.164
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0002,
+     0.0004
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.987626,
+   "mean": 0.99315,
+   "views": {
+    "action_V421_procession@16:0": 0.994214,
+    "action_V421_procession@16:90": 0.994391,
+    "action_V421_procession@16:180": 0.994214,
+    "action_V421_procession@16:270": 0.994391,
+    "action_V421_procession@19:0": 0.994235,
+    "action_V421_procession@19:90": 0.994484,
+    "action_V421_procession@19:180": 0.994235,
+    "action_V421_procession@19:270": 0.994484,
+    "action_V421_procession@32:0": 0.990683,
+    "action_V421_procession@32:90": 0.992582,
+    "action_V421_procession@32:180": 0.990683,
+    "action_V421_procession@32:270": 0.992582,
+    "action_V421_procession@48:0": 0.995816,
+    "action_V421_procession@48:90": 0.991974,
+    "action_V421_procession@48:180": 0.995816,
+    "action_V421_procession@48:270": 0.991974,
+    "idle-loop@18:0": 0.99428,
+    "idle-loop@18:90": 0.987854,
+    "idle-loop@18:180": 0.99428,
+    "idle-loop@18:270": 0.987854,
+    "run-loop@7:0": 0.992142,
+    "run-loop@7:90": 0.987626,
+    "run-loop@7:180": 0.992142,
+    "run-loop@7:270": 0.987626,
+    "turn@15:0": 0.996434,
+    "turn@15:90": 0.996968,
+    "turn@15:180": 0.996434,
+    "turn@15:270": 0.996968,
+    "walk-loop@15:0": 0.991201,
+    "walk-loop@15:90": 0.995519,
+    "walk-loop@15:180": 0.991201,
+    "walk-loop@15:270": 0.995519
+   }
+  }
+ },
+ "120m": {
+  "sha256": "9e065e2b2330d2b8fae33c1de71f6688b2bae84bf1d42af194639bfbe2429974",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Brocade": 68,
+   "Collar": 114,
+   "Cross wrap": 100,
+   "Hood": 54,
+   "House seal 1": 4,
+   "House seal 2": 4,
+   "House seal 3": 4,
+   "House seal 4": 4,
+   "House seal 5": 4,
+   "Left gathers": 76,
+   "Left hand": 10,
+   "Left sole": 16,
+   "Porcelain": 22,
+   "Right arm": 24,
+   "Right gathers": 70,
+   "Right hand": 8,
+   "Right sole": 14,
+   "Sash": 73,
+   "West fall": 45,
+   "arm": 52,
+   "gathers": 146,
+   "hand": 18,
+   "sole": 30
+  },
+  "clips": {
+   "action_V421_procession": {
+    "frames": 65,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0002,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0005,
+     6.164
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 33,
+    "lowest_mm": [
+     -0.0002,
+     0.0004
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.919463,
+   "mean": 0.949691,
+   "views": {
+    "action_V421_procession@16:0": 0.966346,
+    "action_V421_procession@16:90": 0.955556,
+    "action_V421_procession@16:180": 0.966346,
+    "action_V421_procession@16:270": 0.955556,
+    "action_V421_procession@19:0": 0.961905,
+    "action_V421_procession@19:90": 0.956835,
+    "action_V421_procession@19:180": 0.961905,
+    "action_V421_procession@19:270": 0.956835,
+    "action_V421_procession@32:0": 0.938967,
+    "action_V421_procession@32:90": 0.919463,
+    "action_V421_procession@32:180": 0.938967,
+    "action_V421_procession@32:270": 0.919463,
+    "action_V421_procession@48:0": 0.943396,
+    "action_V421_procession@48:90": 0.94697,
+    "action_V421_procession@48:180": 0.943396,
+    "action_V421_procession@48:270": 0.94697,
+    "idle-loop@18:0": 0.957944,
+    "idle-loop@18:90": 0.946154,
+    "idle-loop@18:180": 0.957944,
+    "idle-loop@18:270": 0.946154,
+    "run-loop@7:0": 0.938967,
+    "run-loop@7:90": 0.951049,
+    "run-loop@7:180": 0.938967,
+    "run-loop@7:270": 0.951049,
+    "turn@15:0": 0.949772,
+    "turn@15:90": 0.978142,
+    "turn@15:180": 0.949772,
+    "turn@15:270": 0.978142,
+    "walk-loop@15:0": 0.938389,
+    "walk-loop@15:90": 0.945205,
+    "walk-loop@15:180": 0.938389,
+    "walk-loop@15:270": 0.945205
+   }
+  }
+ }
+}

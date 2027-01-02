@@ -1,0 +1,13 @@
+{
+  "id": "V313",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "8bb2fa2b0176508fafdc9661971bde11056f09e127a77681ceba09f12ecfa166",
+  "evidence": {
+    "smoke": "V313.glb  44 bones  31 meshes  action_V313_grapple 82°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 31° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V313.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

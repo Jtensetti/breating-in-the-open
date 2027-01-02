@@ -1,0 +1,30 @@
+{
+  "id": "V115",
+  "close_sha256": "4a399f44fa1f6cf222160840c37ecdddc31ee7aa19707fcad54f0b7dcae33650",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "60b6fd28f727d4d5677651607038df1b35f3ac9e0d32902f582f1a33dc293685",
+      "triangles": 4999,
+      "bytes": 663968
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "d748d120b371626a05fdcb4bf8009b55432d409f0a75c133c18248e0a4879eb8",
+      "triangles": 900,
+      "bytes": 337340
+    }
+  },
+  "validation": "lod/evidence/V115-validation.json",
+  "silhouette": "lod/evidence/V115-silhouettes.json",
+  "render": "lod/evidence/V115-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V115-silhouettes.json",
+  "switch_measurements": "lod/evidence/V115-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Snowdrift Driver. 1,135 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V115-validation.json": "8e3a6101f4118680efbf48bdb20da5e4989f2a7ff3d9a26b54f6aa6ed91a2834",
+    "lod/evidence/V115-silhouettes.json": "b5a7d5262507819624e53a5b3365ac7e6323e749fe0a9706b1bd62acc5a9be80",
+    "lod/evidence/V115-silhouettes.jpg": "b996cea9d0865c52e1058c9504b1a954c32ca0eb5acd8246172672d17b6037c1"
+  }
+}

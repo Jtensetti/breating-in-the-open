@@ -1,0 +1,28 @@
+{
+  "id": "V110",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "10dd2c987f918c8d8a709041153a8eea226fc5bc86f2b5efafff8498411cb30b",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V110.json",
+    "pairs": [
+      "return spring / trouser leg",
+      "return spring / red toe boot",
+      "return spring / piston",
+      "return spring / upper stop",
+      "return spring / lower stop",
+      "Prehensile tail / trouser leg",
+      "Prehensile tail / red toe boot",
+      "Prehensile tail / Vermilion tool satchel",
+      "Left forearm and digits / Vermilion tool satchel",
+      "Right hand / Vermilion tool satchel",
+      "Rolled sleeve / Vermilion tool satchel",
+      "Leather goggle harness / Smile and eyes",
+      "Right hand / return spring",
+      "Left forearm and digits / return spring"
+    ],
+    "notes": "V110-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

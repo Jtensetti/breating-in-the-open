@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V306",
+    "errors": [],
+    "warnings": [],
+    "joints": 52,
+    "weighted_joints": 51,
+    "meshes": 41,
+    "vertices": 20509,
+    "clips": {
+      "action_V306_gate_steps": {
+        "seconds": 2.133,
+        "deform_m": 0.4157,
+        "shift_m": 0.8243
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1528,
+        "shift_m": 0.1572
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3282,
+        "shift_m": 0.3388
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3287,
+        "shift_m": 1.0066,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1929,
+        "shift_m": 0.204
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V306.png": "c8ce3fe5a73131f7a27c87e8937a83f45725e476ef6f1839a3721aeed3e834fc",
+    "production/poses/V306.json": "62ad80619b1a491f799a8625459ebd3db6153d897950e14b8d08773d653a48b1",
+    "rigged/V306.glb": "e92976b50cc960783341fe962076899662e978378d7e694d2839c80f6d8a32e9"
+  },
+  "godot": "V306.glb  52 bones  41 meshes  action_V306_gate_steps 100°, idle-loop 10° loop, run-loop 52° loop, turn 89°, walk-loop 29° loop"
+}

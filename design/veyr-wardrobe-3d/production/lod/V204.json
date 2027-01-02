@@ -1,0 +1,30 @@
+{
+  "id": "V204",
+  "close_sha256": "1037b8738b601c1aebe640803ca57303a0f11a2d49bb7a8c1558aac2c93439ba",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "b585b69bdaa294d636111a639b872158ae62009927b1791abec3559cbbcbe87f",
+      "triangles": 4999,
+      "bytes": 613572
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "b7b72967093a91d27c0cf537455151d0cacd186a4777ce4cd40f907cd00f830c",
+      "triangles": 900,
+      "bytes": 340136
+    }
+  },
+  "validation": "lod/evidence/V204-validation.json",
+  "silhouette": "lod/evidence/V204-silhouettes.json",
+  "render": "lod/evidence/V204-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V204-silhouettes.json",
+  "switch_measurements": "lod/evidence/V204-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Under a Black Sun. 5,902 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V204-validation.json": "7d6d9b6381a48b54364508af6fa227e381b954a677b8e11da38f793bd93ec3e0",
+    "lod/evidence/V204-silhouettes.json": "a65514cc8811e2689f463cfbd1673d1428e0f5cc206f07eb003d217febd20588",
+    "lod/evidence/V204-silhouettes.jpg": "5b130d1a87738b82733a34f75398f4cca84c5700d0002aac70dbeccf1e4a2e28"
+  }
+}

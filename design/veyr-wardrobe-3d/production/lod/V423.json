@@ -1,0 +1,30 @@
+{
+  "id": "V423",
+  "close_sha256": "b9b0b98b517fe160d502f5ad0700a85dd07cf7fa809506d453fb7194feb1e626",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "852b9506f1d37ad29a3f183cd9d0232933488ed7652a7a5ea00988132daf80e5",
+      "triangles": 5000,
+      "bytes": 747596
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "1d204b1f56a13364e1a703acf3c048e1d24a9386d55e3090f8b5c27fb7a93f70",
+      "triangles": 899,
+      "bytes": 455864
+    }
+  },
+  "validation": "lod/evidence/V423-validation.json",
+  "silhouette": "lod/evidence/V423-silhouettes.json",
+  "render": "lod/evidence/V423-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V423-silhouettes.json",
+  "switch_measurements": "lod/evidence/V423-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Jeweller at the Races. 3,859 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V423-validation.json": "80598604dc54be5b7266141e1e44c83f3cae648906b8296d0a751e4fc38ee801",
+    "lod/evidence/V423-silhouettes.json": "e2d69a41833363a8520656716180d22c4f9ad7fe31472d52f684199bce8cb6c8",
+    "lod/evidence/V423-silhouettes.jpg": "0f240f3c9399baf017f58b47d8c1136b74a76daf44aed87fe1fca293048550d9"
+  }
+}

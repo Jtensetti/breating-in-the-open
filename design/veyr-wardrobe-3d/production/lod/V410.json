@@ -1,0 +1,30 @@
+{
+  "id": "V410",
+  "close_sha256": "69f902d4875b6460cfab031b23c38d55685c3a592406a1506ba9b09521f532b0",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "ce24e1d3d2b4a402e7a6411902a8ba7dc92b389dba127df44b9e0c1bb5a4edc6",
+      "triangles": 4999,
+      "bytes": 713128
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "31d60b5d5ee232d2ba7e5f0d31aa555c082c7392010f8302ffb9150161525cef",
+      "triangles": 899,
+      "bytes": 397808
+    }
+  },
+  "validation": "lod/evidence/V410-validation.json",
+  "silhouette": "lod/evidence/V410-silhouettes.json",
+  "render": "lod/evidence/V410-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V410-silhouettes.json",
+  "switch_measurements": "lod/evidence/V410-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Chief Customs Clerk of the Canal. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V410-validation.json": "a3c8ae416ab06a6e45959d3ead602f96d23ce58b47cd18c2190fde012a33b9f6",
+    "lod/evidence/V410-silhouettes.json": "8e38465ed9549fc1f10d7aa647350229b1e4ecc12dd182c54b5433204682160d",
+    "lod/evidence/V410-silhouettes.jpg": "1cd154d936811727143aebc89ca7d97a6784172d23ad98bb6be2c62c4722f18c"
+  }
+}

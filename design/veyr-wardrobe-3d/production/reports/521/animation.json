@@ -1,0 +1,60 @@
+{
+  "id": "521",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "ace0bd784891b3dd9fc19b9640a28bfb0279a6d08dc2514d7bb770082ec67305",
+  "evidence": {
+    "clips": {
+      "action_521_overlap": {
+        "seconds": 2.133,
+        "deform_m": 0.5616,
+        "shift_m": 0.6328
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0863,
+        "shift_m": 0.0938
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4327,
+        "shift_m": 0.5564
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2314,
+        "shift_m": 0.7613,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2379,
+        "shift_m": 0.3193
+      }
+    },
+    "action": "action_521_overlap",
+    "frame": 36,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00311
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_521_overlap": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

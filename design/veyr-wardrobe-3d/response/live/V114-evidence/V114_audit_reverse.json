@@ -1,0 +1,556 @@
+{
+  "id": "V114",
+  "scenario": "reverse",
+  "sha256": "dbeb271880e96c82a26ee61a39ea4b2ac713aca944eb7e2c3ae4120e4d02d80d",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V114_lower_wings": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 8,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Swept crest": {
+      "peak_mm": 0.3771614730358124,
+      "over_0_1mm": 733,
+      "over_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.3771614730358124,
+        "2": 0.37165430188179016,
+        "6": 0.28143763542175293
+      }
+    }
+  },
+  "pairs": {
+    "Swept crest / Back battery": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Battery straps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Battery vent": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Bill": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Brass sight": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 71,
+      "examples": [
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            11,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              867,
+              255
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            16,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              817,
+              371
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            25,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              817,
+              371
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            26,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              817,
+              371
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            51,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              864,
+              254
+            ]
+          ]
+        }
+      ]
+    },
+    "Swept crest / Brow and gaze": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Coat belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Joined chest and wing roots": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Joined legs and scaled ankles": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left belt pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left coat corner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left gaiter": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Left toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Nape feathers": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Pointed front": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right belt pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right coat corner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right coverts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right fan 2": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right fan 3": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right fan 4": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right gaiter": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right hallux": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right toe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right toe_inner": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Right toe_outer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Shield collar": {
+      "authored": 781,
+      "candidate": 781,
+      "introduced": 0,
+      "changed_triangle_pairs": 209,
+      "examples": [
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              444,
+              281
+            ],
+            [
+              447,
+              281
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              441,
+              368
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              863,
+              853
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              445,
+              137
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              445,
+              137
+            ]
+          ]
+        }
+      ]
+    },
+    "Swept crest / Storm flap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Tail fan 0": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Tail fan 1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Tail fan -1": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Swept crest / Throat and head": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 125,
+      "examples": [
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              96,
+              554
+            ],
+            [
+              96,
+              555
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              96,
+              554
+            ],
+            [
+              96,
+              555
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              96,
+              554
+            ],
+            [
+              96,
+              555
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              291,
+              468
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V114_lower_wings",
+            16,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              611,
+              544
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "moving_named_sections": 1,
+  "all_named_sections": 44,
+  "section_pairs": 43,
+  "pair_pose_count": 34787,
+  "scope": "Discrete Blender BVH on all moving named sections versus all named sections at each authored/candidate 60 Hz pair."
+}

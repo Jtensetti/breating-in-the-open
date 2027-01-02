@@ -1,0 +1,66 @@
+{
+  "id": "V303",
+  "source_sha256": "ba81f0c72d0a3700c34552587a3cb80c130dbf973ec3d5203b8ea53cf104b1c1",
+  "candidate_sha256": "5b0b0d8ec3288830c8f83a0951f7b5f9ccfe940cabd9493d7f34df2aa43db553",
+  "sections": {
+    "Portrait": {
+      "triangle_dyes": {
+        "bc7049": 1264,
+        "3e2118": 144,
+        "542815": 144,
+        "ffdfa8": 120,
+        "fff0cc": 96,
+        "1d1112": 84,
+        "ffffff": 40,
+        "a33c27": 24,
+        "ca5834": 24
+      },
+      "source_triangles": 1940,
+      "source_vertices": 1739,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "skin freckles lid brow and lips",
+          "family": "skin",
+          "dyes": [
+            "bc7049",
+            "3e2118",
+            "ffdfa8",
+            "a33c27",
+            "ca5834"
+          ],
+          "triangles": 1576,
+          "vertices": 1349
+        },
+        {
+          "slot": 1,
+          "name": "sclera hazel iris pupil catchlight",
+          "family": "eye",
+          "dyes": [
+            "542815",
+            "fff0cc",
+            "1d1112",
+            "ffffff"
+          ],
+          "triangles": 364,
+          "vertices": 390
+        }
+      ],
+      "compact_vertices": 1739,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "finish_v303.portrait: eye patch and three balls use unique colors; coffee shared between brow and eyelid so no guess at a finer split."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1555904,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification."
+}

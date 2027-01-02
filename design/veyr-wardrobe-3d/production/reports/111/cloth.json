@@ -1,0 +1,27 @@
+{
+  "id": "111",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "d7bd39acd164f85bbda4b3b41831ae5981c176d2142a388aa7b48024f30022b6",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/111.json",
+    "pairs": [
+      "long ear / Storm collar",
+      "long ear / Top flap",
+      "long ear / Silver braid",
+      "Silver braid / Canvas pack",
+      "Silver braid / Top flap",
+      "Silver braid / Harness Y",
+      "Canvas pack / hand",
+      "Top flap / hand",
+      "Canvas pack / Joined seat and folded trousers",
+      "field pocket / hand",
+      "Left shoe / Right calf wraps",
+      "Right shoe / Left calf wraps",
+      "Left shoe / Right shoe"
+    ],
+    "notes": "willow-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

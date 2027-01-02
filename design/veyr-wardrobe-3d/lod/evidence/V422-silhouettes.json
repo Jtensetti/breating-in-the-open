@@ -1,0 +1,283 @@
+{
+ "10m": {
+  "sha256": "e92bdc9490598eea28f8e716fe6e9f72a18dc0be00d8971fa3ccae8cbffad377",
+  "contact_source": "production/poses/V422.json",
+  "section_triangles": {
+   "Copper curls": 2308,
+   "Cream scallops": 576,
+   "Dew on raised edges": 56,
+   "Garden train": 1536,
+   "Green swags": 630,
+   "Left hand": 336,
+   "Left shoe": 220,
+   "Right hand": 336,
+   "Right shoe": 220,
+   "antler": 372,
+   "forks": 492,
+   "hand": 672,
+   "inner leaves": 36,
+   "leaf sleeve": 1228,
+   "leg": 1144,
+   "outer leaves": 48,
+   "shoe": 440,
+   "sleeve": 1016
+  },
+  "clips": {
+   "action_V422_dusk": {
+    "frames": 65,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0002,
+     2.3831
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 22,
+    "lowest_mm": [
+     0.0001,
+     0.0005
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "6749598ab45d6f01a0f5e28cba292bd55d844d2bca45b38f1f833577547183a7",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Copper curls": 2176,
+   "Cream scallops": 198,
+   "Dew on raised edges": 4,
+   "Garden train": 390,
+   "Green swags": 230,
+   "Left hand": 20,
+   "Left shoe": 60,
+   "Right hand": 20,
+   "Right shoe": 64,
+   "antler": 38,
+   "forks": 16,
+   "hand": 40,
+   "inner leaves": 2,
+   "leaf sleeve": 368,
+   "leg": 316,
+   "outer leaves": 2,
+   "shoe": 124,
+   "sleeve": 206
+  },
+  "clips": {
+   "action_V422_dusk": {
+    "frames": 65,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0002,
+     2.3831
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 22,
+    "lowest_mm": [
+     0.0001,
+     0.0005
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.961745,
+   "mean": 0.97865,
+   "views": {
+    "action_V422_dusk@16:0": 0.978437,
+    "action_V422_dusk@16:90": 0.974741,
+    "action_V422_dusk@16:180": 0.978437,
+    "action_V422_dusk@16:270": 0.974741,
+    "action_V422_dusk@32:0": 0.987092,
+    "action_V422_dusk@32:90": 0.969309,
+    "action_V422_dusk@32:180": 0.987092,
+    "action_V422_dusk@32:270": 0.969309,
+    "action_V422_dusk@48:0": 0.987299,
+    "action_V422_dusk@48:90": 0.967871,
+    "action_V422_dusk@48:180": 0.987299,
+    "action_V422_dusk@48:270": 0.967871,
+    "idle-loop@18:0": 0.961745,
+    "idle-loop@18:90": 0.986312,
+    "idle-loop@18:180": 0.961745,
+    "idle-loop@18:270": 0.986312,
+    "run-loop@7:0": 0.979903,
+    "run-loop@7:90": 0.98802,
+    "run-loop@7:180": 0.979903,
+    "run-loop@7:270": 0.98802,
+    "turn@15:0": 0.978585,
+    "turn@15:90": 0.983668,
+    "turn@15:180": 0.978585,
+    "turn@15:270": 0.983668,
+    "walk-loop@15:0": 0.965633,
+    "walk-loop@15:90": 0.992486,
+    "walk-loop@15:180": 0.965633,
+    "walk-loop@15:270": 0.992486
+   }
+  }
+ },
+ "120m": {
+  "sha256": "4c59ad1a1e59c6fd7cd65655041fe290fabb1da7f9083a14e20efcd9e1ee2022",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Copper curls": 202,
+   "Cream scallops": 121,
+   "Dew on raised edges": 4,
+   "Garden train": 100,
+   "Green swags": 61,
+   "Left hand": 4,
+   "Left shoe": 18,
+   "Right hand": 4,
+   "Right shoe": 20,
+   "antler": 8,
+   "forks": 8,
+   "hand": 8,
+   "inner leaves": 2,
+   "leaf sleeve": 10,
+   "leg": 78,
+   "outer leaves": 2,
+   "shoe": 38,
+   "sleeve": 46
+  },
+  "clips": {
+   "action_V422_dusk": {
+    "frames": 65,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0002,
+     2.3831
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 22,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 22,
+    "lowest_mm": [
+     0.0002,
+     0.0005
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.836364,
+   "mean": 0.891079,
+   "views": {
+    "action_V422_dusk@16:0": 0.875,
+    "action_V422_dusk@16:90": 0.940476,
+    "action_V422_dusk@16:180": 0.875,
+    "action_V422_dusk@16:270": 0.940476,
+    "action_V422_dusk@32:0": 0.91411,
+    "action_V422_dusk@32:90": 0.853933,
+    "action_V422_dusk@32:180": 0.91411,
+    "action_V422_dusk@32:270": 0.853933,
+    "action_V422_dusk@48:0": 0.928571,
+    "action_V422_dusk@48:90": 0.855422,
+    "action_V422_dusk@48:180": 0.928571,
+    "action_V422_dusk@48:270": 0.855422,
+    "idle-loop@18:0": 0.838323,
+    "idle-loop@18:90": 0.924658,
+    "idle-loop@18:180": 0.838323,
+    "idle-loop@18:270": 0.924658,
+    "run-loop@7:0": 0.85625,
+    "run-loop@7:90": 0.960227,
+    "run-loop@7:180": 0.85625,
+    "run-loop@7:270": 0.960227,
+    "turn@15:0": 0.866279,
+    "turn@15:90": 0.914773,
+    "turn@15:180": 0.866279,
+    "turn@15:270": 0.914773,
+    "walk-loop@15:0": 0.836364,
+    "walk-loop@15:90": 0.910714,
+    "walk-loop@15:180": 0.836364,
+    "walk-loop@15:270": 0.910714
+   }
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "V422",
+  "close_sha256": "e92bdc9490598eea28f8e716fe6e9f72a18dc0be00d8971fa3ccae8cbffad377",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "6749598ab45d6f01a0f5e28cba292bd55d844d2bca45b38f1f833577547183a7",
+      "triangles": 5000,
+      "bytes": 762644
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "4c59ad1a1e59c6fd7cd65655041fe290fabb1da7f9083a14e20efcd9e1ee2022",
+      "triangles": 898,
+      "bytes": 420352
+    }
+  },
+  "validation": "lod/evidence/V422-validation.json",
+  "silhouette": "lod/evidence/V422-silhouettes.json",
+  "render": "lod/evidence/V422-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V422-silhouettes.json",
+  "switch_measurements": "lod/evidence/V422-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Garden’s Uninvited Queen. 4,994 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V422-validation.json": "9d25cfb3dbc31671d66eb47ec8d64e33d0084508784918ffbe6393e6e264e8be",
+    "lod/evidence/V422-silhouettes.json": "91bfb39d7e2f72c41e4cecc56e948d8e5f9f7b450e8613447961daca3eb2d885",
+    "lod/evidence/V422-silhouettes.jpg": "c24d26723582d31c75ae4cd2a36394ef1a295560b6a860c56665350174d7e8a4"
+  }
+}

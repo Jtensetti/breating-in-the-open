@@ -1,0 +1,3151 @@
+{
+  "id": "V103",
+  "scenario": "unguarded-large",
+  "sha256": "c42ef678bf8945ee9477df6daefd12bd4381d641927e46a3124307420ee69ec0",
+  "hz": 60,
+  "profile": {
+    "wing_membrane": {
+      "absorbency": 0.05,
+      "char_affinity": 0.31,
+      "contact_cue": "membrane",
+      "corrosion_affinity": 0.0,
+      "damping": 0.36,
+      "dye_variation": 0.0,
+      "flexibility": 0.8,
+      "frost_affinity": 0.46,
+      "map": "neutral",
+      "metallic": 0.0,
+      "normal_strength": 0.0,
+      "roughness": 0.41,
+      "tile_m": 0.1,
+      "water_film": 0.68
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_V103_overhead_inspect": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left fore wing": {
+      "peak_mm": 90.77782440185547,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 90.77782440185547,
+        "2": 89.69615173339844,
+        "6": 87.39517211914062
+      }
+    },
+    "Right fore wing": {
+      "peak_mm": 90.89956665039062,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 90.89956665039062,
+        "2": 89.11100769042969,
+        "6": 86.2734146118164
+      }
+    },
+    "Left hind wing": {
+      "peak_mm": 82.09837341308594,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 82.09837341308594,
+        "2": 79.8890609741211,
+        "6": 79.45159912109375
+      }
+    },
+    "Right hind wing": {
+      "peak_mm": 82.0389633178711,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 82.0389633178711,
+        "2": 80.03374481201172,
+        "6": 78.85911560058594
+      }
+    }
+  },
+  "pairs": {
+    "Left fore wing / Right fore wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Collar stand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Left wing socket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 261,
+      "introduced_samples": []
+    },
+    "Left fore wing / Lower storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Middle storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right patch pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Right wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Rope bun": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Runway tail": {
+      "authored": 0,
+      "candidate": 25,
+      "introduced": 25,
+      "changed_triangle_pairs": 25,
+      "introduced_samples": [
+        {
+          "sample": [
+            "walk-loop",
+            52,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            53,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              374
+            ],
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ],
+            [
+              81,
+              922
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            54,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              374
+            ],
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              536
+            ],
+            [
+              81,
+              537
+            ],
+            [
+              81,
+              541
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ],
+            [
+              81,
+              922
+            ],
+            [
+              81,
+              1096
+            ],
+            [
+              81,
+              1097
+            ],
+            [
+              81,
+              1103
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            55,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              374
+            ],
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              535
+            ],
+            [
+              81,
+              775
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ],
+            [
+              81,
+              922
+            ],
+            [
+              81,
+              1097
+            ],
+            [
+              81,
+              1099
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            56,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              374
+            ],
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              775
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ],
+            [
+              81,
+              922
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            57,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              374
+            ],
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              775
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ],
+            [
+              81,
+              922
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            58,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            59,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            80,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            81,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            82,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            83,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              81,
+              375
+            ],
+            [
+              81,
+              376
+            ],
+            [
+              81,
+              920
+            ],
+            [
+              81,
+              921
+            ]
+          ]
+        }
+      ]
+    },
+    "Left fore wing / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Slider": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Smoke glasses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Swept locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left fore wing / Upper storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Collar stand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Left wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Lower storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Middle storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right patch pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Right wing socket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 355,
+      "introduced_samples": []
+    },
+    "Right fore wing / Rope bun": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Runway tail": {
+      "authored": 0,
+      "candidate": 91,
+      "introduced": 91,
+      "changed_triangle_pairs": 91,
+      "introduced_samples": [
+        {
+          "sample": [
+            "run-loop",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              104,
+              346
+            ],
+            [
+              104,
+              347
+            ],
+            [
+              104,
+              348
+            ],
+            [
+              104,
+              526
+            ],
+            [
+              104,
+              891
+            ],
+            [
+              104,
+              893
+            ],
+            [
+              104,
+              896
+            ],
+            [
+              104,
+              1081
+            ],
+            [
+              105,
+              227
+            ],
+            [
+              105,
+              348
+            ],
+            [
+              105,
+              522
+            ],
+            [
+              105,
+              526
+            ],
+            [
+              105,
+              896
+            ],
+            [
+              105,
+              899
+            ],
+            [
+              105,
+              1081
+            ],
+            [
+              105,
+              1082
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              104,
+              346
+            ],
+            [
+              104,
+              348
+            ],
+            [
+              104,
+              893
+            ],
+            [
+              104,
+              896
+            ],
+            [
+              105,
+              227
+            ],
+            [
+              105,
+              348
+            ],
+            [
+              105,
+              520
+            ],
+            [
+              105,
+              521
+            ],
+            [
+              105,
+              522
+            ],
+            [
+              105,
+              523
+            ],
+            [
+              105,
+              896
+            ],
+            [
+              105,
+              899
+            ],
+            [
+              105,
+              1079
+            ],
+            [
+              105,
+              1081
+            ],
+            [
+              105,
+              1082
+            ],
+            [
+              105,
+              1083
+            ],
+            [
+              105,
+              1086
+            ],
+            [
+              105,
+              1087
+            ],
+            [
+              113,
+              346
+            ],
+            [
+              113,
+              347
+            ],
+            [
+              113,
+              891
+            ],
+            [
+              113,
+              893
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              104,
+              346
+            ],
+            [
+              104,
+              348
+            ],
+            [
+              104,
+              893
+            ],
+            [
+              104,
+              896
+            ],
+            [
+              105,
+              348
+            ],
+            [
+              105,
+              520
+            ],
+            [
+              105,
+              521
+            ],
+            [
+              105,
+              522
+            ],
+            [
+              105,
+              896
+            ],
+            [
+              105,
+              1079
+            ],
+            [
+              105,
+              1081
+            ],
+            [
+              105,
+              1082
+            ],
+            [
+              105,
+              1087
+            ],
+            [
+              113,
+              346
+            ],
+            [
+              113,
+              347
+            ],
+            [
+              113,
+              891
+            ],
+            [
+              113,
+              893
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              104,
+              346
+            ],
+            [
+              104,
+              348
+            ],
+            [
+              104,
+              896
+            ],
+            [
+              105,
+              348
+            ],
+            [
+              105,
+              896
+            ],
+            [
+              113,
+              346
+            ],
+            [
+              113,
+              347
+            ],
+            [
+              113,
+              348
+            ],
+            [
+              113,
+              891
+            ],
+            [
+              113,
+              893
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              104,
+              348
+            ],
+            [
+              105,
+              348
+            ],
+            [
+              113,
+              346
+            ],
+            [
+              113,
+              347
+            ],
+            [
+              113,
+              348
+            ],
+            [
+              113,
+              891
+            ],
+            [
+              113,
+              893
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "run-loop",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              104,
+              348
+            ],
+            [
+              105,
+              348
+            ],
+            [
+              113,
+              347
+            ],
+            [
+              113,
+              348
+            ],
+            [
+              113,
+              893
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              88,
+              773
+            ],
+            [
+              89,
+              773
+            ],
+            [
+              96,
+              226
+            ],
+            [
+              96,
+              772
+            ],
+            [
+              97,
+              227
+            ],
+            [
+              97,
+              520
+            ],
+            [
+              97,
+              521
+            ],
+            [
+              97,
+              522
+            ],
+            [
+              97,
+              523
+            ],
+            [
+              97,
+              524
+            ],
+            [
+              97,
+              772
+            ],
+            [
+              97,
+              773
+            ],
+            [
+              97,
+              1079
+            ],
+            [
+              97,
+              1080
+            ],
+            [
+              97,
+              1081
+            ],
+            [
+              97,
+              1082
+            ],
+            [
+              97,
+              1083
+            ],
+            [
+              98,
+              771
+            ],
+            [
+              99,
+              226
+            ],
+            [
+              99,
+              771
+            ],
+            [
+              106,
+              175
+            ],
+            [
+              106,
+              211
+            ],
+            [
+              106,
+              720
+            ],
+            [
+              107,
+              175
+            ],
+            [
+              107,
+              771
+            ],
+            [
+              108,
+              211
+            ],
+            [
+              109,
+              211
+            ],
+            [
+              116,
+              210
+            ],
+            [
+              116,
+              341
+            ],
+            [
+              116,
+              344
+            ],
+            [
+              116,
+              885
+            ],
+            [
+              117,
+              210
+            ],
+            [
+              117,
+              211
+            ],
+            [
+              117,
+              340
+            ],
+            [
+              117,
+              344
+            ],
+            [
+              117,
+              755
+            ],
+            [
+              117,
+              885
+            ],
+            [
+              117,
+              887
+            ],
+            [
+              118,
+              344
+            ],
+            [
+              118,
+              889
+            ],
+            [
+              119,
+              344
+            ],
+            [
+              124,
+              886
+            ],
+            [
+              125,
+              210
+            ],
+            [
+              125,
+              341
+            ],
+            [
+              125,
+              886
+            ],
+            [
+              126,
+              338
+            ],
+            [
+              126,
+              342
+            ],
+            [
+              126,
+              883
+            ],
+            [
+              127,
+              338
+            ],
+            [
+              127,
+              342
+            ],
+            [
+              127,
+              886
+            ],
+            [
+              127,
+              889
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              88,
+              773
+            ],
+            [
+              89,
+              773
+            ],
+            [
+              96,
+              226
+            ],
+            [
+              96,
+              772
+            ],
+            [
+              97,
+              227
+            ],
+            [
+              97,
+              520
+            ],
+            [
+              97,
+              521
+            ],
+            [
+              97,
+              522
+            ],
+            [
+              97,
+              523
+            ],
+            [
+              97,
+              524
+            ],
+            [
+              97,
+              772
+            ],
+            [
+              97,
+              773
+            ],
+            [
+              97,
+              1079
+            ],
+            [
+              97,
+              1080
+            ],
+            [
+              97,
+              1081
+            ],
+            [
+              97,
+              1082
+            ],
+            [
+              97,
+              1083
+            ],
+            [
+              98,
+              771
+            ],
+            [
+              99,
+              226
+            ],
+            [
+              99,
+              771
+            ],
+            [
+              106,
+              175
+            ],
+            [
+              106,
+              211
+            ],
+            [
+              106,
+              720
+            ],
+            [
+              107,
+              175
+            ],
+            [
+              107,
+              771
+            ],
+            [
+              114,
+              211
+            ],
+            [
+              114,
+              345
+            ],
+            [
+              114,
+              892
+            ],
+            [
+              115,
+              211
+            ],
+            [
+              116,
+              210
+            ],
+            [
+              116,
+              341
+            ],
+            [
+              116,
+              344
+            ],
+            [
+              116,
+              889
+            ],
+            [
+              117,
+              210
+            ],
+            [
+              117,
+              211
+            ],
+            [
+              117,
+              341
+            ],
+            [
+              117,
+              344
+            ],
+            [
+              117,
+              345
+            ],
+            [
+              117,
+              755
+            ],
+            [
+              117,
+              885
+            ],
+            [
+              117,
+              892
+            ],
+            [
+              124,
+              886
+            ],
+            [
+              124,
+              889
+            ],
+            [
+              125,
+              210
+            ],
+            [
+              125,
+              341
+            ],
+            [
+              125,
+              886
+            ],
+            [
+              125,
+              889
+            ],
+            [
+              126,
+              338
+            ],
+            [
+              126,
+              883
+            ],
+            [
+              127,
+              338
+            ],
+            [
+              127,
+              342
+            ],
+            [
+              127,
+              883
+            ],
+            [
+              127,
+              886
+            ],
+            [
+              127,
+              889
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              88,
+              773
+            ],
+            [
+              89,
+              773
+            ],
+            [
+              96,
+              226
+            ],
+            [
+              96,
+              771
+            ],
+            [
+              96,
+              772
+            ],
+            [
+              97,
+              227
+            ],
+            [
+              97,
+              520
+            ],
+            [
+              97,
+              521
+            ],
+            [
+              97,
+              522
+            ],
+            [
+              97,
+              523
+            ],
+            [
+              97,
+              524
+            ],
+            [
+              97,
+              772
+            ],
+            [
+              97,
+              773
+            ],
+            [
+              97,
+              1079
+            ],
+            [
+              97,
+              1080
+            ],
+            [
+              97,
+              1081
+            ],
+            [
+              97,
+              1082
+            ],
+            [
+              97,
+              1083
+            ],
+            [
+              98,
+              771
+            ],
+            [
+              99,
+              771
+            ],
+            [
+              106,
+              175
+            ],
+            [
+              106,
+              211
+            ],
+            [
+              106,
+              720
+            ],
+            [
+              107,
+              175
+            ],
+            [
+              107,
+              771
+            ],
+            [
+              114,
+              211
+            ],
+            [
+              114,
+              345
+            ],
+            [
+              114,
+              885
+            ],
+            [
+              114,
+              892
+            ],
+            [
+              115,
+              211
+            ],
+            [
+              116,
+              210
+            ],
+            [
+              116,
+              341
+            ],
+            [
+              116,
+              344
+            ],
+            [
+              116,
+              889
+            ],
+            [
+              117,
+              210
+            ],
+            [
+              117,
+              211
+            ],
+            [
+              117,
+              341
+            ],
+            [
+              117,
+              344
+            ],
+            [
+              117,
+              755
+            ],
+            [
+              117,
+              885
+            ],
+            [
+              117,
+              892
+            ],
+            [
+              124,
+              342
+            ],
+            [
+              124,
+              886
+            ],
+            [
+              124,
+              889
+            ],
+            [
+              125,
+              341
+            ],
+            [
+              125,
+              886
+            ],
+            [
+              125,
+              889
+            ],
+            [
+              127,
+              338
+            ],
+            [
+              127,
+              342
+            ],
+            [
+              127,
+              883
+            ],
+            [
+              127,
+              889
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              88,
+              773
+            ],
+            [
+              89,
+              773
+            ],
+            [
+              96,
+              226
+            ],
+            [
+              96,
+              771
+            ],
+            [
+              96,
+              772
+            ],
+            [
+              97,
+              227
+            ],
+            [
+              97,
+              520
+            ],
+            [
+              97,
+              521
+            ],
+            [
+              97,
+              522
+            ],
+            [
+              97,
+              523
+            ],
+            [
+              97,
+              524
+            ],
+            [
+              97,
+              772
+            ],
+            [
+              97,
+              773
+            ],
+            [
+              97,
+              1079
+            ],
+            [
+              97,
+              1080
+            ],
+            [
+              97,
+              1081
+            ],
+            [
+              97,
+              1082
+            ],
+            [
+              97,
+              1083
+            ],
+            [
+              98,
+              771
+            ],
+            [
+              99,
+              771
+            ],
+            [
+              106,
+              175
+            ],
+            [
+              106,
+              211
+            ],
+            [
+              106,
+              720
+            ],
+            [
+              107,
+              175
+            ],
+            [
+              107,
+              771
+            ],
+            [
+              114,
+              211
+            ],
+            [
+              114,
+              341
+            ],
+            [
+              114,
+              344
+            ],
+            [
+              114,
+              345
+            ],
+            [
+              114,
+              885
+            ],
+            [
+              114,
+              892
+            ],
+            [
+              115,
+              211
+            ],
+            [
+              115,
+              345
+            ],
+            [
+              115,
+              892
+            ],
+            [
+              116,
+              210
+            ],
+            [
+              116,
+              341
+            ],
+            [
+              116,
+              344
+            ],
+            [
+              116,
+              886
+            ],
+            [
+              116,
+              889
+            ],
+            [
+              117,
+              210
+            ],
+            [
+              117,
+              211
+            ],
+            [
+              117,
+              341
+            ],
+            [
+              117,
+              344
+            ],
+            [
+              117,
+              755
+            ],
+            [
+              124,
+              338
+            ],
+            [
+              124,
+              342
+            ],
+            [
+              124,
+              889
+            ],
+            [
+              125,
+              342
+            ],
+            [
+              125,
+              886
+            ],
+            [
+              125,
+              889
+            ],
+            [
+              127,
+              338
+            ],
+            [
+              127,
+              342
+            ],
+            [
+              127,
+              883
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              88,
+              773
+            ],
+            [
+              89,
+              773
+            ],
+            [
+              96,
+              226
+            ],
+            [
+              96,
+              771
+            ],
+            [
+              96,
+              772
+            ],
+            [
+              97,
+              227
+            ],
+            [
+              97,
+              520
+            ],
+            [
+              97,
+              521
+            ],
+            [
+              97,
+              522
+            ],
+            [
+              97,
+              523
+            ],
+            [
+              97,
+              524
+            ],
+            [
+              97,
+              772
+            ],
+            [
+              97,
+              773
+            ],
+            [
+              97,
+              1079
+            ],
+            [
+              97,
+              1080
+            ],
+            [
+              97,
+              1081
+            ],
+            [
+              97,
+              1082
+            ],
+            [
+              97,
+              1083
+            ],
+            [
+              104,
+              771
+            ],
+            [
+              105,
+              771
+            ],
+            [
+              106,
+              211
+            ],
+            [
+              106,
+              720
+            ],
+            [
+              107,
+              175
+            ],
+            [
+              107,
+              720
+            ],
+            [
+              107,
+              771
+            ],
+            [
+              114,
+              211
+            ],
+            [
+              114,
+              341
+            ],
+            [
+              114,
+              344
+            ],
+            [
+              114,
+              345
+            ],
+            [
+              114,
+              885
+            ],
+            [
+              114,
+              892
+            ],
+            [
+              115,
+              211
+            ],
+            [
+              115,
+              345
+            ],
+            [
+              115,
+              892
+            ],
+            [
+              116,
+              210
+            ],
+            [
+              116,
+              341
+            ],
+            [
+              116,
+              886
+            ],
+            [
+              116,
+              889
+            ],
+            [
+              117,
+              210
+            ],
+            [
+              117,
+              211
+            ],
+            [
+              117,
+              341
+            ],
+            [
+              117,
+              344
+            ],
+            [
+              117,
+              755
+            ],
+            [
+              117,
+              889
+            ],
+            [
+              124,
+              338
+            ],
+            [
+              124,
+              342
+            ],
+            [
+              124,
+              883
+            ],
+            [
+              125,
+              338
+            ],
+            [
+              125,
+              342
+            ],
+            [
+              125,
+              886
+            ],
+            [
+              125,
+              889
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "walk-loop",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              88,
+              227
+            ],
+            [
+              88,
+              773
+            ],
+            [
+              89,
+              773
+            ],
+            [
+              96,
+              226
+            ],
+            [
+              96,
+              771
+            ],
+            [
+              96,
+              772
+            ],
+            [
+              97,
+              227
+            ],
+            [
+              97,
+              520
+            ],
+            [
+              97,
+              521
+            ],
+            [
+              97,
+              522
+            ],
+            [
+              97,
+              523
+            ],
+            [
+              97,
+              524
+            ],
+            [
+              97,
+              772
+            ],
+            [
+              97,
+              1079
+            ],
+            [
+              97,
+              1080
+            ],
+            [
+              97,
+              1081
+            ],
+            [
+              97,
+              1082
+            ],
+            [
+              97,
+              1083
+            ],
+            [
+              104,
+              771
+            ],
+            [
+              105,
+              771
+            ],
+            [
+              106,
+              211
+            ],
+            [
+              106,
+              720
+            ],
+            [
+              107,
+              175
+            ],
+            [
+              107,
+              720
+            ],
+            [
+              107,
+              771
+            ],
+            [
+              114,
+              211
+            ],
+            [
+              114,
+              341
+            ],
+            [
+              114,
+              344
+            ],
+            [
+              114,
+              345
+            ],
+            [
+              114,
+              885
+            ],
+            [
+              114,
+              892
+            ],
+            [
+              115,
+              211
+            ],
+            [
+              115,
+              345
+            ],
+            [
+              115,
+              892
+            ],
+            [
+              116,
+              886
+            ],
+            [
+              116,
+              889
+            ],
+            [
+              117,
+              210
+            ],
+            [
+              117,
+              211
+            ],
+            [
+              117,
+              341
+            ],
+            [
+              117,
+              344
+            ],
+            [
+              117,
+              755
+            ],
+            [
+              117,
+              886
+            ],
+            [
+              117,
+              889
+            ],
+            [
+              124,
+              338
+            ],
+            [
+              124,
+              883
+            ],
+            [
+              125,
+              338
+            ],
+            [
+              125,
+              342
+            ],
+            [
+              125,
+              883
+            ],
+            [
+              125,
+              886
+            ],
+            [
+              125,
+              889
+            ]
+          ]
+        }
+      ]
+    },
+    "Right fore wing / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Slider": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Smoke glasses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Swept locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right fore wing / Upper storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Collar stand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Left wing socket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 12,
+      "introduced_samples": []
+    },
+    "Left hind wing / Lower storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Middle storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right patch pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Right wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Rope bun": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Runway tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Slider": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Smoke glasses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Swept locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Left hind wing / Upper storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Collar stand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Left wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Lower storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Middle storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right belt catches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right knee cap": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right lapel": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right patch pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right runway boot": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right sleeve keepers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Right wing socket": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 11,
+      "introduced_samples": []
+    },
+    "Right hind wing / Rope bun": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Runway tail": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Slider": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Smoke glasses": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Swept locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    },
+    "Right hind wing / Upper storm collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "introduced_samples": []
+    }
+  },
+  "local_guard": {},
+  "section_pairs": 146,
+  "pair_pose_count": 118114
+}

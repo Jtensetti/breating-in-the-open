@@ -1,0 +1,132 @@
+{
+  "idle-loop": {
+    "last_frame": 72,
+    "render_frame": 18,
+    "lowest_sole_m": [
+      -0.0,
+      0.0
+    ],
+    "crossings": {
+      "Left green fan / welted boot": [],
+      "Apron fringe / paw": [],
+      "Left green fan / paw": [],
+      "Dark pleated skirt / welted boot": [],
+      "Dark pleated skirt / trousers": [],
+      "Left green fan / trousers": [],
+      "Dark pleated skirt / paw": [],
+      "Diagonal bird apron / Left green fan": [],
+      "Diagonal bird apron / Dark pleated skirt": []
+    }
+  },
+  "walk-loop": {
+    "last_frame": 30,
+    "render_frame": 15,
+    "lowest_sole_m": [
+      -0.0,
+      -0.0
+    ],
+    "crossings": {
+      "Left green fan / welted boot": [],
+      "Apron fringe / paw": [],
+      "Left green fan / paw": [],
+      "Dark pleated skirt / welted boot": [],
+      "Dark pleated skirt / trousers": [],
+      "Left green fan / trousers": [],
+      "Dark pleated skirt / paw": [],
+      "Diagonal bird apron / Left green fan": [],
+      "Diagonal bird apron / Dark pleated skirt": []
+    }
+  },
+  "run-loop": {
+    "last_frame": 20,
+    "render_frame": 7,
+    "lowest_sole_m": [
+      -0.0,
+      0.0038
+    ],
+    "crossings": {
+      "Left green fan / welted boot": [],
+      "Apron fringe / paw": [],
+      "Left green fan / paw": [],
+      "Dark pleated skirt / welted boot": [],
+      "Dark pleated skirt / trousers": [],
+      "Left green fan / trousers": [],
+      "Dark pleated skirt / paw": [],
+      "Diagonal bird apron / Left green fan": [],
+      "Diagonal bird apron / Dark pleated skirt": []
+    }
+  },
+  "turn": {
+    "last_frame": 36,
+    "render_frame": 15,
+    "lowest_sole_m": [
+      -0.0,
+      0.0
+    ],
+    "crossings": {
+      "Left green fan / welted boot": [],
+      "Apron fringe / paw": [],
+      "Left green fan / paw": [],
+      "Dark pleated skirt / welted boot": [],
+      "Dark pleated skirt / trousers": [],
+      "Left green fan / trousers": [],
+      "Dark pleated skirt / paw": [],
+      "Diagonal bird apron / Left green fan": [],
+      "Diagonal bird apron / Dark pleated skirt": []
+    }
+  },
+  "action_V316_unfold": {
+    "last_frame": 64,
+    "render_frame": 32,
+    "lowest_sole_m": [
+      -0.0,
+      -0.0
+    ],
+    "crossings": {
+      "Left green fan / welted boot": [],
+      "Apron fringe / paw": [],
+      "Left green fan / paw": [],
+      "Dark pleated skirt / welted boot": [],
+      "Dark pleated skirt / trousers": [],
+      "Left green fan / trousers": [],
+      "Dark pleated skirt / paw": [],
+      "Diagonal bird apron / Left green fan": [],
+      "Diagonal bird apron / Dark pleated skirt": []
+    },
+    "work_check": {
+      "ranges": {
+        "fan_chord_m": [
+          0.58411,
+          0.93794
+        ],
+        "left_ankle_forward_m": [
+          -0.25997,
+          0.25997
+        ]
+      },
+      "work_frame_count": 65,
+      "steps": {
+        "0": {
+          "fan_chord_m": 0.92374,
+          "left_ankle_forward_m": 0.25997
+        },
+        "16": {
+          "fan_chord_m": 0.59191,
+          "left_ankle_forward_m": -0.25997
+        },
+        "32": {
+          "fan_chord_m": 0.92374,
+          "left_ankle_forward_m": 0.25997
+        },
+        "48": {
+          "fan_chord_m": 0.59191,
+          "left_ankle_forward_m": -0.25997
+        },
+        "64": {
+          "fan_chord_m": 0.92374,
+          "left_ankle_forward_m": 0.25997
+        }
+      }
+    }
+  }
+}

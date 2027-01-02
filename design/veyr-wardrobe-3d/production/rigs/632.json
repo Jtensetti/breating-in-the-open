@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "632",
+    "errors": [],
+    "warnings": [],
+    "joints": 52,
+    "weighted_joints": 51,
+    "meshes": 44,
+    "vertices": 13847,
+    "clips": {
+      "action_632_bend_mould": {
+        "seconds": 2.133,
+        "deform_m": 0.4036,
+        "shift_m": 0.4647
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1432,
+        "shift_m": 0.1686
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2687,
+        "shift_m": 0.2837
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3008,
+        "shift_m": 1.1571,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1726,
+        "shift_m": 0.1858
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/632.png": "fd035043ca34e018bebb68e6d98dced4049fa651c7ef58dc8a1524f7f00fad27",
+    "production/poses/632.json": "4fd6cc29011b4c0c24cf3fe3fe6d95558046e0e30c829904c973b5412611c9c9",
+    "rigged/632.glb": "eb530e8e1c556b01cafd007acfb7ab70e689f0ac9b25e488370b9696660ea735"
+  },
+  "godot": "632.glb  52 bones  44 meshes  action_632_bend_mould 25°, idle-loop 5° loop, run-loop 55° loop, turn 89°, walk-loop 41° loop"
+}

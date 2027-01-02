@@ -1,0 +1,49 @@
+{
+  "id": "811",
+  "result": "pass",
+  "checks": {
+    "gust": {
+      "paired_poses": 809,
+      "named_pairs": 220,
+      "pair_poses": 177980,
+      "unsafe_base": 0,
+      "introduced_contacts": 0,
+      "all_moving_sections_over_0_1mm": true
+    },
+    "reverse": {
+      "paired_poses": 809,
+      "named_pairs": 220,
+      "pair_poses": 177980,
+      "unsafe_base": 0,
+      "introduced_contacts": 0,
+      "all_moving_sections_over_0_1mm": true
+    },
+    "still": {
+      "paired_poses": 809,
+      "named_pairs": 220,
+      "pair_poses": 177980,
+      "unsafe_base": 0,
+      "introduced_contacts": 0,
+      "maximum_live_delta_mm": 0.0003009887004736811
+    },
+    "lifecycle": {
+      "checks": 20658,
+      "failures": 0,
+      "collapsed_probe_rejections": "19/19"
+    },
+    "guard_rebuild": {
+      "fitted_probe_count": 65,
+      "byte_identical_to_delivered_registry": true
+    },
+    "catch_plate_geometry": {
+      "cloth_flattening_proxy": true,
+      "ring_diameter_invariant": true,
+      "ring_authored_to_live_delta_mm": 0.0
+    },
+    "matched_visual": {
+      "width": 2144,
+      "height": 1136,
+      "review": "accepted for geometry and response review"
+    }
+  }
+}

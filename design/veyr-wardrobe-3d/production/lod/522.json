@@ -1,0 +1,32 @@
+{
+  "id": "522",
+  "close_sha256": "1e4d20b72d64a1f21d33a7fab3f26655c9fae534e71edccac82597099626f34a",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "7191773d3116777c210c6bb06bfcfbdc5b8171371ae6c599cc97f5ddeaf8d950",
+      "triangles": 4772,
+      "bytes": 700700
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "cf7455d722abb59ad57c2e4ba1cf03cdaa7f32c92b3dacbb7a82b382bb98f587",
+      "triangles": 899,
+      "bytes": 328492
+    }
+  },
+  "validation": "lod/evidence/522-validation.json",
+  "silhouette": "lod/evidence/522-silhouettes.json",
+  "render": "lod/evidence/522-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/522-motion.json",
+  "switch_measurements": "lod/evidence/522-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Stormkin Hornfolk Stallion Handler distance cuts. Individually reconstructed far cropped green jacket, gold border, two orange seven-petal saddle flowers, front and sleeve foliage; fitted boot welt, copper leather and concealed seat correction. Both tiers have zero overlaps across thirteen original static and animated named contact pairs at 227 integer frames, both grip sockets reach 561.57 mm forward, jacket stays above belt and seat stays >120 mm above knees. Actual 26-degree elevated rear floral visibility tests on seven rein-action frames, 28 silhouette samples and seven visual rows; exact 570 channels, 38 joints, Blender 5.3.1 and actual Godot 4.8 five clips and 16 switches. Close-art, live weather/cloth, whole-body continuous collision, horse/reins interaction and real GPU render performance remain outside distance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/522-validation.json": "e73f5faaad33bed189b89cde0bc223bf7721f0ef8fcfa8b81534f62c6a056e3f",
+    "lod/evidence/522-silhouettes.json": "86feb4257143f674fd7d5ec16495abf071a6080a470003c7a087b2a94106cda4",
+    "lod/evidence/522-silhouettes.jpg": "9bac838e8b84b64b36cf247acc3d47500280d92c4e3dbbed157c4a9fbb1d3eec",
+    "lod/evidence/522-motion.json": "306a8bf92d10822a7639857dd79c20704c3228c5c949bd7342bca6c4d568404b",
+    "lod/evidence/522-switch.json": "efab4b0f312ff979c84a365141b642744187978245996f249b6dad82d2a4e9e6"
+  }
+}

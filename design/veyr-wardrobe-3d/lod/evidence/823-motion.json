@@ -1,0 +1,3808 @@
+{
+  "10m": {
+    "sha256": "ff093b3dcc52419c61073211da898122944eca615c1c19e0a4d49a19983ae8be",
+    "triangles_by_section": {
+      "Cloth riding cap": 876,
+      "Right cup ear": 284,
+      "Riding pocket": 680,
+      "red horse": 1136,
+      "Left cup ear": 284,
+      "paw": 1156,
+      "Short tie": 332,
+      "riding skirt": 1540,
+      "Oak toggle 495": 544,
+      "Cloth girdle": 432,
+      "Side knot": 300,
+      "Oak toggle 563": 544,
+      "Short tawny tail": 144
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_823_lean": {
+        "frames": 65,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "overlap_max_pairs": 67
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "overlap_max_pairs": 73
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            29.72055,
+            29.72057
+          ],
+          "front_belt_height_mm": [
+            56.39875,
+            79.66816
+          ],
+          "floor_mm": [
+            -0.00532,
+            -0.00035
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            52.05537,
+            52.09702
+          ],
+          "waist_fold_scale": [
+            0.61,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            41.59606,
+            76.29348
+          ],
+          "knot_offset_mm": [
+            81.13055,
+            81.13055
+          ],
+          "rear_belt_height_mm": [
+            83.17614,
+            83.1762
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0004051164808061003,
+            "front_belt_height_mm": 79.66816425323486,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 74.60350543260574,
+            "short_tie_toggle_495_gap_mm": 52.092671394348145
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00040427380554319825,
+            "front_belt_height_mm": 79.66816425323486,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 74.05553758144379,
+            "short_tie_toggle_495_gap_mm": 52.09286883473396
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0004714746637546341,
+            "front_belt_height_mm": 79.66816425323486,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 73.51323962211609,
+            "short_tie_toggle_495_gap_mm": 52.093349397182465
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0003474307277429034,
+            "front_belt_height_mm": 79.66816425323486,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 72.98214733600616,
+            "short_tie_toggle_495_gap_mm": 52.09406092762947
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0004304723972836655,
+            "front_belt_height_mm": 79.56933975219727,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9983636736869812,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 72.31809943914413,
+            "short_tie_toggle_495_gap_mm": 52.094925194978714
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0005371051656766213,
+            "front_belt_height_mm": 79.18405532836914,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9919843673706055,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 71.24447077512741,
+            "short_tie_toggle_495_gap_mm": 52.09578573703766
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0006246991688385606,
+            "front_belt_height_mm": 78.54229211807251,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9812532663345337,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 69.8019340634346,
+            "short_tie_toggle_495_gap_mm": 52.096519619226456
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0008640176929475274,
+            "front_belt_height_mm": 77.67230272293091,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.966667115688324,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 68.04614514112473,
+            "short_tie_toggle_495_gap_mm": 52.09691822528839
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0011785878086811863,
+            "front_belt_height_mm": 76.60198211669922,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.948722779750824,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 66.03680551052094,
+            "short_tie_toggle_495_gap_mm": 52.09702253341675
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.001458375322727079,
+            "front_belt_height_mm": 75.36107301712036,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.927916944026947,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 63.835710287094116,
+            "short_tie_toggle_495_gap_mm": 52.09673196077347
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0017644198351263185,
+            "front_belt_height_mm": 73.97907972335815,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9047464728355408,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 61.506614089012146,
+            "short_tie_toggle_495_gap_mm": 52.09603160619736
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0021560817913268693,
+            "front_belt_height_mm": 72.48562574386597,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.8797081112861633,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 59.1142401099205,
+            "short_tie_toggle_495_gap_mm": 52.09488794207573
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.002411958121228963,
+            "front_belt_height_mm": 70.91045379638672,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.8532986044883728,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 56.72245845198631,
+            "short_tie_toggle_495_gap_mm": 52.0932637155056
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00279005598713411,
+            "front_belt_height_mm": 69.28306818008423,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.8260148167610168,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 54.39389869570732,
+            "short_tie_toggle_495_gap_mm": 52.091244608163834
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.003177523467456922,
+            "front_belt_height_mm": 67.63315200805664,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.7983534336090088,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 52.18471959233284,
+            "short_tie_toggle_495_gap_mm": 52.088867872953415
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0034244376365677454,
+            "front_belt_height_mm": 65.99044799804688,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.7708112597465515,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 49.91553723812103,
+            "short_tie_toggle_495_gap_mm": 52.086152136325836
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.003854301667161053,
+            "front_belt_height_mm": 64.38446044921875,
+            "rear_belt_height_mm": 83.1761360168457,
+            "waist_fold_scale": 0.7438851594924927,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720569029450417,
+            "knot_toggle_563_gap_mm": 47.849565744400024,
+            "short_tie_toggle_495_gap_mm": 52.083179354667664
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0038605203371844254,
+            "front_belt_height_mm": 62.84475326538086,
+            "rear_belt_height_mm": 83.1761360168457,
+            "waist_fold_scale": 0.7180717587471008,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720569029450417,
+            "knot_toggle_563_gap_mm": 46.02894186973572,
+            "short_tie_toggle_495_gap_mm": 52.08010599017143
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.004305237780499738,
+            "front_belt_height_mm": 61.401188373565674,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6938679814338684,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 44.502031058073044,
+            "short_tie_toggle_495_gap_mm": 52.077021449804306
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.004384140083857346,
+            "front_belt_height_mm": 60.08303165435791,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6717705726623535,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 43.29705238342285,
+            "short_tie_toggle_495_gap_mm": 52.074067294597626
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.004698138582170941,
+            "front_belt_height_mm": 58.92038345336914,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6522762775421143,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 42.418595403432846,
+            "short_tie_toggle_495_gap_mm": 52.0714595913887
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.004856348368775798,
+            "front_belt_height_mm": 57.94250965118408,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6358818411827087,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 41.85764864087105,
+            "short_tie_toggle_495_gap_mm": 52.06932872533798
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00499489760841243,
+            "front_belt_height_mm": 57.17921257019043,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6230841279029846,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 41.596055030822754,
+            "short_tie_toggle_495_gap_mm": 52.0678348839283
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.005097069333714899,
+            "front_belt_height_mm": 56.659996509552,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6143798828125,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 41.612833738327026,
+            "short_tie_toggle_495_gap_mm": 52.06718668341637
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.005160729415365495,
+            "front_belt_height_mm": 56.41472339630127,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6102659106254578,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 41.89247265458107,
+            "short_tie_toggle_495_gap_mm": 52.067503333091736
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0052112495723122265,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 42.38145798444748,
+            "short_tie_toggle_495_gap_mm": 52.06863582134247
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.005208154107094742,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 42.92333871126175,
+            "short_tie_toggle_495_gap_mm": 52.069615572690964
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.005156231054570526,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 43.501753360033035,
+            "short_tie_toggle_495_gap_mm": 52.07033455371857
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.005205132765695453,
+            "front_belt_height_mm": 56.398749351501465,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 44.111158698797226,
+            "short_tie_toggle_495_gap_mm": 52.070822566747665
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.005151998266228475,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 44.74553093314171,
+            "short_tie_toggle_495_gap_mm": 52.07107216119766
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00521867923453101,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 45.398835092782974,
+            "short_tie_toggle_495_gap_mm": 52.07102745771408
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.005318729563441593,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 46.06212303042412,
+            "short_tie_toggle_495_gap_mm": 52.070751786231995
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0051826236813212745,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 46.71970754861832,
+            "short_tie_toggle_495_gap_mm": 52.070196717977524
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.005187287570151966,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 47.377701848745346,
+            "short_tie_toggle_495_gap_mm": 52.06943303346634
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.005217247235123068,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 48.02960157394409,
+            "short_tie_toggle_495_gap_mm": 52.06836387515068
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.005279533979773987,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 48.66917431354523,
+            "short_tie_toggle_495_gap_mm": 52.06713080406189
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.005288387001201045,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 49.290187656879425,
+            "short_tie_toggle_495_gap_mm": 52.065659314394
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.005141151632415131,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 49.886688590049744,
+            "short_tie_toggle_495_gap_mm": 52.063994109630585
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.005196680831431877,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 50.45277252793312,
+            "short_tie_toggle_495_gap_mm": 52.06216499209404
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0053079820645507425,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 50.98309367895126,
+            "short_tie_toggle_495_gap_mm": 52.060119807720184
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.005271783265925478,
+            "front_belt_height_mm": 56.39880895614624,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 51.47233605384827,
+            "short_tie_toggle_495_gap_mm": 52.05799266695976
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00525746145285666,
+            "front_belt_height_mm": 56.46950006484985,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6111868619918823,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 51.97453126311302,
+            "short_tie_toggle_495_gap_mm": 52.05608159303665
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.005216257704887539,
+            "front_belt_height_mm": 56.81699514389038,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6170105338096619,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 52.65945568680763,
+            "short_tie_toggle_495_gap_mm": 52.055370062589645
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0050556309361127205,
+            "front_belt_height_mm": 57.427406311035156,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6272456645965576,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 53.475525230169296,
+            "short_tie_toggle_495_gap_mm": 52.055757492780685
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.004805326170753688,
+            "front_belt_height_mm": 58.27134847640991,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6413954496383667,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 54.38949540257454,
+            "short_tie_toggle_495_gap_mm": 52.0571805536747
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.004732799425255507,
+            "front_belt_height_mm": 59.319257736206055,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6589630246162415,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 55.45198544859886,
+            "short_tie_toggle_495_gap_mm": 52.05938592553139
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.004395088581077289,
+            "front_belt_height_mm": 60.54127216339111,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.6794517040252686,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 56.66831508278847,
+            "short_tie_toggle_495_gap_mm": 52.06222087144852
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.004254954546922818,
+            "front_belt_height_mm": 61.90788745880127,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.7023646235466003,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 58.03920701146126,
+            "short_tie_toggle_495_gap_mm": 52.06552892923355
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.004048461050842889,
+            "front_belt_height_mm": 63.38953971862793,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.7272050976753235,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 59.55857411026955,
+            "short_tie_toggle_495_gap_mm": 52.069127559661865
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.003773470325540984,
+            "front_belt_height_mm": 64.95648622512817,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.7534763216972351,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 61.21174618601799,
+            "short_tie_toggle_495_gap_mm": 52.072834223508835
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0033987234928645194,
+            "front_belt_height_mm": 66.57910346984863,
+            "rear_belt_height_mm": 83.1761360168457,
+            "waist_fold_scale": 0.7806814312934875,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720569029450417,
+            "knot_toggle_563_gap_mm": 62.97598034143448,
+            "short_tie_toggle_495_gap_mm": 52.07651108503342
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.003002313860633876,
+            "front_belt_height_mm": 68.22782754898071,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.8083237409591675,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 64.82017785310745,
+            "short_tie_toggle_495_gap_mm": 52.08003520965576
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.002819499968609307,
+            "front_belt_height_mm": 69.87309455871582,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.8359063863754272,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 66.70389324426651,
+            "short_tie_toggle_495_gap_mm": 52.08330228924751
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0024955320441222284,
+            "front_belt_height_mm": 71.48504257202148,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.8629326820373535,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720554128289223,
+            "knot_toggle_563_gap_mm": 68.5737282037735,
+            "short_tie_toggle_495_gap_mm": 52.086200565099716
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0021053524505987298,
+            "front_belt_height_mm": 73.03416728973389,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.8889058232307434,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 70.23071497678757,
+            "short_tie_toggle_495_gap_mm": 52.08867788314819
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.001793873707356397,
+            "front_belt_height_mm": 74.49090480804443,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9133289456367493,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72056157886982,
+            "knot_toggle_563_gap_mm": 71.77645713090897,
+            "short_tie_toggle_495_gap_mm": 52.09074541926384
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0013962521734356415,
+            "front_belt_height_mm": 75.82563161849976,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9357054233551025,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.720555990934372,
+            "knot_toggle_563_gap_mm": 73.17835092544556,
+            "short_tie_toggle_495_gap_mm": 52.092306315898895
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0012467277201722027,
+            "front_belt_height_mm": 77.00854539871216,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9555383324623108,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 74.38426464796066,
+            "short_tie_toggle_495_gap_mm": 52.09340900182724
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0008536995892427512,
+            "front_belt_height_mm": 78.01014184951782,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9723309278488159,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 75.34104585647583,
+            "short_tie_toggle_495_gap_mm": 52.094005048274994
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0006464508146564185,
+            "front_belt_height_mm": 78.80079746246338,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9855864644050598,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 75.99503546953201,
+            "short_tie_toggle_495_gap_mm": 52.09420621395111
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0005200334953769925,
+            "front_belt_height_mm": 79.35458421707153,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9948081970214844,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 76.29348337650299,
+            "short_tie_toggle_495_gap_mm": 52.09403857588768
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0004319543336350762,
+            "front_belt_height_mm": 79.63788509368896,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 0.9994992613792419,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 76.18525624275208,
+            "short_tie_toggle_495_gap_mm": 52.093591541051865
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00041898113067873055,
+            "front_belt_height_mm": 79.66816425323486,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 75.6957158446312,
+            "short_tie_toggle_495_gap_mm": 52.09305137395859
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00039564102394251677,
+            "front_belt_height_mm": 79.66816425323486,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 75.15208423137665,
+            "short_tie_toggle_495_gap_mm": 52.09273472428322
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0004051164808061003,
+            "front_belt_height_mm": 79.66816425323486,
+            "rear_belt_height_mm": 83.17619562149048,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 81.13054931163788,
+            "knot_toggle_495_gap_mm": 29.72055785357952,
+            "knot_toggle_563_gap_mm": 74.60350543260574,
+            "short_tie_toggle_495_gap_mm": 52.092671394348145
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72
+            ],
+            "overlap_max_pairs": 67
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72
+            ],
+            "overlap_max_pairs": 73
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            29.72056,
+            29.72056
+          ],
+          "front_belt_height_mm": [
+            79.66816,
+            79.66816
+          ],
+          "floor_mm": [
+            -0.00055,
+            -0.00029
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            52.09267,
+            52.14899
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            69.00354,
+            80.21584
+          ],
+          "knot_offset_mm": [
+            81.13055,
+            81.13055
+          ],
+          "rear_belt_height_mm": [
+            83.1762,
+            83.1762
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "overlap_max_pairs": 67
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "overlap_max_pairs": 73
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            29.72055,
+            29.72056
+          ],
+          "front_belt_height_mm": [
+            79.66816,
+            79.66816
+          ],
+          "floor_mm": [
+            -0.00229,
+            1.9417
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            52.07458,
+            52.13189
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            58.40234,
+            70.55984
+          ],
+          "knot_offset_mm": [
+            81.13055,
+            81.13055
+          ],
+          "rear_belt_height_mm": [
+            83.1762,
+            83.1762
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "overlap_max_pairs": 67
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "overlap_max_pairs": 73
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            29.72054,
+            29.72057
+          ],
+          "front_belt_height_mm": [
+            79.66816,
+            79.66816
+          ],
+          "floor_mm": [
+            -0.00056,
+            -0.00017
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            52.09266,
+            52.14921
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            69.00354,
+            80.21584
+          ],
+          "knot_offset_mm": [
+            81.13053,
+            81.13057
+          ],
+          "rear_belt_height_mm": [
+            83.1762,
+            83.1762
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "overlap_max_pairs": 67
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "overlap_max_pairs": 73
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            29.72056,
+            29.72056
+          ],
+          "front_belt_height_mm": [
+            79.66816,
+            79.66816
+          ],
+          "floor_mm": [
+            -0.00165,
+            -0.00012
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            52.08328,
+            52.1407
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            65.48661,
+            76.91889
+          ],
+          "knot_offset_mm": [
+            81.13055,
+            81.13055
+          ],
+          "rear_belt_height_mm": [
+            83.1762,
+            83.1762
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; front sash height compression and lateral knot clearance; not a live solver"
+  },
+  "40m": {
+    "sha256": "6593183f5a48eb7bff60ffa89e70d9f455a394259ddbe6b1087cff8f12f73b75",
+    "triangles_by_section": {
+      "Cloth riding cap": 252,
+      "Right cup ear": 100,
+      "Riding pocket": 127,
+      "red horse": 78,
+      "Left cup ear": 100,
+      "paw": 190,
+      "Short tie": 24,
+      "riding skirt": 216,
+      "Oak toggle 495": 109,
+      "Cloth girdle": 288,
+      "Side knot": 90,
+      "Oak toggle 563": 110,
+      "Short tawny tail": 80
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_823_lean": {
+        "frames": 65,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            27.34693,
+            27.34695
+          ],
+          "front_belt_height_mm": [
+            48.23315,
+            76.38282
+          ],
+          "floor_mm": [
+            -0.43319,
+            -0.428
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            53.83307,
+            55.865
+          ],
+          "waist_fold_scale": [
+            0.61,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            44.97785,
+            76.81996
+          ],
+          "knot_offset_mm": [
+            78.76532,
+            78.76533
+          ],
+          "rear_belt_height_mm": [
+            78.97532,
+            78.97532
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.4280006978660822,
+            "front_belt_height_mm": 76.38281583786011,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 75.19514113664627,
+            "short_tie_toggle_495_gap_mm": 55.79444020986557
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.42801492963917553,
+            "front_belt_height_mm": 76.38281583786011,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 74.6663510799408,
+            "short_tie_toggle_495_gap_mm": 55.80730736255646
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.4280674329493195,
+            "front_belt_height_mm": 76.38281583786011,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 74.14400577545166,
+            "short_tie_toggle_495_gap_mm": 55.82590401172638
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.4279988934285939,
+            "front_belt_height_mm": 76.38281583786011,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 73.63317161798477,
+            "short_tie_toggle_495_gap_mm": 55.8500699698925
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.42814406333491206,
+            "front_belt_height_mm": 76.26473903656006,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9983636736869812,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 72.98996299505234,
+            "short_tie_toggle_495_gap_mm": 55.865004658699036
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.42821583338081837,
+            "front_belt_height_mm": 75.80423355102539,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9919843673706055,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 71.9352439045906,
+            "short_tie_toggle_495_gap_mm": 55.84603175520897
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.42823792318813503,
+            "front_belt_height_mm": 75.02973079681396,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9812532663345337,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 70.50994783639908,
+            "short_tie_toggle_495_gap_mm": 55.80351874232292
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.4283174639567733,
+            "front_belt_height_mm": 73.97687435150146,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.966667115688324,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 68.76920163631439,
+            "short_tie_toggle_495_gap_mm": 55.745337158441544
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.4285569884814322,
+            "front_belt_height_mm": 72.681725025177,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.948722779750824,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 66.77219271659851,
+            "short_tie_toggle_495_gap_mm": 55.67514896392822
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.42875934741459787,
+            "front_belt_height_mm": 71.17998600006104,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.927916944026947,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 64.5812526345253,
+            "short_tie_toggle_495_gap_mm": 55.5945485830307
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.428988307248801,
+            "front_belt_height_mm": 69.50753927230835,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9047464728355408,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 62.26161867380142,
+            "short_tie_toggle_495_gap_mm": 55.50428852438927
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.42929057963192463,
+            "front_belt_height_mm": 67.70038604736328,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.8797081112861633,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 59.87997725605965,
+            "short_tie_toggle_495_gap_mm": 55.40494620800018
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.4295970720704645,
+            "front_belt_height_mm": 65.79416990280151,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.8532986044883728,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346936985850334,
+            "knot_toggle_563_gap_mm": 57.504020631313324,
+            "short_tie_toggle_495_gap_mm": 55.297158658504486
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.43005176121369004,
+            "front_belt_height_mm": 63.82483243942261,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.8260148167610168,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346936985850334,
+            "knot_toggle_563_gap_mm": 55.20060658454895,
+            "short_tie_toggle_495_gap_mm": 55.18176406621933
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.43042373727075756,
+            "front_belt_height_mm": 61.82831525802612,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.7983534336090088,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346936985850334,
+            "knot_toggle_563_gap_mm": 53.03296074271202,
+            "short_tie_toggle_495_gap_mm": 55.06004020571709
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.43082633055746555,
+            "front_belt_height_mm": 59.840381145477295,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.7708112597465515,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346936985850334,
+            "knot_toggle_563_gap_mm": 51.05913057923317,
+            "short_tie_toggle_495_gap_mm": 54.933711886405945
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.4311199299991131,
+            "front_belt_height_mm": 57.896971702575684,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.7438851594924927,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346953749656677,
+            "knot_toggle_563_gap_mm": 49.32762309908867,
+            "short_tie_toggle_495_gap_mm": 54.80509623885155
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.4312179225962609,
+            "front_belt_height_mm": 56.03373050689697,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.7180717587471008,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346953749656677,
+            "knot_toggle_563_gap_mm": 47.87469282746315,
+            "short_tie_toggle_495_gap_mm": 54.676976054906845
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.4317249695304781,
+            "front_belt_height_mm": 54.28671836853027,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6938679814338684,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 46.72132059931755,
+            "short_tie_toggle_495_gap_mm": 54.552577435970306
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.4319114377722144,
+            "front_belt_height_mm": 52.691757678985596,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6717705726623535,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 45.87186500430107,
+            "short_tie_toggle_495_gap_mm": 54.4356144964695
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.4323731118347496,
+            "front_belt_height_mm": 51.28467082977295,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6522762775421143,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 45.31514644622803,
+            "short_tie_toggle_495_gap_mm": 54.32998761534691
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.43256799108348787,
+            "front_belt_height_mm": 50.10145902633667,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6358818411827087,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 45.02735659480095,
+            "short_tie_toggle_495_gap_mm": 54.23988401889801
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.43274048948660493,
+            "front_belt_height_mm": 49.17764663696289,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6230841279029846,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 44.97784748673439,
+            "short_tie_toggle_495_gap_mm": 54.16944995522499
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.4328954382799566,
+            "front_belt_height_mm": 48.54941368103027,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6143798828125,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 45.135803520679474,
+            "short_tie_toggle_495_gap_mm": 54.12299558520317
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.4328892973717302,
+            "front_belt_height_mm": 48.2524037361145,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6102659106254578,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 45.478127896785736,
+            "short_tie_toggle_495_gap_mm": 54.104819893836975
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.432896165875718,
+            "front_belt_height_mm": 48.2332706451416,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 45.96545919775963,
+            "short_tie_toggle_495_gap_mm": 54.110363125801086
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.4329285293351859,
+            "front_belt_height_mm": 48.2332706451416,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 46.50105535984039,
+            "short_tie_toggle_495_gap_mm": 54.11439761519432
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.4330426745582372,
+            "front_belt_height_mm": 48.2332706451416,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 47.073014080524445,
+            "short_tie_toggle_495_gap_mm": 54.1149266064167
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.4329670628067106,
+            "front_belt_height_mm": 48.23333024978638,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 47.6759634912014,
+            "short_tie_toggle_495_gap_mm": 54.111916571855545
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.4329379298724234,
+            "front_belt_height_mm": 48.23333024978638,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 48.3039990067482,
+            "short_tie_toggle_495_gap_mm": 54.105423390865326
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.4329147923272103,
+            "front_belt_height_mm": 48.2332706451416,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 48.95104467868805,
+            "short_tie_toggle_495_gap_mm": 54.09552901983261
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.43318685493431985,
+            "front_belt_height_mm": 48.233211040496826,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 49.61086064577103,
+            "short_tie_toggle_495_gap_mm": 54.08234894275665
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.43302628910169005,
+            "front_belt_height_mm": 48.233211040496826,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 50.277192145586014,
+            "short_tie_toggle_495_gap_mm": 54.066069424152374
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.4329006769694388,
+            "front_belt_height_mm": 48.23333024978638,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 50.94350129365921,
+            "short_tie_toggle_495_gap_mm": 54.046887904405594
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.43296258081682026,
+            "front_belt_height_mm": 48.2332706451416,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 51.6032911837101,
+            "short_tie_toggle_495_gap_mm": 54.0250763297081
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.43303699931129813,
+            "front_belt_height_mm": 48.2332706451416,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 52.25027725100517,
+            "short_tie_toggle_495_gap_mm": 54.00087684392929
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.4330705269239843,
+            "front_belt_height_mm": 48.23315143585205,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 52.87821590900421,
+            "short_tie_toggle_495_gap_mm": 53.97462844848633
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.433021632488817,
+            "front_belt_height_mm": 48.23333024978638,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 53.48111689090729,
+            "short_tie_toggle_495_gap_mm": 53.94667387008667
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.4329995717853308,
+            "front_belt_height_mm": 48.2332706451416,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 54.05300483107567,
+            "short_tie_toggle_495_gap_mm": 53.917333483695984
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.43306342558935285,
+            "front_belt_height_mm": 48.23333024978638,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 54.58857864141464,
+            "short_tie_toggle_495_gap_mm": 53.88695001602173
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.43311360059306026,
+            "front_belt_height_mm": 48.2332706451416,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 55.08248880505562,
+            "short_tie_toggle_495_gap_mm": 53.85591834783554
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.43305434519425035,
+            "front_belt_height_mm": 48.31898212432861,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6111868619918823,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 55.5611215531826,
+            "short_tie_toggle_495_gap_mm": 53.83307486772537
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.4329244839027524,
+            "front_belt_height_mm": 48.73925447463989,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6170105338096619,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 56.115247309207916,
+            "short_tie_toggle_495_gap_mm": 53.84315550327301
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.43281709076836705,
+            "front_belt_height_mm": 49.47805404663086,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6272456645965576,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 56.75318464636803,
+            "short_tie_toggle_495_gap_mm": 53.88399958610535
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.4325932532083243,
+            "front_belt_height_mm": 50.49937963485718,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6413954496383667,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 57.48532712459564,
+            "short_tie_toggle_495_gap_mm": 53.951445966959
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.43240911327302456,
+            "front_belt_height_mm": 51.76740884780884,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6589630246162415,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 58.32598730921745,
+            "short_tie_toggle_495_gap_mm": 54.041340947151184
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.43201426160521805,
+            "front_belt_height_mm": 53.246140480041504,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.6794517040252686,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 59.28867682814598,
+            "short_tie_toggle_495_gap_mm": 54.14944514632225
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.4318455758038908,
+            "front_belt_height_mm": 54.90005016326904,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.7023646235466003,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346929535269737,
+            "knot_toggle_563_gap_mm": 60.382530093193054,
+            "short_tie_toggle_495_gap_mm": 54.27157133817673
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.4314826801419258,
+            "front_belt_height_mm": 56.69295787811279,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.7272050976753235,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346936985850334,
+            "knot_toggle_563_gap_mm": 61.609942466020584,
+            "short_tie_toggle_495_gap_mm": 54.4036366045475
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.4310662916395813,
+            "front_belt_height_mm": 58.589160442352295,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.7534763216972351,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346936985850334,
+            "knot_toggle_563_gap_mm": 62.96444684267044,
+            "short_tie_toggle_495_gap_mm": 54.54184487462044
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.43073558481410146,
+            "front_belt_height_mm": 60.55283546447754,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.7806814312934875,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346953749656677,
+            "knot_toggle_563_gap_mm": 64.43075090646744,
+            "short_tie_toggle_495_gap_mm": 54.68260496854782
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.4303175082895905,
+            "front_belt_height_mm": 62.547922134399414,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.8083237409591675,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346936985850334,
+            "knot_toggle_563_gap_mm": 65.98441302776337,
+            "short_tie_toggle_495_gap_mm": 54.82293665409088
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.4299476568121463,
+            "front_belt_height_mm": 64.53883647918701,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.8359063863754272,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346936985850334,
+            "knot_toggle_563_gap_mm": 67.59282946586609,
+            "short_tie_toggle_495_gap_mm": 54.96024340391159
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.42968103662133217,
+            "front_belt_height_mm": 66.48945808410645,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.8629326820373535,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 69.2162960767746,
+            "short_tie_toggle_495_gap_mm": 55.09249493479729
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.4293400270398706,
+            "front_belt_height_mm": 68.3642029762268,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.8889058232307434,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 70.80971449613571,
+            "short_tie_toggle_495_gap_mm": 55.217985063791275
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.4292077210266143,
+            "front_belt_height_mm": 70.12706995010376,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9133289456367493,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 72.32349365949631,
+            "short_tie_toggle_495_gap_mm": 55.335525423288345
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.42874764767475426,
+            "front_belt_height_mm": 71.74211740493774,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9357054233551025,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 73.70524853467941,
+            "short_tie_toggle_495_gap_mm": 55.44402822852135
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.4285045724827796,
+            "front_belt_height_mm": 73.1736421585083,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9555383324623108,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 74.90070909261703,
+            "short_tie_toggle_495_gap_mm": 55.542487651109695
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.4283072194084525,
+            "front_belt_height_mm": 74.38570261001587,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9723309278488159,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 75.85480809211731,
+            "short_tie_toggle_495_gap_mm": 55.629536509513855
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.4281456349417567,
+            "front_belt_height_mm": 75.34247636795044,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9855864644050598,
+            "knot_offset_mm": 78.76532524824142,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 76.51252299547195,
+            "short_tie_toggle_495_gap_mm": 55.70283532142639
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.42806463898159564,
+            "front_belt_height_mm": 76.00808143615723,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9948081970214844,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 76.81995630264282,
+            "short_tie_toggle_495_gap_mm": 55.7577982544899
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.42800791561603546,
+            "front_belt_height_mm": 76.34669542312622,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 0.9994992613792419,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 76.72477513551712,
+            "short_tie_toggle_495_gap_mm": 55.786412209272385
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.4281023284420371,
+            "front_belt_height_mm": 76.38281583786011,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 76.25146210193634,
+            "short_tie_toggle_495_gap_mm": 55.78618124127388
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.4280294815544039,
+            "front_belt_height_mm": 76.38281583786011,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 75.7252648472786,
+            "short_tie_toggle_495_gap_mm": 55.787380784749985
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.4280006978660822,
+            "front_belt_height_mm": 76.38281583786011,
+            "rear_belt_height_mm": 78.97531986236572,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 78.76531779766083,
+            "knot_toggle_495_gap_mm": 27.346933260560036,
+            "knot_toggle_563_gap_mm": 75.19514113664627,
+            "short_tie_toggle_495_gap_mm": 55.79444020986557
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            27.34693,
+            27.34693
+          ],
+          "front_belt_height_mm": [
+            76.38282,
+            76.38282
+          ],
+          "floor_mm": [
+            -0.42821,
+            -0.42795
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            55.78593,
+            56.27302
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            69.87026,
+            80.65798
+          ],
+          "knot_offset_mm": [
+            78.76532,
+            78.76532
+          ],
+          "rear_belt_height_mm": [
+            78.97532,
+            78.97532
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            27.34693,
+            27.34694
+          ],
+          "front_belt_height_mm": [
+            76.38282,
+            76.38282
+          ],
+          "floor_mm": [
+            -0.42964,
+            1.51836
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            54.81316,
+            56.04448
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            59.18887,
+            71.15042
+          ],
+          "knot_offset_mm": [
+            78.76532,
+            78.76533
+          ],
+          "rear_belt_height_mm": [
+            78.97532,
+            78.97532
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            27.34691,
+            27.34695
+          ],
+          "front_belt_height_mm": [
+            76.38282,
+            76.38282
+          ],
+          "floor_mm": [
+            -0.42802,
+            -0.42348
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            55.57727,
+            56.27644
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            69.87026,
+            80.65799
+          ],
+          "knot_offset_mm": [
+            78.7653,
+            78.76533
+          ],
+          "rear_belt_height_mm": [
+            78.97532,
+            78.97532
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            27.34693,
+            27.34694
+          ],
+          "front_belt_height_mm": [
+            76.38282,
+            76.38282
+          ],
+          "floor_mm": [
+            -0.42903,
+            -0.42357
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            55.15596,
+            56.22555
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            66.2927,
+            77.39671
+          ],
+          "knot_offset_mm": [
+            78.76532,
+            78.76533
+          ],
+          "rear_belt_height_mm": [
+            78.97532,
+            78.97532
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; front sash height compression and lateral knot clearance; not a live solver"
+  },
+  "120m": {
+    "sha256": "5e8a70f735d583cdb634c027593623b54f3a02026edd6d4a406633e946b68a78",
+    "triangles_by_section": {
+      "Cloth riding cap": 52,
+      "Right cup ear": 26,
+      "Riding pocket": 8,
+      "red horse": 48,
+      "Left cup ear": 26,
+      "paw": 56,
+      "Short tie": 8,
+      "riding skirt": 80,
+      "Oak toggle 495": 10,
+      "Cloth girdle": 48,
+      "Side knot": 26,
+      "Oak toggle 563": 10,
+      "Short tawny tail": 28
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_823_lean": {
+        "frames": 65,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            41.95739,
+            41.95739
+          ],
+          "front_belt_height_mm": [
+            51.3314,
+            84.1499
+          ],
+          "floor_mm": [
+            -0.00516,
+            -0.00032
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            57.04727,
+            57.0572
+          ],
+          "waist_fold_scale": [
+            0.61,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            56.85882,
+            80.13343
+          ],
+          "knot_offset_mm": [
+            91.53809,
+            91.5381
+          ],
+          "rear_belt_height_mm": [
+            84.14996,
+            84.15002
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0003805894550623634,
+            "front_belt_height_mm": 84.14989709854126,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 78.10510694980621,
+            "short_tie_toggle_495_gap_mm": 57.0475272834301
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0004084320437414135,
+            "front_belt_height_mm": 84.14989709854126,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 77.49805599451065,
+            "short_tie_toggle_495_gap_mm": 57.04750493168831
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0004099268551271962,
+            "front_belt_height_mm": 84.14989709854126,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 76.89695060253143,
+            "short_tie_toggle_495_gap_mm": 57.047612965106964
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0003217526511889446,
+            "front_belt_height_mm": 84.14989709854126,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 76.30770653486252,
+            "short_tie_toggle_495_gap_mm": 57.04784393310547
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0004633136825304973,
+            "front_belt_height_mm": 84.01221036911011,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9983636736869812,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 75.6223201751709,
+            "short_tie_toggle_495_gap_mm": 57.04832822084427
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.000570529664400965,
+            "front_belt_height_mm": 83.47535133361816,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9919843673706055,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 74.63080435991287,
+            "short_tie_toggle_495_gap_mm": 57.04918876290321
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.000676372735597397,
+            "front_belt_height_mm": 82.572340965271,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9812532663345337,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 73.37149977684021,
+            "short_tie_toggle_495_gap_mm": 57.05026537179947
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0008344918001057522,
+            "front_belt_height_mm": 81.34490251541138,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.966667115688324,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 71.8967542052269,
+            "short_tie_toggle_495_gap_mm": 57.05144256353378
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0011468739558040397,
+            "front_belt_height_mm": 79.8349380493164,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.948722779750824,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 70.26447355747223,
+            "short_tie_toggle_495_gap_mm": 57.05263465642929
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0014611840697398293,
+            "front_belt_height_mm": 78.08411121368408,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.927916944026947,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 68.5361847281456,
+            "short_tie_toggle_495_gap_mm": 57.05377832055092
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0016872526202860172,
+            "front_belt_height_mm": 76.1343240737915,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9047464728355408,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 66.77538901567459,
+            "short_tie_toggle_495_gap_mm": 57.054806500673294
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.002078515990433516,
+            "front_belt_height_mm": 74.02729988098145,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.8797081112861633,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 65.0455579161644,
+            "short_tie_toggle_495_gap_mm": 57.05568194389343
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0023229217731568497,
+            "front_belt_height_mm": 71.80500030517578,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.8532986044883728,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 63.407838344573975,
+            "short_tie_toggle_495_gap_mm": 57.056378573179245
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0027827486519527156,
+            "front_belt_height_mm": 69.50908899307251,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.8260148167610168,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 61.91794201731682,
+            "short_tie_toggle_495_gap_mm": 57.05684423446655
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.003069063495786395,
+            "front_belt_height_mm": 67.18134880065918,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.7983534336090088,
+            "knot_offset_mm": 91.53810143470764,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 60.62318757176399,
+            "short_tie_toggle_495_gap_mm": 57.05707147717476
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0034141062315029558,
+            "front_belt_height_mm": 64.86374139785767,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.7708112597465515,
+            "knot_offset_mm": 91.53810143470764,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 59.55938994884491,
+            "short_tie_toggle_495_gap_mm": 57.05706402659416
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0037240547499095555,
+            "front_belt_height_mm": 62.59787082672119,
+            "rear_belt_height_mm": 84.14995670318604,
+            "waist_fold_scale": 0.7438851594924927,
+            "knot_offset_mm": 91.53810143470764,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 58.72013792395592,
+            "short_tie_toggle_495_gap_mm": 57.05680325627327
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0038461439544335008,
+            "front_belt_height_mm": 60.425639152526855,
+            "rear_belt_height_mm": 84.14995670318604,
+            "waist_fold_scale": 0.7180717587471008,
+            "knot_offset_mm": 91.53810143470764,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 58.03726240992546,
+            "short_tie_toggle_495_gap_mm": 57.05632641911507
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.004227744739182526,
+            "front_belt_height_mm": 58.38894844055176,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6938679814338684,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 57.51028284430504,
+            "short_tie_toggle_495_gap_mm": 57.05564469099045
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.004337679456511978,
+            "front_belt_height_mm": 56.52940273284912,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6717705726623535,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 57.13986977934837,
+            "short_tie_toggle_495_gap_mm": 57.05481767654419
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.004707909738499438,
+            "front_belt_height_mm": 54.88896369934082,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6522762775421143,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 56.92392960190773,
+            "short_tie_toggle_495_gap_mm": 57.053882628679276
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.004763973265653476,
+            "front_belt_height_mm": 53.50935459136963,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6358818411827087,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 56.85881897807121,
+            "short_tie_toggle_495_gap_mm": 57.05290287733078
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.004960511432727799,
+            "front_belt_height_mm": 52.43247747421265,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6230841279029846,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 56.940577924251556,
+            "short_tie_toggle_495_gap_mm": 57.05193057656288
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.005017962394049391,
+            "front_belt_height_mm": 51.69999599456787,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6143798828125,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 57.14083835482597,
+            "short_tie_toggle_495_gap_mm": 57.051047682762146
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.005027223778597545,
+            "front_belt_height_mm": 51.3538122177124,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6102659106254578,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 57.27767571806908,
+            "short_tie_toggle_495_gap_mm": 57.05031380057335
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0050559151532070246,
+            "front_belt_height_mm": 51.331400871276855,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 57.729072868824005,
+            "short_tie_toggle_495_gap_mm": 57.04975128173828
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00511032067151973,
+            "front_belt_height_mm": 51.331400871276855,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 58.23899060487747,
+            "short_tie_toggle_495_gap_mm": 57.04924464225769
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00505716980114812,
+            "front_belt_height_mm": 51.33146047592163,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 58.78422036767006,
+            "short_tie_toggle_495_gap_mm": 57.04879015684128
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.005076784873381257,
+            "front_belt_height_mm": 51.331400871276855,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 59.359561651945114,
+            "short_tie_toggle_495_gap_mm": 57.04838037490845
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00507278491568286,
+            "front_belt_height_mm": 51.331400871276855,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 59.959519654512405,
+            "short_tie_toggle_495_gap_mm": 57.04803019762039
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.005014353519072756,
+            "front_belt_height_mm": 51.33146047592163,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 60.57841330766678,
+            "short_tie_toggle_495_gap_mm": 57.04773962497711
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.005159591637493577,
+            "front_belt_height_mm": 51.33146047592163,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 61.21028959751129,
+            "short_tie_toggle_495_gap_mm": 57.047516107559204
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.005113554834679235,
+            "front_belt_height_mm": 51.33146047592163,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 61.84902787208557,
+            "short_tie_toggle_495_gap_mm": 57.04735964536667
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.005009124834032264,
+            "front_belt_height_mm": 51.331400871276855,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 62.48852238059044,
+            "short_tie_toggle_495_gap_mm": 57.047273963689804
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.005054555003880523,
+            "front_belt_height_mm": 51.33146047592163,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 63.12238425016403,
+            "short_tie_toggle_495_gap_mm": 57.047273963689804
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0051264250942040235,
+            "front_belt_height_mm": 51.331400871276855,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 63.744619488716125,
+            "short_tie_toggle_495_gap_mm": 57.04734846949577
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.005137795142218238,
+            "front_belt_height_mm": 51.33146047592163,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 64.34914469718933,
+            "short_tie_toggle_495_gap_mm": 57.04750865697861
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0050675789680099115,
+            "front_belt_height_mm": 51.331400871276855,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 64.93008881807327,
+            "short_tie_toggle_495_gap_mm": 57.047758251428604
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.005010258064430673,
+            "front_belt_height_mm": 51.33146047592163,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 65.48158079385757,
+            "short_tie_toggle_495_gap_mm": 57.04810097813606
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.005154028258402832,
+            "front_belt_height_mm": 51.331400871276855,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 65.99847227334976,
+            "short_tie_toggle_495_gap_mm": 57.048529386520386
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00514660951012047,
+            "front_belt_height_mm": 51.331400871276855,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6100000143051147,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 66.47554785013199,
+            "short_tie_toggle_495_gap_mm": 57.04905092716217
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0051161791816412006,
+            "front_belt_height_mm": 51.431357860565186,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6111868619918823,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 66.98418408632278,
+            "short_tie_toggle_495_gap_mm": 57.049695402383804
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.005024316124035977,
+            "front_belt_height_mm": 51.92136764526367,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6170105338096619,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 67.74253398180008,
+            "short_tie_toggle_495_gap_mm": 57.05055221915245
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.004937942321703304,
+            "front_belt_height_mm": 52.782654762268066,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6272456645965576,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 68.6558410525322,
+            "short_tie_toggle_495_gap_mm": 57.05155432224274
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0048129486458492465,
+            "front_belt_height_mm": 53.97343635559082,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6413954496383667,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 69.25325840711594,
+            "short_tie_toggle_495_gap_mm": 57.05263093113899
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00471521025247057,
+            "front_belt_height_mm": 55.45175075531006,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6589630246162415,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 69.88371908664703,
+            "short_tie_toggle_495_gap_mm": 57.053711265325546
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0044120442908024415,
+            "front_belt_height_mm": 57.17581510543823,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.6794517040252686,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 70.54374366998672,
+            "short_tie_toggle_495_gap_mm": 57.05473944544792
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.004274881121091312,
+            "front_belt_height_mm": 59.10390615463257,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.7023646235466003,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 71.22979313135147,
+            "short_tie_toggle_495_gap_mm": 57.05564469099045
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.003965556970797479,
+            "front_belt_height_mm": 61.19424104690552,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.7272050976753235,
+            "knot_offset_mm": 91.53810143470764,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 71.93800061941147,
+            "short_tie_toggle_495_gap_mm": 57.05638229846954
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.003659451522253221,
+            "front_belt_height_mm": 63.404977321624756,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.7534763216972351,
+            "knot_offset_mm": 91.53810143470764,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 72.6628303527832,
+            "short_tie_toggle_495_gap_mm": 57.05690011382103
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.003353025022079237,
+            "front_belt_height_mm": 65.69433212280273,
+            "rear_belt_height_mm": 84.14995670318604,
+            "waist_fold_scale": 0.7806814312934875,
+            "knot_offset_mm": 91.53810143470764,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 73.39845597743988,
+            "short_tie_toggle_495_gap_mm": 57.057175785303116
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0029893681130488403,
+            "front_belt_height_mm": 68.02034378051758,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.8083237409591675,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 74.18932020664215,
+            "short_tie_toggle_495_gap_mm": 57.05719813704491
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0027239793780609034,
+            "front_belt_height_mm": 70.34140825271606,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.8359063863754272,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.957393288612366,
+            "knot_toggle_563_gap_mm": 75.04770159721375,
+            "short_tie_toggle_495_gap_mm": 57.056959718465805
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.002502782990632113,
+            "front_belt_height_mm": 72.61574268341064,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.8629326820373535,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 75.94886422157288,
+            "short_tie_toggle_495_gap_mm": 57.05645680427551
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0020864813450316433,
+            "front_belt_height_mm": 74.80132579803467,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.8889058232307434,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 76.86064392328262,
+            "short_tie_toggle_495_gap_mm": 57.055726647377014
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0018559610452939523,
+            "front_belt_height_mm": 76.85649394989014,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9133289456367493,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738583803177,
+            "knot_toggle_563_gap_mm": 77.74443179368973,
+            "short_tie_toggle_495_gap_mm": 57.054806500673294
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.001389355247738422,
+            "front_belt_height_mm": 78.73952388763428,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9357054233551025,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 78.55668663978577,
+            "short_tie_toggle_495_gap_mm": 57.05372989177704
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0011583205150600406,
+            "front_belt_height_mm": 80.40845394134521,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9555383324623108,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 79.25046235322952,
+            "short_tie_toggle_495_gap_mm": 57.052548974752426
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0008587805950810434,
+            "front_belt_height_mm": 81.82156085968018,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9723309278488159,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 79.77709919214249,
+            "short_tie_toggle_495_gap_mm": 57.05133453011513
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0005704887939828041,
+            "front_belt_height_mm": 82.93700218200684,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9855864644050598,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 80.08737117052078,
+            "short_tie_toggle_495_gap_mm": 57.050157338380814
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0004801109980689944,
+            "front_belt_height_mm": 83.71305465698242,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9948081970214844,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 80.13343065977097,
+            "short_tie_toggle_495_gap_mm": 57.04912170767784
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0003840122246856481,
+            "front_belt_height_mm": 84.10775661468506,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 0.9994992613792419,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 79.87017929553986,
+            "short_tie_toggle_495_gap_mm": 57.04834684729576
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0004726922497866326,
+            "front_belt_height_mm": 84.14989709854126,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 79.3137326836586,
+            "short_tie_toggle_495_gap_mm": 57.04793706536293
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00041856932853079343,
+            "front_belt_height_mm": 84.14989709854126,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 78.71229946613312,
+            "short_tie_toggle_495_gap_mm": 57.04766884446144
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0003805894550623634,
+            "front_belt_height_mm": 84.14989709854126,
+            "rear_belt_height_mm": 84.15001630783081,
+            "waist_fold_scale": 1.0,
+            "knot_offset_mm": 91.53809398412704,
+            "knot_toggle_495_gap_mm": 41.95738956332207,
+            "knot_toggle_563_gap_mm": 78.10510694980621,
+            "short_tie_toggle_495_gap_mm": 57.0475272834301
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            41.95739,
+            41.95739
+          ],
+          "front_belt_height_mm": [
+            84.1499,
+            84.1499
+          ],
+          "floor_mm": [
+            -0.00056,
+            -0.00029
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            57.0475,
+            57.07717
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            71.92096,
+            84.30228
+          ],
+          "knot_offset_mm": [
+            91.53809,
+            91.53809
+          ],
+          "rear_belt_height_mm": [
+            84.15002,
+            84.15002
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            41.95739,
+            41.95739
+          ],
+          "front_belt_height_mm": [
+            84.1499,
+            84.1499
+          ],
+          "floor_mm": [
+            -0.00229,
+            1.94142
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            57.05357,
+            57.06371
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            64.26188,
+            77.52157
+          ],
+          "knot_offset_mm": [
+            91.53809,
+            91.5381
+          ],
+          "rear_belt_height_mm": [
+            84.15002,
+            84.15002
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            41.95737,
+            41.9574
+          ],
+          "front_belt_height_mm": [
+            84.1499,
+            84.1499
+          ],
+          "floor_mm": [
+            -0.00053,
+            -0.00013
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            57.04753,
+            57.07819
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            71.92097,
+            84.30228
+          ],
+          "knot_offset_mm": [
+            91.53807,
+            91.53811
+          ],
+          "rear_belt_height_mm": [
+            84.15002,
+            84.15002
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Short tawny tail/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Short tawny tail/red horse": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 563/Side knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Oak toggle 495/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/riding skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Riding pocket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right cup ear/Cloth riding cap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "knot_toggle_495_gap_mm": [
+            41.95739,
+            41.95739
+          ],
+          "front_belt_height_mm": [
+            84.1499,
+            84.1499
+          ],
+          "floor_mm": [
+            -0.00163,
+            -0.0002
+          ],
+          "short_tie_toggle_495_gap_mm": [
+            57.05164,
+            57.06804
+          ],
+          "waist_fold_scale": [
+            1.0,
+            1.0
+          ],
+          "knot_toggle_563_gap_mm": [
+            69.23793,
+            81.86385
+          ],
+          "knot_offset_mm": [
+            91.53809,
+            91.5381
+          ],
+          "rear_belt_height_mm": [
+            84.15002,
+            84.15002
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; front sash height compression and lateral knot clearance; not a live solver"
+  }
+}

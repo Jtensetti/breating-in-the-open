@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "id": "V125",
+  "title": "The Starting Signal",
+  "close_sha256": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456",
+  "passed": true,
+  "decision": "Accept the bounded 12.5-degree post-animation left-sleeve response with a 10-degree per-pose BVH fit guard.",
+  "tests": [
+    {
+      "name": "godot_lifecycle",
+      "passed": true,
+      "checks": 28949,
+      "failures": 0,
+      "forced_guard_cases": 36,
+      "collision_overdrive_guard_rejections": 8,
+      "evidence": "response/live/V125-evidence/V125_lifecycle.json"
+    },
+    {
+      "name": "exact_mesh_bvh",
+      "passed": true,
+      "poses_per_scenario": 809,
+      "scenarios": 3,
+      "named_pairs_per_pose": 31,
+      "pair_pose_checks_per_scenario": 25079,
+      "introduced_contact_pair_poses": 0,
+      "peak_deformation_mm": 18.64498519897461,
+      "evidence": "response/live/V125-evidence/V125_verification.json"
+    },
+    {
+      "name": "negative_collision_control",
+      "passed": true,
+      "overdrive_degrees": 25.0,
+      "peak_deformation_mm": 37.191490173339844,
+      "introduced_contact_pair_poses": 98,
+      "contact_pair": "Left sleeve / Left inner arm",
+      "runtime_guard_rejections": 8,
+      "evidence": "response/live/V125-evidence/V125_audit_overdrive.json"
+    },
+    {
+      "name": "plate_action_preservation",
+      "passed": true,
+      "frames": 129,
+      "protected_transform_delta": 0.0,
+      "first_stride_spring_compression_mm": 40.318,
+      "second_stride_spring_compression_mm": 25.48,
+      "evidence": "response/live/V125-evidence/V125_action.json"
+    },
+    {
+      "name": "visual_response_review",
+      "passed": true,
+      "scope": "Response-only same-camera comparison; not visual approval of the source model.",
+      "evidence": "response/live/V125-evidence/V125_visual_review.json"
+    }
+  ],
+  "evidence": [
+    "response/live/V125_live_response.md",
+    "response/live/V125_manifest.json",
+    "response/live/V125-evidence/V125_verification.json",
+    "response/live/V125-evidence/V125_authored_live_montage.jpg",
+    "response/live/V125-evidence/V125_concept_comparison.jpg",
+    "response/live/V125-evidence/V125_lifecycle.json",
+    "response/live/V125-evidence/V125_audit_overdrive.json",
+    "response/live/V125-evidence/V125_action.json"
+  ],
+  "limitations": [
+    "The close source remains visibly simpler than the concept in anatomy, face, horns, hair, translucent-sleeve material, tailoring, spring detail, shoes and weathering.",
+    "Testing uses discrete 60 Hz Blender BVH plus fitted runtime proxies, not continuous collision detection.",
+    "No physical cloth or spring load, Godot GPU alpha sorting, client, LOD, crowd or rendered hardware-performance approval is claimed.",
+    "The BVH audit used available Blender 4.3.2 rather than the production-preferred Blender 5.3.1."
+  ],
+  "reviewed_at": "2027-01-01"
+}

@@ -1,0 +1,559 @@
+{
+  "id": "341",
+  "scenario": "still",
+  "sha256": "3fbd11dc9108b059671f7b98c58d803cc57927a10250b07c3db60ea962de58c1",
+  "hz": 60,
+  "profile": {
+    "absorbency": 0.05,
+    "char_affinity": 0.31,
+    "contact_cue": "membrane",
+    "corrosion_affinity": 0.0,
+    "damping": 0.36,
+    "dye_variation": 0.0,
+    "flexibility": 0.8,
+    "frost_affinity": 0.46,
+    "map": "neutral",
+    "metallic": 0.0,
+    "normal_strength": 0.0,
+    "roughness": 0.41,
+    "tile_m": 0.1,
+    "water_film": 0.68
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_341_near_open": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 809
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "wings": {
+    "Left hindwing": {
+      "peak_mm": 0.00039984009345062077,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.00039984009345062077
+      }
+    },
+    "Right hindwing": {
+      "peak_mm": 0.0004172325134277344,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0004172325134277344
+      }
+    },
+    "Left forewing": {
+      "peak_mm": 0.0003880744334310293,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0003880744334310293
+      }
+    },
+    "Right forewing": {
+      "peak_mm": 0.0003769728646147996,
+      "over_0_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.0003769728646147996
+      }
+    }
+  },
+  "pairs": {
+    "Left hindwing / Right hindwing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Left forewing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Right forewing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Left forewing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Right forewing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Right forewing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Clasped shoulder fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Trailing wrap and high step opening": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Crossed pale sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Lapped sea silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Clavicles and back": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Gathered curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left hindwing / Adjustable gold lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Clasped shoulder fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Trailing wrap and high step opening": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Crossed pale sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Lapped sea silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Clavicles and back": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Gathered curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right hindwing / Adjustable gold lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Clasped shoulder fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Trailing wrap and high step opening": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Crossed pale sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Lapped sea silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Clavicles and back": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Gathered curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Left forewing / Adjustable gold lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Clasped shoulder fall": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Trailing wrap and high step opening": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Crossed pale sash": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Left arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Right arm": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Lapped sea silk": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Left leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Right leg": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Clavicles and back": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Neck and face": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Gathered curls": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    },
+    "Right forewing / Adjustable gold lacing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": []
+    }
+  },
+  "pair_pose_count": 56630
+}

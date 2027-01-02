@@ -1,0 +1,102 @@
+{
+  "id": "V206",
+  "verified": true,
+  "decision": "ACCEPT_BOUNDED_CREST_PANEL_DROP_RESPONSE",
+  "source_head": "6dbb8604877c4fd765c9135c92ee38d5dc2dfcfa",
+  "close_glb_sha256": "82ebecce7bd648a6bd1d1ac17a3dc852f9864e97053b6cf67ab14a2312626e88",
+  "retained_limits_degrees": {
+    "crest": 3,
+    "panels": 7,
+    "ruby_drops": 12
+  },
+  "guard_degrees_per_owned_joint": 8,
+  "guard_probe_count": 215,
+  "guard_targets": [
+    "Bill",
+    "Brow and gaze",
+    "Crescent",
+    "Joined legs and scaled ankles",
+    "Left coverts",
+    "Night jacket",
+    "Right coverts",
+    "Tail fan 0",
+    "Throat and head"
+  ],
+  "positive_scenarios": {
+    "gust_peak_mm": 36.223995208740234,
+    "reverse_peak_mm": 36.515281677246094,
+    "still_peak_mm": 0.0004026072274427861,
+    "poses_each": 809,
+    "named_pairs_each": 308,
+    "pair_pose_checks_each": 249172,
+    "introduced_contacts": 0,
+    "guard_backoffs": {
+      "gust": 183,
+      "reverse": 202
+    }
+  },
+  "failed_unguarded_control": {
+    "introduced_pair_poses": 1,
+    "pair": "Left ruby drop / Nape feathers"
+  },
+  "clean_supported_ladder": [
+    {
+      "control_scale": 0.32,
+      "peak_mm": 11.590210914611816
+    },
+    {
+      "control_scale": 0.64,
+      "peak_mm": 23.182065963745117
+    }
+  ],
+  "negative_control": {
+    "degrees": 90,
+    "axis": "local X on all seven owned crest/panel/hem/drop joints",
+    "introduced_pair_poses": 10631,
+    "pairs": {
+      "Left riding skirt / Left jacket vent": 809,
+      "Left riding skirt / Right riding skirt": 572,
+      "Right riding skirt / Right jacket vent": 809,
+      "Turquoise crown / Bill": 809,
+      "Left riding skirt / Joined chest and wing roots": 809,
+      "Left riding skirt / Joined legs and scaled ankles": 186,
+      "Left riding skirt / Left coverts": 174,
+      "Left riding skirt / Left raised shoulder": 129,
+      "Left riding skirt / Left standing collar": 420,
+      "Left riding skirt / Nape feathers": 226,
+      "Left riding skirt / Night jacket": 809,
+      "Left riding skirt / Right standing collar": 271,
+      "Left riding skirt / Tail fan 1": 809,
+      "Left riding skirt / Throat and head": 239,
+      "Left jacket vent / Tail fan 1": 29,
+      "Right riding skirt / Joined chest and wing roots": 809,
+      "Right riding skirt / Joined legs and scaled ankles": 100,
+      "Right riding skirt / Left standing collar": 175,
+      "Right riding skirt / Nape feathers": 148,
+      "Right riding skirt / Night jacket": 809,
+      "Right riding skirt / Right coverts": 109,
+      "Right riding skirt / Right raised shoulder": 135,
+      "Right riding skirt / Right standing collar": 290,
+      "Right riding skirt / Tail fan -1": 809,
+      "Right riding skirt / Throat and head": 147
+    },
+    "peak_mm": 1490.3909912109375,
+    "same_runtime_guard_rejected": true
+  },
+  "rider_turn_action": {
+    "frames_60hz": 129,
+    "protected_transform_delta": 0,
+    "source_seconds": 2.133,
+    "source_last_frame_30hz": 64
+  },
+  "lifecycle": {
+    "checks": 30217,
+    "failures": 0,
+    "dry_degrees": 2.1703503118638463,
+    "wet_degrees": 11.188529697757033,
+    "frozen_drift_degrees": 0.055952909680744456,
+    "thaw_change_degrees": 0.07912936904061088
+  },
+  "mapping_note": "fan4.L is the left wrist primary, not the high crest. The high crest is bone crest, weighting the upper turquoise crown and all crescent vertices; wings and tail remain animator-owned.",
+  "limits": "Exact discrete 60 Hz Blender BVH and fitted runtime point guards; no continuous collision, Godot GPU, client, LOD, crowd or hardware claim."
+}

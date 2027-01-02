@@ -1,5 +1,8 @@
 # Veyr · Model archive 1.5.1
 
+[Animated field studies · 21 rigs and 48 clips](fauna/animated/README.md) · [Resident variations](../veyr-wardrobe-3d/crowd/README.md) · [Asset tools](asset-tools.md)
+
+
 [![Sixteen animals of Veyr, rendered from GLB](renders/fauna.webp)](fauna/README.md)
 
 **39 new models** in a standalone Godot 4.8 project. Click an image to go to dimensions, parts, movements and source code. Renderings from Blender show geometry and colour in studio light. The camera in the real game, the terrain, the atmosphere and the shadows need tests of their own.

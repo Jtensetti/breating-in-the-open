@@ -1,0 +1,32 @@
+{
+  "id": "V102",
+  "close_sha256": "ef8fb73ba0c6075db8056b605920bc432f5932e15c7165ffc99c8cf93265db0c",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "45755edec5f7c9c0584522c9fa707568ca756322f72afd0b2974136fb21dbbbe",
+      "triangles": 4929,
+      "bytes": 785224
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "5919490c116202d4b45d625bd5b311ed428d67cf4befe6ca4fe67011f82e255d",
+      "triangles": 897,
+      "bytes": 404460
+    }
+  },
+  "validation": "lod/evidence/V102-validation.json",
+  "silhouette": "lod/evidence/V102-silhouettes.json",
+  "render": "lod/evidence/V102-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V102-motion.json",
+  "switch_measurements": "lod/evidence/V102-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Knytling female Skeld Watch Steam Valve Cleaner. Separate brass upper valve and chest-locked inlet and lower wheel; independent tail, glove, orange alpha shell and inward-refit pale coolant pipes. Twenty-four named BVH pairs across 227 integer frames per tier without sampled crossings, actual measured 58-degree valve rotation, exact 735 animation channels, 49 joints, five clips and sixteen switches. No live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/V102-validation.json": "bcf049cf19bc6e5a762c52b17310629eac70f4b5ccec8b17767daf5b13ed9b1f",
+    "lod/evidence/V102-silhouettes.json": "156c533921d9bd1c1e6488188f46beb16350990d29badc02f00e2fcacc7436d4",
+    "lod/evidence/V102-silhouettes.jpg": "cb9d98ab38d1e139b23d3e2cfe7871d104790e82af45021ae0765fcff83319dc",
+    "lod/evidence/V102-motion.json": "d37bdaa5ed981ca5a5836ce5c6f7528779af681659191c62318f44aef581c816",
+    "lod/evidence/V102-switch.json": "b26244a0df9eacb44f935a4ede0afa0852d8b8cad4188f18b6d9f1d848631431"
+  }
+}

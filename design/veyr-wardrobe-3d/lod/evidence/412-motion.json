@@ -1,0 +1,4223 @@
+{
+  "10m": {
+    "sha256": "1cab534d84f6eae1e8c0b04e08d924a71b316994330d304536c77184025a61d6",
+    "triangles_by_section": {
+      "Azure sockets": 296,
+      "Gathered waist and fly": 364,
+      "billowed trouser": 696,
+      "open jerkin": 888,
+      "Y back brace": 166,
+      "Right crescent hand": 352,
+      "Mask seat": 348,
+      "Tucked cowl": 1464,
+      "Left buckle boot": 520,
+      "crescent hand": 696,
+      "Gusseted thigh pocket": 228,
+      "Right buckle boot": 520,
+      "Flap and stud": 144,
+      "front brace": 236,
+      "bare arm": 1064,
+      "Carved mask": 1892,
+      "Left crescent hand": 344
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_412_pull": {
+        "frames": 65,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00073,
+            -0.00024
+          ],
+          "mask_pitch_degrees": [
+            20.01423,
+            24.89546
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -595.92643,
+            -307.16956
+          ],
+          "cowl_gap_mm": [
+            17.49957,
+            34.82198
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            81.98324,
+            104.29242
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            12.13065,
+            26.70491
+          ],
+          "cowl_min_above_waist_mm": [
+            251.48344,
+            299.87657
+          ],
+          "left_sole_mm": [
+            -0.00058,
+            6e-05
+          ],
+          "right_sole_mm": [
+            -0.00073,
+            -0.00024
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00032,
+            "mask_pitch_degrees": 23.21081791286762,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.926433801651,
+            "cowl_gap_mm": 34.82198342680931,
+            "sightline_socket_to_cowl_gap_mm": 104.29242253303528,
+            "mask_seat_to_cowl_gap_mm": 26.704905554652214,
+            "cowl_min_above_waist_mm": 255.42736053466797,
+            "left_sole_mm": -8.134990991948143e-05,
+            "right_sole_mm": -0.000320203895398663
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00047,
+            "mask_pitch_degrees": 23.410814999505185,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.6768989562988,
+            "cowl_gap_mm": 34.16328504681587,
+            "sightline_socket_to_cowl_gap_mm": 103.50790619850159,
+            "mask_seat_to_cowl_gap_mm": 26.062479242682457,
+            "cowl_min_above_waist_mm": 255.09965419769287,
+            "left_sole_mm": -0.00014534232661844726,
+            "right_sole_mm": -0.0004745175203879626
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00038,
+            "mask_pitch_degrees": 23.603865041228183,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.3977406024933,
+            "cowl_gap_mm": 33.50415453314781,
+            "sightline_socket_to_cowl_gap_mm": 102.7192547917366,
+            "mask_seat_to_cowl_gap_mm": 25.422632694244385,
+            "cowl_min_above_waist_mm": 254.7694444656372,
+            "left_sole_mm": -0.00013909007634538284,
+            "right_sole_mm": -0.0003830864159226621
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00036,
+            "mask_pitch_degrees": 23.788140143965748,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.0927734375,
+            "cowl_gap_mm": 32.85114839673042,
+            "sightline_socket_to_cowl_gap_mm": 101.9345372915268,
+            "mask_seat_to_cowl_gap_mm": 24.791834875941277,
+            "cowl_min_above_waist_mm": 254.4398307800293,
+            "left_sole_mm": 5.76070888769209e-05,
+            "right_sole_mm": -0.00036100223610446847
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00044,
+            "mask_pitch_degrees": 23.962027049381845,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -594.7664380073547,
+            "cowl_gap_mm": 32.208625227212906,
+            "sightline_socket_to_cowl_gap_mm": 101.16195678710938,
+            "mask_seat_to_cowl_gap_mm": 24.176137521862984,
+            "cowl_min_above_waist_mm": 254.11450862884521,
+            "left_sole_mm": -0.00021925153248503193,
+            "right_sole_mm": -0.00044461972947829054
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00046,
+            "mask_pitch_degrees": 24.124063219172466,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -594.4244265556335,
+            "cowl_gap_mm": 31.58271685242653,
+            "sightline_socket_to_cowl_gap_mm": 100.40979832410812,
+            "mask_seat_to_cowl_gap_mm": 23.58166314661503,
+            "cowl_min_above_waist_mm": 253.79598140716553,
+            "left_sole_mm": 2.2596537974095554e-06,
+            "right_sole_mm": -0.00045876637955188926
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00056,
+            "mask_pitch_degrees": 24.272881477990797,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -594.0729677677155,
+            "cowl_gap_mm": 30.979763716459274,
+            "sightline_socket_to_cowl_gap_mm": 99.68703985214233,
+            "mask_seat_to_cowl_gap_mm": 23.014197126030922,
+            "cowl_min_above_waist_mm": 253.48758697509766,
+            "left_sole_mm": -0.00015927084007216763,
+            "right_sole_mm": -0.0005637131152980146
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00033,
+            "mask_pitch_degrees": 24.407501357958648,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -593.7182009220123,
+            "cowl_gap_mm": 30.405789613723755,
+            "sightline_socket_to_cowl_gap_mm": 99.00395572185516,
+            "mask_seat_to_cowl_gap_mm": 22.479157894849777,
+            "cowl_min_above_waist_mm": 253.19230556488037,
+            "left_sole_mm": -6.986688561028132e-05,
+            "right_sole_mm": -0.0003267832937581261
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00037,
+            "mask_pitch_degrees": 24.526948148780583,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -593.3672487735748,
+            "cowl_gap_mm": 29.86656315624714,
+            "sightline_socket_to_cowl_gap_mm": 98.36661070585251,
+            "mask_seat_to_cowl_gap_mm": 21.98178321123123,
+            "cowl_min_above_waist_mm": 252.91287899017334,
+            "left_sole_mm": -0.00013983402880057838,
+            "right_sole_mm": -0.0003749551353848801
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00046,
+            "mask_pitch_degrees": 24.630458793109106,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -593.0271446704865,
+            "cowl_gap_mm": 29.367852956056595,
+            "sightline_socket_to_cowl_gap_mm": 97.78138995170593,
+            "mask_seat_to_cowl_gap_mm": 21.526925265789032,
+            "cowl_min_above_waist_mm": 252.65216827392578,
+            "left_sole_mm": -0.00012947002403507213,
+            "right_sole_mm": -0.00046344851512003515
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00035,
+            "mask_pitch_degrees": 24.717493679639432,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -592.704564332962,
+            "cowl_gap_mm": 28.91455590724945,
+            "sightline_socket_to_cowl_gap_mm": 97.25340455770493,
+            "mask_seat_to_cowl_gap_mm": 21.118858829140663,
+            "cowl_min_above_waist_mm": 252.41267681121826,
+            "left_sole_mm": -6.063105217890552e-05,
+            "right_sole_mm": -0.00035350026905689447
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00056,
+            "mask_pitch_degrees": 24.78767375381031,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -592.406153678894,
+            "cowl_gap_mm": 28.51131558418274,
+            "sightline_socket_to_cowl_gap_mm": 96.7879518866539,
+            "mask_seat_to_cowl_gap_mm": 20.761463791131973,
+            "cowl_min_above_waist_mm": 252.1965503692627,
+            "left_sole_mm": -6.435260502257734e-05,
+            "right_sole_mm": -0.00056126634717657
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00039,
+            "mask_pitch_degrees": 24.84063091792724,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -592.1374559402466,
+            "cowl_gap_mm": 28.162144124507904,
+            "sightline_socket_to_cowl_gap_mm": 96.3888168334961,
+            "mask_seat_to_cowl_gap_mm": 20.458126440644264,
+            "cowl_min_above_waist_mm": 252.005934715271,
+            "left_sole_mm": 6.80172718148242e-06,
+            "right_sole_mm": -0.0003928804233055416
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00047,
+            "mask_pitch_degrees": 24.876275247690398,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.90434217453,
+            "cowl_gap_mm": 27.870627120137215,
+            "sightline_socket_to_cowl_gap_mm": 96.05982899665833,
+            "mask_seat_to_cowl_gap_mm": 20.21143026649952,
+            "cowl_min_above_waist_mm": 251.84285640716553,
+            "left_sole_mm": -3.082872979121021e-05,
+            "right_sole_mm": -0.0004673886735417909
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0005,
+            "mask_pitch_degrees": 24.894538778347872,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.7110741138458,
+            "cowl_gap_mm": 27.639690786600113,
+            "sightline_socket_to_cowl_gap_mm": 95.80401331186295,
+            "mask_seat_to_cowl_gap_mm": 20.023837685585022,
+            "cowl_min_above_waist_mm": 251.7087459564209,
+            "left_sole_mm": -0.00019108446736026963,
+            "right_sole_mm": -0.0004962329285262967
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00061,
+            "mask_pitch_degrees": 24.89546336569204,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.5610492229462,
+            "cowl_gap_mm": 27.471499517560005,
+            "sightline_socket_to_cowl_gap_mm": 95.62358260154724,
+            "mask_seat_to_cowl_gap_mm": 19.896795973181725,
+            "cowl_min_above_waist_mm": 251.60491466522217,
+            "left_sole_mm": -0.0001557063313839535,
+            "right_sole_mm": -0.0006077804073356674
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00055,
+            "mask_pitch_degrees": 24.879232876910336,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.4568901062012,
+            "cowl_gap_mm": 27.367625385522842,
+            "sightline_socket_to_cowl_gap_mm": 95.52019834518433,
+            "mask_seat_to_cowl_gap_mm": 19.831255078315735,
+            "cowl_min_above_waist_mm": 251.5324354171753,
+            "left_sole_mm": -0.00017735639801230718,
+            "right_sole_mm": -0.0005482262395162252
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00064,
+            "mask_pitch_degrees": 24.845987482594857,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.3998186588287,
+            "cowl_gap_mm": 27.32929401099682,
+            "sightline_socket_to_cowl_gap_mm": 95.49474716186523,
+            "mask_seat_to_cowl_gap_mm": 19.827840849757195,
+            "cowl_min_above_waist_mm": 251.49178504943848,
+            "left_sole_mm": -0.00015927234642276744,
+            "right_sole_mm": -0.0006365189619828016
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00055,
+            "mask_pitch_degrees": 24.796068852130865,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.3900434970856,
+            "cowl_gap_mm": 27.356453239917755,
+            "sightline_socket_to_cowl_gap_mm": 95.54757177829742,
+            "mask_seat_to_cowl_gap_mm": 19.886260852217674,
+            "cowl_min_above_waist_mm": 251.48344039916992,
+            "left_sole_mm": -0.00016608778707905003,
+            "right_sole_mm": -0.0005549851493924507
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00065,
+            "mask_pitch_degrees": 24.729799467669228,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.4266109466553,
+            "cowl_gap_mm": 27.448957785964012,
+            "sightline_socket_to_cowl_gap_mm": 95.67819535732269,
+            "mask_seat_to_cowl_gap_mm": 20.005926489830017,
+            "cowl_min_above_waist_mm": 251.50775909423828,
+            "left_sole_mm": -0.00021396378713234299,
+            "right_sole_mm": -0.0006451413128161221
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00073,
+            "mask_pitch_degrees": 24.647520149847182,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.4714932441711,
+            "cowl_gap_mm": 27.60399878025055,
+            "sightline_socket_to_cowl_gap_mm": 95.88358551263809,
+            "mask_seat_to_cowl_gap_mm": 20.183976739645004,
+            "cowl_min_above_waist_mm": 251.57105922698975,
+            "left_sole_mm": -0.00011888998585618538,
+            "right_sole_mm": -0.0007251816214193241
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00071,
+            "mask_pitch_degrees": 24.544715929298242,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -589.7909700870514,
+            "cowl_gap_mm": 27.741439640522003,
+            "sightline_socket_to_cowl_gap_mm": 96.08027338981628,
+            "mask_seat_to_cowl_gap_mm": 20.35139501094818,
+            "cowl_min_above_waist_mm": 252.00271606445312,
+            "left_sole_mm": -0.00011634632812729251,
+            "right_sole_mm": -0.0007081507646944374
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00057,
+            "mask_pitch_degrees": 24.42010408465398,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -585.5691432952881,
+            "cowl_gap_mm": 27.823178097605705,
+            "sightline_socket_to_cowl_gap_mm": 96.23103588819504,
+            "mask_seat_to_cowl_gap_mm": 20.476121455430984,
+            "cowl_min_above_waist_mm": 252.94721126556396,
+            "left_sole_mm": -0.00015927385277336725,
+            "right_sole_mm": -0.0005686217718903208
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00071,
+            "mask_pitch_degrees": 24.275440868555382,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -578.9699852466583,
+            "cowl_gap_mm": 27.855712920427322,
+            "sightline_socket_to_cowl_gap_mm": 96.34873270988464,
+            "mask_seat_to_cowl_gap_mm": 20.565515384078026,
+            "cowl_min_above_waist_mm": 254.35209274291992,
+            "left_sole_mm": 2.6989170009983354e-05,
+            "right_sole_mm": -0.0007142207323340699
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00067,
+            "mask_pitch_degrees": 24.112597289049003,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -570.1381862163544,
+            "cowl_gap_mm": 27.845608070492744,
+            "sightline_socket_to_cowl_gap_mm": 96.44690155982971,
+            "mask_seat_to_cowl_gap_mm": 20.626991987228394,
+            "cowl_min_above_waist_mm": 256.1624050140381,
+            "left_sole_mm": -0.00025714081175465253,
+            "right_sole_mm": -0.0006679181296931347
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00067,
+            "mask_pitch_degrees": 23.933455082091115,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -559.2195093631744,
+            "cowl_gap_mm": 27.80037932097912,
+            "sightline_socket_to_cowl_gap_mm": 96.53861075639725,
+            "mask_seat_to_cowl_gap_mm": 20.66725865006447,
+            "cowl_min_above_waist_mm": 258.32223892211914,
+            "left_sole_mm": -0.0001282101749211506,
+            "right_sole_mm": -0.0006715389417877304
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00069,
+            "mask_pitch_degrees": 23.739896224057915,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -546.3764071464539,
+            "cowl_gap_mm": 27.72529236972332,
+            "sightline_socket_to_cowl_gap_mm": 96.63701057434082,
+            "mask_seat_to_cowl_gap_mm": 20.692694932222366,
+            "cowl_min_above_waist_mm": 260.77520847320557,
+            "left_sole_mm": -0.0001483642932953444,
+            "right_sole_mm": -0.0006910878482813132
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00069,
+            "mask_pitch_degrees": 23.53378202255675,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -531.8002216517925,
+            "cowl_gap_mm": 27.625568211078644,
+            "sightline_socket_to_cowl_gap_mm": 96.75363451242447,
+            "mask_seat_to_cowl_gap_mm": 20.709622651338577,
+            "cowl_min_above_waist_mm": 263.46421241760254,
+            "left_sole_mm": -0.00014477832621651032,
+            "right_sole_mm": -0.0006929326445970219
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00072,
+            "mask_pitch_degrees": 23.31695125794112,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -515.7183520495892,
+            "cowl_gap_mm": 27.506012469530106,
+            "sightline_socket_to_cowl_gap_mm": 96.89696133136749,
+            "mask_seat_to_cowl_gap_mm": 20.7233726978302,
+            "cowl_min_above_waist_mm": 266.3332223892212,
+            "left_sole_mm": -0.0002702442429836083,
+            "right_sole_mm": -0.0007244398148031905
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00071,
+            "mask_pitch_degrees": 23.091175747138983,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -498.3949474990368,
+            "cowl_gap_mm": 27.371998876333237,
+            "sightline_socket_to_cowl_gap_mm": 97.07530587911606,
+            "mask_seat_to_cowl_gap_mm": 20.673897117376328,
+            "cowl_min_above_waist_mm": 269.3275213241577,
+            "left_sole_mm": -0.00026706561584433075,
+            "right_sole_mm": -0.0007140118896131753
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00063,
+            "mask_pitch_degrees": 22.858338572072896,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -480.1293406635523,
+            "cowl_gap_mm": 27.22851186990738,
+            "sightline_socket_to_cowl_gap_mm": 97.29411453008652,
+            "mask_seat_to_cowl_gap_mm": 20.504487678408623,
+            "cowl_min_above_waist_mm": 272.39346504211426,
+            "left_sole_mm": -0.0002940209355983825,
+            "right_sole_mm": -0.0006316678309303825
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00066,
+            "mask_pitch_degrees": 22.620213292089833,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -461.24772168695927,
+            "cowl_gap_mm": 27.081262320280075,
+            "sightline_socket_to_cowl_gap_mm": 97.5518748164177,
+            "mask_seat_to_cowl_gap_mm": 20.341545343399048,
+            "cowl_min_above_waist_mm": 275.4800319671631,
+            "left_sole_mm": -0.00037765497040709306,
+            "right_sole_mm": -0.0006579200544365449
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00071,
+            "mask_pitch_degrees": 22.378774848854025,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -442.09454022347927,
+            "cowl_gap_mm": 26.935944333672523,
+            "sightline_socket_to_cowl_gap_mm": 97.50305861234665,
+            "mask_seat_to_cowl_gap_mm": 20.192300900816917,
+            "cowl_min_above_waist_mm": 278.5382270812988,
+            "left_sole_mm": -0.0004164326412592345,
+            "right_sole_mm": -0.0007078410817484837
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0006,
+            "mask_pitch_degrees": 22.13605979443854,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -423.0221826583147,
+            "cowl_gap_mm": 26.404671370983124,
+            "sightline_socket_to_cowl_gap_mm": 95.56116908788681,
+            "mask_seat_to_cowl_gap_mm": 20.06317675113678,
+            "cowl_min_above_waist_mm": 281.5225124359131,
+            "left_sole_mm": -0.0003340151977226924,
+            "right_sole_mm": -0.0006008688160363818
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00069,
+            "mask_pitch_degrees": 21.89433628655712,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -404.3811550363898,
+            "cowl_gap_mm": 25.096546858549118,
+            "sightline_socket_to_cowl_gap_mm": 93.65679323673248,
+            "mask_seat_to_cowl_gap_mm": 18.996339291334152,
+            "cowl_min_above_waist_mm": 284.389853477478,
+            "left_sole_mm": -0.0003164512065723102,
+            "right_sole_mm": -0.0006867004458399606
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00068,
+            "mask_pitch_degrees": 21.65592573570891,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -386.5120392292738,
+            "cowl_gap_mm": 23.848818615078926,
+            "sightline_socket_to_cowl_gap_mm": 91.8174609541893,
+            "mask_seat_to_cowl_gap_mm": 17.864815890789032,
+            "cowl_min_above_waist_mm": 287.1009111404419,
+            "left_sole_mm": -0.000382163108270106,
+            "right_sole_mm": -0.0006780387593607884
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00069,
+            "mask_pitch_degrees": 21.423396705018707,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -369.7400279343128,
+            "cowl_gap_mm": 22.679077461361885,
+            "sightline_socket_to_cowl_gap_mm": 90.07033705711365,
+            "mask_seat_to_cowl_gap_mm": 16.802575439214706,
+            "cowl_min_above_waist_mm": 289.61944580078125,
+            "left_sole_mm": -0.0003996874227141234,
+            "right_sole_mm": -0.0006922247166585294
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00055,
+            "mask_pitch_degrees": 21.199546057654626,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -354.37311604619026,
+            "cowl_gap_mm": 21.603425964713097,
+            "sightline_socket_to_cowl_gap_mm": 88.44190835952759,
+            "mask_seat_to_cowl_gap_mm": 15.824588015675545,
+            "cowl_min_above_waist_mm": 291.9117212295532,
+            "left_sole_mm": -0.00046227663119680074,
+            "right_sole_mm": -0.0005520014383364469
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0007,
+            "mask_pitch_degrees": 20.98727763007426,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -340.70150926709175,
+            "cowl_gap_mm": 20.63629776239395,
+            "sightline_socket_to_cowl_gap_mm": 86.95846796035767,
+            "mask_seat_to_cowl_gap_mm": 14.944314956665039,
+            "cowl_min_above_waist_mm": 293.94710063934326,
+            "left_sole_mm": -0.0003696714259149303,
+            "right_sole_mm": -0.0007023805892458768
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00061,
+            "mask_pitch_degrees": 20.789713603994283,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -329.00120690464973,
+            "cowl_gap_mm": 19.790876656770706,
+            "sightline_socket_to_cowl_gap_mm": 85.64596623182297,
+            "mask_seat_to_cowl_gap_mm": 14.174572192132473,
+            "cowl_min_above_waist_mm": 295.696496963501,
+            "left_sole_mm": -0.0005802061195936403,
+            "right_sole_mm": -0.0006099869551690063
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00066,
+            "mask_pitch_degrees": 20.609916464635795,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -319.5377476513386,
+            "cowl_gap_mm": 19.079625606536865,
+            "sightline_socket_to_cowl_gap_mm": 84.53023433685303,
+            "mask_seat_to_cowl_gap_mm": 13.526981696486473,
+            "cowl_min_above_waist_mm": 297.13237285614014,
+            "left_sole_mm": -0.0004917571914120344,
+            "right_sole_mm": -0.0006637189926550491
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00059,
+            "mask_pitch_degrees": 20.451023948872198,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -312.57203221321106,
+            "cowl_gap_mm": 18.513498827815056,
+            "sightline_socket_to_cowl_gap_mm": 83.63624662160873,
+            "mask_seat_to_cowl_gap_mm": 13.01215123385191,
+            "cowl_min_above_waist_mm": 298.2271909713745,
+            "left_sole_mm": -0.0005182628228794783,
+            "right_sole_mm": -0.0005937413334322628
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00061,
+            "mask_pitch_degrees": 20.316192929881044,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -308.36695432662964,
+            "cowl_gap_mm": 18.104324117302895,
+            "sightline_socket_to_cowl_gap_mm": 82.98856765031815,
+            "mask_seat_to_cowl_gap_mm": 12.641306035220623,
+            "cowl_min_above_waist_mm": 298.952579498291,
+            "left_sole_mm": -0.0004998488520868705,
+            "right_sole_mm": -0.0006128542509031831
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00058,
+            "mask_pitch_degrees": 20.208102762599538,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.1695566177368,
+            "cowl_gap_mm": 17.864760011434555,
+            "sightline_socket_to_cowl_gap_mm": 82.61049538850784,
+            "mask_seat_to_cowl_gap_mm": 12.425930239260197,
+            "cowl_min_above_waist_mm": 299.2812395095825,
+            "left_sole_mm": -0.0005831858516103239,
+            "right_sole_mm": -0.00056852900343074
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00064,
+            "mask_pitch_degrees": 20.12443193790524,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.21084773540497,
+            "cowl_gap_mm": 17.716718837618828,
+            "sightline_socket_to_cowl_gap_mm": 82.37475901842117,
+            "mask_seat_to_cowl_gap_mm": 12.296232394874096,
+            "cowl_min_above_waist_mm": 299.43549633026123,
+            "left_sole_mm": -0.0004096927170849085,
+            "right_sole_mm": -0.0006423864533644519
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00057,
+            "mask_pitch_degrees": 20.063628002603487,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.2543442249298,
+            "cowl_gap_mm": 17.60619878768921,
+            "sightline_socket_to_cowl_gap_mm": 82.19320327043533,
+            "mask_seat_to_cowl_gap_mm": 12.203513644635677,
+            "cowl_min_above_waist_mm": 299.56817626953125,
+            "left_sole_mm": -0.0005661597697326215,
+            "right_sole_mm": -0.0005260928901407169
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00052,
+            "mask_pitch_degrees": 20.026682926414754,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.3001354932785,
+            "cowl_gap_mm": 17.53350719809532,
+            "sightline_socket_to_cowl_gap_mm": 82.06638693809509,
+            "mask_seat_to_cowl_gap_mm": 12.148045934736729,
+            "cowl_min_above_waist_mm": 299.6783256530762,
+            "left_sole_mm": -0.00044567073587131745,
+            "right_sole_mm": -0.0005239153324509971
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00056,
+            "mask_pitch_degrees": 20.014225848081306,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.3478043079376,
+            "cowl_gap_mm": 17.499567940831184,
+            "sightline_socket_to_cowl_gap_mm": 81.9963738322258,
+            "mask_seat_to_cowl_gap_mm": 12.130647897720337,
+            "cowl_min_above_waist_mm": 299.7649908065796,
+            "left_sole_mm": -0.0004156546822287055,
+            "right_sole_mm": -0.0005552840320888208
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00049,
+            "mask_pitch_degrees": 20.026599958422572,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.39712715148926,
+            "cowl_gap_mm": 17.50406250357628,
+            "sightline_socket_to_cowl_gap_mm": 81.98323845863342,
+            "mask_seat_to_cowl_gap_mm": 12.15097401291132,
+            "cowl_min_above_waist_mm": 299.8272180557251,
+            "left_sole_mm": -0.000378296164171843,
+            "right_sole_mm": -0.0004940417284160503
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00056,
+            "mask_pitch_degrees": 20.06375968848546,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.4476569890976,
+            "cowl_gap_mm": 17.54731312394142,
+            "sightline_socket_to_cowl_gap_mm": 82.02739804983139,
+            "mask_seat_to_cowl_gap_mm": 12.20894604921341,
+            "cowl_min_above_waist_mm": 299.86441135406494,
+            "left_sole_mm": -0.0005186853968552896,
+            "right_sole_mm": -0.000559837417313247
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00036,
+            "mask_pitch_degrees": 20.12518917345982,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.498574256897,
+            "cowl_gap_mm": 17.62845553457737,
+            "sightline_socket_to_cowl_gap_mm": 82.12869614362717,
+            "mask_seat_to_cowl_gap_mm": 12.303411029279232,
+            "cowl_min_above_waist_mm": 299.8765707015991,
+            "left_sole_mm": -0.00030070256684666674,
+            "right_sole_mm": -0.00035599637726591027
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00065,
+            "mask_pitch_degrees": 20.210164561694988,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.5491040945053,
+            "cowl_gap_mm": 17.746470868587494,
+            "sightline_socket_to_cowl_gap_mm": 82.28590339422226,
+            "mask_seat_to_cowl_gap_mm": 12.433435767889023,
+            "cowl_min_above_waist_mm": 299.8631000518799,
+            "left_sole_mm": -0.000407671024049705,
+            "right_sole_mm": -0.0006534309022754314
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0003,
+            "mask_pitch_degrees": 20.317561575267963,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.5985163450241,
+            "cowl_gap_mm": 17.900174483656883,
+            "sightline_socket_to_cowl_gap_mm": 82.49805122613907,
+            "mask_seat_to_cowl_gap_mm": 12.597700580954552,
+            "cowl_min_above_waist_mm": 299.8243570327759,
+            "left_sole_mm": -0.00028718440603370254,
+            "right_sole_mm": -0.00030497190550704545
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00047,
+            "mask_pitch_degrees": 20.44586143616389,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.64544010162354,
+            "cowl_gap_mm": 18.087977543473244,
+            "sightline_socket_to_cowl_gap_mm": 82.7639028429985,
+            "mask_seat_to_cowl_gap_mm": 12.794007547199726,
+            "cowl_min_above_waist_mm": 299.7605800628662,
+            "left_sole_mm": -0.00036115719126428303,
+            "right_sole_mm": -0.0004667573705319228
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00038,
+            "mask_pitch_degrees": 20.593257709803332,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.68878757953644,
+            "cowl_gap_mm": 18.308278173208237,
+            "sightline_socket_to_cowl_gap_mm": 83.08272063732147,
+            "mask_seat_to_cowl_gap_mm": 13.020861893892288,
+            "cowl_min_above_waist_mm": 299.67260360717773,
+            "left_sole_mm": -0.00034625591638359765,
+            "right_sole_mm": -0.00037552914022853656
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00046,
+            "mask_pitch_degrees": 20.75780281532945,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.7274560928345,
+            "cowl_gap_mm": 18.559012562036514,
+            "sightline_socket_to_cowl_gap_mm": 83.452507853508,
+            "mask_seat_to_cowl_gap_mm": 13.275956735014915,
+            "cowl_min_above_waist_mm": 299.560546875,
+            "left_sole_mm": -0.00041607970047152776,
+            "right_sole_mm": -0.00046103102135930385
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00046,
+            "mask_pitch_degrees": 20.93717394664188,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.76043236255646,
+            "cowl_gap_mm": 18.837671726942062,
+            "sightline_socket_to_cowl_gap_mm": 83.87087285518646,
+            "mask_seat_to_cowl_gap_mm": 13.556643389165401,
+            "cowl_min_above_waist_mm": 299.42619800567627,
+            "left_sole_mm": -0.0002763242150649603,
+            "right_sole_mm": -0.0004620203810645762
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.00032,
+            "mask_pitch_degrees": 21.128963079249885,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.78639018535614,
+            "cowl_gap_mm": 19.14174109697342,
+            "sightline_socket_to_cowl_gap_mm": 84.33535695075989,
+            "mask_seat_to_cowl_gap_mm": 13.860548846423626,
+            "cowl_min_above_waist_mm": 299.2701530456543,
+            "left_sole_mm": -0.00026281094278601813,
+            "right_sole_mm": -0.00031687275736658194
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00034,
+            "mask_pitch_degrees": 21.330613951795335,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.8044652938843,
+            "cowl_gap_mm": 19.46854032576084,
+            "sightline_socket_to_cowl_gap_mm": 84.84211564064026,
+            "mask_seat_to_cowl_gap_mm": 14.184274710714817,
+            "cowl_min_above_waist_mm": 299.09420013427734,
+            "left_sole_mm": -0.00034444556717971864,
+            "right_sole_mm": -0.0003330718811866973
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00038,
+            "mask_pitch_degrees": 21.539469811584464,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.8135699033737,
+            "cowl_gap_mm": 19.815171137452126,
+            "sightline_socket_to_cowl_gap_mm": 85.38742363452911,
+            "mask_seat_to_cowl_gap_mm": 14.525637961924076,
+            "cowl_min_above_waist_mm": 298.89988899230957,
+            "left_sole_mm": -0.0003224131148726883,
+            "right_sole_mm": -0.00038235728538893454
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00034,
+            "mask_pitch_degrees": 21.752921088682747,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.813361287117,
+            "cowl_gap_mm": 20.178252831101418,
+            "sightline_socket_to_cowl_gap_mm": 85.96687763929367,
+            "mask_seat_to_cowl_gap_mm": 14.880875125527382,
+            "cowl_min_above_waist_mm": 298.68876934051514,
+            "left_sole_mm": -0.0003428512229675107,
+            "right_sole_mm": -0.00028870815071968536
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00024,
+            "mask_pitch_degrees": 21.968264122452812,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.8031688928604,
+            "cowl_gap_mm": 20.554477348923683,
+            "sightline_socket_to_cowl_gap_mm": 86.57504618167877,
+            "mask_seat_to_cowl_gap_mm": 15.246694907546043,
+            "cowl_min_above_waist_mm": 298.46298694610596,
+            "left_sole_mm": -0.0001822351407554379,
+            "right_sole_mm": -0.00024419307464995654
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00038,
+            "mask_pitch_degrees": 22.182959865638654,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.7826201915741,
+            "cowl_gap_mm": 20.940441638231277,
+            "sightline_socket_to_cowl_gap_mm": 87.20682561397552,
+            "mask_seat_to_cowl_gap_mm": 15.620099380612373,
+            "cowl_min_above_waist_mm": 298.2245683670044,
+            "left_sole_mm": -0.0003778687016620097,
+            "right_sole_mm": -0.0002903900906403578
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00029,
+            "mask_pitch_degrees": 22.394582655780425,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.751789689064,
+            "cowl_gap_mm": 21.33268304169178,
+            "sightline_socket_to_cowl_gap_mm": 87.85581588745117,
+            "mask_seat_to_cowl_gap_mm": 15.997357666492462,
+            "cowl_min_above_waist_mm": 297.9757785797119,
+            "left_sole_mm": -0.00022502254637402075,
+            "right_sole_mm": -0.00029359134146034194
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00044,
+            "mask_pitch_degrees": 22.600816596792548,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.71104991436005,
+            "cowl_gap_mm": 21.727429702878,
+            "sightline_socket_to_cowl_gap_mm": 88.51636201143265,
+            "mask_seat_to_cowl_gap_mm": 15.548761002719402,
+            "cowl_min_above_waist_mm": 297.71900177001953,
+            "left_sole_mm": -0.00034859945685639104,
+            "right_sole_mm": -0.0004422545600846206
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00019,
+            0.00018
+          ],
+          "mask_pitch_degrees": [
+            -1.59784,
+            2.53644
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -114.47242,
+            -98.09801
+          ],
+          "cowl_gap_mm": [
+            36.20854,
+            47.06767
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            104.9522,
+            117.5153
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            27.75103,
+            37.37006
+          ],
+          "cowl_min_above_waist_mm": [
+            279.49274,
+            285.45797
+          ],
+          "left_sole_mm": [
+            -0.00017,
+            0.00019
+          ],
+          "right_sole_mm": [
+            -0.00019,
+            0.00018
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00096,
+            3.6458
+          ],
+          "mask_pitch_degrees": [
+            1.71294,
+            5.7733
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -142.02661,
+            -125.65103
+          ],
+          "cowl_gap_mm": [
+            38.62013,
+            49.65815
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            104.98618,
+            118.55083
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            30.27763,
+            39.09082
+          ],
+          "cowl_min_above_waist_mm": [
+            254.3546,
+            260.95366
+          ],
+          "left_sole_mm": [
+            -0.00075,
+            138.89202
+          ],
+          "right_sole_mm": [
+            -0.00096,
+            138.89185
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0002,
+            0.00027
+          ],
+          "mask_pitch_degrees": [
+            -0.88035,
+            2.44484
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -108.33371,
+            0.52097
+          ],
+          "cowl_gap_mm": [
+            26.59878,
+            46.66954
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            94.3946,
+            116.03433
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            19.06567,
+            37.14127
+          ],
+          "cowl_min_above_waist_mm": [
+            279.49274,
+            285.45797
+          ],
+          "left_sole_mm": [
+            -0.0002,
+            42.71687
+          ],
+          "right_sole_mm": [
+            -0.00014,
+            42.71663
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00082,
+            -0.0001
+          ],
+          "mask_pitch_degrees": [
+            -0.89499,
+            3.24131
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -101.16457,
+            -84.42482
+          ],
+          "cowl_gap_mm": [
+            36.71768,
+            47.29505
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            104.8655,
+            118.09557
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            28.2556,
+            37.81477
+          ],
+          "cowl_min_above_waist_mm": [
+            274.25015,
+            280.36642
+          ],
+          "left_sole_mm": [
+            -0.00056,
+            77.68641
+          ],
+          "right_sole_mm": [
+            -0.00082,
+            77.68631
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "b76b0dcf1dade059e322a577b5b465e34da1210c7d7bbb21d2b3a79f8cb046ec",
+    "triangles_by_section": {
+      "Azure sockets": 144,
+      "Gathered waist and fly": 180,
+      "billowed trouser": 468,
+      "open jerkin": 200,
+      "Y back brace": 25,
+      "Right crescent hand": 154,
+      "Mask seat": 104,
+      "Tucked cowl": 520,
+      "Left buckle boot": 230,
+      "crescent hand": 309,
+      "Gusseted thigh pocket": 44,
+      "Right buckle boot": 230,
+      "Flap and stud": 18,
+      "front brace": 24,
+      "bare arm": 420,
+      "Carved mask": 729,
+      "Left crescent hand": 155
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_412_pull": {
+        "frames": 65,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00066,
+            -2e-05
+          ],
+          "mask_pitch_degrees": [
+            20.01423,
+            24.89546
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -595.92655,
+            -307.16957
+          ],
+          "cowl_gap_mm": [
+            21.58511,
+            39.35154
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            86.13349,
+            108.42159
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            14.3777,
+            32.11658
+          ],
+          "cowl_min_above_waist_mm": [
+            257.61521,
+            306.11002
+          ],
+          "left_sole_mm": [
+            -0.00036,
+            0.00038
+          ],
+          "right_sole_mm": [
+            -0.00066,
+            3e-05
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00011,
+            "mask_pitch_degrees": 23.21081791286762,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.9265530109406,
+            "cowl_gap_mm": 39.35154154896736,
+            "sightline_socket_to_cowl_gap_mm": 108.42159390449524,
+            "mask_seat_to_cowl_gap_mm": 32.11658447980881,
+            "cowl_min_above_waist_mm": 261.58952713012695,
+            "left_sole_mm": 0.00026837696509574016,
+            "right_sole_mm": -0.00010734447641880251
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00015,
+            "mask_pitch_degrees": 23.410814999505185,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.6768989562988,
+            "cowl_gap_mm": 38.65010291337967,
+            "sightline_socket_to_cowl_gap_mm": 107.63424634933472,
+            "mask_seat_to_cowl_gap_mm": 31.4311645925045,
+            "cowl_min_above_waist_mm": 261.25943660736084,
+            "left_sole_mm": 7.297597903743736e-05,
+            "right_sole_mm": -0.00014648790624960384
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00016,
+            "mask_pitch_degrees": 23.603865041228183,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.3977406024933,
+            "cowl_gap_mm": 37.95027732849121,
+            "sightline_socket_to_cowl_gap_mm": 106.84754699468613,
+            "mask_seat_to_cowl_gap_mm": 30.749525874853134,
+            "cowl_min_above_waist_mm": 260.9269618988037,
+            "left_sole_mm": 0.0002295887355785453,
+            "right_sole_mm": -0.0001580635284881282
+          },
+          {
+            "frame": 3,
+            "floor_mm": -3e-05,
+            "mask_pitch_degrees": 23.788140143965748,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.0926542282104,
+            "cowl_gap_mm": 37.258993834257126,
+            "sightline_socket_to_cowl_gap_mm": 106.06882721185684,
+            "mask_seat_to_cowl_gap_mm": 30.078288167715073,
+            "cowl_min_above_waist_mm": 260.5949640274048,
+            "left_sole_mm": 0.00034040883178931836,
+            "right_sole_mm": -2.5894067334775173e-05
+          },
+          {
+            "frame": 4,
+            "floor_mm": -7e-05,
+            "mask_pitch_degrees": 23.962027049381845,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -594.7664976119995,
+            "cowl_gap_mm": 36.582931876182556,
+            "sightline_socket_to_cowl_gap_mm": 105.30539602041245,
+            "mask_seat_to_cowl_gap_mm": 29.42408248782158,
+            "cowl_min_above_waist_mm": 260.2670192718506,
+            "left_sole_mm": 0.000164850916917203,
+            "right_sole_mm": -6.595757895411225e-05
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00016,
+            "mask_pitch_degrees": 24.124063219172466,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -594.4243669509888,
+            "cowl_gap_mm": 35.92895343899727,
+            "sightline_socket_to_cowl_gap_mm": 104.56481575965881,
+            "mask_seat_to_cowl_gap_mm": 28.79343181848526,
+            "cowl_min_above_waist_mm": 259.94622707366943,
+            "left_sole_mm": 0.0003287695449216699,
+            "right_sole_mm": -0.00015930589825075003
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00018,
+            "mask_pitch_degrees": 24.272881477990797,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -594.0728485584259,
+            "cowl_gap_mm": 35.30321642756462,
+            "sightline_socket_to_cowl_gap_mm": 103.8537546992302,
+            "mask_seat_to_cowl_gap_mm": 28.192222118377686,
+            "cowl_min_above_waist_mm": 259.6355676651001,
+            "left_sole_mm": 0.00012281266492664145,
+            "right_sole_mm": -0.0001807987359825347
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00015,
+            "mask_pitch_degrees": 24.407501357958648,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -593.7183201313019,
+            "cowl_gap_mm": 34.71207618713379,
+            "sightline_socket_to_cowl_gap_mm": 103.1791940331459,
+            "mask_seat_to_cowl_gap_mm": 27.626534923911095,
+            "cowl_min_above_waist_mm": 259.3379020690918,
+            "left_sole_mm": 0.0002066614968043723,
+            "right_sole_mm": -0.0001494497894327651
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0002,
+            "mask_pitch_degrees": 24.526948148780583,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -593.3673679828644,
+            "cowl_gap_mm": 34.16113555431366,
+            "sightline_socket_to_cowl_gap_mm": 102.54732519388199,
+            "mask_seat_to_cowl_gap_mm": 27.101701125502586,
+            "cowl_min_above_waist_mm": 259.0564489364624,
+            "left_sole_mm": 0.00023899363554846786,
+            "right_sole_mm": -0.00019675144358188845
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0002,
+            "mask_pitch_degrees": 24.630458793109106,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -593.027263879776,
+            "cowl_gap_mm": 33.65578129887581,
+            "sightline_socket_to_cowl_gap_mm": 101.96422785520554,
+            "mask_seat_to_cowl_gap_mm": 26.62275917828083,
+            "cowl_min_above_waist_mm": 258.7937116622925,
+            "left_sole_mm": 0.00012129264348459401,
+            "right_sole_mm": -0.00019596282641032303
+          },
+          {
+            "frame": 10,
+            "floor_mm": -9e-05,
+            "mask_pitch_degrees": 24.717493679639432,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -592.7046239376068,
+            "cowl_gap_mm": 33.20080786943436,
+            "sightline_socket_to_cowl_gap_mm": 101.43556445837021,
+            "mask_seat_to_cowl_gap_mm": 26.194153353571892,
+            "cowl_min_above_waist_mm": 258.55207443237305,
+            "left_sole_mm": 0.0002130228295982306,
+            "right_sole_mm": -9.27566077280062e-05
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00022,
+            "mask_pitch_degrees": 24.78767375381031,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -592.4060940742493,
+            "cowl_gap_mm": 32.80070051550865,
+            "sightline_socket_to_cowl_gap_mm": 100.96634179353714,
+            "mask_seat_to_cowl_gap_mm": 25.82000568509102,
+            "cowl_min_above_waist_mm": 258.33427906036377,
+            "left_sole_mm": 0.00022024570967005275,
+            "right_sole_mm": -0.00021500875391211594
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00015,
+            "mask_pitch_degrees": 24.84063091792724,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -592.1375751495361,
+            "cowl_gap_mm": 32.45926275849342,
+            "sightline_socket_to_cowl_gap_mm": 100.56112706661224,
+            "mask_seat_to_cowl_gap_mm": 25.503717362880707,
+            "cowl_min_above_waist_mm": 258.142352104187,
+            "left_sole_mm": 0.00037729870427938295,
+            "right_sole_mm": -0.00014686241911476827
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00022,
+            "mask_pitch_degrees": 24.876275247690398,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.9045209884644,
+            "cowl_gap_mm": 32.17938169836998,
+            "sightline_socket_to_cowl_gap_mm": 100.22369772195816,
+            "mask_seat_to_cowl_gap_mm": 25.247931480407715,
+            "cowl_min_above_waist_mm": 257.97784328460693,
+            "left_sole_mm": 0.00032463674415339483,
+            "right_sole_mm": -0.00022267181520874146
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00026,
+            "mask_pitch_degrees": 24.894538778347872,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.711014509201,
+            "cowl_gap_mm": 31.963858753442764,
+            "sightline_socket_to_cowl_gap_mm": 99.9576523900032,
+            "mask_seat_to_cowl_gap_mm": 25.055082514882088,
+            "cowl_min_above_waist_mm": 257.84265995025635,
+            "left_sole_mm": 0.00014705685202898167,
+            "right_sole_mm": -0.0002593377530502039
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00031,
+            "mask_pitch_degrees": 24.89546336569204,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.5611088275909,
+            "cowl_gap_mm": 31.81464970111847,
+            "sightline_socket_to_cowl_gap_mm": 99.76544231176376,
+            "mask_seat_to_cowl_gap_mm": 24.926679208874702,
+            "cowl_min_above_waist_mm": 257.73799419403076,
+            "left_sole_mm": 0.00024102149609461776,
+            "right_sole_mm": -0.0003122191856164136
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00031,
+            "mask_pitch_degrees": 24.879232876910336,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.4568305015564,
+            "cowl_gap_mm": 31.732745468616486,
+            "sightline_socket_to_cowl_gap_mm": 99.64913129806519,
+            "mask_seat_to_cowl_gap_mm": 24.86354671418667,
+            "cowl_min_above_waist_mm": 257.66468048095703,
+            "left_sole_mm": 7.340082675000303e-05,
+            "right_sole_mm": -0.0003097434841947688
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00035,
+            "mask_pitch_degrees": 24.845987482594857,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.3998782634735,
+            "cowl_gap_mm": 31.719081103801727,
+            "sightline_socket_to_cowl_gap_mm": 99.61008280515671,
+            "mask_seat_to_cowl_gap_mm": 24.866297841072083,
+            "cowl_min_above_waist_mm": 257.62367248535156,
+            "left_sole_mm": 0.00022277549760474358,
+            "right_sole_mm": -0.0003549114921952423
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0003,
+            "mask_pitch_degrees": 24.796068852130865,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.3900434970856,
+            "cowl_gap_mm": 31.773369759321213,
+            "sightline_socket_to_cowl_gap_mm": 99.64870661497116,
+            "mask_seat_to_cowl_gap_mm": 24.934642016887665,
+            "cowl_min_above_waist_mm": 257.61520862579346,
+            "left_sole_mm": 0.00023333731746788544,
+            "right_sole_mm": -0.00029926980005257064
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00043,
+            "mask_pitch_degrees": 24.729799467669228,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.4265513420105,
+            "cowl_gap_mm": 31.895112246274948,
+            "sightline_socket_to_cowl_gap_mm": 99.76498037576675,
+            "mask_seat_to_cowl_gap_mm": 25.0676479190588,
+            "cowl_min_above_waist_mm": 257.63964653015137,
+            "left_sole_mm": 8.606755841356062e-05,
+            "right_sole_mm": -0.0004293254960430204
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00042,
+            "mask_pitch_degrees": 24.647520149847182,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.4713740348816,
+            "cowl_gap_mm": 32.08121284842491,
+            "sightline_socket_to_cowl_gap_mm": 99.95640069246292,
+            "mask_seat_to_cowl_gap_mm": 25.262614712119102,
+            "cowl_min_above_waist_mm": 257.7033042907715,
+            "left_sole_mm": 0.00015405549902425264,
+            "right_sole_mm": -0.0004156576665081957
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00038,
+            "mask_pitch_degrees": 24.544715929298242,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -589.7909700870514,
+            "cowl_gap_mm": 32.25168585777283,
+            "sightline_socket_to_cowl_gap_mm": 100.1562774181366,
+            "mask_seat_to_cowl_gap_mm": 25.450240820646286,
+            "cowl_min_above_waist_mm": 258.1385374069214,
+            "left_sole_mm": 0.00011418399026297266,
+            "right_sole_mm": -0.00038042674077587435
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00035,
+            "mask_pitch_degrees": 24.42010408465398,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -585.5690836906433,
+            "cowl_gap_mm": 32.369475811719894,
+            "sightline_socket_to_cowl_gap_mm": 100.33193230628967,
+            "mask_seat_to_cowl_gap_mm": 25.597814470529556,
+            "cowl_min_above_waist_mm": 259.0906620025635,
+            "left_sole_mm": 0.0001685317982946799,
+            "right_sole_mm": -0.000350240952684544
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00044,
+            "mask_pitch_degrees": 24.275440868555382,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -578.9699852466583,
+            "cowl_gap_mm": 32.44364261627197,
+            "sightline_socket_to_cowl_gap_mm": 100.48635303974152,
+            "mask_seat_to_cowl_gap_mm": 25.71244165301323,
+            "cowl_min_above_waist_mm": 260.5065107345581,
+            "left_sole_mm": 0.00025431967287659063,
+            "right_sole_mm": -0.00044329578940960346
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00034,
+            "mask_pitch_degrees": 24.112597289049003,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -570.1381266117096,
+            "cowl_gap_mm": 32.483331859111786,
+            "sightline_socket_to_cowl_gap_mm": 100.62029212713242,
+            "mask_seat_to_cowl_gap_mm": 25.800591334700584,
+            "cowl_min_above_waist_mm": 262.3305320739746,
+            "left_sole_mm": 8.072191803876194e-06,
+            "right_sole_mm": -0.00033659296150290174
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00037,
+            "mask_pitch_degrees": 23.933455082091115,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -559.2195093631744,
+            "cowl_gap_mm": 32.49705955386162,
+            "sightline_socket_to_cowl_gap_mm": 100.73284804821014,
+            "mask_seat_to_cowl_gap_mm": 25.868358090519905,
+            "cowl_min_above_waist_mm": 264.5057439804077,
+            "left_sole_mm": 5.6327053243876435e-05,
+            "right_sole_mm": -0.0003737035854101123
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00037,
+            "mask_pitch_degrees": 23.739896224057915,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -546.3764071464539,
+            "cowl_gap_mm": 32.49333053827286,
+            "sightline_socket_to_cowl_gap_mm": 100.8225828409195,
+            "mask_seat_to_cowl_gap_mm": 25.92131681740284,
+            "cowl_min_above_waist_mm": 266.97492599487305,
+            "left_sole_mm": 5.2707989084410656e-05,
+            "right_sole_mm": -0.0003722991550603183
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00037,
+            "mask_pitch_degrees": 23.53378202255675,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -531.8002216517925,
+            "cowl_gap_mm": 32.48003497719765,
+            "sightline_socket_to_cowl_gap_mm": 100.88793933391571,
+            "mask_seat_to_cowl_gap_mm": 25.965046137571335,
+            "cowl_min_above_waist_mm": 269.6802616119385,
+            "left_sole_mm": 6.109721084612829e-05,
+            "right_sole_mm": -0.0003729041395672539
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0004,
+            "mask_pitch_degrees": 23.31695125794112,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -515.7182924449444,
+            "cowl_gap_mm": 32.464414834976196,
+            "sightline_socket_to_cowl_gap_mm": 100.92753171920776,
+            "mask_seat_to_cowl_gap_mm": 26.004409417510033,
+            "cowl_min_above_waist_mm": 272.56476879119873,
+            "left_sole_mm": 0.00010188617238782172,
+            "right_sole_mm": -0.00040262546008307254
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00056,
+            "mask_pitch_degrees": 23.091175747138983,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -498.394887894392,
+            "cowl_gap_mm": 32.45309367775917,
+            "sightline_socket_to_cowl_gap_mm": 100.94096511602402,
+            "mask_seat_to_cowl_gap_mm": 26.043863967061043,
+            "cowl_min_above_waist_mm": 275.57289600372314,
+            "left_sole_mm": -8.843750265441486e-05,
+            "right_sole_mm": -0.0005626454822049709
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00035,
+            "mask_pitch_degrees": 22.858338572072896,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -480.1293406635523,
+            "cowl_gap_mm": 32.45199844241142,
+            "sightline_socket_to_cowl_gap_mm": 100.89002549648285,
+            "mask_seat_to_cowl_gap_mm": 26.08746476471424,
+            "cowl_min_above_waist_mm": 278.65076065063477,
+            "left_sole_mm": 1.0318387921870453e-05,
+            "right_sole_mm": -0.00035315053992235335
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00041,
+            "mask_pitch_degrees": 22.620213292089833,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -461.24772168695927,
+            "cowl_gap_mm": 32.466232776641846,
+            "sightline_socket_to_cowl_gap_mm": 100.8087769150734,
+            "mask_seat_to_cowl_gap_mm": 26.13864280283451,
+            "cowl_min_above_waist_mm": 281.74686431884766,
+            "left_sole_mm": -0.00015022067145764595,
+            "right_sole_mm": -0.00040573854676040355
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00062,
+            "mask_pitch_degrees": 22.378774848854025,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -442.09459982812405,
+            "cowl_gap_mm": 31.47679939866066,
+            "sightline_socket_to_cowl_gap_mm": 100.70840269327164,
+            "mask_seat_to_cowl_gap_mm": 25.198930874466896,
+            "cowl_min_above_waist_mm": 284.8118543624878,
+            "left_sole_mm": -0.00010629338476064731,
+            "right_sole_mm": -0.0006163065791042754
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00036,
+            "mask_pitch_degrees": 22.13605979443854,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -423.02212305366993,
+            "cowl_gap_mm": 30.188249424099922,
+            "sightline_socket_to_cowl_gap_mm": 99.48734939098358,
+            "mask_seat_to_cowl_gap_mm": 23.800203576683998,
+            "cowl_min_above_waist_mm": 287.7999544143677,
+            "left_sole_mm": -0.00015360959082499903,
+            "right_sole_mm": -0.00036493679544946644
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00052,
+            "mask_pitch_degrees": 21.89433628655712,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -404.381244443357,
+            "cowl_gap_mm": 28.943192213773727,
+            "sightline_socket_to_cowl_gap_mm": 97.86701202392578,
+            "mask_seat_to_cowl_gap_mm": 22.437352687120438,
+            "cowl_min_above_waist_mm": 290.6684875488281,
+            "left_sole_mm": -0.00017141542230092455,
+            "right_sole_mm": -0.0005151709956408013
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00038,
+            "mask_pitch_degrees": 21.65592573570891,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -386.5120392292738,
+            "cowl_gap_mm": 27.75854617357254,
+            "sightline_socket_to_cowl_gap_mm": 96.11381590366364,
+            "mask_seat_to_cowl_gap_mm": 21.129285916686058,
+            "cowl_min_above_waist_mm": 293.37823390960693,
+            "left_sole_mm": -0.00017573364630152355,
+            "right_sole_mm": -0.000382497375994717
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00066,
+            "mask_pitch_degrees": 21.423396705018707,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -369.7400577366352,
+            "cowl_gap_mm": 26.65039524435997,
+            "sightline_socket_to_cowl_gap_mm": 94.42585706710815,
+            "mask_seat_to_cowl_gap_mm": 19.894426688551903,
+            "cowl_min_above_waist_mm": 295.8930730819702,
+            "left_sole_mm": -0.00014042910834177746,
+            "right_sole_mm": -0.0006566509682670585
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00044,
+            "mask_pitch_degrees": 21.199546057654626,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -354.37311604619026,
+            "cowl_gap_mm": 25.632914155721664,
+            "sightline_socket_to_cowl_gap_mm": 92.83185005187988,
+            "mask_seat_to_cowl_gap_mm": 18.750596791505814,
+            "cowl_min_above_waist_mm": 298.1799840927124,
+            "left_sole_mm": -0.0001886339475731802,
+            "right_sole_mm": -0.0004358739715826232
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00045,
+            "mask_pitch_degrees": 20.98727763007426,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -340.7015688717365,
+            "cowl_gap_mm": 24.718303233385086,
+            "sightline_socket_to_cowl_gap_mm": 91.36074036359787,
+            "mask_seat_to_cowl_gap_mm": 17.71553047001362,
+            "cowl_min_above_waist_mm": 300.20880699157715,
+            "left_sole_mm": -0.0002519076929274888,
+            "right_sole_mm": -0.00045481908728106646
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00036,
+            "mask_pitch_degrees": 20.789713603994283,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -329.0012665092945,
+            "cowl_gap_mm": 23.917213082313538,
+            "sightline_socket_to_cowl_gap_mm": 90.04207700490952,
+            "mask_seat_to_cowl_gap_mm": 16.80692471563816,
+            "cowl_min_above_waist_mm": 301.95152759552,
+            "left_sole_mm": -0.0002151744524780952,
+            "right_sole_mm": -0.0003577599159143574
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00038,
+            "mask_pitch_degrees": 20.609916464635795,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -319.53777745366096,
+            "cowl_gap_mm": 23.23935553431511,
+            "sightline_socket_to_cowl_gap_mm": 88.90487253665924,
+            "mask_seat_to_cowl_gap_mm": 16.04030467569828,
+            "cowl_min_above_waist_mm": 303.38072776794434,
+            "left_sole_mm": -0.00015426809341079206,
+            "right_sole_mm": -0.00037824088394700084
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00033,
+            "mask_pitch_degrees": 20.451023948872198,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -312.5721365213394,
+            "cowl_gap_mm": 22.69277162849903,
+            "sightline_socket_to_cowl_gap_mm": 87.97990530729294,
+            "mask_seat_to_cowl_gap_mm": 15.429788269102573,
+            "cowl_min_above_waist_mm": 304.4699430465698,
+            "left_sole_mm": -0.0003160911319355364,
+            "right_sole_mm": -0.00033203036764462013
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00035,
+            "mask_pitch_degrees": 20.316192929881044,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -308.3670288324356,
+            "cowl_gap_mm": 22.28664979338646,
+            "sightline_socket_to_cowl_gap_mm": 87.29498088359833,
+            "mask_seat_to_cowl_gap_mm": 14.990157447755337,
+            "cowl_min_above_waist_mm": 305.1912784576416,
+            "left_sole_mm": -0.00027087986609330983,
+            "right_sole_mm": -0.0003478623966657324
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0005,
+            "mask_pitch_degrees": 20.208102762599538,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.169571518898,
+            "cowl_gap_mm": 22.030701860785484,
+            "sightline_socket_to_cowl_gap_mm": 86.87347173690796,
+            "mask_seat_to_cowl_gap_mm": 14.736063778400421,
+            "cowl_min_above_waist_mm": 305.51815032958984,
+            "left_sole_mm": -0.0003552153771124722,
+            "right_sole_mm": -0.0004960655815011705
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00034,
+            "mask_pitch_degrees": 20.12443193790524,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.21090734004974,
+            "cowl_gap_mm": 21.859411150217056,
+            "sightline_socket_to_cowl_gap_mm": 86.59706264734268,
+            "mask_seat_to_cowl_gap_mm": 14.583460986614227,
+            "cowl_min_above_waist_mm": 305.6715726852417,
+            "left_sole_mm": -0.0002113370101142209,
+            "right_sole_mm": -0.00033765161333576543
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00028,
+            "mask_pitch_degrees": 20.063628002603487,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.2544187307358,
+            "cowl_gap_mm": 21.728184074163437,
+            "sightline_socket_to_cowl_gap_mm": 86.38346940279007,
+            "mask_seat_to_cowl_gap_mm": 14.472708106040955,
+            "cowl_min_above_waist_mm": 305.80341815948486,
+            "left_sole_mm": -0.00028309466415521456,
+            "right_sole_mm": -0.00026588625701151614
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00025,
+            "mask_pitch_degrees": 20.026681319235887,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.3001652956009,
+            "cowl_gap_mm": 21.63819596171379,
+            "sightline_socket_to_cowl_gap_mm": 86.23407781124115,
+            "mask_seat_to_cowl_gap_mm": 14.403841458261013,
+            "cowl_min_above_waist_mm": 305.9130907058716,
+            "left_sole_mm": -4.886481974608614e-05,
+            "right_sole_mm": -0.00025194475483658607
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00026,
+            "mask_pitch_degrees": 20.014225848081306,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.3478490114212,
+            "cowl_gap_mm": 21.590422838926315,
+            "sightline_socket_to_cowl_gap_mm": 86.15050464868546,
+            "mask_seat_to_cowl_gap_mm": 14.377695508301258,
+            "cowl_min_above_waist_mm": 305.99915981292725,
+            "left_sole_mm": -7.526642775701475e-05,
+            "right_sole_mm": -0.00026256071805619285
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00023,
+            "mask_pitch_degrees": 20.026599958422572,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.3972016572952,
+            "cowl_gap_mm": 21.585112437605858,
+            "sightline_socket_to_cowl_gap_mm": 86.13349497318268,
+            "mask_seat_to_cowl_gap_mm": 14.394806697964668,
+            "cowl_min_above_waist_mm": 306.0610294342041,
+            "left_sole_mm": -0.00021242038883428904,
+            "right_sole_mm": -0.00022784470843362215
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00037,
+            "mask_pitch_degrees": 20.063758081602316,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.44773149490356,
+            "cowl_gap_mm": 21.622588858008385,
+            "sightline_socket_to_cowl_gap_mm": 86.18280291557312,
+            "mask_seat_to_cowl_gap_mm": 14.455033466219902,
+            "cowl_min_above_waist_mm": 306.09822273254395,
+            "left_sole_mm": -0.00022392669052351266,
+            "right_sole_mm": -0.00037461285273820977
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00013,
+            "mask_pitch_degrees": 20.12518917345982,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.49866366386414,
+            "cowl_gap_mm": 21.702365949749947,
+            "sightline_socket_to_cowl_gap_mm": 86.29802614450455,
+            "mask_seat_to_cowl_gap_mm": 14.558086171746254,
+            "cowl_min_above_waist_mm": 306.1100244522095,
+            "left_sole_mm": -0.00013197814041632228,
+            "right_sole_mm": -7.595230044898926e-05
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00027,
+            "mask_pitch_degrees": 20.210164561694988,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.54922330379486,
+            "cowl_gap_mm": 21.823285147547722,
+            "sightline_socket_to_cowl_gap_mm": 86.47744357585907,
+            "mask_seat_to_cowl_gap_mm": 14.702465385198593,
+            "cowl_min_above_waist_mm": 306.0966730117798,
+            "left_sole_mm": -0.00018537213009039988,
+            "right_sole_mm": -0.00026588625701151614
+          },
+          {
+            "frame": 52,
+            "floor_mm": -8e-05,
+            "mask_pitch_degrees": 20.317561575267963,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.5985163450241,
+            "cowl_gap_mm": 21.984441205859184,
+            "sightline_socket_to_cowl_gap_mm": 86.71916276216507,
+            "mask_seat_to_cowl_gap_mm": 14.887131750583649,
+            "cowl_min_above_waist_mm": 306.0581684112549,
+            "left_sole_mm": 2.050188641078421e-05,
+            "right_sole_mm": -7.537607871199725e-05
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00015,
+            "mask_pitch_degrees": 20.44586143616389,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.6454848051071,
+            "cowl_gap_mm": 22.184008732438087,
+            "sightline_socket_to_cowl_gap_mm": 87.0206281542778,
+            "mask_seat_to_cowl_gap_mm": 15.110117383301258,
+            "cowl_min_above_waist_mm": 305.99474906921387,
+            "left_sole_mm": -6.832368626419338e-05,
+            "right_sole_mm": -0.00015003314501882414
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00018,
+            "mask_pitch_degrees": 20.593257709803332,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.68883228302,
+            "cowl_gap_mm": 22.42002636194229,
+            "sightline_socket_to_cowl_gap_mm": 87.37894892692566,
+            "mask_seat_to_cowl_gap_mm": 15.369165688753128,
+            "cowl_min_above_waist_mm": 305.90713024139404,
+            "left_sole_mm": -0.00018284814018443285,
+            "right_sole_mm": -0.00015818235965525673
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00018,
+            "mask_pitch_degrees": 20.75780281532945,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.72747099399567,
+            "cowl_gap_mm": 22.69013412296772,
+            "sightline_socket_to_cowl_gap_mm": 87.79017627239227,
+            "mask_seat_to_cowl_gap_mm": 15.661407262086868,
+            "cowl_min_above_waist_mm": 305.79590797424316,
+            "left_sole_mm": -0.0001774019438016694,
+            "right_sole_mm": -0.0001790990609151777
+          },
+          {
+            "frame": 56,
+            "floor_mm": -9e-05,
+            "mask_pitch_degrees": 20.93717394664188,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.76044726371765,
+            "cowl_gap_mm": 22.991565987467766,
+            "sightline_socket_to_cowl_gap_mm": 88.25010061264038,
+            "mask_seat_to_cowl_gap_mm": 15.984179452061653,
+            "cowl_min_above_waist_mm": 305.66227436065674,
+            "left_sole_mm": 3.304450046925922e-06,
+            "right_sole_mm": -8.693189101904863e-05
+          },
+          {
+            "frame": 57,
+            "floor_mm": -2e-05,
+            "mask_pitch_degrees": 21.128963079249885,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.78639018535614,
+            "cowl_gap_mm": 23.32133986055851,
+            "sightline_socket_to_cowl_gap_mm": 88.75452727079391,
+            "mask_seat_to_cowl_gap_mm": 16.33591204881668,
+            "cowl_min_above_waist_mm": 305.5070638656616,
+            "left_sole_mm": 2.2668558585792198e-05,
+            "right_sole_mm": -1.526731807643955e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": -9e-05,
+            "mask_pitch_degrees": 21.330613951795335,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.80449509620667,
+            "cowl_gap_mm": 23.67617003619671,
+            "sightline_socket_to_cowl_gap_mm": 89.29837495088577,
+            "mask_seat_to_cowl_gap_mm": 16.713665798306465,
+            "cowl_min_above_waist_mm": 305.3319454193115,
+            "left_sole_mm": -2.5565128680682392e-05,
+            "right_sole_mm": -9.043930049301707e-05
+          },
+          {
+            "frame": 59,
+            "floor_mm": -4e-05,
+            "mask_pitch_degrees": 21.539469811584464,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.8136146068573,
+            "cowl_gap_mm": 24.052858352661133,
+            "sightline_socket_to_cowl_gap_mm": 89.87630903720856,
+            "mask_seat_to_cowl_gap_mm": 17.11442694067955,
+            "cowl_min_above_waist_mm": 305.13882637023926,
+            "left_sole_mm": 4.986752344393608e-05,
+            "right_sole_mm": -4.2451674175936205e-05
+          },
+          {
+            "frame": 60,
+            "floor_mm": -7e-05,
+            "mask_pitch_degrees": 21.752921088682747,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.8134208917618,
+            "cowl_gap_mm": 24.447359144687653,
+            "sightline_socket_to_cowl_gap_mm": 90.48288315534592,
+            "mask_seat_to_cowl_gap_mm": 17.534613609313965,
+            "cowl_min_above_waist_mm": 304.9287796020508,
+            "left_sole_mm": -7.159141546253522e-05,
+            "right_sole_mm": 2.5028441541508073e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": -2e-05,
+            "mask_pitch_degrees": 21.968264122452812,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.8032284975052,
+            "cowl_gap_mm": 24.855781346559525,
+            "sightline_socket_to_cowl_gap_mm": 91.1121517419815,
+            "mask_seat_to_cowl_gap_mm": 17.970306798815727,
+            "cowl_min_above_waist_mm": 304.70407009124756,
+            "left_sole_mm": 1.1832554491775227e-05,
+            "right_sole_mm": -1.547977035443182e-05
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00014,
+            "mask_pitch_degrees": 22.182959865638654,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.7826350927353,
+            "cowl_gap_mm": 25.27448534965515,
+            "sightline_socket_to_cowl_gap_mm": 91.75657480955124,
+            "mask_seat_to_cowl_gap_mm": 18.417805433273315,
+            "cowl_min_above_waist_mm": 304.4668436050415,
+            "left_sole_mm": -0.00013689890465684584,
+            "right_sole_mm": -9.043930049301707e-05
+          },
+          {
+            "frame": 63,
+            "floor_mm": -2e-05,
+            "mask_pitch_degrees": 22.394582655780425,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.7518790960312,
+            "cowl_gap_mm": 25.699272751808167,
+            "sightline_socket_to_cowl_gap_mm": 92.40849316120148,
+            "mask_seat_to_cowl_gap_mm": 18.872756510972977,
+            "cowl_min_above_waist_mm": 304.2193651199341,
+            "left_sole_mm": -1.6668082025717013e-05,
+            "right_sole_mm": 2.2653580344922375e-05
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00016,
+            "mask_pitch_degrees": 22.600816596792548,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.71107971668243,
+            "cowl_gap_mm": 26.126191020011902,
+            "sightline_socket_to_cowl_gap_mm": 93.06146949529648,
+            "mask_seat_to_cowl_gap_mm": 19.331198185682297,
+            "cowl_min_above_waist_mm": 303.96389961242676,
+            "left_sole_mm": -0.0001559210431878455,
+            "right_sole_mm": -0.00012245629932294833
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            2e-05,
+            0.00041
+          ],
+          "mask_pitch_degrees": [
+            -1.59784,
+            2.53644
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -114.47238,
+            -98.09797
+          ],
+          "cowl_gap_mm": [
+            39.85111,
+            49.84033
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            104.52179,
+            118.67786
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            31.92252,
+            41.95004
+          ],
+          "cowl_min_above_waist_mm": [
+            285.76815,
+            291.73625
+          ],
+          "left_sole_mm": [
+            3e-05,
+            0.00044
+          ],
+          "right_sole_mm": [
+            2e-05,
+            0.00042
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0006,
+            3.64605
+          ],
+          "mask_pitch_degrees": [
+            1.71294,
+            5.7733
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -142.02653,
+            -125.65103
+          ],
+          "cowl_gap_mm": [
+            41.6308,
+            52.47109
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            104.39102,
+            118.18239
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            31.81648,
+            44.37809
+          ],
+          "cowl_min_above_waist_mm": [
+            260.51176,
+            267.1504
+          ],
+          "left_sole_mm": [
+            -0.00046,
+            138.89213
+          ],
+          "right_sole_mm": [
+            -0.0006,
+            138.89208
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            5e-05,
+            0.00045
+          ],
+          "mask_pitch_degrees": [
+            -0.88035,
+            2.44484
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -108.33365,
+            0.52104
+          ],
+          "cowl_gap_mm": [
+            29.76158,
+            48.81322
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            93.8898,
+            118.47402
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            22.97035,
+            41.97548
+          ],
+          "cowl_min_above_waist_mm": [
+            285.76815,
+            291.73625
+          ],
+          "left_sole_mm": [
+            5e-05,
+            42.71704
+          ],
+          "right_sole_mm": [
+            9e-05,
+            42.71683
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00048,
+            -3e-05
+          ],
+          "mask_pitch_degrees": [
+            -0.89499,
+            3.24131
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -101.16451,
+            -84.42476
+          ],
+          "cowl_gap_mm": [
+            40.27973,
+            50.1074
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            104.40721,
+            118.83318
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            31.92878,
+            42.4493
+          ],
+          "cowl_min_above_waist_mm": [
+            280.51412,
+            286.64231
+          ],
+          "left_sole_mm": [
+            -0.00042,
+            77.68661
+          ],
+          "right_sole_mm": [
+            -0.00048,
+            77.68652
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "8d61cdd6c23e39a057ab0b20e464dcabcada99ee36606e1f8704caa6cc0fed5d",
+    "triangles_by_section": {
+      "Azure sockets": 12,
+      "Gathered waist and fly": 23,
+      "billowed trouser": 136,
+      "open jerkin": 48,
+      "Y back brace": 17,
+      "Right crescent hand": 30,
+      "Mask seat": 28,
+      "Tucked cowl": 56,
+      "Left buckle boot": 44,
+      "crescent hand": 62,
+      "Gusseted thigh pocket": 20,
+      "Right buckle boot": 44,
+      "Flap and stud": 10,
+      "front brace": 16,
+      "bare arm": 112,
+      "Carved mask": 96,
+      "Left crescent hand": 32
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_412_pull": {
+        "frames": 65,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00072,
+            -8e-05
+          ],
+          "mask_pitch_degrees": [
+            20.01423,
+            24.89546
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -595.92655,
+            -307.16957
+          ],
+          "cowl_gap_mm": [
+            25.81643,
+            52.08601
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            91.31391,
+            118.08289
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            12.69688,
+            29.87585
+          ],
+          "cowl_min_above_waist_mm": [
+            252.39968,
+            300.78399
+          ],
+          "left_sole_mm": [
+            -0.00043,
+            0.00034
+          ],
+          "right_sole_mm": [
+            -0.00072,
+            -4e-05
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00017,
+            "mask_pitch_degrees": 23.21081791286762,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.9265530109406,
+            "cowl_gap_mm": 52.086006850004196,
+            "sightline_socket_to_cowl_gap_mm": 117.73314327001572,
+            "mask_seat_to_cowl_gap_mm": 26.94983407855034,
+            "cowl_min_above_waist_mm": 256.34443759918213,
+            "left_sole_mm": 0.00023780501123837894,
+            "right_sole_mm": -0.00017042640365616535
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00021,
+            "mask_pitch_degrees": 23.410814999505185,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.6768989562988,
+            "cowl_gap_mm": 51.41107738018036,
+            "sightline_socket_to_cowl_gap_mm": 118.08288842439651,
+            "mask_seat_to_cowl_gap_mm": 27.323421090841293,
+            "cowl_min_above_waist_mm": 256.01673126220703,
+            "left_sole_mm": 3.373457957422943e-05,
+            "right_sole_mm": -0.0002135073486897454
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00023,
+            "mask_pitch_degrees": 23.603865041228183,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.3977406024933,
+            "cowl_gap_mm": 50.74159801006317,
+            "sightline_socket_to_cowl_gap_mm": 117.5035759806633,
+            "mask_seat_to_cowl_gap_mm": 27.69453637301922,
+            "cowl_min_above_waist_mm": 255.68652153015137,
+            "left_sole_mm": 0.0001924063326441683,
+            "right_sole_mm": -0.0002254803632695257
+          },
+          {
+            "frame": 3,
+            "floor_mm": -9e-05,
+            "mask_pitch_degrees": 23.788140143965748,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -595.0926542282104,
+            "cowl_gap_mm": 50.083909183740616,
+            "sightline_socket_to_cowl_gap_mm": 116.9338971376419,
+            "mask_seat_to_cowl_gap_mm": 28.05880643427372,
+            "cowl_min_above_waist_mm": 255.35690784454346,
+            "left_sole_mm": 0.00030517711024913297,
+            "right_sole_mm": -8.836195775074884e-05
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00012,
+            "mask_pitch_degrees": 23.962027049381845,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -594.7664976119995,
+            "cowl_gap_mm": 49.44424703717232,
+            "sightline_socket_to_cowl_gap_mm": 116.37935042381287,
+            "mask_seat_to_cowl_gap_mm": 28.41206267476082,
+            "cowl_min_above_waist_mm": 255.03134727478027,
+            "left_sole_mm": 0.00013059454317954078,
+            "right_sole_mm": -0.0001239100697603135
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00023,
+            "mask_pitch_degrees": 24.124063219172466,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -594.4243669509888,
+            "cowl_gap_mm": 48.828668892383575,
+            "sightline_socket_to_cowl_gap_mm": 115.84503203630447,
+            "mask_seat_to_cowl_gap_mm": 28.750207275152206,
+            "cowl_min_above_waist_mm": 254.71293926239014,
+            "left_sole_mm": 0.0002941879131412861,
+            "right_sole_mm": -0.00023293583240047155
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.00026,
+            "mask_pitch_degrees": 24.272881477990797,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -594.0728485584259,
+            "cowl_gap_mm": 48.24294522404671,
+            "sightline_socket_to_cowl_gap_mm": 115.33591896295547,
+            "mask_seat_to_cowl_gap_mm": 29.069237411022186,
+            "cowl_min_above_waist_mm": 254.40454483032227,
+            "left_sole_mm": 8.0645222055864e-05,
+            "right_sole_mm": -0.00025778825829547714
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00022,
+            "mask_pitch_degrees": 24.407501357958648,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -593.7183201313019,
+            "cowl_gap_mm": 47.69267141819,
+            "sightline_socket_to_cowl_gap_mm": 114.85657840967178,
+            "mask_seat_to_cowl_gap_mm": 29.36551347374916,
+            "cowl_min_above_waist_mm": 254.10902500152588,
+            "left_sole_mm": 0.00017146587083516351,
+            "right_sole_mm": -0.00021502427216546494
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00026,
+            "mask_pitch_degrees": 24.526948148780583,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -593.3673679828644,
+            "cowl_gap_mm": 47.182682901620865,
+            "sightline_socket_to_cowl_gap_mm": 114.41122740507126,
+            "mask_seat_to_cowl_gap_mm": 29.635336250066757,
+            "cowl_min_above_waist_mm": 253.8297176361084,
+            "left_sole_mm": 0.00020470116623982904,
+            "right_sole_mm": -0.0002598333708192513
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00026,
+            "mask_pitch_degrees": 24.630458793109106,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -593.027263879776,
+            "cowl_gap_mm": 46.71826958656311,
+            "sightline_socket_to_cowl_gap_mm": 114.00376260280609,
+            "mask_seat_to_cowl_gap_mm": 29.875852167606354,
+            "cowl_min_above_waist_mm": 253.5688877105713,
+            "left_sole_mm": 8.33879312267527e-05,
+            "right_sole_mm": -0.0002620429881972086
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00017,
+            "mask_pitch_degrees": 24.717493679639432,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -592.7046239376068,
+            "cowl_gap_mm": 46.30359634757042,
+            "sightline_socket_to_cowl_gap_mm": 113.63787204027176,
+            "mask_seat_to_cowl_gap_mm": 29.670702293515205,
+            "cowl_min_above_waist_mm": 253.32915782928467,
+            "left_sole_mm": 0.00017771891691609198,
+            "right_sole_mm": -0.00016577251926719327
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00029,
+            "mask_pitch_degrees": 24.78767375381031,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -592.4060940742493,
+            "cowl_gap_mm": 45.94247415661812,
+            "sightline_socket_to_cowl_gap_mm": 113.31627517938614,
+            "mask_seat_to_cowl_gap_mm": 29.241563752293587,
+            "cowl_min_above_waist_mm": 253.1130313873291,
+            "left_sole_mm": 0.00017609148983410705,
+            "right_sole_mm": -0.00029001142820561654
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00022,
+            "mask_pitch_degrees": 24.84063091792724,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -592.1375751495361,
+            "cowl_gap_mm": 45.638520270586014,
+            "sightline_socket_to_cowl_gap_mm": 113.04198950529099,
+            "mask_seat_to_cowl_gap_mm": 28.874758630990982,
+            "cowl_min_above_waist_mm": 252.9226541519165,
+            "left_sole_mm": 0.0003420308587465115,
+            "right_sole_mm": -0.00021872247657483967
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0003,
+            "mask_pitch_degrees": 24.876275247690398,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.9045209884644,
+            "cowl_gap_mm": 45.394428074359894,
+            "sightline_socket_to_cowl_gap_mm": 112.81703412532806,
+            "mask_seat_to_cowl_gap_mm": 28.57334539294243,
+            "cowl_min_above_waist_mm": 252.75933742523193,
+            "left_sole_mm": 0.0002869486195322679,
+            "right_sole_mm": -0.0002956516027552425
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00033,
+            "mask_pitch_degrees": 24.894538778347872,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.711014509201,
+            "cowl_gap_mm": 45.212872326374054,
+            "sightline_socket_to_cowl_gap_mm": 112.64325678348541,
+            "mask_seat_to_cowl_gap_mm": 28.340132907032967,
+            "cowl_min_above_waist_mm": 252.6252269744873,
+            "left_sole_mm": 0.00011186122605977289,
+            "right_sole_mm": -0.0003294998123237747
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00038,
+            "mask_pitch_degrees": 24.89546336569204,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.5611088275909,
+            "cowl_gap_mm": 45.095305889844894,
+            "sightline_socket_to_cowl_gap_mm": 112.52232640981674,
+            "mask_seat_to_cowl_gap_mm": 28.177030384540558,
+            "cowl_min_above_waist_mm": 252.52139568328857,
+            "left_sole_mm": 0.00020488661789386242,
+            "right_sole_mm": -0.0003844764364657749
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00037,
+            "mask_pitch_degrees": 24.879232876910336,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.4568305015564,
+            "cowl_gap_mm": 45.04303261637688,
+            "sightline_socket_to_cowl_gap_mm": 112.45480924844742,
+            "mask_seat_to_cowl_gap_mm": 28.08530069887638,
+            "cowl_min_above_waist_mm": 252.44879722595215,
+            "left_sole_mm": 3.0113668003650673e-05,
+            "right_sole_mm": -0.00037430646671055
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00043,
+            "mask_pitch_degrees": 24.845987482594857,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.3998782634735,
+            "cowl_gap_mm": 45.056894421577454,
+            "sightline_socket_to_cowl_gap_mm": 112.44167387485504,
+            "mask_seat_to_cowl_gap_mm": 28.065891936421394,
+            "cowl_min_above_waist_mm": 252.40814685821533,
+            "left_sole_mm": 0.00017952443442936783,
+            "right_sole_mm": -0.0004324788847043237
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00037,
+            "mask_pitch_degrees": 24.796068852130865,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.3900434970856,
+            "cowl_gap_mm": 45.136503875255585,
+            "sightline_socket_to_cowl_gap_mm": 112.48277127742767,
+            "mask_seat_to_cowl_gap_mm": 28.118444606661797,
+            "cowl_min_above_waist_mm": 252.39968299865723,
+            "left_sole_mm": 0.00018867737594518985,
+            "right_sole_mm": -0.0003703711399793974
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0005,
+            "mask_pitch_degrees": 24.729799467669228,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.4265513420105,
+            "cowl_gap_mm": 45.281458646059036,
+            "sightline_socket_to_cowl_gap_mm": 112.57803440093994,
+            "mask_seat_to_cowl_gap_mm": 28.242697939276695,
+            "cowl_min_above_waist_mm": 252.4240016937256,
+            "left_sole_mm": 4.6320451474457514e-05,
+            "right_sole_mm": -0.0004996680900148931
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00049,
+            "mask_pitch_degrees": 24.647520149847182,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -591.4713740348816,
+            "cowl_gap_mm": 45.48710957169533,
+            "sightline_socket_to_cowl_gap_mm": 112.72396147251129,
+            "mask_seat_to_cowl_gap_mm": 28.43501605093479,
+            "cowl_min_above_waist_mm": 252.4871826171875,
+            "left_sole_mm": 0.00011268294031197001,
+            "right_sole_mm": -0.0004874813726019056
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00045,
+            "mask_pitch_degrees": 24.544715929298242,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -589.7909700870514,
+            "cowl_gap_mm": 45.59532552957535,
+            "sightline_socket_to_cowl_gap_mm": 112.79302835464478,
+            "mask_seat_to_cowl_gap_mm": 28.59613113105297,
+            "cowl_min_above_waist_mm": 252.91907787322998,
+            "left_sole_mm": 6.576742350716813e-05,
+            "right_sole_mm": -0.00045073323917677044
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00041,
+            "mask_pitch_degrees": 24.42010408465398,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -585.5690836906433,
+            "cowl_gap_mm": 45.53386569023132,
+            "sightline_socket_to_cowl_gap_mm": 112.72798478603363,
+            "mask_seat_to_cowl_gap_mm": 28.680607676506042,
+            "cowl_min_above_waist_mm": 253.86428833007812,
+            "left_sole_mm": 0.0001312049988655417,
+            "right_sole_mm": -0.0004109747919756046
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00052,
+            "mask_pitch_degrees": 24.275440868555382,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -578.9699852466583,
+            "cowl_gap_mm": 45.32214626669884,
+            "sightline_socket_to_cowl_gap_mm": 112.54701763391495,
+            "mask_seat_to_cowl_gap_mm": 28.70164066553116,
+            "cowl_min_above_waist_mm": 255.27000427246094,
+            "left_sole_mm": 0.00021598144428480737,
+            "right_sole_mm": -0.0005182981794860098
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00041,
+            "mask_pitch_degrees": 24.112597289049003,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -570.1381266117096,
+            "cowl_gap_mm": 44.9797585606575,
+            "sightline_socket_to_cowl_gap_mm": 112.26870119571686,
+            "mask_seat_to_cowl_gap_mm": 28.06873433291912,
+            "cowl_min_above_waist_mm": 257.08138942718506,
+            "left_sole_mm": -4.117532625969034e-05,
+            "right_sole_mm": -0.00040733294781603036
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00045,
+            "mask_pitch_degrees": 23.933455082091115,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -559.2195093631744,
+            "cowl_gap_mm": 44.52528432011604,
+            "sightline_socket_to_cowl_gap_mm": 111.91125959157944,
+            "mask_seat_to_cowl_gap_mm": 27.253197506070137,
+            "cowl_min_above_waist_mm": 259.24229621887207,
+            "left_sole_mm": 1.2498091450652282e-05,
+            "right_sole_mm": -0.00044610516169996117
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00043,
+            "mask_pitch_degrees": 23.739896224057915,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -546.3764071464539,
+            "cowl_gap_mm": 43.97782310843468,
+            "sightline_socket_to_cowl_gap_mm": 111.49299889802933,
+            "mask_seat_to_cowl_gap_mm": 26.349803432822227,
+            "cowl_min_above_waist_mm": 261.696457862854,
+            "left_sole_mm": 7.867569706832e-06,
+            "right_sole_mm": -0.0004316241870583326
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00044,
+            "mask_pitch_degrees": 23.53378202255675,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -531.8002216517925,
+            "cowl_gap_mm": 43.3567613363266,
+            "sightline_socket_to_cowl_gap_mm": 111.03148013353348,
+            "mask_seat_to_cowl_gap_mm": 25.37739835679531,
+            "cowl_min_above_waist_mm": 264.38653469085693,
+            "left_sole_mm": 1.4306110074358003e-05,
+            "right_sole_mm": -0.00044451093117459095
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00047,
+            "mask_pitch_degrees": 23.31695125794112,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -515.7182924449444,
+            "cowl_gap_mm": 42.68129914999008,
+            "sightline_socket_to_cowl_gap_mm": 110.54377257823944,
+            "mask_seat_to_cowl_gap_mm": 24.354472756385803,
+            "cowl_min_above_waist_mm": 267.25637912750244,
+            "left_sole_mm": 4.9640448196441866e-05,
+            "right_sole_mm": -0.00047080044396352605
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00064,
+            "mask_pitch_degrees": 23.091175747138983,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -498.394887894392,
+            "cowl_gap_mm": 41.97089746594429,
+            "sightline_socket_to_cowl_gap_mm": 110.04527658224106,
+            "mask_seat_to_cowl_gap_mm": 23.298999294638634,
+            "cowl_min_above_waist_mm": 270.25115489959717,
+            "left_sole_mm": -0.00014852210483695671,
+            "right_sole_mm": -0.0006369252787408186
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00042,
+            "mask_pitch_degrees": 22.858338572072896,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -480.1293406635523,
+            "cowl_gap_mm": 41.24503582715988,
+            "sightline_socket_to_cowl_gap_mm": 109.55096781253815,
+            "mask_seat_to_cowl_gap_mm": 22.229379042983055,
+            "cowl_min_above_waist_mm": 273.3173370361328,
+            "left_sole_mm": -4.3119683823533705e-05,
+            "right_sole_mm": -0.00042226480445606285
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00048,
+            "mask_pitch_degrees": 22.620213292089833,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -461.24772168695927,
+            "cowl_gap_mm": 40.52251949906349,
+            "sightline_socket_to_cowl_gap_mm": 108.44755917787552,
+            "mask_seat_to_cowl_gap_mm": 21.164575591683388,
+            "cowl_min_above_waist_mm": 276.4037847518921,
+            "left_sole_mm": -0.00021052181864433805,
+            "right_sole_mm": -0.00047553902504660073
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00068,
+            "mask_pitch_degrees": 22.378774848854025,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -442.09459982812405,
+            "cowl_gap_mm": 39.4219309091568,
+            "sightline_socket_to_cowl_gap_mm": 106.60117864608765,
+            "mask_seat_to_cowl_gap_mm": 20.122438669204712,
+            "cowl_min_above_waist_mm": 279.46150302886963,
+            "left_sole_mm": -0.00016323537010975997,
+            "right_sole_mm": -0.000684951203311357
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00043,
+            "mask_pitch_degrees": 22.13605979443854,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -423.02212305366993,
+            "cowl_gap_mm": 37.61304169893265,
+            "sightline_socket_to_cowl_gap_mm": 104.75511848926544,
+            "mask_seat_to_cowl_gap_mm": 19.120655953884125,
+            "cowl_min_above_waist_mm": 282.4448347091675,
+            "left_sole_mm": -0.00021792084226035513,
+            "right_sole_mm": -0.00043336456201359397
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00058,
+            "mask_pitch_degrees": 21.89433628655712,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -404.381244443357,
+            "cowl_gap_mm": 35.85745766758919,
+            "sightline_socket_to_cowl_gap_mm": 102.9348224401474,
+            "mask_seat_to_cowl_gap_mm": 18.174247816205025,
+            "cowl_min_above_waist_mm": 285.31110286712646,
+            "left_sole_mm": -0.00023601543830409355,
+            "right_sole_mm": -0.0005812867129861843
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00044,
+            "mask_pitch_degrees": 21.65592573570891,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -386.5120392292738,
+            "cowl_gap_mm": 34.18099507689476,
+            "sightline_socket_to_cowl_gap_mm": 101.16665065288544,
+            "mask_seat_to_cowl_gap_mm": 17.29683019220829,
+            "cowl_min_above_waist_mm": 288.0207300186157,
+            "left_sole_mm": -0.00023119460479392728,
+            "right_sole_mm": -0.0004433392177816131
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00072,
+            "mask_pitch_degrees": 21.423396705018707,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -369.7400577366352,
+            "cowl_gap_mm": 32.607950270175934,
+            "sightline_socket_to_cowl_gap_mm": 99.47703778743744,
+            "mask_seat_to_cowl_gap_mm": 16.499081626534462,
+            "cowl_min_above_waist_mm": 290.5374765396118,
+            "left_sole_mm": -0.00019910524429178622,
+            "right_sole_mm": -0.0007193349347289768
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00049,
+            "mask_pitch_degrees": 21.199546057654626,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -354.37311604619026,
+            "cowl_gap_mm": 31.161433085799217,
+            "sightline_socket_to_cowl_gap_mm": 97.89266437292099,
+            "mask_seat_to_cowl_gap_mm": 15.788344666361809,
+            "cowl_min_above_waist_mm": 292.827844619751,
+            "left_sole_mm": -0.0002561599785622093,
+            "right_sole_mm": -0.0004944038209941937
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00051,
+            "mask_pitch_degrees": 20.98727763007426,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -340.7015688717365,
+            "cowl_gap_mm": 29.862357303500175,
+            "sightline_socket_to_cowl_gap_mm": 96.43936902284622,
+            "mask_seat_to_cowl_gap_mm": 15.167892910540104,
+            "cowl_min_above_waist_mm": 294.86119747161865,
+            "left_sole_mm": -0.00031701381431048503,
+            "right_sole_mm": -0.0005103145781504281
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00042,
+            "mask_pitch_degrees": 20.789713603994283,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -329.0012665092945,
+            "cowl_gap_mm": 28.730660676956177,
+            "sightline_socket_to_cowl_gap_mm": 95.14334052801132,
+            "mask_seat_to_cowl_gap_mm": 14.600450173020363,
+            "cowl_min_above_waist_mm": 296.60892486572266,
+            "left_sole_mm": -0.00028205039370732266,
+            "right_sole_mm": -0.0004190713980278815
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00044,
+            "mask_pitch_degrees": 20.609916464635795,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -319.53777745366096,
+            "cowl_gap_mm": 27.784790843725204,
+            "sightline_socket_to_cowl_gap_mm": 94.03031319379807,
+            "mask_seat_to_cowl_gap_mm": 14.098485931754112,
+            "cowl_min_above_waist_mm": 298.0431318283081,
+            "left_sole_mm": -0.00022305863467408926,
+            "right_sole_mm": -0.0004441400278665242
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0004,
+            "mask_pitch_degrees": 20.451023948872198,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -312.5721365213394,
+            "cowl_gap_mm": 27.043195441365242,
+            "sightline_socket_to_cowl_gap_mm": 93.12553703784943,
+            "mask_seat_to_cowl_gap_mm": 13.68637103587389,
+            "cowl_min_above_waist_mm": 299.1366386413574,
+            "left_sole_mm": -0.00039080595115592587,
+            "right_sole_mm": -0.00040356468389290967
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00041,
+            "mask_pitch_degrees": 20.316192929881044,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -308.3670288324356,
+            "cowl_gap_mm": 26.524318382143974,
+            "sightline_socket_to_cowl_gap_mm": 92.45391190052032,
+            "mask_seat_to_cowl_gap_mm": 13.369635678827763,
+            "cowl_min_above_waist_mm": 299.8610734939575,
+            "left_sole_mm": -0.0003431744062254438,
+            "right_sole_mm": -0.00041473685996606946
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00056,
+            "mask_pitch_degrees": 20.208102762599538,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.169571518898,
+            "cowl_gap_mm": 26.248278096318245,
+            "sightline_socket_to_cowl_gap_mm": 92.03922003507614,
+            "mask_seat_to_cowl_gap_mm": 13.154063373804092,
+            "cowl_min_above_waist_mm": 300.18937587738037,
+            "left_sole_mm": -0.0004263540631654905,
+            "right_sole_mm": -0.0005574131591856712
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0004,
+            "mask_pitch_degrees": 20.12443193790524,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.21090734004974,
+            "cowl_gap_mm": 26.09242871403694,
+            "sightline_socket_to_cowl_gap_mm": 91.76658093929291,
+            "mask_seat_to_cowl_gap_mm": 12.997685000300407,
+            "cowl_min_above_waist_mm": 300.34351348876953,
+            "left_sole_mm": -0.00027954968118137913,
+            "right_sole_mm": -0.0004001551019428007
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00035,
+            "mask_pitch_degrees": 20.063628002603487,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.2544187307358,
+            "cowl_gap_mm": 25.970974937081337,
+            "sightline_socket_to_cowl_gap_mm": 91.55621379613876,
+            "mask_seat_to_cowl_gap_mm": 12.872747145593166,
+            "cowl_min_above_waist_mm": 300.47595500946045,
+            "left_sole_mm": -0.0003527522949298145,
+            "right_sole_mm": -0.0003242356001464941
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00032,
+            "mask_pitch_degrees": 20.026681319235887,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.3001652956009,
+            "cowl_gap_mm": 25.88438056409359,
+            "sightline_socket_to_cowl_gap_mm": 91.40945225954056,
+            "mask_seat_to_cowl_gap_mm": 12.78000883758068,
+            "cowl_min_above_waist_mm": 300.58610439300537,
+            "left_sole_mm": -0.00011787236076088448,
+            "right_sole_mm": -0.0003188914092788764
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00032,
+            "mask_pitch_degrees": 20.014225848081306,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.3478490114212,
+            "cowl_gap_mm": 25.832829996943474,
+            "sightline_socket_to_cowl_gap_mm": 91.32838249206543,
+            "mask_seat_to_cowl_gap_mm": 12.721056118607521,
+            "cowl_min_above_waist_mm": 300.67265033721924,
+            "left_sole_mm": -0.00014091438060859218,
+            "right_sole_mm": -0.0003213074251107173
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00029,
+            "mask_pitch_degrees": 20.026599958422572,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.3972016572952,
+            "cowl_gap_mm": 25.816427543759346,
+            "sightline_socket_to_cowl_gap_mm": 91.3139060139656,
+            "mask_seat_to_cowl_gap_mm": 12.69687619060278,
+            "cowl_min_above_waist_mm": 300.7347583770752,
+            "left_sole_mm": -0.0002810665478136798,
+            "right_sole_mm": -0.00028919228611812287
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00043,
+            "mask_pitch_degrees": 20.063758081602316,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.44773149490356,
+            "cowl_gap_mm": 25.83521232008934,
+            "sightline_socket_to_cowl_gap_mm": 91.36665612459183,
+            "mask_seat_to_cowl_gap_mm": 12.708730064332485,
+            "cowl_min_above_waist_mm": 300.7720708847046,
+            "left_sole_mm": -0.0002888880317186704,
+            "right_sole_mm": -0.0004347684807726182
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0002,
+            "mask_pitch_degrees": 20.12518917345982,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.49866366386414,
+            "cowl_gap_mm": 25.88876336812973,
+            "sightline_socket_to_cowl_gap_mm": 91.48672968149185,
+            "mask_seat_to_cowl_gap_mm": 12.75724172592163,
+            "cowl_min_above_waist_mm": 300.78399181365967,
+            "left_sole_mm": -0.00019668686945806257,
+            "right_sole_mm": -0.00014217658872439642
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00032,
+            "mask_pitch_degrees": 20.210164561694988,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.54922330379486,
+            "cowl_gap_mm": 25.97653493285179,
+            "sightline_socket_to_cowl_gap_mm": 91.6728749871254,
+            "mask_seat_to_cowl_gap_mm": 12.843294069170952,
+            "cowl_min_above_waist_mm": 300.77052116394043,
+            "left_sole_mm": -0.00025224807131962734,
+            "right_sole_mm": -0.0003242356001464941
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00014,
+            "mask_pitch_degrees": 20.317561575267963,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.5985163450241,
+            "cowl_gap_mm": 26.09773725271225,
+            "sightline_socket_to_cowl_gap_mm": 91.92443639039993,
+            "mask_seat_to_cowl_gap_mm": 12.967162765562534,
+            "cowl_min_above_waist_mm": 300.731897354126,
+            "left_sole_mm": -4.525435315372306e-05,
+            "right_sole_mm": -0.00014257574321163702
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.00022,
+            "mask_pitch_degrees": 20.44586143616389,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.6454848051071,
+            "cowl_gap_mm": 26.25141479074955,
+            "sightline_socket_to_cowl_gap_mm": 92.23917871713638,
+            "mask_seat_to_cowl_gap_mm": 13.128734193742275,
+            "cowl_min_above_waist_mm": 300.6681203842163,
+            "left_sole_mm": -0.00013639194662573573,
+            "right_sole_mm": -0.00022030323520993988
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00025,
+            "mask_pitch_degrees": 20.593257709803332,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.68883228302,
+            "cowl_gap_mm": 26.436716318130493,
+            "sightline_socket_to_cowl_gap_mm": 92.61436015367508,
+            "mask_seat_to_cowl_gap_mm": 13.315068557858467,
+            "cowl_min_above_waist_mm": 300.58014392852783,
+            "left_sole_mm": -0.0002484956667103688,
+            "right_sole_mm": -0.0002172903919017699
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00024,
+            "mask_pitch_degrees": 20.75780281532945,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.72747099399567,
+            "cowl_gap_mm": 26.652352884411812,
+            "sightline_socket_to_cowl_gap_mm": 93.04685145616531,
+            "mask_seat_to_cowl_gap_mm": 13.504632748663425,
+            "cowl_min_above_waist_mm": 300.4683256149292,
+            "left_sole_mm": -0.0002425080651846656,
+            "right_sole_mm": -0.0002425420007057255
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00015,
+            "mask_pitch_degrees": 20.93717394664188,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.76044726371765,
+            "cowl_gap_mm": 26.89661644399166,
+            "sightline_socket_to_cowl_gap_mm": 93.53259205818176,
+            "mask_seat_to_cowl_gap_mm": 13.722985051572323,
+            "cowl_min_above_waist_mm": 300.33397674560547,
+            "left_sole_mm": -5.482985443450161e-05,
+            "right_sole_mm": -0.00014600385611629463
+          },
+          {
+            "frame": 57,
+            "floor_mm": -8e-05,
+            "mask_pitch_degrees": 21.128963079249885,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.78639018535614,
+            "cowl_gap_mm": 27.167942374944687,
+            "sightline_socket_to_cowl_gap_mm": 94.06732767820358,
+            "mask_seat_to_cowl_gap_mm": 13.96818645298481,
+            "cowl_min_above_waist_mm": 300.17805099487305,
+            "left_sole_mm": -4.2220591467412305e-05,
+            "right_sole_mm": -8.214203717216151e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.00016,
+            "mask_pitch_degrees": 21.330613951795335,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.80449509620667,
+            "cowl_gap_mm": 27.46438793838024,
+            "sightline_socket_to_cowl_gap_mm": 94.64537352323532,
+            "mask_seat_to_cowl_gap_mm": 14.237871393561363,
+            "cowl_min_above_waist_mm": 300.0023365020752,
+            "left_sole_mm": -8.532489914614416e-05,
+            "right_sole_mm": -0.00016450246675958624
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0001,
+            "mask_pitch_degrees": 21.539469811584464,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.8136146068573,
+            "cowl_gap_mm": 27.78385393321514,
+            "sightline_socket_to_cowl_gap_mm": 95.26146948337555,
+            "mask_seat_to_cowl_gap_mm": 14.529235661029816,
+            "cowl_min_above_waist_mm": 299.808144569397,
+            "left_sole_mm": -1.1192440751983668e-05,
+            "right_sole_mm": -0.00010329381439078134
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00014,
+            "mask_pitch_degrees": 21.752921088682747,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.8134208917618,
+            "cowl_gap_mm": 28.12359482049942,
+            "sightline_socket_to_cowl_gap_mm": 95.90893983840942,
+            "mask_seat_to_cowl_gap_mm": 14.83930740505457,
+            "cowl_min_above_waist_mm": 299.59726333618164,
+            "left_sole_mm": -0.00013998453596286708,
+            "right_sole_mm": -3.985948637819092e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": -8e-05,
+            "mask_pitch_degrees": 21.968264122452812,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.8032284975052,
+            "cowl_gap_mm": 28.48091721534729,
+            "sightline_socket_to_cowl_gap_mm": 96.58123552799225,
+            "mask_seat_to_cowl_gap_mm": 15.164513140916824,
+            "cowl_min_above_waist_mm": 299.371600151062,
+            "left_sole_mm": -4.554300403469824e-05,
+            "right_sole_mm": -8.033161691400892e-05
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0002,
+            "mask_pitch_degrees": 22.182959865638654,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.7826350927353,
+            "cowl_gap_mm": 28.852827847003937,
+            "sightline_socket_to_cowl_gap_mm": 97.26035594940186,
+            "mask_seat_to_cowl_gap_mm": 15.501808375120163,
+            "cowl_min_above_waist_mm": 299.13341999053955,
+            "left_sole_mm": -0.00020070442019459733,
+            "right_sole_mm": -0.00016450246675958624
+          },
+          {
+            "frame": 63,
+            "floor_mm": -8e-05,
+            "mask_pitch_degrees": 22.394582655780425,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.7518790960312,
+            "cowl_gap_mm": 29.236022382974625,
+            "sightline_socket_to_cowl_gap_mm": 97.931407392025,
+            "mask_seat_to_cowl_gap_mm": 15.847377479076385,
+            "cowl_min_above_waist_mm": 298.8848686218262,
+            "left_sole_mm": -7.595821216455079e-05,
+            "right_sole_mm": -3.797164538354991e-05
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00022,
+            "mask_pitch_degrees": 22.600816596792548,
+            "cowl_sightline_rays_blocked": 0,
+            "hand_y_relative_hips_mm": -307.71107971668243,
+            "cowl_gap_mm": 29.62709590792656,
+            "sightline_socket_to_cowl_gap_mm": 98.60800206661224,
+            "mask_seat_to_cowl_gap_mm": 16.19774103164673,
+            "cowl_min_above_waist_mm": 298.6283302307129,
+            "left_sole_mm": -0.00022348359607349266,
+            "right_sole_mm": -0.0001844542794060544
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -5e-05,
+            0.00034
+          ],
+          "mask_pitch_degrees": [
+            -1.59784,
+            2.53644
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -114.47238,
+            -98.09797
+          ],
+          "cowl_gap_mm": [
+            61.26102,
+            70.0468
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            126.52172,
+            132.87419
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            35.31217,
+            41.06835
+          ],
+          "cowl_min_above_waist_mm": [
+            280.41601,
+            286.3785
+          ],
+          "left_sole_mm": [
+            -4e-05,
+            0.00038
+          ],
+          "right_sole_mm": [
+            -5e-05,
+            0.00036
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00067,
+            3.64597
+          ],
+          "mask_pitch_degrees": [
+            1.71294,
+            5.7733
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -142.02653,
+            -125.65103
+          ],
+          "cowl_gap_mm": [
+            66.58758,
+            75.79415
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            130.9372,
+            139.31067
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            40.75444,
+            45.97726
+          ],
+          "cowl_min_above_waist_mm": [
+            255.27525,
+            261.87027
+          ],
+          "left_sole_mm": [
+            -0.00056,
+            138.89202
+          ],
+          "right_sole_mm": [
+            -0.00067,
+            138.89202
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -1e-05,
+            0.00039
+          ],
+          "mask_pitch_degrees": [
+            -0.88035,
+            2.44484
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -108.33365,
+            0.52104
+          ],
+          "cowl_gap_mm": [
+            52.04549,
+            69.23093
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            120.84467,
+            132.11444
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            29.9508,
+            41.72402
+          ],
+          "cowl_min_above_waist_mm": [
+            280.41601,
+            286.3785
+          ],
+          "left_sole_mm": [
+            -1e-05,
+            42.71698
+          ],
+          "right_sole_mm": [
+            1e-05,
+            42.71677
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right buckle boot/Left buckle boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Azure sockets/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Mask seat/Tucked cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tucked cowl/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gusseted thigh pocket/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flap and stud/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left crescent hand/Right crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered waist and fly/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front brace/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "open jerkin/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "billowed trouser/crescent hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Y back brace/bare arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00055,
+            -0.00011
+          ],
+          "mask_pitch_degrees": [
+            -0.89499,
+            3.24131
+          ],
+          "cowl_sightline_rays_blocked": [
+            0,
+            0
+          ],
+          "hand_y_relative_hips_mm": [
+            -101.16451,
+            -84.42476
+          ],
+          "cowl_gap_mm": [
+            62.3854,
+            71.56581
+          ],
+          "sightline_socket_to_cowl_gap_mm": [
+            127.60672,
+            134.26797
+          ],
+          "mask_seat_to_cowl_gap_mm": [
+            36.53273,
+            42.14137
+          ],
+          "cowl_min_above_waist_mm": [
+            275.17462,
+            281.28874
+          ],
+          "left_sole_mm": [
+            -0.0005,
+            77.68652
+          ],
+          "right_sole_mm": [
+            -0.00055,
+            77.68645
+          ]
+        }
+      }
+    }
+  }
+}

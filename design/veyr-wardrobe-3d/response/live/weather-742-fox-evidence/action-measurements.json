@@ -1,0 +1,51 @@
+{
+  "id": "742",
+  "source_sha256": "f5656cb0c5c6761512480d295970846313869748e66e5746319448947fad1c3c",
+  "clip": "action_742_reap",
+  "frames": 129,
+  "deep_bend": {
+    "deepest_frame": 64,
+    "maximum_head_to_hips_axis_tilt_deg": 36.644405364990234,
+    "start_deg": 1.3129030466079712
+  },
+  "upper_shingle_relative_to_lower_panel": {
+    "left": {
+      "minimum_mean_radial_exterior_mm": 10.28805923461914,
+      "deepest_frame_mean_radial_exterior_mm": 10.28805923461914,
+      "minimum_vertex_clearance_mm": 23.564923791834378
+    },
+    "right": {
+      "minimum_mean_radial_exterior_mm": -28.48915672302246,
+      "deepest_frame_mean_radial_exterior_mm": -28.468326568603516,
+      "minimum_vertex_clearance_mm": 18.252625318679517
+    }
+  },
+  "live_distal_brush": {
+    "vertices": 963,
+    "peak_mean_vertical_lift_from_start_mm": 18.293231964111328,
+    "deepest_frame_lift_mm": 18.1882381439209,
+    "clearance": {
+      "Left rain shingle": {
+        "minimum_mm": 230.63528817748013,
+        "deepest_frame_mm": 293.9831505337411
+      },
+      "Right rain shingle": {
+        "minimum_mm": 249.46331416310323,
+        "deepest_frame_mm": 278.548383581195
+      },
+      "Left lower tunic": {
+        "minimum_mm": 146.00341691595762,
+        "deepest_frame_mm": 233.24679685440816
+      },
+      "Right lower tunic": {
+        "minimum_mm": 148.93556302597108,
+        "deepest_frame_mm": 229.46923636242184
+      }
+    }
+  },
+  "limits": [
+    "The GLB contains no water plane, reeds or cutting tool.",
+    "Mean radial ordering is a layer-order proxy, not signed surface penetration.",
+    "Clearance is discrete 60 Hz vertex sampling, not continuous collision."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "323",
+    "errors": [],
+    "warnings": [],
+    "joints": 55,
+    "weighted_joints": 49,
+    "meshes": 34,
+    "vertices": 22165,
+    "clips": {
+      "action_323_saddle_fold": {
+        "seconds": 2.133,
+        "deform_m": 0.3887,
+        "shift_m": 0.3103
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0671,
+        "shift_m": 0.0739
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2283,
+        "shift_m": 0.2286
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1667,
+        "shift_m": 0.6558,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1455,
+        "shift_m": 0.1538
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/323.png": "10c54470aa210067e30f0b0918a2124041b67517b94db1cd39402e7297bc80bc",
+    "production/poses/323.json": "abf82c5af35d68612a21f7a8b1a9ddd7df48889ff62974785d1696287e02d0bd",
+    "rigged/323.glb": "3094e6411c71be7c7b28c754a82eadba95d88bfda0574a330da64f8ef0ccbc33"
+  },
+  "godot": "323.glb  55 bones  34 meshes  action_323_saddle_fold 76°, idle-loop 9° loop, run-loop 31° loop, turn 90°, walk-loop 20° loop"
+}

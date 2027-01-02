@@ -1,0 +1,265 @@
+{
+ "10m": {
+  "sha256": "69f902d4875b6460cfab031b23c38d55685c3a592406a1506ba9b09521f532b0",
+  "contact_source": "production/poses/V410.json",
+  "section_triangles": {
+   "Coat braid": 320,
+   "Grasping tail": 716,
+   "Jacket body": 764,
+   "Ostrich plume": 992,
+   "Sash fringe": 506,
+   "Sash return": 290,
+   "Tail cuff": 108,
+   "Trailing silk": 810,
+   "Waist wraps": 704,
+   "hand": 1128,
+   "leg": 888,
+   "sleeve": 568
+  },
+  "clips": {
+   "action_V410_seated_inspection": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     1.5794
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0002,
+     -0.0
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "ce24e1d3d2b4a402e7a6411902a8ba7dc92b389dba127df44b9e0c1bb5a4edc6",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Coat braid": 146,
+   "Grasping tail": 212,
+   "Jacket body": 478,
+   "Ostrich plume": 416,
+   "Sash fringe": 10,
+   "Sash return": 29,
+   "Tail cuff": 48,
+   "Trailing silk": 132,
+   "Waist wraps": 352,
+   "hand": 216,
+   "leg": 398,
+   "sleeve": 290
+  },
+  "clips": {
+   "action_V410_seated_inspection": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     1.5794
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0002,
+     -0.0
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.95549,
+   "mean": 0.973341,
+   "views": {
+    "action_V410_seated_inspection@16:0": 0.976389,
+    "action_V410_seated_inspection@16:90": 0.960848,
+    "action_V410_seated_inspection@16:180": 0.976389,
+    "action_V410_seated_inspection@16:270": 0.960848,
+    "action_V410_seated_inspection@32:0": 0.982684,
+    "action_V410_seated_inspection@32:90": 0.965347,
+    "action_V410_seated_inspection@32:180": 0.982684,
+    "action_V410_seated_inspection@32:270": 0.965347,
+    "action_V410_seated_inspection@48:0": 0.981869,
+    "action_V410_seated_inspection@48:90": 0.963696,
+    "action_V410_seated_inspection@48:180": 0.981869,
+    "action_V410_seated_inspection@48:270": 0.963696,
+    "idle-loop@18:0": 0.971985,
+    "idle-loop@18:90": 0.974874,
+    "idle-loop@18:180": 0.971985,
+    "idle-loop@18:270": 0.974874,
+    "run-loop@7:0": 0.983247,
+    "run-loop@7:90": 0.95549,
+    "run-loop@7:180": 0.983247,
+    "run-loop@7:270": 0.95549,
+    "turn@15:0": 0.981912,
+    "turn@15:90": 0.979532,
+    "turn@15:180": 0.981912,
+    "turn@15:270": 0.979532,
+    "walk-loop@15:0": 0.981108,
+    "walk-loop@15:90": 0.967791,
+    "walk-loop@15:180": 0.981108,
+    "walk-loop@15:270": 0.967791
+   }
+  }
+ },
+ "120m": {
+  "sha256": "31d60b5d5ee232d2ba7e5f0d31aa555c082c7392010f8302ffb9150161525cef",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Coat braid": 60,
+   "Grasping tail": 76,
+   "Jacket body": 142,
+   "Ostrich plume": 14,
+   "Sash fringe": 4,
+   "Sash return": 4,
+   "Tail cuff": 4,
+   "Trailing silk": 10,
+   "Waist wraps": 130,
+   "hand": 10,
+   "leg": 68,
+   "sleeve": 46
+  },
+  "clips": {
+   "action_V410_seated_inspection": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0001,
+     1.5794
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0002,
+     -0.0
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.869565,
+   "mean": 0.913181,
+   "views": {
+    "action_V410_seated_inspection@16:0": 0.924051,
+    "action_V410_seated_inspection@16:90": 0.869565,
+    "action_V410_seated_inspection@16:180": 0.924051,
+    "action_V410_seated_inspection@16:270": 0.869565,
+    "action_V410_seated_inspection@32:0": 0.873418,
+    "action_V410_seated_inspection@32:90": 0.953846,
+    "action_V410_seated_inspection@32:180": 0.873418,
+    "action_V410_seated_inspection@32:270": 0.953846,
+    "action_V410_seated_inspection@48:0": 0.888889,
+    "action_V410_seated_inspection@48:90": 0.924242,
+    "action_V410_seated_inspection@48:180": 0.888889,
+    "action_V410_seated_inspection@48:270": 0.924242,
+    "idle-loop@18:0": 0.897727,
+    "idle-loop@18:90": 0.9375,
+    "idle-loop@18:180": 0.897727,
+    "idle-loop@18:270": 0.9375,
+    "run-loop@7:0": 0.872093,
+    "run-loop@7:90": 0.958904,
+    "run-loop@7:180": 0.872093,
+    "run-loop@7:270": 0.958904,
+    "turn@15:0": 0.925,
+    "turn@15:90": 0.894737,
+    "turn@15:180": 0.925,
+    "turn@15:270": 0.894737,
+    "walk-loop@15:0": 0.908046,
+    "walk-loop@15:90": 0.956522,
+    "walk-loop@15:180": 0.908046,
+    "walk-loop@15:270": 0.956522
+   }
+  }
+ }
+}

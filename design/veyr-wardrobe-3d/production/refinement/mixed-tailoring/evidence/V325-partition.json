@@ -1,0 +1,52 @@
+{
+  "id": "V325",
+  "source_sha256": "2d40914711b3f9cc055f98e8c585933454010ceb8b625779d90f7e8d16472926",
+  "candidate_sha256": "7a6c6cc5fb46be561d852eeac1d5f63195d057f93ff223a08c8ece24cedbfd75",
+  "sections": {
+    "Fitted torso": {
+      "triangle_dyes": {
+        "25213b": 910,
+        "c58659": 110
+      },
+      "source_triangles": 1020,
+      "source_vertices": 704,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "fitted textile",
+          "family": "linen",
+          "dyes": [
+            "25213b"
+          ],
+          "triangles": 910,
+          "vertices": 600
+        },
+        {
+          "slot": 1,
+          "name": "exposed skin",
+          "family": "skin",
+          "dyes": [
+            "c58659"
+          ],
+          "triangles": 110,
+          "vertices": 104
+        }
+      ],
+      "compact_vertices": 704,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "horn_women.trunk: cut-specific front and ring-based SKIN selector; preserve neckline position and coverage."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1423724,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification."
+}

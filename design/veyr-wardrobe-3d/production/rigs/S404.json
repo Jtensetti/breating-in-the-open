@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "S404",
+    "errors": [],
+    "warnings": [],
+    "joints": 46,
+    "weighted_joints": 36,
+    "meshes": 41,
+    "vertices": 20404,
+    "clips": {
+      "action_S404_approach_bench": {
+        "seconds": 2.133,
+        "deform_m": 0.1869,
+        "shift_m": 0.2935
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1098,
+        "shift_m": 0.0918
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4166,
+        "shift_m": 0.4181
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3093,
+        "shift_m": 0.721,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2943,
+        "shift_m": 0.2975
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/S404.png": "0c3f185f104bc3f99adca86e046daf6e40cbecf8a63bb4a9ea315b43744f6bfa",
+    "production/poses/S404.json": "f8abe8677c314213ad7714a485fd58be7127eff528fe24839bc9a1af81fba4cb",
+    "rigged/S404.glb": "90acda37e6acf44a127ea431a54d36bfaa311e75c6c99dbb3dbe5fa772ec5418"
+  },
+  "godot": "S404.glb  46 bones  41 meshes  action_S404_approach_bench 23°, idle-loop 9° loop, run-loop 38° loop, turn 90°, walk-loop 26° loop"
+}

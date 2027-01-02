@@ -1,0 +1,27 @@
+{
+  "test_only": true,
+  "source_sha256": "34b6e1bc0eed7eab438b1ad17d1190964ca5328c9ed34b0614a1a58a3529e5f0",
+  "candidate_sha256": "275227a04a39d4d32249187e32d995890ca8432c379c098d90063870f5202cfa",
+  "original_bin_prefix_exact": true,
+  "other_fields_exact": true,
+  "trial_override": {
+    "sha256": "275227a04a39d4d32249187e32d995890ca8432c379c098d90063870f5202cfa",
+    "surfaces": {
+      "Joined chest and wing roots|0": {
+        "source": "V406 coat linen",
+        "family": "linen",
+        "evidence": "Exact 428 ocean-blue torso triangles via bird_women.body(3) source polygon identity; blue corset in four-view concept."
+      },
+      "Joined chest and wing roots|1": {
+        "source": "V406 breast feather",
+        "family": "feather",
+        "evidence": "Exact 128 ivory torso triangles via bird_women.body(3); concept shows exposed white breast plumage above the blue corset. Separate authored region, distinct UV scale."
+      },
+      "Joined chest and wing roots|2": {
+        "source": "V406 wing-root feather",
+        "family": "feather",
+        "evidence": "Exact 924 wing-root triangles via bird_women.body(3) source polygon identity; same ivory dye as breast."
+      }
+    }
+  }
+}

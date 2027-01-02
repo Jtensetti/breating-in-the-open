@@ -1,0 +1,45 @@
+{
+  "id": "V312",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "6d79b573df2398a7cb9e0da8210cd6836e34294562e59b0a9271375b137f747d",
+  "evidence": {
+    "clips": {
+      "action_V312_tread_bellows": {
+        "seconds": 2.133,
+        "deform_m": 0.288,
+        "shift_m": 0.3536
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.035,
+        "shift_m": 0.0363
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3103,
+        "shift_m": 0.3476
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.144,
+        "shift_m": 0.7803,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2414,
+        "shift_m": 0.3476
+      }
+    },
+    "specific_action": "poses/V312-action.json",
+    "measured_fixture_clearance_m": 0.6202,
+    "pedal_range_m": [
+      -0.003,
+      0.2138
+    ],
+    "fixture_crossings": 0,
+    "floor": "poses/V312-floor.json",
+    "scope": "65 action frames and every exported frame in all five clips tested for listed contacts; whole-mesh floor sample from every other frame plus endpoints."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "V421",
+  "close_sha256": "74d018592bc769baac375daa03a8018bcd841e09e57dcb383bd4c08230f280c3",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "c83f178d36b65a8b077b67444ec7fa83b68eb61b141d5c16e3e4cd415ea519f7",
+      "triangles": 4999,
+      "bytes": 624236
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "9e065e2b2330d2b8fae33c1de71f6688b2bae84bf1d42af194639bfbe2429974",
+      "triangles": 900,
+      "bytes": 311856
+    }
+  },
+  "validation": "lod/evidence/V421-validation.json",
+  "silhouette": "lod/evidence/V421-silhouettes.json",
+  "render": "lod/evidence/V421-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V421-silhouettes.json",
+  "switch_measurements": "lod/evidence/V421-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Harbour Buyer. 7,491 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V421-validation.json": "bee12b281e0c22de9243bf073431a3ae14b4fa7ec2e292716b3d248ec89a2bcd",
+    "lod/evidence/V421-silhouettes.json": "fccfe6f054acba207afd7500340806ab935b2dbfea3753459a98848a3896f98c",
+    "lod/evidence/V421-silhouettes.jpg": "b804883cf610cf567cbadf6464614c448f6238b6fe5ea7d989d34266fa810d8b"
+  }
+}

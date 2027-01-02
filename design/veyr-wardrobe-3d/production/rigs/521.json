@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "521",
+    "errors": [],
+    "warnings": [],
+    "joints": 50,
+    "weighted_joints": 40,
+    "meshes": 27,
+    "vertices": 19322,
+    "clips": {
+      "action_521_overlap": {
+        "seconds": 2.133,
+        "deform_m": 0.5616,
+        "shift_m": 0.6328
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0863,
+        "shift_m": 0.0938
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4327,
+        "shift_m": 0.5564
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2314,
+        "shift_m": 0.7613,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2379,
+        "shift_m": 0.3193
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/521.png": "fbeda6eab2bd6b0c40a132731e3842c8cd59fd6976f52bf05537a0850b744e29",
+    "production/poses/521.json": "f4e932fba0d1edd393bdd531b385c6d13455c6a02d989388e92f0b4e3aad4134",
+    "rigged/521.glb": "ace0bd784891b3dd9fc19b9640a28bfb0279a6d08dc2514d7bb770082ec67305"
+  },
+  "godot": "521.glb  50 bones  27 meshes  action_521_overlap 44°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 27° loop"
+}

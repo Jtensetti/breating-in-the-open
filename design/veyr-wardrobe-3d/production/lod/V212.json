@@ -1,0 +1,30 @@
+{
+  "id": "V212",
+  "close_sha256": "2e82f7dacc58341cd20ab7ab5cece96a8081b6b1365d7343ac48cbe5b27299f5",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "ee653b2f6376d063481337a3a7d3b4d73eb9906e312c8a2b42106e8a7a9cb2c1",
+      "triangles": 5000,
+      "bytes": 673704
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "c1a1864fa655d34b91e37ecc2d7bf8089e288683f73013f833ffa706e18da7bb",
+      "triangles": 900,
+      "bytes": 319684
+    }
+  },
+  "validation": "lod/evidence/V212-validation.json",
+  "silhouette": "lod/evidence/V212-silhouettes.json",
+  "render": "lod/evidence/V212-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V212-silhouettes.json",
+  "switch_measurements": "lod/evidence/V212-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Lord of the Winter Trail. 2,270 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V212-validation.json": "4352ea0ef0649d814005b8dc326320b5e7110343527c5bcd16da7f75a18f692b",
+    "lod/evidence/V212-silhouettes.json": "71a9a13b75bf12b136e4619cf36c29f026840a802a737f24075de40b9acb90f1",
+    "lod/evidence/V212-silhouettes.jpg": "6bf10752df7fcb3198743589f2af586d7331fb2d8cc957db4949362bae014330"
+  }
+}

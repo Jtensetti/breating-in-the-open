@@ -1,0 +1,30 @@
+{
+  "id": "V112",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "da2c94ed01a74da317b7512bded53c69fe039197d2eb8e9172971caa9dbe79bb",
+  "evidence": {
+    "motion": "The thigh controls the side flap. Separate front and back edges follow damped motion at the hem.",
+    "pairs": [
+      "front skirt / trouser",
+      "front skirt / wash boot",
+      "side gusset / trouser",
+      "side gusset / wash boot",
+      "Rear skirt / trouser",
+      "Rear skirt / wash boot",
+      "front zip / trouser",
+      "front zip / wash boot",
+      "back zip / trouser",
+      "back zip / wash boot",
+      "hand / turquoise pockets",
+      "gauntlet / turquoise waistcoat",
+      "Carved mask / Rolled hood",
+      "Left wash boot / Right wash boot"
+    ],
+    "samples_per_pair": 227,
+    "intersection_samples": 0,
+    "measurements": "poses/V112.json",
+    "notes": "nave-variants-motion.md",
+    "scope": "Named triangle surface overlaps only, not global mesh self-collision. No live cloth simulation or game client integration."
+  }
+}

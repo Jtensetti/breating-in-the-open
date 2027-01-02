@@ -1,0 +1,3926 @@
+{
+  "10m": {
+    "sha256": "da2c94ed01a74da317b7512bded53c69fe039197d2eb8e9172971caa9dbe79bb",
+    "triangles_by_section": {
+      "front skirt": 1537,
+      "Right back zip": 440,
+      "Left wash boot": 550,
+      "Left side gusset": 372,
+      "gauntlet": 484,
+      "Left front zip": 440,
+      "back zip": 880,
+      "trouser": 248,
+      "side gusset": 744,
+      "Right side gusset": 372,
+      "front zip": 880,
+      "Rear skirt": 262,
+      "Right front skirt": 768,
+      "Right front zip": 440,
+      "Rolled hood": 685,
+      "hand": 360,
+      "Left front skirt": 769,
+      "turquoise waistcoat": 2130,
+      "turquoise pockets": 1181,
+      "wash boot": 1100,
+      "Left back zip": 440,
+      "Right wash boot": 550,
+      "Carved mask": 1324
+    },
+    "method": "exact named close sections / separately skinned membranes",
+    "clips": {
+      "action_V112_stairs": {
+        "frames": 65,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00976,
+            207.70225
+          ],
+          "Left_sole_mm": [
+            0.00989,
+            207.70225
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.39452,
+            0.72306
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            0.00476,
+            0.2775
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            60.46424,
+            193.92128
+          ],
+          "Right_sole_mm": [
+            0.00976,
+            207.70226
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            0.36829,
+            0.53114
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.00893,
+            0.3793
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            98.74572,
+            193.25499
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.010006624506786466,
+            "Left_sole_mm": 0.010006624506786466,
+            "Left_front_zip_gusset_gap_mm": 0.5092667997814715,
+            "Left_back_zip_gusset_gap_mm": 0.27743587270379066,
+            "Left_minimum_boot_panel_gap_mm": 138.77643644809723,
+            "Right_sole_mm": 0.01001424425339792,
+            "Right_front_zip_gusset_gap_mm": 0.531094498001039,
+            "Right_back_zip_gusset_gap_mm": 0.22775599791202694,
+            "Right_minimum_boot_panel_gap_mm": 142.6299810409546
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.009910563676385209,
+            "Left_sole_mm": 0.009910563676385209,
+            "Left_front_zip_gusset_gap_mm": 0.512248370796442,
+            "Left_back_zip_gusset_gap_mm": 0.27745694387704134,
+            "Left_minimum_boot_panel_gap_mm": 139.05563950538635,
+            "Right_sole_mm": 0.009912353561958298,
+            "Right_front_zip_gusset_gap_mm": 0.53110730368644,
+            "Right_back_zip_gusset_gap_mm": 0.2642672916408628,
+            "Right_minimum_boot_panel_gap_mm": 143.27865839004517
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.009885586223390419,
+            "Left_sole_mm": 0.009885586223390419,
+            "Left_front_zip_gusset_gap_mm": 0.5208520451560616,
+            "Left_back_zip_gusset_gap_mm": 0.03833399387076497,
+            "Left_minimum_boot_panel_gap_mm": 141.76435768604279,
+            "Right_sole_mm": 0.009886299267236609,
+            "Right_front_zip_gusset_gap_mm": 0.5310935084708035,
+            "Right_back_zip_gusset_gap_mm": 0.3691190213430673,
+            "Right_minimum_boot_panel_gap_mm": 146.33210003376007
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.009941791176970582,
+            "Left_sole_mm": 0.26205871836282313,
+            "Left_front_zip_gusset_gap_mm": 0.5345790996216238,
+            "Left_back_zip_gusset_gap_mm": 0.0076314463512972,
+            "Left_minimum_boot_panel_gap_mm": 147.21041917800903,
+            "Right_sole_mm": 0.009941791176970582,
+            "Right_front_zip_gusset_gap_mm": 0.5310945562086999,
+            "Right_back_zip_gusset_gap_mm": 0.37924738717265427,
+            "Right_minimum_boot_panel_gap_mm": 151.53437852859497
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.00993132016446907,
+            "Left_sole_mm": 2.7054566890001297,
+            "Left_front_zip_gusset_gap_mm": 0.5527656176127493,
+            "Left_back_zip_gusset_gap_mm": 0.2774657332338393,
+            "Left_minimum_boot_panel_gap_mm": 159.09802913665771,
+            "Right_sole_mm": 0.00993132016446907,
+            "Right_front_zip_gusset_gap_mm": 0.5310930428095162,
+            "Right_back_zip_gusset_gap_mm": 0.1377220469294116,
+            "Right_minimum_boot_panel_gap_mm": 158.60971808433533
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.009809519724512938,
+            "Left_sole_mm": 7.9299043864011765,
+            "Left_front_zip_gusset_gap_mm": 0.5749173578806221,
+            "Left_back_zip_gusset_gap_mm": 0.06628830305999145,
+            "Left_minimum_boot_panel_gap_mm": 176.9728809595108,
+            "Right_sole_mm": 0.009809519724512938,
+            "Right_front_zip_gusset_gap_mm": 0.5310766282491386,
+            "Right_back_zip_gusset_gap_mm": 0.190778257092461,
+            "Right_minimum_boot_panel_gap_mm": 167.27419197559357
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.009845010026765522,
+            "Left_sole_mm": 16.39385335147381,
+            "Left_front_zip_gusset_gap_mm": 0.6004990427754819,
+            "Left_back_zip_gusset_gap_mm": 0.1471825671615079,
+            "Left_minimum_boot_panel_gap_mm": 189.87016379833221,
+            "Right_sole_mm": 0.009845010026765522,
+            "Right_front_zip_gusset_gap_mm": 0.5311084096319973,
+            "Right_back_zip_gusset_gap_mm": 0.09453378879697993,
+            "Right_minimum_boot_panel_gap_mm": 177.24309861660004
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.009955800123861991,
+            "Left_sole_mm": 28.624048456549644,
+            "Left_front_zip_gusset_gap_mm": 0.6289129378274083,
+            "Left_back_zip_gusset_gap_mm": 0.05751125354436226,
+            "Left_minimum_boot_panel_gap_mm": 193.9212828874588,
+            "Right_sole_mm": 0.009955800123861991,
+            "Right_front_zip_gusset_gap_mm": 0.5311158602125943,
+            "Right_back_zip_gusset_gap_mm": 0.35282541648484766,
+            "Right_minimum_boot_panel_gap_mm": 188.2370561361313
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.009874812349153217,
+            "Left_sole_mm": 44.92267221212387,
+            "Left_front_zip_gusset_gap_mm": 0.6596291204914451,
+            "Left_back_zip_gusset_gap_mm": 0.1076009648386389,
+            "Left_minimum_boot_panel_gap_mm": 191.49592518806458,
+            "Right_sole_mm": 0.009874812349153217,
+            "Right_front_zip_gusset_gap_mm": 0.5311017739586532,
+            "Right_back_zip_gusset_gap_mm": 0.008930756848712917,
+            "Right_minimum_boot_panel_gap_mm": 191.62538647651672
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.009916563612932805,
+            "Left_sole_mm": 65.04032015800476,
+            "Left_front_zip_gusset_gap_mm": 0.692304689437151,
+            "Left_back_zip_gusset_gap_mm": 0.08247949881479144,
+            "Left_minimum_boot_panel_gap_mm": 172.7336198091507,
+            "Right_sole_mm": 0.009916563612932805,
+            "Right_front_zip_gusset_gap_mm": 0.5310915876179934,
+            "Right_back_zip_gusset_gap_mm": 0.23487329599447548,
+            "Right_minimum_boot_panel_gap_mm": 190.78297913074493
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.009781142580322921,
+            "Left_sole_mm": 87.9332423210144,
+            "Left_front_zip_gusset_gap_mm": 0.7229969487525523,
+            "Left_back_zip_gusset_gap_mm": 0.27745464467443526,
+            "Left_minimum_boot_panel_gap_mm": 151.92867815494537,
+            "Right_sole_mm": 0.009781142580322921,
+            "Right_front_zip_gusset_gap_mm": 0.5310947890393436,
+            "Right_back_zip_gusset_gap_mm": 0.37927189259789884,
+            "Right_minimum_boot_panel_gap_mm": 189.58590924739838
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.009864915227808524,
+            "Left_sole_mm": 111.76145821809769,
+            "Left_front_zip_gusset_gap_mm": 0.7230086484923959,
+            "Left_back_zip_gusset_gap_mm": 0.04902254295302555,
+            "Left_minimum_boot_panel_gap_mm": 133.26404988765717,
+            "Right_sole_mm": 0.009864915227808524,
+            "Right_front_zip_gusset_gap_mm": 0.5311014829203486,
+            "Right_back_zip_gusset_gap_mm": 0.3792348725255579,
+            "Right_minimum_boot_panel_gap_mm": 187.78225779533386
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.009780663276615087,
+            "Left_sole_mm": 134.21665132045746,
+            "Left_front_zip_gusset_gap_mm": 0.7230166811496019,
+            "Left_back_zip_gusset_gap_mm": 0.1307900092797354,
+            "Left_minimum_boot_panel_gap_mm": 118.59514564275742,
+            "Right_sole_mm": 0.009780663276615087,
+            "Right_front_zip_gusset_gap_mm": 0.5311011336743832,
+            "Right_back_zip_gusset_gap_mm": 0.2361601364100352,
+            "Right_minimum_boot_panel_gap_mm": 185.42702496051788
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.009758669875736814,
+            "Left_sole_mm": 153.12926471233368,
+            "Left_front_zip_gusset_gap_mm": 0.7229929906316102,
+            "Left_back_zip_gusset_gap_mm": 0.27746777050197124,
+            "Left_minimum_boot_panel_gap_mm": 108.55615884065628,
+            "Right_sole_mm": 0.009758669875736814,
+            "Right_front_zip_gusset_gap_mm": 0.531105964910239,
+            "Right_back_zip_gusset_gap_mm": 0.024306589693878777,
+            "Right_minimum_boot_panel_gap_mm": 182.58234858512878
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.00982234541879734,
+            "Left_sole_mm": 167.12358593940735,
+            "Left_front_zip_gusset_gap_mm": 0.7229796028696001,
+            "Left_back_zip_gusset_gap_mm": 0.2774457971099764,
+            "Left_minimum_boot_panel_gap_mm": 101.60763561725616,
+            "Right_sole_mm": 0.00982234541879734,
+            "Right_front_zip_gusset_gap_mm": 0.5310868727974594,
+            "Right_back_zip_gusset_gap_mm": 0.3792773059103638,
+            "Right_minimum_boot_panel_gap_mm": 179.31966483592987
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.00976675255515147,
+            "Left_sole_mm": 176.0343611240387,
+            "Left_front_zip_gusset_gap_mm": 0.7229595794342458,
+            "Left_back_zip_gusset_gap_mm": 0.08759585762163624,
+            "Left_minimum_boot_panel_gap_mm": 95.4243466258049,
+            "Right_sole_mm": 0.00976675255515147,
+            "Right_front_zip_gusset_gap_mm": 0.5311054992489517,
+            "Right_back_zip_gusset_gap_mm": 0.3792941279243678,
+            "Right_minimum_boot_panel_gap_mm": 175.71835219860077
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.009880470315692946,
+            "Left_sole_mm": 180.87778985500336,
+            "Left_front_zip_gusset_gap_mm": 0.7229389739222825,
+            "Left_back_zip_gusset_gap_mm": 0.27742431848309934,
+            "Left_minimum_boot_panel_gap_mm": 90.24904668331146,
+            "Right_sole_mm": 0.009880470315692946,
+            "Right_front_zip_gusset_gap_mm": 0.5310974665917456,
+            "Right_back_zip_gusset_gap_mm": 0.3792526840697974,
+            "Right_minimum_boot_panel_gap_mm": 171.8694418668747
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.009969252459995914,
+            "Left_sole_mm": 183.39329957962036,
+            "Left_front_zip_gusset_gap_mm": 0.7229555048979819,
+            "Left_back_zip_gusset_gap_mm": 0.27747475542128086,
+            "Left_minimum_boot_panel_gap_mm": 86.47704869508743,
+            "Right_sole_mm": 0.009969252459995914,
+            "Right_front_zip_gusset_gap_mm": 0.5310954875312746,
+            "Right_back_zip_gusset_gap_mm": 0.3792645293287933,
+            "Right_minimum_boot_panel_gap_mm": 167.87189245224
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.009870434951153584,
+            "Left_sole_mm": 185.37653982639313,
+            "Left_front_zip_gusset_gap_mm": 0.7230201154015958,
+            "Left_back_zip_gusset_gap_mm": 0.2774684107862413,
+            "Left_minimum_boot_panel_gap_mm": 84.1192975640297,
+            "Right_sole_mm": 0.009870434951153584,
+            "Right_front_zip_gusset_gap_mm": 0.5310955457389355,
+            "Right_back_zip_gusset_gap_mm": 0.37926304503344,
+            "Right_minimum_boot_panel_gap_mm": 163.83394598960876
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.009925202903104946,
+            "Left_sole_mm": 188.09975683689117,
+            "Left_front_zip_gusset_gap_mm": 0.7229818729683757,
+            "Left_back_zip_gusset_gap_mm": 0.2774698077701032,
+            "Left_minimum_boot_panel_gap_mm": 82.68851041793823,
+            "Right_sole_mm": 0.009925202903104946,
+            "Right_front_zip_gusset_gap_mm": 0.5310868145897985,
+            "Right_back_zip_gusset_gap_mm": 0.37929046084173024,
+            "Right_minimum_boot_panel_gap_mm": 159.8670333623886
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.010113403732248116,
+            "Left_sole_mm": 192.02035665512085,
+            "Left_front_zip_gusset_gap_mm": 0.7230055052787066,
+            "Left_back_zip_gusset_gap_mm": 0.2774554304778576,
+            "Left_minimum_boot_panel_gap_mm": 73.9659070968628,
+            "Right_sole_mm": 0.010113403732248116,
+            "Right_front_zip_gusset_gap_mm": 0.5311031709425151,
+            "Right_back_zip_gusset_gap_mm": 0.3792362113017589,
+            "Right_minimum_boot_panel_gap_mm": 156.00402653217316
+          },
+          {
+            "frame": 21,
+            "floor_mm": 4.862796515226364,
+            "Left_sole_mm": 196.82249426841736,
+            "Left_front_zip_gusset_gap_mm": 0.722979661077261,
+            "Left_back_zip_gusset_gap_mm": 0.27743694954551756,
+            "Left_minimum_boot_panel_gap_mm": 60.46424061059952,
+            "Right_sole_mm": 4.862796515226364,
+            "Right_front_zip_gusset_gap_mm": 0.5311206332407892,
+            "Right_back_zip_gusset_gap_mm": 0.37927180528640747,
+            "Right_minimum_boot_panel_gap_mm": 152.0049273967743
+          },
+          {
+            "frame": 22,
+            "floor_mm": 11.398643255233765,
+            "Left_sole_mm": 201.67604088783264,
+            "Left_front_zip_gusset_gap_mm": 0.7229617913253605,
+            "Left_back_zip_gusset_gap_mm": 0.2774136664811522,
+            "Left_minimum_boot_panel_gap_mm": 60.60676649212837,
+            "Right_sole_mm": 11.398643255233765,
+            "Right_front_zip_gusset_gap_mm": 0.5311222630552948,
+            "Right_back_zip_gusset_gap_mm": 0.3792842908296734,
+            "Right_minimum_boot_panel_gap_mm": 147.41159975528717
+          },
+          {
+            "frame": 23,
+            "floor_mm": 18.24438013136387,
+            "Left_sole_mm": 205.5634707212448,
+            "Left_front_zip_gusset_gap_mm": 0.7230269839055836,
+            "Left_back_zip_gusset_gap_mm": 0.27746480191126466,
+            "Left_minimum_boot_panel_gap_mm": 61.43498793244362,
+            "Right_sole_mm": 18.24438013136387,
+            "Right_front_zip_gusset_gap_mm": 0.5311278509907424,
+            "Right_back_zip_gusset_gap_mm": 0.37923999479971826,
+            "Right_minimum_boot_panel_gap_mm": 141.93123579025269
+          },
+          {
+            "frame": 24,
+            "floor_mm": 25.364907458424568,
+            "Left_sole_mm": 207.56830275058746,
+            "Left_front_zip_gusset_gap_mm": 0.7229886832647026,
+            "Left_back_zip_gusset_gap_mm": 0.27743258397094905,
+            "Left_minimum_boot_panel_gap_mm": 63.36583197116852,
+            "Right_sole_mm": 25.364907458424568,
+            "Right_front_zip_gusset_gap_mm": 0.5311110871843994,
+            "Right_back_zip_gusset_gap_mm": 0.37928970414213836,
+            "Right_minimum_boot_panel_gap_mm": 136.38052344322205
+          },
+          {
+            "frame": 25,
+            "floor_mm": 32.72717073559761,
+            "Left_sole_mm": 207.70159363746643,
+            "Left_front_zip_gusset_gap_mm": 0.7230565533973277,
+            "Left_back_zip_gusset_gap_mm": 0.2774491149466485,
+            "Left_minimum_boot_panel_gap_mm": 67.38751381635666,
+            "Right_sole_mm": 32.72717073559761,
+            "Right_front_zip_gusset_gap_mm": 0.5311184213496745,
+            "Right_back_zip_gusset_gap_mm": 0.3792443894781172,
+            "Right_minimum_boot_panel_gap_mm": 130.80070912837982
+          },
+          {
+            "frame": 26,
+            "floor_mm": 40.297310799360275,
+            "Left_sole_mm": 207.70171284675598,
+            "Left_front_zip_gusset_gap_mm": 0.7230142946355045,
+            "Left_back_zip_gusset_gap_mm": 0.277472980087623,
+            "Left_minimum_boot_panel_gap_mm": 70.67954540252686,
+            "Right_sole_mm": 40.297310799360275,
+            "Right_front_zip_gusset_gap_mm": 0.5310974665917456,
+            "Right_back_zip_gusset_gap_mm": 0.3792730567511171,
+            "Right_minimum_boot_panel_gap_mm": 125.23061037063599
+          },
+          {
+            "frame": 27,
+            "floor_mm": 48.04019257426262,
+            "Left_sole_mm": 207.7016830444336,
+            "Left_front_zip_gusset_gap_mm": 0.7229277398437262,
+            "Left_back_zip_gusset_gap_mm": 0.2773822925519198,
+            "Left_minimum_boot_panel_gap_mm": 74.08732920885086,
+            "Right_sole_mm": 48.04019257426262,
+            "Right_front_zip_gusset_gap_mm": 0.5311324493959546,
+            "Right_back_zip_gusset_gap_mm": 0.37929078098386526,
+            "Right_minimum_boot_panel_gap_mm": 119.70805376768112
+          },
+          {
+            "frame": 28,
+            "floor_mm": 55.9195913374424,
+            "Left_sole_mm": 207.70171284675598,
+            "Left_front_zip_gusset_gap_mm": 0.7229162147268653,
+            "Left_back_zip_gusset_gap_mm": 0.27749018045142293,
+            "Left_minimum_boot_panel_gap_mm": 78.90115678310394,
+            "Right_sole_mm": 55.9195913374424,
+            "Right_front_zip_gusset_gap_mm": 0.531091121956706,
+            "Right_back_zip_gusset_gap_mm": 0.3792691568378359,
+            "Right_minimum_boot_panel_gap_mm": 114.27037417888641
+          },
+          {
+            "frame": 29,
+            "floor_mm": 63.89864534139633,
+            "Left_sole_mm": 207.7016979455948,
+            "Left_front_zip_gusset_gap_mm": 0.7229698821902275,
+            "Left_back_zip_gusset_gap_mm": 0.27745566330850124,
+            "Left_minimum_boot_panel_gap_mm": 84.69566702842712,
+            "Right_sole_mm": 63.89864534139633,
+            "Right_front_zip_gusset_gap_mm": 0.5310819251462817,
+            "Right_back_zip_gusset_gap_mm": 0.37921761395409703,
+            "Right_minimum_boot_panel_gap_mm": 108.98641496896744
+          },
+          {
+            "frame": 30,
+            "floor_mm": 71.88780605792999,
+            "Left_sole_mm": 207.7016979455948,
+            "Left_front_zip_gusset_gap_mm": 0.6200657808221877,
+            "Left_back_zip_gusset_gap_mm": 0.2774765307549387,
+            "Left_minimum_boot_panel_gap_mm": 90.38715064525604,
+            "Right_sole_mm": 71.88780605792999,
+            "Right_front_zip_gusset_gap_mm": 0.5311253480613232,
+            "Right_back_zip_gusset_gap_mm": 0.3792700299527496,
+            "Right_minimum_boot_panel_gap_mm": 104.17245328426361
+          },
+          {
+            "frame": 31,
+            "floor_mm": 79.60226386785507,
+            "Left_sole_mm": 207.70175755023956,
+            "Left_front_zip_gusset_gap_mm": 0.4793766129296273,
+            "Left_back_zip_gusset_gap_mm": 0.277417158940807,
+            "Left_minimum_boot_panel_gap_mm": 94.929039478302,
+            "Right_sole_mm": 79.60226386785507,
+            "Right_front_zip_gusset_gap_mm": 0.42991357622668147,
+            "Right_back_zip_gusset_gap_mm": 0.3792360075749457,
+            "Right_minimum_boot_panel_gap_mm": 100.97981989383698
+          },
+          {
+            "frame": 32,
+            "floor_mm": 86.98918670415878,
+            "Left_sole_mm": 207.7016830444336,
+            "Left_front_zip_gusset_gap_mm": 0.39453135104849935,
+            "Left_back_zip_gusset_gap_mm": 0.27747737476602197,
+            "Left_minimum_boot_panel_gap_mm": 100.35837441682816,
+            "Right_sole_mm": 86.98918670415878,
+            "Right_front_zip_gusset_gap_mm": 0.3683034738060087,
+            "Right_back_zip_gusset_gap_mm": 0.37921115290373564,
+            "Right_minimum_boot_panel_gap_mm": 99.26270693540573
+          },
+          {
+            "frame": 33,
+            "floor_mm": 94.04851496219635,
+            "Left_sole_mm": 207.70177245140076,
+            "Left_front_zip_gusset_gap_mm": 0.3945451171603054,
+            "Left_back_zip_gusset_gap_mm": 0.2774527238216251,
+            "Left_minimum_boot_panel_gap_mm": 105.38758337497711,
+            "Right_sole_mm": 94.04851496219635,
+            "Right_front_zip_gusset_gap_mm": 0.3683813556563109,
+            "Right_back_zip_gusset_gap_mm": 0.3792732604779303,
+            "Right_minimum_boot_panel_gap_mm": 98.74571859836578
+          },
+          {
+            "frame": 34,
+            "floor_mm": 100.78789293766022,
+            "Left_sole_mm": 207.7016532421112,
+            "Left_front_zip_gusset_gap_mm": 0.39456094964407384,
+            "Left_back_zip_gusset_gap_mm": 0.2774290624074638,
+            "Left_minimum_boot_panel_gap_mm": 111.9115948677063,
+            "Right_sole_mm": 100.78789293766022,
+            "Right_front_zip_gusset_gap_mm": 0.3683034738060087,
+            "Right_back_zip_gusset_gap_mm": 0.3792866482399404,
+            "Right_minimum_boot_panel_gap_mm": 99.21116381883621
+          },
+          {
+            "frame": 35,
+            "floor_mm": 107.21234977245331,
+            "Left_sole_mm": 207.70172774791718,
+            "Left_front_zip_gusset_gap_mm": 0.3945248026866466,
+            "Left_back_zip_gusset_gap_mm": 0.27748342836275697,
+            "Left_minimum_boot_panel_gap_mm": 119.88667398691177,
+            "Right_sole_mm": 107.21234977245331,
+            "Right_front_zip_gusset_gap_mm": 0.3683448303490877,
+            "Right_back_zip_gusset_gap_mm": 0.3792972711380571,
+            "Right_minimum_boot_panel_gap_mm": 100.5132645368576
+          },
+          {
+            "frame": 36,
+            "floor_mm": 113.31460624933243,
+            "Left_sole_mm": 207.70177245140076,
+            "Left_front_zip_gusset_gap_mm": 0.3946046927012503,
+            "Left_back_zip_gusset_gap_mm": 0.27741442318074405,
+            "Left_minimum_boot_panel_gap_mm": 129.20993566513062,
+            "Right_sole_mm": 113.31460624933243,
+            "Right_front_zip_gusset_gap_mm": 0.36842405097559094,
+            "Right_back_zip_gusset_gap_mm": 0.37922998308204114,
+            "Right_minimum_boot_panel_gap_mm": 102.59797424077988
+          },
+          {
+            "frame": 37,
+            "floor_mm": 119.07274276018143,
+            "Left_sole_mm": 207.70177245140076,
+            "Left_front_zip_gusset_gap_mm": 0.3945592325180769,
+            "Left_back_zip_gusset_gap_mm": 0.27747362037189305,
+            "Left_minimum_boot_panel_gap_mm": 139.8226022720337,
+            "Right_sole_mm": 119.07274276018143,
+            "Right_front_zip_gusset_gap_mm": 0.3684180264826864,
+            "Right_back_zip_gusset_gap_mm": 0.379282544599846,
+            "Right_minimum_boot_panel_gap_mm": 105.5150032043457
+          },
+          {
+            "frame": 38,
+            "floor_mm": 124.45560842752457,
+            "Left_sole_mm": 207.7018916606903,
+            "Left_front_zip_gusset_gap_mm": 0.3945254720747471,
+            "Left_back_zip_gusset_gap_mm": 0.2774752792902291,
+            "Left_minimum_boot_panel_gap_mm": 151.73913538455963,
+            "Right_sole_mm": 124.45560842752457,
+            "Right_front_zip_gusset_gap_mm": 0.36837387597188354,
+            "Right_back_zip_gusset_gap_mm": 0.37927806260995567,
+            "Right_minimum_boot_panel_gap_mm": 109.40375179052353
+          },
+          {
+            "frame": 39,
+            "floor_mm": 136.71064376831055,
+            "Left_sole_mm": 207.70175755023956,
+            "Left_front_zip_gusset_gap_mm": 0.39458012906834483,
+            "Left_back_zip_gusset_gap_mm": 0.27741622761823237,
+            "Left_minimum_boot_panel_gap_mm": 177.9400259256363,
+            "Right_sole_mm": 136.71064376831055,
+            "Right_front_zip_gusset_gap_mm": 0.36836822982877493,
+            "Right_back_zip_gusset_gap_mm": 0.37923885975033045,
+            "Right_minimum_boot_panel_gap_mm": 123.33030253648758
+          },
+          {
+            "frame": 40,
+            "floor_mm": 155.08420765399933,
+            "Left_sole_mm": 207.70201086997986,
+            "Left_front_zip_gusset_gap_mm": 0.39451863267458975,
+            "Left_back_zip_gusset_gap_mm": 0.27742423117160797,
+            "Left_minimum_boot_panel_gap_mm": 179.84427511692047,
+            "Right_sole_mm": 155.08420765399933,
+            "Right_front_zip_gusset_gap_mm": 0.36829104647040367,
+            "Right_back_zip_gusset_gap_mm": 0.3792526258621365,
+            "Right_minimum_boot_panel_gap_mm": 131.2960535287857
+          },
+          {
+            "frame": 41,
+            "floor_mm": 168.45154762268066,
+            "Left_sole_mm": 207.7019214630127,
+            "Left_front_zip_gusset_gap_mm": 0.3984110080637038,
+            "Left_back_zip_gusset_gap_mm": 0.2774229506030679,
+            "Left_minimum_boot_panel_gap_mm": 181.98540806770325,
+            "Right_sole_mm": 168.45154762268066,
+            "Right_front_zip_gusset_gap_mm": 0.3711995086632669,
+            "Right_back_zip_gusset_gap_mm": 0.3792405186686665,
+            "Right_minimum_boot_panel_gap_mm": 133.8699758052826
+          },
+          {
+            "frame": 42,
+            "floor_mm": 176.80086195468903,
+            "Left_sole_mm": 207.70198106765747,
+            "Left_front_zip_gusset_gap_mm": 0.42442663107067347,
+            "Left_back_zip_gusset_gap_mm": 0.27749952278099954,
+            "Left_minimum_boot_panel_gap_mm": 181.61453306674957,
+            "Right_sole_mm": 176.80086195468903,
+            "Right_front_zip_gusset_gap_mm": 0.3900808223988861,
+            "Right_back_zip_gusset_gap_mm": 0.37927477387711406,
+            "Right_minimum_boot_panel_gap_mm": 139.92933928966522
+          },
+          {
+            "frame": 43,
+            "floor_mm": 181.26560747623444,
+            "Left_sole_mm": 207.7019363641739,
+            "Left_front_zip_gusset_gap_mm": 0.476019544294104,
+            "Left_back_zip_gusset_gap_mm": 0.27744504041038454,
+            "Left_minimum_boot_panel_gap_mm": 179.47329580783844,
+            "Right_sole_mm": 181.26560747623444,
+            "Right_front_zip_gusset_gap_mm": 0.4277267726138234,
+            "Right_back_zip_gusset_gap_mm": 0.3792587376665324,
+            "Right_minimum_boot_panel_gap_mm": 146.84033393859863
+          },
+          {
+            "frame": 44,
+            "floor_mm": 183.62803757190704,
+            "Left_sole_mm": 207.70183205604553,
+            "Left_front_zip_gusset_gap_mm": 0.6005138857290149,
+            "Left_back_zip_gusset_gap_mm": 0.2774708846118301,
+            "Left_minimum_boot_panel_gap_mm": 177.75490880012512,
+            "Right_sole_mm": 183.62803757190704,
+            "Right_front_zip_gusset_gap_mm": 0.5310786655172706,
+            "Right_back_zip_gusset_gap_mm": 0.37925702054053545,
+            "Right_minimum_boot_panel_gap_mm": 152.88542211055756
+          },
+          {
+            "frame": 45,
+            "floor_mm": 185.64799427986145,
+            "Left_sole_mm": 207.70202577114105,
+            "Left_front_zip_gusset_gap_mm": 0.7230160408653319,
+            "Left_back_zip_gusset_gap_mm": 0.27744052931666374,
+            "Left_minimum_boot_panel_gap_mm": 175.30430853366852,
+            "Right_sole_mm": 185.64799427986145,
+            "Right_front_zip_gusset_gap_mm": 0.5311178392730653,
+            "Right_back_zip_gusset_gap_mm": 0.3792727366089821,
+            "Right_minimum_boot_panel_gap_mm": 159.15951132774353
+          },
+          {
+            "frame": 46,
+            "floor_mm": 188.50719928741455,
+            "Left_sole_mm": 207.70198106765747,
+            "Left_front_zip_gusset_gap_mm": 0.723001197911799,
+            "Left_back_zip_gusset_gap_mm": 0.2006230497499928,
+            "Left_minimum_boot_panel_gap_mm": 173.53665828704834,
+            "Right_sole_mm": 188.50719928741455,
+            "Right_front_zip_gusset_gap_mm": 0.5311337881721556,
+            "Right_back_zip_gusset_gap_mm": 0.3792474453803152,
+            "Right_minimum_boot_panel_gap_mm": 165.44321179389954
+          },
+          {
+            "frame": 47,
+            "floor_mm": 192.56360828876495,
+            "Left_sole_mm": 207.70208537578583,
+            "Left_front_zip_gusset_gap_mm": 0.7229823968373239,
+            "Left_back_zip_gusset_gap_mm": 0.24969285004772246,
+            "Left_minimum_boot_panel_gap_mm": 172.45806753635406,
+            "Right_sole_mm": 192.56360828876495,
+            "Right_front_zip_gusset_gap_mm": 0.531025230884552,
+            "Right_back_zip_gusset_gap_mm": 0.37927759694866836,
+            "Right_minimum_boot_panel_gap_mm": 171.50180041790009
+          },
+          {
+            "frame": 48,
+            "floor_mm": 197.4223256111145,
+            "Left_sole_mm": 207.70205557346344,
+            "Left_front_zip_gusset_gap_mm": 0.7229997427202761,
+            "Left_back_zip_gusset_gap_mm": 0.27743668761104345,
+            "Left_minimum_boot_panel_gap_mm": 171.5613603591919,
+            "Right_sole_mm": 197.4223256111145,
+            "Right_front_zip_gusset_gap_mm": 0.5311131826601923,
+            "Right_back_zip_gusset_gap_mm": 0.3792671486735344,
+            "Right_minimum_boot_panel_gap_mm": 177.0651638507843
+          },
+          {
+            "frame": 49,
+            "floor_mm": 202.21374928951263,
+            "Left_sole_mm": 207.70198106765747,
+            "Left_front_zip_gusset_gap_mm": 0.7230487535707653,
+            "Left_back_zip_gusset_gap_mm": 0.27745135594159365,
+            "Left_minimum_boot_panel_gap_mm": 170.71965336799622,
+            "Right_sole_mm": 202.21374928951263,
+            "Right_front_zip_gusset_gap_mm": 0.5310921114869416,
+            "Right_back_zip_gusset_gap_mm": 0.37928944220766425,
+            "Right_minimum_boot_panel_gap_mm": 181.84174597263336
+          },
+          {
+            "frame": 50,
+            "floor_mm": 205.91948926448822,
+            "Left_sole_mm": 207.70210027694702,
+            "Left_front_zip_gusset_gap_mm": 0.7230051560327411,
+            "Left_back_zip_gusset_gap_mm": 0.27743534883484244,
+            "Left_minimum_boot_panel_gap_mm": 170.5922782421112,
+            "Right_sole_mm": 205.91948926448822,
+            "Right_front_zip_gusset_gap_mm": 0.531103287357837,
+            "Right_back_zip_gusset_gap_mm": 0.3792789939325303,
+            "Right_minimum_boot_panel_gap_mm": 185.5381578207016
+          },
+          {
+            "frame": 51,
+            "floor_mm": 207.64973759651184,
+            "Left_sole_mm": 207.70196616649628,
+            "Left_front_zip_gusset_gap_mm": 0.7230096962302923,
+            "Left_back_zip_gusset_gap_mm": 0.25205506244674325,
+            "Left_minimum_boot_panel_gap_mm": 171.1505949497223,
+            "Right_sole_mm": 207.64973759651184,
+            "Right_front_zip_gusset_gap_mm": 0.5310800625011325,
+            "Right_back_zip_gusset_gap_mm": 0.37925728247500956,
+            "Right_minimum_boot_panel_gap_mm": 187.78342008590698
+          },
+          {
+            "frame": 52,
+            "floor_mm": 207.70196616649628,
+            "Left_sole_mm": 207.70196616649628,
+            "Left_front_zip_gusset_gap_mm": 0.7229764014482498,
+            "Left_back_zip_gusset_gap_mm": 0.09261747618438676,
+            "Left_minimum_boot_panel_gap_mm": 171.87190055847168,
+            "Right_sole_mm": 207.70196616649628,
+            "Right_front_zip_gusset_gap_mm": 0.5310814594849944,
+            "Right_back_zip_gusset_gap_mm": 0.37925748620182276,
+            "Right_minimum_boot_panel_gap_mm": 188.61033022403717
+          },
+          {
+            "frame": 53,
+            "floor_mm": 207.70210027694702,
+            "Left_sole_mm": 207.70211517810822,
+            "Left_front_zip_gusset_gap_mm": 0.722972210496664,
+            "Left_back_zip_gusset_gap_mm": 0.27744515682570636,
+            "Left_minimum_boot_panel_gap_mm": 172.63464629650116,
+            "Right_sole_mm": 207.70210027694702,
+            "Right_front_zip_gusset_gap_mm": 0.5311390850692987,
+            "Right_back_zip_gusset_gap_mm": 0.37927678204141557,
+            "Right_minimum_boot_panel_gap_mm": 189.40728902816772
+          },
+          {
+            "frame": 54,
+            "floor_mm": 207.70205557346344,
+            "Left_sole_mm": 207.70205557346344,
+            "Left_front_zip_gusset_gap_mm": 0.7230571354739368,
+            "Left_back_zip_gusset_gap_mm": 0.23953639902174473,
+            "Left_minimum_boot_panel_gap_mm": 173.42694103717804,
+            "Right_sole_mm": 207.70205557346344,
+            "Right_front_zip_gusset_gap_mm": 0.5311276763677597,
+            "Right_back_zip_gusset_gap_mm": 0.37928560050204396,
+            "Right_minimum_boot_panel_gap_mm": 190.20143151283264
+          },
+          {
+            "frame": 55,
+            "floor_mm": 207.70210027694702,
+            "Left_sole_mm": 207.70210027694702,
+            "Left_front_zip_gusset_gap_mm": 0.7229908951558173,
+            "Left_back_zip_gusset_gap_mm": 0.0869889190653339,
+            "Left_minimum_boot_panel_gap_mm": 174.23294484615326,
+            "Right_sole_mm": 207.70210027694702,
+            "Right_front_zip_gusset_gap_mm": 0.5311434506438673,
+            "Right_back_zip_gusset_gap_mm": 0.3792985517065972,
+            "Right_minimum_boot_panel_gap_mm": 190.98985195159912
+          },
+          {
+            "frame": 56,
+            "floor_mm": 207.70221948623657,
+            "Left_sole_mm": 207.70221948623657,
+            "Left_front_zip_gusset_gap_mm": 0.722970871720463,
+            "Left_back_zip_gusset_gap_mm": 0.12183268700027838,
+            "Left_minimum_boot_panel_gap_mm": 175.03589391708374,
+            "Right_sole_mm": 207.70221948623657,
+            "Right_front_zip_gusset_gap_mm": 0.5310930428095162,
+            "Right_back_zip_gusset_gap_mm": 0.03874375397572294,
+            "Right_minimum_boot_panel_gap_mm": 191.7732208967209
+          },
+          {
+            "frame": 57,
+            "floor_mm": 207.70207047462463,
+            "Left_sole_mm": 207.70207047462463,
+            "Left_front_zip_gusset_gap_mm": 0.7081698277033865,
+            "Left_back_zip_gusset_gap_mm": 0.17061074322555214,
+            "Left_minimum_boot_panel_gap_mm": 175.81762373447418,
+            "Right_sole_mm": 207.70207047462463,
+            "Right_front_zip_gusset_gap_mm": 0.531086465343833,
+            "Right_back_zip_gusset_gap_mm": 0.3792883362621069,
+            "Right_minimum_boot_panel_gap_mm": 192.53405928611755
+          },
+          {
+            "frame": 58,
+            "floor_mm": 207.7021449804306,
+            "Left_sole_mm": 207.7021449804306,
+            "Left_front_zip_gusset_gap_mm": 0.6671281298622489,
+            "Left_back_zip_gusset_gap_mm": 0.27744201361201704,
+            "Left_minimum_boot_panel_gap_mm": 176.55996978282928,
+            "Right_sole_mm": 207.7021449804306,
+            "Right_front_zip_gusset_gap_mm": 0.5310787237249315,
+            "Right_back_zip_gusset_gap_mm": 0.3705225244630128,
+            "Right_minimum_boot_panel_gap_mm": 193.2549923658371
+          },
+          {
+            "frame": 59,
+            "floor_mm": 207.7021449804306,
+            "Left_sole_mm": 207.70220458507538,
+            "Left_front_zip_gusset_gap_mm": 0.6287122378125787,
+            "Left_back_zip_gusset_gap_mm": 0.00475816841571941,
+            "Left_minimum_boot_panel_gap_mm": 177.24189162254333,
+            "Right_sole_mm": 207.7021449804306,
+            "Right_front_zip_gusset_gap_mm": 0.53113151807338,
+            "Right_back_zip_gusset_gap_mm": 0.2402997633907944,
+            "Right_minimum_boot_panel_gap_mm": 184.04509127140045
+          },
+          {
+            "frame": 60,
+            "floor_mm": 207.7021300792694,
+            "Left_sole_mm": 207.7021300792694,
+            "Left_front_zip_gusset_gap_mm": 0.5939249531365931,
+            "Left_back_zip_gusset_gap_mm": 0.27744832914322615,
+            "Left_minimum_boot_panel_gap_mm": 176.52495205402374,
+            "Right_sole_mm": 207.7021300792694,
+            "Right_front_zip_gusset_gap_mm": 0.5310981650836766,
+            "Right_back_zip_gusset_gap_mm": 0.3792457573581487,
+            "Right_minimum_boot_panel_gap_mm": 170.91237008571625
+          },
+          {
+            "frame": 61,
+            "floor_mm": 207.70224928855896,
+            "Left_sole_mm": 207.70224928855896,
+            "Left_front_zip_gusset_gap_mm": 0.5634184926748276,
+            "Left_back_zip_gusset_gap_mm": 0.23292745754588395,
+            "Left_minimum_boot_panel_gap_mm": 167.19430685043335,
+            "Right_sole_mm": 207.70226418972015,
+            "Right_front_zip_gusset_gap_mm": 0.5311098648235202,
+            "Right_back_zip_gusset_gap_mm": 0.3792481729760766,
+            "Right_minimum_boot_panel_gap_mm": 160.43555736541748
+          },
+          {
+            "frame": 62,
+            "floor_mm": 207.70220458507538,
+            "Left_sole_mm": 207.70220458507538,
+            "Left_front_zip_gusset_gap_mm": 0.5380869843065739,
+            "Left_back_zip_gusset_gap_mm": 0.07418689347105101,
+            "Left_minimum_boot_panel_gap_mm": 154.07955646514893,
+            "Right_sole_mm": 207.70220458507538,
+            "Right_front_zip_gusset_gap_mm": 0.5311412387527525,
+            "Right_back_zip_gusset_gap_mm": 0.3315398353151977,
+            "Right_minimum_boot_panel_gap_mm": 151.38085186481476
+          },
+          {
+            "frame": 63,
+            "floor_mm": 207.702174782753,
+            "Left_sole_mm": 207.70218968391418,
+            "Left_front_zip_gusset_gap_mm": 0.5187385249882936,
+            "Left_back_zip_gusset_gap_mm": 0.2774533350020647,
+            "Left_minimum_boot_panel_gap_mm": 144.03696358203888,
+            "Right_sole_mm": 207.702174782753,
+            "Right_front_zip_gusset_gap_mm": 0.5310940323397517,
+            "Right_back_zip_gusset_gap_mm": 0.2508444886188954,
+            "Right_minimum_boot_panel_gap_mm": 145.47400176525116
+          },
+          {
+            "frame": 64,
+            "floor_mm": 207.7021449804306,
+            "Left_sole_mm": 207.7021449804306,
+            "Left_front_zip_gusset_gap_mm": 0.5092667997814715,
+            "Left_back_zip_gusset_gap_mm": 0.277465587714687,
+            "Left_minimum_boot_panel_gap_mm": 138.77643644809723,
+            "Right_sole_mm": 207.702174782753,
+            "Right_front_zip_gusset_gap_mm": 0.5311199347488582,
+            "Right_back_zip_gusset_gap_mm": 0.2277116582263261,
+            "Right_minimum_boot_panel_gap_mm": 142.62999594211578
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00974,
+            0.01001
+          ],
+          "Left_sole_mm": [
+            0.00974,
+            0.01001
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.64385,
+            0.65752
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            0.17408,
+            0.27747
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            123.24787,
+            125.58192
+          ],
+          "Right_sole_mm": [
+            0.00974,
+            0.01001
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            0.53107,
+            0.53113
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.02007,
+            0.04247
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            116.11418,
+            120.6677
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00957,
+            0.00988
+          ],
+          "Left_sole_mm": [
+            0.00961,
+            107.85703
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.5596,
+            0.72301
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            0.14218,
+            0.27747
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            77.52541,
+            170.62879
+          ],
+          "Right_sole_mm": [
+            0.00957,
+            107.85692
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            0.00091,
+            0.53113
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.00275,
+            0.17022
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            83.01844,
+            149.90227
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00973,
+            0.01005
+          ],
+          "Left_sole_mm": [
+            0.00973,
+            51.93279
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.00047,
+            0.72003
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            0.02758,
+            0.27747
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            107.85167,
+            162.00466
+          ],
+          "Right_sole_mm": [
+            0.00976,
+            51.93286
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            0.00108,
+            0.53115
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.0028,
+            0.19833
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            96.0326,
+            163.5993
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00952,
+            0.01006
+          ],
+          "Left_sole_mm": [
+            0.00952,
+            78.89146
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.56352,
+            0.72303
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            0.10004,
+            0.27747
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            112.28496,
+            174.13132
+          ],
+          "Right_sole_mm": [
+            0.00981,
+            78.89178
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            0.53107,
+            0.53115
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.01216,
+            0.16461
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            117.57638,
+            151.7359
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "7c8d79efb6bdd5f86f4058fa349131a06b4caa6793cd964d2f7b323121162ace",
+    "triangles_by_section": {
+      "front skirt": 360,
+      "Right back zip": 38,
+      "Left wash boot": 163,
+      "Left side gusset": 109,
+      "gauntlet": 226,
+      "Left front zip": 38,
+      "back zip": 76,
+      "trouser": 148,
+      "side gusset": 217,
+      "Right side gusset": 108,
+      "front zip": 76,
+      "Rear skirt": 140,
+      "Right front skirt": 180,
+      "Right front zip": 38,
+      "Rolled hood": 240,
+      "hand": 200,
+      "Left front skirt": 180,
+      "turquoise waistcoat": 459,
+      "turquoise pockets": 193,
+      "wash boot": 323,
+      "Left back zip": 38,
+      "Right wash boot": 160,
+      "Carved mask": 339
+    },
+    "method": "exported exact _SECTION provenance and separately skinned membranes",
+    "clips": {
+      "action_V112_stairs": {
+        "frames": 65,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.18625,
+            207.87878
+          ],
+          "Left_sole_mm": [
+            0.18625,
+            207.87878
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.06233,
+            0.67855
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            0.00181,
+            3.51946
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            72.4671,
+            203.20392
+          ],
+          "Right_sole_mm": [
+            1.58737,
+            209.28004
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            0.42366,
+            2.78913
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.00802,
+            4.51277
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            97.31503,
+            193.7833
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.18628589168656617,
+            "Left_sole_mm": 0.18628589168656617,
+            "Left_front_zip_gusset_gap_mm": 0.6785096484236419,
+            "Left_back_zip_gusset_gap_mm": 0.19261807028669864,
+            "Left_minimum_boot_panel_gap_mm": 142.37762987613678,
+            "Right_sole_mm": 1.5876292018219829,
+            "Right_front_zip_gusset_gap_mm": 2.789050340652466,
+            "Right_back_zip_gusset_gap_mm": 0.6293796468526125,
+            "Right_minimum_boot_panel_gap_mm": 146.8448042869568
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.18624884251039475,
+            "Left_sole_mm": 0.18624884251039475,
+            "Left_front_zip_gusset_gap_mm": 0.6785094155929983,
+            "Left_back_zip_gusset_gap_mm": 0.04888709372607991,
+            "Left_minimum_boot_panel_gap_mm": 142.807275056839,
+            "Right_sole_mm": 1.587559119798243,
+            "Right_front_zip_gusset_gap_mm": 2.789075253531337,
+            "Right_back_zip_gusset_gap_mm": 0.7502949447371066,
+            "Right_minimum_boot_panel_gap_mm": 147.49237895011902
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.18642315990291536,
+            "Left_sole_mm": 0.18642315990291536,
+            "Left_front_zip_gusset_gap_mm": 0.5044775898568332,
+            "Left_back_zip_gusset_gap_mm": 0.11193774844286963,
+            "Left_minimum_boot_panel_gap_mm": 145.78601717948914,
+            "Right_sole_mm": 1.5877370024099946,
+            "Right_front_zip_gusset_gap_mm": 2.789052203297615,
+            "Right_back_zip_gusset_gap_mm": 1.097526284866035,
+            "Right_minimum_boot_panel_gap_mm": 150.4005640745163
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.43841853039339185,
+            "Left_sole_mm": 0.43841853039339185,
+            "Left_front_zip_gusset_gap_mm": 0.11730685218935832,
+            "Left_back_zip_gusset_gap_mm": 0.04132077083340846,
+            "Left_minimum_boot_panel_gap_mm": 151.56763792037964,
+            "Right_sole_mm": 1.5875668032094836,
+            "Right_front_zip_gusset_gap_mm": 2.7890698984265327,
+            "Right_back_zip_gusset_gap_mm": 1.6481743659824133,
+            "Right_minimum_boot_panel_gap_mm": 155.32717108726501
+          },
+          {
+            "frame": 4,
+            "floor_mm": 1.5876924153417349,
+            "Left_sole_mm": 2.881960943341255,
+            "Left_front_zip_gusset_gap_mm": 0.4096082993783057,
+            "Left_back_zip_gusset_gap_mm": 0.05129110286361538,
+            "Left_minimum_boot_panel_gap_mm": 163.62319886684418,
+            "Right_sole_mm": 1.5876924153417349,
+            "Right_front_zip_gusset_gap_mm": 2.7891076169908047,
+            "Right_back_zip_gusset_gap_mm": 0.7947938865981996,
+            "Right_minimum_boot_panel_gap_mm": 161.72587871551514
+          },
+          {
+            "frame": 5,
+            "floor_mm": 1.587637234479189,
+            "Left_sole_mm": 8.10661818832159,
+            "Left_front_zip_gusset_gap_mm": 0.6785141304135323,
+            "Left_back_zip_gusset_gap_mm": 0.684422324411571,
+            "Left_minimum_boot_panel_gap_mm": 181.81844055652618,
+            "Right_sole_mm": 1.587637234479189,
+            "Right_front_zip_gusset_gap_mm": 2.789105521515012,
+            "Right_back_zip_gusset_gap_mm": 0.25225692661479115,
+            "Right_minimum_boot_panel_gap_mm": 169.33560371398926
+          },
+          {
+            "frame": 6,
+            "floor_mm": 1.587579259648919,
+            "Left_sole_mm": 16.570424661040306,
+            "Left_front_zip_gusset_gap_mm": 0.6784970173612237,
+            "Left_back_zip_gusset_gap_mm": 0.3861545701511204,
+            "Left_minimum_boot_panel_gap_mm": 191.77021086215973,
+            "Right_sole_mm": 1.587579259648919,
+            "Right_front_zip_gusset_gap_mm": 2.7890580240637064,
+            "Right_back_zip_gusset_gap_mm": 0.008015273124328814,
+            "Right_minimum_boot_panel_gap_mm": 178.0172735452652
+          },
+          {
+            "frame": 7,
+            "floor_mm": 1.5876522520557046,
+            "Left_sole_mm": 28.80058065056801,
+            "Left_front_zip_gusset_gap_mm": 0.6784989964216948,
+            "Left_back_zip_gusset_gap_mm": 0.1354323758278042,
+            "Left_minimum_boot_panel_gap_mm": 198.1903463602066,
+            "Right_sole_mm": 1.5876522520557046,
+            "Right_front_zip_gusset_gap_mm": 2.7891076169908047,
+            "Right_back_zip_gusset_gap_mm": 0.301245047012344,
+            "Right_minimum_boot_panel_gap_mm": 187.49162554740906
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.5875956742092967,
+            "Left_sole_mm": 45.09923979640007,
+            "Left_front_zip_gusset_gap_mm": 0.6785039440728724,
+            "Left_back_zip_gusset_gap_mm": 0.07691491191508248,
+            "Left_minimum_boot_panel_gap_mm": 203.20391654968262,
+            "Right_sole_mm": 1.5875956742092967,
+            "Right_front_zip_gusset_gap_mm": 1.4357133768498898,
+            "Right_back_zip_gusset_gap_mm": 0.2974061935674399,
+            "Right_minimum_boot_panel_gap_mm": 191.87882542610168
+          },
+          {
+            "frame": 9,
+            "floor_mm": 1.5875492244958878,
+            "Left_sole_mm": 65.2167871594429,
+            "Left_front_zip_gusset_gap_mm": 0.6785151199437678,
+            "Left_back_zip_gusset_gap_mm": 1.130704302340746,
+            "Left_minimum_boot_panel_gap_mm": 187.57052719593048,
+            "Right_sole_mm": 1.5875492244958878,
+            "Right_front_zip_gusset_gap_mm": 1.342585077509284,
+            "Right_back_zip_gusset_gap_mm": 0.40764117147773504,
+            "Right_minimum_boot_panel_gap_mm": 191.28432869911194
+          },
+          {
+            "frame": 10,
+            "floor_mm": 1.5875411918386817,
+            "Left_sole_mm": 88.10961991548538,
+            "Left_front_zip_gusset_gap_mm": 0.6784946890547872,
+            "Left_back_zip_gusset_gap_mm": 2.6501580141484737,
+            "Left_minimum_boot_panel_gap_mm": 171.00007832050323,
+            "Right_sole_mm": 1.5875411918386817,
+            "Right_front_zip_gusset_gap_mm": 2.7891076169908047,
+            "Right_back_zip_gusset_gap_mm": 0.14931887562852353,
+            "Right_minimum_boot_panel_gap_mm": 190.315380692482
+          },
+          {
+            "frame": 11,
+            "floor_mm": 1.5875875251367688,
+            "Left_sole_mm": 111.93807423114777,
+            "Left_front_zip_gusset_gap_mm": 0.678510288707912,
+            "Left_back_zip_gusset_gap_mm": 2.4077617563307285,
+            "Left_minimum_boot_panel_gap_mm": 150.93497931957245,
+            "Right_sole_mm": 1.5875875251367688,
+            "Right_front_zip_gusset_gap_mm": 2.7890109922736883,
+            "Right_back_zip_gusset_gap_mm": 0.6022814777679741,
+            "Right_minimum_boot_panel_gap_mm": 188.73314559459686
+          },
+          {
+            "frame": 12,
+            "floor_mm": 1.5873746015131474,
+            "Left_sole_mm": 134.3933641910553,
+            "Left_front_zip_gusset_gap_mm": 0.6785059813410044,
+            "Left_back_zip_gusset_gap_mm": 1.7322789644822478,
+            "Left_minimum_boot_panel_gap_mm": 133.55538249015808,
+            "Right_sole_mm": 1.5873746015131474,
+            "Right_front_zip_gusset_gap_mm": 2.7890594210475683,
+            "Right_back_zip_gusset_gap_mm": 0.10777389979921281,
+            "Right_minimum_boot_panel_gap_mm": 186.60463392734528
+          },
+          {
+            "frame": 13,
+            "floor_mm": 1.5875562094151974,
+            "Left_sole_mm": 153.30587327480316,
+            "Left_front_zip_gusset_gap_mm": 0.6784917786717415,
+            "Left_back_zip_gusset_gap_mm": 1.4621156733483076,
+            "Left_minimum_boot_panel_gap_mm": 119.97828632593155,
+            "Right_sole_mm": 1.5875562094151974,
+            "Right_front_zip_gusset_gap_mm": 2.7890761848539114,
+            "Right_back_zip_gusset_gap_mm": 0.09961531031876802,
+            "Right_minimum_boot_panel_gap_mm": 183.99611115455627
+          },
+          {
+            "frame": 14,
+            "floor_mm": 1.5875495737418532,
+            "Left_sole_mm": 167.3000603914261,
+            "Left_front_zip_gusset_gap_mm": 0.6785123841837049,
+            "Left_back_zip_gusset_gap_mm": 0.17263663175981492,
+            "Left_minimum_boot_panel_gap_mm": 110.44429242610931,
+            "Right_sole_mm": 1.5875495737418532,
+            "Right_front_zip_gusset_gap_mm": 2.7891083154827356,
+            "Right_back_zip_gusset_gap_mm": 0.891815114300698,
+            "Right_minimum_boot_panel_gap_mm": 180.97500503063202
+          },
+          {
+            "frame": 15,
+            "floor_mm": 1.5875044045969844,
+            "Left_sole_mm": 176.21080577373505,
+            "Left_front_zip_gusset_gap_mm": 0.678516342304647,
+            "Left_back_zip_gusset_gap_mm": 0.9905509650707245,
+            "Left_minimum_boot_panel_gap_mm": 103.93766313791275,
+            "Right_sole_mm": 1.5875044045969844,
+            "Right_front_zip_gusset_gap_mm": 2.7891187928617,
+            "Right_back_zip_gusset_gap_mm": 1.6070069978013635,
+            "Right_minimum_boot_panel_gap_mm": 177.60810256004333
+          },
+          {
+            "frame": 16,
+            "floor_mm": 1.5875415410846472,
+            "Left_sole_mm": 181.05435371398926,
+            "Left_front_zip_gusset_gap_mm": 0.6785095320083201,
+            "Left_back_zip_gusset_gap_mm": 2.0016604103147984,
+            "Left_minimum_boot_panel_gap_mm": 97.08336740732193,
+            "Right_sole_mm": 1.5875415410846472,
+            "Right_front_zip_gusset_gap_mm": 2.78909201733768,
+            "Right_back_zip_gusset_gap_mm": 2.2306544706225395,
+            "Right_minimum_boot_panel_gap_mm": 173.96345734596252
+          },
+          {
+            "frame": 17,
+            "floor_mm": 1.587679493241012,
+            "Left_sole_mm": 183.56993794441223,
+            "Left_front_zip_gusset_gap_mm": 0.6784821744076908,
+            "Left_back_zip_gusset_gap_mm": 2.8330162167549133,
+            "Left_minimum_boot_panel_gap_mm": 90.61886370182037,
+            "Right_sole_mm": 1.587679493241012,
+            "Right_front_zip_gusset_gap_mm": 2.7890505734831095,
+            "Right_back_zip_gusset_gap_mm": 2.7483152225613594,
+            "Right_minimum_boot_panel_gap_mm": 170.10481655597687
+          },
+          {
+            "frame": 18,
+            "floor_mm": 1.5875856624916196,
+            "Left_sole_mm": 185.5531632900238,
+            "Left_front_zip_gusset_gap_mm": 0.6784901488572359,
+            "Left_back_zip_gusset_gap_mm": 3.454026998952031,
+            "Left_minimum_boot_panel_gap_mm": 85.61459928750992,
+            "Right_sole_mm": 1.5875856624916196,
+            "Right_front_zip_gusset_gap_mm": 2.7890894562005997,
+            "Right_back_zip_gusset_gap_mm": 3.1457317527383566,
+            "Right_minimum_boot_panel_gap_mm": 166.086807847023
+          },
+          {
+            "frame": 19,
+            "floor_mm": 1.58763921353966,
+            "Left_sole_mm": 188.2762908935547,
+            "Left_front_zip_gusset_gap_mm": 0.6784815923310816,
+            "Left_back_zip_gusset_gap_mm": 3.504306310787797,
+            "Left_minimum_boot_panel_gap_mm": 81.86813443899155,
+            "Right_sole_mm": 1.58763921353966,
+            "Right_front_zip_gusset_gap_mm": 2.789069665595889,
+            "Right_back_zip_gusset_gap_mm": 3.408266231417656,
+            "Right_minimum_boot_panel_gap_mm": 161.93050146102905
+          },
+          {
+            "frame": 20,
+            "floor_mm": 1.5876893885433674,
+            "Left_sole_mm": 192.1970248222351,
+            "Left_front_zip_gusset_gap_mm": 0.6785426521673799,
+            "Left_back_zip_gusset_gap_mm": 3.511708462610841,
+            "Left_minimum_boot_panel_gap_mm": 78.97727936506271,
+            "Right_sole_mm": 1.5876893885433674,
+            "Right_front_zip_gusset_gap_mm": 2.7890466153621674,
+            "Right_back_zip_gusset_gap_mm": 3.5213034134358168,
+            "Right_minimum_boot_panel_gap_mm": 157.37663209438324
+          },
+          {
+            "frame": 21,
+            "floor_mm": 6.440507248044014,
+            "Left_sole_mm": 196.99913263320923,
+            "Left_front_zip_gusset_gap_mm": 0.6784609286114573,
+            "Left_back_zip_gusset_gap_mm": 3.5172440111637115,
+            "Left_minimum_boot_panel_gap_mm": 73.2560083270073,
+            "Right_sole_mm": 6.440507248044014,
+            "Right_front_zip_gusset_gap_mm": 2.7891325298696756,
+            "Right_back_zip_gusset_gap_mm": 3.4696811344474554,
+            "Right_minimum_boot_panel_gap_mm": 152.84152328968048
+          },
+          {
+            "frame": 22,
+            "floor_mm": 12.976429425179958,
+            "Left_sole_mm": 201.85261964797974,
+            "Left_front_zip_gusset_gap_mm": 0.6784446886740625,
+            "Left_back_zip_gusset_gap_mm": 3.5194617230445147,
+            "Left_minimum_boot_panel_gap_mm": 73.21635633707047,
+            "Right_sole_mm": 12.976429425179958,
+            "Right_front_zip_gusset_gap_mm": 2.7890712954103947,
+            "Right_back_zip_gusset_gap_mm": 3.3233328722417355,
+            "Right_minimum_boot_panel_gap_mm": 147.50590920448303
+          },
+          {
+            "frame": 23,
+            "floor_mm": 19.822102040052414,
+            "Left_sole_mm": 205.74010908603668,
+            "Left_front_zip_gusset_gap_mm": 0.6784650031477213,
+            "Left_back_zip_gusset_gap_mm": 3.5165813751518726,
+            "Left_minimum_boot_panel_gap_mm": 73.59425723552704,
+            "Right_sole_mm": 19.822102040052414,
+            "Right_front_zip_gusset_gap_mm": 2.7891311328858137,
+            "Right_back_zip_gusset_gap_mm": 3.289558459073305,
+            "Right_minimum_boot_panel_gap_mm": 142.06136763095856
+          },
+          {
+            "frame": 24,
+            "floor_mm": 26.942458003759384,
+            "Left_sole_mm": 207.7450454235077,
+            "Left_front_zip_gusset_gap_mm": 0.678446376696229,
+            "Left_back_zip_gusset_gap_mm": 3.5070423036813736,
+            "Left_minimum_boot_panel_gap_mm": 72.46709614992142,
+            "Right_sole_mm": 26.942458003759384,
+            "Right_front_zip_gusset_gap_mm": 2.7890591882169247,
+            "Right_back_zip_gusset_gap_mm": 3.3886481542140245,
+            "Right_minimum_boot_panel_gap_mm": 136.55024766921997
+          },
+          {
+            "frame": 25,
+            "floor_mm": 34.30479392409325,
+            "Left_sole_mm": 207.87817239761353,
+            "Left_front_zip_gusset_gap_mm": 0.6784930592402816,
+            "Left_back_zip_gusset_gap_mm": 3.491979092359543,
+            "Left_minimum_boot_panel_gap_mm": 72.7914571762085,
+            "Right_sole_mm": 34.30479392409325,
+            "Right_front_zip_gusset_gap_mm": 2.7890426572412252,
+            "Right_back_zip_gusset_gap_mm": 3.600370604544878,
+            "Right_minimum_boot_panel_gap_mm": 131.01406395435333
+          },
+          {
+            "frame": 26,
+            "floor_mm": 41.87503084540367,
+            "Left_sole_mm": 207.87844061851501,
+            "Left_front_zip_gusset_gap_mm": 0.6784524885006249,
+            "Left_back_zip_gusset_gap_mm": 3.477138699963689,
+            "Left_minimum_boot_panel_gap_mm": 74.90807771682739,
+            "Right_sole_mm": 41.87503084540367,
+            "Right_front_zip_gusset_gap_mm": 2.789068268612027,
+            "Right_back_zip_gusset_gap_mm": 3.893817076459527,
+            "Right_minimum_boot_panel_gap_mm": 125.49199163913727
+          },
+          {
+            "frame": 27,
+            "floor_mm": 49.617912620306015,
+            "Left_sole_mm": 207.8782618045807,
+            "Left_front_zip_gusset_gap_mm": 0.6784662837162614,
+            "Left_back_zip_gusset_gap_mm": 3.4631912130862474,
+            "Left_minimum_boot_panel_gap_mm": 77.6779055595398,
+            "Right_sole_mm": 49.617912620306015,
+            "Right_front_zip_gusset_gap_mm": 2.789043355733156,
+            "Right_back_zip_gusset_gap_mm": 4.237619694322348,
+            "Right_minimum_boot_panel_gap_mm": 120.02205103635788
+          },
+          {
+            "frame": 28,
+            "floor_mm": 57.49720335006714,
+            "Left_sole_mm": 207.8782618045807,
+            "Left_front_zip_gusset_gap_mm": 0.6784953875467181,
+            "Left_back_zip_gusset_gap_mm": 3.4500854089856148,
+            "Left_minimum_boot_panel_gap_mm": 81.74324035644531,
+            "Right_sole_mm": 57.49720335006714,
+            "Right_front_zip_gusset_gap_mm": 2.7890619821846485,
+            "Right_back_zip_gusset_gap_mm": 4.51269093900919,
+            "Right_minimum_boot_panel_gap_mm": 114.63981866836548
+          },
+          {
+            "frame": 29,
+            "floor_mm": 65.47640264034271,
+            "Left_sole_mm": 207.8782320022583,
+            "Left_front_zip_gusset_gap_mm": 0.6785463774576783,
+            "Left_back_zip_gusset_gap_mm": 3.438057377934456,
+            "Left_minimum_boot_panel_gap_mm": 86.86575293540955,
+            "Right_sole_mm": 65.47640264034271,
+            "Right_front_zip_gusset_gap_mm": 2.7890659403055906,
+            "Right_back_zip_gusset_gap_mm": 4.512694664299488,
+            "Right_minimum_boot_panel_gap_mm": 109.1572642326355
+          },
+          {
+            "frame": 30,
+            "floor_mm": 73.465496301651,
+            "Left_sole_mm": 207.87827670574188,
+            "Left_front_zip_gusset_gap_mm": 0.6785005680285394,
+            "Left_back_zip_gusset_gap_mm": 3.4272007178515196,
+            "Left_minimum_boot_panel_gap_mm": 92.87195652723312,
+            "Right_sole_mm": 73.465496301651,
+            "Right_front_zip_gusset_gap_mm": 2.7890612836927176,
+            "Right_back_zip_gusset_gap_mm": 4.5127058401703835,
+            "Right_minimum_boot_panel_gap_mm": 103.61785441637039
+          },
+          {
+            "frame": 31,
+            "floor_mm": 81.17988705635071,
+            "Left_sole_mm": 207.8782171010971,
+            "Left_front_zip_gusset_gap_mm": 0.678504875395447,
+            "Left_back_zip_gusset_gap_mm": 3.417396917939186,
+            "Left_minimum_boot_panel_gap_mm": 100.53272545337677,
+            "Right_sole_mm": 81.17988705635071,
+            "Right_front_zip_gusset_gap_mm": 2.78909201733768,
+            "Right_back_zip_gusset_gap_mm": 4.512702114880085,
+            "Right_minimum_boot_panel_gap_mm": 99.91922974586487
+          },
+          {
+            "frame": 32,
+            "floor_mm": 88.56675773859024,
+            "Left_sole_mm": 207.87842571735382,
+            "Left_front_zip_gusset_gap_mm": 0.6784842116758227,
+            "Left_back_zip_gusset_gap_mm": 3.407594747841358,
+            "Left_minimum_boot_panel_gap_mm": 108.4916964173317,
+            "Right_sole_mm": 88.56675773859024,
+            "Right_front_zip_gusset_gap_mm": 2.7890908531844616,
+            "Right_back_zip_gusset_gap_mm": 4.51276358217001,
+            "Right_minimum_boot_panel_gap_mm": 97.92017191648483
+          },
+          {
+            "frame": 33,
+            "floor_mm": 95.62615305185318,
+            "Left_sole_mm": 207.87827670574188,
+            "Left_front_zip_gusset_gap_mm": 0.6785187288187444,
+            "Left_back_zip_gusset_gap_mm": 3.3969287760555744,
+            "Left_minimum_boot_panel_gap_mm": 115.38509279489517,
+            "Right_sole_mm": 95.62615305185318,
+            "Right_front_zip_gusset_gap_mm": 2.7890680357813835,
+            "Right_back_zip_gusset_gap_mm": 4.512707702815533,
+            "Right_minimum_boot_panel_gap_mm": 97.31502830982208
+          },
+          {
+            "frame": 34,
+            "floor_mm": 102.36570984125137,
+            "Left_sole_mm": 207.87838101387024,
+            "Left_front_zip_gusset_gap_mm": 0.678489450365305,
+            "Left_back_zip_gusset_gap_mm": 3.387635573744774,
+            "Left_minimum_boot_panel_gap_mm": 122.99395352602005,
+            "Right_sole_mm": 102.36570984125137,
+            "Right_front_zip_gusset_gap_mm": 2.789074555039406,
+            "Right_back_zip_gusset_gap_mm": 4.5127528719604015,
+            "Right_minimum_boot_panel_gap_mm": 97.85383939743042
+          },
+          {
+            "frame": 35,
+            "floor_mm": 108.79018157720566,
+            "Left_sole_mm": 207.8784704208374,
+            "Left_front_zip_gusset_gap_mm": 0.6784928846172988,
+            "Left_back_zip_gusset_gap_mm": 3.3799265511333942,
+            "Left_minimum_boot_panel_gap_mm": 130.95919787883759,
+            "Right_sole_mm": 108.79018157720566,
+            "Right_front_zip_gusset_gap_mm": 2.7885071467608213,
+            "Right_back_zip_gusset_gap_mm": 4.5127044431865215,
+            "Right_minimum_boot_panel_gap_mm": 99.36343878507614
+          },
+          {
+            "frame": 36,
+            "floor_mm": 114.89221453666687,
+            "Left_sole_mm": 207.87829160690308,
+            "Left_front_zip_gusset_gap_mm": 0.6785072037018836,
+            "Left_back_zip_gusset_gap_mm": 3.37380962446332,
+            "Left_minimum_boot_panel_gap_mm": 140.18745720386505,
+            "Right_sole_mm": 114.89221453666687,
+            "Right_front_zip_gusset_gap_mm": 2.786907833069563,
+            "Right_back_zip_gusset_gap_mm": 4.51272539794445,
+            "Right_minimum_boot_panel_gap_mm": 101.77434235811234
+          },
+          {
+            "frame": 37,
+            "floor_mm": 120.65044045448303,
+            "Left_sole_mm": 207.8784704208374,
+            "Left_front_zip_gusset_gap_mm": 0.6784852594137192,
+            "Left_back_zip_gusset_gap_mm": 3.369375132024288,
+            "Left_minimum_boot_panel_gap_mm": 150.64068138599396,
+            "Right_sole_mm": 120.65044045448303,
+            "Right_front_zip_gusset_gap_mm": 2.7847173623740673,
+            "Right_back_zip_gusset_gap_mm": 4.512769170105457,
+            "Right_minimum_boot_panel_gap_mm": 105.13503104448318
+          },
+          {
+            "frame": 38,
+            "floor_mm": 126.0332316160202,
+            "Left_sole_mm": 207.8784853219986,
+            "Left_front_zip_gusset_gap_mm": 0.6785326986573637,
+            "Left_back_zip_gusset_gap_mm": 3.366257529705763,
+            "Left_minimum_boot_panel_gap_mm": 162.3506397008896,
+            "Right_sole_mm": 126.0332316160202,
+            "Right_front_zip_gusset_gap_mm": 2.782030962407589,
+            "Right_back_zip_gusset_gap_mm": 4.512694198638201,
+            "Right_minimum_boot_panel_gap_mm": 109.59464311599731
+          },
+          {
+            "frame": 39,
+            "floor_mm": 138.28839361667633,
+            "Left_sole_mm": 207.87839591503143,
+            "Left_front_zip_gusset_gap_mm": 0.6784858414903283,
+            "Left_back_zip_gusset_gap_mm": 3.364735282957554,
+            "Left_minimum_boot_panel_gap_mm": 193.3952420949936,
+            "Right_sole_mm": 138.28839361667633,
+            "Right_front_zip_gusset_gap_mm": 2.7190987020730972,
+            "Right_back_zip_gusset_gap_mm": 4.512711428105831,
+            "Right_minimum_boot_panel_gap_mm": 116.63340032100677
+          },
+          {
+            "frame": 40,
+            "floor_mm": 156.6619873046875,
+            "Left_sole_mm": 207.87842571735382,
+            "Left_front_zip_gusset_gap_mm": 0.6784929428249598,
+            "Left_back_zip_gusset_gap_mm": 3.3644866198301315,
+            "Left_minimum_boot_panel_gap_mm": 193.6320811510086,
+            "Right_sole_mm": 156.6619873046875,
+            "Right_front_zip_gusset_gap_mm": 2.71641556173563,
+            "Right_back_zip_gusset_gap_mm": 4.512697923928499,
+            "Right_minimum_boot_panel_gap_mm": 125.68680942058563
+          },
+          {
+            "frame": 41,
+            "floor_mm": 170.02947628498077,
+            "Left_sole_mm": 207.8784853219986,
+            "Left_front_zip_gusset_gap_mm": 0.6784787401556969,
+            "Left_back_zip_gusset_gap_mm": 3.3653774298727512,
+            "Left_minimum_boot_panel_gap_mm": 190.96015393733978,
+            "Right_sole_mm": 170.02947628498077,
+            "Right_front_zip_gusset_gap_mm": 2.7315260376781225,
+            "Right_back_zip_gusset_gap_mm": 4.512698855251074,
+            "Right_minimum_boot_panel_gap_mm": 135.70493459701538
+          },
+          {
+            "frame": 42,
+            "floor_mm": 178.37852239608765,
+            "Left_sole_mm": 207.87844061851501,
+            "Left_front_zip_gusset_gap_mm": 0.6785170407965779,
+            "Left_back_zip_gusset_gap_mm": 3.366319229826331,
+            "Left_minimum_boot_panel_gap_mm": 187.18239665031433,
+            "Right_sole_mm": 178.37852239608765,
+            "Right_front_zip_gusset_gap_mm": 2.7462239377200603,
+            "Right_back_zip_gusset_gap_mm": 4.512721672654152,
+            "Right_minimum_boot_panel_gap_mm": 144.75113153457642
+          },
+          {
+            "frame": 43,
+            "floor_mm": 182.84352123737335,
+            "Left_sole_mm": 207.87863433361053,
+            "Left_front_zip_gusset_gap_mm": 0.678498181514442,
+            "Left_back_zip_gusset_gap_mm": 3.366943448781967,
+            "Left_minimum_boot_panel_gap_mm": 183.7909072637558,
+            "Right_sole_mm": 182.84352123737335,
+            "Right_front_zip_gusset_gap_mm": 2.7582000475376844,
+            "Right_back_zip_gusset_gap_mm": 4.512721672654152,
+            "Right_minimum_boot_panel_gap_mm": 152.98514068126678
+          },
+          {
+            "frame": 44,
+            "floor_mm": 185.20575761795044,
+            "Left_sole_mm": 207.87842571735382,
+            "Left_front_zip_gusset_gap_mm": 0.6785127916373312,
+            "Left_back_zip_gusset_gap_mm": 3.3672465942800045,
+            "Left_minimum_boot_panel_gap_mm": 181.0276061296463,
+            "Right_sole_mm": 185.20575761795044,
+            "Right_front_zip_gusset_gap_mm": 2.7681004721671343,
+            "Right_back_zip_gusset_gap_mm": 4.512731917202473,
+            "Right_minimum_boot_panel_gap_mm": 158.64114463329315
+          },
+          {
+            "frame": 45,
+            "floor_mm": 187.22592294216156,
+            "Left_sole_mm": 207.87867903709412,
+            "Left_front_zip_gusset_gap_mm": 0.6785162258893251,
+            "Left_back_zip_gusset_gap_mm": 3.367034485563636,
+            "Left_minimum_boot_panel_gap_mm": 178.9371371269226,
+            "Right_sole_mm": 187.22592294216156,
+            "Right_front_zip_gusset_gap_mm": 2.778257941827178,
+            "Right_back_zip_gusset_gap_mm": 4.5127226039767265,
+            "Right_minimum_boot_panel_gap_mm": 164.07343745231628
+          },
+          {
+            "frame": 46,
+            "floor_mm": 190.08496403694153,
+            "Left_sole_mm": 207.87858963012695,
+            "Left_front_zip_gusset_gap_mm": 0.6785282748751342,
+            "Left_back_zip_gusset_gap_mm": 3.366283141076565,
+            "Left_minimum_boot_panel_gap_mm": 177.48460173606873,
+            "Right_sole_mm": 190.08496403694153,
+            "Right_front_zip_gusset_gap_mm": 2.789062913507223,
+            "Right_back_zip_gusset_gap_mm": 4.5127179473638535,
+            "Right_minimum_boot_panel_gap_mm": 169.49833929538727
+          },
+          {
+            "frame": 47,
+            "floor_mm": 194.14126873016357,
+            "Left_sole_mm": 207.87864923477173,
+            "Left_front_zip_gusset_gap_mm": 0.678537879139185,
+            "Left_back_zip_gusset_gap_mm": 3.3647879026830196,
+            "Left_minimum_boot_panel_gap_mm": 176.62954330444336,
+            "Right_sole_mm": 194.14126873016357,
+            "Right_front_zip_gusset_gap_mm": 2.789036836475134,
+            "Right_back_zip_gusset_gap_mm": 4.165079444646835,
+            "Right_minimum_boot_panel_gap_mm": 174.78439211845398
+          },
+          {
+            "frame": 48,
+            "floor_mm": 199.00016486644745,
+            "Left_sole_mm": 207.87858963012695,
+            "Left_front_zip_gusset_gap_mm": 0.6785223376937211,
+            "Left_back_zip_gusset_gap_mm": 3.3622696064412594,
+            "Left_minimum_boot_panel_gap_mm": 176.24707520008087,
+            "Right_sole_mm": 199.00016486644745,
+            "Right_front_zip_gusset_gap_mm": 2.789069665595889,
+            "Right_back_zip_gusset_gap_mm": 3.6154468543827534,
+            "Right_minimum_boot_panel_gap_mm": 179.72680926322937
+          },
+          {
+            "frame": 49,
+            "floor_mm": 203.79158854484558,
+            "Left_sole_mm": 207.87864923477173,
+            "Left_front_zip_gusset_gap_mm": 0.6784891011193395,
+            "Left_back_zip_gusset_gap_mm": 3.3586143981665373,
+            "Left_minimum_boot_panel_gap_mm": 175.5906641483307,
+            "Right_sole_mm": 203.79158854484558,
+            "Right_front_zip_gusset_gap_mm": 2.7890244964510202,
+            "Right_back_zip_gusset_gap_mm": 3.092621685937047,
+            "Right_minimum_boot_panel_gap_mm": 184.0454488992691
+          },
+          {
+            "frame": 50,
+            "floor_mm": 207.49729871749878,
+            "Left_sole_mm": 207.87857472896576,
+            "Left_front_zip_gusset_gap_mm": 0.6784706492908299,
+            "Left_back_zip_gusset_gap_mm": 3.353774081915617,
+            "Left_minimum_boot_panel_gap_mm": 175.37976801395416,
+            "Right_sole_mm": 207.49729871749878,
+            "Right_front_zip_gusset_gap_mm": 2.789038699120283,
+            "Right_back_zip_gusset_gap_mm": 2.697393763810396,
+            "Right_minimum_boot_panel_gap_mm": 187.42549419403076
+          },
+          {
+            "frame": 51,
+            "floor_mm": 207.87861943244934,
+            "Left_sole_mm": 207.87861943244934,
+            "Left_front_zip_gusset_gap_mm": 0.6784873548895121,
+            "Left_back_zip_gusset_gap_mm": 3.3475260715931654,
+            "Left_minimum_boot_panel_gap_mm": 175.77174305915833,
+            "Right_sole_mm": 209.22765135765076,
+            "Right_front_zip_gusset_gap_mm": 2.7891146019101143,
+            "Right_back_zip_gusset_gap_mm": 2.199303125962615,
+            "Right_minimum_boot_panel_gap_mm": 189.49618935585022
+          },
+          {
+            "frame": 52,
+            "floor_mm": 207.87855982780457,
+            "Left_sole_mm": 207.87855982780457,
+            "Left_front_zip_gusset_gap_mm": 0.6784836295992136,
+            "Left_back_zip_gusset_gap_mm": 3.3409460447728634,
+            "Left_minimum_boot_panel_gap_mm": 176.30702257156372,
+            "Right_sole_mm": 209.27980542182922,
+            "Right_front_zip_gusset_gap_mm": 2.789054997265339,
+            "Right_back_zip_gusset_gap_mm": 1.43437588121742,
+            "Right_minimum_boot_panel_gap_mm": 190.24398922920227
+          },
+          {
+            "frame": 53,
+            "floor_mm": 207.87867903709412,
+            "Left_sole_mm": 207.87867903709412,
+            "Left_front_zip_gusset_gap_mm": 0.6785211153328419,
+            "Left_back_zip_gusset_gap_mm": 2.2744492162019014,
+            "Left_minimum_boot_panel_gap_mm": 176.881343126297,
+            "Right_sole_mm": 209.27996933460236,
+            "Right_front_zip_gusset_gap_mm": 2.7890915516763926,
+            "Right_back_zip_gusset_gap_mm": 1.1169613571837544,
+            "Right_minimum_boot_panel_gap_mm": 190.9395158290863
+          },
+          {
+            "frame": 54,
+            "floor_mm": 207.87876844406128,
+            "Left_sole_mm": 207.87876844406128,
+            "Left_front_zip_gusset_gap_mm": 0.6785296718589962,
+            "Left_back_zip_gusset_gap_mm": 1.6047131503000855,
+            "Left_minimum_boot_panel_gap_mm": 177.48644948005676,
+            "Right_sole_mm": 209.27992463111877,
+            "Right_front_zip_gusset_gap_mm": 2.7890761848539114,
+            "Right_back_zip_gusset_gap_mm": 0.3625511599238962,
+            "Right_minimum_boot_panel_gap_mm": 191.6118562221527
+          },
+          {
+            "frame": 55,
+            "floor_mm": 207.87863433361053,
+            "Left_sole_mm": 207.87863433361053,
+            "Left_front_zip_gusset_gap_mm": 0.6784868892282248,
+            "Left_back_zip_gusset_gap_mm": 1.002396340481937,
+            "Left_minimum_boot_panel_gap_mm": 178.11018228530884,
+            "Right_sole_mm": 209.2798948287964,
+            "Right_front_zip_gusset_gap_mm": 2.035996178165078,
+            "Right_back_zip_gusset_gap_mm": 0.43495322461239994,
+            "Right_minimum_boot_panel_gap_mm": 192.2449916601181
+          },
+          {
+            "frame": 56,
+            "floor_mm": 207.87878334522247,
+            "Left_sole_mm": 207.87878334522247,
+            "Left_front_zip_gusset_gap_mm": 0.6785059813410044,
+            "Left_back_zip_gusset_gap_mm": 0.4905028035864234,
+            "Left_minimum_boot_panel_gap_mm": 178.7393093109131,
+            "Right_sole_mm": 209.28004384040833,
+            "Right_front_zip_gusset_gap_mm": 0.4236562526784837,
+            "Right_back_zip_gusset_gap_mm": 0.015873318261583336,
+            "Right_minimum_boot_panel_gap_mm": 192.82536208629608
+          },
+          {
+            "frame": 57,
+            "floor_mm": 207.87866413593292,
+            "Left_sole_mm": 207.87866413593292,
+            "Left_front_zip_gusset_gap_mm": 0.6785352597944438,
+            "Left_back_zip_gusset_gap_mm": 0.0018128657757188194,
+            "Left_minimum_boot_panel_gap_mm": 179.35888469219208,
+            "Right_sole_mm": 209.27992463111877,
+            "Right_front_zip_gusset_gap_mm": 1.1538468534126878,
+            "Right_back_zip_gusset_gap_mm": 0.7566590793430805,
+            "Right_minimum_boot_panel_gap_mm": 193.34104657173157
+          },
+          {
+            "frame": 58,
+            "floor_mm": 207.8787386417389,
+            "Left_sole_mm": 207.8787386417389,
+            "Left_front_zip_gusset_gap_mm": 0.6785101140849292,
+            "Left_back_zip_gusset_gap_mm": 0.12470371439121664,
+            "Left_minimum_boot_panel_gap_mm": 179.95336651802063,
+            "Right_sole_mm": 209.27999913692474,
+            "Right_front_zip_gusset_gap_mm": 2.6558588724583387,
+            "Right_back_zip_gusset_gap_mm": 0.18167680536862463,
+            "Right_minimum_boot_panel_gap_mm": 193.78329813480377
+          },
+          {
+            "frame": 59,
+            "floor_mm": 207.87860453128815,
+            "Left_sole_mm": 207.87860453128815,
+            "Left_front_zip_gusset_gap_mm": 0.6785240839235485,
+            "Left_back_zip_gusset_gap_mm": 0.15145989891607314,
+            "Left_minimum_boot_panel_gap_mm": 180.50454556941986,
+            "Right_sole_mm": 209.2798948287964,
+            "Right_front_zip_gusset_gap_mm": 2.7890827041119337,
+            "Right_back_zip_gusset_gap_mm": 1.0237268870696425,
+            "Right_minimum_boot_panel_gap_mm": 187.6949667930603
+          },
+          {
+            "frame": 60,
+            "floor_mm": 207.87857472896576,
+            "Left_sole_mm": 207.87857472896576,
+            "Left_front_zip_gusset_gap_mm": 0.6784775760024786,
+            "Left_back_zip_gusset_gap_mm": 0.16141636297106743,
+            "Left_minimum_boot_panel_gap_mm": 173.86610805988312,
+            "Right_sole_mm": 209.279865026474,
+            "Right_front_zip_gusset_gap_mm": 2.788986312225461,
+            "Right_back_zip_gusset_gap_mm": 1.6512988368049264,
+            "Right_minimum_boot_panel_gap_mm": 175.79104006290436
+          },
+          {
+            "frame": 61,
+            "floor_mm": 207.87858963012695,
+            "Left_sole_mm": 207.87858963012695,
+            "Left_front_zip_gusset_gap_mm": 0.6784602883271873,
+            "Left_back_zip_gusset_gap_mm": 0.1739260769682005,
+            "Left_minimum_boot_panel_gap_mm": 166.9241338968277,
+            "Right_sole_mm": 209.27993953227997,
+            "Right_front_zip_gusset_gap_mm": 2.7890431229025126,
+            "Right_back_zip_gusset_gap_mm": 1.1813982855528593,
+            "Right_minimum_boot_panel_gap_mm": 164.75611925125122
+          },
+          {
+            "frame": 62,
+            "floor_mm": 207.87875354290009,
+            "Left_sole_mm": 207.87875354290009,
+            "Left_front_zip_gusset_gap_mm": 0.062330931541509926,
+            "Left_back_zip_gusset_gap_mm": 0.020854648028034717,
+            "Left_minimum_boot_panel_gap_mm": 156.14333748817444,
+            "Right_sole_mm": 209.28004384040833,
+            "Right_front_zip_gusset_gap_mm": 2.789086662232876,
+            "Right_back_zip_gusset_gap_mm": 0.8383357780985534,
+            "Right_minimum_boot_panel_gap_mm": 155.56304156780243
+          },
+          {
+            "frame": 63,
+            "floor_mm": 207.87863433361053,
+            "Left_sole_mm": 207.87863433361053,
+            "Left_front_zip_gusset_gap_mm": 0.5294265574775636,
+            "Left_back_zip_gusset_gap_mm": 0.045640124881174415,
+            "Left_minimum_boot_panel_gap_mm": 146.94952964782715,
+            "Right_sole_mm": 209.2798799276352,
+            "Right_front_zip_gusset_gap_mm": 2.7890477795153856,
+            "Right_back_zip_gusset_gap_mm": 0.6568872486241162,
+            "Right_minimum_boot_panel_gap_mm": 149.45551753044128
+          },
+          {
+            "frame": 64,
+            "floor_mm": 207.87854492664337,
+            "Left_sole_mm": 207.87854492664337,
+            "Left_front_zip_gusset_gap_mm": 0.6785268778912723,
+            "Left_back_zip_gusset_gap_mm": 0.19263163267169148,
+            "Left_minimum_boot_panel_gap_mm": 142.3776000738144,
+            "Right_sole_mm": 209.2798799276352,
+            "Right_front_zip_gusset_gap_mm": 2.7890815399587154,
+            "Right_back_zip_gusset_gap_mm": 0.6293951300904155,
+            "Right_minimum_boot_panel_gap_mm": 146.8448042869568
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.18622,
+            0.18643
+          ],
+          "Left_sole_mm": [
+            0.18622,
+            0.18643
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.67849,
+            0.67853
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            1.03183,
+            1.56826
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            123.77441,
+            126.49453
+          ],
+          "Right_sole_mm": [
+            1.58743,
+            1.58775
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            2.78905,
+            2.78911
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            1.0464,
+            1.19737
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            121.05218,
+            124.50828
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.18614,
+            1.58762
+          ],
+          "Left_sole_mm": [
+            0.18614,
+            108.03358
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.67846,
+            0.67853
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            0.0003,
+            3.34142
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            85.53304,
+            170.16886
+          ],
+          "Right_sole_mm": [
+            1.58733,
+            109.43484
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            0.03028,
+            2.78912
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.04814,
+            2.06276
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            84.82753,
+            155.62813
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.18621,
+            1.5877
+          ],
+          "Left_sole_mm": [
+            0.18621,
+            52.10935
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.01066,
+            0.67852
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            0.00183,
+            3.49374
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            109.31899,
+            166.29189
+          ],
+          "Right_sole_mm": [
+            1.58751,
+            53.51059
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            0.00857,
+            2.78911
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.00529,
+            2.25472
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            99.92609,
+            166.63094
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.18582,
+            1.58781
+          ],
+          "Left_sole_mm": [
+            0.18582,
+            79.0681
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            0.67843,
+            0.67857
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            0.0661,
+            3.40587
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            119.24814,
+            178.86537
+          ],
+          "Right_sole_mm": [
+            1.58743,
+            80.46962
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            0.17629,
+            2.78914
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.09825,
+            2.02459
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            121.41111,
+            158.52298
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "756c5c6ee856a605e0d00ea82aab7c4a0e1dedb500b345039285b01257807898",
+    "triangles_by_section": {
+      "back zip": 12,
+      "front zip": 12,
+      "hand": 32,
+      "Rolled hood": 44,
+      "Right back zip": 6,
+      "Right front zip": 6,
+      "Right wash boot": 44,
+      "Rear skirt": 24,
+      "Right front skirt": 32,
+      "turquoise waistcoat": 48,
+      "side gusset": 48,
+      "Left front skirt": 31,
+      "Left front zip": 6,
+      "Left back zip": 6,
+      "Left side gusset": 24,
+      "trouser": 40,
+      "Right side gusset": 24,
+      "turquoise pockets": 16,
+      "front skirt": 63,
+      "wash boot": 88,
+      "gauntlet": 48,
+      "Left wash boot": 44,
+      "Carved mask": 77
+    },
+    "method": "exported exact _SECTION provenance and separately skinned membranes",
+    "clips": {
+      "action_V112_stairs": {
+        "frames": 65,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00089,
+            207.69173
+          ],
+          "Left_sole_mm": [
+            -0.00054,
+            207.69191
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            5.11894,
+            6.23866
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            1.47914,
+            5.10375
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            72.12705,
+            213.5905
+          ],
+          "Right_sole_mm": [
+            -0.00089,
+            207.69173
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            5.75434,
+            6.17267
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            0.46444,
+            5.69086
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            104.18073,
+            203.43448
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0006257602080950164,
+            "Left_sole_mm": -0.0005061067440692568,
+            "Left_front_zip_gusset_gap_mm": 5.394747946411371,
+            "Left_back_zip_gusset_gap_mm": 2.2087148390710354,
+            "Left_minimum_boot_panel_gap_mm": 155.67830204963684,
+            "Right_sole_mm": -0.0006257602080950164,
+            "Right_front_zip_gusset_gap_mm": 6.135827861726284,
+            "Right_back_zip_gusset_gap_mm": 4.049425479024649,
+            "Right_minimum_boot_panel_gap_mm": 151.76866948604584
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0006872280664538266,
+            "Left_sole_mm": -0.0004938344773108838,
+            "Left_front_zip_gusset_gap_mm": 5.3940219804644585,
+            "Left_back_zip_gusset_gap_mm": 2.5864276103675365,
+            "Left_minimum_boot_panel_gap_mm": 155.86188435554504,
+            "Right_sole_mm": -0.0006872280664538266,
+            "Right_front_zip_gusset_gap_mm": 6.135092116892338,
+            "Right_back_zip_gusset_gap_mm": 4.3451194651424885,
+            "Right_minimum_boot_panel_gap_mm": 152.37314999103546
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0006118189048720524,
+            "Left_sole_mm": -0.0005357714485398901,
+            "Left_front_zip_gusset_gap_mm": 5.395223852247,
+            "Left_back_zip_gusset_gap_mm": 3.6698912736028433,
+            "Left_minimum_boot_panel_gap_mm": 158.26454758644104,
+            "Right_sole_mm": -0.0006118189048720524,
+            "Right_front_zip_gusset_gap_mm": 6.135920062661171,
+            "Right_back_zip_gusset_gap_mm": 5.166518967598677,
+            "Right_minimum_boot_panel_gap_mm": 155.16585111618042
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0006571273161171121,
+            "Left_sole_mm": 0.2516591630410403,
+            "Left_front_zip_gusset_gap_mm": 5.399482790380716,
+            "Left_back_zip_gusset_gap_mm": 5.090082064270973,
+            "Left_minimum_boot_panel_gap_mm": 163.2128357887268,
+            "Right_sole_mm": -0.0006571273161171121,
+            "Right_front_zip_gusset_gap_mm": 6.1381496489048,
+            "Right_back_zip_gusset_gap_mm": 5.2515193819999695,
+            "Right_minimum_boot_panel_gap_mm": 159.9063277244568
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0005672530392075714,
+            "Left_sole_mm": 2.6950938627123833,
+            "Left_front_zip_gusset_gap_mm": 5.416589323431253,
+            "Left_back_zip_gusset_gap_mm": 5.070301704108715,
+            "Left_minimum_boot_panel_gap_mm": 174.28359389305115,
+            "Right_sole_mm": -0.0005672530392075714,
+            "Right_front_zip_gusset_gap_mm": 6.141551770269871,
+            "Right_back_zip_gusset_gap_mm": 5.246051587164402,
+            "Right_minimum_boot_panel_gap_mm": 166.33149981498718
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0006824512865932775,
+            "Left_sole_mm": 7.919616997241974,
+            "Left_front_zip_gusset_gap_mm": 5.447017960250378,
+            "Left_back_zip_gusset_gap_mm": 5.035317502915859,
+            "Left_minimum_boot_panel_gap_mm": 190.82973897457123,
+            "Right_sole_mm": -0.0006824512865932775,
+            "Right_front_zip_gusset_gap_mm": 6.146011408418417,
+            "Right_back_zip_gusset_gap_mm": 3.7017138674855232,
+            "Right_minimum_boot_panel_gap_mm": 174.16822910308838
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0007072826520015951,
+            "Left_sole_mm": 16.38350822031498,
+            "Left_front_zip_gusset_gap_mm": 5.489944946020842,
+            "Left_back_zip_gusset_gap_mm": 4.988103173673153,
+            "Left_minimum_boot_panel_gap_mm": 204.17536795139313,
+            "Right_sole_mm": -0.0007072826520015951,
+            "Right_front_zip_gusset_gap_mm": 6.1512296088039875,
+            "Right_back_zip_gusset_gap_mm": 0.6267900462262332,
+            "Right_minimum_boot_panel_gap_mm": 183.1406056880951
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.000661047806715942,
+            "Left_sole_mm": 28.61364744603634,
+            "Left_front_zip_gusset_gap_mm": 5.54561847820878,
+            "Left_back_zip_gusset_gap_mm": 4.9305628053843975,
+            "Left_minimum_boot_panel_gap_mm": 213.59050273895264,
+            "Right_sole_mm": -0.000661047806715942,
+            "Right_front_zip_gusset_gap_mm": 6.15701312199235,
+            "Right_back_zip_gusset_gap_mm": 2.7750390581786633,
+            "Right_minimum_boot_panel_gap_mm": 192.9773986339569
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0006816051723035343,
+            "Left_sole_mm": 44.912323355674744,
+            "Left_front_zip_gusset_gap_mm": 5.61504764482379,
+            "Left_back_zip_gusset_gap_mm": 4.864385351538658,
+            "Left_minimum_boot_panel_gap_mm": 205.4925113916397,
+            "Right_sole_mm": -0.0006816051723035343,
+            "Right_front_zip_gusset_gap_mm": 6.1632501892745495,
+            "Right_back_zip_gusset_gap_mm": 5.209870170801878,
+            "Right_minimum_boot_panel_gap_mm": 202.37410068511963
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0006859480095045001,
+            "Left_sole_mm": 65.02986699342728,
+            "Left_front_zip_gusset_gap_mm": 5.698934197425842,
+            "Left_back_zip_gusset_gap_mm": 4.791697487235069,
+            "Left_minimum_boot_panel_gap_mm": 192.43279099464417,
+            "Right_sole_mm": -0.0006859480095045001,
+            "Right_front_zip_gusset_gap_mm": 6.1694360338151455,
+            "Right_back_zip_gusset_gap_mm": 5.198832135647535,
+            "Right_minimum_boot_panel_gap_mm": 201.79931819438934
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0007360208655882161,
+            "Left_sole_mm": 87.92281150817871,
+            "Left_front_zip_gusset_gap_mm": 5.793032236397266,
+            "Left_back_zip_gusset_gap_mm": 4.716765135526657,
+            "Left_minimum_boot_panel_gap_mm": 181.67617917060852,
+            "Right_sole_mm": -0.0007360208655882161,
+            "Right_front_zip_gusset_gap_mm": 6.172672845423222,
+            "Right_back_zip_gusset_gap_mm": 5.190885625779629,
+            "Right_minimum_boot_panel_gap_mm": 200.78910887241364
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0007413235607600654,
+            "Left_sole_mm": 111.751027405262,
+            "Left_front_zip_gusset_gap_mm": 5.8928984217345715,
+            "Left_back_zip_gusset_gap_mm": 4.644074942916632,
+            "Left_minimum_boot_panel_gap_mm": 173.8390475511551,
+            "Right_sole_mm": -0.0007413235607600654,
+            "Right_front_zip_gusset_gap_mm": 6.1713336035609245,
+            "Right_back_zip_gusset_gap_mm": 5.188450682908297,
+            "Right_minimum_boot_panel_gap_mm": 199.058398604393
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0008898563237380586,
+            "Left_sole_mm": 134.2063546180725,
+            "Left_front_zip_gusset_gap_mm": 5.992668215185404,
+            "Left_back_zip_gusset_gap_mm": 4.584208596497774,
+            "Left_minimum_boot_panel_gap_mm": 168.83151233196259,
+            "Right_sole_mm": -0.0008898563237380586,
+            "Right_front_zip_gusset_gap_mm": 6.165576633065939,
+            "Right_back_zip_gusset_gap_mm": 5.191431380808353,
+            "Right_minimum_boot_panel_gap_mm": 196.67674601078033
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0008058991625148337,
+            "Left_sole_mm": 153.1188189983368,
+            "Left_front_zip_gusset_gap_mm": 6.083756685256958,
+            "Left_back_zip_gusset_gap_mm": 4.540649708360434,
+            "Left_minimum_boot_panel_gap_mm": 166.24397039413452,
+            "Right_sole_mm": -0.0008058991625148337,
+            "Right_front_zip_gusset_gap_mm": 6.155446171760559,
+            "Right_back_zip_gusset_gap_mm": 5.199786741286516,
+            "Right_minimum_boot_panel_gap_mm": 193.70868802070618
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0007435872930727783,
+            "Left_sole_mm": 167.11315512657166,
+            "Left_front_zip_gusset_gap_mm": 6.15705968812108,
+            "Left_back_zip_gusset_gap_mm": 4.512316547334194,
+            "Left_minimum_boot_panel_gap_mm": 165.7397598028183,
+            "Right_sole_mm": -0.0007435872930727783,
+            "Right_front_zip_gusset_gap_mm": 6.141047924757004,
+            "Right_back_zip_gusset_gap_mm": 5.213783122599125,
+            "Right_minimum_boot_panel_gap_mm": 190.21572172641754
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.000819920842332067,
+            "Left_sole_mm": 176.0239154100418,
+            "Left_front_zip_gusset_gap_mm": 6.206635385751724,
+            "Left_back_zip_gusset_gap_mm": 4.496609792113304,
+            "Left_minimum_boot_panel_gap_mm": 154.25091981887817,
+            "Right_sole_mm": -0.000819920842332067,
+            "Right_front_zip_gusset_gap_mm": 6.122629623860121,
+            "Right_back_zip_gusset_gap_mm": 5.233753006905317,
+            "Right_minimum_boot_panel_gap_mm": 186.2538456916809
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0007716756726949825,
+            "Left_sole_mm": 180.8672994375229,
+            "Left_front_zip_gusset_gap_mm": 6.232180632650852,
+            "Left_back_zip_gusset_gap_mm": 4.490133840590715,
+            "Left_minimum_boot_panel_gap_mm": 144.00571584701538,
+            "Right_sole_mm": -0.0007716756726949825,
+            "Right_front_zip_gusset_gap_mm": 6.100266706198454,
+            "Right_back_zip_gusset_gap_mm": 5.26040093973279,
+            "Right_minimum_boot_panel_gap_mm": 181.87400698661804
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0006626595450143213,
+            "Left_sole_mm": 183.38292837142944,
+            "Left_front_zip_gusset_gap_mm": 6.238662637770176,
+            "Left_back_zip_gusset_gap_mm": 4.489419516175985,
+            "Left_minimum_boot_panel_gap_mm": 134.59880650043488,
+            "Right_sole_mm": -0.0006626595450143213,
+            "Right_front_zip_gusset_gap_mm": 6.0742199420928955,
+            "Right_back_zip_gusset_gap_mm": 5.2949050441384315,
+            "Right_minimum_boot_panel_gap_mm": 177.11177468299866
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.000707465233062976,
+            "Left_sole_mm": 185.3661984205246,
+            "Left_front_zip_gusset_gap_mm": 6.233274471014738,
+            "Left_back_zip_gusset_gap_mm": 4.491507541388273,
+            "Left_minimum_boot_panel_gap_mm": 125.43100118637085,
+            "Right_sole_mm": -0.000707465233062976,
+            "Right_front_zip_gusset_gap_mm": 6.044273730367422,
+            "Right_back_zip_gusset_gap_mm": 5.339575931429863,
+            "Right_minimum_boot_panel_gap_mm": 171.86306416988373
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0006225502602319466,
+            "Left_sole_mm": 188.08940052986145,
+            "Left_front_zip_gusset_gap_mm": 6.221980322152376,
+            "Left_back_zip_gusset_gap_mm": 4.494268912822008,
+            "Left_minimum_boot_panel_gap_mm": 115.56282639503479,
+            "Right_sole_mm": -0.0006225502602319466,
+            "Right_front_zip_gusset_gap_mm": 6.009523756802082,
+            "Right_back_zip_gusset_gap_mm": 5.399692803621292,
+            "Right_minimum_boot_panel_gap_mm": 165.84695875644684
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.000574670252717624,
+            "Left_sole_mm": 192.00995564460754,
+            "Left_front_zip_gusset_gap_mm": 6.207059137523174,
+            "Left_back_zip_gusset_gap_mm": 4.496921319514513,
+            "Left_minimum_boot_panel_gap_mm": 83.44784379005432,
+            "Right_sole_mm": -0.000574670252717624,
+            "Right_front_zip_gusset_gap_mm": 5.971979349851608,
+            "Right_back_zip_gusset_gap_mm": 5.494549870491028,
+            "Right_minimum_boot_panel_gap_mm": 157.90462493896484
+          },
+          {
+            "frame": 21,
+            "floor_mm": 4.852220881730318,
+            "Left_sole_mm": 196.81216776371002,
+            "Left_front_zip_gusset_gap_mm": 6.186455953866243,
+            "Left_back_zip_gusset_gap_mm": 4.499880131334066,
+            "Left_minimum_boot_panel_gap_mm": 72.25623726844788,
+            "Right_sole_mm": 4.852220881730318,
+            "Right_front_zip_gusset_gap_mm": 5.945845507085323,
+            "Right_back_zip_gusset_gap_mm": 5.5532921105623245,
+            "Right_minimum_boot_panel_gap_mm": 151.0564684867859
+          },
+          {
+            "frame": 22,
+            "floor_mm": 11.388127692043781,
+            "Left_sole_mm": 201.66559517383575,
+            "Left_front_zip_gusset_gap_mm": 6.156167481094599,
+            "Left_back_zip_gusset_gap_mm": 4.5042079873383045,
+            "Left_minimum_boot_panel_gap_mm": 72.12705165147781,
+            "Right_sole_mm": 11.388127692043781,
+            "Right_front_zip_gusset_gap_mm": 5.931456107646227,
+            "Right_back_zip_gusset_gap_mm": 5.567706655710936,
+            "Right_minimum_boot_panel_gap_mm": 146.57466113567352
+          },
+          {
+            "frame": 23,
+            "floor_mm": 18.233859911561012,
+            "Left_sole_mm": 205.55303990840912,
+            "Left_front_zip_gusset_gap_mm": 6.11172104254365,
+            "Left_back_zip_gusset_gap_mm": 4.511148668825626,
+            "Left_minimum_boot_panel_gap_mm": 72.38013297319412,
+            "Right_sole_mm": 18.233859911561012,
+            "Right_front_zip_gusset_gap_mm": 5.916949827224016,
+            "Right_back_zip_gusset_gap_mm": 5.582188721746206,
+            "Right_minimum_boot_panel_gap_mm": 141.97687804698944
+          },
+          {
+            "frame": 24,
+            "floor_mm": 25.35429410636425,
+            "Left_sole_mm": 207.55793154239655,
+            "Left_front_zip_gusset_gap_mm": 6.046548020094633,
+            "Left_back_zip_gusset_gap_mm": 4.522533155977726,
+            "Left_minimum_boot_panel_gap_mm": 73.83465766906738,
+            "Right_sole_mm": 25.35429410636425,
+            "Right_front_zip_gusset_gap_mm": 5.902380682528019,
+            "Right_back_zip_gusset_gap_mm": 5.596596747636795,
+            "Right_minimum_boot_panel_gap_mm": 137.2947096824646
+          },
+          {
+            "frame": 25,
+            "floor_mm": 32.716549932956696,
+            "Left_sole_mm": 207.69117772579193,
+            "Left_front_zip_gusset_gap_mm": 5.962272174656391,
+            "Left_back_zip_gusset_gap_mm": 4.538748413324356,
+            "Left_minimum_boot_panel_gap_mm": 77.2937759757042,
+            "Right_sole_mm": 32.716549932956696,
+            "Right_front_zip_gusset_gap_mm": 5.888042505830526,
+            "Right_back_zip_gusset_gap_mm": 5.610862746834755,
+            "Right_minimum_boot_panel_gap_mm": 132.5584053993225
+          },
+          {
+            "frame": 26,
+            "floor_mm": 40.28678685426712,
+            "Left_sole_mm": 207.69140124320984,
+            "Left_front_zip_gusset_gap_mm": 5.876230541616678,
+            "Left_back_zip_gusset_gap_mm": 4.556458443403244,
+            "Left_minimum_boot_panel_gap_mm": 82.28157460689545,
+            "Right_sole_mm": 40.28678685426712,
+            "Right_front_zip_gusset_gap_mm": 5.873945076018572,
+            "Right_back_zip_gusset_gap_mm": 5.6248614564538,
+            "Right_minimum_boot_panel_gap_mm": 127.79638171195984
+          },
+          {
+            "frame": 27,
+            "floor_mm": 48.029690980911255,
+            "Left_sole_mm": 207.69134163856506,
+            "Left_front_zip_gusset_gap_mm": 5.7907975278794765,
+            "Left_back_zip_gusset_gap_mm": 4.575455095618963,
+            "Left_minimum_boot_panel_gap_mm": 88.39981257915497,
+            "Right_sole_mm": 48.029690980911255,
+            "Right_front_zip_gusset_gap_mm": 5.860481411218643,
+            "Right_back_zip_gusset_gap_mm": 5.638468079268932,
+            "Right_minimum_boot_panel_gap_mm": 123.03578108549118
+          },
+          {
+            "frame": 28,
+            "floor_mm": 55.908944457769394,
+            "Left_sole_mm": 207.69129693508148,
+            "Left_front_zip_gusset_gap_mm": 5.707093980163336,
+            "Left_back_zip_gusset_gap_mm": 4.595641512423754,
+            "Left_minimum_boot_panel_gap_mm": 95.2875018119812,
+            "Right_sole_mm": 55.908944457769394,
+            "Right_front_zip_gusset_gap_mm": 5.84763940423727,
+            "Right_back_zip_gusset_gap_mm": 5.651651415973902,
+            "Right_minimum_boot_panel_gap_mm": 118.30192059278488
+          },
+          {
+            "frame": 29,
+            "floor_mm": 63.88816982507706,
+            "Left_sole_mm": 207.6912522315979,
+            "Left_front_zip_gusset_gap_mm": 5.626230500638485,
+            "Left_back_zip_gusset_gap_mm": 4.616941325366497,
+            "Left_minimum_boot_panel_gap_mm": 102.61649638414383,
+            "Right_sole_mm": 63.88816982507706,
+            "Right_front_zip_gusset_gap_mm": 5.835584364831448,
+            "Right_back_zip_gusset_gap_mm": 5.664343014359474,
+            "Right_minimum_boot_panel_gap_mm": 113.61824721097946
+          },
+          {
+            "frame": 30,
+            "floor_mm": 71.87727093696594,
+            "Left_sole_mm": 207.69129693508148,
+            "Left_front_zip_gusset_gap_mm": 5.549103487282991,
+            "Left_back_zip_gusset_gap_mm": 4.639391787350178,
+            "Left_minimum_boot_panel_gap_mm": 110.36375164985657,
+            "Right_sole_mm": 71.87727093696594,
+            "Right_front_zip_gusset_gap_mm": 5.824577528983355,
+            "Right_back_zip_gusset_gap_mm": 5.676078610122204,
+            "Right_minimum_boot_panel_gap_mm": 109.2522069811821
+          },
+          {
+            "frame": 31,
+            "floor_mm": 79.59163188934326,
+            "Left_sole_mm": 207.69131183624268,
+            "Left_front_zip_gusset_gap_mm": 5.476568825542927,
+            "Left_back_zip_gusset_gap_mm": 4.662815015763044,
+            "Left_minimum_boot_panel_gap_mm": 119.53289806842804,
+            "Right_sole_mm": 79.59163188934326,
+            "Right_front_zip_gusset_gap_mm": 5.815139040350914,
+            "Right_back_zip_gusset_gap_mm": 5.685032811015844,
+            "Right_minimum_boot_panel_gap_mm": 106.2932163476944
+          },
+          {
+            "frame": 32,
+            "floor_mm": 86.97855472564697,
+            "Left_sole_mm": 207.69138634204865,
+            "Left_front_zip_gusset_gap_mm": 5.414795596152544,
+            "Left_back_zip_gusset_gap_mm": 4.686697386205196,
+            "Left_minimum_boot_panel_gap_mm": 128.5424679517746,
+            "Right_sole_mm": 86.97855472564697,
+            "Right_front_zip_gusset_gap_mm": 5.809489171952009,
+            "Right_back_zip_gusset_gap_mm": 5.6900642812252045,
+            "Right_minimum_boot_panel_gap_mm": 104.67594116926193
+          },
+          {
+            "frame": 33,
+            "floor_mm": 94.03792768716812,
+            "Left_sole_mm": 207.69141614437103,
+            "Left_front_zip_gusset_gap_mm": 5.368748679757118,
+            "Left_back_zip_gusset_gap_mm": 4.710557870566845,
+            "Left_minimum_boot_panel_gap_mm": 135.86093485355377,
+            "Right_sole_mm": 94.03792768716812,
+            "Right_front_zip_gusset_gap_mm": 5.809357389807701,
+            "Right_back_zip_gusset_gap_mm": 5.690861027687788,
+            "Right_minimum_boot_panel_gap_mm": 104.1807308793068
+          },
+          {
+            "frame": 34,
+            "floor_mm": 100.77743232250214,
+            "Left_sole_mm": 207.69141614437103,
+            "Left_front_zip_gusset_gap_mm": 5.327010061591864,
+            "Left_back_zip_gusset_gap_mm": 4.735250025987625,
+            "Left_minimum_boot_panel_gap_mm": 144.3609744310379,
+            "Right_sole_mm": 100.77743232250214,
+            "Right_front_zip_gusset_gap_mm": 5.80942677333951,
+            "Right_back_zip_gusset_gap_mm": 5.690054967999458,
+            "Right_minimum_boot_panel_gap_mm": 104.6113669872284
+          },
+          {
+            "frame": 35,
+            "floor_mm": 107.2019636631012,
+            "Left_sole_mm": 207.6915055513382,
+            "Left_front_zip_gusset_gap_mm": 5.289444699883461,
+            "Left_back_zip_gusset_gap_mm": 4.760718438774347,
+            "Left_minimum_boot_panel_gap_mm": 153.88312935829163,
+            "Right_sole_mm": 107.2019636631012,
+            "Right_front_zip_gusset_gap_mm": 5.809738766402006,
+            "Right_back_zip_gusset_gap_mm": 5.68790826946497,
+            "Right_minimum_boot_panel_gap_mm": 105.8201789855957
+          },
+          {
+            "frame": 36,
+            "floor_mm": 113.30398917198181,
+            "Left_sole_mm": 207.69140124320984,
+            "Left_front_zip_gusset_gap_mm": 5.255672615021467,
+            "Left_back_zip_gusset_gap_mm": 4.786762874573469,
+            "Left_minimum_boot_panel_gap_mm": 163.3691042661667,
+            "Right_sole_mm": 113.30398917198181,
+            "Right_front_zip_gusset_gap_mm": 5.810306407511234,
+            "Right_back_zip_gusset_gap_mm": 5.684518255293369,
+            "Right_minimum_boot_panel_gap_mm": 107.73630440235138
+          },
+          {
+            "frame": 37,
+            "floor_mm": 119.06222254037857,
+            "Left_sole_mm": 207.69141614437103,
+            "Left_front_zip_gusset_gap_mm": 5.225630011409521,
+            "Left_back_zip_gusset_gap_mm": 4.8132408410310745,
+            "Left_minimum_boot_panel_gap_mm": 170.34688591957092,
+            "Right_sole_mm": 119.06222254037857,
+            "Right_front_zip_gusset_gap_mm": 5.811001639813185,
+            "Right_back_zip_gusset_gap_mm": 5.679802503436804,
+            "Right_minimum_boot_panel_gap_mm": 110.3801354765892
+          },
+          {
+            "frame": 38,
+            "floor_mm": 124.44498389959335,
+            "Left_sole_mm": 207.69159495830536,
+            "Left_front_zip_gusset_gap_mm": 5.19894901663065,
+            "Left_back_zip_gusset_gap_mm": 4.839910194277763,
+            "Left_minimum_boot_panel_gap_mm": 177.93141305446625,
+            "Right_sole_mm": 124.44498389959335,
+            "Right_front_zip_gusset_gap_mm": 5.811895243823528,
+            "Right_back_zip_gusset_gap_mm": 5.673653911799192,
+            "Right_minimum_boot_panel_gap_mm": 113.84869366884232
+          },
+          {
+            "frame": 39,
+            "floor_mm": 136.7001086473465,
+            "Left_sole_mm": 207.69134163856506,
+            "Left_front_zip_gusset_gap_mm": 5.175365600734949,
+            "Left_back_zip_gusset_gap_mm": 4.866620060056448,
+            "Left_minimum_boot_panel_gap_mm": 177.75027453899384,
+            "Right_sole_mm": 136.7001086473465,
+            "Right_front_zip_gusset_gap_mm": 5.7812342420220375,
+            "Right_back_zip_gusset_gap_mm": 5.508704110980034,
+            "Right_minimum_boot_panel_gap_mm": 125.25296211242676
+          },
+          {
+            "frame": 40,
+            "floor_mm": 155.07368743419647,
+            "Left_sole_mm": 207.69162476062775,
+            "Left_front_zip_gusset_gap_mm": 5.154712125658989,
+            "Left_back_zip_gusset_gap_mm": 4.893086384981871,
+            "Left_minimum_boot_panel_gap_mm": 177.76191234588623,
+            "Right_sole_mm": 155.07368743419647,
+            "Right_front_zip_gusset_gap_mm": 5.7599772699177265,
+            "Right_back_zip_gusset_gap_mm": 5.374561995267868,
+            "Right_minimum_boot_panel_gap_mm": 135.42479276657104
+          },
+          {
+            "frame": 41,
+            "floor_mm": 168.44116151332855,
+            "Left_sole_mm": 207.69156515598297,
+            "Left_front_zip_gusset_gap_mm": 5.137268919497728,
+            "Left_back_zip_gusset_gap_mm": 4.91901533678174,
+            "Left_minimum_boot_panel_gap_mm": 177.97796428203583,
+            "Right_sole_mm": 168.44116151332855,
+            "Right_front_zip_gusset_gap_mm": 5.754344630986452,
+            "Right_back_zip_gusset_gap_mm": 5.302257835865021,
+            "Right_minimum_boot_panel_gap_mm": 143.63904297351837
+          },
+          {
+            "frame": 42,
+            "floor_mm": 176.79020762443542,
+            "Left_sole_mm": 207.6915204524994,
+            "Left_front_zip_gusset_gap_mm": 5.1255798898637295,
+            "Left_back_zip_gusset_gap_mm": 4.943842068314552,
+            "Left_minimum_boot_panel_gap_mm": 178.47001552581787,
+            "Right_sole_mm": 176.79020762443542,
+            "Right_front_zip_gusset_gap_mm": 5.756129045039415,
+            "Right_back_zip_gusset_gap_mm": 5.262847524136305,
+            "Right_minimum_boot_panel_gap_mm": 151.0869562625885
+          },
+          {
+            "frame": 43,
+            "floor_mm": 181.2552511692047,
+            "Left_sole_mm": 207.69168436527252,
+            "Left_front_zip_gusset_gap_mm": 5.119921173900366,
+            "Left_back_zip_gusset_gap_mm": 4.967237822711468,
+            "Left_minimum_boot_panel_gap_mm": 179.32435870170593,
+            "Right_sole_mm": 181.2552511692047,
+            "Right_front_zip_gusset_gap_mm": 5.765058565884829,
+            "Right_back_zip_gusset_gap_mm": 5.243626423180103,
+            "Right_minimum_boot_panel_gap_mm": 158.0546796321869
+          },
+          {
+            "frame": 44,
+            "floor_mm": 183.6174726486206,
+            "Left_sole_mm": 207.69140124320984,
+            "Left_front_zip_gusset_gap_mm": 5.1189446821808815,
+            "Left_back_zip_gusset_gap_mm": 4.9897655844688416,
+            "Left_minimum_boot_panel_gap_mm": 180.37131428718567,
+            "Right_sole_mm": 183.6174726486206,
+            "Right_front_zip_gusset_gap_mm": 5.7794153690338135,
+            "Right_back_zip_gusset_gap_mm": 5.235595162957907,
+            "Right_minimum_boot_panel_gap_mm": 164.7312194108963
+          },
+          {
+            "frame": 45,
+            "floor_mm": 185.63759326934814,
+            "Left_sole_mm": 207.6917439699173,
+            "Left_front_zip_gusset_gap_mm": 5.122056230902672,
+            "Left_back_zip_gusset_gap_mm": 5.011710338294506,
+            "Left_minimum_boot_panel_gap_mm": 181.54336512088776,
+            "Right_sole_mm": 185.63759326934814,
+            "Right_front_zip_gusset_gap_mm": 5.79720688983798,
+            "Right_back_zip_gusset_gap_mm": 5.2301534451544285,
+            "Right_minimum_boot_panel_gap_mm": 171.20645940303802
+          },
+          {
+            "frame": 46,
+            "floor_mm": 188.4966343641281,
+            "Left_sole_mm": 207.69162476062775,
+            "Left_front_zip_gusset_gap_mm": 5.128965247422457,
+            "Left_back_zip_gusset_gap_mm": 5.032496061176062,
+            "Left_minimum_boot_panel_gap_mm": 182.9208880662918,
+            "Right_sole_mm": 188.4966343641281,
+            "Right_front_zip_gusset_gap_mm": 5.817329045385122,
+            "Right_back_zip_gusset_gap_mm": 5.2206614054739475,
+            "Right_minimum_boot_panel_gap_mm": 177.5434911251068
+          },
+          {
+            "frame": 47,
+            "floor_mm": 192.55301356315613,
+            "Left_sole_mm": 207.69163966178894,
+            "Left_front_zip_gusset_gap_mm": 5.139451939612627,
+            "Left_back_zip_gusset_gap_mm": 5.051022861152887,
+            "Left_minimum_boot_panel_gap_mm": 184.55475568771362,
+            "Right_sole_mm": 192.55301356315613,
+            "Right_front_zip_gusset_gap_mm": 5.839466582983732,
+            "Right_back_zip_gusset_gap_mm": 5.204731598496437,
+            "Right_minimum_boot_panel_gap_mm": 183.69293212890625
+          },
+          {
+            "frame": 48,
+            "floor_mm": 197.41187989711761,
+            "Left_sole_mm": 207.69180357456207,
+            "Left_front_zip_gusset_gap_mm": 5.1528699696063995,
+            "Left_back_zip_gusset_gap_mm": 5.066609010100365,
+            "Left_minimum_boot_panel_gap_mm": 186.39905750751495,
+            "Right_sole_mm": 197.41187989711761,
+            "Right_front_zip_gusset_gap_mm": 5.863711703568697,
+            "Right_back_zip_gusset_gap_mm": 5.184607580304146,
+            "Right_minimum_boot_panel_gap_mm": 189.41408395767212
+          },
+          {
+            "frame": 49,
+            "floor_mm": 202.20331847667694,
+            "Left_sole_mm": 207.6917141675949,
+            "Left_front_zip_gusset_gap_mm": 5.1689911633729935,
+            "Left_back_zip_gusset_gap_mm": 5.078682210296392,
+            "Left_minimum_boot_panel_gap_mm": 185.6013983488083,
+            "Right_sole_mm": 202.20331847667694,
+            "Right_front_zip_gusset_gap_mm": 5.890002939850092,
+            "Right_back_zip_gusset_gap_mm": 5.1650055684149265,
+            "Right_minimum_boot_panel_gap_mm": 194.3725347518921
+          },
+          {
+            "frame": 50,
+            "floor_mm": 205.90895414352417,
+            "Left_sole_mm": 207.69166946411133,
+            "Left_front_zip_gusset_gap_mm": 5.187590140849352,
+            "Left_back_zip_gusset_gap_mm": 5.086865741759539,
+            "Left_minimum_boot_panel_gap_mm": 185.49692630767822,
+            "Right_sole_mm": 205.90895414352417,
+            "Right_front_zip_gusset_gap_mm": 5.917701870203018,
+            "Right_back_zip_gusset_gap_mm": 5.151055753231049,
+            "Right_minimum_boot_panel_gap_mm": 198.20503890514374
+          },
+          {
+            "frame": 51,
+            "floor_mm": 207.63935148715973,
+            "Left_sole_mm": 207.6917141675949,
+            "Left_front_zip_gusset_gap_mm": 5.208150018006563,
+            "Left_back_zip_gusset_gap_mm": 5.091080442070961,
+            "Left_minimum_boot_panel_gap_mm": 186.04189157485962,
+            "Right_sole_mm": 207.63935148715973,
+            "Right_front_zip_gusset_gap_mm": 5.945276934653521,
+            "Right_back_zip_gusset_gap_mm": 5.1474422216415405,
+            "Right_minimum_boot_panel_gap_mm": 200.49451291561127
+          },
+          {
+            "frame": 52,
+            "floor_mm": 207.69143104553223,
+            "Left_sole_mm": 207.69159495830536,
+            "Left_front_zip_gusset_gap_mm": 5.228974856436253,
+            "Left_back_zip_gusset_gap_mm": 5.094303283840418,
+            "Left_minimum_boot_panel_gap_mm": 186.70214712619781,
+            "Right_sole_mm": 207.69143104553223,
+            "Right_front_zip_gusset_gap_mm": 5.971131380647421,
+            "Right_back_zip_gusset_gap_mm": 5.155006423592567,
+            "Right_minimum_boot_panel_gap_mm": 201.23866200447083
+          },
+          {
+            "frame": 53,
+            "floor_mm": 207.69166946411133,
+            "Left_sole_mm": 207.69181847572327,
+            "Left_front_zip_gusset_gap_mm": 5.249373614788055,
+            "Left_back_zip_gusset_gap_mm": 5.0972457975149155,
+            "Left_minimum_boot_panel_gap_mm": 187.34624981880188,
+            "Right_sole_mm": 207.69166946411133,
+            "Right_front_zip_gusset_gap_mm": 5.995694547891617,
+            "Right_back_zip_gusset_gap_mm": 5.163655150681734,
+            "Right_minimum_boot_panel_gap_mm": 201.91746950149536
+          },
+          {
+            "frame": 54,
+            "floor_mm": 207.69159495830536,
+            "Left_sole_mm": 207.69184827804565,
+            "Left_front_zip_gusset_gap_mm": 5.269132554531097,
+            "Left_back_zip_gusset_gap_mm": 5.099678412079811,
+            "Left_minimum_boot_panel_gap_mm": 187.9589855670929,
+            "Right_sole_mm": 207.69159495830536,
+            "Right_front_zip_gusset_gap_mm": 6.018595770001411,
+            "Right_back_zip_gusset_gap_mm": 5.172972567379475,
+            "Right_minimum_boot_panel_gap_mm": 202.5667428970337
+          },
+          {
+            "frame": 55,
+            "floor_mm": 207.69162476062775,
+            "Left_sole_mm": 207.69180357456207,
+            "Left_front_zip_gusset_gap_mm": 5.2878172136843204,
+            "Left_back_zip_gusset_gap_mm": 5.101590417325497,
+            "Left_minimum_boot_panel_gap_mm": 188.5242611169815,
+            "Right_sole_mm": 207.69162476062775,
+            "Right_front_zip_gusset_gap_mm": 6.039532832801342,
+            "Right_back_zip_gusset_gap_mm": 5.182898137718439,
+            "Right_minimum_boot_panel_gap_mm": 203.16986739635468
+          },
+          {
+            "frame": 56,
+            "floor_mm": 207.6917290687561,
+            "Left_sole_mm": 207.69190788269043,
+            "Left_front_zip_gusset_gap_mm": 5.30517240986228,
+            "Left_back_zip_gusset_gap_mm": 5.103005096316338,
+            "Left_minimum_boot_panel_gap_mm": 189.0287697315216,
+            "Right_sole_mm": 207.6917290687561,
+            "Right_front_zip_gusset_gap_mm": 6.0582635924220085,
+            "Right_back_zip_gusset_gap_mm": 3.688934026286006,
+            "Right_minimum_boot_panel_gap_mm": 203.43448221683502
+          },
+          {
+            "frame": 57,
+            "floor_mm": 207.69160985946655,
+            "Left_sole_mm": 207.69177377223969,
+            "Left_front_zip_gusset_gap_mm": 5.321280565112829,
+            "Left_back_zip_gusset_gap_mm": 5.103751085698605,
+            "Left_minimum_boot_panel_gap_mm": 189.4613802433014,
+            "Right_sole_mm": 207.69160985946655,
+            "Right_front_zip_gusset_gap_mm": 6.074696313589811,
+            "Right_back_zip_gusset_gap_mm": 0.4644394794013351,
+            "Right_minimum_boot_panel_gap_mm": 200.29842853546143
+          },
+          {
+            "frame": 58,
+            "floor_mm": 207.6917141675949,
+            "Left_sole_mm": 207.69187808036804,
+            "Left_front_zip_gusset_gap_mm": 5.335806868970394,
+            "Left_back_zip_gusset_gap_mm": 4.497118294239044,
+            "Left_minimum_boot_panel_gap_mm": 189.8147165775299,
+            "Right_sole_mm": 207.6917141675949,
+            "Right_front_zip_gusset_gap_mm": 6.088883150368929,
+            "Right_back_zip_gusset_gap_mm": 2.5203186087310314,
+            "Right_minimum_boot_panel_gap_mm": 198.3971893787384
+          },
+          {
+            "frame": 59,
+            "floor_mm": 207.69162476062775,
+            "Left_sole_mm": 207.69180357456207,
+            "Left_front_zip_gusset_gap_mm": 5.348863545805216,
+            "Left_back_zip_gusset_gap_mm": 3.23768169619143,
+            "Left_minimum_boot_panel_gap_mm": 190.0821179151535,
+            "Right_sole_mm": 207.69162476062775,
+            "Right_front_zip_gusset_gap_mm": 6.100799422711134,
+            "Right_back_zip_gusset_gap_mm": 5.1972768269479275,
+            "Right_minimum_boot_panel_gap_mm": 190.51073491573334
+          },
+          {
+            "frame": 60,
+            "floor_mm": 207.69159495830536,
+            "Left_sole_mm": 207.69178867340088,
+            "Left_front_zip_gusset_gap_mm": 5.360596347600222,
+            "Left_back_zip_gusset_gap_mm": 2.275849226862192,
+            "Left_minimum_boot_panel_gap_mm": 182.66288936138153,
+            "Right_sole_mm": 207.69159495830536,
+            "Right_front_zip_gusset_gap_mm": 6.110853981226683,
+            "Right_back_zip_gusset_gap_mm": 5.234541371464729,
+            "Right_minimum_boot_panel_gap_mm": 178.1051605939865
+          },
+          {
+            "frame": 61,
+            "floor_mm": 207.69165456295013,
+            "Left_sole_mm": 207.69180357456207,
+            "Left_front_zip_gusset_gap_mm": 5.371075589209795,
+            "Left_back_zip_gusset_gap_mm": 1.6697174869477749,
+            "Left_minimum_boot_panel_gap_mm": 174.9991923570633,
+            "Right_sole_mm": 207.69165456295013,
+            "Right_front_zip_gusset_gap_mm": 6.119233090430498,
+            "Right_back_zip_gusset_gap_mm": 5.2424040623009205,
+            "Right_minimum_boot_panel_gap_mm": 168.0075079202652
+          },
+          {
+            "frame": 62,
+            "floor_mm": 207.6917290687561,
+            "Left_sole_mm": 207.69187808036804,
+            "Left_front_zip_gusset_gap_mm": 5.38070872426033,
+            "Left_back_zip_gusset_gap_mm": 1.4791422290727496,
+            "Left_minimum_boot_panel_gap_mm": 168.85125637054443,
+            "Right_sole_mm": 207.6917290687561,
+            "Right_front_zip_gusset_gap_mm": 6.126293446868658,
+            "Right_back_zip_gusset_gap_mm": 5.2482131868600845,
+            "Right_minimum_boot_panel_gap_mm": 160.0814312696457
+          },
+          {
+            "frame": 63,
+            "floor_mm": 207.69158005714417,
+            "Left_sole_mm": 207.69177377223969,
+            "Left_front_zip_gusset_gap_mm": 5.3895763121545315,
+            "Left_back_zip_gusset_gap_mm": 1.7658575670793653,
+            "Left_minimum_boot_panel_gap_mm": 161.10734641551971,
+            "Right_sole_mm": 207.69158005714417,
+            "Right_front_zip_gusset_gap_mm": 6.132492795586586,
+            "Right_back_zip_gusset_gap_mm": 5.05963945761323,
+            "Right_minimum_boot_panel_gap_mm": 154.51069176197052
+          },
+          {
+            "frame": 64,
+            "floor_mm": 207.69163966178894,
+            "Left_sole_mm": 207.6917588710785,
+            "Left_front_zip_gusset_gap_mm": 5.394762847572565,
+            "Left_back_zip_gusset_gap_mm": 2.2087113466113806,
+            "Left_minimum_boot_panel_gap_mm": 155.67825734615326,
+            "Right_sole_mm": 207.69163966178894,
+            "Right_front_zip_gusset_gap_mm": 6.135854870080948,
+            "Right_back_zip_gusset_gap_mm": 4.049431998282671,
+            "Right_minimum_boot_panel_gap_mm": 151.7687290906906
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0009,
+            -0.00053
+          ],
+          "Left_sole_mm": [
+            -0.00063,
+            -0.00037
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            5.32242,
+            5.42562
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            4.99424,
+            5.11352
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            131.79725,
+            135.52035
+          ],
+          "Right_sole_mm": [
+            -0.0009,
+            -0.00053
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            6.08528,
+            6.16907
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            5.19424,
+            5.28736
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            126.09506,
+            132.13477
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.001,
+            -0.00054
+          ],
+          "Left_sole_mm": [
+            -0.00082,
+            107.8466
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            2.75678,
+            5.39838
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            2.48376,
+            5.11853
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            92.37235,
+            176.3984
+          ],
+          "Right_sole_mm": [
+            -0.001,
+            107.84643
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            3.4535,
+            6.28735
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            4.80668,
+            5.36508
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            104.74276,
+            163.87455
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00078,
+            -0.00046
+          ],
+          "Left_sole_mm": [
+            -0.00062,
+            51.92246
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            2.66022,
+            5.37984
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            1.5958,
+            5.33128
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            122.45516,
+            172.73603
+          ],
+          "Right_sole_mm": [
+            -0.00078,
+            51.92223
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            3.44373,
+            6.08201
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            5.08446,
+            5.44218
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            122.30509,
+            171.01815
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "front skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "side gusset/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rear skirt/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "front zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/trouser": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "back zip/wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/turquoise pockets": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gauntlet/turquoise waistcoat": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Carved mask/Rolled hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left wash boot/Right wash boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00097,
+            -0.00051
+          ],
+          "Left_sole_mm": [
+            -0.00097,
+            78.88106
+          ],
+          "Left_front_zip_gusset_gap_mm": [
+            2.63608,
+            5.43309
+          ],
+          "Left_back_zip_gusset_gap_mm": [
+            2.34997,
+            5.20627
+          ],
+          "Left_minimum_boot_panel_gap_mm": [
+            119.7601,
+            178.4147
+          ],
+          "Right_sole_mm": [
+            -0.00084,
+            78.88123
+          ],
+          "Right_front_zip_gusset_gap_mm": [
+            3.40652,
+            6.20405
+          ],
+          "Right_back_zip_gusset_gap_mm": [
+            4.86598,
+            5.26297
+          ],
+          "Right_minimum_boot_panel_gap_mm": [
+            133.61011,
+            162.5926
+          ]
+        }
+      }
+    }
+  }
+}

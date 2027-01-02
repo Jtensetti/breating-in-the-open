@@ -1,0 +1,13 @@
+{
+  "id": "V319",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "c2dfebd22d73c08ae02d84733ee93143658edb6d86038234c7a810d1e97784e0",
+  "evidence": {
+    "smoke": "V319.glb  59 bones  32 meshes  action_V319_solo_liftoff 68°, idle-loop 10° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V319.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

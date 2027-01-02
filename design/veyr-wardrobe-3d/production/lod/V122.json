@@ -1,0 +1,30 @@
+{
+  "id": "V122",
+  "close_sha256": "2d23e0691426b4ef7b314fd439b2f82be5ee7cba69eff1b49bdcb863da9e2d08",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "d7fd90e5823d3eba4e5b03e804950aaa40604583ecaaee6ed63014d0cfd37169",
+      "triangles": 5000,
+      "bytes": 716292
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "cc2438e10d05a1d50e39a080d66f1ef59e226a71758d1e03ac9039b797751d0c",
+      "triangles": 900,
+      "bytes": 406500
+    }
+  },
+  "validation": "lod/evidence/V122-validation.json",
+  "silhouette": "lod/evidence/V122-silhouettes.json",
+  "render": "lod/evidence/V122-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V122-silhouettes.json",
+  "switch_measurements": "lod/evidence/V122-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Seed Bank. 4,086 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V122-validation.json": "f6b83f0586d15a0940d174009102cfa3141920805a1a026cc4473abaf4689dab",
+    "lod/evidence/V122-silhouettes.json": "98c2c78e6ffbae76658b2d306390b028458e87a832396dff1e14dfbbd028b154",
+    "lod/evidence/V122-silhouettes.jpg": "620e1b3e9f415a576bb08ad3f80c3595c73262dbd0972aa6eba39ca24198e79a"
+  }
+}

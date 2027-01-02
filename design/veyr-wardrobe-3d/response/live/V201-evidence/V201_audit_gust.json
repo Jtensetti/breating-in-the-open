@@ -1,0 +1,834 @@
+{
+  "id": "V201",
+  "scenario": "gust",
+  "sha256": "30b1661620963890721179f429e2124362ebaa8abe201de0cea55db8f53dd74c",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V201_start": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 305,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left streaming ribbon": {
+      "peak_mm": 12.176794052124023,
+      "over_0_1mm": 809,
+      "over_1mm": 803
+    },
+    "Right streaming ribbon": {
+      "peak_mm": 7.046281337738037,
+      "over_0_1mm": 353,
+      "over_1mm": 294
+    }
+  },
+  "pairs": {
+    "Left streaming ribbon / Right streaming ribbon": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 386,
+      "examples": [
+        {
+          "sample": [
+            "action_V201_start",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              111,
+              93
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              111,
+              93
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              90,
+              93
+            ],
+            [
+              109,
+              93
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            7,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              87,
+              84
+            ],
+            [
+              87,
+              110
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              109,
+              92
+            ],
+            [
+              111,
+              92
+            ]
+          ]
+        }
+      ]
+    },
+    "Left streaming ribbon / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Cheek paint": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Creased crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 227,
+      "examples": [
+        {
+          "sample": [
+            "action_V201_start",
+            8,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              111,
+              70
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            9,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              108,
+              118
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            10,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              108,
+              118
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            11,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              94,
+              118
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            12,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              94,
+              118
+            ]
+          ]
+        }
+      ]
+    },
+    "Left streaming ribbon / Crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Jacket point": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Jade clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left boot stitching": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left breech seam": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left brim leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left gold hoop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left gold sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left jacket braid": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left long ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Left side pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Ochre brim": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 224,
+      "examples": [
+        {
+          "sample": [
+            "action_V201_start",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              543
+            ],
+            [
+              3,
+              543
+            ],
+            [
+              112,
+              773
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              112,
+              773
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              112,
+              541
+            ],
+            [
+              115,
+              541
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              112,
+              541
+            ],
+            [
+              115,
+              541
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            10,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              112,
+              770
+            ]
+          ]
+        }
+      ]
+    },
+    "Left streaming ribbon / Racing belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right boot stitching": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right breech seam": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right brim leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right gold hoop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right gold sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right jacket braid": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right long ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Right side pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Scalloped yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left streaming ribbon / Teal choker": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Cheek paint": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Cheeks and nose bridge": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Combed hair": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Creased crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 46,
+      "examples": [
+        {
+          "sample": [
+            "action_V201_start",
+            43,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              111,
+              73
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V201_start",
+            118,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              91,
+              73
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            31,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              88,
+              72
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            32,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              86,
+              72
+            ],
+            [
+              89,
+              72
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            37,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              109,
+              73
+            ]
+          ]
+        }
+      ]
+    },
+    "Right streaming ribbon / Crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Jacket point": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Jade clasp": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left boot stitching": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left breech seam": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left brim leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left gold hoop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left gold sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left jacket braid": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left long ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Left side pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Ochre brim": {
+      "authored": 43,
+      "candidate": 42,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Racing belt": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right boot stitching": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right breech seam": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right brim leaves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right gold hoop": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right gold sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right jacket braid": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right long ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Right side pocket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Scalloped yoke": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right streaming ribbon / Teal choker": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 2,
+  "all_named_sections": 37,
+  "section_pairs": 71,
+  "pair_pose_count": 57439,
+  "scope": "Discrete Blender BVH on both ribbon meshes versus every named section at each authored/candidate 60 Hz pair."
+}

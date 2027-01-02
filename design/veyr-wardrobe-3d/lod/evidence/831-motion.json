@@ -1,0 +1,3488 @@
+{
+  "10m": {
+    "sha256": "11288dc92ebf04577f1aeff61745201935308ab1df99e1b64b9bb8a31f38611d",
+    "triangles_by_section": {
+      "Left gathered cuff": 272,
+      "Right paw": 884,
+      "paw": 1768,
+      "Left rounded ear": 358,
+      "Left baker sleeve": 956,
+      "gathered cuff": 544,
+      "baker sleeve": 1912,
+      "Right baker sleeve": 956,
+      "Blue kerchief": 967,
+      "Nape knot": 501,
+      "Right rounded ear": 358,
+      "Left paw": 884,
+      "Striped apron": 704,
+      "Gold flowers": 118,
+      "rounded ear": 716,
+      "Right gathered cuff": 272
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_831_press": {
+        "frames": 65,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            814.70549,
+            1082.87048
+          ],
+          "gather.R_travel_mm": [
+            8e-05,
+            29.89262
+          ],
+          "Left_cuff_plane_gap_mm": [
+            -29.20496,
+            267.89612
+          ],
+          "gather.L_travel_mm": [
+            4e-05,
+            29.89262
+          ],
+          "Right_cuff_plane_gap_mm": [
+            -25.00916,
+            268.61632
+          ],
+          "floor_mm": [
+            -0.00168,
+            -0.00051
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            -25.22087,
+            294.94834
+          ],
+          "Left_palm_height_mm": [
+            814.70615,
+            1083.08554
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            -31.49104,
+            299.8324
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0005100111479805491,
+            "Left_palm_height_mm": 826.6552686691284,
+            "Left_sleeve_plane_gap_mm": 299.6954917907715,
+            "Left_cuff_plane_gap_mm": 267.76015758514404,
+            "Right_palm_height_mm": 826.0921239852905,
+            "Right_sleeve_plane_gap_mm": 294.347882270813,
+            "Right_cuff_plane_gap_mm": 268.4391736984253,
+            "gather.L_travel_mm": 7.445888196073437e-05,
+            "gather.R_travel_mm": 0.00026512022932615245
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0006047173428669339,
+            "Left_palm_height_mm": 825.7058262825012,
+            "Left_sleeve_plane_gap_mm": 299.83240365982056,
+            "Left_cuff_plane_gap_mm": 267.8961157798767,
+            "Right_palm_height_mm": 825.4822492599487,
+            "Right_sleeve_plane_gap_mm": 294.24285888671875,
+            "Right_cuff_plane_gap_mm": 268.2497501373291,
+            "gather.L_travel_mm": 0.00014580645688087618,
+            "gather.R_travel_mm": 0.0001578887032051184
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0006102460474721738,
+            "Left_palm_height_mm": 823.4403729438782,
+            "Left_sleeve_plane_gap_mm": 299.7806668281555,
+            "Left_cuff_plane_gap_mm": 267.83257722854614,
+            "Right_palm_height_mm": 823.5825300216675,
+            "Right_sleeve_plane_gap_mm": 294.1697835922241,
+            "Right_cuff_plane_gap_mm": 267.92800426483154,
+            "gather.L_travel_mm": 6.715227132364265e-05,
+            "gather.R_travel_mm": 0.00013511726458433038
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0005227911969996057,
+            "Left_palm_height_mm": 820.4048871994019,
+            "Left_sleeve_plane_gap_mm": 299.2750406265259,
+            "Left_cuff_plane_gap_mm": 267.29702949523926,
+            "Right_palm_height_mm": 820.9543824195862,
+            "Right_sleeve_plane_gap_mm": 293.87468099594116,
+            "Right_cuff_plane_gap_mm": 267.18348264694214,
+            "gather.L_travel_mm": 0.00012143189135318614,
+            "gather.R_travel_mm": 8.789070219612328e-05
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.000816699525785225,
+            "Left_palm_height_mm": 817.3320889472961,
+            "Left_sleeve_plane_gap_mm": 297.9418635368347,
+            "Left_cuff_plane_gap_mm": 265.91068506240845,
+            "Right_palm_height_mm": 818.3354139328003,
+            "Right_sleeve_plane_gap_mm": 293.0126190185547,
+            "Right_cuff_plane_gap_mm": 265.62798023223877,
+            "gather.L_travel_mm": 0.00021856534056601063,
+            "gather.R_travel_mm": 0.0001578090649102692
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.000590578338233172,
+            "Left_palm_height_mm": 815.1012063026428,
+            "Left_sleeve_plane_gap_mm": 295.3487038612366,
+            "Left_cuff_plane_gap_mm": 263.24373483657837,
+            "Right_palm_height_mm": 816.5965676307678,
+            "Right_sleeve_plane_gap_mm": 291.17947816848755,
+            "Right_cuff_plane_gap_mm": 262.83055543899536,
+            "gather.L_travel_mm": 0.00013013858173960432,
+            "gather.R_travel_mm": 0.0001920880067231642
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0007237877071020193,
+            "Left_palm_height_mm": 814.7061467170715,
+            "Left_sleeve_plane_gap_mm": 291.04095697402954,
+            "Left_cuff_plane_gap_mm": 258.85552167892456,
+            "Right_palm_height_mm": 816.7164325714111,
+            "Right_sleeve_plane_gap_mm": 287.93346881866455,
+            "Right_cuff_plane_gap_mm": 258.3509683609009,
+            "gather.L_travel_mm": 0.0001757254443773405,
+            "gather.R_travel_mm": 0.00016363017243031225
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0008073770914052147,
+            "Left_palm_height_mm": 817.1972036361694,
+            "Left_sleeve_plane_gap_mm": 284.5727205276489,
+            "Left_cuff_plane_gap_mm": 252.3282766342163,
+            "Right_palm_height_mm": 819.7197914123535,
+            "Right_sleeve_plane_gap_mm": 282.8235626220703,
+            "Right_cuff_plane_gap_mm": 251.23822689056396,
+            "gather.L_travel_mm": 0.00016208824452644243,
+            "gather.R_travel_mm": 0.00010940489865033843
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0008545824812244973,
+            "Left_palm_height_mm": 823.562741279602,
+            "Left_sleeve_plane_gap_mm": 275.5441665649414,
+            "Left_cuff_plane_gap_mm": 243.30341815948486,
+            "Right_palm_height_mm": 826.5618085861206,
+            "Right_sleeve_plane_gap_mm": 275.43342113494873,
+            "Right_cuff_plane_gap_mm": 241.26136302947998,
+            "gather.L_travel_mm": 0.000207015631036143,
+            "gather.R_travel_mm": 0.00033274622077098887
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0008153327826221357,
+            "Left_palm_height_mm": 834.5510959625244,
+            "Left_sleeve_plane_gap_mm": 263.65411281585693,
+            "Left_cuff_plane_gap_mm": 231.52506351470947,
+            "Right_palm_height_mm": 837.9498720169067,
+            "Right_sleeve_plane_gap_mm": 265.4343843460083,
+            "Right_cuff_plane_gap_mm": 229.00152206420898,
+            "gather.L_travel_mm": 0.00021735087622503247,
+            "gather.R_travel_mm": 0.00018265321058967318
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0011141177083118237,
+            "Left_palm_height_mm": 850.4833579063416,
+            "Left_sleeve_plane_gap_mm": 248.74716997146606,
+            "Left_cuff_plane_gap_mm": 216.87394380569458,
+            "Right_palm_height_mm": 854.1623950004578,
+            "Right_sleeve_plane_gap_mm": 252.63935327529907,
+            "Right_cuff_plane_gap_mm": 214.30283784866333,
+            "gather.L_travel_mm": 0.00014416827272266253,
+            "gather.R_travel_mm": 9.255801132773639e-05
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0010176278237850056,
+            "Left_palm_height_mm": 871.1217641830444,
+            "Left_sleeve_plane_gap_mm": 230.84890842437744,
+            "Left_cuff_plane_gap_mm": 199.38969612121582,
+            "Right_palm_height_mm": 874.9251961708069,
+            "Right_sleeve_plane_gap_mm": 237.0397448539734,
+            "Right_cuff_plane_gap_mm": 197.07196950912476,
+            "gather.L_travel_mm": 9.579687374105812e-05,
+            "gather.R_travel_mm": 0.00025822526284877053
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.001002747467282461,
+            "Left_palm_height_mm": 895.7183957099915,
+            "Left_sleeve_plane_gap_mm": 209.66118574142456,
+            "Left_cuff_plane_gap_mm": 178.76511812210083,
+            "Right_palm_height_mm": 899.5095491409302,
+            "Right_sleeve_plane_gap_mm": 216.89164638519287,
+            "Right_cuff_plane_gap_mm": 176.76091194152832,
+            "gather.L_travel_mm": 0.0001309006447089504,
+            "gather.R_travel_mm": 0.00017608311342667905
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0011905704013770446,
+            "Left_palm_height_mm": 923.2199192047119,
+            "Left_sleeve_plane_gap_mm": 179.35800552368164,
+            "Left_cuff_plane_gap_mm": 152.67539024353027,
+            "Right_palm_height_mm": 927.0557761192322,
+            "Right_sleeve_plane_gap_mm": 188.26276063919067,
+            "Right_cuff_plane_gap_mm": 150.7595181465149,
+            "gather.L_travel_mm": 0.00011313222059188315,
+            "gather.R_travel_mm": 8.324019933147847e-05
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0012053543514412013,
+            "Left_palm_height_mm": 951.8660306930542,
+            "Left_sleeve_plane_gap_mm": 139.82248306274414,
+            "Left_cuff_plane_gap_mm": 123.18766117095947,
+            "Right_palm_height_mm": 955.7343125343323,
+            "Right_sleeve_plane_gap_mm": 147.6230025291443,
+            "Right_cuff_plane_gap_mm": 122.01517820358276,
+            "gather.L_travel_mm": 4.1624008353380955e-05,
+            "gather.R_travel_mm": 0.0001397104554235664
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.001262826799575123,
+            "Left_palm_height_mm": 979.8132181167603,
+            "Left_sleeve_plane_gap_mm": 101.08911991119385,
+            "Left_cuff_plane_gap_mm": 93.54734420776367,
+            "Right_palm_height_mm": 983.5823774337769,
+            "Right_sleeve_plane_gap_mm": 107.37848281860352,
+            "Right_cuff_plane_gap_mm": 93.16623210906982,
+            "gather.L_travel_mm": 8.105215547876364e-05,
+            "gather.R_travel_mm": 8.324020378337679e-05
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0013385399597609648,
+            "Left_palm_height_mm": 1005.6030750274658,
+            "Left_sleeve_plane_gap_mm": 64.01681900024414,
+            "Left_cuff_plane_gap_mm": 65.64164161682129,
+            "Right_palm_height_mm": 1009.0582370758057,
+            "Right_sleeve_plane_gap_mm": 70.17397880554199,
+            "Right_cuff_plane_gap_mm": 66.36714935302734,
+            "gather.L_travel_mm": 0.00022173547649751273,
+            "gather.R_travel_mm": 0.00014098971054269464
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0013858257261745166,
+            "Left_palm_height_mm": 1028.6140441894531,
+            "Left_sleeve_plane_gap_mm": 33.43391418457031,
+            "Left_cuff_plane_gap_mm": 40.46452045440674,
+            "Right_palm_height_mm": 1031.5217971801758,
+            "Right_sleeve_plane_gap_mm": 39.53814506530762,
+            "Right_cuff_plane_gap_mm": 42.49691963195801,
+            "gather.L_travel_mm": 0.00015248130892176254,
+            "gather.R_travel_mm": 9.569565110204943e-05
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.001390254055877449,
+            "Left_palm_height_mm": 1048.7782955169678,
+            "Left_sleeve_plane_gap_mm": 9.270429611206055,
+            "Left_cuff_plane_gap_mm": 18.154621124267578,
+            "Right_palm_height_mm": 1050.9651899337769,
+            "Right_sleeve_plane_gap_mm": 15.195012092590332,
+            "Right_cuff_plane_gap_mm": 21.244406700134277,
+            "gather.L_travel_mm": 0.00019158102029766778,
+            "gather.R_travel_mm": 0.00025744958330034946
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0013827785778630641,
+            "Left_palm_height_mm": 1065.5144453048706,
+            "Left_sleeve_plane_gap_mm": -9.407997131347656,
+            "Left_cuff_plane_gap_mm": -0.6166696548461914,
+            "Right_palm_height_mm": 1066.9296979904175,
+            "Right_sleeve_plane_gap_mm": -3.582119941711426,
+            "Right_cuff_plane_gap_mm": 2.8172731399536133,
+            "gather.L_travel_mm": 0.16084321428141649,
+            "gather.R_travel_mm": 0.16084321357498702
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0014454801657848293,
+            "Left_palm_height_mm": 1075.1055479049683,
+            "Left_sleeve_plane_gap_mm": -21.385550498962402,
+            "Left_cuff_plane_gap_mm": -15.014052391052246,
+            "Right_palm_height_mm": 1075.838565826416,
+            "Right_sleeve_plane_gap_mm": -15.58542251586914,
+            "Right_cuff_plane_gap_mm": -11.235713958740234,
+            "gather.L_travel_mm": 1.6071498216476223,
+            "gather.R_travel_mm": 1.6071497388894875
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0014932282965673949,
+            "Left_palm_height_mm": 1076.8425464630127,
+            "Left_sleeve_plane_gap_mm": -26.316165924072266,
+            "Left_cuff_plane_gap_mm": -24.368762969970703,
+            "Right_palm_height_mm": 1077.0909786224365,
+            "Right_sleeve_plane_gap_mm": -20.582199096679688,
+            "Right_cuff_plane_gap_mm": -20.32923698425293,
+            "gather.L_travel_mm": 4.2829206220547436,
+            "gather.R_travel_mm": 4.282772164851584
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0014806221315666335,
+            "Left_palm_height_mm": 1070.9898471832275,
+            "Left_sleeve_plane_gap_mm": -23.616790771484375,
+            "Left_cuff_plane_gap_mm": -27.899503707885742,
+            "Right_palm_height_mm": 1071.0186958312988,
+            "Right_sleeve_plane_gap_mm": -18.37015151977539,
+            "Right_cuff_plane_gap_mm": -23.787975311279297,
+            "gather.L_travel_mm": 7.853895400634511,
+            "gather.R_travel_mm": 7.853910814689575
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0015934547263896093,
+            "Left_palm_height_mm": 1059.0856075286865,
+            "Left_sleeve_plane_gap_mm": -13.934135437011719,
+            "Left_cuff_plane_gap_mm": -26.027441024780273,
+            "Right_palm_height_mm": 1059.0853691101074,
+            "Right_sleeve_plane_gap_mm": -10.242581367492676,
+            "Right_cuff_plane_gap_mm": -22.013306617736816,
+            "gather.L_travel_mm": 11.986329155728411,
+            "gather.R_travel_mm": 11.986329155728411
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0016064175270003034,
+            "Left_palm_height_mm": 1046.4191436767578,
+            "Left_sleeve_plane_gap_mm": -3.7217140197753906,
+            "Left_cuff_plane_gap_mm": -23.560762405395508,
+            "Right_palm_height_mm": 1046.4189052581787,
+            "Right_sleeve_plane_gap_mm": -0.6613731384277344,
+            "Right_cuff_plane_gap_mm": -19.711732864379883,
+            "gather.L_travel_mm": 16.345662742755735,
+            "gather.R_travel_mm": 16.345662742755735
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0015571715721307555,
+            "Left_palm_height_mm": 1033.9983701705933,
+            "Left_sleeve_plane_gap_mm": 6.889700889587402,
+            "Left_cuff_plane_gap_mm": -20.640254020690918,
+            "Right_palm_height_mm": 1034.0098142623901,
+            "Right_sleeve_plane_gap_mm": 9.873032569885254,
+            "Right_cuff_plane_gap_mm": -17.017126083374023,
+            "gather.L_travel_mm": 20.59829083401393,
+            "gather.R_travel_mm": 20.59829083401393
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.001630072802072391,
+            "Left_palm_height_mm": 1022.8569507598877,
+            "Left_sleeve_plane_gap_mm": 17.969608306884766,
+            "Left_cuff_plane_gap_mm": -17.406105995178223,
+            "Right_palm_height_mm": 1022.8683948516846,
+            "Right_sleeve_plane_gap_mm": 20.77639102935791,
+            "Right_cuff_plane_gap_mm": -14.046907424926758,
+            "gather.L_travel_mm": 24.409860601175083,
+            "gather.R_travel_mm": 24.409860601175083
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.0016200411891986732,
+            "Left_palm_height_mm": 1013.9808654785156,
+            "Left_sleeve_plane_gap_mm": 28.699636459350586,
+            "Left_cuff_plane_gap_mm": -14.051496982574463,
+            "Right_palm_height_mm": 1013.9923095703125,
+            "Right_sleeve_plane_gap_mm": 31.215786933898926,
+            "Right_cuff_plane_gap_mm": -10.995149612426758,
+            "gather.L_travel_mm": 27.4464801997147,
+            "gather.R_travel_mm": 27.4464801997147
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0015839933666939032,
+            "Left_palm_height_mm": 1008.3471536636353,
+            "Left_sleeve_plane_gap_mm": 37.44053840637207,
+            "Left_cuff_plane_gap_mm": -11.106312274932861,
+            "Right_palm_height_mm": 1008.3585977554321,
+            "Right_sleeve_plane_gap_mm": 39.61479663848877,
+            "Right_cuff_plane_gap_mm": -8.3390474319458,
+            "gather.L_travel_mm": 29.373824096586244,
+            "gather.R_travel_mm": 29.373824096586244
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0016848326822582749,
+            "Left_palm_height_mm": 1006.8305730819702,
+            "Left_sleeve_plane_gap_mm": 40.37046432495117,
+            "Left_cuff_plane_gap_mm": -10.065615177154541,
+            "Right_palm_height_mm": 1006.8420171737671,
+            "Right_sleeve_plane_gap_mm": 42.405009269714355,
+            "Right_cuff_plane_gap_mm": -7.405698299407959,
+            "gather.L_travel_mm": 29.892619978319683,
+            "gather.R_travel_mm": 29.892619978319683
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0016848326822582749,
+            "Left_palm_height_mm": 1006.8305730819702,
+            "Left_sleeve_plane_gap_mm": 40.37046432495117,
+            "Left_cuff_plane_gap_mm": -10.065615177154541,
+            "Right_palm_height_mm": 1006.8420171737671,
+            "Right_sleeve_plane_gap_mm": 42.405009269714355,
+            "Right_cuff_plane_gap_mm": -7.405698299407959,
+            "gather.L_travel_mm": 29.892619978319683,
+            "gather.R_travel_mm": 29.892619978319683
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0016848326822582749,
+            "Left_palm_height_mm": 1006.8305730819702,
+            "Left_sleeve_plane_gap_mm": 40.37046432495117,
+            "Left_cuff_plane_gap_mm": -10.065615177154541,
+            "Right_palm_height_mm": 1006.8420171737671,
+            "Right_sleeve_plane_gap_mm": 42.405009269714355,
+            "Right_cuff_plane_gap_mm": -7.405698299407959,
+            "gather.L_travel_mm": 29.892619978319683,
+            "gather.R_travel_mm": 29.892619978319683
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0016848326822582749,
+            "Left_palm_height_mm": 1006.8305730819702,
+            "Left_sleeve_plane_gap_mm": 40.37046432495117,
+            "Left_cuff_plane_gap_mm": -10.065615177154541,
+            "Right_palm_height_mm": 1006.8420171737671,
+            "Right_sleeve_plane_gap_mm": 42.405009269714355,
+            "Right_cuff_plane_gap_mm": -7.405698299407959,
+            "gather.L_travel_mm": 29.892619978319683,
+            "gather.R_travel_mm": 29.892619978319683
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0016848326822582749,
+            "Left_palm_height_mm": 1006.8305730819702,
+            "Left_sleeve_plane_gap_mm": 40.37046432495117,
+            "Left_cuff_plane_gap_mm": -10.065615177154541,
+            "Right_palm_height_mm": 1006.8420171737671,
+            "Right_sleeve_plane_gap_mm": 42.405009269714355,
+            "Right_cuff_plane_gap_mm": -7.405698299407959,
+            "gather.L_travel_mm": 29.892619978319683,
+            "gather.R_travel_mm": 29.892619978319683
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0016848326822582749,
+            "Left_palm_height_mm": 1006.8305730819702,
+            "Left_sleeve_plane_gap_mm": 40.37046432495117,
+            "Left_cuff_plane_gap_mm": -10.065615177154541,
+            "Right_palm_height_mm": 1006.8420171737671,
+            "Right_sleeve_plane_gap_mm": 42.405009269714355,
+            "Right_cuff_plane_gap_mm": -7.405698299407959,
+            "gather.L_travel_mm": 29.892619978319683,
+            "gather.R_travel_mm": 29.892619978319683
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0016848326822582749,
+            "Left_palm_height_mm": 1006.8305730819702,
+            "Left_sleeve_plane_gap_mm": 40.37046432495117,
+            "Left_cuff_plane_gap_mm": -10.065615177154541,
+            "Right_palm_height_mm": 1006.8420171737671,
+            "Right_sleeve_plane_gap_mm": 42.405009269714355,
+            "Right_cuff_plane_gap_mm": -7.405698299407959,
+            "gather.L_travel_mm": 29.892619978319683,
+            "gather.R_travel_mm": 29.892619978319683
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0016848326822582749,
+            "Left_palm_height_mm": 1006.8305730819702,
+            "Left_sleeve_plane_gap_mm": 40.37046432495117,
+            "Left_cuff_plane_gap_mm": -10.065615177154541,
+            "Right_palm_height_mm": 1006.8420171737671,
+            "Right_sleeve_plane_gap_mm": 42.405009269714355,
+            "Right_cuff_plane_gap_mm": -7.405698299407959,
+            "gather.L_travel_mm": 29.892619978319683,
+            "gather.R_travel_mm": 29.892619978319683
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0016848326822582749,
+            "Left_palm_height_mm": 1006.8305730819702,
+            "Left_sleeve_plane_gap_mm": 40.37046432495117,
+            "Left_cuff_plane_gap_mm": -10.065615177154541,
+            "Right_palm_height_mm": 1006.8420171737671,
+            "Right_sleeve_plane_gap_mm": 42.405009269714355,
+            "Right_cuff_plane_gap_mm": -7.405698299407959,
+            "gather.L_travel_mm": 29.892619978319683,
+            "gather.R_travel_mm": 29.892619978319683
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.001666022171775694,
+            "Left_palm_height_mm": 1008.1371068954468,
+            "Left_sleeve_plane_gap_mm": 37.824034690856934,
+            "Left_cuff_plane_gap_mm": -10.97172498703003,
+            "Right_palm_height_mm": 1008.1485509872437,
+            "Right_sleeve_plane_gap_mm": 39.98076915740967,
+            "Right_cuff_plane_gap_mm": -8.21828842163086,
+            "gather.L_travel_mm": 29.44569875475701,
+            "gather.R_travel_mm": 29.44569875475701
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.001558239318910637,
+            "Left_palm_height_mm": 1012.4503374099731,
+            "Left_sleeve_plane_gap_mm": 30.85172176361084,
+            "Left_cuff_plane_gap_mm": -13.346195220947266,
+            "Right_palm_height_mm": 1012.46178150177,
+            "Right_sleeve_plane_gap_mm": 33.29312801361084,
+            "Right_cuff_plane_gap_mm": -10.357260704040527,
+            "gather.L_travel_mm": 27.97001600614804,
+            "gather.R_travel_mm": 27.97001600614804
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0014909151104802731,
+            "Left_palm_height_mm": 1019.2129611968994,
+            "Left_sleeve_plane_gap_mm": 22.090911865234375,
+            "Left_cuff_plane_gap_mm": -16.14689826965332,
+            "Right_palm_height_mm": 1019.2244052886963,
+            "Right_sleeve_plane_gap_mm": 24.801135063171387,
+            "Right_cuff_plane_gap_mm": -12.898087501525879,
+            "gather.L_travel_mm": 25.65650642232774,
+            "gather.R_travel_mm": 25.65650642232774
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0015738805814180523,
+            "Left_palm_height_mm": 1027.8416872024536,
+            "Left_sleeve_plane_gap_mm": 12.77613639831543,
+            "Left_cuff_plane_gap_mm": -18.947482109069824,
+            "Right_palm_height_mm": 1027.8531312942505,
+            "Right_sleeve_plane_gap_mm": 15.680193901062012,
+            "Right_cuff_plane_gap_mm": -15.459179878234863,
+            "gather.L_travel_mm": 22.704601889959484,
+            "gather.R_travel_mm": 22.704601889959484
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.0014275028661359102,
+            "Left_palm_height_mm": 1037.7534627914429,
+            "Left_sleeve_plane_gap_mm": 3.525376319885254,
+            "Left_cuff_plane_gap_mm": -21.58486843109131,
+            "Right_palm_height_mm": 1037.7649068832397,
+            "Right_sleeve_plane_gap_mm": 6.53994083404541,
+            "Right_cuff_plane_gap_mm": -17.889857292175293,
+            "gather.L_travel_mm": 19.313750799140585,
+            "gather.R_travel_mm": 19.313750799140585
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0015795640138094313,
+            "Left_palm_height_mm": 1048.3418703079224,
+            "Left_sleeve_plane_gap_mm": -5.243897438049316,
+            "Left_cuff_plane_gap_mm": -23.959755897521973,
+            "Right_palm_height_mm": 1048.3418703079224,
+            "Right_sleeve_plane_gap_mm": -2.1820068359375,
+            "Right_cuff_plane_gap_mm": -20.083069801330566,
+            "gather.L_travel_mm": 15.683532231435544,
+            "gather.R_travel_mm": 15.683532231435544
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0014639066421295865,
+            "Left_palm_height_mm": 1059.0065717697144,
+            "Left_sleeve_plane_gap_mm": -13.866662979125977,
+            "Left_cuff_plane_gap_mm": -26.01301670074463,
+            "Right_palm_height_mm": 1059.0065717697144,
+            "Right_sleeve_plane_gap_mm": -10.186195373535156,
+            "Right_cuff_plane_gap_mm": -22.00007438659668,
+            "gather.L_travel_mm": 12.013374950155754,
+            "gather.R_travel_mm": 12.013374950155754
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.001572876499267295,
+            "Left_palm_height_mm": 1069.214940071106,
+            "Left_sleeve_plane_gap_mm": -22.3006010055542,
+            "Left_cuff_plane_gap_mm": -27.768254280090332,
+            "Right_palm_height_mm": 1069.2148208618164,
+            "Right_sleeve_plane_gap_mm": -17.267465591430664,
+            "Right_cuff_plane_gap_mm": -23.650169372558594,
+            "gather.L_travel_mm": 8.502855072775022,
+            "gather.R_travel_mm": 8.502855072775022
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0014415682016988285,
+            "Left_palm_height_mm": 1078.3840417861938,
+            "Left_sleeve_plane_gap_mm": -29.377102851867676,
+            "Left_cuff_plane_gap_mm": -29.204964637756348,
+            "Right_palm_height_mm": 1078.3839225769043,
+            "Right_sleeve_plane_gap_mm": -23.595809936523438,
+            "Right_cuff_plane_gap_mm": -25.0091552734375,
+            "gather.L_travel_mm": 5.351394546600037,
+            "gather.R_travel_mm": 5.351394546600037
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0015341911421273835,
+            "Left_palm_height_mm": 1083.085536956787,
+            "Left_sleeve_plane_gap_mm": -31.49104118347168,
+            "Left_cuff_plane_gap_mm": -26.986241340637207,
+            "Right_palm_height_mm": 1082.8704833984375,
+            "Right_sleeve_plane_gap_mm": -25.220870971679688,
+            "Right_cuff_plane_gap_mm": -22.560477256774902,
+            "gather.L_travel_mm": 2.758681785729876,
+            "gather.R_travel_mm": 2.7586369034364067
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00141667999287165,
+            "Left_palm_height_mm": 1077.8435468673706,
+            "Left_sleeve_plane_gap_mm": -23.366808891296387,
+            "Left_cuff_plane_gap_mm": -15.903830528259277,
+            "Right_palm_height_mm": 1076.9861936569214,
+            "Right_sleeve_plane_gap_mm": -16.179323196411133,
+            "Right_cuff_plane_gap_mm": -10.852575302124023,
+            "gather.L_travel_mm": 0.923842172858809,
+            "gather.R_travel_mm": 0.9239762129603082
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0013620684740089928,
+            "Left_palm_height_mm": 1063.5302066802979,
+            "Left_sleeve_plane_gap_mm": -6.766796112060547,
+            "Left_cuff_plane_gap_mm": 2.308368682861328,
+            "Right_palm_height_mm": 1061.7475509643555,
+            "Right_sleeve_plane_gap_mm": 1.976609230041504,
+            "Right_cuff_plane_gap_mm": 8.424520492553711,
+            "gather.L_travel_mm": 0.04676001985405381,
+            "gather.R_travel_mm": 0.04677474991770794
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0012230356105646933,
+            "Left_palm_height_mm": 1041.7060852050781,
+            "Left_sleeve_plane_gap_mm": 18.175125122070312,
+            "Left_cuff_plane_gap_mm": 26.59916877746582,
+            "Right_palm_height_mm": 1038.9620065689087,
+            "Right_sleeve_plane_gap_mm": 29.010653495788574,
+            "Right_cuff_plane_gap_mm": 34.12961959838867,
+            "gather.L_travel_mm": 0.0002084766776975506,
+            "gather.R_travel_mm": 0.0001783537659134259
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0012921791494591162,
+            "Left_palm_height_mm": 1015.0362253189087,
+            "Left_sleeve_plane_gap_mm": 52.28090286254883,
+            "Left_cuff_plane_gap_mm": 55.77385425567627,
+            "Right_palm_height_mm": 1011.5475654602051,
+            "Right_sleeve_plane_gap_mm": 65.25051593780518,
+            "Right_cuff_plane_gap_mm": 63.442230224609375,
+            "gather.L_travel_mm": 0.00016167651567646423,
+            "gather.R_travel_mm": 0.00013343293533743926
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.001262826799575123,
+            "Left_palm_height_mm": 983.6390614509583,
+            "Left_sleeve_plane_gap_mm": 96.80694341659546,
+            "Left_cuff_plane_gap_mm": 89.39021825790405,
+            "Right_palm_height_mm": 979.7518253326416,
+            "Right_sleeve_plane_gap_mm": 111.6563081741333,
+            "Right_cuff_plane_gap_mm": 97.36037254333496,
+            "gather.L_travel_mm": 0.00011025582512103794,
+            "gather.R_travel_mm": 0.00015569288904682187
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0010064657089969842,
+            "Left_palm_height_mm": 948.6216306686401,
+            "Left_sleeve_plane_gap_mm": 144.83249187469482,
+            "Left_cuff_plane_gap_mm": 125.83804130554199,
+            "Right_palm_height_mm": 944.635272026062,
+            "Right_sleeve_plane_gap_mm": 162.96279430389404,
+            "Right_cuff_plane_gap_mm": 134.21118259429932,
+            "gather.L_travel_mm": 0.00017643108480016944,
+            "gather.R_travel_mm": 0.00012131013575499599
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0010267558536725119,
+            "Left_palm_height_mm": 913.0858778953552,
+            "Left_sleeve_plane_gap_mm": 191.69551134109497,
+            "Left_cuff_plane_gap_mm": 161.15814447402954,
+            "Right_palm_height_mm": 909.1274738311768,
+            "Right_sleeve_plane_gap_mm": 209.4947099685669,
+            "Right_cuff_plane_gap_mm": 169.43907737731934,
+            "gather.L_travel_mm": 0.00011125981189853324,
+            "gather.R_travel_mm": 0.00014300000650956552
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00104863522665255,
+            "Left_palm_height_mm": 880.8258175849915,
+            "Left_sleeve_plane_gap_mm": 220.62212228775024,
+            "Left_cuff_plane_gap_mm": 189.2879605293274,
+            "Right_palm_height_mm": 876.8261075019836,
+            "Right_sleeve_plane_gap_mm": 238.06768655776978,
+            "Right_cuff_plane_gap_mm": 197.4155306816101,
+            "gather.L_travel_mm": 0.00010491293129144293,
+            "gather.R_travel_mm": 0.0001748830746039572
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0011141177083118237,
+            "Left_palm_height_mm": 854.2760610580444,
+            "Left_sleeve_plane_gap_mm": 243.71302127838135,
+            "Left_cuff_plane_gap_mm": 211.83311939239502,
+            "Right_palm_height_mm": 850.3420352935791,
+            "Right_sleeve_plane_gap_mm": 257.71868228912354,
+            "Right_cuff_plane_gap_mm": 219.03324127197266,
+            "gather.L_travel_mm": 0.00011218560718477237,
+            "gather.R_travel_mm": 0.00017641372303988214
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.000799861140876601,
+            "Left_palm_height_mm": 834.8121643066406,
+            "Left_sleeve_plane_gap_mm": 262.43817806243896,
+            "Left_cuff_plane_gap_mm": 230.25691509246826,
+            "Right_palm_height_mm": 831.1529159545898,
+            "Right_sleeve_plane_gap_mm": 272.70257472991943,
+            "Right_cuff_plane_gap_mm": 236.4201545715332,
+            "gather.L_travel_mm": 6.709492782591438e-05,
+            "gather.R_travel_mm": 8.342617569311647e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.000637264065517229,
+            "Left_palm_height_mm": 822.8274583816528,
+            "Left_sleeve_plane_gap_mm": 276.6784429550171,
+            "Left_cuff_plane_gap_mm": 244.40813064575195,
+            "Right_palm_height_mm": 819.5910453796387,
+            "Right_sleeve_plane_gap_mm": 283.19263458251953,
+            "Right_cuff_plane_gap_mm": 249.8929500579834,
+            "gather.L_travel_mm": 9.167260035533058e-05,
+            "gather.R_travel_mm": 0.00019727792135052643
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0007023336365818977,
+            "Left_palm_height_mm": 817.4419403076172,
+            "Left_sleeve_plane_gap_mm": 286.72611713409424,
+            "Left_cuff_plane_gap_mm": 254.50170040130615,
+            "Right_palm_height_mm": 814.705491065979,
+            "Right_sleeve_plane_gap_mm": 289.7840738296509,
+            "Right_cuff_plane_gap_mm": 259.8937749862671,
+            "gather.L_travel_mm": 0.00018452559074699115,
+            "gather.R_travel_mm": 0.00017673968898642732
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.000590578338233172,
+            "Left_palm_height_mm": 816.9489502906799,
+            "Left_sleeve_plane_gap_mm": 293.19947957992554,
+            "Left_cuff_plane_gap_mm": 261.07364892959595,
+            "Right_palm_height_mm": 814.729630947113,
+            "Right_sleeve_plane_gap_mm": 293.32953691482544,
+            "Right_cuff_plane_gap_mm": 265.02448320388794,
+            "gather.L_travel_mm": 0.00016736172380327132,
+            "gather.R_travel_mm": 8.495678119085082e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0006313709945970913,
+            "Left_palm_height_mm": 819.3598985671997,
+            "Left_sleeve_plane_gap_mm": 296.90468311309814,
+            "Left_cuff_plane_gap_mm": 264.87064361572266,
+            "Right_palm_height_mm": 817.6321387290955,
+            "Right_sleeve_plane_gap_mm": 294.7593331336975,
+            "Right_cuff_plane_gap_mm": 267.6159739494324,
+            "gather.L_travel_mm": 0.00011861677159006021,
+            "gather.R_travel_mm": 0.00014931207855104774
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0007228130698422319,
+            "Left_palm_height_mm": 822.7900266647339,
+            "Left_sleeve_plane_gap_mm": 298.7070083618164,
+            "Left_cuff_plane_gap_mm": 266.73269271850586,
+            "Right_palm_height_mm": 821.5020895004272,
+            "Right_sleeve_plane_gap_mm": 294.9483394622803,
+            "Right_cuff_plane_gap_mm": 268.5445547103882,
+            "gather.L_travel_mm": 0.00016629534487209592,
+            "gather.R_travel_mm": 0.00018541989784215493
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0005914736220802297,
+            "Left_palm_height_mm": 825.6316781044006,
+            "Left_sleeve_plane_gap_mm": 299.4232773780823,
+            "Left_cuff_plane_gap_mm": 267.47816801071167,
+            "Right_palm_height_mm": 824.7261047363281,
+            "Right_sleeve_plane_gap_mm": 294.6356534957886,
+            "Right_cuff_plane_gap_mm": 268.61631870269775,
+            "gather.L_travel_mm": 0.00020901705415644493,
+            "gather.R_travel_mm": 0.00011870640737796616
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0005100111479805491,
+            "Left_palm_height_mm": 826.6552686691284,
+            "Left_sleeve_plane_gap_mm": 299.6954917907715,
+            "Left_cuff_plane_gap_mm": 267.76015758514404,
+            "Right_palm_height_mm": 826.0921239852905,
+            "Right_sleeve_plane_gap_mm": 294.347882270813,
+            "Right_cuff_plane_gap_mm": 268.4391736984253,
+            "gather.L_travel_mm": 7.445888196073437e-05,
+            "gather.R_travel_mm": 0.00026512022932615245
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            823.11958,
+            829.20045
+          ],
+          "gather.R_travel_mm": [
+            0.00027,
+            0.00027
+          ],
+          "Left_cuff_plane_gap_mm": [
+            263.55481,
+            271.13634
+          ],
+          "gather.L_travel_mm": [
+            7e-05,
+            7e-05
+          ],
+          "Right_cuff_plane_gap_mm": [
+            268.25398,
+            268.43917
+          ],
+          "floor_mm": [
+            -0.00077,
+            -0.00044
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            294.01571,
+            294.40904
+          ],
+          "Left_palm_height_mm": [
+            826.47264,
+            827.39604
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            295.60614,
+            302.86402
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            785.25198,
+            855.09479
+          ],
+          "gather.R_travel_mm": [
+            0.00017,
+            0.00017
+          ],
+          "Left_cuff_plane_gap_mm": [
+            203.05645,
+            277.11236
+          ],
+          "gather.L_travel_mm": [
+            0.00026,
+            0.00026
+          ],
+          "Right_cuff_plane_gap_mm": [
+            202.5007,
+            276.03155
+          ],
+          "floor_mm": [
+            -0.00114,
+            2.70829
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            225.60894,
+            300.83197
+          ],
+          "Left_palm_height_mm": [
+            780.79528,
+            853.50573
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            233.34527,
+            301.25058
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            786.9457,
+            826.32303
+          ],
+          "gather.R_travel_mm": [
+            0.00015,
+            0.00027
+          ],
+          "Left_cuff_plane_gap_mm": [
+            263.55487,
+            271.13634
+          ],
+          "gather.L_travel_mm": [
+            7e-05,
+            9e-05
+          ],
+          "Right_cuff_plane_gap_mm": [
+            268.25404,
+            268.43917
+          ],
+          "floor_mm": [
+            -0.00076,
+            -0.00036
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            294.0169,
+            294.40904
+          ],
+          "Left_palm_height_mm": [
+            787.38642,
+            826.65527
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            295.60596,
+            302.86413
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            782.65697,
+            813.74365
+          ],
+          "gather.R_travel_mm": [
+            0.00011,
+            0.00011
+          ],
+          "Left_cuff_plane_gap_mm": [
+            249.551,
+            276.9857
+          ],
+          "gather.L_travel_mm": [
+            0.00013,
+            0.00013
+          ],
+          "Right_cuff_plane_gap_mm": [
+            248.9683,
+            277.73684
+          ],
+          "floor_mm": [
+            -0.00132,
+            -0.00052
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            277.12852,
+            301.94515
+          ],
+          "Left_palm_height_mm": [
+            782.54592,
+            814.31603
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            281.96055,
+            302.75506
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sleeve and cuff height above moving palm-plane proxy; not a live solver"
+  },
+  "40m": {
+    "sha256": "b9c33e222d8d484fbf9142f26578e7871269a5bf93912baa75fc5d245659a350",
+    "triangles_by_section": {
+      "Left gathered cuff": 174,
+      "Right paw": 125,
+      "paw": 250,
+      "Left rounded ear": 85,
+      "Left baker sleeve": 216,
+      "gathered cuff": 322,
+      "baker sleeve": 431,
+      "Right baker sleeve": 215,
+      "Blue kerchief": 279,
+      "Nape knot": 126,
+      "Right rounded ear": 85,
+      "Left paw": 125,
+      "Striped apron": 220,
+      "Gold flowers": 94,
+      "rounded ear": 170,
+      "Right gathered cuff": 148
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_831_press": {
+        "frames": 65,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            817.82132,
+            1079.32055
+          ],
+          "gather.R_travel_mm": [
+            8e-05,
+            29.89247
+          ],
+          "Left_cuff_plane_gap_mm": [
+            -26.06606,
+            267.16912
+          ],
+          "gather.L_travel_mm": [
+            6e-05,
+            29.89258
+          ],
+          "Right_cuff_plane_gap_mm": [
+            -21.32559,
+            265.09905
+          ],
+          "floor_mm": [
+            -0.70342,
+            -0.70234
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            -25.99585,
+            289.67291
+          ],
+          "Left_palm_height_mm": [
+            815.12517,
+            1080.02925
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            -33.1322,
+            302.03992
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.7023426005616784,
+            "Left_palm_height_mm": 827.3736238479614,
+            "Left_sleeve_plane_gap_mm": 299.6281385421753,
+            "Left_cuff_plane_gap_mm": 267.04180240631104,
+            "Right_palm_height_mm": 829.6072483062744,
+            "Right_sleeve_plane_gap_mm": 289.10040855407715,
+            "Right_cuff_plane_gap_mm": 264.92416858673096,
+            "gather.L_travel_mm": 8.940000801432879e-05,
+            "gather.R_travel_mm": 0.000162887116289882
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.7023991784080863,
+            "Left_palm_height_mm": 826.4328241348267,
+            "Left_sleeve_plane_gap_mm": 299.8628616333008,
+            "Left_cuff_plane_gap_mm": 267.16911792755127,
+            "Right_palm_height_mm": 828.961431980133,
+            "Right_sleeve_plane_gap_mm": 289.02071714401245,
+            "Right_cuff_plane_gap_mm": 264.7708058357239,
+            "gather.L_travel_mm": 0.00014192798299741434,
+            "gather.R_travel_mm": 0.000312977338355562
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.7024678634479642,
+            "Left_palm_height_mm": 824.150800704956,
+            "Left_sleeve_plane_gap_mm": 300.37057399749756,
+            "Left_cuff_plane_gap_mm": 267.12214946746826,
+            "Right_palm_height_mm": 827.0008563995361,
+            "Right_sleeve_plane_gap_mm": 288.976788520813,
+            "Right_cuff_plane_gap_mm": 264.509916305542,
+            "gather.L_travel_mm": 0.00010904536298483883,
+            "gather.R_travel_mm": 0.0002714574711692182
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.7023842772468925,
+            "Left_palm_height_mm": 821.0750222206116,
+            "Left_sleeve_plane_gap_mm": 301.12308263778687,
+            "Left_cuff_plane_gap_mm": 266.62689447402954,
+            "Right_palm_height_mm": 824.289083480835,
+            "Right_sleeve_plane_gap_mm": 288.7096405029297,
+            "Right_cuff_plane_gap_mm": 263.849139213562,
+            "gather.L_travel_mm": 0.00010067501663554837,
+            "gather.R_travel_mm": 0.0002170886216026278
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.7025765953585505,
+            "Left_palm_height_mm": 817.9394602775574,
+            "Left_sleeve_plane_gap_mm": 302.0399212837219,
+            "Left_cuff_plane_gap_mm": 265.3030753135681,
+            "Right_palm_height_mm": 821.5639591217041,
+            "Right_sleeve_plane_gap_mm": 287.86909580230713,
+            "Right_cuff_plane_gap_mm": 262.3997926712036,
+            "gather.L_travel_mm": 0.00021237624058175768,
+            "gather.R_travel_mm": 0.0002353604420124811
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.7024573860689998,
+            "Left_palm_height_mm": 815.623939037323,
+            "Left_sleeve_plane_gap_mm": 300.44645071029663,
+            "Left_cuff_plane_gap_mm": 262.7210021018982,
+            "Right_palm_height_mm": 819.6965456008911,
+            "Right_sleeve_plane_gap_mm": 286.04912757873535,
+            "Right_cuff_plane_gap_mm": 259.7308158874512,
+            "gather.L_travel_mm": 0.00011607046817251602,
+            "gather.R_travel_mm": 0.0003414717479241347
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.7025127997621894,
+            "Left_palm_height_mm": 815.1251673698425,
+            "Left_sleeve_plane_gap_mm": 296.4847683906555,
+            "Left_cuff_plane_gap_mm": 258.43650102615356,
+            "Right_palm_height_mm": 819.665789604187,
+            "Right_sleeve_plane_gap_mm": 282.80842304229736,
+            "Right_cuff_plane_gap_mm": 255.4018497467041,
+            "gather.L_travel_mm": 0.00016761234660081305,
+            "gather.R_travel_mm": 7.537421900780095e-05
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.7025199593044817,
+            "Left_palm_height_mm": 817.4989819526672,
+            "Left_sleeve_plane_gap_mm": 290.50928354263306,
+            "Left_cuff_plane_gap_mm": 252.0264983177185,
+            "Right_palm_height_mm": 822.4989771842957,
+            "Right_sleeve_plane_gap_mm": 277.69774198532104,
+            "Right_cuff_plane_gap_mm": 249.00072813034058,
+            "gather.L_travel_mm": 0.00014238044474671743,
+            "gather.R_travel_mm": 0.00026891284084446876
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.702663033735007,
+            "Left_palm_height_mm": 823.7417936325073,
+            "Left_sleeve_plane_gap_mm": 282.10532665252686,
+            "Left_cuff_plane_gap_mm": 243.1243658065796,
+            "Right_palm_height_mm": 829.1553854942322,
+            "Right_sleeve_plane_gap_mm": 270.3041434288025,
+            "Right_cuff_plane_gap_mm": 238.3595108985901,
+            "gather.L_travel_mm": 0.0002566127436108041,
+            "gather.R_travel_mm": 0.00047971613605960774
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.7027214160189033,
+            "Left_palm_height_mm": 834.6115350723267,
+            "Left_sleeve_plane_gap_mm": 270.9336280822754,
+            "Left_cuff_plane_gap_mm": 231.46450519561768,
+            "Right_palm_height_mm": 840.3490781784058,
+            "Right_sleeve_plane_gap_mm": 260.3036165237427,
+            "Right_cuff_plane_gap_mm": 225.0615358352661,
+            "gather.L_travel_mm": 0.00024369774392841637,
+            "gather.R_travel_mm": 0.00034071123791032317
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.7028496474958956,
+            "Left_palm_height_mm": 850.4387140274048,
+            "Left_sleeve_plane_gap_mm": 256.7788362503052,
+            "Left_cuff_plane_gap_mm": 216.91858768463135,
+            "Right_palm_height_mm": 856.3638925552368,
+            "Right_sleeve_plane_gap_mm": 247.514009475708,
+            "Right_cuff_plane_gap_mm": 209.15496349334717,
+            "gather.L_travel_mm": 0.00018229704760890217,
+            "gather.R_travel_mm": 0.0002488130058129404
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.7027156534604728,
+            "Left_palm_height_mm": 870.9914684295654,
+            "Left_sleeve_plane_gap_mm": 239.59922790527344,
+            "Left_cuff_plane_gap_mm": 199.52011108398438,
+            "Right_palm_height_mm": 876.9301176071167,
+            "Right_sleeve_plane_gap_mm": 231.93109035491943,
+            "Right_cuff_plane_gap_mm": 190.67227840423584,
+            "gather.L_travel_mm": 0.0001502622804197714,
+            "gather.R_travel_mm": 0.0003928500622155597
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.702949590049684,
+            "Left_palm_height_mm": 895.520269870758,
+            "Left_sleeve_plane_gap_mm": 219.1278338432312,
+            "Left_cuff_plane_gap_mm": 178.96336317062378,
+            "Right_palm_height_mm": 901.3131856918335,
+            "Right_sleeve_plane_gap_mm": 213.19472789764404,
+            "Right_cuff_plane_gap_mm": 169.561505317688,
+            "gather.L_travel_mm": 0.00011307194889863164,
+            "gather.R_travel_mm": 0.00024712826785862997
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.7030582637526095,
+            "Left_palm_height_mm": 922.9586720466614,
+            "Left_sleeve_plane_gap_mm": 190.11420011520386,
+            "Left_cuff_plane_gap_mm": 153.0807614326477,
+            "Right_palm_height_mm": 928.6344051361084,
+            "Right_sleeve_plane_gap_mm": 185.47320365905762,
+            "Right_cuff_plane_gap_mm": 145.26057243347168,
+            "gather.L_travel_mm": 0.00010776211475666676,
+            "gather.R_travel_mm": 0.00012291980726264454
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.7029471453279257,
+            "Left_palm_height_mm": 951.556146144867,
+            "Left_sleeve_plane_gap_mm": 144.03218030929565,
+            "Left_cuff_plane_gap_mm": 123.94696474075317,
+            "Right_palm_height_mm": 957.081139087677,
+            "Right_sleeve_plane_gap_mm": 143.50444078445435,
+            "Right_cuff_plane_gap_mm": 119.29076910018921,
+            "gather.L_travel_mm": 7.756232791795696e-05,
+            "gather.R_travel_mm": 0.0002698948605376997
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.703066005371511,
+            "Left_palm_height_mm": 979.4691205024719,
+            "Left_sleeve_plane_gap_mm": 99.41190481185913,
+            "Left_cuff_plane_gap_mm": 94.4175124168396,
+            "Right_palm_height_mm": 984.7022294998169,
+            "Right_sleeve_plane_gap_mm": 102.20050811767578,
+            "Right_cuff_plane_gap_mm": 92.04685688018799,
+            "gather.L_travel_mm": 9.585640226425406e-05,
+            "gather.R_travel_mm": 0.00019374152785361044
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.703069381415844,
+            "Left_palm_height_mm": 1005.2344799041748,
+            "Left_sleeve_plane_gap_mm": 60.791730880737305,
+            "Left_cuff_plane_gap_mm": 66.38264656066895,
+            "Right_palm_height_mm": 1009.9613666534424,
+            "Right_sleeve_plane_gap_mm": 65.6590461730957,
+            "Right_cuff_plane_gap_mm": 65.46437740325928,
+            "gather.L_travel_mm": 0.00022152339453674374,
+            "gather.R_travel_mm": 0.00025225285135507103
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.7030663546174765,
+            "Left_palm_height_mm": 1028.230905532837,
+            "Left_sleeve_plane_gap_mm": 29.520273208618164,
+            "Left_cuff_plane_gap_mm": 40.891408920288086,
+            "Right_palm_height_mm": 1032.2282314300537,
+            "Right_sleeve_plane_gap_mm": 35.30728816986084,
+            "Right_cuff_plane_gap_mm": 41.79096221923828,
+            "gather.L_travel_mm": 0.00018492219689765821,
+            "gather.R_travel_mm": 0.00022794909892750884
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.7030409760773182,
+            "Left_palm_height_mm": 1048.3927726745605,
+            "Left_sleeve_plane_gap_mm": 5.005121231079102,
+            "Left_cuff_plane_gap_mm": 18.540382385253906,
+            "Right_palm_height_mm": 1051.5042543411255,
+            "Right_sleeve_plane_gap_mm": 10.987162590026855,
+            "Right_cuff_plane_gap_mm": 20.705819129943848,
+            "gather.L_travel_mm": 0.00019318214809284872,
+            "gather.R_travel_mm": 0.00033977413739526757
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.7031233399175107,
+            "Left_palm_height_mm": 1065.1377439498901,
+            "Left_sleeve_plane_gap_mm": -13.814330101013184,
+            "Left_cuff_plane_gap_mm": -0.2397298812866211,
+            "Right_palm_height_mm": 1066.8604373931885,
+            "Right_sleeve_plane_gap_mm": -7.4005126953125,
+            "Right_cuff_plane_gap_mm": 2.8868913650512695,
+            "gather.L_travel_mm": 0.16079854879456784,
+            "gather.R_travel_mm": 0.16069416677983184
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.7032961002551019,
+            "Left_palm_height_mm": 1073.9160776138306,
+            "Left_sleeve_plane_gap_mm": -24.94227886199951,
+            "Left_cuff_plane_gap_mm": -13.82434368133545,
+            "Right_palm_height_mm": 1073.7929344177246,
+            "Right_sleeve_plane_gap_mm": -17.698287963867188,
+            "Right_cuff_plane_gap_mm": -9.189605712890625,
+            "gather.L_travel_mm": 1.607105042656738,
+            "gather.R_travel_mm": 1.6070007684438739
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.7032188586890697,
+            "Left_palm_height_mm": 1074.107050895691,
+            "Left_sleeve_plane_gap_mm": -28.173446655273438,
+            "Left_cuff_plane_gap_mm": -21.633028984069824,
+            "Right_palm_height_mm": 1073.7078189849854,
+            "Right_sleeve_plane_gap_mm": -21.670818328857422,
+            "Right_cuff_plane_gap_mm": -16.945838928222656,
+            "gather.L_travel_mm": 4.28287585082629,
+            "gather.R_travel_mm": 4.282623650654357
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.7032043649815023,
+            "Left_palm_height_mm": 1067.5791501998901,
+            "Left_sleeve_plane_gap_mm": -24.559974670410156,
+            "Left_cuff_plane_gap_mm": -24.48880672454834,
+            "Right_palm_height_mm": 1067.0459270477295,
+            "Right_sleeve_plane_gap_mm": -19.05989646911621,
+            "Right_cuff_plane_gap_mm": -19.81520652770996,
+            "gather.L_travel_mm": 7.853849974559091,
+            "gather.R_travel_mm": 7.8537605313947525
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.7033527945168316,
+            "Left_palm_height_mm": 1055.8515787124634,
+            "Left_sleeve_plane_gap_mm": -14.754652976989746,
+            "Left_cuff_plane_gap_mm": -22.793173789978027,
+            "Right_palm_height_mm": 1055.3066730499268,
+            "Right_sleeve_plane_gap_mm": -10.600805282592773,
+            "Right_cuff_plane_gap_mm": -18.2342529296875,
+            "gather.L_travel_mm": 11.986285720130855,
+            "gather.R_travel_mm": 11.986180999813241
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.7032189168967307,
+            "Left_palm_height_mm": 1043.1087017059326,
+            "Left_sleeve_plane_gap_mm": -2.885103225708008,
+            "Left_cuff_plane_gap_mm": -20.250320434570312,
+            "Right_palm_height_mm": 1042.5639152526855,
+            "Right_sleeve_plane_gap_mm": -0.3323554992675781,
+            "Right_cuff_plane_gap_mm": -15.856504440307617,
+            "gather.L_travel_mm": 16.34561730327303,
+            "gather.R_travel_mm": 16.345513434603408
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.7032625726424158,
+            "Left_palm_height_mm": 1030.6779146194458,
+            "Left_sleeve_plane_gap_mm": 10.165572166442871,
+            "Left_cuff_plane_gap_mm": -17.319560050964355,
+            "Right_palm_height_mm": 1030.1330089569092,
+            "Right_sleeve_plane_gap_mm": 10.900020599365234,
+            "Right_cuff_plane_gap_mm": -13.139843940734863,
+            "gather.L_travel_mm": 20.59824537753231,
+            "gather.R_travel_mm": 20.59814148431378
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.7034217123873532,
+            "Left_palm_height_mm": 1019.5363759994507,
+            "Left_sleeve_plane_gap_mm": 23.777008056640625,
+            "Left_cuff_plane_gap_mm": -14.08529281616211,
+            "Right_palm_height_mm": 1018.9914703369141,
+            "Right_sleeve_plane_gap_mm": 22.519230842590332,
+            "Right_cuff_plane_gap_mm": -10.169506072998047,
+            "gather.L_travel_mm": 24.40981424937802,
+            "gather.R_travel_mm": 24.409709097341253
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.70341577520594,
+            "Left_palm_height_mm": 1010.6605291366577,
+            "Left_sleeve_plane_gap_mm": 36.99374198913574,
+            "Left_cuff_plane_gap_mm": -10.7308030128479,
+            "Right_palm_height_mm": 1010.1157426834106,
+            "Right_sleeve_plane_gap_mm": 33.670663833618164,
+            "Right_cuff_plane_gap_mm": -7.118105888366699,
+            "gather.L_travel_mm": 27.44643391553594,
+            "gather.R_travel_mm": 27.446328606726265
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.7033327128738165,
+            "Left_palm_height_mm": 1005.0264596939087,
+            "Left_sleeve_plane_gap_mm": 47.820210456848145,
+            "Left_cuff_plane_gap_mm": -7.785677909851074,
+            "Right_palm_height_mm": 1004.4815540313721,
+            "Right_sleeve_plane_gap_mm": 42.67287254333496,
+            "Right_cuff_plane_gap_mm": -4.462003707885742,
+            "gather.L_travel_mm": 29.373778016220705,
+            "gather.R_travel_mm": 29.37367260604837
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.7034243899397552,
+            "Left_palm_height_mm": 1003.5099983215332,
+            "Left_sleeve_plane_gap_mm": 51.46753787994385,
+            "Left_cuff_plane_gap_mm": -6.745100021362305,
+            "Right_palm_height_mm": 1002.9652118682861,
+            "Right_sleeve_plane_gap_mm": 45.67122459411621,
+            "Right_cuff_plane_gap_mm": -3.528714179992676,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.7034243899397552,
+            "Left_palm_height_mm": 1003.5099983215332,
+            "Left_sleeve_plane_gap_mm": 51.46753787994385,
+            "Left_cuff_plane_gap_mm": -6.745100021362305,
+            "Right_palm_height_mm": 1002.9652118682861,
+            "Right_sleeve_plane_gap_mm": 45.67122459411621,
+            "Right_cuff_plane_gap_mm": -3.528714179992676,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.7034243899397552,
+            "Left_palm_height_mm": 1003.5099983215332,
+            "Left_sleeve_plane_gap_mm": 51.46753787994385,
+            "Left_cuff_plane_gap_mm": -6.745100021362305,
+            "Right_palm_height_mm": 1002.9652118682861,
+            "Right_sleeve_plane_gap_mm": 45.67122459411621,
+            "Right_cuff_plane_gap_mm": -3.528714179992676,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.7034243899397552,
+            "Left_palm_height_mm": 1003.5099983215332,
+            "Left_sleeve_plane_gap_mm": 51.46753787994385,
+            "Left_cuff_plane_gap_mm": -6.745100021362305,
+            "Right_palm_height_mm": 1002.9652118682861,
+            "Right_sleeve_plane_gap_mm": 45.67122459411621,
+            "Right_cuff_plane_gap_mm": -3.528714179992676,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.7034243899397552,
+            "Left_palm_height_mm": 1003.5099983215332,
+            "Left_sleeve_plane_gap_mm": 51.46753787994385,
+            "Left_cuff_plane_gap_mm": -6.745100021362305,
+            "Right_palm_height_mm": 1002.9652118682861,
+            "Right_sleeve_plane_gap_mm": 45.67122459411621,
+            "Right_cuff_plane_gap_mm": -3.528714179992676,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.7034243899397552,
+            "Left_palm_height_mm": 1003.5099983215332,
+            "Left_sleeve_plane_gap_mm": 51.46753787994385,
+            "Left_cuff_plane_gap_mm": -6.745100021362305,
+            "Right_palm_height_mm": 1002.9652118682861,
+            "Right_sleeve_plane_gap_mm": 45.67122459411621,
+            "Right_cuff_plane_gap_mm": -3.528714179992676,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.7034243899397552,
+            "Left_palm_height_mm": 1003.5099983215332,
+            "Left_sleeve_plane_gap_mm": 51.46753787994385,
+            "Left_cuff_plane_gap_mm": -6.745100021362305,
+            "Right_palm_height_mm": 1002.9652118682861,
+            "Right_sleeve_plane_gap_mm": 45.67122459411621,
+            "Right_cuff_plane_gap_mm": -3.528714179992676,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.7034243899397552,
+            "Left_palm_height_mm": 1003.5099983215332,
+            "Left_sleeve_plane_gap_mm": 51.46753787994385,
+            "Left_cuff_plane_gap_mm": -6.745100021362305,
+            "Right_palm_height_mm": 1002.9652118682861,
+            "Right_sleeve_plane_gap_mm": 45.67122459411621,
+            "Right_cuff_plane_gap_mm": -3.528714179992676,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.7034243899397552,
+            "Left_palm_height_mm": 1003.5099983215332,
+            "Left_sleeve_plane_gap_mm": 51.46753787994385,
+            "Left_cuff_plane_gap_mm": -6.745100021362305,
+            "Right_palm_height_mm": 1002.9652118682861,
+            "Right_sleeve_plane_gap_mm": 45.67122459411621,
+            "Right_cuff_plane_gap_mm": -3.528714179992676,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.703302794136107,
+            "Left_palm_height_mm": 1004.8165321350098,
+            "Left_sleeve_plane_gap_mm": 48.29716682434082,
+            "Left_cuff_plane_gap_mm": -7.651150226593018,
+            "Right_palm_height_mm": 1004.2717456817627,
+            "Right_sleeve_plane_gap_mm": 43.065786361694336,
+            "Right_cuff_plane_gap_mm": -4.34112548828125,
+            "gather.L_travel_mm": 29.445652797487718,
+            "gather.R_travel_mm": 29.445547641719482
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.7032071007415652,
+            "Left_palm_height_mm": 1009.1296434402466,
+            "Left_sleeve_plane_gap_mm": 39.65306282043457,
+            "Left_cuff_plane_gap_mm": -10.025441646575928,
+            "Right_palm_height_mm": 1008.5848569869995,
+            "Right_sleeve_plane_gap_mm": 35.89451313018799,
+            "Right_cuff_plane_gap_mm": -6.480097770690918,
+            "gather.L_travel_mm": 27.969969580284793,
+            "gather.R_travel_mm": 27.969864140205296
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.7031267159618437,
+            "Left_palm_height_mm": 1015.8921480178833,
+            "Left_sleeve_plane_gap_mm": 28.847098350524902,
+            "Left_cuff_plane_gap_mm": -12.826085090637207,
+            "Right_palm_height_mm": 1015.3474807739258,
+            "Right_sleeve_plane_gap_mm": 26.814699172973633,
+            "Right_cuff_plane_gap_mm": -9.020805358886719,
+            "gather.L_travel_mm": 25.656460151513148,
+            "gather.R_travel_mm": 25.656355515954594
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.7032582652755082,
+            "Left_palm_height_mm": 1024.520993232727,
+            "Left_sleeve_plane_gap_mm": 17.39490032196045,
+            "Left_cuff_plane_gap_mm": -15.626668930053711,
+            "Right_palm_height_mm": 1023.9760875701904,
+            "Right_sleeve_plane_gap_mm": 17.08543300628662,
+            "Right_cuff_plane_gap_mm": -11.581778526306152,
+            "gather.L_travel_mm": 22.70455573840601,
+            "gather.R_travel_mm": 22.70445047313129
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.7031565764918923,
+            "Left_palm_height_mm": 1034.4328880310059,
+            "Left_sleeve_plane_gap_mm": 6.033897399902344,
+            "Left_cuff_plane_gap_mm": -18.263936042785645,
+            "Right_palm_height_mm": 1033.8881015777588,
+            "Right_sleeve_plane_gap_mm": 7.351875305175781,
+            "Right_cuff_plane_gap_mm": -14.012813568115234,
+            "gather.L_travel_mm": 19.313705177931393,
+            "gather.R_travel_mm": 19.313599734346838
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.7033261936157942,
+            "Left_palm_height_mm": 1045.044183731079,
+            "Left_sleeve_plane_gap_mm": -4.77290153503418,
+            "Left_cuff_plane_gap_mm": -20.66206932067871,
+            "Right_palm_height_mm": 1044.499397277832,
+            "Right_sleeve_plane_gap_mm": -1.9626617431640625,
+            "Right_cuff_plane_gap_mm": -16.240239143371582,
+            "gather.L_travel_mm": 15.683486629148678,
+            "gather.R_travel_mm": 15.68338028627159
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.703193771187216,
+            "Left_palm_height_mm": 1055.7721853256226,
+            "Left_sleeve_plane_gap_mm": -14.684796333312988,
+            "Left_cuff_plane_gap_mm": -22.778630256652832,
+            "Right_palm_height_mm": 1055.227518081665,
+            "Right_sleeve_plane_gap_mm": -10.540246963500977,
+            "Right_cuff_plane_gap_mm": -18.22066307067871,
+            "gather.L_travel_mm": 12.013330404284522,
+            "gather.R_travel_mm": 12.013226519761048
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.7033203728497028,
+            "Left_palm_height_mm": 1066.0337209701538,
+            "Left_sleeve_plane_gap_mm": -23.427367210388184,
+            "Left_cuff_plane_gap_mm": -24.586796760559082,
+            "Right_palm_height_mm": 1065.4886960983276,
+            "Right_sleeve_plane_gap_mm": -18.12422275543213,
+            "Right_cuff_plane_gap_mm": -19.923806190490723,
+            "gather.L_travel_mm": 8.502812034919765,
+            "gather.R_travel_mm": 8.502706505305419
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.7031028508208692,
+            "Left_palm_height_mm": 1075.2453804016113,
+            "Left_sleeve_plane_gap_mm": -30.76791763305664,
+            "Left_cuff_plane_gap_mm": -26.066064834594727,
+            "Right_palm_height_mm": 1074.7005939483643,
+            "Right_sleeve_plane_gap_mm": -24.500012397766113,
+            "Right_cuff_plane_gap_mm": -21.32558822631836,
+            "gather.L_travel_mm": 5.351349572312209,
+            "gather.R_travel_mm": 5.351244651916295
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.7032930734567344,
+            "Left_palm_height_mm": 1080.0292491912842,
+            "Left_sleeve_plane_gap_mm": -33.132195472717285,
+            "Left_cuff_plane_gap_mm": -23.929595947265625,
+            "Right_palm_height_mm": 1079.3205499649048,
+            "Right_sleeve_plane_gap_mm": -25.995850563049316,
+            "Right_cuff_plane_gap_mm": -19.010305404663086,
+            "gather.L_travel_mm": 2.7586369631605026,
+            "gather.R_travel_mm": 2.758487688565441
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.7030337583273649,
+            "Left_palm_height_mm": 1076.4081478118896,
+            "Left_sleeve_plane_gap_mm": -26.71968936920166,
+            "Left_cuff_plane_gap_mm": -14.468193054199219,
+            "Right_palm_height_mm": 1075.2007961273193,
+            "Right_sleeve_plane_gap_mm": -18.49818229675293,
+            "Right_cuff_plane_gap_mm": -9.06682014465332,
+            "gather.L_travel_mm": 0.9237974510468125,
+            "gather.R_travel_mm": 0.9238271515508754
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.7031111163087189,
+            "Left_palm_height_mm": 1063.1041526794434,
+            "Left_sleeve_plane_gap_mm": -11.109113693237305,
+            "Left_cuff_plane_gap_mm": 2.734661102294922,
+            "Right_palm_height_mm": 1062.2460842132568,
+            "Right_sleeve_plane_gap_mm": -2.368807792663574,
+            "Right_cuff_plane_gap_mm": 7.926225662231445,
+            "gather.L_travel_mm": 0.046715423730538184,
+            "gather.R_travel_mm": 0.046625795654821486
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.7029519765637815,
+            "Left_palm_height_mm": 1041.2416458129883,
+            "Left_sleeve_plane_gap_mm": 14.12653923034668,
+            "Left_cuff_plane_gap_mm": 27.063846588134766,
+            "Right_palm_height_mm": 1039.6857261657715,
+            "Right_sleeve_plane_gap_mm": 24.681568145751953,
+            "Right_cuff_plane_gap_mm": 33.40625762939453,
+            "gather.L_travel_mm": 0.00020243712178553917,
+            "gather.R_travel_mm": 0.0002448937166053616
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.7030277629382908,
+            "Left_palm_height_mm": 1014.5504474639893,
+            "Left_sleeve_plane_gap_mm": 48.951148986816406,
+            "Left_cuff_plane_gap_mm": 56.59747123718262,
+            "Right_palm_height_mm": 1012.5489234924316,
+            "Right_sleeve_plane_gap_mm": 60.65666675567627,
+            "Right_cuff_plane_gap_mm": 62.441349029541016,
+            "gather.L_travel_mm": 0.00011638946702372382,
+            "gather.R_travel_mm": 0.00018009251102070275
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.703066005371511,
+            "Left_palm_height_mm": 983.1528663635254,
+            "Left_sleeve_plane_gap_mm": 95.19314765930176,
+            "Left_cuff_plane_gap_mm": 90.43121337890625,
+            "Right_palm_height_mm": 981.0611009597778,
+            "Right_sleeve_plane_gap_mm": 106.26423358917236,
+            "Right_cuff_plane_gap_mm": 96.05157375335693,
+            "gather.L_travel_mm": 0.00014024350480477073,
+            "gather.R_travel_mm": 0.00020975804078321415
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.7029426633380353,
+            "Left_palm_height_mm": 948.1598734855652,
+            "Left_sleeve_plane_gap_mm": 150.73806047439575,
+            "Left_cuff_plane_gap_mm": 126.7043948173523,
+            "Right_palm_height_mm": 946.2570548057556,
+            "Right_sleeve_plane_gap_mm": 158.977210521698,
+            "Right_cuff_plane_gap_mm": 130.42551279067993,
+            "gather.L_travel_mm": 0.00015236892745042495,
+            "gather.R_travel_mm": 0.00026636636713639825
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.7027619867585599,
+            "Left_palm_height_mm": 912.6797914505005,
+            "Left_sleeve_plane_gap_mm": 201.88939571380615,
+            "Left_cuff_plane_gap_mm": 161.56423091888428,
+            "Right_palm_height_mm": 911.0537767410278,
+            "Right_sleeve_plane_gap_mm": 206.6878080368042,
+            "Right_cuff_plane_gap_mm": 162.64259815216064,
+            "gather.L_travel_mm": 0.00017607069369832552,
+            "gather.R_travel_mm": 0.0002784195913605223
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.7028886466287076,
+            "Left_palm_height_mm": 880.4910778999329,
+            "Left_sleeve_plane_gap_mm": 229.77012395858765,
+            "Left_cuff_plane_gap_mm": 189.62281942367554,
+            "Right_palm_height_mm": 879.0267705917358,
+            "Right_sleeve_plane_gap_mm": 232.718825340271,
+            "Right_cuff_plane_gap_mm": 190.5754804611206,
+            "gather.L_travel_mm": 0.0001528635807199205,
+            "gather.R_travel_mm": 0.0002827495358401207
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.7028496474958956,
+            "Left_palm_height_mm": 854.0380597114563,
+            "Left_sleeve_plane_gap_mm": 251.99252367019653,
+            "Left_cuff_plane_gap_mm": 212.0712399482727,
+            "Right_palm_height_mm": 852.7924418449402,
+            "Right_sleeve_plane_gap_mm": 252.34287977218628,
+            "Right_cuff_plane_gap_mm": 213.76901865005493,
+            "gather.L_travel_mm": 5.508477602005255e-05,
+            "gather.R_travel_mm": 0.00024471739438122433
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.7025845116004348,
+            "Left_palm_height_mm": 834.7077369689941,
+            "Left_sleeve_plane_gap_mm": 269.78981494903564,
+            "Left_cuff_plane_gap_mm": 230.36134243011475,
+            "Right_palm_height_mm": 833.8446021080017,
+            "Right_sleeve_plane_gap_mm": 267.3282027244568,
+            "Right_cuff_plane_gap_mm": 232.66881704330444,
+            "gather.L_travel_mm": 0.00011381542511936078,
+            "gather.R_travel_mm": 0.00015681588378734876
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.7024860242381692,
+            "Left_palm_height_mm": 822.8805661201477,
+            "Left_sleeve_plane_gap_mm": 283.17004442214966,
+            "Left_cuff_plane_gap_mm": 244.35478448867798,
+            "Right_palm_height_mm": 822.5077986717224,
+            "Right_sleeve_plane_gap_mm": 277.8368592262268,
+            "Right_cuff_plane_gap_mm": 247.35289812088013,
+            "gather.L_travel_mm": 7.028862698298643e-05,
+            "gather.R_travel_mm": 0.00030261064777785087
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.7026169332675636,
+            "Left_palm_height_mm": 817.6580667495728,
+            "Left_sleeve_plane_gap_mm": 292.52517223358154,
+            "Left_cuff_plane_gap_mm": 254.2855739593506,
+            "Right_palm_height_mm": 817.8213238716125,
+            "Right_sleeve_plane_gap_mm": 284.4533324241638,
+            "Right_cuff_plane_gap_mm": 256.77818059921265,
+            "gather.L_travel_mm": 0.00012908228562613243,
+            "gather.R_travel_mm": 0.0002808614018770142
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.7024573860689998,
+            "Left_palm_height_mm": 817.317545413971,
+            "Left_sleeve_plane_gap_mm": 298.51824045181274,
+            "Left_cuff_plane_gap_mm": 260.70481538772583,
+            "Right_palm_height_mm": 818.0082440376282,
+            "Right_sleeve_plane_gap_mm": 288.0229353904724,
+            "Right_cuff_plane_gap_mm": 261.7461085319519,
+            "gather.L_travel_mm": 0.00022458396255612716,
+            "gather.R_travel_mm": 0.00022838274880742745
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.7025319500826299,
+            "Left_palm_height_mm": 819.859504699707,
+            "Left_sleeve_plane_gap_mm": 300.80127716064453,
+            "Left_cuff_plane_gap_mm": 264.37103748321533,
+            "Right_palm_height_mm": 821.0318684577942,
+            "Right_sleeve_plane_gap_mm": 289.47097063064575,
+            "Right_cuff_plane_gap_mm": 264.21672105789185,
+            "gather.L_travel_mm": 0.00017602402800270968,
+            "gather.R_travel_mm": 0.00029022915556643883
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.7025155937299132,
+            "Left_palm_height_mm": 823.3941197395325,
+            "Left_sleeve_plane_gap_mm": 300.1708388328552,
+            "Left_cuff_plane_gap_mm": 266.1284804344177,
+            "Right_palm_height_mm": 824.9804377555847,
+            "Right_sleeve_plane_gap_mm": 289.6729111671448,
+            "Right_cuff_plane_gap_mm": 265.06632566452026,
+            "gather.L_travel_mm": 0.00011432741857696342,
+            "gather.R_travel_mm": 0.0003172698436684463
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.7024693768471479,
+            "Left_palm_height_mm": 826.3104557991028,
+            "Left_sleeve_plane_gap_mm": 299.73143339157104,
+            "Left_cuff_plane_gap_mm": 266.7993903160095,
+            "Right_palm_height_mm": 828.2434940338135,
+            "Right_sleeve_plane_gap_mm": 289.3707752227783,
+            "Right_cuff_plane_gap_mm": 265.09904861450195,
+            "gather.L_travel_mm": 0.00017477129987280657,
+            "gather.R_travel_mm": 0.00021921663504758082
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.7023426005616784,
+            "Left_palm_height_mm": 827.3736238479614,
+            "Left_sleeve_plane_gap_mm": 299.6281385421753,
+            "Left_cuff_plane_gap_mm": 267.04180240631104,
+            "Right_palm_height_mm": 829.6072483062744,
+            "Right_sleeve_plane_gap_mm": 289.10040855407715,
+            "Right_cuff_plane_gap_mm": 264.92416858673096,
+            "gather.L_travel_mm": 8.940000801432879e-05,
+            "gather.R_travel_mm": 0.000162887116289882
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            826.77358,
+            832.56018
+          ],
+          "gather.R_travel_mm": [
+            0.00016,
+            0.00016
+          ],
+          "Left_cuff_plane_gap_mm": [
+            263.13019,
+            270.12593
+          ],
+          "gather.L_travel_mm": [
+            9e-05,
+            9e-05
+          ],
+          "Right_cuff_plane_gap_mm": [
+            264.61595,
+            264.97102
+          ],
+          "floor_mm": [
+            -0.70259,
+            -0.70229
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            288.93024,
+            289.10041
+          ],
+          "Left_palm_height_mm": [
+            827.19731,
+            828.15868
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            298.26224,
+            300.19385
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            790.01516,
+            855.57622
+          ],
+          "gather.R_travel_mm": [
+            0.00023,
+            0.00023
+          ],
+          "Left_cuff_plane_gap_mm": [
+            204.30881,
+            273.50044
+          ],
+          "gather.L_travel_mm": [
+            0.00025,
+            0.00025
+          ],
+          "Right_cuff_plane_gap_mm": [
+            202.01951,
+            272.02535
+          ],
+          "floor_mm": [
+            -0.70282,
+            2.19017
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            224.832,
+            300.72176
+          ],
+          "Left_palm_height_mm": [
+            782.30745,
+            852.33277
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            243.45547,
+            300.6469
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            790.47287,
+            829.81277
+          ],
+          "gather.R_travel_mm": [
+            0.00012,
+            0.00016
+          ],
+          "Left_cuff_plane_gap_mm": [
+            263.13019,
+            270.12545
+          ],
+          "gather.L_travel_mm": [
+            9e-05,
+            0.0001
+          ],
+          "Right_cuff_plane_gap_mm": [
+            264.61583,
+            264.97066
+          ],
+          "floor_mm": [
+            -0.70263,
+            -0.5184
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            288.93012,
+            289.10041
+          ],
+          "Left_palm_height_mm": [
+            788.11729,
+            827.37362
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            298.26236,
+            300.19391
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            787.42975,
+            816.68401
+          ],
+          "gather.R_travel_mm": [
+            0.00016,
+            0.00016
+          ],
+          "Left_cuff_plane_gap_mm": [
+            249.47917,
+            273.43422
+          ],
+          "gather.L_travel_mm": [
+            0.00018,
+            0.00018
+          ],
+          "Right_cuff_plane_gap_mm": [
+            246.21743,
+            272.83281
+          ],
+          "floor_mm": [
+            -0.70293,
+            -0.51844
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            272.46016,
+            301.99152
+          ],
+          "Left_palm_height_mm": [
+            784.56885,
+            814.65375
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            289.53922,
+            300.6047
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sleeve and cuff height above moving palm-plane proxy; not a live solver"
+  },
+  "120m": {
+    "sha256": "3a1946fd3197af975d56db90604f21361ea363d86f5bfdb255389482bb73ef11",
+    "triangles_by_section": {
+      "Left gathered cuff": 16,
+      "Right paw": 36,
+      "paw": 72,
+      "Left rounded ear": 26,
+      "Left baker sleeve": 46,
+      "gathered cuff": 32,
+      "baker sleeve": 92,
+      "Right baker sleeve": 46,
+      "Blue kerchief": 44,
+      "Nape knot": 28,
+      "Right rounded ear": 26,
+      "Left paw": 36,
+      "Striped apron": 40,
+      "Gold flowers": 2,
+      "rounded ear": 52,
+      "Right gathered cuff": 16
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_831_press": {
+        "frames": 65,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            854.62809,
+            1083.47559
+          ],
+          "gather.R_travel_mm": [
+            8e-05,
+            29.89247
+          ],
+          "Left_cuff_plane_gap_mm": [
+            -13.72993,
+            232.57762
+          ],
+          "gather.L_travel_mm": [
+            6e-05,
+            29.89258
+          ],
+          "Right_cuff_plane_gap_mm": [
+            -13.73029,
+            232.59258
+          ],
+          "floor_mm": [
+            6.89725,
+            6.89826
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            20.84827,
+            275.92647
+          ],
+          "Left_palm_height_mm": [
+            854.57408,
+            1083.63748
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            20.50924,
+            275.95967
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 6.898257415741682,
+            "Left_palm_height_mm": 868.4862852096558,
+            "Left_sleeve_plane_gap_mm": 274.13952350616455,
+            "Left_cuff_plane_gap_mm": 231.18960857391357,
+            "Right_palm_height_mm": 868.3249354362488,
+            "Right_sleeve_plane_gap_mm": 274.2728590965271,
+            "Right_cuff_plane_gap_mm": 231.32175207138062,
+            "gather.L_travel_mm": 8.940000801432879e-05,
+            "gather.R_travel_mm": 0.000162887116289882
+          },
+          {
+            "frame": 1,
+            "floor_mm": 6.898104213178158,
+            "Left_palm_height_mm": 867.5366640090942,
+            "Left_sleeve_plane_gap_mm": 274.4516134262085,
+            "Left_cuff_plane_gap_mm": 231.47296905517578,
+            "Right_palm_height_mm": 867.6507472991943,
+            "Right_sleeve_plane_gap_mm": 274.28948879241943,
+            "Right_cuff_plane_gap_mm": 231.31072521209717,
+            "gather.L_travel_mm": 0.00014192798299741434,
+            "gather.R_travel_mm": 0.000312977338355562
+          },
+          {
+            "frame": 2,
+            "floor_mm": 6.898141466081142,
+            "Left_palm_height_mm": 865.2042150497437,
+            "Left_sleeve_plane_gap_mm": 275.0157117843628,
+            "Left_cuff_plane_gap_mm": 231.95254802703857,
+            "Right_palm_height_mm": 865.6151294708252,
+            "Right_sleeve_plane_gap_mm": 274.52552318573,
+            "Right_cuff_plane_gap_mm": 231.46307468414307,
+            "gather.L_travel_mm": 0.00010904536298483883,
+            "gather.R_travel_mm": 0.0002714574711692182
+          },
+          {
+            "frame": 3,
+            "floor_mm": 6.898178718984127,
+            "Left_palm_height_mm": 862.0253801345825,
+            "Left_sleeve_plane_gap_mm": 275.6202220916748,
+            "Left_cuff_plane_gap_mm": 232.4197292327881,
+            "Right_palm_height_mm": 862.6899719238281,
+            "Right_sleeve_plane_gap_mm": 274.8225927352905,
+            "Right_cuff_plane_gap_mm": 231.62412643432617,
+            "gather.L_travel_mm": 0.00010067501663554837,
+            "gather.R_travel_mm": 0.0002170886216026278
+          },
+          {
+            "frame": 4,
+            "floor_mm": 6.898067891597748,
+            "Left_palm_height_mm": 858.712375164032,
+            "Left_sleeve_plane_gap_mm": 275.95967054367065,
+            "Left_cuff_plane_gap_mm": 232.5776219367981,
+            "Right_palm_height_mm": 859.4090938568115,
+            "Right_sleeve_plane_gap_mm": 275.0411033630371,
+            "Right_cuff_plane_gap_mm": 231.66358470916748,
+            "gather.L_travel_mm": 0.00021237624058175768,
+            "gather.R_travel_mm": 0.0002353604420124811
+          },
+          {
+            "frame": 5,
+            "floor_mm": 6.898156832903624,
+            "Left_palm_height_mm": 855.8745384216309,
+            "Left_sleeve_plane_gap_mm": 275.8907079696655,
+            "Left_cuff_plane_gap_mm": 232.30481147766113,
+            "Right_palm_height_mm": 856.8158149719238,
+            "Right_sleeve_plane_gap_mm": 274.59633350372314,
+            "Right_cuff_plane_gap_mm": 231.01818561553955,
+            "gather.L_travel_mm": 0.00011607046817251602,
+            "gather.R_travel_mm": 0.0003414717479241347
+          },
+          {
+            "frame": 6,
+            "floor_mm": 6.898100953549147,
+            "Left_palm_height_mm": 854.5740842819214,
+            "Left_sleeve_plane_gap_mm": 274.8624086380005,
+            "Left_cuff_plane_gap_mm": 231.08816146850586,
+            "Right_palm_height_mm": 855.8599948883057,
+            "Right_sleeve_plane_gap_mm": 273.04863929748535,
+            "Right_cuff_plane_gap_mm": 229.28595542907715,
+            "gather.L_travel_mm": 0.00016761234660081305,
+            "gather.R_travel_mm": 7.537421900780095e-05
+          },
+          {
+            "frame": 7,
+            "floor_mm": 6.898110266774893,
+            "Left_palm_height_mm": 855.8925986289978,
+            "Left_sleeve_plane_gap_mm": 270.2487111091614,
+            "Left_cuff_plane_gap_mm": 226.02242231369019,
+            "Right_palm_height_mm": 857.5376272201538,
+            "Right_sleeve_plane_gap_mm": 267.97330379486084,
+            "Right_cuff_plane_gap_mm": 223.78146648406982,
+            "gather.L_travel_mm": 0.00014238044474671743,
+            "gather.R_travel_mm": 0.00026891284084446876
+          },
+          {
+            "frame": 8,
+            "floor_mm": 6.898050662130117,
+            "Left_palm_height_mm": 860.7887029647827,
+            "Left_sleeve_plane_gap_mm": 262.2220516204834,
+            "Left_cuff_plane_gap_mm": 217.45312213897705,
+            "Right_palm_height_mm": 862.7784252166748,
+            "Right_sleeve_plane_gap_mm": 259.3803405761719,
+            "Right_cuff_plane_gap_mm": 214.65277671813965,
+            "gather.L_travel_mm": 0.0002566127436108041,
+            "gather.R_travel_mm": 0.00047971613605960774
+          },
+          {
+            "frame": 9,
+            "floor_mm": 6.89798453822732,
+            "Left_palm_height_mm": 869.9861168861389,
+            "Left_sleeve_plane_gap_mm": 251.61463022232056,
+            "Left_cuff_plane_gap_mm": 206.47424459457397,
+            "Right_palm_height_mm": 872.2717761993408,
+            "Right_sleeve_plane_gap_mm": 248.24976921081543,
+            "Right_cuff_plane_gap_mm": 203.15587520599365,
+            "gather.L_travel_mm": 0.00024369774392841637,
+            "gather.R_travel_mm": 0.00034071123791032317
+          },
+          {
+            "frame": 10,
+            "floor_mm": 6.897836923599243,
+            "Left_palm_height_mm": 883.7873339653015,
+            "Left_sleeve_plane_gap_mm": 238.2606863975525,
+            "Left_cuff_plane_gap_mm": 192.97605752944946,
+            "Right_palm_height_mm": 886.2847089767456,
+            "Right_sleeve_plane_gap_mm": 234.4799041748047,
+            "Right_cuff_plane_gap_mm": 189.24391269683838,
+            "gather.L_travel_mm": 0.00018229704760890217,
+            "gather.R_travel_mm": 0.0002488130058129404
+          },
+          {
+            "frame": 11,
+            "floor_mm": 6.897973828017712,
+            "Left_palm_height_mm": 901.9443988800049,
+            "Left_sleeve_plane_gap_mm": 222.1677303314209,
+            "Left_cuff_plane_gap_mm": 176.97691917419434,
+            "Right_palm_height_mm": 904.5413136482239,
+            "Right_sleeve_plane_gap_mm": 218.1338667869568,
+            "Right_cuff_plane_gap_mm": 172.99026250839233,
+            "gather.L_travel_mm": 0.0001502622804197714,
+            "gather.R_travel_mm": 0.0003928500622155597
+          },
+          {
+            "frame": 12,
+            "floor_mm": 6.897822953760624,
+            "Left_palm_height_mm": 923.6904382705688,
+            "Left_sleeve_plane_gap_mm": 203.13608646392822,
+            "Left_cuff_plane_gap_mm": 158.3322286605835,
+            "Right_palm_height_mm": 926.2946248054504,
+            "Right_sleeve_plane_gap_mm": 199.04237985610962,
+            "Right_cuff_plane_gap_mm": 154.28131818771362,
+            "gather.L_travel_mm": 0.00011307194889863164,
+            "gather.R_travel_mm": 0.00024712826785862997
+          },
+          {
+            "frame": 13,
+            "floor_mm": 6.897789891809225,
+            "Left_palm_height_mm": 947.9118585586548,
+            "Left_sleeve_plane_gap_mm": 179.44836616516113,
+            "Left_cuff_plane_gap_mm": 135.88106632232666,
+            "Right_palm_height_mm": 950.6105184555054,
+            "Right_sleeve_plane_gap_mm": 175.47118663787842,
+            "Right_cuff_plane_gap_mm": 131.94167613983154,
+            "gather.L_travel_mm": 0.00010776211475666676,
+            "gather.R_travel_mm": 0.00012291980726264454
+          },
+          {
+            "frame": 14,
+            "floor_mm": 6.897679530084133,
+            "Left_palm_height_mm": 972.981870174408,
+            "Left_sleeve_plane_gap_mm": 152.81230211257935,
+            "Left_cuff_plane_gap_mm": 111.26178503036499,
+            "Right_palm_height_mm": 975.7991433143616,
+            "Right_sleeve_plane_gap_mm": 149.13076162338257,
+            "Right_cuff_plane_gap_mm": 107.61255025863647,
+            "gather.L_travel_mm": 7.756232791795696e-05,
+            "gather.R_travel_mm": 0.0002698948605376997
+          },
+          {
+            "frame": 15,
+            "floor_mm": 6.897671613842249,
+            "Left_palm_height_mm": 997.2039461135864,
+            "Left_sleeve_plane_gap_mm": 126.03151798248291,
+            "Left_cuff_plane_gap_mm": 86.71391010284424,
+            "Right_palm_height_mm": 1000.0486373901367,
+            "Right_sleeve_plane_gap_mm": 122.79379367828369,
+            "Right_cuff_plane_gap_mm": 83.50229263305664,
+            "gather.L_travel_mm": 9.585640226425406e-05,
+            "gather.R_travel_mm": 0.00019374152785361044
+          },
+          {
+            "frame": 16,
+            "floor_mm": 6.897610612213612,
+            "Left_palm_height_mm": 1019.2825794219971,
+            "Left_sleeve_plane_gap_mm": 99.90572929382324,
+            "Left_cuff_plane_gap_mm": 63.762545585632324,
+            "Right_palm_height_mm": 1021.9724178314209,
+            "Right_sleeve_plane_gap_mm": 96.98688983917236,
+            "Right_cuff_plane_gap_mm": 61.086177825927734,
+            "gather.L_travel_mm": 0.00022152339453674374,
+            "gather.R_travel_mm": 0.00025225285135507103
+          },
+          {
+            "frame": 17,
+            "floor_mm": 6.897586863487959,
+            "Left_palm_height_mm": 1038.7797355651855,
+            "Left_sleeve_plane_gap_mm": 73.26865196228027,
+            "Left_cuff_plane_gap_mm": 43.15900802612305,
+            "Right_palm_height_mm": 1041.0990715026855,
+            "Right_sleeve_plane_gap_mm": 70.9843635559082,
+            "Right_cuff_plane_gap_mm": 41.07093811035156,
+            "gather.L_travel_mm": 0.00018492219689765821,
+            "gather.R_travel_mm": 0.00022794909892750884
+          },
+          {
+            "frame": 18,
+            "floor_mm": 6.897630635648966,
+            "Left_palm_height_mm": 1055.7931661605835,
+            "Left_sleeve_plane_gap_mm": 53.17127704620361,
+            "Left_cuff_plane_gap_mm": 25.178074836730957,
+            "Right_palm_height_mm": 1057.5687885284424,
+            "Right_sleeve_plane_gap_mm": 51.53942108154297,
+            "Right_cuff_plane_gap_mm": 23.68748188018799,
+            "gather.L_travel_mm": 0.00019318214809284872,
+            "gather.R_travel_mm": 0.00033977413739526757
+          },
+          {
+            "frame": 19,
+            "floor_mm": 6.897508166730404,
+            "Left_palm_height_mm": 1069.8668956756592,
+            "Left_sleeve_plane_gap_mm": 38.06126117706299,
+            "Left_cuff_plane_gap_mm": 9.963631629943848,
+            "Right_palm_height_mm": 1071.030855178833,
+            "Right_sleeve_plane_gap_mm": 37.04977035522461,
+            "Right_cuff_plane_gap_mm": 9.028315544128418,
+            "gather.L_travel_mm": 0.16079854879456784,
+            "gather.R_travel_mm": 0.16069416677983184
+          },
+          {
+            "frame": 20,
+            "floor_mm": 6.897467188537121,
+            "Left_palm_height_mm": 1077.3718357086182,
+            "Left_sleeve_plane_gap_mm": 28.70965003967285,
+            "Left_cuff_plane_gap_mm": -1.8247365951538086,
+            "Right_palm_height_mm": 1077.9824256896973,
+            "Right_sleeve_plane_gap_mm": 28.304100036621094,
+            "Right_cuff_plane_gap_mm": -2.3038387298583984,
+            "gather.L_travel_mm": 1.607105042656738,
+            "gather.R_travel_mm": 1.6070007684438739
+          },
+          {
+            "frame": 21,
+            "floor_mm": 6.897473707795143,
+            "Left_palm_height_mm": 1077.6777267456055,
+            "Left_sleeve_plane_gap_mm": 25.38001537322998,
+            "Left_cuff_plane_gap_mm": -9.501218795776367,
+            "Right_palm_height_mm": 1077.8896808624268,
+            "Right_sleeve_plane_gap_mm": 25.524020195007324,
+            "Right_cuff_plane_gap_mm": -9.665608406066895,
+            "gather.L_travel_mm": 4.28287585082629,
+            "gather.R_travel_mm": 4.282623650654357
+          },
+          {
+            "frame": 22,
+            "floor_mm": 6.89736008644104,
+            "Left_palm_height_mm": 1071.1071491241455,
+            "Left_sleeve_plane_gap_mm": 28.678297996520996,
+            "Left_cuff_plane_gap_mm": -12.175917625427246,
+            "Right_palm_height_mm": 1071.1199045181274,
+            "Right_sleeve_plane_gap_mm": 28.669238090515137,
+            "Right_cuff_plane_gap_mm": -12.184619903564453,
+            "gather.L_travel_mm": 7.853849974559091,
+            "gather.R_travel_mm": 7.8537605313947525
+          },
+          {
+            "frame": 23,
+            "floor_mm": 6.897492799907923,
+            "Left_palm_height_mm": 1059.2787265777588,
+            "Left_sleeve_plane_gap_mm": 33.953189849853516,
+            "Left_cuff_plane_gap_mm": -10.22958755493164,
+            "Right_palm_height_mm": 1059.279203414917,
+            "Right_sleeve_plane_gap_mm": 33.95247459411621,
+            "Right_cuff_plane_gap_mm": -10.229825973510742,
+            "gather.L_travel_mm": 11.986285720130855,
+            "gather.R_travel_mm": 11.986180999813241
+          },
+          {
+            "frame": 24,
+            "floor_mm": 6.897487677633762,
+            "Left_palm_height_mm": 1046.5357303619385,
+            "Left_sleeve_plane_gap_mm": 40.47203063964844,
+            "Left_cuff_plane_gap_mm": -7.494449615478516,
+            "Right_palm_height_mm": 1046.5363264083862,
+            "Right_sleeve_plane_gap_mm": 40.47131538391113,
+            "Right_cuff_plane_gap_mm": -7.494568824768066,
+            "gather.L_travel_mm": 16.34561730327303,
+            "gather.R_travel_mm": 16.345513434603408
+          },
+          {
+            "frame": 25,
+            "floor_mm": 6.897348910570145,
+            "Left_palm_height_mm": 1034.1050624847412,
+            "Left_sleeve_plane_gap_mm": 47.636985778808594,
+            "Left_cuff_plane_gap_mm": -4.3239593505859375,
+            "Right_palm_height_mm": 1034.1055393218994,
+            "Right_sleeve_plane_gap_mm": 47.63650894165039,
+            "Right_cuff_plane_gap_mm": -4.324078559875488,
+            "gather.L_travel_mm": 20.59824537753231,
+            "gather.R_travel_mm": 20.59814148431378
+          },
+          {
+            "frame": 26,
+            "floor_mm": 6.897318176925182,
+            "Left_palm_height_mm": 1022.9635238647461,
+            "Left_sleeve_plane_gap_mm": 55.0539493560791,
+            "Left_cuff_plane_gap_mm": -0.8008480072021484,
+            "Right_palm_height_mm": 1022.9640007019043,
+            "Right_sleeve_plane_gap_mm": 55.0532341003418,
+            "Right_cuff_plane_gap_mm": -0.80108642578125,
+            "gather.L_travel_mm": 24.40981424937802,
+            "gather.R_travel_mm": 24.409709097341253
+          },
+          {
+            "frame": 27,
+            "floor_mm": 6.897350773215294,
+            "Left_palm_height_mm": 1014.0876770019531,
+            "Left_sleeve_plane_gap_mm": 62.13688850402832,
+            "Left_cuff_plane_gap_mm": 2.881169319152832,
+            "Right_palm_height_mm": 1014.0881538391113,
+            "Right_sleeve_plane_gap_mm": 62.13641166687012,
+            "Right_cuff_plane_gap_mm": 2.8809309005737305,
+            "gather.L_travel_mm": 27.44643391553594,
+            "gather.R_travel_mm": 27.446328606726265
+          },
+          {
+            "frame": 28,
+            "floor_mm": 6.897251587361097,
+            "Left_palm_height_mm": 1008.4536075592041,
+            "Left_sleeve_plane_gap_mm": 67.79491901397705,
+            "Left_cuff_plane_gap_mm": 6.138324737548828,
+            "Right_palm_height_mm": 1008.4540843963623,
+            "Right_sleeve_plane_gap_mm": 67.79420375823975,
+            "Right_cuff_plane_gap_mm": 6.138086318969727,
+            "gather.L_travel_mm": 29.373778016220705,
+            "gather.R_travel_mm": 29.37367260604837
+          },
+          {
+            "frame": 29,
+            "floor_mm": 6.897367537021637,
+            "Left_palm_height_mm": 1006.9371461868286,
+            "Left_sleeve_plane_gap_mm": 69.66054439544678,
+            "Left_cuff_plane_gap_mm": 7.295012474060059,
+            "Right_palm_height_mm": 1006.9376230239868,
+            "Right_sleeve_plane_gap_mm": 69.65982913970947,
+            "Right_cuff_plane_gap_mm": 7.294774055480957,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 30,
+            "floor_mm": 6.897367537021637,
+            "Left_palm_height_mm": 1006.9371461868286,
+            "Left_sleeve_plane_gap_mm": 69.66054439544678,
+            "Left_cuff_plane_gap_mm": 7.295012474060059,
+            "Right_palm_height_mm": 1006.9376230239868,
+            "Right_sleeve_plane_gap_mm": 69.65982913970947,
+            "Right_cuff_plane_gap_mm": 7.294774055480957,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 31,
+            "floor_mm": 6.897367537021637,
+            "Left_palm_height_mm": 1006.9371461868286,
+            "Left_sleeve_plane_gap_mm": 69.66054439544678,
+            "Left_cuff_plane_gap_mm": 7.295012474060059,
+            "Right_palm_height_mm": 1006.9376230239868,
+            "Right_sleeve_plane_gap_mm": 69.65982913970947,
+            "Right_cuff_plane_gap_mm": 7.294774055480957,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 32,
+            "floor_mm": 6.897367537021637,
+            "Left_palm_height_mm": 1006.9371461868286,
+            "Left_sleeve_plane_gap_mm": 69.66054439544678,
+            "Left_cuff_plane_gap_mm": 7.295012474060059,
+            "Right_palm_height_mm": 1006.9376230239868,
+            "Right_sleeve_plane_gap_mm": 69.65982913970947,
+            "Right_cuff_plane_gap_mm": 7.294774055480957,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 33,
+            "floor_mm": 6.897367537021637,
+            "Left_palm_height_mm": 1006.9371461868286,
+            "Left_sleeve_plane_gap_mm": 69.66054439544678,
+            "Left_cuff_plane_gap_mm": 7.295012474060059,
+            "Right_palm_height_mm": 1006.9376230239868,
+            "Right_sleeve_plane_gap_mm": 69.65982913970947,
+            "Right_cuff_plane_gap_mm": 7.294774055480957,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 34,
+            "floor_mm": 6.897367537021637,
+            "Left_palm_height_mm": 1006.9371461868286,
+            "Left_sleeve_plane_gap_mm": 69.66054439544678,
+            "Left_cuff_plane_gap_mm": 7.295012474060059,
+            "Right_palm_height_mm": 1006.9376230239868,
+            "Right_sleeve_plane_gap_mm": 69.65982913970947,
+            "Right_cuff_plane_gap_mm": 7.294774055480957,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 35,
+            "floor_mm": 6.897367537021637,
+            "Left_palm_height_mm": 1006.9371461868286,
+            "Left_sleeve_plane_gap_mm": 69.66054439544678,
+            "Left_cuff_plane_gap_mm": 7.295012474060059,
+            "Right_palm_height_mm": 1006.9376230239868,
+            "Right_sleeve_plane_gap_mm": 69.65982913970947,
+            "Right_cuff_plane_gap_mm": 7.294774055480957,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 36,
+            "floor_mm": 6.897367537021637,
+            "Left_palm_height_mm": 1006.9371461868286,
+            "Left_sleeve_plane_gap_mm": 69.66054439544678,
+            "Left_cuff_plane_gap_mm": 7.295012474060059,
+            "Right_palm_height_mm": 1006.9376230239868,
+            "Right_sleeve_plane_gap_mm": 69.65982913970947,
+            "Right_cuff_plane_gap_mm": 7.294774055480957,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 37,
+            "floor_mm": 6.897367537021637,
+            "Left_palm_height_mm": 1006.9371461868286,
+            "Left_sleeve_plane_gap_mm": 69.66054439544678,
+            "Left_cuff_plane_gap_mm": 7.295012474060059,
+            "Right_palm_height_mm": 1006.9376230239868,
+            "Right_sleeve_plane_gap_mm": 69.65982913970947,
+            "Right_cuff_plane_gap_mm": 7.294774055480957,
+            "gather.L_travel_mm": 29.892576683905308,
+            "gather.R_travel_mm": 29.892473078458
+          },
+          {
+            "frame": 38,
+            "floor_mm": 6.897334009408951,
+            "Left_palm_height_mm": 1008.2436800003052,
+            "Left_sleeve_plane_gap_mm": 68.04001331329346,
+            "Left_cuff_plane_gap_mm": 6.287693977355957,
+            "Right_palm_height_mm": 1008.2441568374634,
+            "Right_sleeve_plane_gap_mm": 68.03929805755615,
+            "Right_cuff_plane_gap_mm": 6.287693977355957,
+            "gather.L_travel_mm": 29.445652797487718,
+            "gather.R_travel_mm": 29.445547641719482
+          },
+          {
+            "frame": 39,
+            "floor_mm": 6.8974848836660385,
+            "Left_palm_height_mm": 1012.556791305542,
+            "Left_sleeve_plane_gap_mm": 63.54117393493652,
+            "Left_cuff_plane_gap_mm": 3.6591291427612305,
+            "Right_palm_height_mm": 1012.5573873519897,
+            "Right_sleeve_plane_gap_mm": 63.54057788848877,
+            "Right_cuff_plane_gap_mm": 3.6586523056030273,
+            "gather.L_travel_mm": 27.969969580284793,
+            "gather.R_travel_mm": 27.969864140205296
+          },
+          {
+            "frame": 40,
+            "floor_mm": 6.897520273923874,
+            "Left_palm_height_mm": 1019.3192958831787,
+            "Left_sleeve_plane_gap_mm": 57.788848876953125,
+            "Left_cuff_plane_gap_mm": 0.5779266357421875,
+            "Right_palm_height_mm": 1019.320011138916,
+            "Right_sleeve_plane_gap_mm": 57.78801441192627,
+            "Right_cuff_plane_gap_mm": 0.5776882171630859,
+            "gather.L_travel_mm": 25.656460151513148,
+            "gather.R_travel_mm": 25.656355515954594
+          },
+          {
+            "frame": 41,
+            "floor_mm": 6.897293031215668,
+            "Left_palm_height_mm": 1027.9481410980225,
+            "Left_sleeve_plane_gap_mm": 51.58734321594238,
+            "Left_cuff_plane_gap_mm": -2.4831295013427734,
+            "Right_palm_height_mm": 1027.9486179351807,
+            "Right_sleeve_plane_gap_mm": 51.58662796020508,
+            "Right_cuff_plane_gap_mm": -2.483487129211426,
+            "gather.L_travel_mm": 22.70455573840601,
+            "gather.R_travel_mm": 22.70445047313129
+          },
+          {
+            "frame": 42,
+            "floor_mm": 6.897560320794582,
+            "Left_palm_height_mm": 1037.8599166870117,
+            "Left_sleeve_plane_gap_mm": 45.37177085876465,
+            "Left_cuff_plane_gap_mm": -5.347728729248047,
+            "Right_palm_height_mm": 1037.860631942749,
+            "Right_sleeve_plane_gap_mm": 45.371055603027344,
+            "Right_cuff_plane_gap_mm": -5.34820556640625,
+            "gather.L_travel_mm": 19.313705177931393,
+            "gather.R_travel_mm": 19.313599734346838
+          },
+          {
+            "frame": 43,
+            "floor_mm": 6.897489074617624,
+            "Left_palm_height_mm": 1048.4713315963745,
+            "Left_sleeve_plane_gap_mm": 39.43431377410889,
+            "Left_cuff_plane_gap_mm": -7.938265800476074,
+            "Right_palm_height_mm": 1048.4719276428223,
+            "Right_sleeve_plane_gap_mm": 39.43359851837158,
+            "Right_cuff_plane_gap_mm": -7.938623428344727,
+            "gather.L_travel_mm": 15.683486629148678,
+            "gather.R_travel_mm": 15.68338028627159
+          },
+          {
+            "frame": 44,
+            "floor_mm": 6.897410843521357,
+            "Left_palm_height_mm": 1059.199333190918,
+            "Left_sleeve_plane_gap_mm": 33.991336822509766,
+            "Left_cuff_plane_gap_mm": -10.213851928710938,
+            "Right_palm_height_mm": 1059.2000484466553,
+            "Right_sleeve_plane_gap_mm": 33.99062156677246,
+            "Right_cuff_plane_gap_mm": -10.21432876586914,
+            "gather.L_travel_mm": 12.013330404284522,
+            "gather.R_travel_mm": 12.013226519761048
+          },
+          {
+            "frame": 45,
+            "floor_mm": 6.897320505231619,
+            "Left_palm_height_mm": 1069.4608688354492,
+            "Left_sleeve_plane_gap_mm": 29.21009063720703,
+            "Left_cuff_plane_gap_mm": -12.15052604675293,
+            "Right_palm_height_mm": 1069.4612264633179,
+            "Right_sleeve_plane_gap_mm": 29.209494590759277,
+            "Right_cuff_plane_gap_mm": -12.150883674621582,
+            "gather.L_travel_mm": 8.502812034919765,
+            "gather.R_travel_mm": 8.502706505305419
+          },
+          {
+            "frame": 46,
+            "floor_mm": 6.89746392890811,
+            "Left_palm_height_mm": 1078.6725282669067,
+            "Left_sleeve_plane_gap_mm": 22.87304401397705,
+            "Left_cuff_plane_gap_mm": -13.72992992401123,
+            "Right_palm_height_mm": 1078.6731243133545,
+            "Right_sleeve_plane_gap_mm": 23.281216621398926,
+            "Right_cuff_plane_gap_mm": -13.730287551879883,
+            "gather.L_travel_mm": 5.351349572312209,
+            "gather.R_travel_mm": 5.351244651916295
+          },
+          {
+            "frame": 47,
+            "floor_mm": 6.8974727764725685,
+            "Left_palm_height_mm": 1083.6374759674072,
+            "Left_sleeve_plane_gap_mm": 20.50924301147461,
+            "Left_cuff_plane_gap_mm": -11.86513900756836,
+            "Right_palm_height_mm": 1083.4755897521973,
+            "Right_sleeve_plane_gap_mm": 20.84827423095703,
+            "Right_cuff_plane_gap_mm": -11.740803718566895,
+            "gather.L_travel_mm": 2.7586369631605026,
+            "gather.R_travel_mm": 2.758487688565441
+          },
+          {
+            "frame": 48,
+            "floor_mm": 6.897685118019581,
+            "Left_palm_height_mm": 1079.951286315918,
+            "Left_sleeve_plane_gap_mm": 26.86750888824463,
+            "Left_cuff_plane_gap_mm": -2.590656280517578,
+            "Right_palm_height_mm": 1079.291820526123,
+            "Right_sleeve_plane_gap_mm": 27.495980262756348,
+            "Right_cuff_plane_gap_mm": -2.0751953125,
+            "gather.L_travel_mm": 0.9237974510468125,
+            "gather.R_travel_mm": 0.9238271515508754
+          },
+          {
+            "frame": 49,
+            "floor_mm": 6.897595711052418,
+            "Left_palm_height_mm": 1068.141222000122,
+            "Left_sleeve_plane_gap_mm": 40.17829895019531,
+            "Left_cuff_plane_gap_mm": 12.397289276123047,
+            "Right_palm_height_mm": 1066.781759262085,
+            "Right_sleeve_plane_gap_mm": 41.38469696044922,
+            "Right_cuff_plane_gap_mm": 13.497710227966309,
+            "gather.L_travel_mm": 0.046715423730538184,
+            "gather.R_travel_mm": 0.046625795654821486
+          },
+          {
+            "frame": 50,
+            "floor_mm": 6.897655315697193,
+            "Left_palm_height_mm": 1049.6430397033691,
+            "Left_sleeve_plane_gap_mm": 60.56416034698486,
+            "Left_cuff_plane_gap_mm": 32.05466270446777,
+            "Right_palm_height_mm": 1047.5983619689941,
+            "Right_sleeve_plane_gap_mm": 62.50405311584473,
+            "Right_cuff_plane_gap_mm": 33.82670879364014,
+            "gather.L_travel_mm": 0.00020243712178553917,
+            "gather.R_travel_mm": 0.0002448937166053616
+          },
+          {
+            "frame": 51,
+            "floor_mm": 6.89760921522975,
+            "Left_palm_height_mm": 1026.9560813903809,
+            "Left_sleeve_plane_gap_mm": 89.84756469726562,
+            "Left_cuff_plane_gap_mm": 55.898189544677734,
+            "Right_palm_height_mm": 1024.45650100708,
+            "Right_sleeve_plane_gap_mm": 92.49556064605713,
+            "Right_cuff_plane_gap_mm": 58.32099914550781,
+            "gather.L_travel_mm": 0.00011638946702372382,
+            "gather.R_travel_mm": 0.00018009251102070275
+          },
+          {
+            "frame": 52,
+            "floor_mm": 6.897671613842249,
+            "Left_palm_height_mm": 999.9398589134216,
+            "Left_sleeve_plane_gap_mm": 122.9143738746643,
+            "Left_cuff_plane_gap_mm": 83.6213231086731,
+            "Right_palm_height_mm": 997.3084926605225,
+            "Right_sleeve_plane_gap_mm": 125.91433525085449,
+            "Right_cuff_plane_gap_mm": 86.59803867340088,
+            "gather.L_travel_mm": 0.00014024350480477073,
+            "gather.R_travel_mm": 0.00020975804078321415
+          },
+          {
+            "frame": 53,
+            "floor_mm": 6.897724233567715,
+            "Left_palm_height_mm": 969.3806171417236,
+            "Left_sleeve_plane_gap_mm": 156.00574016571045,
+            "Left_cuff_plane_gap_mm": 113.93570899963379,
+            "Right_palm_height_mm": 966.860294342041,
+            "Right_sleeve_plane_gap_mm": 159.41059589385986,
+            "Right_cuff_plane_gap_mm": 117.31112003326416,
+            "gather.L_travel_mm": 0.00015236892745042495,
+            "gather.R_travel_mm": 0.00026636636713639825
+          },
+          {
+            "frame": 54,
+            "floor_mm": 6.897879298776388,
+            "Left_palm_height_mm": 938.0792379379272,
+            "Left_sleeve_plane_gap_mm": 188.00783157348633,
+            "Left_cuff_plane_gap_mm": 143.74244213104248,
+            "Right_palm_height_mm": 935.727059841156,
+            "Right_sleeve_plane_gap_mm": 191.60085916519165,
+            "Right_cuff_plane_gap_mm": 147.29911088943481,
+            "gather.L_travel_mm": 0.00017607069369832552,
+            "gather.R_travel_mm": 0.0002784195913605223
+          },
+          {
+            "frame": 55,
+            "floor_mm": 6.897732615470886,
+            "Left_palm_height_mm": 909.5256328582764,
+            "Left_sleeve_plane_gap_mm": 213.93251419067383,
+            "Left_cuff_plane_gap_mm": 168.84303092956543,
+            "Right_palm_height_mm": 907.2179198265076,
+            "Right_sleeve_plane_gap_mm": 217.4862027168274,
+            "Right_cuff_plane_gap_mm": 172.35428094863892,
+            "gather.L_travel_mm": 0.0001528635807199205,
+            "gather.R_travel_mm": 0.0002827495358401207
+          },
+          {
+            "frame": 56,
+            "floor_mm": 6.897836923599243,
+            "Left_palm_height_mm": 886.1351013183594,
+            "Left_sleeve_plane_gap_mm": 234.73775386810303,
+            "Left_cuff_plane_gap_mm": 189.500093460083,
+            "Right_palm_height_mm": 883.9113712310791,
+            "Right_sleeve_plane_gap_mm": 238.02006244659424,
+            "Right_cuff_plane_gap_mm": 192.73746013641357,
+            "gather.L_travel_mm": 5.508477602005255e-05,
+            "gather.R_travel_mm": 0.00024471739438122433
+          },
+          {
+            "frame": 57,
+            "floor_mm": 6.898021791130304,
+            "Left_palm_height_mm": 869.3528771400452,
+            "Left_sleeve_plane_gap_mm": 251.50209665298462,
+            "Left_cuff_plane_gap_mm": 206.479012966156,
+            "Right_palm_height_mm": 867.3519492149353,
+            "Right_sleeve_plane_gap_mm": 254.31615114212036,
+            "Right_cuff_plane_gap_mm": 209.2495560646057,
+            "gather.L_travel_mm": 0.00011381542511936078,
+            "gather.R_travel_mm": 0.00015681588378734876
+          },
+          {
+            "frame": 58,
+            "floor_mm": 6.898099556565285,
+            "Left_palm_height_mm": 859.5781326293945,
+            "Left_sleeve_plane_gap_mm": 264.1514539718628,
+            "Left_cuff_plane_gap_mm": 219.6749448776245,
+            "Right_palm_height_mm": 857.8934073448181,
+            "Right_sleeve_plane_gap_mm": 266.3913369178772,
+            "Right_cuff_plane_gap_mm": 221.87656164169312,
+            "gather.L_travel_mm": 7.028862698298643e-05,
+            "gather.R_travel_mm": 0.00030261064777785087
+          },
+          {
+            "frame": 59,
+            "floor_mm": 6.898071151226759,
+            "Left_palm_height_mm": 855.9560179710388,
+            "Left_sleeve_plane_gap_mm": 272.5350260734558,
+            "Left_cuff_plane_gap_mm": 228.7347912788391,
+            "Right_palm_height_mm": 854.6280860900879,
+            "Right_sleeve_plane_gap_mm": 274.30522441864014,
+            "Right_cuff_plane_gap_mm": 230.49235343933105,
+            "gather.L_travel_mm": 0.00012908228562613243,
+            "gather.R_travel_mm": 0.0002808614018770142
+          },
+          {
+            "frame": 60,
+            "floor_mm": 6.898156832903624,
+            "Left_palm_height_mm": 856.8236827850342,
+            "Left_sleeve_plane_gap_mm": 274.63555335998535,
+            "Left_cuff_plane_gap_mm": 231.0575246810913,
+            "Right_palm_height_mm": 855.8448553085327,
+            "Right_sleeve_plane_gap_mm": 275.86376667022705,
+            "Right_cuff_plane_gap_mm": 232.277512550354,
+            "gather.L_travel_mm": 0.00022458396255612716,
+            "gather.R_travel_mm": 0.00022838274880742745
+          },
+          {
+            "frame": 61,
+            "floor_mm": 6.898120045661926,
+            "Left_palm_height_mm": 860.247790813446,
+            "Left_sleeve_plane_gap_mm": 275.0210165977478,
+            "Left_cuff_plane_gap_mm": 231.6921353340149,
+            "Right_palm_height_mm": 859.4582080841064,
+            "Right_sleeve_plane_gap_mm": 275.92647075653076,
+            "Right_cuff_plane_gap_mm": 232.59258270263672,
+            "gather.L_travel_mm": 0.00017602402800270968,
+            "gather.R_travel_mm": 0.00029022915556643883
+          },
+          {
+            "frame": 62,
+            "floor_mm": 6.8980311043560505,
+            "Left_palm_height_mm": 864.3369674682617,
+            "Left_sleeve_plane_gap_mm": 274.6012210845947,
+            "Left_cuff_plane_gap_mm": 231.4777374267578,
+            "Right_palm_height_mm": 863.5889887809753,
+            "Right_sleeve_plane_gap_mm": 275.38472414016724,
+            "Right_cuff_plane_gap_mm": 232.25826025009155,
+            "gather.L_travel_mm": 0.00011432741857696342,
+            "gather.R_travel_mm": 0.0003172698436684463
+          },
+          {
+            "frame": 63,
+            "floor_mm": 6.898131687194109,
+            "Left_palm_height_mm": 867.3785924911499,
+            "Left_sleeve_plane_gap_mm": 274.2379903793335,
+            "Left_cuff_plane_gap_mm": 231.24396800994873,
+            "Right_palm_height_mm": 866.9395446777344,
+            "Right_sleeve_plane_gap_mm": 274.67072010040283,
+            "Right_cuff_plane_gap_mm": 231.6751480102539,
+            "gather.L_travel_mm": 0.00017477129987280657,
+            "gather.R_travel_mm": 0.00021921663504758082
+          },
+          {
+            "frame": 64,
+            "floor_mm": 6.898257415741682,
+            "Left_palm_height_mm": 868.4862852096558,
+            "Left_sleeve_plane_gap_mm": 274.13952350616455,
+            "Left_cuff_plane_gap_mm": 231.18960857391357,
+            "Right_palm_height_mm": 868.3249354362488,
+            "Right_sleeve_plane_gap_mm": 274.2728590965271,
+            "Right_cuff_plane_gap_mm": 231.32175207138062,
+            "gather.L_travel_mm": 8.940000801432879e-05,
+            "gather.R_travel_mm": 0.000162887116289882
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            865.5268,
+            871.2188
+          ],
+          "gather.R_travel_mm": [
+            0.00016,
+            0.00016
+          ],
+          "Left_cuff_plane_gap_mm": [
+            228.48529,
+            233.81984
+          ],
+          "gather.L_travel_mm": [
+            9e-05,
+            9e-05
+          ],
+          "Right_cuff_plane_gap_mm": [
+            231.17644,
+            231.32223
+          ],
+          "floor_mm": [
+            6.89792,
+            6.8983
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            274.12856,
+            274.27286
+          ],
+          "Left_palm_height_mm": [
+            868.14404,
+            869.37219
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            271.4383,
+            276.76356
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            827.97688,
+            885.21308
+          ],
+          "gather.R_travel_mm": [
+            0.00023,
+            0.00023
+          ],
+          "Left_cuff_plane_gap_mm": [
+            184.50218,
+            233.97863
+          ],
+          "gather.L_travel_mm": [
+            0.00025,
+            0.00025
+          ],
+          "Right_cuff_plane_gap_mm": [
+            184.07828,
+            234.87127
+          ],
+          "floor_mm": [
+            6.89776,
+            9.60686
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            223.74088,
+            278.0472
+          ],
+          "Left_palm_height_mm": [
+            823.39483,
+            883.81386
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            224.33859,
+            277.51267
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            829.19586,
+            868.52199
+          ],
+          "gather.R_travel_mm": [
+            0.00012,
+            0.00016
+          ],
+          "Left_cuff_plane_gap_mm": [
+            228.48541,
+            233.8196
+          ],
+          "gather.L_travel_mm": [
+            9e-05,
+            0.0001
+          ],
+          "Right_cuff_plane_gap_mm": [
+            231.17661,
+            231.32175
+          ],
+          "floor_mm": [
+            6.89802,
+            6.89836
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            274.12856,
+            274.27298
+          ],
+          "Left_palm_height_mm": [
+            829.23448,
+            868.48629
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            271.43842,
+            276.7632
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rounded ear/Blue kerchief": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Gold flowers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "rounded ear/Nape knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "gathered cuff/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "baker sleeve/Striped apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "Right_palm_height_mm": [
+            825.40888,
+            853.68013
+          ],
+          "gather.R_travel_mm": [
+            0.00016,
+            0.00016
+          ],
+          "Left_cuff_plane_gap_mm": [
+            218.56779,
+            234.65592
+          ],
+          "gather.L_travel_mm": [
+            0.00018,
+            0.00018
+          ],
+          "Right_cuff_plane_gap_mm": [
+            217.71401,
+            235.38327
+          ],
+          "floor_mm": [
+            6.89778,
+            6.89834
+          ],
+          "Right_sleeve_plane_gap_mm": [
+            260.24014,
+            278.3016
+          ],
+          "Left_palm_height_mm": [
+            824.84829,
+            854.87592
+          ],
+          "Left_sleeve_plane_gap_mm": [
+            261.16139,
+            277.87572
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sleeve and cuff height above moving palm-plane proxy; not a live solver"
+  }
+}

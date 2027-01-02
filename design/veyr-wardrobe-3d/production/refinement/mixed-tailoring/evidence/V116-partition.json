@@ -1,0 +1,445 @@
+{
+  "id": "V116",
+  "source_sha256": "cfb8b49639f8970c2deffd26ef7773d96473c2e32b79526d17a28cd048c29d5c",
+  "candidate_sha256": "e65a18ef0cfad2ad451e83c3a933da0f1f57de94a8870e32157bbcd755cd426e",
+  "sections": {
+    "Amber visor": {
+      "triangle_dyes": {
+        "52362b": 400,
+        "cc6d16": 84
+      },
+      "source_triangles": 484,
+      "source_vertices": 551,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "leather visor surround",
+          "family": "leather",
+          "dyes": [
+            "52362b"
+          ],
+          "triangles": 400,
+          "vertices": 472
+        },
+        {
+          "slot": 2,
+          "name": "amber lens patch",
+          "family": "glass",
+          "dyes": [
+            "cc6d16"
+          ],
+          "triangles": 84,
+          "vertices": 79
+        }
+      ],
+      "compact_vertices": 551,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v116.py: amber patch inside leather surround; buckles remain in original hardware slot."
+    },
+    "Left vambrace": {
+      "triangle_dyes": {
+        "93683d": 72,
+        "ead0a7": 2,
+        "f5dfbd": 1,
+        "c8ac89": 1,
+        "eee1c8": 1,
+        "d6bea0": 1
+      },
+      "source_triangles": 78,
+      "source_vertices": 120,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "welt backing",
+          "family": "leather",
+          "dyes": [
+            "93683d"
+          ],
+          "triangles": 72,
+          "vertices": 102
+        },
+        {
+          "slot": 2,
+          "name": "ivory guard",
+          "family": "ceramic",
+          "dyes": [
+            "ead0a7",
+            "f5dfbd",
+            "c8ac89",
+            "eee1c8",
+            "d6bea0"
+          ],
+          "triangles": 6,
+          "vertices": 18
+        }
+      ],
+      "compact_vertices": 120,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v116.py: round leather welt strips and five ivory pigments in plate; original bronze retained."
+    },
+    "Left lamellar row 1": {
+      "triangle_dyes": {
+        "714832": 108,
+        "52362b": 36,
+        "b44f2c": 36,
+        "382d2a": 36
+      },
+      "source_triangles": 216,
+      "source_vertices": 325,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "leather seam and first panel",
+          "family": "leather",
+          "dyes": [
+            "714832",
+            "52362b"
+          ],
+          "triangles": 144,
+          "vertices": 205
+        },
+        {
+          "slot": 2,
+          "name": "red and charcoal guard panels",
+          "family": "composite",
+          "dyes": [
+            "b44f2c",
+            "382d2a"
+          ],
+          "triangles": 72,
+          "vertices": 120
+        }
+      ],
+      "compact_vertices": 325,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry."
+    },
+    "Left lamellar row 2": {
+      "triangle_dyes": {
+        "714832": 108,
+        "52362b": 36,
+        "b44f2c": 36,
+        "382d2a": 36
+      },
+      "source_triangles": 216,
+      "source_vertices": 328,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "leather seam and first panel",
+          "family": "leather",
+          "dyes": [
+            "714832",
+            "52362b"
+          ],
+          "triangles": 144,
+          "vertices": 208
+        },
+        {
+          "slot": 2,
+          "name": "red and charcoal guard panels",
+          "family": "composite",
+          "dyes": [
+            "b44f2c",
+            "382d2a"
+          ],
+          "triangles": 72,
+          "vertices": 120
+        }
+      ],
+      "compact_vertices": 328,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry."
+    },
+    "Left lamellar row 3": {
+      "triangle_dyes": {
+        "714832": 108,
+        "52362b": 36,
+        "b44f2c": 36,
+        "382d2a": 36
+      },
+      "source_triangles": 216,
+      "source_vertices": 328,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "leather seam and first panel",
+          "family": "leather",
+          "dyes": [
+            "714832",
+            "52362b"
+          ],
+          "triangles": 144,
+          "vertices": 208
+        },
+        {
+          "slot": 2,
+          "name": "red and charcoal guard panels",
+          "family": "composite",
+          "dyes": [
+            "b44f2c",
+            "382d2a"
+          ],
+          "triangles": 72,
+          "vertices": 120
+        }
+      ],
+      "compact_vertices": 328,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry."
+    },
+    "Right vambrace": {
+      "triangle_dyes": {
+        "93683d": 72,
+        "ead0a7": 2,
+        "f5dfbd": 1,
+        "c8ac89": 1,
+        "eee1c8": 1,
+        "d6bea0": 1
+      },
+      "source_triangles": 78,
+      "source_vertices": 120,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "welt backing",
+          "family": "leather",
+          "dyes": [
+            "93683d"
+          ],
+          "triangles": 72,
+          "vertices": 102
+        },
+        {
+          "slot": 2,
+          "name": "ivory guard",
+          "family": "ceramic",
+          "dyes": [
+            "ead0a7",
+            "f5dfbd",
+            "c8ac89",
+            "eee1c8",
+            "d6bea0"
+          ],
+          "triangles": 6,
+          "vertices": 18
+        }
+      ],
+      "compact_vertices": 120,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v116.py: round leather welt strips and five ivory pigments in plate; original bronze retained."
+    },
+    "Right lamellar row 1": {
+      "triangle_dyes": {
+        "714832": 72,
+        "52362b": 36,
+        "ead0a7": 36,
+        "a58265": 36,
+        "382d2a": 36
+      },
+      "source_triangles": 216,
+      "source_vertices": 325,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "leather seams and first panel",
+          "family": "leather",
+          "dyes": [
+            "714832",
+            "52362b",
+            "a58265"
+          ],
+          "triangles": 144,
+          "vertices": 205
+        },
+        {
+          "slot": 2,
+          "name": "ivory guard panel",
+          "family": "ceramic",
+          "dyes": [
+            "ead0a7"
+          ],
+          "triangles": 36,
+          "vertices": 60
+        },
+        {
+          "slot": 3,
+          "name": "charcoal guard panel",
+          "family": "composite",
+          "dyes": [
+            "382d2a"
+          ],
+          "triangles": 36,
+          "vertices": 60
+        }
+      ],
+      "compact_vertices": 325,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry."
+    },
+    "Right lamellar row 2": {
+      "triangle_dyes": {
+        "714832": 72,
+        "52362b": 36,
+        "ead0a7": 36,
+        "a58265": 36,
+        "382d2a": 36
+      },
+      "source_triangles": 216,
+      "source_vertices": 328,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "leather seams and first panel",
+          "family": "leather",
+          "dyes": [
+            "714832",
+            "52362b",
+            "a58265"
+          ],
+          "triangles": 144,
+          "vertices": 208
+        },
+        {
+          "slot": 2,
+          "name": "ivory guard panel",
+          "family": "ceramic",
+          "dyes": [
+            "ead0a7"
+          ],
+          "triangles": 36,
+          "vertices": 60
+        },
+        {
+          "slot": 3,
+          "name": "charcoal guard panel",
+          "family": "composite",
+          "dyes": [
+            "382d2a"
+          ],
+          "triangles": 36,
+          "vertices": 60
+        }
+      ],
+      "compact_vertices": 328,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry."
+    },
+    "Right lamellar row 3": {
+      "triangle_dyes": {
+        "714832": 72,
+        "52362b": 36,
+        "ead0a7": 36,
+        "a58265": 36,
+        "382d2a": 36
+      },
+      "source_triangles": 216,
+      "source_vertices": 328,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "leather seams and first panel",
+          "family": "leather",
+          "dyes": [
+            "714832",
+            "52362b",
+            "a58265"
+          ],
+          "triangles": 144,
+          "vertices": 208
+        },
+        {
+          "slot": 2,
+          "name": "ivory guard panel",
+          "family": "ceramic",
+          "dyes": [
+            "ead0a7"
+          ],
+          "triangles": 36,
+          "vertices": 60
+        },
+        {
+          "slot": 3,
+          "name": "charcoal guard panel",
+          "family": "composite",
+          "dyes": [
+            "382d2a"
+          ],
+          "triangles": 36,
+          "vertices": 60
+        }
+      ],
+      "compact_vertices": 328,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v116.py: each row contains three unequal overlapping plate pigments and rolled edge piping; bronze orbs retain hardware primitive. Composite and ceramic are conservative mechanical proxies, not known material chemistry."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1360852,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification."
+}

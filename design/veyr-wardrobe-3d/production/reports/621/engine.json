@@ -1,0 +1,13 @@
+{
+  "id": "621",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "c5c6db0ead337c138c9c0c2edbb906e021df23a11cd28d50484ef708751e38a9",
+  "evidence": {
+    "smoke": "621.glb  50 bones  38 meshes  action_621_saddle_fan 82°, idle-loop 5° loop, run-loop 61° loop, turn 89°, walk-loop 45° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/621.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

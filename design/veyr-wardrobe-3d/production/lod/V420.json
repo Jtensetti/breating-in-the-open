@@ -1,0 +1,30 @@
+{
+  "id": "V420",
+  "close_sha256": "93b0d5eb984427867b9146ae98aaa35cf245d53c2372942c96b0dcee9a8baced",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "d835433ff40808269ef9bea8bcd069c61275bb2f3797b7f3c36edf52fc575678",
+      "triangles": 4999,
+      "bytes": 589032
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "f28713d2317b019a78ea04af88d6456958ab1e008171ab44f06186f86e4d7f85",
+      "triangles": 900,
+      "bytes": 303240
+    }
+  },
+  "validation": "lod/evidence/V420-validation.json",
+  "silhouette": "lod/evidence/V420-silhouettes.json",
+  "render": "lod/evidence/V420-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V420-silhouettes.json",
+  "switch_measurements": "lod/evidence/V420-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Theatre Owner on Opening Night. 4,606 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V420-validation.json": "66efc14711ea26d0dd9e2129056906b64223e4af62e6a77cf8b740887d5a4eae",
+    "lod/evidence/V420-silhouettes.json": "51380da404cf5114a791d6f12359223cd1be84c8445940f85de4367dd0cd1b4b",
+    "lod/evidence/V420-silhouettes.jpg": "f3a00471196215dda3d479b0a123277ceff5b0df66c19e8aa9c547b02c3dca7b"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "V412",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "d83bfe9fcbe488773a2ea4d127c282b695a491b19ddeed10456489d9738c1b54",
+  "evidence": {
+    "smoke": "V412.glb  50 bones  27 meshes  action_V412_memorial 84°, idle-loop 9° loop, run-loop 27° loop, turn 90°, walk-loop 19° loop",
+    "version": "4.8-stable (official)",
+    "evidence": "poses/V412-godot.json",
+    "check": "src/test_v412.gd",
+    "preview": "src/preview_v412.gd",
+    "wind_response": {
+      "chain": [
+        "lily.L",
+        "lily_tip.L"
+      ],
+      "clip_samples": 5,
+      "dry_deg": 8.38,
+      "id": "V412",
+      "wet_deg": 5.028
+    },
+    "scope": "Actual skin arrays sampled across 5 clips. 11.679 mm hand gap, 33-degree chest bow, independent lily peak frames 31 and 40. Released chain calibration does not add wind to keyed clips."
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "V401",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "d86b286d1912d4f5d4152bb7860d0b954e55ef9915379ee20a7d29b2d841f42b",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V401.json",
+    "pairs": [
+      "long ear / Standing silver fan",
+      "Standing silver fan / long earring",
+      "Standing silver fan / Right bell sleeve",
+      "Right bell sleeve / hand",
+      "Right trailing sleeve / hand",
+      "Right trailing sleeve / shoe",
+      "Plum train / hand",
+      "Plum train / shoe",
+      "Plum train / Joined seat and folded trousers",
+      "Right trailing sleeve / Joined seat and folded trousers",
+      "Right bell sleeve / Plum train",
+      "Right trailing sleeve / Left hand"
+    ],
+    "notes": "elf-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

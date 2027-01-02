@@ -1,0 +1,77 @@
+{
+  "id": "843",
+  "source_sha256": "04471867216d20547b91bd53f4d455bd90f209495b63fe2173f3d4aff48ba91d",
+  "clip": "action_843_skim",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "squat": {
+    "deepest_frame": 50,
+    "highest_frame": 6,
+    "head_centroid_vertical_excursion_mm": 221.50677490234375
+  },
+  "tail_notch": {
+    "Rear opening": {
+      "authored_minimum": {
+        "value_mm": 10.371584084357272,
+        "frame": 100
+      },
+      "live_minimum": {
+        "value_mm": 10.371039611101084,
+        "frame": 100
+      },
+      "maximum_authored_to_live_gap_change_mm": 0.018969299769446835
+    },
+    "Left jacket skirts": {
+      "authored_minimum": {
+        "value_mm": 22.613784203086496,
+        "frame": 112
+      },
+      "live_minimum": {
+        "value_mm": 22.7756678892369,
+        "frame": 110
+      },
+      "maximum_authored_to_live_gap_change_mm": 0.4207157710668348
+    },
+    "Right jacket skirts": {
+      "authored_minimum": {
+        "value_mm": 24.674568189514353,
+        "frame": 12
+      },
+      "live_minimum": {
+        "value_mm": 24.491185545142315,
+        "frame": 13
+      },
+      "maximum_authored_to_live_gap_change_mm": 0.48985539089691343
+    }
+  },
+  "cuff_to_paw": {
+    "left": {
+      "authored_minimum": {
+        "value_mm": 43.930196098836795,
+        "frame": 96
+      },
+      "live_minimum": {
+        "value_mm": 43.930196098836795,
+        "frame": 96
+      },
+      "maximum_authored_to_live_gap_change_mm": 0.0
+    },
+    "right": {
+      "authored_minimum": {
+        "value_mm": 43.93018326104056,
+        "frame": 32
+      },
+      "live_minimum": {
+        "value_mm": 43.93018326104056,
+        "frame": 32
+      },
+      "maximum_authored_to_live_gap_change_mm": 0.0
+    }
+  },
+  "limits": [
+    "The GLB contains no stone or water geometry; stone release, water contact and splash are not tested.",
+    "Rear opening and sleeve names identify exported sections, but no semantic cuff or notch rim vertex tags are present.",
+    "Nearest-vertex gaps at 60 Hz do not establish continuous triangle separation; the separate full-pair BVH audit checks sampled intersections.",
+    "The child rig, proportions, clothing cut and source GLB remain unchanged in this isolated response trial."
+  ]
+}

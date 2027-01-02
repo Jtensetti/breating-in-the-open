@@ -1,0 +1,32 @@
+{
+  "id": "841",
+  "close_sha256": "3c80e6b50bc51c212b37ce9b1d9ba9ef615ddf02f6f27c127daf58995681fb2f",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "88420374ab69780d12b6164784db7b56afd6ca84cdaefaa81159c23a995801e8",
+      "triangles": 4524,
+      "bytes": 762512
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "ea40701b86d2703a44df5c4f52dcbd9e8f199eff9893cf4624f17140a1d01c85",
+      "triangles": 898,
+      "bytes": 361428
+    }
+  },
+  "validation": "lod/evidence/841-validation.json",
+  "silhouette": "lod/evidence/841-silhouettes.json",
+  "render": "lod/evidence/841-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/841-motion.json",
+  "switch_measurements": "lod/evidence/841-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Merefolk Bearfolk adult bellfoundry envoy; long coat, offset mantle rail and six projected magnolias, layered waist wrap and independently weighted hollow bell and clapper. Six named BVH pairs across 227 integer frames per tier without overlaps; 675 exact channels, 45 joints, five clips and sixteen switches; 13.236 degree bell swing. Far paw-to-chest gap is coarser. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/841-validation.json": "93059ef1c4315bc0413f58f11b28aa61b6fe3572597f5f5e479493b7fc320427",
+    "lod/evidence/841-silhouettes.json": "ee17213fc6b56de6bb99831cb2c3456bd5ded1b5e6d96cd01184903b05aed935",
+    "lod/evidence/841-silhouettes.jpg": "e3691fff530ce4123894d035b7aecada2b3626462ddd7f778356a5fe86a37233",
+    "lod/evidence/841-motion.json": "0f411cc19e079319efb14ab285f6381ec280753d6a399bf0036313ecd8f0c955",
+    "lod/evidence/841-switch.json": "4893669441a6984cd869b7987bd4f1027e6a85733a75a5580ca314b96af0e6f2"
+  }
+}

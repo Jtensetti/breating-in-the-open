@@ -1,0 +1,1447 @@
+{
+  "id": "421",
+  "scenario": "unguarded",
+  "sha256": "f4d45bec612c457214586664f6e5eb40a09212b3f90af33e58951e1acc2f9c73",
+  "hz": 60,
+  "profile": {
+    "loden_and_wool": {
+      "absorbency": 0.88,
+      "char_affinity": 0.8,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.75,
+      "dye_variation": 0.29,
+      "flexibility": 0.72,
+      "frost_affinity": 0.93,
+      "map": "wool",
+      "metallic": 0.0,
+      "normal_strength": 0.66,
+      "roughness": 0.89,
+      "tile_m": 0.075,
+      "water_film": 0.18
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_421_mount": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left split coat skirt": {
+      "peak_mm": 12.977413177490234,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 12.977413177490234,
+        "2": 12.394076347351074,
+        "6": 7.899687767028809
+      }
+    },
+    "Right split coat skirt": {
+      "peak_mm": 11.956170082092285,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 11.956170082092285,
+        "2": 11.675884246826172,
+        "6": 8.042327880859375
+      }
+    },
+    "Left embroidered swallow": {
+      "peak_mm": 4.023430824279785,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 4.023430824279785,
+        "2": 3.8601462841033936,
+        "6": 2.4857959747314453
+      }
+    },
+    "Right embroidered swallow": {
+      "peak_mm": 4.057978630065918,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 4.057978630065918,
+        "2": 3.680171012878418,
+        "6": 2.578665256500244
+      }
+    },
+    "Travel scarf": {
+      "peak_mm": 2.5095789432525635,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 2.5095789432525635,
+        "2": 2.2716283798217773,
+        "6": 1.6013333797454834
+      }
+    }
+  },
+  "pairs": {
+    "Left split coat skirt / Right split coat skirt": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 576,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            0,
+            0
+          ],
+          "triangle_pair_count": 108
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            1,
+            0
+          ],
+          "triangle_pair_count": 114
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            2,
+            0
+          ],
+          "triangle_pair_count": 113
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            3,
+            0
+          ],
+          "triangle_pair_count": 112
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Left embroidered swallow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Right embroidered swallow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Travel scarf": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Left embroidered swallow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Right embroidered swallow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Travel scarf": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Right embroidered swallow": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Travel scarf": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Travel scarf": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Belt and keeper loops": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 308,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            0,
+            0
+          ],
+          "triangle_pair_count": 193
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            1,
+            0
+          ],
+          "triangle_pair_count": 192
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            2,
+            0
+          ],
+          "triangle_pair_count": 194
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            3,
+            0
+          ],
+          "triangle_pair_count": 194
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Chased belt buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Cream saddle breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Five slanting clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Ivory mask with open eye slits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Left boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Left breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Left forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Left riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Left riding sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Left sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Left uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Nape and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Riding coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Right boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Right breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Right forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Right riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Right riding sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Right sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Right uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Stardust": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left split coat skirt / Violet mask seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Belt and keeper loops": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 196,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            0,
+            0
+          ],
+          "triangle_pair_count": 187
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            1,
+            0
+          ],
+          "triangle_pair_count": 187
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            2,
+            0
+          ],
+          "triangle_pair_count": 187
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            3,
+            0
+          ],
+          "triangle_pair_count": 185
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Chased belt buckle": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 49,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            0,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            1,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            2,
+            0
+          ],
+          "triangle_pair_count": 22
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            3,
+            0
+          ],
+          "triangle_pair_count": 22
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Cream saddle breeches": {
+      "authored": 35,
+      "candidate": 34,
+      "introduced": 1,
+      "changed_triangle_pairs": 2,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            53,
+            2
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            54,
+            2
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            55,
+            2
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            56,
+            2
+          ],
+          "triangle_pair_count": 6
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "crossfade",
+            290,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              620,
+              24
+            ],
+            [
+              620,
+              49
+            ],
+            [
+              623,
+              24
+            ],
+            [
+              623,
+              49
+            ]
+          ]
+        }
+      ]
+    },
+    "Right split coat skirt / Five slanting clasps": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            0,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            1,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            2,
+            0
+          ],
+          "triangle_pair_count": 4
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            3,
+            0
+          ],
+          "triangle_pair_count": 4
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Ivory mask with open eye slits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Left boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Left breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Left forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Left riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Left riding sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Left sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Left uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Nape and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Riding coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Right boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Right breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Right forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Right riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Right riding sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Right sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Right uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Stardust": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right split coat skirt / Violet mask seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Belt and keeper loops": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Chased belt buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Cream saddle breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Five slanting clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Ivory mask with open eye slits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Left boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Left breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Left forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Left riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Left riding sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Left sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Left uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Nape and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Riding coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Right boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Right breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Right forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Right riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Right riding sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Right sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Right uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Stardust": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Left embroidered swallow / Violet mask seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Belt and keeper loops": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Chased belt buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Cream saddle breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Five slanting clasps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Ivory mask with open eye slits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Left boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Left breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Left forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Left riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Left riding sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Left sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Left uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Nape and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Riding coat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Right boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Right breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Right forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Right riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Right riding sleeve": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Right sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Right uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Stardust": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Right embroidered swallow / Violet mask seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Belt and keeper loops": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Chased belt buckle": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Cream saddle breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Five slanting clasps": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            0,
+            0
+          ],
+          "triangle_pair_count": 354
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            1,
+            0
+          ],
+          "triangle_pair_count": 354
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            2,
+            0
+          ],
+          "triangle_pair_count": 354
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            3,
+            0
+          ],
+          "triangle_pair_count": 354
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Travel scarf / Ivory mask with open eye slits": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Left boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Left breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Left forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Left riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Left riding sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 103,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            0,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            1,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            2,
+            0
+          ],
+          "triangle_pair_count": 62
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            3,
+            0
+          ],
+          "triangle_pair_count": 62
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Travel scarf / Left sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Left uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Nape and crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Riding coat": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 754,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            0,
+            0
+          ],
+          "triangle_pair_count": 292
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            1,
+            0
+          ],
+          "triangle_pair_count": 292
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            2,
+            0
+          ],
+          "triangle_pair_count": 292
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            3,
+            0
+          ],
+          "triangle_pair_count": 292
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Travel scarf / Right boot shaft": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Right breeches": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Right forearm and moon hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Right riding shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Right riding sleeve": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 12,
+      "peaks": [
+        {
+          "sample": [
+            "action_421_mount",
+            0,
+            0
+          ],
+          "triangle_pair_count": 60
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            1,
+            0
+          ],
+          "triangle_pair_count": 60
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            2,
+            0
+          ],
+          "triangle_pair_count": 60
+        },
+        {
+          "sample": [
+            "action_421_mount",
+            3,
+            0
+          ],
+          "triangle_pair_count": 60
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Travel scarf / Right sprig cuff": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Right uncovered ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Stardust": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Travel scarf / Violet mask seat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {},
+  "pair_pose_count": 101125
+}

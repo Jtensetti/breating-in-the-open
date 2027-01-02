@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V321",
+    "errors": [],
+    "warnings": [],
+    "joints": 47,
+    "weighted_joints": 27,
+    "meshes": 34,
+    "vertices": 24004,
+    "clips": {
+      "action_V321_fold": {
+        "seconds": 2.133,
+        "deform_m": 0.3249,
+        "shift_m": 0.4214
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0493,
+        "shift_m": 0.0578
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4505,
+        "shift_m": 0.3583
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.125,
+        "shift_m": 0.6919,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3519,
+        "shift_m": 0.2555
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V321.png": "b43ee06aa9273152dc26b4599216d78f1dbeb9347af1312c7f063c8c40eb307f",
+    "production/poses/V321.json": "12f604ec93b9dbbb9f7f30161d97bc993e95da3400719c872d116d579f72fdc1",
+    "rigged/V321.glb": "83263b2ceb0d3acfcf7a58f5c65518f5e9ab28b46b4e05283a3d0b756e633272"
+  },
+  "godot": "V321.glb  47 bones  34 meshes  action_V321_fold 90°, idle-loop 11° loop, run-loop 40° loop, turn 90°, walk-loop 28° loop"
+}

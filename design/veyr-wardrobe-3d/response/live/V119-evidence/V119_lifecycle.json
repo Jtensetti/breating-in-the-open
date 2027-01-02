@@ -1,0 +1,27 @@
+{
+  "checks": 132464,
+  "crossfade_samples": 125,
+  "crossfades": [
+    "idle-loop>walk-loop",
+    "walk-loop>run-loop",
+    "run-loop>turn",
+    "turn>action_V119_spread_to_tuck",
+    "action_V119_spread_to_tuck>idle-loop"
+  ],
+  "decision": "no live ownership accepted",
+  "environmental_samples": 1200,
+  "failure_messages": [],
+  "failures": 0,
+  "id": "V119",
+  "live_owned_bones": 0,
+  "max_animator_owned_pose_mutation_m": 0.0,
+  "scenarios": [
+    "gust",
+    "reverse",
+    "still",
+    "wet-freeze-thaw"
+  ],
+  "scope": "Godot 4.8 exact-import negative control; no live response, collision, cloth, hardware, crowd, or global acceptance claim.",
+  "sha256": "93ba4e767a4924a0a116f919ce04b02cbcc9ae6e8a47985bd90a17e0b443ae50",
+  "unsafe_animator_owned_takeover_candidates_rejected": 49
+}

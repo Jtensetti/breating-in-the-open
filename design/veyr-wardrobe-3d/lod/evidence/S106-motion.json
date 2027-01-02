@@ -1,0 +1,3863 @@
+{
+  "10m": {
+    "sha256": "01f3c4bad652654507ec13b8903eeb46d5fce18a81f94beb58a5bf30fb00ccb3",
+    "triangles_by_section": {
+      "Left fan 3": 64,
+      "Left toe_inner": 154,
+      "Right fan 2": 64,
+      "Left Cyan rescue lights": 96,
+      "Left hallux": 154,
+      "Right hallux": 154,
+      "Right toe": 154,
+      "Left fan 0": 64,
+      "Right fan 3": 64,
+      "Right rescue case": 658,
+      "Tail fan 0": 192,
+      "Right toe_inner": 154,
+      "Tail fan -1": 192,
+      "Left rescue case": 658,
+      "Left toe_outer": 154,
+      "Left fan 4": 64,
+      "Right fan 0": 64,
+      "Right Cyan rescue lights": 96,
+      "Cyan rescue lights": 268,
+      "Right toe_outer": 154,
+      "Tail fan 1": 192,
+      "Right fan 4": 64,
+      "Left toe": 154,
+      "Left fan 2": 64,
+      "Right fan 1": 64,
+      "Left fan 1": 64
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_S106_braking_stroke": {
+        "frames": 65,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            167.30922,
+            180.80938
+          ],
+          "overhead_Right Cyan rescue lights_visible_fraction": [
+            0.66667,
+            0.9375
+          ],
+          "tail_width_mm": [
+            372.37267,
+            515.24839
+          ],
+          "case_mount_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "floor_mm": [
+            -0.00018,
+            280.25371
+          ],
+          "rear_Cyan rescue lights_visible_fraction": [
+            0.77612,
+            0.77612
+          ],
+          "span_mm": [
+            1358.54352,
+            2186.01513
+          ],
+          "overhead_Left Cyan rescue lights_visible_fraction": [
+            0.70833,
+            0.95833
+          ],
+          "rear_Left Cyan rescue lights_visible_fraction": [
+            0.30208,
+            0.73958
+          ],
+          "rear_Right Cyan rescue lights_visible_fraction": [
+            0.32292,
+            0.77083
+          ],
+          "overhead_Cyan rescue lights_visible_fraction": [
+            0.62687,
+            0.78731
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 280.25370836257935,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 167.51796007156372,
+            "span_mm": 1358.5435152053833,
+            "tail_width_mm": 375.3504157066345,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8854166666666666,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.78125,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.3020833333333333,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.3229166666666667
+          },
+          {
+            "frame": 1,
+            "floor_mm": 279.4794738292694,
+            "case_mount_drift_mm": 0.0001228781230931777,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 167.77212917804718,
+            "span_mm": 1363.6962175369263,
+            "tail_width_mm": 378.39311361312866
+          },
+          {
+            "frame": 2,
+            "floor_mm": 276.5733301639557,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 168.1816130876541,
+            "span_mm": 1377.7684569358826,
+            "tail_width_mm": 382.9735964536667
+          },
+          {
+            "frame": 3,
+            "floor_mm": 271.69400453567505,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 168.73253881931305,
+            "span_mm": 1399.872601032257,
+            "tail_width_mm": 388.8876289129257
+          },
+          {
+            "frame": 4,
+            "floor_mm": 267.3356533050537,
+            "case_mount_drift_mm": 0.0001228781230931777,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 169.41013932228088,
+            "span_mm": 1430.1661252975464,
+            "tail_width_mm": 395.9126025438309
+          },
+          {
+            "frame": 5,
+            "floor_mm": 263.6969983577728,
+            "case_mount_drift_mm": 0.0001228781230931777,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 170.19827663898468,
+            "span_mm": 1469.0464735031128,
+            "tail_width_mm": 403.8121700286865
+          },
+          {
+            "frame": 6,
+            "floor_mm": 259.366899728775,
+            "case_mount_drift_mm": 0.0001228781230931777,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 171.07893526554108,
+            "span_mm": 1513.3479833602905,
+            "tail_width_mm": 412.3409688472748,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7723880597014925,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.9375,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.7708333333333334,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.3229166666666667,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.3229166666666667
+          },
+          {
+            "frame": 7,
+            "floor_mm": 254.38809394836426,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 172.03274369239807,
+            "span_mm": 1561.8310570716858,
+            "tail_width_mm": 421.2499111890793
+          },
+          {
+            "frame": 8,
+            "floor_mm": 248.80404770374298,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 173.03845286369324,
+            "span_mm": 1613.2370829582214,
+            "tail_width_mm": 430.2915334701538
+          },
+          {
+            "frame": 9,
+            "floor_mm": 242.65743792057037,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 174.07336831092834,
+            "span_mm": 1666.3090586662292,
+            "tail_width_mm": 439.22677636146545
+          },
+          {
+            "frame": 10,
+            "floor_mm": 235.99117994308472,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 175.1144528388977,
+            "span_mm": 1721.887469291687,
+            "tail_width_mm": 449.67716932296753
+          },
+          {
+            "frame": 11,
+            "floor_mm": 228.84804010391235,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 176.13807320594788,
+            "span_mm": 1777.2738337516785,
+            "tail_width_mm": 461.10209822654724
+          },
+          {
+            "frame": 12,
+            "floor_mm": 221.27145528793335,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 177.12146043777466,
+            "span_mm": 1832.148551940918,
+            "tail_width_mm": 471.7439264059067,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7649253731343284,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.9583333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.7083333333333334,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.34375,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.3645833333333333
+          },
+          {
+            "frame": 13,
+            "floor_mm": 213.30375969409943,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 178.0434250831604,
+            "span_mm": 1884.362518787384,
+            "tail_width_mm": 481.4070612192154
+          },
+          {
+            "frame": 14,
+            "floor_mm": 204.98764514923096,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 178.86897921562195,
+            "span_mm": 1933.060884475708,
+            "tail_width_mm": 489.9384677410126
+          },
+          {
+            "frame": 15,
+            "floor_mm": 196.36601209640503,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.06837165355682,
+            "span_mm": 1977.5526523590088,
+            "tail_width_mm": 497.2315728664398
+          },
+          {
+            "frame": 16,
+            "floor_mm": 187.4803900718689,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.2687028646469,
+            "span_mm": 2017.3311233520508,
+            "tail_width_mm": 503.23066115379333
+          },
+          {
+            "frame": 17,
+            "floor_mm": 178.37432026863098,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.4675588607788,
+            "span_mm": 2052.0784854888916,
+            "tail_width_mm": 507.9294443130493
+          },
+          {
+            "frame": 18,
+            "floor_mm": 169.08876597881317,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.66243624687195,
+            "span_mm": 2081.6690921783447,
+            "tail_width_mm": 511.37155294418335,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7574626865671642,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.875,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.6875,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.5729166666666666,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.5729166666666666
+          },
+          {
+            "frame": 19,
+            "floor_mm": 159.66688096523285,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.8507124185562,
+            "span_mm": 2107.342004776001,
+            "tail_width_mm": 513.6462152004242
+          },
+          {
+            "frame": 20,
+            "floor_mm": 150.15007555484772,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.02982437610626,
+            "span_mm": 2130.081057548523,
+            "tail_width_mm": 514.8838460445404
+          },
+          {
+            "frame": 21,
+            "floor_mm": 140.57984948158264,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.1968812942505,
+            "span_mm": 2148.093104362488,
+            "tail_width_mm": 515.2483880519867
+          },
+          {
+            "frame": 22,
+            "floor_mm": 130.99846243858337,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.34932017326355,
+            "span_mm": 2161.7941856384277,
+            "tail_width_mm": 514.9290561676025
+          },
+          {
+            "frame": 23,
+            "floor_mm": 121.4471161365509,
+            "case_mount_drift_mm": 0.00011922384057793959,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.48426508903503,
+            "span_mm": 2171.7069149017334,
+            "tail_width_mm": 514.1309499740601
+          },
+          {
+            "frame": 24,
+            "floor_mm": 111.9672879576683,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.5991232395172,
+            "span_mm": 2178.4294843673706,
+            "tail_width_mm": 513.0637586116791,
+            "overhead_Cyan rescue lights_visible_fraction": 0.746268656716418,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.6666666666666666,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.6979166666666666,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.7708333333333334
+          },
+          {
+            "frame": 25,
+            "floor_mm": 102.60023176670074,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.6914508342743,
+            "span_mm": 2182.605028152466,
+            "tail_width_mm": 511.9313895702362
+          },
+          {
+            "frame": 26,
+            "floor_mm": 93.38704496622086,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.75881898403168,
+            "span_mm": 2184.87286567688,
+            "tail_width_mm": 510.9189450740814
+          },
+          {
+            "frame": 27,
+            "floor_mm": 84.36878770589828,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.79876899719238,
+            "span_mm": 2185.8383417129517,
+            "tail_width_mm": 510.18109917640686
+          },
+          {
+            "frame": 28,
+            "floor_mm": 75.58712363243103,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.8093786239624,
+            "span_mm": 2186.0151290893555,
+            "tail_width_mm": 509.82919335365295
+          },
+          {
+            "frame": 29,
+            "floor_mm": 67.08234548568726,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.78935146331787,
+            "span_mm": 2185.794711112976,
+            "tail_width_mm": 509.90909337997437
+          },
+          {
+            "frame": 30,
+            "floor_mm": 58.89584124088287,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.75689673423767,
+            "span_mm": 2185.2471828460693,
+            "tail_width_mm": 510.1272165775299,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6268656716417911,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.7395833333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.7083333333333334,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.7395833333333334,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.7708333333333334
+          },
+          {
+            "frame": 31,
+            "floor_mm": 51.06841027736664,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.7214319705963,
+            "span_mm": 2184.2912435531616,
+            "tail_width_mm": 510.3314220905304
+          },
+          {
+            "frame": 32,
+            "floor_mm": 43.64048317074776,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.67863583564758,
+            "span_mm": 2182.9389333724976,
+            "tail_width_mm": 510.5745196342468
+          },
+          {
+            "frame": 33,
+            "floor_mm": 36.65341064333916,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.6129366159439,
+            "span_mm": 2181.35142326355,
+            "tail_width_mm": 511.02131605148315
+          },
+          {
+            "frame": 34,
+            "floor_mm": 30.14778532087803,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.52484095096588,
+            "span_mm": 2179.466962814331,
+            "tail_width_mm": 511.56729459762573
+          },
+          {
+            "frame": 35,
+            "floor_mm": 24.16420914232731,
+            "case_mount_drift_mm": 0.00011944189326376765,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.41685223579407,
+            "span_mm": 2179.045796394348,
+            "tail_width_mm": 512.0627880096436
+          },
+          {
+            "frame": 36,
+            "floor_mm": 18.74428614974022,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.29117584228516,
+            "span_mm": 2179.1458129882812,
+            "tail_width_mm": 512.3444497585297,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7089552238805971,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.7083333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.75,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.7395833333333334,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.75
+          },
+          {
+            "frame": 37,
+            "floor_mm": 13.928037136793137,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 180.1503449678421,
+            "span_mm": 2178.28106880188,
+            "tail_width_mm": 512.2462213039398
+          },
+          {
+            "frame": 38,
+            "floor_mm": 9.756512939929962,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.99675869941711,
+            "span_mm": 2176.0101318359375,
+            "tail_width_mm": 511.60645484924316
+          },
+          {
+            "frame": 39,
+            "floor_mm": 6.270909681916237,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.83296513557434,
+            "span_mm": 2171.8239784240723,
+            "tail_width_mm": 510.27733087539673
+          },
+          {
+            "frame": 40,
+            "floor_mm": 3.512208117172122,
+            "case_mount_drift_mm": 0.00011944189326376765,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.66116964817047,
+            "span_mm": 2165.2692556381226,
+            "tail_width_mm": 508.1307291984558
+          },
+          {
+            "frame": 41,
+            "floor_mm": 1.5209593111649156,
+            "case_mount_drift_mm": 0.00011944189326376765,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.4838309288025,
+            "span_mm": 2155.9228897094727,
+            "tail_width_mm": 505.0651431083679
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.33870982588268816,
+            "case_mount_drift_mm": 0.00011944189326376765,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.3030947446823,
+            "span_mm": 2143.4110403060913,
+            "tail_width_mm": 501.0090172290802,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7873134328358209,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.7083333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.84375,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.6354166666666666,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.625
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0004692060997513181,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 179.1209727525711,
+            "span_mm": 2127.418637275696,
+            "tail_width_mm": 495.9243983030319
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.00042417144641149207,
+            "case_mount_drift_mm": 0.00011944189326376765,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 178.93947660923004,
+            "span_mm": 2107.7933311462402,
+            "tail_width_mm": 489.8078143596649
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.00024957705591077683,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 178.67273092269897,
+            "span_mm": 2084.5165252685547,
+            "tail_width_mm": 482.6916456222534
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.00015730873315078497,
+            "case_mount_drift_mm": 0.00011944189326376765,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 177.9157668352127,
+            "span_mm": 2057.641386985779,
+            "tail_width_mm": 474.64193403720856
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.0002086851509375265,
+            "case_mount_drift_mm": 0.00011944189326376765,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 177.0981252193451,
+            "span_mm": 2027.324914932251,
+            "tail_width_mm": 465.7568037509918
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0001602134602762817,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 176.23376846313477,
+            "span_mm": 1993.8313961029053,
+            "tail_width_mm": 456.1629295349121,
+            "overhead_Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.71875,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8958333333333334,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.375,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.3645833333333333
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.0002543249024711258,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 175.33767223358154,
+            "span_mm": 1957.522213459015,
+            "tail_width_mm": 446.01161777973175
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.00015007438491920766,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 174.42558705806732,
+            "span_mm": 1918.8549518585205,
+            "tail_width_mm": 437.4379962682724
+          },
+          {
+            "frame": 51,
+            "floor_mm": 2.4384007701883093e-05,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 173.5135018825531,
+            "span_mm": 1878.3748745918274,
+            "tail_width_mm": 429.63680624961853
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.0001659835220380046,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 172.6168841123581,
+            "span_mm": 1836.72297000885,
+            "tail_width_mm": 421.7482805252075
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0001273242560273502,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 171.75084352493286,
+            "span_mm": 1794.5740818977356,
+            "tail_width_mm": 413.9343500137329
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.00014715089946548687,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 170.92947661876678,
+            "span_mm": 1753.7469267845154,
+            "tail_width_mm": 406.35861456394196,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7574626865671642,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8020833333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.9375,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.3229166666666667,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.34375
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.00011163092494825833,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 170.16567289829254,
+            "span_mm": 1714.0968441963196,
+            "tail_width_mm": 399.18404817581177
+          },
+          {
+            "frame": 56,
+            "floor_mm": 7.489168751817488e-05,
+            "case_mount_drift_mm": 0.00012013700229374392,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 169.47142779827118,
+            "span_mm": 1676.1048436164856,
+            "tail_width_mm": 392.56884157657623
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.00015697290223215532,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 168.85757446289062,
+            "span_mm": 1640.557885169983,
+            "tail_width_mm": 386.6644948720932
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00017615633396417252,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 168.33379864692688,
+            "span_mm": 1608.4084510803223,
+            "tail_width_mm": 381.61326944828033
+          },
+          {
+            "frame": 59,
+            "floor_mm": -3.488437982923642e-05,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 167.90910065174103,
+            "span_mm": 1581.1132788658142,
+            "tail_width_mm": 377.5468021631241
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00017984436340157117,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 167.59167611598969,
+            "span_mm": 1558.4190487861633,
+            "tail_width_mm": 374.5839595794678,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7611940298507462,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8958333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8541666666666666,
+            "rear_Cyan rescue lights_visible_fraction": 0.7761194029850746,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.3229166666666667,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.34375
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.0001715379198685696,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 167.38924384117126,
+            "span_mm": 1541.016399860382,
+            "tail_width_mm": 372.8295862674713
+          },
+          {
+            "frame": 62,
+            "floor_mm": 6.364854243656737e-05,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 167.3092246055603,
+            "span_mm": 1529.5497179031372,
+            "tail_width_mm": 372.37267196178436
+          },
+          {
+            "frame": 63,
+            "floor_mm": -1.512512426415924e-05,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 167.3586666584015,
+            "span_mm": 1524.6037244796753,
+            "tail_width_mm": 373.28553199768066
+          },
+          {
+            "frame": 64,
+            "floor_mm": 4.202263426122954e-06,
+            "case_mount_drift_mm": 1.4901161193847656e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 167.51787066459656,
+            "span_mm": 1525.1396298408508,
+            "tail_width_mm": 375.3504604101181
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            166.47416,
+            170.50129
+          ],
+          "tail_width_mm": [
+            362.37983,
+            412.89113
+          ],
+          "case_mount_drift_mm": [
+            1e-05,
+            1e-05
+          ],
+          "floor_mm": [
+            -0.00036,
+            3e-05
+          ],
+          "span_mm": [
+            1509.42332,
+            1526.43633
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            170.05596,
+            173.53675
+          ],
+          "tail_width_mm": [
+            361.84621,
+            409.07945
+          ],
+          "case_mount_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "floor_mm": [
+            -0.00036,
+            0.75105
+          ],
+          "span_mm": [
+            1699.72229,
+            1715.77954
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            166.47415,
+            170.50129
+          ],
+          "tail_width_mm": [
+            240.15081,
+            409.67289
+          ],
+          "case_mount_drift_mm": [
+            1e-05,
+            0.0003
+          ],
+          "floor_mm": [
+            -0.00035,
+            0.00036
+          ],
+          "span_mm": [
+            420.39686,
+            1525.13963
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.00024
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            170.04132,
+            173.54992
+          ],
+          "tail_width_mm": [
+            361.75054,
+            409.1499
+          ],
+          "case_mount_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "floor_mm": [
+            -0.00021,
+            0.00021
+          ],
+          "span_mm": [
+            1699.38618,
+            1715.70605
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; rigid case mount drift, case and tail clearance, wing span, centre-ray light visibility; no GPU emission; not a live solver"
+  },
+  "40m": {
+    "sha256": "f0a4cfbb415b706300c3f2a0d2087b8fdffb4b886da552069058a964c7e95cec",
+    "triangles_by_section": {
+      "Left fan 3": 64,
+      "Left toe_inner": 42,
+      "Right fan 2": 64,
+      "Left Cyan rescue lights": 42,
+      "Left hallux": 42,
+      "Right hallux": 42,
+      "Right toe": 41,
+      "Left fan 0": 64,
+      "Right fan 3": 64,
+      "Right rescue case": 168,
+      "Tail fan 0": 115,
+      "Right toe_inner": 42,
+      "Tail fan -1": 115,
+      "Left rescue case": 168,
+      "Left toe_outer": 41,
+      "Left fan 4": 64,
+      "Right fan 0": 64,
+      "Right Cyan rescue lights": 42,
+      "Cyan rescue lights": 116,
+      "Right toe_outer": 41,
+      "Tail fan 1": 114,
+      "Right fan 4": 64,
+      "Left toe": 41,
+      "Left fan 2": 64,
+      "Right fan 1": 64,
+      "Left fan 1": 64
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S106_braking_stroke": {
+        "frames": 65,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            188.77006,
+            198.68627
+          ],
+          "overhead_Right Cyan rescue lights_visible_fraction": [
+            0.69048,
+            0.90476
+          ],
+          "tail_width_mm": [
+            372.37258,
+            513.91748
+          ],
+          "case_mount_drift_mm": [
+            4e-05,
+            0.00013
+          ],
+          "floor_mm": [
+            0.07926,
+            280.07945
+          ],
+          "rear_Cyan rescue lights_visible_fraction": [
+            0.68966,
+            0.68966
+          ],
+          "span_mm": [
+            1358.54334,
+            2186.01513
+          ],
+          "overhead_Left Cyan rescue lights_visible_fraction": [
+            0.7381,
+            0.92857
+          ],
+          "rear_Left Cyan rescue lights_visible_fraction": [
+            0.38095,
+            0.83333
+          ],
+          "rear_Right Cyan rescue lights_visible_fraction": [
+            0.38095,
+            0.80952
+          ],
+          "overhead_Cyan rescue lights_visible_fraction": [
+            0.57759,
+            0.75
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 280.0794541835785,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.89787793159485,
+            "span_mm": 1358.543336391449,
+            "tail_width_mm": 375.3504157066345,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6810344827586207,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.9047619047619048,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.38095238095238093,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.38095238095238093
+          },
+          {
+            "frame": 1,
+            "floor_mm": 279.3056070804596,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 189.05819952487946,
+            "span_mm": 1363.6959791183472,
+            "tail_width_mm": 378.39309871196747
+          },
+          {
+            "frame": 2,
+            "floor_mm": 276.4008343219757,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 189.31862711906433,
+            "span_mm": 1377.7681589126587,
+            "tail_width_mm": 382.9735666513443
+          },
+          {
+            "frame": 3,
+            "floor_mm": 271.5235650539398,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 189.67047333717346,
+            "span_mm": 1399.872362613678,
+            "tail_width_mm": 388.88759911060333
+          },
+          {
+            "frame": 4,
+            "floor_mm": 267.16822385787964,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 190.1043802499771,
+            "span_mm": 1430.166244506836,
+            "tail_width_mm": 395.9126025438309
+          },
+          {
+            "frame": 5,
+            "floor_mm": 263.5330557823181,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 190.6098574399948,
+            "span_mm": 1469.0459966659546,
+            "tail_width_mm": 403.81215512752533
+          },
+          {
+            "frame": 6,
+            "floor_mm": 259.20724868774414,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 191.17489457130432,
+            "span_mm": 1513.347566127777,
+            "tail_width_mm": 412.34102845191956,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7155172413793104,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.9285714285714286,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.40476190476190477,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.42857142857142855
+          },
+          {
+            "frame": 7,
+            "floor_mm": 254.23341989517212,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 191.7864978313446,
+            "span_mm": 1561.830997467041,
+            "tail_width_mm": 421.24995589256287
+          },
+          {
+            "frame": 8,
+            "floor_mm": 248.6547827720642,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 192.43013858795166,
+            "span_mm": 1613.2367849349976,
+            "tail_width_mm": 430.2915632724762
+          },
+          {
+            "frame": 9,
+            "floor_mm": 242.51437187194824,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 193.09002161026,
+            "span_mm": 1666.3087010383606,
+            "tail_width_mm": 439.22677636146545
+          },
+          {
+            "frame": 10,
+            "floor_mm": 235.85470020771027,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 193.74975562095642,
+            "span_mm": 1721.8873500823975,
+            "tail_width_mm": 447.83052802085876
+          },
+          {
+            "frame": 11,
+            "floor_mm": 228.71874272823334,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 194.39247250556946,
+            "span_mm": 1777.273416519165,
+            "tail_width_mm": 459.00821685791016
+          },
+          {
+            "frame": 12,
+            "floor_mm": 221.14959359169006,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 195.00140845775604,
+            "span_mm": 1832.1481347084045,
+            "tail_width_mm": 469.7108566761017,
+            "overhead_Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.9285714285714286,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.7619047619047619,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.47619047619047616,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.47619047619047616
+          },
+          {
+            "frame": 13,
+            "floor_mm": 213.18987011909485,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 195.56085765361786,
+            "span_mm": 1884.3621015548706,
+            "tail_width_mm": 479.44098711013794
+          },
+          {
+            "frame": 14,
+            "floor_mm": 204.88214492797852,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 196.05697691440582,
+            "span_mm": 1933.0604076385498,
+            "tail_width_mm": 488.0449175834656
+          },
+          {
+            "frame": 15,
+            "floor_mm": 196.26906514167786,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 196.4782327413559,
+            "span_mm": 1977.5524139404297,
+            "tail_width_mm": 495.41524052619934
+          },
+          {
+            "frame": 16,
+            "floor_mm": 187.39241361618042,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 196.8163549900055,
+            "span_mm": 2017.331302165985,
+            "tail_width_mm": 501.4949440956116
+          },
+          {
+            "frame": 17,
+            "floor_mm": 178.29544842243195,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.07146286964417,
+            "span_mm": 2052.0784854888916,
+            "tail_width_mm": 506.2766373157501
+          },
+          {
+            "frame": 18,
+            "floor_mm": 169.019415974617,
+            "case_mount_drift_mm": 6.143906154658885e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.30311632156372,
+            "span_mm": 2081.6688537597656,
+            "tail_width_mm": 509.80207324028015,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.9285714285714286,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.6904761904761905,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.5952380952380952,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.6190476190476191
+          },
+          {
+            "frame": 19,
+            "floor_mm": 159.60681438446045,
+            "case_mount_drift_mm": 6.143906154658885e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.5277066230774,
+            "span_mm": 2107.341527938843,
+            "tail_width_mm": 512.1592879295349
+          },
+          {
+            "frame": 20,
+            "floor_mm": 150.0997692346573,
+            "case_mount_drift_mm": 6.143906154658885e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.74208962917328,
+            "span_mm": 2130.0809383392334,
+            "tail_width_mm": 513.4769678115845
+          },
+          {
+            "frame": 21,
+            "floor_mm": 140.53916931152344,
+            "case_mount_drift_mm": 6.143906154658885e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.9428380727768,
+            "span_mm": 2148.093342781067,
+            "tail_width_mm": 513.917475938797
+          },
+          {
+            "frame": 22,
+            "floor_mm": 130.96749782562256,
+            "case_mount_drift_mm": 6.143906154658885e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.12645018100739,
+            "span_mm": 2161.7941856384277,
+            "tail_width_mm": 513.6683583259583
+          },
+          {
+            "frame": 23,
+            "floor_mm": 121.42571806907654,
+            "case_mount_drift_mm": 6.143906154658885e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.28955829143524,
+            "span_mm": 2171.7063188552856,
+            "tail_width_mm": 512.9331350326538
+          },
+          {
+            "frame": 24,
+            "floor_mm": 111.95548623800278,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.42910766601562,
+            "span_mm": 2178.429365158081,
+            "tail_width_mm": 511.9200348854065,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6982758620689655,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.6904761904761905,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.7857142857142857,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.8095238095238095
+          },
+          {
+            "frame": 25,
+            "floor_mm": 102.5979220867157,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.5412985086441,
+            "span_mm": 2182.604432106018,
+            "tail_width_mm": 510.8315944671631
+          },
+          {
+            "frame": 26,
+            "floor_mm": 93.39401125907898,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.62356781959534,
+            "span_mm": 2184.873104095459,
+            "tail_width_mm": 509.8514258861542
+          },
+          {
+            "frame": 27,
+            "floor_mm": 84.38508957624435,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.67271184921265,
+            "span_mm": 2185.837984085083,
+            "tail_width_mm": 509.13316011428833
+          },
+          {
+            "frame": 28,
+            "floor_mm": 75.61230659484863,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.68627190589905,
+            "span_mm": 2186.0151290893555,
+            "tail_width_mm": 508.7869465351105
+          },
+          {
+            "frame": 29,
+            "floor_mm": 67.11609661579132,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.66269826889038,
+            "span_mm": 2185.7948303222656,
+            "tail_width_mm": 508.8581442832947
+          },
+          {
+            "frame": 30,
+            "floor_mm": 58.938007801771164,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.62402975559235,
+            "span_mm": 2185.24706363678,
+            "tail_width_mm": 509.0616047382355,
+            "overhead_Cyan rescue lights_visible_fraction": 0.5775862068965517,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8095238095238095,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8095238095238095,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.8095238095238095,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.8095238095238095
+          },
+          {
+            "frame": 31,
+            "floor_mm": 51.11844092607498,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.58209788799286,
+            "span_mm": 2184.2912435531616,
+            "tail_width_mm": 509.2499852180481
+          },
+          {
+            "frame": 32,
+            "floor_mm": 43.698083609342575,
+            "case_mount_drift_mm": 0.00012601451781081295,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.5313594341278,
+            "span_mm": 2182.939052581787,
+            "tail_width_mm": 509.47391986846924
+          },
+          {
+            "frame": 33,
+            "floor_mm": 36.718182265758514,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.45271110534668,
+            "span_mm": 2181.3513040542603,
+            "tail_width_mm": 509.8908841609955
+          },
+          {
+            "frame": 34,
+            "floor_mm": 30.219171196222305,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.34701716899872,
+            "span_mm": 2179.4666051864624,
+            "tail_width_mm": 510.3965997695923
+          },
+          {
+            "frame": 35,
+            "floor_mm": 24.24166537821293,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.21743667125702,
+            "span_mm": 2179.045796394348,
+            "tail_width_mm": 510.8427405357361
+          },
+          {
+            "frame": 36,
+            "floor_mm": 18.82719248533249,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.06671142578125,
+            "span_mm": 2179.145336151123,
+            "tail_width_mm": 511.0671818256378,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6637931034482759,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.7619047619047619,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.8095238095238095
+          },
+          {
+            "frame": 37,
+            "floor_mm": 14.015773311257362,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.89817929267883,
+            "span_mm": 2178.28106880188,
+            "tail_width_mm": 510.90535521507263
+          },
+          {
+            "frame": 38,
+            "floor_mm": 9.848570451140404,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.71456718444824,
+            "span_mm": 2176.009774208069,
+            "tail_width_mm": 510.1967751979828
+          },
+          {
+            "frame": 39,
+            "floor_mm": 6.366589572280645,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.5191980600357,
+            "span_mm": 2171.823501586914,
+            "tail_width_mm": 508.79520177841187
+          },
+          {
+            "frame": 40,
+            "floor_mm": 3.6105818580836058,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.31462001800537,
+            "span_mm": 2165.268659591675,
+            "tail_width_mm": 506.5738558769226
+          },
+          {
+            "frame": 41,
+            "floor_mm": 1.6213867347687483,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.10399210453033,
+            "span_mm": 2155.9226512908936,
+            "tail_width_mm": 503.43242287635803
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.4403294005896896,
+            "case_mount_drift_mm": 0.0001252412458808291,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 196.8897581100464,
+            "span_mm": 2143.4104442596436,
+            "tail_width_mm": 499.3007183074951,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7327586206896551,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.7380952380952381,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8809523809523809,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.7380952380952381,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.6428571428571429
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.08000041270861402,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 196.63551449775696,
+            "span_mm": 2127.4181604385376,
+            "tail_width_mm": 494.14198100566864
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.07982306851772591,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 196.31297886371613,
+            "span_mm": 2107.7932119369507,
+            "tail_width_mm": 487.95366287231445
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.07981375529197976,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 195.92659175395966,
+            "span_mm": 2084.516406059265,
+            "tail_width_mm": 480.7693213224411
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0799382760305889,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 195.4832822084427,
+            "span_mm": 2057.6409101486206,
+            "tail_width_mm": 472.6557582616806
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.0798562032287009,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 194.99187171459198,
+            "span_mm": 2027.3245573043823,
+            "tail_width_mm": 463.71154487133026
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.07957530033309013,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 194.4623589515686,
+            "span_mm": 1993.830919265747,
+            "tail_width_mm": 454.06393706798553,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.7857142857142857,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.9047619047619048,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.47619047619047616,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.42857142857142855
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.07972305320436135,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 193.90565156936646,
+            "span_mm": 1957.5216174125671,
+            "tail_width_mm": 444.99629735946655
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.07975766493473202,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 193.33328306674957,
+            "span_mm": 1918.8547134399414,
+            "tail_width_mm": 437.4380111694336
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.07967951387399808,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 192.75668263435364,
+            "span_mm": 1878.3747553825378,
+            "tail_width_mm": 429.6368211507797
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.07975401967996731,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 192.186638712883,
+            "span_mm": 1836.7225527763367,
+            "tail_width_mm": 421.7482805252075
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.07950214785523713,
+            "case_mount_drift_mm": 4.214684851089403e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 191.63388013839722,
+            "span_mm": 1794.573426246643,
+            "tail_width_mm": 413.9343202114105
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.07962506060721353,
+            "case_mount_drift_mm": 0.00012601451781081295,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 191.1081224679947,
+            "span_mm": 1753.7466287612915,
+            "tail_width_mm": 406.35859966278076,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6810344827586207,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8571428571428571,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.9047619047619048,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.42857142857142855,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.40476190476190477
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.07955564797157422,
+            "case_mount_drift_mm": 0.0001264405455326821,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 190.61803817749023,
+            "span_mm": 1714.0966057777405,
+            "tail_width_mm": 399.18407797813416
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.07956416811794043,
+            "case_mount_drift_mm": 0.0001252412458808291,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 190.17177820205688,
+            "span_mm": 1676.1044263839722,
+            "tail_width_mm": 392.56879687309265
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.07963889220263809,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 189.77639079093933,
+            "span_mm": 1640.557885169983,
+            "tail_width_mm": 386.6645097732544
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.07954998727655038,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 189.43841755390167,
+            "span_mm": 1608.4082126617432,
+            "tail_width_mm": 381.61323964595795
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.0793245344539173,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 189.16350603103638,
+            "span_mm": 1581.1129808425903,
+            "tail_width_mm": 377.5467425584793
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.07925666432129219,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.95725905895233,
+            "span_mm": 1558.4189295768738,
+            "tail_width_mm": 374.5839297771454,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6810344827586207,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8809523809523809,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8809523809523809,
+            "rear_Cyan rescue lights_visible_fraction": 0.6896551724137931,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.40476190476190477,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.40476190476190477
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.07964589894982055,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.82444500923157,
+            "span_mm": 1541.0159826278687,
+            "tail_width_mm": 372.82949686050415
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.07947698031784967,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.77005577087402,
+            "span_mm": 1529.5495986938477,
+            "tail_width_mm": 372.3725825548172
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.07957068737596273,
+            "case_mount_drift_mm": 4.485843546238652e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.79874050617218,
+            "span_mm": 1524.6033668518066,
+            "tail_width_mm": 373.2855021953583
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.07966093835420907,
+            "case_mount_drift_mm": 4.7706993203109864e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.89787793159485,
+            "span_mm": 1525.139331817627,
+            "tail_width_mm": 375.3504455089569
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            188.24294,
+            190.76329
+          ],
+          "tail_width_mm": [
+            362.37979,
+            412.89112
+          ],
+          "case_mount_drift_mm": [
+            5e-05,
+            5e-05
+          ],
+          "floor_mm": [
+            0.07918,
+            0.07966
+          ],
+          "span_mm": [
+            1509.42302,
+            1526.43609
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            190.78194,
+            192.8646
+          ],
+          "tail_width_mm": [
+            361.84615,
+            409.07946
+          ],
+          "case_mount_drift_mm": [
+            4e-05,
+            0.00013
+          ],
+          "floor_mm": [
+            0.0792,
+            0.84975
+          ],
+          "span_mm": [
+            1699.72193,
+            1715.77919
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            188.243,
+            190.76332
+          ],
+          "tail_width_mm": [
+            238.5194,
+            409.67283
+          ],
+          "case_mount_drift_mm": [
+            4e-05,
+            0.00025
+          ],
+          "floor_mm": [
+            0.0791,
+            0.07975
+          ],
+          "span_mm": [
+            420.39666,
+            1525.13933
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.00024
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            190.77255,
+            192.87293
+          ],
+          "tail_width_mm": [
+            361.75048,
+            409.1499
+          ],
+          "case_mount_drift_mm": [
+            4e-05,
+            0.00013
+          ],
+          "floor_mm": [
+            0.0794,
+            0.07988
+          ],
+          "span_mm": [
+            1699.38594,
+            1715.70581
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; rigid case mount drift, case and tail clearance, wing span, centre-ray light visibility; no GPU emission; not a live solver"
+  },
+  "120m": {
+    "sha256": "7cb76b84d94688ec094d899b8ae3383ab21c75931873e2aa2f75a1d5262def28",
+    "triangles_by_section": {
+      "Left fan 3": 12,
+      "Left toe_inner": 8,
+      "Right fan 2": 12,
+      "Left Cyan rescue lights": 12,
+      "Left hallux": 8,
+      "Right hallux": 8,
+      "Right toe": 8,
+      "Left fan 0": 12,
+      "Right fan 3": 12,
+      "Right rescue case": 56,
+      "Tail fan 0": 40,
+      "Right toe_inner": 8,
+      "Tail fan -1": 40,
+      "Left rescue case": 56,
+      "Left toe_outer": 8,
+      "Left fan 4": 12,
+      "Right fan 0": 12,
+      "Right Cyan rescue lights": 12,
+      "Cyan rescue lights": 28,
+      "Right toe_outer": 8,
+      "Tail fan 1": 40,
+      "Right fan 4": 12,
+      "Left toe": 8,
+      "Left fan 2": 12,
+      "Right fan 1": 12,
+      "Left fan 1": 12
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S106_braking_stroke": {
+        "frames": 65,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            187.32116,
+            215.47091
+          ],
+          "overhead_Right Cyan rescue lights_visible_fraction": [
+            0.66667,
+            0.83333
+          ],
+          "tail_width_mm": [
+            348.67384,
+            515.07911
+          ],
+          "case_mount_drift_mm": [
+            4e-05,
+            0.00013
+          ],
+          "floor_mm": [
+            3.35011,
+            285.61649
+          ],
+          "rear_Cyan rescue lights_visible_fraction": [
+            0.64286,
+            0.64286
+          ],
+          "span_mm": [
+            1351.65304,
+            2184.83233
+          ],
+          "overhead_Left Cyan rescue lights_visible_fraction": [
+            0.75,
+            0.83333
+          ],
+          "rear_Left Cyan rescue lights_visible_fraction": [
+            0.25,
+            0.66667
+          ],
+          "rear_Right Cyan rescue lights_visible_fraction": [
+            0.25,
+            0.58333
+          ],
+          "overhead_Cyan rescue lights_visible_fraction": [
+            0.64286,
+            0.85714
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 285.6164872646332,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 187.62406706809998,
+            "span_mm": 1351.6530394554138,
+            "tail_width_mm": 352.54232585430145,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.6666666666666666,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.25,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.25
+          },
+          {
+            "frame": 1,
+            "floor_mm": 284.84442830085754,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.0147010087967,
+            "span_mm": 1357.6058149337769,
+            "tail_width_mm": 356.50376975536346
+          },
+          {
+            "frame": 2,
+            "floor_mm": 281.9449305534363,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.66123259067535,
+            "span_mm": 1373.300850391388,
+            "tail_width_mm": 362.48181760311127
+          },
+          {
+            "frame": 3,
+            "floor_mm": 277.07618474960327,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 189.55400586128235,
+            "span_mm": 1397.7887034416199,
+            "tail_width_mm": 370.22607028484344
+          },
+          {
+            "frame": 4,
+            "floor_mm": 272.7324068546295,
+            "case_mount_drift_mm": 0.0001253550866117758,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 190.68388640880585,
+            "span_mm": 1430.0197958946228,
+            "tail_width_mm": 379.4650286436081
+          },
+          {
+            "frame": 5,
+            "floor_mm": 269.1117227077484,
+            "case_mount_drift_mm": 0.00012489448945403258,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 192.04069674015045,
+            "span_mm": 1468.8613414764404,
+            "tail_width_mm": 389.9105191230774
+          },
+          {
+            "frame": 6,
+            "floor_mm": 264.803022146225,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 193.61115992069244,
+            "span_mm": 1513.118326663971,
+            "tail_width_mm": 401.263028383255,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.6666666666666666,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.3333333333333333,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.25
+          },
+          {
+            "frame": 7,
+            "floor_mm": 259.8487436771393,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 195.3786462545395,
+            "span_mm": 1561.5519881248474,
+            "tail_width_mm": 413.21639716625214
+          },
+          {
+            "frame": 8,
+            "floor_mm": 254.29192185401917,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 197.32137024402618,
+            "span_mm": 1612.903356552124,
+            "tail_width_mm": 425.4646450281143
+          },
+          {
+            "frame": 9,
+            "floor_mm": 248.17529320716858,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 199.41310584545135,
+            "span_mm": 1665.9173965454102,
+            "tail_width_mm": 437.7090781927109
+          },
+          {
+            "frame": 10,
+            "floor_mm": 241.54117703437805,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 201.62242650985718,
+            "span_mm": 1721.4356660842896,
+            "tail_width_mm": 449.6653378009796
+          },
+          {
+            "frame": 11,
+            "floor_mm": 234.43233966827393,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 203.91422510147095,
+            "span_mm": 1776.7597436904907,
+            "tail_width_mm": 461.071252822876
+          },
+          {
+            "frame": 12,
+            "floor_mm": 226.8916368484497,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 206.25002682209015,
+            "span_mm": 1831.5718173980713,
+            "tail_width_mm": 471.6944396495819,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.6666666666666666,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.4166666666666667,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.4166666666666667
+          },
+          {
+            "frame": 13,
+            "floor_mm": 218.96150708198547,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 208.59014987945557,
+            "span_mm": 1883.7236166000366,
+            "tail_width_mm": 481.3394397497177
+          },
+          {
+            "frame": 14,
+            "floor_mm": 210.68428456783295,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 210.89468896389008,
+            "span_mm": 1932.3610067367554,
+            "tail_width_mm": 489.85350131988525
+          },
+          {
+            "frame": 15,
+            "floor_mm": 202.1024078130722,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 211.8975669145584,
+            "span_mm": 1976.7940640449524,
+            "tail_width_mm": 497.13046848773956
+          },
+          {
+            "frame": 16,
+            "floor_mm": 193.25746595859528,
+            "case_mount_drift_mm": 0.00012377834115800374,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 212.33421564102173,
+            "span_mm": 2016.5168046951294,
+            "tail_width_mm": 503.1145513057709
+          },
+          {
+            "frame": 17,
+            "floor_mm": 184.19253826141357,
+            "case_mount_drift_mm": 0.00012554263066278198,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 212.76026964187622,
+            "span_mm": 2051.211357116699,
+            "tail_width_mm": 507.7998638153076
+          },
+          {
+            "frame": 18,
+            "floor_mm": 174.94866251945496,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 213.1710946559906,
+            "span_mm": 2080.752730369568,
+            "tail_width_mm": 511.22981309890747,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6785714285714286,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.75,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.5,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.5
+          },
+          {
+            "frame": 19,
+            "floor_mm": 165.56820273399353,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 213.56219053268433,
+            "span_mm": 2106.3742637634277,
+            "tail_width_mm": 513.4937763214111
+          },
+          {
+            "frame": 20,
+            "floor_mm": 156.0930609703064,
+            "case_mount_drift_mm": 3.876909883197972e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 213.92887830734253,
+            "span_mm": 2129.0719509124756,
+            "tail_width_mm": 514.7222578525543
+          },
+          {
+            "frame": 21,
+            "floor_mm": 146.56402170658112,
+            "case_mount_drift_mm": 3.876909883197972e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 214.26676213741302,
+            "span_mm": 2147.0470428466797,
+            "tail_width_mm": 515.0791108608246
+          },
+          {
+            "frame": 22,
+            "floor_mm": 137.0234340429306,
+            "case_mount_drift_mm": 3.876909883197972e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 214.57143127918243,
+            "span_mm": 2160.7154607772827,
+            "tail_width_mm": 514.7533714771271
+          },
+          {
+            "frame": 23,
+            "floor_mm": 127.51197814941406,
+            "case_mount_drift_mm": 4.0612932885096514e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 214.83856439590454,
+            "span_mm": 2170.599579811096,
+            "tail_width_mm": 513.9501690864563
+          },
+          {
+            "frame": 24,
+            "floor_mm": 118.07136237621307,
+            "case_mount_drift_mm": 4.0612932885096514e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.0641232728958,
+            "span_mm": 2177.299380302429,
+            "tail_width_mm": 512.8790736198425,
+            "overhead_Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.75,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.6666666666666666,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.5
+          },
+          {
+            "frame": 25,
+            "floor_mm": 108.74257236719131,
+            "case_mount_drift_mm": 4.0612932885096514e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.24390578269958,
+            "span_mm": 2181.455135345459,
+            "tail_width_mm": 511.7439329624176
+          },
+          {
+            "frame": 26,
+            "floor_mm": 99.56631064414978,
+            "case_mount_drift_mm": 3.9986078781139937e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.37411212921143,
+            "span_mm": 2183.708667755127,
+            "tail_width_mm": 510.7296109199524
+          },
+          {
+            "frame": 27,
+            "floor_mm": 90.58399498462677,
+            "case_mount_drift_mm": 3.9986078781139937e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.45101702213287,
+            "span_mm": 2184.662699699402,
+            "tail_width_mm": 509.99078154563904
+          },
+          {
+            "frame": 28,
+            "floor_mm": 81.83673024177551,
+            "case_mount_drift_mm": 3.9986078781139937e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.47091007232666,
+            "span_mm": 2184.8323345184326,
+            "tail_width_mm": 509.6387565135956
+          },
+          {
+            "frame": 29,
+            "floor_mm": 73.36457073688507,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.43146669864655,
+            "span_mm": 2184.594511985779,
+            "tail_width_mm": 509.71949100494385
+          },
+          {
+            "frame": 30,
+            "floor_mm": 65.20933657884598,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.36779403686523,
+            "span_mm": 2184.0192079544067,
+            "tail_width_mm": 509.93871688842773,
+            "overhead_Cyan rescue lights_visible_fraction": 0.8571428571428571,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.75,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.6666666666666666,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.5833333333333334
+          },
+          {
+            "frame": 31,
+            "floor_mm": 57.41114169359207,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.29807150363922,
+            "span_mm": 2183.035135269165,
+            "tail_width_mm": 510.1441442966461
+          },
+          {
+            "frame": 32,
+            "floor_mm": 49.791764467954636,
+            "case_mount_drift_mm": 0.0001252412458808291,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.21411836147308,
+            "span_mm": 2181.655168533325,
+            "tail_width_mm": 510.3888213634491
+          },
+          {
+            "frame": 33,
+            "floor_mm": 42.357418686151505,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 215.0847166776657,
+            "span_mm": 2180.0447702407837,
+            "tail_width_mm": 510.8380317687988
+          },
+          {
+            "frame": 34,
+            "floor_mm": 35.43490543961525,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 214.91090953350067,
+            "span_mm": 2178.1750917434692,
+            "tail_width_mm": 511.3872289657593
+          },
+          {
+            "frame": 35,
+            "floor_mm": 29.06758524477482,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 214.6964818239212,
+            "span_mm": 2177.771806716919,
+            "tail_width_mm": 511.886864900589
+          },
+          {
+            "frame": 36,
+            "floor_mm": 23.2996828854084,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 214.44524824619293,
+            "span_mm": 2177.8708696365356,
+            "tail_width_mm": 512.1736824512482,
+            "overhead_Cyan rescue lights_visible_fraction": 0.8214285714285714,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.6666666666666666,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.5833333333333334
+          },
+          {
+            "frame": 37,
+            "floor_mm": 18.174029886722565,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 214.1614705324173,
+            "span_mm": 2177.0042181015015,
+            "tail_width_mm": 512.0817720890045
+          },
+          {
+            "frame": 38,
+            "floor_mm": 13.734476640820503,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 213.84887397289276,
+            "span_mm": 2174.7305393218994,
+            "tail_width_mm": 511.44930720329285
+          },
+          {
+            "frame": 39,
+            "floor_mm": 10.024880059063435,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 213.511660695076,
+            "span_mm": 2170.538306236267,
+            "tail_width_mm": 510.1287364959717
+          },
+          {
+            "frame": 40,
+            "floor_mm": 7.088563404977322,
+            "case_mount_drift_mm": 3.8180143706302585e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 213.15379440784454,
+            "span_mm": 2164.029836654663,
+            "tail_width_mm": 507.9919695854187
+          },
+          {
+            "frame": 41,
+            "floor_mm": 4.969269968569279,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 212.779238820076,
+            "span_mm": 2154.6783447265625,
+            "tail_width_mm": 504.9373507499695
+          },
+          {
+            "frame": 42,
+            "floor_mm": 3.7109453696757555,
+            "case_mount_drift_mm": 0.0001252412458808291,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 212.3919427394867,
+            "span_mm": 2142.16685295105,
+            "tail_width_mm": 500.8932948112488,
+            "overhead_Cyan rescue lights_visible_fraction": 0.7142857142857143,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.5,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.5
+          },
+          {
+            "frame": 43,
+            "floor_mm": 3.3508872147649527,
+            "case_mount_drift_mm": 3.876909883197972e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 211.99575066566467,
+            "span_mm": 2126.2184381484985,
+            "tail_width_mm": 495.8219528198242
+          },
+          {
+            "frame": 44,
+            "floor_mm": 3.3507721964269876,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 211.59039437770844,
+            "span_mm": 2106.6447496414185,
+            "tail_width_mm": 489.719495177269
+          },
+          {
+            "frame": 45,
+            "floor_mm": 3.3506115432828665,
+            "case_mount_drift_mm": 3.876909883197972e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 210.5225920677185,
+            "span_mm": 2083.4258794784546,
+            "tail_width_mm": 482.61846601963043
+          },
+          {
+            "frame": 46,
+            "floor_mm": 3.350721439346671,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 208.46684277057648,
+            "span_mm": 2056.6141605377197,
+            "tail_width_mm": 474.5846390724182
+          },
+          {
+            "frame": 47,
+            "floor_mm": 3.3506248146295547,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 206.3908874988556,
+            "span_mm": 2026.3670682907104,
+            "tail_width_mm": 465.7159000635147
+          },
+          {
+            "frame": 48,
+            "floor_mm": 3.3505333121865988,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 204.322949051857,
+            "span_mm": 1992.947280406952,
+            "tail_width_mm": 456.1387300491333,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.75,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.4166666666666667,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.5
+          },
+          {
+            "frame": 49,
+            "floor_mm": 3.3506255131214857,
+            "case_mount_drift_mm": 3.876909883197972e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 202.29056477546692,
+            "span_mm": 1956.7152857780457,
+            "tail_width_mm": 446.00436091423035
+          },
+          {
+            "frame": 50,
+            "floor_mm": 3.3505773171782494,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 200.31987130641937,
+            "span_mm": 1918.1284308433533,
+            "tail_width_mm": 435.4836046695709
+          },
+          {
+            "frame": 51,
+            "floor_mm": 3.3504851162433624,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 198.43444228172302,
+            "span_mm": 1877.7301907539368,
+            "tail_width_mm": 424.7625172138214
+          },
+          {
+            "frame": 52,
+            "floor_mm": 3.350640647113323,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 196.65543735027313,
+            "span_mm": 1836.1392617225647,
+            "tail_width_mm": 414.03691470623016
+          },
+          {
+            "frame": 53,
+            "floor_mm": 3.3504697494208813,
+            "case_mount_drift_mm": 3.937127631319159e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 195.00035047531128,
+            "span_mm": 1794.0394878387451,
+            "tail_width_mm": 403.50864827632904
+          },
+          {
+            "frame": 54,
+            "floor_mm": 3.3506026957184076,
+            "case_mount_drift_mm": 0.0001252412458808291,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 193.48397850990295,
+            "span_mm": 1753.26007604599,
+            "tail_width_mm": 393.3796137571335,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.75,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.75,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.4166666666666667,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.3333333333333333
+          },
+          {
+            "frame": 55,
+            "floor_mm": 3.3504783641546965,
+            "case_mount_drift_mm": 0.0001252412458808291,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 192.11776554584503,
+            "span_mm": 1713.6551141738892,
+            "tail_width_mm": 383.8493227958679
+          },
+          {
+            "frame": 56,
+            "floor_mm": 3.350490005686879,
+            "case_mount_drift_mm": 0.0001221986075256521,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 190.91059267520905,
+            "span_mm": 1675.705075263977,
+            "tail_width_mm": 375.1102387905121
+          },
+          {
+            "frame": 57,
+            "floor_mm": 3.350570797920227,
+            "case_mount_drift_mm": 3.9986078781139937e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 189.86910581588745,
+            "span_mm": 1640.1970386505127,
+            "tail_width_mm": 367.34606325626373
+          },
+          {
+            "frame": 58,
+            "floor_mm": 3.3505111932754517,
+            "case_mount_drift_mm": 3.9986078781139937e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.9984756708145,
+            "span_mm": 1608.0816984176636,
+            "tail_width_mm": 360.728457570076
+          },
+          {
+            "frame": 59,
+            "floor_mm": 3.350286977365613,
+            "case_mount_drift_mm": 3.9986078781139937e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 188.30327689647675,
+            "span_mm": 1580.8160305023193,
+            "tail_width_mm": 355.4164618253708
+          },
+          {
+            "frame": 60,
+            "floor_mm": 3.3501088619232178,
+            "case_mount_drift_mm": 4.0612932885096514e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 187.78805434703827,
+            "span_mm": 1558.1459999084473,
+            "tail_width_mm": 351.5543043613434,
+            "overhead_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "overhead_Left Cyan rescue lights_visible_fraction": 0.8333333333333334,
+            "overhead_Right Cyan rescue lights_visible_fraction": 0.75,
+            "rear_Cyan rescue lights_visible_fraction": 0.6428571428571429,
+            "rear_Left Cyan rescue lights_visible_fraction": 0.3333333333333333,
+            "rear_Right Cyan rescue lights_visible_fraction": 0.3333333333333333
+          },
+          {
+            "frame": 61,
+            "floor_mm": 3.3505598548799753,
+            "case_mount_drift_mm": 4.0612932885096514e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 187.458336353302,
+            "span_mm": 1540.7615900039673,
+            "tail_width_mm": 349.26988184452057
+          },
+          {
+            "frame": 62,
+            "floor_mm": 3.3504238817840815,
+            "case_mount_drift_mm": 4.0612932885096514e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 187.32115626335144,
+            "span_mm": 1529.3071269989014,
+            "tail_width_mm": 348.67383539676666
+          },
+          {
+            "frame": 63,
+            "floor_mm": 3.3504520542919636,
+            "case_mount_drift_mm": 4.0612932885096514e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 187.38631904125214,
+            "span_mm": 1524.3661403656006,
+            "tail_width_mm": 349.8582988977432
+          },
+          {
+            "frame": 64,
+            "floor_mm": 3.350502345710993,
+            "case_mount_drift_mm": 4.3230230594347055e-05,
+            "case_level_difference_mm": 0.0,
+            "case_tail_clearance_mm": 187.623992562294,
+            "span_mm": 1524.901807308197,
+            "tail_width_mm": 352.54235565662384
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            186.07377,
+            192.38205
+          ],
+          "tail_width_mm": [
+            338.40002,
+            401.86487
+          ],
+          "case_mount_drift_mm": [
+            4e-05,
+            4e-05
+          ],
+          "floor_mm": [
+            3.35008,
+            3.3505
+          ],
+          "span_mm": [
+            1509.19837,
+            1526.19696
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            193.02468,
+            199.18585
+          ],
+          "tail_width_mm": [
+            337.94972,
+            397.56174
+          ],
+          "case_mount_drift_mm": [
+            4e-05,
+            0.00013
+          ],
+          "floor_mm": [
+            3.35012,
+            4.3135
+          ],
+          "span_mm": [
+            1699.29612,
+            1715.33728
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            186.0745,
+            192.38207
+          ],
+          "tail_width_mm": [
+            239.31289,
+            398.18627
+          ],
+          "case_mount_drift_mm": [
+            4e-05,
+            0.00024
+          ],
+          "floor_mm": [
+            3.35009,
+            3.35071
+          ],
+          "span_mm": [
+            417.27251,
+            1524.90181
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.00024
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Left rescue case/Right rescue case": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan -1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Tail fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rescue case/Left fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 0": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 1": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 2": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 3": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right rescue case/Right fan 4": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_inner/Right toe_inner": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe/Right toe": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left toe_outer/Right toe_outer": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left hallux/Right hallux": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "case_tail_clearance_mm": [
+            192.99759,
+            199.21456
+          ],
+          "tail_width_mm": [
+            337.8884,
+            397.65856
+          ],
+          "case_mount_drift_mm": [
+            4e-05,
+            0.00013
+          ],
+          "floor_mm": [
+            3.35027,
+            3.35075
+          ],
+          "span_mm": [
+            1698.96042,
+            1715.2642
+          ],
+          "case_level_difference_mm": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; rigid case mount drift, case and tail clearance, wing span, centre-ray light visibility; no GPU emission; not a live solver"
+  }
+}

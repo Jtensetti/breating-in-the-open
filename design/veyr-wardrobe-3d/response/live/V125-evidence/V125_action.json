@@ -1,0 +1,149 @@
+{
+  "id": "V125",
+  "clip": "action_V125_launch",
+  "frames_60hz": 129,
+  "sha256": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456",
+  "source_30hz": {
+    "last_frame": 64,
+    "render_frame": 32,
+    "lowest_sole_m": [
+      -0.0,
+      0.00589
+    ],
+    "crossings": {
+      "Left spring leaves / Right leg": [],
+      "Left spring leaves / Left shoe": [],
+      "horn / Raised collar": [],
+      "Left sleeve / Left racing panel": [],
+      "hand / racing panel": [],
+      "horn / Nape": [],
+      "Left spring leaves / Right shoe": [],
+      "hand / Left carbon socket": [],
+      "Right sleeve / Right racing panel": [],
+      "Left sleeve / Left inner arm": [],
+      "racing panel / leg": []
+    },
+    "work_check": {
+      "work_frame_count": 65,
+      "ranges": {
+        "hip_height_m": [
+          0.760143,
+          0.89572
+        ],
+        "socket_axle_m": [
+          0.387295,
+          0.427615
+        ],
+        "spring_offset_m": [
+          0.038074,
+          0.096931
+        ],
+        "foot_pitch_deg": [
+          -7.6e-05,
+          24.000006
+        ],
+        "right_ankle_deg": [
+          82.084606,
+          131.80798
+        ]
+      },
+      "stride_cycles": [
+        {
+          "frames": [
+            12,
+            38
+          ],
+          "compression_m": 0.040318,
+          "bow_m": [
+            0.038074,
+            0.096931
+          ],
+          "right_ankle_deg": [
+            82.084606,
+            131.80798
+          ],
+          "foot_pitch_deg": [
+            -7.6e-05,
+            24.000006
+          ]
+        },
+        {
+          "frames": [
+            38,
+            64
+          ],
+          "compression_m": 0.02548,
+          "bow_m": [
+            0.038074,
+            0.07526
+          ],
+          "right_ankle_deg": [
+            84.405367,
+            131.759731
+          ],
+          "foot_pitch_deg": [
+            -6.6e-05,
+            23.999976
+          ]
+        }
+      ]
+    }
+  },
+  "first_two_strides": [
+    {
+      "frames": [
+        12,
+        38
+      ],
+      "compression_m": 0.040318,
+      "bow_m": [
+        0.038074,
+        0.096931
+      ],
+      "right_ankle_deg": [
+        82.084606,
+        131.80798
+      ],
+      "foot_pitch_deg": [
+        -7.6e-05,
+        24.000006
+      ]
+    },
+    {
+      "frames": [
+        38,
+        64
+      ],
+      "compression_m": 0.02548,
+      "bow_m": [
+        0.038074,
+        0.07526
+      ],
+      "right_ankle_deg": [
+        84.405367,
+        131.759731
+      ],
+      "foot_pitch_deg": [
+        -6.6e-05,
+        23.999976
+      ]
+    }
+  ],
+  "comparison": "Spring deflection is the authored left compression/bow measurement; right ankle extension is the authored shin/foot angle and shoe pitch over the same first two strides.",
+  "ownership": {
+    "live": [
+      "veil"
+    ],
+    "animator": [
+      "spring_base",
+      "spring_bow",
+      "shin.L",
+      "foot.L",
+      "shin.R",
+      "foot.R"
+    ],
+    "max_protected_transform_component_delta": 0.0
+  },
+  "preservation": "The exact spring-base, spring-bow, both shins and both feet have byte-identical authored/live 3x4 transform samples at every 60 Hz launch frame.",
+  "scope": "Animation measurement and exact transform preservation; no physical spring stiffness, load or continuous collision claim."
+}

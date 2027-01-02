@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "142",
+    "errors": [],
+    "warnings": [],
+    "joints": 45,
+    "weighted_joints": 35,
+    "meshes": 27,
+    "vertices": 16012,
+    "clips": {
+      "action_142_memorial_bow": {
+        "seconds": 2.133,
+        "deform_m": 0.4449,
+        "shift_m": 0.6565
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1992,
+        "shift_m": 0.2159
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.6626,
+        "shift_m": 0.5611
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.229,
+        "shift_m": 0.7695,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.4983,
+        "shift_m": 0.3903
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/142.png": "f2db871ee5b92b6b4623956f434cae44128b774e8c7e30b2a0b843229b5c85a1",
+    "production/poses/142.json": "bd2eb0122f7b40e8ddb452cdd4280a236a35af2fe9beebf04521ce53b6d9f6b9",
+    "rigged/142.glb": "9490c8b84790b62c44c86606b9459a7ab25825e0712f24e5f1476cdd4bfdf67c"
+  },
+  "godot": "142.glb  45 bones  27 meshes  action_142_memorial_bow 35°, idle-loop 10° loop, run-loop 64° loop, turn 90°, walk-loop 38° loop"
+}

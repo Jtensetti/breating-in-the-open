@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V317",
+    "errors": [],
+    "warnings": [],
+    "joints": 61,
+    "weighted_joints": 49,
+    "meshes": 48,
+    "vertices": 20361,
+    "clips": {
+      "action_V317_seedbed": {
+        "seconds": 2.133,
+        "deform_m": 0.6394,
+        "shift_m": 0.6707
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0556,
+        "shift_m": 0.0779
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2903,
+        "shift_m": 0.3874
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2239,
+        "shift_m": 0.5838,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1811,
+        "shift_m": 0.2356
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V317.png": "0925a2decf5d72f3c47818569c1018a6ae38b11a89d3181f290b04ad36417a7d",
+    "production/poses/V317.json": "52a28b24229138c32ee4a2008f644435a207adc75f9f294885fd9a0db94ea282",
+    "rigged/V317.glb": "b86d4f5a6a34de7c6f5b9bf90a4604d73430e0a1bbd6460f3dfe4765925be43c"
+  },
+  "godot": "V317.glb  61 bones  48 meshes  action_V317_seedbed 68°, idle-loop 7° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

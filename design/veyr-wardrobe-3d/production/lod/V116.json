@@ -1,0 +1,30 @@
+{
+  "id": "V116",
+  "close_sha256": "cfb8b49639f8970c2deffd26ef7773d96473c2e32b79526d17a28cd048c29d5c",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "9d4dda3b91bbb16ec2a419a9a4b0fc86ddbe3bf7842293eb656944dcdd37d198",
+      "triangles": 4989,
+      "bytes": 733516
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "e1ebaa6f21beda494bfe5856d91266618fa8b383722d0047df69df56c26434fe",
+      "triangles": 899,
+      "bytes": 400144
+    }
+  },
+  "validation": "lod/evidence/V116-validation.json",
+  "silhouette": "lod/evidence/V116-silhouettes.json",
+  "render": "lod/evidence/V116-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V116-silhouettes.json",
+  "switch_measurements": "lod/evidence/V116-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Gatekeeper at the Pass. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V116-validation.json": "0f2f8eeb4b104a3457eba8f8511c8ea3888c4a0ba210813ded40a36c14fe71b3",
+    "lod/evidence/V116-silhouettes.json": "a14cb69925ee09e0234276a093368dd4b8ff1d3cff72f22c8f3c6a94f8cfbea1",
+    "lod/evidence/V116-silhouettes.jpg": "3fabd607804c63eeadafa5ed3c5434bd90772042ba5e197f9fc0c9e5b4aeab56"
+  }
+}

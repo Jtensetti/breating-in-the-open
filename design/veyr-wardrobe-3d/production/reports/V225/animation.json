@@ -1,0 +1,60 @@
+{
+  "id": "V225",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "df27ddb58ee7b1a6afeab7a3bd87659a99024df4d5316eb93244c88ab09accfe",
+  "evidence": {
+    "clips": {
+      "action_V225_gallop": {
+        "seconds": 2.133,
+        "deform_m": 0.3956,
+        "shift_m": 0.4732
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.02,
+        "shift_m": 0.0629
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4428,
+        "shift_m": 0.4875
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1686,
+        "shift_m": 0.567,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3305,
+        "shift_m": 0.3106
+      }
+    },
+    "action": "action_V225_gallop",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00269
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_V225_gallop": [
+        -0.0,
+        0.0754
+      ]
+    }
+  }
+}

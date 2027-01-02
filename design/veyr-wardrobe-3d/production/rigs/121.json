@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "121",
+    "errors": [],
+    "warnings": [],
+    "joints": 41,
+    "weighted_joints": 31,
+    "meshes": 29,
+    "vertices": 15902,
+    "clips": {
+      "action_121_mounted_dance": {
+        "seconds": 2.133,
+        "deform_m": 1.4227,
+        "shift_m": 1.6717
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1306,
+        "shift_m": 0.2338
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.5044,
+        "shift_m": 0.6574
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1848,
+        "shift_m": 0.6684,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3308,
+        "shift_m": 0.4602
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/121.png": "23dc09eafdc517d86c9b496f84fb40c2fc96c34ad482a8823527e7c70e97687a",
+    "production/poses/121.json": "1385a833e7d4db9accac9e608b7c61cb438e2bffdc2b208401a33e5b020dd949",
+    "rigged/121.glb": "bc912e173e78bf09d4df389fe92e04b4a9788da0cded6f375de0cf367eeefa73"
+  },
+  "godot": "121.glb  41 bones  29 meshes  action_121_mounted_dance 177°, idle-loop 24° loop, run-loop 64° loop, turn 90°, walk-loop 40° loop"
+}

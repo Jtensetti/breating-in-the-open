@@ -1,0 +1,21 @@
+{
+  "id": "S103",
+  "source_sha256": "6aaf3c49a0c2713320052fbe1f9420d300f14d7743972b01199d94ea76b2edb5",
+  "sample": [
+    "action_S103_check_harness",
+    40,
+    0,
+    0,
+    0
+  ],
+  "selection": "maximum guarded membrane displacement during action_S103_check_harness",
+  "selected_live_displacement_mm": 49.138009548187256,
+  "moving_sections": [
+    "Left long wing",
+    "Right long wing",
+    "Left lesser wing",
+    "Right lesser wing"
+  ],
+  "camera": "shared orthographic pose-matched framing; front, rear, side and rear wing/harness detail",
+  "material_note": "Blender approximation of source albedo, metallic, roughness and vertex colour; no Godot weather shader"
+}

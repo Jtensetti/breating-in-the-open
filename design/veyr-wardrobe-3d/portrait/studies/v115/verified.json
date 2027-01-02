@@ -1,0 +1,64 @@
+{
+  "source": "4a399f44fa1f6cf222160840c37ecdddc31ee7aa19707fcad54f0b7dcae33650",
+  "sha256": "31b18d4a21f912f553457dd078340b2cff5795743c1702ffca33d044d50a9128",
+  "vertices": 20868,
+  "triangles": 17924,
+  "primitives": 35,
+  "skin_and_clip_sha256": "10a1c8fa9512518d6006f5d40c144c85bb2837534757bf1c4fa0cd015028d30a",
+  "joints": 45,
+  "samples_per_clip": 25,
+  "poses": {
+    "action_V115_drive": {
+      "seconds": 2.1333,
+      "min_area_ratio": 0.02186,
+      "max_area_ratio": 8.102908
+    },
+    "idle-loop": {
+      "seconds": 2.4,
+      "min_area_ratio": 0.530547,
+      "max_area_ratio": 3.014725
+    },
+    "run-loop": {
+      "seconds": 0.6667,
+      "min_area_ratio": 0.019234,
+      "max_area_ratio": 4.77116
+    },
+    "turn": {
+      "seconds": 1.2,
+      "min_area_ratio": 0.13364,
+      "max_area_ratio": 3.014101
+    },
+    "walk-loop": {
+      "seconds": 1.0,
+      "min_area_ratio": 0.046803,
+      "max_area_ratio": 4.041216
+    }
+  },
+  "materials": {
+    "Enamel and sky": {
+      "triangles": 928,
+      "min_area_ratio": 0.99987,
+      "max_area_ratio": 1.00013
+    },
+    "Hardware": {
+      "triangles": 1150,
+      "min_area_ratio": 0.57426,
+      "max_area_ratio": 1.00008
+    },
+    "Sable and chalk": {
+      "triangles": 5970,
+      "min_area_ratio": 0.75891,
+      "max_area_ratio": 1.28896
+    },
+    "Sulphur, carmine and leather": {
+      "triangles": 7864,
+      "min_area_ratio": 0.01923,
+      "max_area_ratio": 8.10291
+    },
+    "Winter brush": {
+      "triangles": 2012,
+      "min_area_ratio": 0.84801,
+      "max_area_ratio": 1.19773
+    }
+  }
+}

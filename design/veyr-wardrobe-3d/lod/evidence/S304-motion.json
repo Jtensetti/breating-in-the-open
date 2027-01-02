@@ -1,0 +1,3812 @@
+{
+  "10m": {
+    "sha256": "5e06b2121c26f47518008c26deeb71e2555cc7bd49fadbcfac439b1593624ed5",
+    "triangles_by_section": {
+      "Rosette": 638,
+      "Dress body": 668,
+      "Left leg": 752,
+      "Right sleeve": 332,
+      "Tilted cap": 396,
+      "Left sleeve": 332,
+      "Chains": 276,
+      "Bell pendant": 188,
+      "Bell skirt": 1040,
+      "Right leg": 752,
+      "Left hand": 376,
+      "Shoulder cape": 836,
+      "Sash tails": 408,
+      "Striped sash": 476,
+      "Standing cowl": 312,
+      "Right hand": 376
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_S304_listen": {
+        "frames": 65,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00018,
+            0.00061
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "moving_coin_angle_deg": [
+            0.0,
+            10.49114
+          ],
+          "pendant_dress_clearance_mm": [
+            17.56246,
+            20.51074
+          ],
+          "coin_angle_deg": [
+            0.0,
+            10.49114
+          ],
+          "rosette_lateral_offset_mm": [
+            109.45803,
+            109.45822
+          ],
+          "cape_span_mm": [
+            666.38476,
+            671.70012
+          ],
+          "pendant_joint_drift_mm": [
+            3e-05,
+            0.00012
+          ],
+          "settled_coin_angle_deg": [
+            0.0,
+            0.18975
+          ],
+          "chain_angle_deg": [
+            1.89954,
+            14.12772
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45817083120346,
+            "pendant_joint_drift_mm": 0.00012013700229374392,
+            "chain_angle_deg": 1.8999505197712734,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 17.562460154294968,
+            "cape_span_mm": 671.2380647659302,
+            "moving_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.0005428422582554049,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45821553468704,
+            "pendant_joint_drift_mm": 0.0001201947465904182,
+            "chain_angle_deg": 2.108868077235392,
+            "coin_angle_deg": 0.6864225923637629,
+            "pendant_dress_clearance_mm": 17.69440993666649,
+            "cape_span_mm": 670.961320400238,
+            "moving_coin_angle_deg": 0.6864225923637629
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.000442101253383953,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45804417133331,
+            "pendant_joint_drift_mm": 0.0001201947465904182,
+            "chain_angle_deg": 2.636087604504326,
+            "coin_angle_deg": 1.369426354882817,
+            "pendant_dress_clearance_mm": 17.93491281569004,
+            "cape_span_mm": 670.1944768428802,
+            "moving_coin_angle_deg": 1.369426354882817
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00046542479026356887,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.4580590724945,
+            "pendant_joint_drift_mm": 0.00012031375667515526,
+            "chain_angle_deg": 3.326845552722049,
+            "coin_angle_deg": 2.046711007910749,
+            "pendant_dress_clearance_mm": 18.17370392382145,
+            "cape_span_mm": 669.1127121448517,
+            "moving_coin_angle_deg": 2.046711007910749
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.0006110995514063688,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.4580814242363,
+            "pendant_joint_drift_mm": 0.0001201514409696321,
+            "chain_angle_deg": 4.091098043956401,
+            "coin_angle_deg": 2.7150772481516428,
+            "pendant_dress_clearance_mm": 18.409600481390953,
+            "cape_span_mm": 667.9606735706329,
+            "moving_coin_angle_deg": 2.7150772481516428
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.00053538025213129,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45811867713928,
+            "pendant_joint_drift_mm": 0.0001201947465904182,
+            "chain_angle_deg": 4.884485133982266,
+            "coin_angle_deg": 3.3726481609659196,
+            "pendant_dress_clearance_mm": 18.641453236341476,
+            "cape_span_mm": 666.9965982437134,
+            "moving_coin_angle_deg": 3.3726481609659196
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.0006051307082088897,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45811122655869,
+            "pendant_joint_drift_mm": 0.0001201947465904182,
+            "chain_angle_deg": 5.684280222110073,
+            "coin_angle_deg": 4.015192017275934,
+            "pendant_dress_clearance_mm": 18.86824704706669,
+            "cape_span_mm": 666.4316058158875,
+            "moving_coin_angle_deg": 4.015192017275934
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0005350942728910013,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45811867713928,
+            "pendant_joint_drift_mm": 0.00012049745015528698,
+            "chain_angle_deg": 6.476670958290762,
+            "coin_angle_deg": 4.64036179332814,
+            "pendant_dress_clearance_mm": 19.088996574282646,
+            "cape_span_mm": 666.384756565094,
+            "moving_coin_angle_deg": 4.64036179332814
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.0005935992817285296,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.4580739736557,
+            "pendant_joint_drift_mm": 0.00011934018492431453,
+            "chain_angle_deg": 7.252780657924256,
+            "coin_angle_deg": 5.246024549110789,
+            "pendant_dress_clearance_mm": 19.30275931954384,
+            "cape_span_mm": 666.8586432933807,
+            "moving_coin_angle_deg": 5.246024549110789
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.0005893210186513897,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.4580665230751,
+            "pendant_joint_drift_mm": 0.0001201947465904182,
+            "chain_angle_deg": 8.006317009237682,
+            "coin_angle_deg": 5.828869777310541,
+            "pendant_dress_clearance_mm": 19.505400210618973,
+            "cape_span_mm": 667.7457690238953,
+            "moving_coin_angle_deg": 5.828869777310541
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.0006049079956937931,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45805162191391,
+            "pendant_joint_drift_mm": 0.00012290988320938243,
+            "chain_angle_deg": 8.731483316059814,
+            "coin_angle_deg": 6.387061437701133,
+            "pendant_dress_clearance_mm": 19.6854118257761,
+            "cape_span_mm": 668.8575744628906,
+            "moving_coin_angle_deg": 6.387061437701133
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0005817299779664609,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45820808410645,
+            "pendant_joint_drift_mm": 0.00012310379476739692,
+            "chain_angle_deg": 9.423952653551448,
+            "coin_angle_deg": 6.91763138620137,
+            "pendant_dress_clearance_mm": 19.691534340381622,
+            "cape_span_mm": 669.9736416339874,
+            "moving_coin_angle_deg": 6.91763138620137
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00017509395888737345,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45817083120346,
+            "pendant_joint_drift_mm": 0.00012290988320938243,
+            "chain_angle_deg": 10.079667889345597,
+            "coin_angle_deg": 7.418802919853403,
+            "pendant_dress_clearance_mm": 19.799374043941498,
+            "cape_span_mm": 670.8938777446747,
+            "moving_coin_angle_deg": 7.418802919853403
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.00018760574960197118,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45804417133331,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 10.695353947735239,
+            "coin_angle_deg": 7.888139368670829,
+            "pendant_dress_clearance_mm": 19.90790292620659,
+            "cape_span_mm": 671.4839339256287,
+            "moving_coin_angle_deg": 7.888139368670829
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.0002944562993434374,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45811867713928,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 11.267763927543681,
+            "coin_angle_deg": 8.323590395242174,
+            "pendant_dress_clearance_mm": 20.008768886327744,
+            "cape_span_mm": 671.700119972229,
+            "moving_coin_angle_deg": 8.323590395242174
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.00034616618904692587,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45812612771988,
+            "pendant_joint_drift_mm": 0.0001229213501235342,
+            "chain_angle_deg": 11.794086352153817,
+            "coin_angle_deg": 8.723404056045334,
+            "pendant_dress_clearance_mm": 20.101357251405716,
+            "cape_span_mm": 671.5904772281647,
+            "moving_coin_angle_deg": 8.723404056045334
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.0003171319349348778,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45809632539749,
+            "pendant_joint_drift_mm": 0.00012338530392705794,
+            "chain_angle_deg": 12.271680499677789,
+            "coin_angle_deg": 9.085900124544482,
+            "pendant_dress_clearance_mm": 20.185308530926704,
+            "cape_span_mm": 671.2729930877686,
+            "moving_coin_angle_deg": 9.085900124544482
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.0003989870833720488,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45803672075272,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 12.698498167138238,
+            "coin_angle_deg": 9.409474360058312,
+            "pendant_dress_clearance_mm": 20.260248333215714,
+            "cape_span_mm": 670.8961725234985,
+            "moving_coin_angle_deg": 9.409474360058312
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.00037596220181512763,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45802927017212,
+            "pendant_joint_drift_mm": 0.0001197320124506071,
+            "chain_angle_deg": 13.072421142118818,
+            "coin_angle_deg": 9.692763286073761,
+            "pendant_dress_clearance_mm": 20.32586559653282,
+            "cape_span_mm": 670.5961525440216,
+            "moving_coin_angle_deg": 9.692763286073761
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.00043709158603633114,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45803672075272,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 13.391890433941471,
+            "coin_angle_deg": 9.934555397786797,
+            "pendant_dress_clearance_mm": 20.38188837468624,
+            "cape_span_mm": 670.4619228839874,
+            "moving_coin_angle_deg": 9.934555397786797
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.0004844966383643623,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.4580888748169,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 13.655140438705748,
+            "coin_angle_deg": 10.133637482846098,
+            "pendant_dress_clearance_mm": 20.42802982032299,
+            "cape_span_mm": 670.5145239830017,
+            "moving_coin_angle_deg": 10.133637482846098
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.000358885785090024,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45812612771988,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 13.86111674595853,
+            "coin_angle_deg": 10.28958863084406,
+            "pendant_dress_clearance_mm": 20.464099943637848,
+            "cape_span_mm": 670.7203686237335,
+            "moving_coin_angle_deg": 10.28958863084406
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.00045100068746251054,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45811867713928,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 14.00903046885068,
+            "coin_angle_deg": 10.401406511519985,
+            "pendant_dress_clearance_mm": 20.490020513534546,
+            "cape_span_mm": 670.9856986999512,
+            "moving_coin_angle_deg": 10.401406511519985
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.0004285097929823678,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.4580665230751,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 14.097915989388287,
+            "coin_angle_deg": 10.46870436541212,
+            "pendant_dress_clearance_mm": 20.50555869936943,
+            "cape_span_mm": 671.1942851543427,
+            "moving_coin_angle_deg": 10.46870436541212
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.000124281848353239,
+            "chain_angle_deg": 14.127717812284345,
+            "coin_angle_deg": 10.491140683061968,
+            "pendant_dress_clearance_mm": 20.510738715529442,
+            "cape_span_mm": 671.2525486946106,
+            "moving_coin_angle_deg": 10.491140683061968
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 11.384738601042967,
+            "coin_angle_deg": 8.412432373323824,
+            "pendant_dress_clearance_mm": 20.029395818710327,
+            "cape_span_mm": 671.2577939033508,
+            "moving_coin_angle_deg": 8.412432373323824
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.0001229213501235342,
+            "chain_angle_deg": 7.157122577937758,
+            "coin_angle_deg": 5.1716198833872555,
+            "pendant_dress_clearance_mm": 19.276481121778488,
+            "cape_span_mm": 671.2625324726105,
+            "moving_coin_angle_deg": 5.1716198833872555
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 2.8804282305514235,
+            "coin_angle_deg": 1.6226479343982234,
+            "pendant_dress_clearance_mm": 18.02413910627365,
+            "cape_span_mm": 671.2659299373627,
+            "moving_coin_angle_deg": 1.6226479343982234
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.7579832158571933,
+            "coin_angle_deg": 1.4987759437759895,
+            "pendant_dress_clearance_mm": 17.973296344280243,
+            "cape_span_mm": 671.2672710418701,
+            "moving_coin_angle_deg": 1.4987759437759895
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 5.277570204679316,
+            "coin_angle_deg": 3.69029528638406,
+            "pendant_dress_clearance_mm": 18.728287890553474,
+            "cape_span_mm": 671.2665855884552,
+            "moving_coin_angle_deg": 3.69029528638406
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 6.58994238859943,
+            "coin_angle_deg": 4.729266950659611,
+            "pendant_dress_clearance_mm": 19.086608663201332,
+            "cape_span_mm": 671.2629199028015,
+            "moving_coin_angle_deg": 4.729266950659611
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012290988320938243,
+            "chain_angle_deg": 6.498760216953406,
+            "coin_angle_deg": 4.6580434455420106,
+            "pendant_dress_clearance_mm": 19.061973318457603,
+            "cape_span_mm": 671.256810426712,
+            "moving_coin_angle_deg": 4.6580434455420106
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012290988320938243,
+            "chain_angle_deg": 5.314382789871569,
+            "coin_angle_deg": 3.7196642460414684,
+            "pendant_dress_clearance_mm": 18.73846910893917,
+            "cape_span_mm": 671.2476015090942,
+            "moving_coin_angle_deg": 3.7196642460414684
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 3.577195037691465,
+            "coin_angle_deg": 2.271477165570236,
+            "pendant_dress_clearance_mm": 18.239306285977364,
+            "cape_span_mm": 671.2358891963959,
+            "moving_coin_angle_deg": 2.271477165570236
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 2.112946980830359,
+            "coin_angle_deg": 0.6932302632538557,
+            "pendant_dress_clearance_mm": 17.696281895041466,
+            "cape_span_mm": 671.221673488617,
+            "moving_coin_angle_deg": 0.6932302632538557
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.11109386513117,
+            "coin_angle_deg": 0.6886992865131986,
+            "pendant_dress_clearance_mm": 17.69552193582058,
+            "cape_span_mm": 671.2057888507843,
+            "moving_coin_angle_deg": 0.6886992865131986
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.9133934982502554,
+            "coin_angle_deg": 1.6551237763543416,
+            "pendant_dress_clearance_mm": 18.035616725683212,
+            "cape_span_mm": 671.1885631084442,
+            "moving_coin_angle_deg": 1.6551237763543416
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 3.3941649643987524,
+            "coin_angle_deg": 2.107754329513857,
+            "pendant_dress_clearance_mm": 18.19520629942417,
+            "cape_span_mm": 671.1708307266235,
+            "moving_coin_angle_deg": 2.107754329513857
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 3.3495913633186607,
+            "coin_angle_deg": 2.0676376403106103,
+            "pendant_dress_clearance_mm": 18.1810911744833,
+            "cape_span_mm": 671.1534559726715,
+            "moving_coin_angle_deg": 2.0676376403106103
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012290988320938243,
+            "chain_angle_deg": 2.902626345353965,
+            "coin_angle_deg": 1.6442110550513653,
+            "pendant_dress_clearance_mm": 18.031839281320572,
+            "cape_span_mm": 671.1373925209045,
+            "moving_coin_angle_deg": 1.6442110550513653
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 2.3192184803213327,
+            "coin_angle_deg": 0.9962163876185636,
+            "pendant_dress_clearance_mm": 17.803983762860298,
+            "cape_span_mm": 671.1236238479614,
+            "moving_coin_angle_deg": 0.9962163876185636
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.93990328443444,
+            "coin_angle_deg": 0.2907399153479923,
+            "pendant_dress_clearance_mm": 17.587261274456978,
+            "cape_span_mm": 671.1128950119019,
+            "moving_coin_angle_deg": 0.2907399153479923
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 1.9463484216899933,
+            "coin_angle_deg": 0.3165175562037229,
+            "pendant_dress_clearance_mm": 17.590804025530815,
+            "cape_span_mm": 671.1062788963318,
+            "moving_coin_angle_deg": 0.3165175562037229
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 2.1427428273108937,
+            "coin_angle_deg": 0.7423005300461959,
+            "pendant_dress_clearance_mm": 17.713120207190514,
+            "cape_span_mm": 671.1042523384094,
+            "moving_coin_angle_deg": 0.7423005300461959
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.276296504359915,
+            "coin_angle_deg": 0.9396117284806118,
+            "pendant_dress_clearance_mm": 17.780805006623268,
+            "cape_span_mm": 671.1043119430542,
+            "moving_coin_angle_deg": 0.9396117284806118
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.2604233581722166,
+            "coin_angle_deg": 0.9176984539108011,
+            "pendant_dress_clearance_mm": 17.773495987057686,
+            "cape_span_mm": 671.104222536087,
+            "moving_coin_angle_deg": 0.9176984539108011
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.1332241049288347,
+            "coin_angle_deg": 0.7263122311379596,
+            "pendant_dress_clearance_mm": 17.70785264670849,
+            "cape_span_mm": 671.104222536087,
+            "moving_coin_angle_deg": 0.7263122311379596
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.9877318975408658,
+            "coin_angle_deg": 0.43700646875268484,
+            "pendant_dress_clearance_mm": 17.61673018336296,
+            "cape_span_mm": 671.1042523384094,
+            "moving_coin_angle_deg": 0.43700646875268484
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 1.907351670067217,
+            "coin_angle_deg": 0.12511451142200766,
+            "pendant_dress_clearance_mm": 17.566924914717674,
+            "cape_span_mm": 671.1042821407318,
+            "moving_coin_angle_deg": 0.12511451142200766
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 1.909812245715714,
+            "coin_angle_deg": 0.14265250287968312,
+            "pendant_dress_clearance_mm": 17.56841503083706,
+            "cape_span_mm": 671.104222536087,
+            "moving_coin_angle_deg": 0.14265250287968312
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 1.951168187366495,
+            "coin_angle_deg": 0.33337806493288447,
+            "pendant_dress_clearance_mm": 17.593879252672195,
+            "cape_span_mm": 671.1042523384094,
+            "moving_coin_angle_deg": 0.33337806493288447
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 1.9802359783701884,
+            "coin_angle_deg": 0.4187134612472453,
+            "pendant_dress_clearance_mm": 17.612069845199585,
+            "cape_span_mm": 671.1042523384094,
+            "moving_coin_angle_deg": 0.4187134612472453
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9754870759063254,
+            "coin_angle_deg": 0.40734354415670126,
+            "pendant_dress_clearance_mm": 17.609471455216408,
+            "cape_span_mm": 671.1042523384094,
+            "moving_coin_angle_deg": 0.40734354415670126
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9475543769653236,
+            "coin_angle_deg": 0.3214251004832299,
+            "pendant_dress_clearance_mm": 17.591653391718864,
+            "cape_span_mm": 671.1042821407318,
+            "moving_coin_angle_deg": 0.3214251004832299
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 2.9860473315941913e-05,
+            "chain_angle_deg": 1.9171751896409879,
+            "coin_angle_deg": 0.18974557664965,
+            "pendant_dress_clearance_mm": 17.5729189068079,
+            "cape_span_mm": 671.1042523384094,
+            "settled_coin_angle_deg": 0.18974557664965
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.901186143680811,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 17.56325364112854,
+            "cape_span_mm": 671.1042523384094,
+            "settled_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9020093949192092,
+            "coin_angle_deg": 0.06852804166478502,
+            "pendant_dress_clearance_mm": 17.563670873641968,
+            "cape_span_mm": 671.104222536087,
+            "settled_coin_angle_deg": 0.06852804166478502
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9102220570659147,
+            "coin_angle_deg": 0.14803749339042993,
+            "pendant_dress_clearance_mm": 17.568746581673622,
+            "cape_span_mm": 671.1042523384094,
+            "settled_coin_angle_deg": 0.14803749339042993
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 1.9159500244586167,
+            "coin_angle_deg": 0.18557482568664485,
+            "pendant_dress_clearance_mm": 17.572257667779922,
+            "cape_span_mm": 671.1042821407318,
+            "settled_coin_angle_deg": 0.18557482568664485
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9151327496357424,
+            "coin_angle_deg": 0.17245846124184028,
+            "pendant_dress_clearance_mm": 17.571695148944855,
+            "cape_span_mm": 671.1042523384094,
+            "settled_coin_angle_deg": 0.17245846124184028
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012287812653981615,
+            "chain_angle_deg": 1.9094022209221018,
+            "coin_angle_deg": 0.14265250287968312,
+            "pendant_dress_clearance_mm": 17.56817102432251,
+            "cape_span_mm": 671.1042523384094,
+            "settled_coin_angle_deg": 0.14265250287968312
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 1.9032435247248658,
+            "coin_angle_deg": 0.07912936237050427,
+            "pendant_dress_clearance_mm": 17.564430832862854,
+            "cape_span_mm": 671.1042523384094,
+            "settled_coin_angle_deg": 0.07912936237050427
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.899538573986957,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 17.56257377564907,
+            "cape_span_mm": 671.1042523384094,
+            "settled_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.000371186644088084,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.90036246555559,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 17.562707886099815,
+            "cape_span_mm": 671.1042523384094,
+            "settled_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.00022217503214960743,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.45816338062286,
+            "pendant_joint_drift_mm": 3.003425057343598e-05,
+            "chain_angle_deg": 1.9020093949192092,
+            "coin_angle_deg": 0.06852804166478502,
+            "pendant_dress_clearance_mm": 17.563672736287117,
+            "cape_span_mm": 671.1043417453766,
+            "settled_coin_angle_deg": 0.06852804166478502
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00023,
+            0.00045
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "pendant_dress_clearance_mm": [
+            17.56492,
+            18.5086
+          ],
+          "coin_angle_deg": [
+            0.08847,
+            2.99631
+          ],
+          "rosette_lateral_offset_mm": [
+            109.45817,
+            109.45817
+          ],
+          "cape_span_mm": [
+            669.23028,
+            671.23815
+          ],
+          "pendant_joint_drift_mm": [
+            2e-05,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.90324,
+            4.42639
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00019,
+            2.02934
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "pendant_dress_clearance_mm": [
+            17.61817,
+            19.67355
+          ],
+          "coin_angle_deg": [
+            0.44411,
+            6.73022
+          ],
+          "rosette_lateral_offset_mm": [
+            109.4581,
+            109.4582
+          ],
+          "cape_span_mm": [
+            663.28856,
+            672.02675
+          ],
+          "pendant_joint_drift_mm": [
+            0.00012,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.99009,
+            9.17882
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00014,
+            0.00057
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.00012
+          ],
+          "pendant_dress_clearance_mm": [
+            17.56492,
+            18.50863
+          ],
+          "coin_angle_deg": [
+            0.08847,
+            2.99631
+          ],
+          "rosette_lateral_offset_mm": [
+            109.45817,
+            241.77046
+          ],
+          "cape_span_mm": [
+            370.07362,
+            671.23815
+          ],
+          "pendant_joint_drift_mm": [
+            0.00012,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.90324,
+            4.42639
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -2e-05,
+            0.00025
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "pendant_dress_clearance_mm": [
+            17.58192,
+            19.67701
+          ],
+          "coin_angle_deg": [
+            0.26244,
+            6.73022
+          ],
+          "rosette_lateral_offset_mm": [
+            109.45805,
+            109.4582
+          ],
+          "cape_span_mm": [
+            668.90237,
+            671.5709
+          ],
+          "pendant_joint_drift_mm": [
+            2e-05,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.93182,
+            9.17882
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; rosette/hips mount drift, pendant damping and geometry clearance, cape and skirt contacts; not a live solver"
+  },
+  "40m": {
+    "sha256": "2d21ca477ee30fcb446671f47ccae3bd6432d2426eac7cbe219ae59fd064384a",
+    "triangles_by_section": {
+      "Rosette": 156,
+      "Dress body": 260,
+      "Left leg": 100,
+      "Right sleeve": 124,
+      "Tilted cap": 236,
+      "Left sleeve": 124,
+      "Chains": 150,
+      "Bell pendant": 94,
+      "Bell skirt": 528,
+      "Right leg": 100,
+      "Left hand": 100,
+      "Shoulder cape": 320,
+      "Sash tails": 120,
+      "Striped sash": 252,
+      "Standing cowl": 100,
+      "Right hand": 100
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S304_listen": {
+        "frames": 65,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.13322,
+            -0.03497
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            3e-05
+          ],
+          "moving_coin_angle_deg": [
+            0.0,
+            10.49114
+          ],
+          "pendant_dress_clearance_mm": [
+            17.59304,
+            23.16673
+          ],
+          "coin_angle_deg": [
+            0.0,
+            10.49114
+          ],
+          "rosette_lateral_offset_mm": [
+            110.16633,
+            110.16644
+          ],
+          "cape_span_mm": [
+            665.20122,
+            670.35788
+          ],
+          "pendant_joint_drift_mm": [
+            2e-05,
+            0.00012
+          ],
+          "settled_coin_angle_deg": [
+            0.0,
+            0.18975
+          ],
+          "chain_angle_deg": [
+            1.89954,
+            14.12766
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012014061212539673,
+            "chain_angle_deg": 1.8999505197712734,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 19.371824339032173,
+            "cape_span_mm": 669.9414253234863,
+            "moving_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.03510350870783441,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 110.16637086868286,
+            "pendant_joint_drift_mm": 0.00012014061212539673,
+            "chain_angle_deg": 2.1084968991426845,
+            "coin_angle_deg": 0.6864225923637629,
+            "pendant_dress_clearance_mm": 19.621392711997032,
+            "cape_span_mm": 669.6695983409882,
+            "moving_coin_angle_deg": 0.6864225923637629
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.035108078009216115,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 110.16638576984406,
+            "pendant_joint_drift_mm": 0.00012016948687486742,
+            "chain_angle_deg": 2.636087604504326,
+            "coin_angle_deg": 1.369426354882817,
+            "pendant_dress_clearance_mm": 19.870171323418617,
+            "cape_span_mm": 668.9168214797974,
+            "moving_coin_angle_deg": 1.369426354882817
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.03518084486131556,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 110.16643047332764,
+            "pendant_joint_drift_mm": 0.0001201514409696321,
+            "chain_angle_deg": 3.326845552722049,
+            "coin_angle_deg": 2.046711007910749,
+            "pendant_dress_clearance_mm": 20.116839557886124,
+            "cape_span_mm": 667.8555607795715,
+            "moving_coin_angle_deg": 2.046711007910749
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.034973931178683415,
+            "rosette_mount_drift_mm": 2.9802322387695312e-05,
+            "rosette_lateral_offset_mm": 110.16643047332764,
+            "pendant_joint_drift_mm": 0.0001201514409696321,
+            "chain_angle_deg": 4.091289716139984,
+            "coin_angle_deg": 2.7150772481516428,
+            "pendant_dress_clearance_mm": 20.360318943858147,
+            "cape_span_mm": 666.7275428771973,
+            "moving_coin_angle_deg": 2.7150772481516428
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.035086126445094123,
+            "rosette_mount_drift_mm": 2.9802322387695312e-05,
+            "rosette_lateral_offset_mm": 110.16638576984406,
+            "pendant_joint_drift_mm": 0.0001201514409696321,
+            "chain_angle_deg": 4.884645216540938,
+            "coin_angle_deg": 3.3726481609659196,
+            "pendant_dress_clearance_mm": 20.59916779398918,
+            "cape_span_mm": 665.7861173152924,
+            "moving_coin_angle_deg": 3.3726481609659196
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.03504915730445646,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16640812158585,
+            "pendant_joint_drift_mm": 1.5914447131226827e-05,
+            "chain_angle_deg": 5.684280222110073,
+            "coin_angle_deg": 4.015192017275934,
+            "pendant_dress_clearance_mm": 20.832346752285957,
+            "cape_span_mm": 665.2387976646423,
+            "moving_coin_angle_deg": 4.015192017275934
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.035060656955465674,
+            "rosette_mount_drift_mm": 1.666000468656264e-05,
+            "rosette_lateral_offset_mm": 110.16638576984406,
+            "pendant_joint_drift_mm": 0.0001201947465904182,
+            "chain_angle_deg": 6.476670958290762,
+            "coin_angle_deg": 4.640530840510098,
+            "pendant_dress_clearance_mm": 21.05896547436714,
+            "cape_span_mm": 665.2012169361115,
+            "moving_coin_angle_deg": 4.640530840510098
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.03512678813422099,
+            "rosette_mount_drift_mm": 1.666000468656264e-05,
+            "rosette_lateral_offset_mm": 110.16643047332764,
+            "pendant_joint_drift_mm": 0.00012049745015528698,
+            "chain_angle_deg": 7.252780657924256,
+            "coin_angle_deg": 5.246024549110789,
+            "pendant_dress_clearance_mm": 21.277904510498047,
+            "cape_span_mm": 665.6741499900818,
+            "moving_coin_angle_deg": 5.246024549110789
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.03499257582006976,
+            "rosette_mount_drift_mm": 1.666000468656264e-05,
+            "rosette_lateral_offset_mm": 110.16643047332764,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 8.006317009237682,
+            "coin_angle_deg": 5.829004246659826,
+            "pendant_dress_clearance_mm": 21.48830145597458,
+            "cape_span_mm": 666.5492355823517,
+            "moving_coin_angle_deg": 5.829004246659826
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.035034325264859945,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16638576984406,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 8.731483316059814,
+            "coin_angle_deg": 6.387061437701133,
+            "pendant_dress_clearance_mm": 21.689383313059807,
+            "cape_span_mm": 667.6395535469055,
+            "moving_coin_angle_deg": 6.387061437701133
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.03509383532218635,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16637086868286,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 9.423952653551448,
+            "coin_angle_deg": 6.917744511209498,
+            "pendant_dress_clearance_mm": 21.88042737543583,
+            "cape_span_mm": 668.7264740467072,
+            "moving_coin_angle_deg": 6.917744511209498
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.13310684880707413,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012290988320938243,
+            "chain_angle_deg": 10.079745582747405,
+            "coin_angle_deg": 7.418802919853403,
+            "pendant_dress_clearance_mm": 22.06059917807579,
+            "cape_span_mm": 669.6138083934784,
+            "moving_coin_angle_deg": 7.418802919853403
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.13321757433004677,
+            "rosette_mount_drift_mm": 2.9802322387695312e-05,
+            "rosette_lateral_offset_mm": 110.16637086868286,
+            "pendant_joint_drift_mm": 0.00012323055347072403,
+            "chain_angle_deg": 10.695353947735239,
+            "coin_angle_deg": 7.888139368670829,
+            "pendant_dress_clearance_mm": 22.229278460144997,
+            "cape_span_mm": 670.1710224151611,
+            "moving_coin_angle_deg": 7.888139368670829
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.1330562517978251,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16634851694107,
+            "pendant_joint_drift_mm": 0.00012290729197963677,
+            "chain_angle_deg": 11.267693918104689,
+            "coin_angle_deg": 8.323590395242174,
+            "pendant_dress_clearance_mm": 22.385817021131516,
+            "cape_span_mm": 670.357882976532,
+            "moving_coin_angle_deg": 8.323590395242174
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.13285847671795636,
+            "rosette_mount_drift_mm": 2.9802322387695312e-05,
+            "rosette_lateral_offset_mm": 110.16633361577988,
+            "pendant_joint_drift_mm": 0.0001228860638917717,
+            "chain_angle_deg": 11.794086352153817,
+            "coin_angle_deg": 8.723404056045334,
+            "pendant_dress_clearance_mm": 22.529510781168938,
+            "cape_span_mm": 670.226126909256,
+            "moving_coin_angle_deg": 8.723404056045334
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.13316425611265004,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 12.27180771195108,
+            "coin_angle_deg": 9.085900124544482,
+            "pendant_dress_clearance_mm": 22.659819573163986,
+            "cape_span_mm": 669.8954701423645,
+            "moving_coin_angle_deg": 9.085900124544482
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.13294850941747427,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16641557216644,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 12.698498167138238,
+            "coin_angle_deg": 9.409474360058312,
+            "pendant_dress_clearance_mm": 22.776219993829727,
+            "cape_span_mm": 669.5151031017303,
+            "moving_coin_angle_deg": 9.409474360058312
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.13287192268762738,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643047332764,
+            "pendant_joint_drift_mm": 0.00012294957181745853,
+            "chain_angle_deg": 13.072480906274055,
+            "coin_angle_deg": 9.692763286073761,
+            "pendant_dress_clearance_mm": 22.87810854613781,
+            "cape_span_mm": 669.2206561565399,
+            "moving_coin_angle_deg": 9.692763286073761
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.1328500802628696,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16641557216644,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 13.391890433941471,
+            "coin_angle_deg": 9.934555397786797,
+            "pendant_dress_clearance_mm": 22.96527661383152,
+            "cape_span_mm": 669.0992116928101,
+            "moving_coin_angle_deg": 9.934555397786797
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.13284596207085997,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001229153962824008,
+            "chain_angle_deg": 13.655197641540047,
+            "coin_angle_deg": 10.13379201587607,
+            "pendant_dress_clearance_mm": 23.03699404001236,
+            "cape_span_mm": 669.1688597202301,
+            "moving_coin_angle_deg": 10.13379201587607
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.13306745677255094,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16633361577988,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 13.86117394879283,
+            "coin_angle_deg": 10.28958863084406,
+            "pendant_dress_clearance_mm": 23.09328317642212,
+            "cape_span_mm": 669.3902313709259,
+            "moving_coin_angle_deg": 10.28958863084406
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.13291042705532163,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16634851694107,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 14.00903046885068,
+            "coin_angle_deg": 10.401481643600855,
+            "pendant_dress_clearance_mm": 23.133764043450356,
+            "cape_span_mm": 669.6655750274658,
+            "moving_coin_angle_deg": 10.401481643600855
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.13294325617607683,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16637086868286,
+            "pendant_joint_drift_mm": 0.00011921292747407888,
+            "chain_angle_deg": 14.097915989388287,
+            "coin_angle_deg": 10.46870436541212,
+            "pendant_dress_clearance_mm": 23.158255964517593,
+            "cape_span_mm": 669.8767840862274,
+            "moving_coin_angle_deg": 10.46870436541212
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001244248353880969,
+            "chain_angle_deg": 14.12766231699734,
+            "coin_angle_deg": 10.491140683061968,
+            "pendant_dress_clearance_mm": 23.166725412011147,
+            "cape_span_mm": 669.9296236038208,
+            "moving_coin_angle_deg": 10.491140683061968
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012296632538362623,
+            "chain_angle_deg": 11.384738601042967,
+            "coin_angle_deg": 8.412432373323824,
+            "pendant_dress_clearance_mm": 22.41847664117813,
+            "cape_span_mm": 669.9219942092896,
+            "moving_coin_angle_deg": 8.412432373323824
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 7.157122577937758,
+            "coin_angle_deg": 5.1716198833872555,
+            "pendant_dress_clearance_mm": 21.244755014777184,
+            "cape_span_mm": 669.9120998382568,
+            "moving_coin_angle_deg": 5.1716198833872555
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012290988320938243,
+            "chain_angle_deg": 2.8804282305514235,
+            "coin_angle_deg": 1.6226479343982234,
+            "pendant_dress_clearance_mm": 19.95699852705002,
+            "cape_span_mm": 669.8993444442749,
+            "moving_coin_angle_deg": 1.6226479343982234
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00011921292747407888,
+            "chain_angle_deg": 2.758550761888539,
+            "coin_angle_deg": 1.4987759437759895,
+            "pendant_dress_clearance_mm": 18.823614344000816,
+            "cape_span_mm": 669.8835492134094,
+            "moving_coin_angle_deg": 1.4987759437759895
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 5.277570204679316,
+            "coin_angle_deg": 3.69029528638406,
+            "pendant_dress_clearance_mm": 17.9855115711689,
+            "cape_span_mm": 669.8645353317261,
+            "moving_coin_angle_deg": 3.69029528638406
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 6.590061063136259,
+            "coin_angle_deg": 4.729266950659611,
+            "pendant_dress_clearance_mm": 17.59304292500019,
+            "cape_span_mm": 669.8423326015472,
+            "moving_coin_angle_deg": 4.729266950659611
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012300511435493124,
+            "chain_angle_deg": 6.499000981121649,
+            "coin_angle_deg": 4.6580434455420106,
+            "pendant_dress_clearance_mm": 17.61980541050434,
+            "cape_span_mm": 669.8171496391296,
+            "moving_coin_angle_deg": 4.6580434455420106
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 5.314235513917591,
+            "coin_angle_deg": 3.7196642460414684,
+            "pendant_dress_clearance_mm": 17.9741270840168,
+            "cape_span_mm": 669.7890758514404,
+            "moving_coin_angle_deg": 3.7196642460414684
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 3.577195037691465,
+            "coin_angle_deg": 2.271477165570236,
+            "pendant_dress_clearance_mm": 18.5259897261858,
+            "cape_span_mm": 669.7587966918945,
+            "moving_coin_angle_deg": 2.271477165570236
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 2.112946980830359,
+            "coin_angle_deg": 0.6932302632538557,
+            "pendant_dress_clearance_mm": 19.118528813123703,
+            "cape_span_mm": 669.7267889976501,
+            "moving_coin_angle_deg": 0.6932302632538557
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 2.11109386513117,
+            "coin_angle_deg": 0.6886992865131986,
+            "pendant_dress_clearance_mm": 19.617758691310883,
+            "cape_span_mm": 669.6937084197998,
+            "moving_coin_angle_deg": 0.6886992865131986
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.9133934982502554,
+            "coin_angle_deg": 1.6551237763543416,
+            "pendant_dress_clearance_mm": 19.967295229434967,
+            "cape_span_mm": 669.6605384349823,
+            "moving_coin_angle_deg": 1.6551237763543416
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00011926748300777467,
+            "chain_angle_deg": 3.3941649643987524,
+            "coin_angle_deg": 2.107754329513857,
+            "pendant_dress_clearance_mm": 20.131124183535576,
+            "cape_span_mm": 669.628381729126,
+            "moving_coin_angle_deg": 2.107754329513857
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 3.349825083854322,
+            "coin_angle_deg": 2.0676376403106103,
+            "pendant_dress_clearance_mm": 20.116420462727547,
+            "cape_span_mm": 669.5982217788696,
+            "moving_coin_angle_deg": 2.0676376403106103
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001228790054294737,
+            "chain_angle_deg": 2.902626345353965,
+            "coin_angle_deg": 1.6442110550513653,
+            "pendant_dress_clearance_mm": 19.962714985013008,
+            "cape_span_mm": 669.5711612701416,
+            "moving_coin_angle_deg": 1.6442110550513653
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.3198933883886945,
+            "coin_angle_deg": 0.9962163876185636,
+            "pendant_dress_clearance_mm": 19.72830668091774,
+            "cape_span_mm": 669.5484519004822,
+            "moving_coin_angle_deg": 0.9962163876185636
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.93990328443444,
+            "coin_angle_deg": 0.2907399153479923,
+            "pendant_dress_clearance_mm": 19.474297761917114,
+            "cape_span_mm": 669.5311367511749,
+            "moving_coin_angle_deg": 0.2907399153479923
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9459462943026087,
+            "coin_angle_deg": 0.3165175562037229,
+            "pendant_dress_clearance_mm": 19.252901896834373,
+            "cape_span_mm": 669.5206165313721,
+            "moving_coin_angle_deg": 0.3165175562037229
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.142377412190298,
+            "coin_angle_deg": 0.7423005300461959,
+            "pendant_dress_clearance_mm": 19.09920945763588,
+            "cape_span_mm": 669.5175170898438,
+            "moving_coin_angle_deg": 0.7423005300461959
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00011921292747407888,
+            "chain_angle_deg": 2.276296504359915,
+            "coin_angle_deg": 0.9396117284806118,
+            "pendant_dress_clearance_mm": 19.028011709451675,
+            "cape_span_mm": 669.5175170898438,
+            "moving_coin_angle_deg": 0.9396117284806118
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 2.2604233581722166,
+            "coin_angle_deg": 0.9176984539108011,
+            "pendant_dress_clearance_mm": 19.035741686820984,
+            "cape_span_mm": 669.5174872875214,
+            "moving_coin_angle_deg": 0.9176984539108011
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012287834367784566,
+            "chain_angle_deg": 2.1332241049288347,
+            "coin_angle_deg": 0.7263122311379596,
+            "pendant_dress_clearance_mm": 19.104378297924995,
+            "cape_span_mm": 669.5174872875214,
+            "moving_coin_angle_deg": 0.7263122311379596
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 1.9877318975408658,
+            "coin_angle_deg": 0.43700646875268484,
+            "pendant_dress_clearance_mm": 19.208474084734917,
+            "cape_span_mm": 669.5174872875214,
+            "moving_coin_angle_deg": 0.43700646875268484
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 1.907351670067217,
+            "coin_angle_deg": 0.12511451142200766,
+            "pendant_dress_clearance_mm": 19.321046769618988,
+            "cape_span_mm": 669.5175468921661,
+            "moving_coin_angle_deg": 0.12511451142200766
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00011922384057793959,
+            "chain_angle_deg": 1.909812245715714,
+            "coin_angle_deg": 0.14265250287968312,
+            "pendant_dress_clearance_mm": 19.41896043717861,
+            "cape_span_mm": 669.5174276828766,
+            "moving_coin_angle_deg": 0.14265250287968312
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001192101990420136,
+            "chain_angle_deg": 1.951168187366495,
+            "coin_angle_deg": 0.33337806493288447,
+            "pendant_dress_clearance_mm": 19.486792385578156,
+            "cape_span_mm": 669.517457485199,
+            "moving_coin_angle_deg": 0.33337806493288447
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.979840681171974,
+            "coin_angle_deg": 0.4187134612472453,
+            "pendant_dress_clearance_mm": 19.517701119184494,
+            "cape_span_mm": 669.517457485199,
+            "moving_coin_angle_deg": 0.4187134612472453
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9754870759063254,
+            "coin_angle_deg": 0.40734354415670126,
+            "pendant_dress_clearance_mm": 19.51366476714611,
+            "cape_span_mm": 669.517457485199,
+            "moving_coin_angle_deg": 0.40734354415670126
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00011920928955078125,
+            "chain_angle_deg": 1.9471524630213506,
+            "coin_angle_deg": 0.3214251004832299,
+            "pendant_dress_clearance_mm": 19.482610747218132,
+            "cape_span_mm": 669.517457485199,
+            "moving_coin_angle_deg": 0.3214251004832299
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.916766872394668,
+            "coin_angle_deg": 0.18974557664965,
+            "pendant_dress_clearance_mm": 19.435953348875046,
+            "cape_span_mm": 669.517457485199,
+            "settled_coin_angle_deg": 0.18974557664965
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.901186143680811,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 19.385911524295807,
+            "cape_span_mm": 669.5174276828766,
+            "settled_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 1.9020093949192092,
+            "coin_angle_deg": 0.06852804166478502,
+            "pendant_dress_clearance_mm": 19.342578947544098,
+            "cape_span_mm": 669.5174872875214,
+            "settled_coin_angle_deg": 0.06852804166478502
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.9102220570659147,
+            "coin_angle_deg": 0.14803749339042993,
+            "pendant_dress_clearance_mm": 19.312866032123566,
+            "cape_span_mm": 669.5174872875214,
+            "settled_coin_angle_deg": 0.14803749339042993
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.9155412803254739,
+            "coin_angle_deg": 0.18557482568664485,
+            "pendant_dress_clearance_mm": 19.29951086640358,
+            "cape_span_mm": 669.5174872875214,
+            "settled_coin_angle_deg": 0.18557482568664485
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9147240055025996,
+            "coin_angle_deg": 0.17245846124184028,
+            "pendant_dress_clearance_mm": 19.3017665296793,
+            "cape_span_mm": 669.517457485199,
+            "settled_coin_angle_deg": 0.17245846124184028
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00011920928955078125,
+            "chain_angle_deg": 1.9094022209221018,
+            "coin_angle_deg": 0.14265250287968312,
+            "pendant_dress_clearance_mm": 19.31586302816868,
+            "cape_span_mm": 669.5175766944885,
+            "settled_coin_angle_deg": 0.14265250287968312
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.9032435247248658,
+            "coin_angle_deg": 0.07912936237050427,
+            "pendant_dress_clearance_mm": 19.33680661022663,
+            "cape_span_mm": 669.5174872875214,
+            "settled_coin_angle_deg": 0.07912936237050427
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 1.899538573986957,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 19.359195604920387,
+            "cape_span_mm": 669.517457485199,
+            "settled_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.13295607641339302,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 0.0001228790054294737,
+            "chain_angle_deg": 1.90036246555559,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 19.3786583840847,
+            "cape_span_mm": 669.517457485199,
+            "settled_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.1331050880253315,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 110.16643792390823,
+            "pendant_joint_drift_mm": 2.9860473315941913e-05,
+            "chain_angle_deg": 1.9020093949192092,
+            "coin_angle_deg": 0.06852804166478502,
+            "pendant_dress_clearance_mm": 19.392045214772224,
+            "cape_span_mm": 669.5175766944885,
+            "settled_coin_angle_deg": 0.06852804166478502
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.13323,
+            -0.13287
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "pendant_dress_clearance_mm": [
+            18.24546,
+            20.45995
+          ],
+          "coin_angle_deg": [
+            0.08847,
+            2.99631
+          ],
+          "rosette_lateral_offset_mm": [
+            110.16644,
+            110.16644
+          ],
+          "cape_span_mm": [
+            667.95456,
+            669.94166
+          ],
+          "pendant_joint_drift_mm": [
+            2e-05,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.90324,
+            4.42639
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.13346,
+            1.99366
+          ],
+          "rosette_mount_drift_mm": [
+            1e-05,
+            2e-05
+          ],
+          "pendant_dress_clearance_mm": [
+            17.3076,
+            21.82814
+          ],
+          "coin_angle_deg": [
+            0.44411,
+            6.73022
+          ],
+          "rosette_lateral_offset_mm": [
+            110.16635,
+            110.16651
+          ],
+          "cape_span_mm": [
+            660.72145,
+            670.68085
+          ],
+          "pendant_joint_drift_mm": [
+            2e-05,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.99009,
+            9.17873
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.13377,
+            -0.03487
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.00012
+          ],
+          "pendant_dress_clearance_mm": [
+            18.24542,
+            20.4599
+          ],
+          "coin_angle_deg": [
+            0.08847,
+            2.99631
+          ],
+          "rosette_lateral_offset_mm": [
+            110.16644,
+            241.8129
+          ],
+          "cape_span_mm": [
+            370.07363,
+            669.94154
+          ],
+          "pendant_joint_drift_mm": [
+            3e-05,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.90324,
+            4.42639
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.13328,
+            -0.03537
+          ],
+          "rosette_mount_drift_mm": [
+            2e-05,
+            2e-05
+          ],
+          "pendant_dress_clearance_mm": [
+            17.30563,
+            21.81554
+          ],
+          "coin_angle_deg": [
+            0.26244,
+            6.73022
+          ],
+          "rosette_lateral_offset_mm": [
+            110.16636,
+            110.16651
+          ],
+          "cape_span_mm": [
+            667.65854,
+            670.23525
+          ],
+          "pendant_joint_drift_mm": [
+            0.00012,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.93182,
+            9.17873
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; rosette/hips mount drift, pendant damping and geometry clearance, cape and skirt contacts; not a live solver"
+  },
+  "120m": {
+    "sha256": "90a227aa16da5dbe3d4f0969c306fc94fc56a3baf9ec2e053bb60000f846a616",
+    "triangles_by_section": {
+      "Rosette": 56,
+      "Dress body": 34,
+      "Left leg": 18,
+      "Right sleeve": 24,
+      "Tilted cap": 56,
+      "Left sleeve": 24,
+      "Chains": 24,
+      "Bell pendant": 30,
+      "Bell skirt": 120,
+      "Right leg": 18,
+      "Left hand": 13,
+      "Shoulder cape": 80,
+      "Sash tails": 12,
+      "Striped sash": 48,
+      "Standing cowl": 23,
+      "Right hand": 13
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S304_listen": {
+        "frames": 65,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.1763,
+            1.96046
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            3e-05
+          ],
+          "moving_coin_angle_deg": [
+            0.0,
+            10.49114
+          ],
+          "pendant_dress_clearance_mm": [
+            24.52957,
+            28.76217
+          ],
+          "coin_angle_deg": [
+            0.0,
+            10.49114
+          ],
+          "rosette_lateral_offset_mm": [
+            109.66806,
+            109.6682
+          ],
+          "cape_span_mm": [
+            665.20122,
+            670.35788
+          ],
+          "pendant_joint_drift_mm": [
+            2e-05,
+            0.00012
+          ],
+          "settled_coin_angle_deg": [
+            0.0,
+            0.18975
+          ],
+          "chain_angle_deg": [
+            1.89954,
+            14.12766
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 0.0,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012013700229374392,
+            "chain_angle_deg": 1.8999505197712734,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 25.542903691530228,
+            "cape_span_mm": 669.9414253234863,
+            "moving_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 1,
+            "floor_mm": 1.1764325900003314,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011926748300777467,
+            "chain_angle_deg": 2.1084968991426845,
+            "coin_angle_deg": 0.6864225923637629,
+            "pendant_dress_clearance_mm": 25.76621249318123,
+            "cape_span_mm": 669.6695983409882,
+            "moving_coin_angle_deg": 0.6864225923637629
+          },
+          {
+            "frame": 2,
+            "floor_mm": 1.1764925438910723,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 109.66815799474716,
+            "pendant_joint_drift_mm": 0.0001201947465904182,
+            "chain_angle_deg": 2.636087604504326,
+            "coin_angle_deg": 1.369426354882817,
+            "pendant_dress_clearance_mm": 26.006512343883514,
+            "cape_span_mm": 668.9168214797974,
+            "moving_coin_angle_deg": 1.369426354882817
+          },
+          {
+            "frame": 3,
+            "floor_mm": 1.1763274669647217,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 109.66816544532776,
+            "pendant_joint_drift_mm": 1.5359765386647212e-05,
+            "chain_angle_deg": 3.326845552722049,
+            "coin_angle_deg": 2.046711007910749,
+            "pendant_dress_clearance_mm": 26.26172825694084,
+            "cape_span_mm": 667.8555607795715,
+            "moving_coin_angle_deg": 2.046711007910749
+          },
+          {
+            "frame": 4,
+            "floor_mm": 1.1766203679144382,
+            "rosette_mount_drift_mm": 1.4901161193847656e-05,
+            "rosette_lateral_offset_mm": 109.66806858778,
+            "pendant_joint_drift_mm": 0.0001201514409696321,
+            "chain_angle_deg": 4.091289716139984,
+            "coin_angle_deg": 2.7150772481516428,
+            "pendant_dress_clearance_mm": 26.53055638074875,
+            "cape_span_mm": 666.7275428771973,
+            "moving_coin_angle_deg": 2.7150772481516428
+          },
+          {
+            "frame": 5,
+            "floor_mm": 1.176566118374467,
+            "rosette_mount_drift_mm": 2.9802322387695312e-05,
+            "rosette_lateral_offset_mm": 109.66816544532776,
+            "pendant_joint_drift_mm": 0.0001201514409696321,
+            "chain_angle_deg": 4.884645216540938,
+            "coin_angle_deg": 3.3726481609659196,
+            "pendant_dress_clearance_mm": 26.810510084033012,
+            "cape_span_mm": 665.7861173152924,
+            "moving_coin_angle_deg": 3.3726481609659196
+          },
+          {
+            "frame": 6,
+            "floor_mm": 1.1766033712774515,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66810584068298,
+            "pendant_joint_drift_mm": 1.626484952547865e-05,
+            "chain_angle_deg": 5.684280222110073,
+            "coin_angle_deg": 4.015192017275934,
+            "pendant_dress_clearance_mm": 27.099667116999626,
+            "cape_span_mm": 665.2387976646423,
+            "moving_coin_angle_deg": 4.015192017275934
+          },
+          {
+            "frame": 7,
+            "floor_mm": 1.1765779927372932,
+            "rosette_mount_drift_mm": 1.501712528671799e-05,
+            "rosette_lateral_offset_mm": 109.66816544532776,
+            "pendant_joint_drift_mm": 0.00012022721556942398,
+            "chain_angle_deg": 6.476670958290762,
+            "coin_angle_deg": 4.640530840510098,
+            "pendant_dress_clearance_mm": 27.39562839269638,
+            "cape_span_mm": 665.2012169361115,
+            "moving_coin_angle_deg": 4.640530840510098
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.1765192029997706,
+            "rosette_mount_drift_mm": 1.5359765386647212e-05,
+            "rosette_lateral_offset_mm": 109.66806858778,
+            "pendant_joint_drift_mm": 0.00012049745015528698,
+            "chain_angle_deg": 7.252780657924256,
+            "coin_angle_deg": 5.246024549110789,
+            "pendant_dress_clearance_mm": 27.69630402326584,
+            "cape_span_mm": 665.6741499900818,
+            "moving_coin_angle_deg": 5.246024549110789
+          },
+          {
+            "frame": 9,
+            "floor_mm": 1.1766530806198716,
+            "rosette_mount_drift_mm": 1.4930236657970957e-05,
+            "rosette_lateral_offset_mm": 109.66816544532776,
+            "pendant_joint_drift_mm": 0.0001201514409696321,
+            "chain_angle_deg": 8.006317009237682,
+            "coin_angle_deg": 5.829004246659826,
+            "pendant_dress_clearance_mm": 27.998898178339005,
+            "cape_span_mm": 666.5492355823517,
+            "moving_coin_angle_deg": 5.829004246659826
+          },
+          {
+            "frame": 10,
+            "floor_mm": 1.176589517854154,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 8.731483316059814,
+            "coin_angle_deg": 6.387061437701133,
+            "pendant_dress_clearance_mm": 28.301067650318146,
+            "cape_span_mm": 667.6395535469055,
+            "moving_coin_angle_deg": 6.387061437701133
+          },
+          {
+            "frame": 11,
+            "floor_mm": 1.1765299132093787,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 9.423952653551448,
+            "coin_angle_deg": 6.917744511209498,
+            "pendant_dress_clearance_mm": 28.600117191672325,
+            "cape_span_mm": 668.7264740467072,
+            "moving_coin_angle_deg": 6.917744511209498
+          },
+          {
+            "frame": 12,
+            "floor_mm": 1.176434219814837,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011920928955078125,
+            "chain_angle_deg": 10.079745582747405,
+            "coin_angle_deg": 7.418802919853403,
+            "pendant_dress_clearance_mm": 28.76216545701027,
+            "cape_span_mm": 669.6138083934784,
+            "moving_coin_angle_deg": 7.418802919853403
+          },
+          {
+            "frame": 13,
+            "floor_mm": 1.960080349817872,
+            "rosette_mount_drift_mm": 2.9802322387695312e-05,
+            "rosette_lateral_offset_mm": 109.66817289590836,
+            "pendant_joint_drift_mm": 0.00012326662065017987,
+            "chain_angle_deg": 10.695353947735239,
+            "coin_angle_deg": 7.888139368670829,
+            "pendant_dress_clearance_mm": 28.72406132519245,
+            "cape_span_mm": 670.1710224151611,
+            "moving_coin_angle_deg": 7.888139368670829
+          },
+          {
+            "frame": 14,
+            "floor_mm": 1.9601776730269194,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815799474716,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 11.267693918104689,
+            "coin_angle_deg": 8.323590395242174,
+            "pendant_dress_clearance_mm": 28.685415163636208,
+            "cape_span_mm": 670.357882976532,
+            "moving_coin_angle_deg": 8.323590395242174
+          },
+          {
+            "frame": 15,
+            "floor_mm": 1.9602973479777575,
+            "rosette_mount_drift_mm": 2.9802322387695312e-05,
+            "rosette_lateral_offset_mm": 109.66814309358597,
+            "pendant_joint_drift_mm": 3.003425057343598e-05,
+            "chain_angle_deg": 11.794086352153817,
+            "coin_angle_deg": 8.723404056045334,
+            "pendant_dress_clearance_mm": 28.64706516265869,
+            "cape_span_mm": 670.226126909256,
+            "moving_coin_angle_deg": 8.723404056045334
+          },
+          {
+            "frame": 16,
+            "floor_mm": 1.9601869862526655,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66812819242477,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 12.27180771195108,
+            "coin_angle_deg": 9.085900124544482,
+            "pendant_dress_clearance_mm": 28.610454872250557,
+            "cape_span_mm": 669.8954701423645,
+            "moving_coin_angle_deg": 9.085900124544482
+          },
+          {
+            "frame": 17,
+            "floor_mm": 1.9603308755904436,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66812074184418,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 12.698498167138238,
+            "coin_angle_deg": 9.409474360058312,
+            "pendant_dress_clearance_mm": 28.57656031847,
+            "cape_span_mm": 669.5151031017303,
+            "moving_coin_angle_deg": 9.409474360058312
+          },
+          {
+            "frame": 18,
+            "floor_mm": 1.960342051461339,
+            "rosette_mount_drift_mm": 3.0719530773294425e-05,
+            "rosette_lateral_offset_mm": 109.6680611371994,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 13.072480906274055,
+            "coin_angle_deg": 9.692763286073761,
+            "pendant_dress_clearance_mm": 28.546201065182686,
+            "cape_span_mm": 669.2206561565399,
+            "moving_coin_angle_deg": 9.692763286073761
+          },
+          {
+            "frame": 19,
+            "floor_mm": 1.9604582339525223,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66812074184418,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 13.391890433941471,
+            "coin_angle_deg": 9.934555397786797,
+            "pendant_dress_clearance_mm": 28.520068153738976,
+            "cape_span_mm": 669.0992116928101,
+            "moving_coin_angle_deg": 9.934555397786797
+          },
+          {
+            "frame": 20,
+            "floor_mm": 1.9604619592428207,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66812819242477,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 13.655197641540047,
+            "coin_angle_deg": 10.13379201587607,
+            "pendant_dress_clearance_mm": 28.49861979484558,
+            "cape_span_mm": 669.1688597202301,
+            "moving_coin_angle_deg": 10.13379201587607
+          },
+          {
+            "frame": 21,
+            "floor_mm": 1.9602116663008928,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66814309358597,
+            "pendant_joint_drift_mm": 0.00012290988320938243,
+            "chain_angle_deg": 13.86117394879283,
+            "coin_angle_deg": 10.28958863084406,
+            "pendant_dress_clearance_mm": 28.482144698500633,
+            "cape_span_mm": 669.3902313709259,
+            "moving_coin_angle_deg": 10.28958863084406
+          },
+          {
+            "frame": 22,
+            "floor_mm": 1.9603823311626911,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66820269823074,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 14.00903046885068,
+            "coin_angle_deg": 10.401481643600855,
+            "pendant_dress_clearance_mm": 28.47105823457241,
+            "cape_span_mm": 669.6655750274658,
+            "moving_coin_angle_deg": 10.401481643600855
+          },
+          {
+            "frame": 23,
+            "floor_mm": 1.960233086720109,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66817289590836,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 14.097915989388287,
+            "coin_angle_deg": 10.46870436541212,
+            "pendant_dress_clearance_mm": 28.46522256731987,
+            "cape_span_mm": 669.8767840862274,
+            "moving_coin_angle_deg": 10.46870436541212
+          },
+          {
+            "frame": 24,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012330443586991804,
+            "chain_angle_deg": 14.12766231699734,
+            "coin_angle_deg": 10.491140683061968,
+            "pendant_dress_clearance_mm": 28.464656323194504,
+            "cape_span_mm": 669.9296236038208,
+            "moving_coin_angle_deg": 10.491140683061968
+          },
+          {
+            "frame": 25,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 11.384738601042967,
+            "coin_angle_deg": 8.412432373323824,
+            "pendant_dress_clearance_mm": 28.678590431809425,
+            "cape_span_mm": 669.9219942092896,
+            "moving_coin_angle_deg": 8.412432373323824
+          },
+          {
+            "frame": 26,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 7.157122577937758,
+            "coin_angle_deg": 5.1716198833872555,
+            "pendant_dress_clearance_mm": 27.646202594041824,
+            "cape_span_mm": 669.9120998382568,
+            "moving_coin_angle_deg": 5.1716198833872555
+          },
+          {
+            "frame": 27,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 2.8804282305514235,
+            "coin_angle_deg": 1.6226479343982234,
+            "pendant_dress_clearance_mm": 26.092400774359703,
+            "cape_span_mm": 669.8993444442749,
+            "moving_coin_angle_deg": 1.6226479343982234
+          },
+          {
+            "frame": 28,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011920928955078125,
+            "chain_angle_deg": 2.758550761888539,
+            "coin_angle_deg": 1.4987759437759895,
+            "pendant_dress_clearance_mm": 25.122985243797302,
+            "cape_span_mm": 669.8835492134094,
+            "moving_coin_angle_deg": 1.4987759437759895
+          },
+          {
+            "frame": 29,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 5.277570204679316,
+            "coin_angle_deg": 3.69029528638406,
+            "pendant_dress_clearance_mm": 24.671684950590134,
+            "cape_span_mm": 669.8645353317261,
+            "moving_coin_angle_deg": 3.69029528638406
+          },
+          {
+            "frame": 30,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011920928955078125,
+            "chain_angle_deg": 6.590061063136259,
+            "coin_angle_deg": 4.729266950659611,
+            "pendant_dress_clearance_mm": 24.52956512570381,
+            "cape_span_mm": 669.8423326015472,
+            "moving_coin_angle_deg": 4.729266950659611
+          },
+          {
+            "frame": 31,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011920928955078125,
+            "chain_angle_deg": 6.499000981121649,
+            "coin_angle_deg": 4.6580434455420106,
+            "pendant_dress_clearance_mm": 24.537673220038414,
+            "cape_span_mm": 669.8171496391296,
+            "moving_coin_angle_deg": 4.6580434455420106
+          },
+          {
+            "frame": 32,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011920928955078125,
+            "chain_angle_deg": 5.314235513917591,
+            "coin_angle_deg": 3.7196642460414684,
+            "pendant_dress_clearance_mm": 24.66687187552452,
+            "cape_span_mm": 669.7890758514404,
+            "moving_coin_angle_deg": 3.7196642460414684
+          },
+          {
+            "frame": 33,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012290988320938243,
+            "chain_angle_deg": 3.577195037691465,
+            "coin_angle_deg": 2.271477165570236,
+            "pendant_dress_clearance_mm": 24.941151961684227,
+            "cape_span_mm": 669.7587966918945,
+            "moving_coin_angle_deg": 2.271477165570236
+          },
+          {
+            "frame": 34,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.112946980830359,
+            "coin_angle_deg": 0.6932302632538557,
+            "pendant_dress_clearance_mm": 25.33729374408722,
+            "cape_span_mm": 669.7267889976501,
+            "moving_coin_angle_deg": 0.6932302632538557
+          },
+          {
+            "frame": 35,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228790054294737,
+            "chain_angle_deg": 2.11109386513117,
+            "coin_angle_deg": 0.6886992865131986,
+            "pendant_dress_clearance_mm": 25.763528421521187,
+            "cape_span_mm": 669.6937084197998,
+            "moving_coin_angle_deg": 0.6886992865131986
+          },
+          {
+            "frame": 36,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 2.9860473315941913e-05,
+            "chain_angle_deg": 2.9133934982502554,
+            "coin_angle_deg": 1.6551237763543416,
+            "pendant_dress_clearance_mm": 26.10415406525135,
+            "cape_span_mm": 669.6605384349823,
+            "moving_coin_angle_deg": 1.6551237763543416
+          },
+          {
+            "frame": 37,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011926748300777467,
+            "chain_angle_deg": 3.3941649643987524,
+            "coin_angle_deg": 2.107754329513857,
+            "pendant_dress_clearance_mm": 26.275821030139923,
+            "cape_span_mm": 669.628381729126,
+            "moving_coin_angle_deg": 2.107754329513857
+          },
+          {
+            "frame": 38,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011926748300777467,
+            "chain_angle_deg": 3.349825083854322,
+            "coin_angle_deg": 2.0676376403106103,
+            "pendant_dress_clearance_mm": 26.260385289788246,
+            "cape_span_mm": 669.5982217788696,
+            "moving_coin_angle_deg": 2.0676376403106103
+          },
+          {
+            "frame": 39,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 2.902626345353965,
+            "coin_angle_deg": 1.6442110550513653,
+            "pendant_dress_clearance_mm": 26.099955663084984,
+            "cape_span_mm": 669.5711612701416,
+            "moving_coin_angle_deg": 1.6442110550513653
+          },
+          {
+            "frame": 40,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.3198933883886945,
+            "coin_angle_deg": 0.9962163876185636,
+            "pendant_dress_clearance_mm": 25.868084281682968,
+            "cape_span_mm": 669.5484519004822,
+            "moving_coin_angle_deg": 0.9962163876185636
+          },
+          {
+            "frame": 41,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.93990328443444,
+            "coin_angle_deg": 0.2907399153479923,
+            "pendant_dress_clearance_mm": 25.634409859776497,
+            "cape_span_mm": 669.5311367511749,
+            "moving_coin_angle_deg": 0.2907399153479923
+          },
+          {
+            "frame": 42,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9459462943026087,
+            "coin_angle_deg": 0.3165175562037229,
+            "pendant_dress_clearance_mm": 25.445707142353058,
+            "cape_span_mm": 669.5206165313721,
+            "moving_coin_angle_deg": 0.3165175562037229
+          },
+          {
+            "frame": 43,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 2.142377412190298,
+            "coin_angle_deg": 0.7423005300461959,
+            "pendant_dress_clearance_mm": 25.323154404759407,
+            "cape_span_mm": 669.5175170898438,
+            "moving_coin_angle_deg": 0.7423005300461959
+          },
+          {
+            "frame": 44,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 2.9860473315941913e-05,
+            "chain_angle_deg": 2.276296504359915,
+            "coin_angle_deg": 0.9396117284806118,
+            "pendant_dress_clearance_mm": 25.268621742725372,
+            "cape_span_mm": 669.5175170898438,
+            "moving_coin_angle_deg": 0.9396117284806118
+          },
+          {
+            "frame": 45,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 2.2604233581722166,
+            "coin_angle_deg": 0.9176984539108011,
+            "pendant_dress_clearance_mm": 25.27448907494545,
+            "cape_span_mm": 669.5174872875214,
+            "moving_coin_angle_deg": 0.9176984539108011
+          },
+          {
+            "frame": 46,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 2.1332241049288347,
+            "coin_angle_deg": 0.7263122311379596,
+            "pendant_dress_clearance_mm": 25.327257812023163,
+            "cape_span_mm": 669.5174872875214,
+            "moving_coin_angle_deg": 0.7263122311379596
+          },
+          {
+            "frame": 47,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011926748300777467,
+            "chain_angle_deg": 1.9877318975408658,
+            "coin_angle_deg": 0.43700646875268484,
+            "pendant_dress_clearance_mm": 25.410005822777748,
+            "cape_span_mm": 669.5174872875214,
+            "moving_coin_angle_deg": 0.43700646875268484
+          },
+          {
+            "frame": 48,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.907351670067217,
+            "coin_angle_deg": 0.12511451142200766,
+            "pendant_dress_clearance_mm": 25.502871721982956,
+            "cape_span_mm": 669.5175468921661,
+            "moving_coin_angle_deg": 0.12511451142200766
+          },
+          {
+            "frame": 49,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.909812245715714,
+            "coin_angle_deg": 0.14265250287968312,
+            "pendant_dress_clearance_mm": 25.58649145066738,
+            "cape_span_mm": 669.5174276828766,
+            "moving_coin_angle_deg": 0.14265250287968312
+          },
+          {
+            "frame": 50,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011922384057793959,
+            "chain_angle_deg": 1.951168187366495,
+            "coin_angle_deg": 0.33337806493288447,
+            "pendant_dress_clearance_mm": 25.646042078733444,
+            "cape_span_mm": 669.517457485199,
+            "moving_coin_angle_deg": 0.33337806493288447
+          },
+          {
+            "frame": 51,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011921292747407888,
+            "chain_angle_deg": 1.979840681171974,
+            "coin_angle_deg": 0.4187134612472453,
+            "pendant_dress_clearance_mm": 25.6737619638443,
+            "cape_span_mm": 669.517457485199,
+            "moving_coin_angle_deg": 0.4187134612472453
+          },
+          {
+            "frame": 52,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012288165240034867,
+            "chain_angle_deg": 1.9754870759063254,
+            "coin_angle_deg": 0.40734354415670126,
+            "pendant_dress_clearance_mm": 25.670088827610016,
+            "cape_span_mm": 669.517457485199,
+            "moving_coin_angle_deg": 0.40734354415670126
+          },
+          {
+            "frame": 53,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.9471524630213506,
+            "coin_angle_deg": 0.3214251004832299,
+            "pendant_dress_clearance_mm": 25.64232237637043,
+            "cape_span_mm": 669.517457485199,
+            "moving_coin_angle_deg": 0.3214251004832299
+          },
+          {
+            "frame": 54,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.916766872394668,
+            "coin_angle_deg": 0.18974557664965,
+            "pendant_dress_clearance_mm": 25.60131996870041,
+            "cape_span_mm": 669.517457485199,
+            "settled_coin_angle_deg": 0.18974557664965
+          },
+          {
+            "frame": 55,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011920928955078125,
+            "chain_angle_deg": 1.901186143680811,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 25.557925924658775,
+            "cape_span_mm": 669.5174276828766,
+            "settled_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 56,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011926748300777467,
+            "chain_angle_deg": 1.9020093949192092,
+            "coin_angle_deg": 0.06852804166478502,
+            "pendant_dress_clearance_mm": 25.520944967865944,
+            "cape_span_mm": 669.5174872875214,
+            "settled_coin_angle_deg": 0.06852804166478502
+          },
+          {
+            "frame": 57,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00011922384057793959,
+            "chain_angle_deg": 1.9102220570659147,
+            "coin_angle_deg": 0.14803749339042993,
+            "pendant_dress_clearance_mm": 25.4957377910614,
+            "cape_span_mm": 669.5174872875214,
+            "settled_coin_angle_deg": 0.14803749339042993
+          },
+          {
+            "frame": 58,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012289223971371862,
+            "chain_angle_deg": 1.9155412803254739,
+            "coin_angle_deg": 0.18557482568664485,
+            "pendant_dress_clearance_mm": 25.484636425971985,
+            "cape_span_mm": 669.5174872875214,
+            "settled_coin_angle_deg": 0.18557482568664485
+          },
+          {
+            "frame": 59,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.9147240055025996,
+            "coin_angle_deg": 0.17245846124184028,
+            "pendant_dress_clearance_mm": 25.486325845122337,
+            "cape_span_mm": 669.517457485199,
+            "settled_coin_angle_deg": 0.17245846124184028
+          },
+          {
+            "frame": 60,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 2.9860473315941913e-05,
+            "chain_angle_deg": 1.9094022209221018,
+            "coin_angle_deg": 0.14265250287968312,
+            "pendant_dress_clearance_mm": 25.49811080098152,
+            "cape_span_mm": 669.5175766944885,
+            "settled_coin_angle_deg": 0.14265250287968312
+          },
+          {
+            "frame": 61,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.9032435247248658,
+            "coin_angle_deg": 0.07912936237050427,
+            "pendant_dress_clearance_mm": 25.515567511320114,
+            "cape_span_mm": 669.5174872875214,
+            "settled_coin_angle_deg": 0.07912936237050427
+          },
+          {
+            "frame": 62,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.00012293457984924316,
+            "chain_angle_deg": 1.899538573986957,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 25.534624233841896,
+            "cape_span_mm": 669.517457485199,
+            "settled_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 63,
+            "floor_mm": 1.1764528462663293,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 0.0001228781230931777,
+            "chain_angle_deg": 1.90036246555559,
+            "coin_angle_deg": 0.0,
+            "pendant_dress_clearance_mm": 25.551073253154755,
+            "cape_span_mm": 669.517457485199,
+            "settled_coin_angle_deg": 0.0
+          },
+          {
+            "frame": 64,
+            "floor_mm": 1.1763038346543908,
+            "rosette_mount_drift_mm": 3.332000937312528e-05,
+            "rosette_lateral_offset_mm": 109.66815054416656,
+            "pendant_joint_drift_mm": 2.9860473315941913e-05,
+            "chain_angle_deg": 1.9020093949192092,
+            "coin_angle_deg": 0.06852804166478502,
+            "pendant_dress_clearance_mm": 25.562316179275513,
+            "cape_span_mm": 669.5175766944885,
+            "settled_coin_angle_deg": 0.06852804166478502
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.17621,
+            1.17654
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.0
+          ],
+          "pendant_dress_clearance_mm": [
+            24.7862,
+            26.64575
+          ],
+          "coin_angle_deg": [
+            0.08847,
+            2.99631
+          ],
+          "rosette_lateral_offset_mm": [
+            109.66815,
+            109.66815
+          ],
+          "cape_span_mm": [
+            667.95456,
+            669.94166
+          ],
+          "pendant_joint_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.90324,
+            4.42639
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.1761,
+            3.98908
+          ],
+          "rosette_mount_drift_mm": [
+            1e-05,
+            2e-05
+          ],
+          "pendant_dress_clearance_mm": [
+            24.38948,
+            28.51887
+          ],
+          "coin_angle_deg": [
+            0.44411,
+            6.73022
+          ],
+          "rosette_lateral_offset_mm": [
+            109.66806,
+            109.66816
+          ],
+          "cape_span_mm": [
+            660.26512,
+            670.68085
+          ],
+          "pendant_joint_drift_mm": [
+            2e-05,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.99009,
+            9.17873
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.17548,
+            1.96074
+          ],
+          "rosette_mount_drift_mm": [
+            0.0,
+            0.00012
+          ],
+          "pendant_dress_clearance_mm": [
+            24.78617,
+            26.64574
+          ],
+          "coin_angle_deg": [
+            0.08847,
+            2.99631
+          ],
+          "rosette_lateral_offset_mm": [
+            109.66815,
+            239.10277
+          ],
+          "cape_span_mm": [
+            370.07363,
+            669.94154
+          ],
+          "pendant_joint_drift_mm": [
+            2e-05,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.90324,
+            4.42639
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Bell pendant/Dress body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Shoulder cape": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell pendant/Striped sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Shoulder cape/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Tilted cap/Standing cowl": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Left leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Bell skirt/Right leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Sash tails/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Left hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Rosette/Right hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            1.17606,
+            1.96016
+          ],
+          "rosette_mount_drift_mm": [
+            2e-05,
+            2e-05
+          ],
+          "pendant_dress_clearance_mm": [
+            24.39496,
+            28.49935
+          ],
+          "coin_angle_deg": [
+            0.26244,
+            6.73022
+          ],
+          "rosette_lateral_offset_mm": [
+            109.66808,
+            109.66817
+          ],
+          "cape_span_mm": [
+            667.65854,
+            670.23525
+          ],
+          "pendant_joint_drift_mm": [
+            1e-05,
+            0.00012
+          ],
+          "chain_angle_deg": [
+            1.93182,
+            9.17873
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; rosette/hips mount drift, pendant damping and geometry clearance, cape and skirt contacts; not a live solver"
+  }
+}

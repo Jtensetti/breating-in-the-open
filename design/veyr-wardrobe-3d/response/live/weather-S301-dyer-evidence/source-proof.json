@@ -1,0 +1,27 @@
+{
+  "id": "S301",
+  "source_head": "7e3b88939a0febde4c5de042de67b0edfeca389a",
+  "plate": "The Blue Dyer's Midsummer Night",
+  "motion_check": "The rosette shows in both profiles. Anchor it over the left opening and check the flared sleeves as her arms swing.",
+  "hashes": {
+    "design/veyr-wardrobe/plates/S301.md": "1291dc6d216b04f3eb73474467f1593d599171ff90281d2ab24646a09c40d496",
+    "design/veyr-wardrobe/images/hearthbound/S301.png": "acbcacfc0b1287efdc3b4075a8e0c89657544c9a551250a22e83cbb26c469c2a",
+    "design/veyr-wardrobe-3d/src/s301.py": "43453e944555ecb0bf014b445fff8e09f271a46e3d6d254540009f5b1a5ee6a8",
+    "design/veyr-wardrobe-3d/glb/S301.glb": "26276016e3e302dbdb56bf8cae6430b35dd8910fcfe3ef8d2cbd47a13e78206c",
+    "design/veyr-wardrobe-3d/rigged/S301.glb": "501507e3de80976ab08ee93201a878e54b88146ba3ea18c6e3b9c6e80e115838"
+  },
+  "source_model_observations": {
+    "rosette_section": "Rosette is rigidly weighted to hips; it is deliberately not live-owned.",
+    "bell_sections": "Left bell/flowers and Right bell/flowers contain bell.L/bell.R weights and are the only live-owned named sections.",
+    "preserved_design": ["long elf ears", "braid and jade bead", "red slit skirt", "blue fingertips", "striped sash", "left rosette", "embroidered teal bell sleeves"]
+  },
+  "capture": {
+    "sample_rate_hz": 60,
+    "paired_poses": 809,
+    "clips": {"action_S301_bell_swing": 129, "idle-loop": 145, "run-loop": 41, "turn": 73, "walk-loop": 61, "crossfade": 360},
+    "moving_named_sections": 4,
+    "other_named_sections": 32,
+    "named_pairs": 134,
+    "pair_poses_per_scenario": 108406
+  }
+}

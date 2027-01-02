@@ -1,0 +1,79 @@
+{
+  "id": "V103",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "c42ef678bf8945ee9477df6daefd12bd4381d641927e46a3124307420ee69ec0",
+  "evidence": {
+    "clips": {
+      "action_V103_overhead_inspect": {
+        "seconds": 2.133,
+        "deform_m": 0.662,
+        "shift_m": 0.5143
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0313,
+        "shift_m": 0.0285
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2884,
+        "shift_m": 0.3146
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2712,
+        "shift_m": 0.9322,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1901,
+        "shift_m": 0.2219
+      }
+    },
+    "action": {
+      "id": "V103",
+      "asset_sha256": "5207a1ecc96de099aebaec4b7b9ca918f155e69a149cd6b573c9b93f8c8e26d4",
+      "action": "action_V103_overhead_inspect",
+      "sampled_frames": 65,
+      "ranges": {
+        "head": [
+          0.0,
+          24.1101
+        ],
+        "fore_root.L": [
+          0.0,
+          41.0057
+        ],
+        "fore_root.R": [
+          0.0,
+          41.0035
+        ],
+        "hind_root.L": [
+          0.0,
+          29.122
+        ],
+        "hind_root.R": [
+          0.0,
+          29.122
+        ],
+        "gaze_elevation_deg": [
+          -1.2,
+          26.8
+        ]
+      },
+      "midframe": {
+        "head": 24.0,
+        "fore_root.L": 41.0031,
+        "fore_root.R": 41.0031,
+        "hind_root.L": 29.1107,
+        "hind_root.R": 29.1107,
+        "gaze_elevation_deg": 26.8
+      }
+    },
+    "floor": "poses/V103-floor.json",
+    "measurements": "poses/V103-action.json",
+    "scope": "65 action frames and every exported frame in all five clips tested for listed contacts. Lowest whole-mesh floor sample from every other frame plus endpoints."
+  }
+}

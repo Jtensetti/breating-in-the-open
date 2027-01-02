@@ -1,0 +1,13 @@
+{
+  "id": "713",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "9967b79297ca809003ff928f25b0a8e6bf98c0518d226a11a6ca4ef425f357ce",
+  "evidence": {
+    "smoke": "713.glb  42 bones  22 meshes  action_713_kneel 110°, idle-loop 6° loop, run-loop 45° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/713.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

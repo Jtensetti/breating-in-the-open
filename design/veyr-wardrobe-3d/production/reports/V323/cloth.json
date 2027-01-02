@@ -1,0 +1,27 @@
+{
+  "id": "V323",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "67a3079e7744dda50789d581e8baae96347789c1ad8000949f86bd6b679de832",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V323.json",
+    "pairs": [
+      "Grasping tail / Round trim",
+      "Grasping tail / Pleats",
+      "Grasping tail / Waistcoat",
+      "Pleats / blade",
+      "Apron / blade",
+      "Pleats / hand",
+      "blade / hand",
+      "Right blade / Left blade",
+      "Apron / leg",
+      "Apron / hand",
+      "Grasping tail / Fleece",
+      "Apron tassel 0 / blade",
+      "Lovebirds / blade"
+    ],
+    "notes": "knyt-trade-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

@@ -1,0 +1,271 @@
+{
+ "10m": {
+  "sha256": "4ee7eb242cdfa3a3234eed2c974b7615376fcb6fb8e3e70c2cebd8c2c6585fd8",
+  "contact_source": "production/poses/V310.json",
+  "section_triangles": {
+   "Apron embroidery": 484,
+   "Bird apron": 642,
+   "Coat braid": 320,
+   "Grasping tail": 716,
+   "Jacket body": 700,
+   "Sample 1": 396,
+   "Sample 2": 480,
+   "Sample 3": 366,
+   "Sample 4": 340,
+   "Sample 5": 316,
+   "Sample 6": 328,
+   "Scaly skull": 956,
+   "hand": 1128,
+   "leg": 1336
+  },
+  "clips": {
+   "action_V310_seated_bend": {
+    "frames": 65,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0001,
+     1.5794
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0002,
+     -0.0
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "5c75ef615d926b01f25e291a2b154c3bde61f183f591c09b77ed9e5384ded1f9",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Apron embroidery": 10,
+   "Bird apron": 82,
+   "Coat braid": 150,
+   "Grasping tail": 198,
+   "Jacket body": 578,
+   "Sample 1": 76,
+   "Sample 2": 68,
+   "Sample 3": 72,
+   "Sample 4": 74,
+   "Sample 5": 68,
+   "Sample 6": 68,
+   "Scaly skull": 350,
+   "hand": 296,
+   "leg": 608
+  },
+  "clips": {
+   "action_V310_seated_bend": {
+    "frames": 65,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0001,
+     1.5794
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0002,
+     -0.0
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.969849,
+   "mean": 0.978454,
+   "views": {
+    "action_V310_seated_bend@16:0": 0.979907,
+    "action_V310_seated_bend@16:90": 0.97271,
+    "action_V310_seated_bend@16:180": 0.979907,
+    "action_V310_seated_bend@16:270": 0.97271,
+    "action_V310_seated_bend@32:0": 0.987261,
+    "action_V310_seated_bend@32:90": 0.974708,
+    "action_V310_seated_bend@32:180": 0.987261,
+    "action_V310_seated_bend@32:270": 0.974708,
+    "action_V310_seated_bend@48:0": 0.99061,
+    "action_V310_seated_bend@48:90": 0.971154,
+    "action_V310_seated_bend@48:180": 0.99061,
+    "action_V310_seated_bend@48:270": 0.971154,
+    "idle-loop@18:0": 0.988588,
+    "idle-loop@18:90": 0.972816,
+    "idle-loop@18:180": 0.988588,
+    "idle-loop@18:270": 0.972816,
+    "run-loop@7:0": 0.974026,
+    "run-loop@7:90": 0.969849,
+    "run-loop@7:180": 0.974026,
+    "run-loop@7:270": 0.969849,
+    "turn@15:0": 0.978754,
+    "turn@15:90": 0.974843,
+    "turn@15:180": 0.978754,
+    "turn@15:270": 0.974843,
+    "walk-loop@15:0": 0.989826,
+    "walk-loop@15:90": 0.97331,
+    "walk-loop@15:180": 0.989826,
+    "walk-loop@15:270": 0.97331
+   }
+  }
+ },
+ "120m": {
+  "sha256": "fbead7dadc4a9f08b3e638ca127cfd5fe11d0404ba538961c613d33b2dc65dfb",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Apron embroidery": 4,
+   "Bird apron": 13,
+   "Coat braid": 68,
+   "Grasping tail": 46,
+   "Jacket body": 110,
+   "Sample 1": 4,
+   "Sample 2": 4,
+   "Sample 3": 4,
+   "Sample 4": 4,
+   "Sample 5": 4,
+   "Sample 6": 4,
+   "Scaly skull": 82,
+   "hand": 18,
+   "leg": 144
+  },
+  "clips": {
+   "action_V310_seated_bend": {
+    "frames": 65,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0001,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0001,
+     1.5794
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 14,
+    "lowest_mm": [
+     -0.0002,
+     -0.0
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.839286,
+   "mean": 0.89261,
+   "views": {
+    "action_V310_seated_bend@16:0": 0.906667,
+    "action_V310_seated_bend@16:90": 0.877193,
+    "action_V310_seated_bend@16:180": 0.906667,
+    "action_V310_seated_bend@16:270": 0.877193,
+    "action_V310_seated_bend@32:0": 0.927536,
+    "action_V310_seated_bend@32:90": 0.839286,
+    "action_V310_seated_bend@32:180": 0.927536,
+    "action_V310_seated_bend@32:270": 0.839286,
+    "action_V310_seated_bend@48:0": 0.915493,
+    "action_V310_seated_bend@48:90": 0.857143,
+    "action_V310_seated_bend@48:180": 0.915493,
+    "action_V310_seated_bend@48:270": 0.857143,
+    "idle-loop@18:0": 0.888889,
+    "idle-loop@18:90": 0.883333,
+    "idle-loop@18:180": 0.888889,
+    "idle-loop@18:270": 0.883333,
+    "run-loop@7:0": 0.935065,
+    "run-loop@7:90": 0.855072,
+    "run-loop@7:180": 0.935065,
+    "run-loop@7:270": 0.855072,
+    "turn@15:0": 0.922078,
+    "turn@15:90": 0.941176,
+    "turn@15:180": 0.922078,
+    "turn@15:270": 0.941176,
+    "walk-loop@15:0": 0.886076,
+    "walk-loop@15:90": 0.861538,
+    "walk-loop@15:180": 0.886076,
+    "walk-loop@15:270": 0.861538
+   }
+  }
+ }
+}

@@ -1,0 +1,1645 @@
+{
+  "id": "V111",
+  "scenario": "unguarded",
+  "sha256": "483d73deb0cad7b3a7d4e265bbc348ca31462706d1e954dbf2400cfa2afb7c5d",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V111_sample_current": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Topknot": {
+      "peak_mm": 0.9090591669082642,
+      "over_0_1mm": 798,
+      "over_1mm": 0,
+      "phase_peak_mm": {
+        "0": 0.9090591669082642,
+        "2": 0.9073119163513184,
+        "6": 0.878233015537262
+      }
+    },
+    "Left feelers": {
+      "peak_mm": 2.6671090126037598,
+      "over_0_1mm": 809,
+      "over_1mm": 739,
+      "phase_peak_mm": {
+        "0": 2.6671090126037598,
+        "2": 2.659308910369873,
+        "6": 2.6177194118499756
+      }
+    },
+    "Right feelers": {
+      "peak_mm": 2.707488775253296,
+      "over_0_1mm": 807,
+      "over_1mm": 676,
+      "phase_peak_mm": {
+        "0": 2.707488775253296,
+        "2": 2.699460983276367,
+        "6": 2.6733193397521973
+      }
+    }
+  },
+  "pairs": {
+    "Topknot / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Altimeter": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Cheeks and nose bridge": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 395,
+      "examples": [
+        {
+          "sample": [
+            "action_V111_sample_current",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              618,
+              875
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              241,
+              948
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              295,
+              873
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              247,
+              954
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            6,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              133,
+              790
+            ],
+            [
+              133,
+              793
+            ],
+            [
+              247,
+              954
+            ]
+          ]
+        }
+      ]
+    },
+    "Topknot / Combed hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 473,
+      "examples": [
+        {
+          "sample": [
+            "action_V111_sample_current",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              186,
+              52
+            ],
+            [
+              243,
+              81
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              186,
+              52
+            ],
+            [
+              243,
+              81
+            ],
+            [
+              303,
+              29
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              186,
+              52
+            ],
+            [
+              196,
+              9
+            ],
+            [
+              303,
+              29
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              196,
+              9
+            ],
+            [
+              198,
+              3
+            ],
+            [
+              303,
+              29
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              196,
+              9
+            ],
+            [
+              196,
+              10
+            ],
+            [
+              198,
+              2
+            ],
+            [
+              198,
+              3
+            ]
+          ]
+        }
+      ]
+    },
+    "Topknot / Crown": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 522,
+      "examples": [
+        {
+          "sample": [
+            "action_V111_sample_current",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              406,
+              591
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              406,
+              591
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              406,
+              591
+            ],
+            [
+              407,
+              591
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              127,
+              919
+            ],
+            [
+              296,
+              471
+            ],
+            [
+              407,
+              591
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            5,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              127,
+              919
+            ],
+            [
+              407,
+              591
+            ]
+          ]
+        }
+      ]
+    },
+    "Topknot / Field jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Left chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Left leg straps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Left lesser wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Left long wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Pollen": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Profile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Right leg straps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Right lesser wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Right long wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Side locks": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 82,
+      "examples": [
+        {
+          "sample": [
+            "action_V111_sample_current",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              520,
+              522
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            17,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              520,
+              521
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            22,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              521,
+              470
+            ],
+            [
+              521,
+              519
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            23,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              521,
+              470
+            ],
+            [
+              521,
+              519
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            30,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              532,
+              471
+            ]
+          ]
+        }
+      ]
+    },
+    "Topknot / Vented stock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Topknot / Wing sockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Altimeter": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 727,
+      "examples": [
+        {
+          "sample": [
+            "action_V111_sample_current",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              186,
+              192
+            ],
+            [
+              186,
+              195
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              186,
+              192
+            ],
+            [
+              186,
+              195
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              186,
+              192
+            ],
+            [
+              186,
+              195
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              186,
+              192
+            ],
+            [
+              186,
+              195
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              186,
+              192
+            ],
+            [
+              186,
+              195
+            ],
+            [
+              190,
+              184
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feelers / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Cheeks and nose bridge": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 7,
+      "examples": [
+        {
+          "sample": [
+            "crossfade",
+            267,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              188,
+              584
+            ],
+            [
+              190,
+              584
+            ],
+            [
+              191,
+              584
+            ],
+            [
+              248,
+              584
+            ],
+            [
+              249,
+              584
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            268,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              188,
+              584
+            ],
+            [
+              190,
+              584
+            ],
+            [
+              191,
+              584
+            ],
+            [
+              248,
+              584
+            ],
+            [
+              249,
+              584
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            269,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              188,
+              584
+            ],
+            [
+              190,
+              584
+            ],
+            [
+              191,
+              584
+            ],
+            [
+              248,
+              584
+            ],
+            [
+              249,
+              584
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            270,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              188,
+              584
+            ],
+            [
+              190,
+              584
+            ],
+            [
+              191,
+              584
+            ],
+            [
+              248,
+              584
+            ],
+            [
+              249,
+              584
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            271,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              188,
+              584
+            ],
+            [
+              190,
+              584
+            ],
+            [
+              191,
+              584
+            ],
+            [
+              248,
+              584
+            ],
+            [
+              249,
+              584
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feelers / Combed hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 30,
+      "examples": [
+        {
+          "sample": [
+            "turn",
+            48,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              92,
+              356
+            ],
+            [
+              95,
+              356
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "turn",
+            49,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              92,
+              356
+            ],
+            [
+              95,
+              356
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            124,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              92,
+              356
+            ],
+            [
+              95,
+              356
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            145,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              92,
+              356
+            ],
+            [
+              95,
+              356
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            146,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              92,
+              356
+            ],
+            [
+              95,
+              356
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feelers / Crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Field jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Left chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Left leg straps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Left lesser wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Left long wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Pollen": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Profile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Right leg straps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Right lesser wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Right long wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Side locks": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 332,
+      "examples": [
+        {
+          "sample": [
+            "action_V111_sample_current",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              3,
+              330
+            ],
+            [
+              11,
+              340
+            ],
+            [
+              15,
+              340
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              3,
+              330
+            ],
+            [
+              11,
+              340
+            ],
+            [
+              15,
+              340
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              3,
+              330
+            ],
+            [
+              11,
+              340
+            ],
+            [
+              15,
+              340
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              3,
+              330
+            ],
+            [
+              11,
+              340
+            ],
+            [
+              15,
+              340
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              15,
+              340
+            ]
+          ]
+        }
+      ]
+    },
+    "Left feelers / Vented stock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left feelers / Wing sockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Altimeter": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Cheeks and nose bridge": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 198,
+      "examples": [
+        {
+          "sample": [
+            "action_V111_sample_current",
+            104,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              188,
+              630
+            ],
+            [
+              190,
+              630
+            ],
+            [
+              191,
+              630
+            ],
+            [
+              248,
+              630
+            ],
+            [
+              249,
+              630
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            105,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              188,
+              630
+            ],
+            [
+              190,
+              630
+            ],
+            [
+              191,
+              630
+            ],
+            [
+              248,
+              630
+            ],
+            [
+              249,
+              630
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            123,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              93,
+              695
+            ],
+            [
+              98,
+              695
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            124,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              93,
+              695
+            ],
+            [
+              98,
+              695
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            125,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              93,
+              695
+            ],
+            [
+              98,
+              695
+            ]
+          ]
+        }
+      ]
+    },
+    "Right feelers / Combed hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 32,
+      "examples": [
+        {
+          "sample": [
+            "idle-loop",
+            49,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              93,
+              390
+            ],
+            [
+              98,
+              390
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            50,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              93,
+              390
+            ],
+            [
+              98,
+              390
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            51,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              93,
+              390
+            ],
+            [
+              98,
+              390
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            52,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              93,
+              390
+            ],
+            [
+              98,
+              390
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            53,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              93,
+              390
+            ],
+            [
+              98,
+              390
+            ]
+          ]
+        }
+      ]
+    },
+    "Right feelers / Crown": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Field jacket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Left chart pouch": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Left leg straps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Left lesser wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Left long wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Pollen": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Profile": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Right leg straps": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Right lesser wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Right long wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Side locks": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 699,
+      "examples": [
+        {
+          "sample": [
+            "action_V111_sample_current",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              9,
+              10
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              9,
+              10
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              9,
+              10
+            ],
+            [
+              200,
+              22
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              9,
+              10
+            ],
+            [
+              200,
+              22
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V111_sample_current",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              9,
+              10
+            ],
+            [
+              186,
+              18
+            ],
+            [
+              189,
+              18
+            ],
+            [
+              200,
+              22
+            ]
+          ]
+        }
+      ]
+    },
+    "Right feelers / Vented stock": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right feelers / Wing sockets": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    }
+  },
+  "moving_named_sections": 3,
+  "all_named_sections": 28,
+  "section_pairs": 78,
+  "pair_pose_count": 63102,
+  "scope": "Discrete Blender BVH on all live-moving named sections versus every named section at each authored/candidate 60 Hz pair; not continuous collision detection."
+}

@@ -1,0 +1,488 @@
+{
+  "10m": {
+    "path": "rigged/311.glb",
+    "sha256": "81449b5b12bd6f008246629a6986ed54b117e735f3a74f0b97cfffcc49a918c5",
+    "triangles": 17131,
+    "vertices": 27089,
+    "bytes": 2307840,
+    "materials": 3,
+    "mesh_nodes": 24,
+    "primitives": 30,
+    "clips": {
+      "action_311_line_reach": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 55,
+    "joint_names": [
+      "root",
+      "hips",
+      "front",
+      "rear",
+      "Seat",
+      "spine",
+      "chest",
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L",
+      "fore_root.R",
+      "fore_mid.R",
+      "fore_tip.R",
+      "hind_root.L",
+      "hind_mid.L",
+      "hind_tip.L",
+      "hind_root.R",
+      "hind_mid.R",
+      "hind_tip.R",
+      "neck",
+      "head",
+      "braid.L",
+      "braid.R",
+      "ear.L",
+      "ear.R",
+      "feel.L",
+      "feel.R",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 2.9802322387695312e-08,
+    "max_influences": 2,
+    "zero_uv_area_triangles": 0,
+    "membrane_textures": {
+      "Left inner wing.001": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      },
+      "Left outer wing.001": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      },
+      "Right inner wing.001": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      },
+      "Right outer wing.001": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      }
+    }
+  },
+  "40m": {
+    "path": "lod/40m/311.glb",
+    "sha256": "0810c895ca72c69618fa2854b0dc2a09280b4fe1e2c096b5be4235bf35dd658a",
+    "triangles": 4889,
+    "vertices": 7368,
+    "bytes": 944800,
+    "materials": 2,
+    "mesh_nodes": 5,
+    "primitives": 5,
+    "clips": {
+      "action_311_line_reach": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 55,
+    "joint_names": [
+      "root",
+      "hips",
+      "front",
+      "rear",
+      "Seat",
+      "spine",
+      "chest",
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L",
+      "fore_root.R",
+      "fore_mid.R",
+      "fore_tip.R",
+      "hind_root.L",
+      "hind_mid.L",
+      "hind_tip.L",
+      "hind_root.R",
+      "hind_mid.R",
+      "hind_tip.R",
+      "neck",
+      "head",
+      "braid.L",
+      "braid.R",
+      "ear.L",
+      "ear.R",
+      "feel.L",
+      "feel.R",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 1.1362135410308838e-07,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "membrane_textures": {
+      "Left inner wing membrane": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      },
+      "Left outer wing membrane": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      },
+      "Right inner wing membrane": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      },
+      "Right outer wing membrane": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      }
+    },
+    "reduction_pct": 71.46109392329694,
+    "python_command_output": [
+      "PASS 311 | 55 joints | 7368 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "311",
+      "file": "lod/40m/311.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 55,
+      "weighted_joints": 41,
+      "meshes": 5,
+      "vertices": 7368,
+      "clips": {
+        "action_311_line_reach": {
+          "seconds": 2.133,
+          "deform_m": 0.8074,
+          "shift_m": 0.7377
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0612,
+          "shift_m": 0.0644
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.4222,
+          "shift_m": 0.4115
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.338,
+          "shift_m": 0.8523,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.2945,
+          "shift_m": 0.2687
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "311.glb  55 bones  5 meshes  action_311_line_reach 77\u00b0, idle-loop 4\u00b0 loop, run-loop 38\u00b0 loop, turn 90\u00b0, walk-loop 24\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ],
+    "godot_material_check": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "MEMBRANE Left inner wing membrane skin=true texture=(256.0, 1024.0) alpha_depth_prepass=true double_sided=true",
+      "MEMBRANE Left outer wing membrane skin=true texture=(256.0, 1024.0) alpha_depth_prepass=true double_sided=true",
+      "MEMBRANE Right inner wing membrane skin=true texture=(256.0, 1024.0) alpha_depth_prepass=true double_sided=true",
+      "MEMBRANE Right outer wing membrane skin=true texture=(256.0, 1024.0) alpha_depth_prepass=true double_sided=true"
+    ]
+  },
+  "120m": {
+    "path": "lod/120m/311.glb",
+    "sha256": "8e50b99a61bd5adb4ea376ddab8f7c111e18c3f1429adae37afca3ab7b5f5cb1",
+    "triangles": 898,
+    "vertices": 1101,
+    "bytes": 520492,
+    "materials": 2,
+    "mesh_nodes": 5,
+    "primitives": 5,
+    "clips": {
+      "action_311_line_reach": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 55,
+    "joint_names": [
+      "root",
+      "hips",
+      "front",
+      "rear",
+      "Seat",
+      "spine",
+      "chest",
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L",
+      "fore_root.R",
+      "fore_mid.R",
+      "fore_tip.R",
+      "hind_root.L",
+      "hind_mid.L",
+      "hind_tip.L",
+      "hind_root.R",
+      "hind_mid.R",
+      "hind_tip.R",
+      "neck",
+      "head",
+      "braid.L",
+      "braid.R",
+      "ear.L",
+      "ear.R",
+      "feel.L",
+      "feel.R",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "GripL",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "GripR",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "Sole.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "Sole.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 1.0244548320770264e-07,
+    "max_influences": 3,
+    "zero_uv_area_triangles": 0,
+    "membrane_textures": {
+      "Left inner wing membrane": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      },
+      "Left outer wing membrane": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      },
+      "Right inner wing membrane": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      },
+      "Right outer wing membrane": {
+        "rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+        "alpha_minmax": [
+          50,
+          245
+        ],
+        "pixels": [
+          256,
+          1024
+        ]
+      }
+    },
+    "reduction_pct": 94.75804097834335,
+    "python_command_output": [
+      "PASS 311 | 55 joints | 1101 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "311",
+      "file": "lod/120m/311.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 55,
+      "weighted_joints": 41,
+      "meshes": 5,
+      "vertices": 1101,
+      "clips": {
+        "action_311_line_reach": {
+          "seconds": 2.133,
+          "deform_m": 0.8074,
+          "shift_m": 0.7377
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0612,
+          "shift_m": 0.0644
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.4121,
+          "shift_m": 0.4058
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.2886,
+          "shift_m": 0.8523,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.2872,
+          "shift_m": 0.2658
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "311.glb  55 bones  5 meshes  action_311_line_reach 77\u00b0, idle-loop 4\u00b0 loop, run-loop 38\u00b0 loop, turn 90\u00b0, walk-loop 24\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ],
+    "godot_material_check": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "MEMBRANE Left inner wing membrane skin=true texture=(256.0, 1024.0) alpha_depth_prepass=true double_sided=true",
+      "MEMBRANE Left outer wing membrane skin=true texture=(256.0, 1024.0) alpha_depth_prepass=true double_sided=true",
+      "MEMBRANE Right inner wing membrane skin=true texture=(256.0, 1024.0) alpha_depth_prepass=true double_sided=true",
+      "MEMBRANE Right outer wing membrane skin=true texture=(256.0, 1024.0) alpha_depth_prepass=true double_sided=true"
+    ]
+  }
+}

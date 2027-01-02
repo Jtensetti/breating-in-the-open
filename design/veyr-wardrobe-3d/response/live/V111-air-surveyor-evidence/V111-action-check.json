@@ -1,0 +1,654 @@
+{
+  "id": "V111",
+  "title": "The Air Surveyor",
+  "sha256": "483d73deb0cad7b3a7d4e265bbc348ca31462706d1e954dbf2400cfa2afb7c5d",
+  "clip": "action_V111_sample_current",
+  "capture_frames_60hz": 129,
+  "source_pose_report_sha256": "a0172cb8580ec7e11af5977e372d0a817ed98c034d9c7085f7ffb0791d7be094",
+  "ascent": {
+    "hips_vertical_displacement_range_mm": [
+      -2.76106595993042,
+      2.7611255645751953
+    ],
+    "peak_frame_60hz": 32
+  },
+  "wing_span": {
+    "captured": {
+      "authored": {
+        "minimum_mm": 596.0153198242188,
+        "maximum_mm": 1535.040771484375,
+        "maximum_frame_60hz": 84
+      },
+      "live": {
+        "minimum_mm": 596.0153198242188,
+        "maximum_mm": 1535.040771484375,
+        "maximum_frame_60hz": 84
+      }
+    },
+    "source_30hz_range_mm": [
+      596.024,
+      1535.041
+    ]
+  },
+  "live_section_peak_delta_mm": {
+    "Topknot": 0.9090591669082642,
+    "Left feelers": 2.666349172592163,
+    "Right feelers": 2.7075557708740234
+  },
+  "clearance": {
+    "Topknot / Altimeter": {
+      "authored": {
+        "minimum_mm": 19.732105895574687,
+        "minimum_frame_60hz": 85,
+        "maximum_mm": 19.732281363032076
+      },
+      "live": {
+        "minimum_mm": 19.732105895574687,
+        "minimum_frame_60hz": 85,
+        "maximum_mm": 19.732281363032076
+      }
+    },
+    "Topknot / Combed hair": {
+      "authored": {
+        "minimum_mm": 2.224773335554817,
+        "minimum_frame_60hz": 118,
+        "maximum_mm": 2.468442440149137
+      },
+      "live": {
+        "minimum_mm": 2.2162194826203394,
+        "minimum_frame_60hz": 118,
+        "maximum_mm": 2.468442440149137
+      }
+    },
+    "Topknot / Crown": {
+      "authored": {
+        "minimum_mm": 2.2641508483130717,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 2.332716664397378
+      },
+      "live": {
+        "minimum_mm": 2.2613589132235754,
+        "minimum_frame_60hz": 46,
+        "maximum_mm": 2.3321227593069676
+      }
+    },
+    "Topknot / Vented stock": {
+      "authored": {
+        "minimum_mm": 137.20703024990812,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 162.17748656051467
+      },
+      "live": {
+        "minimum_mm": 137.20703024990812,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 162.17748656051467
+      }
+    },
+    "Topknot / Wing sockets": {
+      "authored": {
+        "minimum_mm": 224.23597056664758,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 258.29780030696764
+      },
+      "live": {
+        "minimum_mm": 224.23597056664758,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 258.29780030696764
+      }
+    },
+    "Topknot / Left long wing": {
+      "authored": {
+        "minimum_mm": 259.3761501866298,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 287.4926860755161
+      },
+      "live": {
+        "minimum_mm": 259.3761501866298,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 287.4926860755161
+      }
+    },
+    "Topknot / Left lesser wing": {
+      "authored": {
+        "minimum_mm": 285.82198035209217,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 321.90193368352635
+      },
+      "live": {
+        "minimum_mm": 285.82198035209217,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 321.90193368352635
+      }
+    },
+    "Topknot / Right long wing": {
+      "authored": {
+        "minimum_mm": 245.69539201602586,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 287.37649188516866
+      },
+      "live": {
+        "minimum_mm": 245.69539201602586,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 287.37649188516866
+      }
+    },
+    "Topknot / Right lesser wing": {
+      "authored": {
+        "minimum_mm": 277.78360809065737,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 322.43245358514133
+      },
+      "live": {
+        "minimum_mm": 277.78360809065737,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 322.43245358514133
+      }
+    },
+    "Left feelers / Altimeter": {
+      "authored": {
+        "minimum_mm": 5.023208363245192,
+        "minimum_frame_60hz": 104,
+        "maximum_mm": 5.594529827061654
+      },
+      "live": {
+        "minimum_mm": 4.850725134719581,
+        "minimum_frame_60hz": 128,
+        "maximum_mm": 5.901482463165712
+      }
+    },
+    "Left feelers / Combed hair": {
+      "authored": {
+        "minimum_mm": 7.0549756820633185,
+        "minimum_frame_60hz": 108,
+        "maximum_mm": 7.069566123499719
+      },
+      "live": {
+        "minimum_mm": 7.055414510321602,
+        "minimum_frame_60hz": 1,
+        "maximum_mm": 7.073063250845707
+      }
+    },
+    "Left feelers / Crown": {
+      "authored": {
+        "minimum_mm": 11.13076343903123,
+        "minimum_frame_60hz": 120,
+        "maximum_mm": 11.418587217999127
+      },
+      "live": {
+        "minimum_mm": 11.120206306872497,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 11.429984231906893
+      }
+    },
+    "Left feelers / Vented stock": {
+      "authored": {
+        "minimum_mm": 118.01673505096147,
+        "minimum_frame_60hz": 46,
+        "maximum_mm": 124.1338207438947
+      },
+      "live": {
+        "minimum_mm": 119.6101596817454,
+        "minimum_frame_60hz": 46,
+        "maximum_mm": 124.90428205192454
+      }
+    },
+    "Left feelers / Wing sockets": {
+      "authored": {
+        "minimum_mm": 236.79126810756085,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 275.7152134888668
+      },
+      "live": {
+        "minimum_mm": 238.49731918739624,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 275.7685913161675
+      }
+    },
+    "Left feelers / Left long wing": {
+      "authored": {
+        "minimum_mm": 269.1313568279045,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 321.2524758422574
+      },
+      "live": {
+        "minimum_mm": 270.7882155564602,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 321.3017533681635
+      }
+    },
+    "Left feelers / Left lesser wing": {
+      "authored": {
+        "minimum_mm": 326.7251471309027,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 371.2941800578239
+      },
+      "live": {
+        "minimum_mm": 328.3214914466483,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 371.3335550380781
+      }
+    },
+    "Left feelers / Right long wing": {
+      "authored": {
+        "minimum_mm": 335.23985088109805,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 359.40131298333733
+      },
+      "live": {
+        "minimum_mm": 335.3395292755352,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 359.4068841256019
+      }
+    },
+    "Left feelers / Right lesser wing": {
+      "authored": {
+        "minimum_mm": 364.2399344444468,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 392.3728497347538
+      },
+      "live": {
+        "minimum_mm": 364.360890336721,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 392.3892732790956
+      }
+    },
+    "Right feelers / Altimeter": {
+      "authored": {
+        "minimum_mm": 85.3316535662896,
+        "minimum_frame_60hz": 68,
+        "maximum_mm": 85.33167941035813
+      },
+      "live": {
+        "minimum_mm": 85.3316535662896,
+        "minimum_frame_60hz": 68,
+        "maximum_mm": 85.33167941035813
+      }
+    },
+    "Right feelers / Combed hair": {
+      "authored": {
+        "minimum_mm": 6.980646935677362,
+        "minimum_frame_60hz": 3,
+        "maximum_mm": 6.989504451112496
+      },
+      "live": {
+        "minimum_mm": 6.981913430195274,
+        "minimum_frame_60hz": 4,
+        "maximum_mm": 6.991668958133238
+      }
+    },
+    "Right feelers / Crown": {
+      "authored": {
+        "minimum_mm": 11.16425962514438,
+        "minimum_frame_60hz": 10,
+        "maximum_mm": 11.578777061255368
+      },
+      "live": {
+        "minimum_mm": 11.1942339584635,
+        "minimum_frame_60hz": 128,
+        "maximum_mm": 11.58668093306899
+      }
+    },
+    "Right feelers / Vented stock": {
+      "authored": {
+        "minimum_mm": 121.3627868086112,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 126.06591098547351
+      },
+      "live": {
+        "minimum_mm": 122.45728231327759,
+        "minimum_frame_60hz": 84,
+        "maximum_mm": 127.52460143449606
+      }
+    },
+    "Right feelers / Wing sockets": {
+      "authored": {
+        "minimum_mm": 273.94503245741873,
+        "minimum_frame_60hz": 116,
+        "maximum_mm": 281.83932715292667
+      },
+      "live": {
+        "minimum_mm": 274.0208802591478,
+        "minimum_frame_60hz": 116,
+        "maximum_mm": 281.9833231405239
+      }
+    },
+    "Right feelers / Left long wing": {
+      "authored": {
+        "minimum_mm": 353.68822925841135,
+        "minimum_frame_60hz": 86,
+        "maximum_mm": 361.90914874281896
+      },
+      "live": {
+        "minimum_mm": 353.73701444515183,
+        "minimum_frame_60hz": 86,
+        "maximum_mm": 362.0242564857524
+      }
+    },
+    "Right feelers / Left lesser wing": {
+      "authored": {
+        "minimum_mm": 387.08755996524854,
+        "minimum_frame_60hz": 86,
+        "maximum_mm": 395.27895108534653
+      },
+      "live": {
+        "minimum_mm": 387.1494635168246,
+        "minimum_frame_60hz": 86,
+        "maximum_mm": 395.4113730083841
+      }
+    },
+    "Right feelers / Right long wing": {
+      "authored": {
+        "minimum_mm": 316.8180218905028,
+        "minimum_frame_60hz": 88,
+        "maximum_mm": 324.78127961240705
+      },
+      "live": {
+        "minimum_mm": 316.91536391508515,
+        "minimum_frame_60hz": 88,
+        "maximum_mm": 324.961349624051
+      }
+    },
+    "Right feelers / Right lesser wing": {
+      "authored": {
+        "minimum_mm": 366.72457780018556,
+        "minimum_frame_60hz": 88,
+        "maximum_mm": 374.5429578910714
+      },
+      "live": {
+        "minimum_mm": 366.8130475559248,
+        "minimum_frame_60hz": 88,
+        "maximum_mm": 374.7112792063237
+      }
+    }
+  },
+  "wing_action_clearance": {
+    "Left long wing / Vented stock": {
+      "authored": {
+        "minimum_mm": 85.07507505810831,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 87.02238335175387
+      },
+      "live": {
+        "minimum_mm": 85.07507505810831,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 87.02238335175387
+      }
+    },
+    "Left long wing / Field jacket": {
+      "authored": {
+        "minimum_mm": 213.69487403487437,
+        "minimum_frame_60hz": 108,
+        "maximum_mm": 213.90707084244502
+      },
+      "live": {
+        "minimum_mm": 213.69487403487437,
+        "minimum_frame_60hz": 108,
+        "maximum_mm": 213.90707084244502
+      }
+    },
+    "Left long wing / Left chart pouch": {
+      "authored": {
+        "minimum_mm": 254.50244115671495,
+        "minimum_frame_60hz": 6,
+        "maximum_mm": 280.735508697061
+      },
+      "live": {
+        "minimum_mm": 254.50244115671495,
+        "minimum_frame_60hz": 6,
+        "maximum_mm": 280.735508697061
+      }
+    },
+    "Left long wing / Shoulders and continuous sleeves": {
+      "authored": {
+        "minimum_mm": 84.34780045481841,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 84.73890647263731
+      },
+      "live": {
+        "minimum_mm": 84.34780045481841,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 84.73890647263731
+      }
+    },
+    "Left lesser wing / Vented stock": {
+      "authored": {
+        "minimum_mm": 119.92784040417376,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 121.75295853260708
+      },
+      "live": {
+        "minimum_mm": 119.92784040417376,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 121.75295853260708
+      }
+    },
+    "Left lesser wing / Field jacket": {
+      "authored": {
+        "minimum_mm": 262.7601931721685,
+        "minimum_frame_60hz": 96,
+        "maximum_mm": 262.96027068486455
+      },
+      "live": {
+        "minimum_mm": 262.7601931721685,
+        "minimum_frame_60hz": 96,
+        "maximum_mm": 262.96027068486455
+      }
+    },
+    "Left lesser wing / Left chart pouch": {
+      "authored": {
+        "minimum_mm": 300.83571913433553,
+        "minimum_frame_60hz": 6,
+        "maximum_mm": 329.3372893217829
+      },
+      "live": {
+        "minimum_mm": 300.83571913433553,
+        "minimum_frame_60hz": 6,
+        "maximum_mm": 329.3372893217829
+      }
+    },
+    "Left lesser wing / Shoulders and continuous sleeves": {
+      "authored": {
+        "minimum_mm": 107.45537588259378,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 107.89767877325289
+      },
+      "live": {
+        "minimum_mm": 107.45537588259378,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 107.89767877325289
+      }
+    },
+    "Right long wing / Vented stock": {
+      "authored": {
+        "minimum_mm": 85.07505455519195,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 87.02239228080191
+      },
+      "live": {
+        "minimum_mm": 85.07505455519195,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 87.02239228080191
+      }
+    },
+    "Right long wing / Field jacket": {
+      "authored": {
+        "minimum_mm": 208.97639022364285,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 210.01687728434047
+      },
+      "live": {
+        "minimum_mm": 208.97639022364285,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 210.01687728434047
+      }
+    },
+    "Right long wing / Left chart pouch": {
+      "authored": {
+        "minimum_mm": 396.50036061313574,
+        "minimum_frame_60hz": 6,
+        "maximum_mm": 412.84030172272725
+      },
+      "live": {
+        "minimum_mm": 396.50036061313574,
+        "minimum_frame_60hz": 6,
+        "maximum_mm": 412.84030172272725
+      }
+    },
+    "Right long wing / Shoulders and continuous sleeves": {
+      "authored": {
+        "minimum_mm": 84.34780253135253,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 84.73891733516696
+      },
+      "live": {
+        "minimum_mm": 84.34780253135253,
+        "minimum_frame_60hz": 48,
+        "maximum_mm": 84.73891733516696
+      }
+    },
+    "Right lesser wing / Vented stock": {
+      "authored": {
+        "minimum_mm": 119.927858240684,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 121.75297526501922
+      },
+      "live": {
+        "minimum_mm": 119.927858240684,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 121.75297526501922
+      }
+    },
+    "Right lesser wing / Field jacket": {
+      "authored": {
+        "minimum_mm": 260.51467911653464,
+        "minimum_frame_60hz": 12,
+        "maximum_mm": 261.27466125155877
+      },
+      "live": {
+        "minimum_mm": 260.51467911653464,
+        "minimum_frame_60hz": 12,
+        "maximum_mm": 261.27466125155877
+      }
+    },
+    "Right lesser wing / Left chart pouch": {
+      "authored": {
+        "minimum_mm": 380.2822729686368,
+        "minimum_frame_60hz": 6,
+        "maximum_mm": 404.44627916184675
+      },
+      "live": {
+        "minimum_mm": 380.2822729686368,
+        "minimum_frame_60hz": 6,
+        "maximum_mm": 404.44627916184675
+      }
+    },
+    "Right lesser wing / Shoulders and continuous sleeves": {
+      "authored": {
+        "minimum_mm": 107.45540026046163,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 107.89764617748503
+      },
+      "live": {
+        "minimum_mm": 107.45540026046163,
+        "minimum_frame_60hz": 50,
+        "maximum_mm": 107.89764617748503
+      }
+    },
+    "Left long wing / Left lesser wing": {
+      "authored": {
+        "minimum_mm": 13.085749491928173,
+        "minimum_frame_60hz": 114,
+        "maximum_mm": 50.90357441114992
+      },
+      "live": {
+        "minimum_mm": 13.085749491928173,
+        "minimum_frame_60hz": 114,
+        "maximum_mm": 50.90357441114992
+      }
+    },
+    "Left long wing / Right long wing": {
+      "authored": {
+        "minimum_mm": 159.31801876659503,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 167.58466494048227
+      },
+      "live": {
+        "minimum_mm": 159.31801876659503,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 167.58466494048227
+      }
+    },
+    "Left long wing / Right lesser wing": {
+      "authored": {
+        "minimum_mm": 125.91109536180622,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 140.01752672597448
+      },
+      "live": {
+        "minimum_mm": 125.91109536180622,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 140.01752672597448
+      }
+    },
+    "Left lesser wing / Right long wing": {
+      "authored": {
+        "minimum_mm": 125.91108793036213,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 140.01752543513075
+      },
+      "live": {
+        "minimum_mm": 125.91108793036213,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 140.01752543513075
+      }
+    },
+    "Left lesser wing / Right lesser wing": {
+      "authored": {
+        "minimum_mm": 88.47186281658848,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 93.80550557398858
+      },
+      "live": {
+        "minimum_mm": 88.47186281658848,
+        "minimum_frame_60hz": 122,
+        "maximum_mm": 93.80550557398858
+      }
+    },
+    "Right long wing / Right lesser wing": {
+      "authored": {
+        "minimum_mm": 13.085809410739728,
+        "minimum_frame_60hz": 114,
+        "maximum_mm": 50.90356846734565
+      },
+      "live": {
+        "minimum_mm": 13.085809410739728,
+        "minimum_frame_60hz": 114,
+        "maximum_mm": 50.90356846734565
+      }
+    }
+  },
+  "ownership": {
+    "live": "crest, feel.L, feel.R only",
+    "animator": "all four wing chains/roots, back sockets, collar, instrument, jacket, sleeves, pouch and body action",
+    "max_animator_owned_vertex_delta_mm": 0.0
+  },
+  "source_checks": {
+    "pouch_gap_mm": [
+      254.502,
+      280.735
+    ],
+    "collar_gap_mm": [
+      84.687,
+      86.099
+    ],
+    "skin_gap_mm": [
+      82.779,
+      83.081
+    ],
+    "pouch_depth_mm": [
+      121.632,
+      212.927
+    ]
+  },
+  "scope": "Discrete exact-topology 60 Hz measurement. Wing socket junctions are intentional authored attachments; no force, alpha-order, or continuous collision claim."
+}

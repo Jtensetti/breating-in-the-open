@@ -1,0 +1,60 @@
+{
+  "id": "413",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "920eba2db381be3d31e6389f573dafa9e26a4cb9acd1f11eff8f8a589563e8a8",
+  "evidence": {
+    "clips": {
+      "action_413_sledge": {
+        "seconds": 2.133,
+        "deform_m": 0.4833,
+        "shift_m": 0.3407
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0276,
+        "shift_m": 0.0402
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.215,
+        "shift_m": 0.2841
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1473,
+        "shift_m": 0.4704,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1355,
+        "shift_m": 0.1864
+      }
+    },
+    "action": "action_413_sledge",
+    "frame": 58,
+    "lowest_sole_m": {
+      "idle-loop": [
+        0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        5e-05
+      ],
+      "run-loop": [
+        -0.0,
+        0.00187
+      ],
+      "turn": [
+        -0.0,
+        5e-05
+      ],
+      "action_413_sledge": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

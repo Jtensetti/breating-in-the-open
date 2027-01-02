@@ -1,0 +1,144 @@
+{
+  "id": "722",
+  "scenario": "gust",
+  "sha256": "7f1328dee2a5cf78942c10cacb9b75864b0c79191b787f55a23d66392e7d88fc",
+  "poses": 809,
+  "pair_pose_count": 132676,
+  "backoffs": 24,
+  "unsafe_base": 0,
+  "scope": "Introduced pair contacts only, point guards before triangle fitting",
+  "pairs": {
+    "Right riding skirt / Shoulders and continuous sleeves": {
+      "authored": 49,
+      "candidate": 51,
+      "introduced": 2,
+      "changed_triangle_pairs": 50,
+      "peaks": [
+        {
+          "sample": [
+            "action_722_mount",
+            48,
+            2
+          ],
+          "triangle_pair_count": 6
+        },
+        {
+          "sample": [
+            "action_722_mount",
+            49,
+            2
+          ],
+          "triangle_pair_count": 20
+        },
+        {
+          "sample": [
+            "action_722_mount",
+            50,
+            2
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "action_722_mount",
+            51,
+            2
+          ],
+          "triangle_pair_count": 30
+        }
+      ],
+      "introduced_samples": [
+        {
+          "sample": [
+            "action_722_mount",
+            48,
+            2
+          ],
+          "triangle_pairs": [
+            [
+              166,
+              1052
+            ],
+            [
+              166,
+              1053
+            ],
+            [
+              166,
+              1055
+            ],
+            [
+              166,
+              1084
+            ],
+            [
+              166,
+              1086
+            ],
+            [
+              166,
+              1087
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "crossfade",
+            287,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              133,
+              1054
+            ],
+            [
+              133,
+              1055
+            ],
+            [
+              133,
+              1057
+            ],
+            [
+              133,
+              1086
+            ],
+            [
+              133,
+              1088
+            ],
+            [
+              133,
+              1089
+            ],
+            [
+              166,
+              1052
+            ],
+            [
+              166,
+              1053
+            ],
+            [
+              166,
+              1055
+            ],
+            [
+              166,
+              1084
+            ],
+            [
+              166,
+              1086
+            ],
+            [
+              166,
+              1087
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

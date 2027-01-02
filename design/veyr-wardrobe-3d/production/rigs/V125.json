@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V125",
+    "errors": [],
+    "warnings": [],
+    "joints": 44,
+    "weighted_joints": 36,
+    "meshes": 32,
+    "vertices": 14780,
+    "clips": {
+      "action_V125_launch": {
+        "seconds": 2.133,
+        "deform_m": 0.4027,
+        "shift_m": 0.3985
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0267,
+        "shift_m": 0.0524
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.44,
+        "shift_m": 0.4963
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1652,
+        "shift_m": 0.656,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3243,
+        "shift_m": 0.3166
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V125.png": "cd4365dc017878290fdb3acff920271c94b6c84a92483a4ea4a9d933e713e232",
+    "production/poses/V125.json": "6600efc80fb11768fab008bd46bb8b617dc57fcbaf60b3502a5a3b22e64a76eb",
+    "rigged/V125.glb": "911c5b79b2016d0c7ac14c3a8f80f870bf38cc6d1eba7e4201b39b591c938456"
+  },
+  "godot": "V125.glb  44 bones  32 meshes  action_V125_launch 75°, idle-loop 4° loop, run-loop 56° loop, turn 90°, walk-loop 33° loop"
+}

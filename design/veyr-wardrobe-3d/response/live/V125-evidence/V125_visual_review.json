@@ -1,0 +1,19 @@
+{
+  "id": "V125",
+  "concept_sha256": "03275ef077244d78e1fdc3f5a048c4d948170b5c8e87a98c052d1c3548df8a63",
+  "comparison": "Exact concept plate beside exact rigged-GLB authored/live offline proxy at one selected launch-action pose; authored/live use identical cameras.",
+  "approval": "Response-only inspection evidence, not visual approval of the source model.",
+  "observed_deviations": [
+    "The rig keeps the concept's left saffron sleeve, black running suit, split long vest, silver horn plates and asymmetric spring-steel lower leg.",
+    "The source silhouette is more compact and faceted than the concept, with simplified voile folds, vest seam work, facial modelling and horn-plate detail.",
+    "The concept's rear view contradicts the front by switching the sleeve; the rig correctly follows the front and keeps saffron on the wearer's left.",
+    "The offline proxy does not reproduce engine alpha sorting, fabric translucency, wetness, frozen-state shading or target-renderer effects."
+  ],
+  "review_targets": [
+    "saffron sleeve against left inner arm, fitted torso and vest panels",
+    "sleeve sweep relative to both horns and raised collar",
+    "animator-owned spring leaves, socket, axle and left shoe",
+    "right ankle extension during the first two launch strides"
+  ],
+  "scope_limit": "Response-only offline evidence; no Godot GPU, continuous collision, physical spring load, client or hardware-performance claim."
+}

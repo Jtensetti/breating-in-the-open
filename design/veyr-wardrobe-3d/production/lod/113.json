@@ -1,0 +1,30 @@
+{
+  "id": "113",
+  "close_sha256": "84751a88b0c2d0ccc5a9b638803e1cdcaad3d3138f6fca864d654e93491b7949",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "3d60cc1b28225c03f6e0bc6b15f57c401648178d02f42e9d2da13cf24ce3e636",
+      "triangles": 4797,
+      "bytes": 787536
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "abc71bc564c9a4405dbfa642b591672206d79122c57d71c4fa32d6d3ac0eaaff",
+      "triangles": 900,
+      "bytes": 414156
+    }
+  },
+  "validation": "lod/evidence/113-validation.json",
+  "silhouette": "lod/evidence/113-silhouettes.json",
+  "render": "lod/evidence/113-silhouettes.jpg",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/113-switch.json",
+  "scope": "Standalone individually fitted distance models, re-imported pose comparison and isolated Python/Godot motion and distance switch continuity. No live cloth or rendered crowd benchmark.",
+  "evidence_sha256": {
+    "lod/evidence/113-validation.json": "025e3da8a10e8a873f3d8fc6458d894b85e6747ba4ff930b1b2f21cb6d994374",
+    "lod/evidence/113-silhouettes.json": "e17944c7a6fcda71f6506118c98a03f890918cb4b93603d25a3295b4f563daf6",
+    "lod/evidence/113-silhouettes.jpg": "da4b638294e7de276d68c66f1dfadd5a16f08c13321a756b5d84c2b13a2d367a",
+    "lod/evidence/113-switch.json": "8610477441e65073526f78562bea5d1d2854f22f359022bc3dfe56037c7786bb"
+  }
+}

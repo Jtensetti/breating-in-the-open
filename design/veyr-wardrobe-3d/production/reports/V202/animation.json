@@ -1,0 +1,60 @@
+{
+  "id": "V202",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "dcf0f2db81cdce50846a1efa97d489b9aaa6058130ac204dafa1c7cf96608346",
+  "evidence": {
+    "clips": {
+      "action_V202_wedding_curl": {
+        "seconds": 2.133,
+        "deform_m": 0.3539,
+        "shift_m": 0.3919
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0924,
+        "shift_m": 0.0705
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1977,
+        "shift_m": 0.2349
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0966,
+        "shift_m": 0.5052,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1276,
+        "shift_m": 0.1509
+      }
+    },
+    "action": "action_V202_wedding_curl",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        -0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00068
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_V202_wedding_curl": [
+        -0.0,
+        -0.0
+      ]
+    }
+  }
+}

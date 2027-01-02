@@ -1,0 +1,30 @@
+{
+  "id": "V402",
+  "close_sha256": "64a31476e66cda5d29143bc730a2d8b28f8796a73f56792cdb61a028ffa6ccce",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "1b08afe102f7fdc876f6a8e7c5a5028d11a5279e761bfcf25e29f2357c05797a",
+      "triangles": 4999,
+      "bytes": 709584
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "d3297bd24434a5794cbe9183af769d50f4d96617795d2432cd421aa8ad8dd866",
+      "triangles": 860,
+      "bytes": 399796
+    }
+  },
+  "validation": "lod/evidence/V402-validation.json",
+  "silhouette": "lod/evidence/V402-silhouettes.json",
+  "render": "lod/evidence/V402-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V402-silhouettes.json",
+  "switch_measurements": "lod/evidence/V402-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Tea at the Customs House. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V402-validation.json": "cc340ea481f9b9300ca34e485d2b10940515ac2aac0642c34936b884cca7623e",
+    "lod/evidence/V402-silhouettes.json": "51026048393c46b8f18845d576974001802a6f644d96b8ce6ce9e1c3d5d50b6e",
+    "lod/evidence/V402-silhouettes.jpg": "3d26422de742db449b3fd8c39f4f32913d9f92a143955f848ef4147693ecc819"
+  }
+}

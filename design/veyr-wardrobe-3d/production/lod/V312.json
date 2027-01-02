@@ -1,0 +1,30 @@
+{
+  "id": "V312",
+  "close_sha256": "6d79b573df2398a7cb9e0da8210cd6836e34294562e59b0a9271375b137f747d",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "10fa79c01ce94b6da8d35405cc2125e3ee1484d5078fdbcd08cdd7ae3e702d0a",
+      "triangles": 5000,
+      "bytes": 621892
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "85f0c0f386319ecc1a9379718b5a4cf858e064c8cea0e63c3385083fbbed1cc0",
+      "triangles": 900,
+      "bytes": 243432
+    }
+  },
+  "validation": "lod/evidence/V312-validation.json",
+  "silhouette": "lod/evidence/V312-silhouettes.json",
+  "render": "lod/evidence/V312-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V312-silhouettes.json",
+  "switch_measurements": "lod/evidence/V312-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Organ Bellows Treader at Dawn. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V312-validation.json": "95f8c7a71bb5252e916f84e3c78d7cf572c9c4e2e18c978bcb85b5ce385292cb",
+    "lod/evidence/V312-silhouettes.json": "39515d68068319a9e7f5bc5a8d52cd8fdf81a3b56e3c564aa35cf561b4b1cea2",
+    "lod/evidence/V312-silhouettes.jpg": "f9a975fbce068f8fe3d24e85c9891b4413451faf0bd6a3b50ee81196a369464f"
+  }
+}

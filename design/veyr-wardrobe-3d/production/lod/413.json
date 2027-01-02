@@ -1,0 +1,36 @@
+{
+  "id": "413",
+  "close_sha256": "920eba2db381be3d31e6389f573dafa9e26a4cb9acd1f11eff8f8a589563e8a8",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "99600070b313493ac55749e12fcbba1c5b170fe340868a197b09cd3bd0620c7f",
+      "triangles": 4419,
+      "bytes": 636460
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a0a674ac3784b367daf31b6a2bb16bf895b74848f3c1cfbb24b04d9a659f8abb",
+      "triangles": 896,
+      "bytes": 343844
+    }
+  },
+  "validation": "lod/evidence/413-validation.json",
+  "silhouette": "lod/evidence/413-silhouettes.json",
+  "render": "lod/evidence/413-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/413-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/413-switch.json",
+  "hood_measurements": "lod/evidence/413-hood.json",
+  "godot_hood": "lod/evidence/413-hood-godot.json",
+  "scope": "Skeld Watch Shadowfolk child: individually fitted snow coat, contrasting trims and triangular harness, mustard hood with named manual folds, ivory aperture mask, raised rear satchel, mittened hands and repaired trousers. 32 geometric silhouette comparisons per tier with nine enlarged posed views. 14 selected original surface pairs x 227 samples per tier, no observed overlaps; no sledge proxy crossings; 18 state/frame/tier hood samples and sightline probes. Exact 600 channels, 40 joints, five Godot imported clips and 16 switches; both manual hood morphs reimported and mutable. Reduced far coat relief, eye, gathered trousers and seat clearance approximation; no full weather collision, continuous hood transition, GPU performance or client approval.",
+  "evidence_sha256": {
+    "lod/evidence/413-validation.json": "91149dfa1bdbb19578fdf09f946694fb96292d97b3399b3539154a15c314876c",
+    "lod/evidence/413-silhouettes.json": "2c39a9f3de691b3c23b0b0f0d00804784b265809fa6f2dcb8677e1168525e9ad",
+    "lod/evidence/413-silhouettes.jpg": "949df63a38efeee5a560ee778eb3b825f78f3e398041c82a22c54ba259b2cf69",
+    "lod/evidence/413-motion.json": "ee7eb8ffe0d72c299beaad74fafbaf16c2ee56877881275f17f25a6e395b5a0c",
+    "lod/evidence/413-switch.json": "f80d3b2a95e8b703b34275498fa986e92cb63f81655b63d21aae97f6d094481c",
+    "lod/evidence/413-hood.json": "eca586e468b4dd37c9b21456d31f3c46262bedef573ca7fc8f46d040dfb907fc",
+    "lod/evidence/413-hood-godot.json": "72ffd5e8cc8b8b83f27e61525940dd0a0cd625084abe415d168526b28a918400"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "S102",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "d86b11dc4990e4da681cda2ce6e880548eac61e2ec146bbfcb693686a87dcb2b",
+  "evidence": {
+    "clips": {
+      "action_S102_charge_coil": {
+        "seconds": 2.133,
+        "deform_m": 0.2102,
+        "shift_m": 0.2121
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0258,
+        "shift_m": 0.0322
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2248,
+        "shift_m": 0.2537
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1583,
+        "shift_m": 0.4924,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1376,
+        "shift_m": 0.1524
+      }
+    },
+    "action": "action_S102_charge_coil",
+    "frame": 24,
+    "lowest_sole_m": {
+      "idle-loop": null,
+      "walk-loop": null,
+      "run-loop": null,
+      "turn": null,
+      "action_S102_charge_coil": null
+    }
+  }
+}

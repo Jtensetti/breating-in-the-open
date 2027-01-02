@@ -1,0 +1,22 @@
+{
+  "id": "V113",
+  "source_sha256": "321d8bb7c3402d9fe0f375b06df11f49831b3b00e738ca2f1bb189c059314e9d",
+  "sample": [
+    "action_V113_rail_lift",
+    15,
+    0,
+    0,
+    0
+  ],
+  "same_pose": true,
+  "camera": "shared orthographic framing per authored/live pair",
+  "views": [
+    "front",
+    "quarter",
+    "rear",
+    "beard-close",
+    "gauntlet-close",
+    "pocket-clearance"
+  ],
+  "material_note": "Blender proxy uses captured source vertex colour plus source metallic/roughness. No Godot shader, GPU renderer, alpha sorting, or hardware-performance claim."
+}

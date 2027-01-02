@@ -1,0 +1,3404 @@
+{
+  "10m": {
+    "sha256": "ac3994cd1cfdfc597ea63b4ea6b0912186566379374b17bc5570b11e563827a8",
+    "triangles_by_section": {
+      "heeled boot": 940,
+      "Knotted silk ends": 484,
+      "vented jacket": 716,
+      "Joined seat and folded trousers": 1378,
+      "White tipped brush": 1154,
+      "split apron": 720,
+      "working paw": 992,
+      "back apron": 1000
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_732_wheel": {
+        "frames": 65,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00574,
+            -0.0003
+          ],
+          "left_boot_lift_mm": [
+            116.31316,
+            116.31763
+          ],
+          "left_knee_height_mm": [
+            535.2338,
+            554.08829
+          ],
+          "brush_tip_mm": [
+            13.62902,
+            251.46192
+          ],
+          "brush_root_mm": [
+            730.55589,
+            1016.24823
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            7.09137,
+            8.96253
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            14.41925,
+            14.41931
+          ],
+          "knee_separation_mm": [
+            252.81417,
+            729.03081
+          ],
+          "brush_tip_side_mm": [
+            -287.96518,
+            269.62483
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0003314292769118765,
+            "left_boot_lift_mm": 116.31754040718079,
+            "left_knee_height_mm": 552.8566241264343,
+            "brush_tip_mm": 246.0084706544876,
+            "brush_root_mm": 1016.2482261657715,
+            "brush_to_back_apron_vertex_gap_mm": 8.962525054812431,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419309794902802,
+            "knee_separation_mm": 252.81417447680272,
+            "brush_tip_side_mm": 200.59731602668762
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0003014990568317444,
+            "left_boot_lift_mm": 116.31760001182556,
+            "left_knee_height_mm": 552.6067018508911,
+            "brush_tip_mm": 240.72638154029846,
+            "brush_root_mm": 1015.5603885650635,
+            "brush_to_back_apron_vertex_gap_mm": 8.742274716496468,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419309794902802,
+            "knee_separation_mm": 253.97980431557048,
+            "brush_tip_side_mm": 181.5958470106125
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0003034323583506193,
+            "left_boot_lift_mm": 116.31762981414795,
+            "left_knee_height_mm": 551.8749952316284,
+            "brush_tip_mm": 233.98840427398682,
+            "brush_root_mm": 1013.5035514831543,
+            "brush_to_back_apron_vertex_gap_mm": 8.534098975360394,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419309794902802,
+            "knee_separation_mm": 257.4746634925521,
+            "brush_tip_side_mm": 160.65824031829834
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0004802441253559664,
+            "left_boot_lift_mm": 116.31745100021362,
+            "left_knee_height_mm": 550.7118105888367,
+            "brush_tip_mm": 226.00886225700378,
+            "brush_root_mm": 1010.0973844528198,
+            "brush_to_back_apron_vertex_gap_mm": 8.339542895555496,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419252052903175,
+            "knee_separation_mm": 263.30822486675606,
+            "brush_tip_side_mm": 137.9544734954834
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0005749645879404852,
+            "left_boot_lift_mm": 116.31736159324646,
+            "left_knee_height_mm": 549.1915345191956,
+            "brush_tip_mm": 217.01672673225403,
+            "brush_root_mm": 1005.3746700286865,
+            "brush_to_back_apron_vertex_gap_mm": 8.160065859556198,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 271.51829349857127,
+            "brush_tip_side_mm": 113.67800831794739
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0008081751730060205,
+            "left_boot_lift_mm": 116.31715297698975,
+            "left_knee_height_mm": 547.4041104316711,
+            "brush_tip_mm": 207.2415053844452,
+            "brush_root_mm": 999.3810653686523,
+            "brush_to_back_apron_vertex_gap_mm": 7.996625266969204,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419305138289928,
+            "knee_separation_mm": 282.15831208539703,
+            "brush_tip_side_mm": 88.24776113033295
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0009184376494886237,
+            "left_boot_lift_mm": 116.31712317466736,
+            "left_knee_height_mm": 545.449435710907,
+            "brush_tip_mm": 196.92137837409973,
+            "brush_root_mm": 992.1743869781494,
+            "brush_to_back_apron_vertex_gap_mm": 7.849602028727531,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419305138289928,
+            "knee_separation_mm": 295.26596964236495,
+            "brush_tip_side_mm": 61.51465326547623
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0011440603202572674,
+            "left_boot_lift_mm": 116.31688475608826,
+            "left_knee_height_mm": 543.4316992759705,
+            "brush_tip_mm": 186.28934025764465,
+            "brush_root_mm": 983.8236570358276,
+            "brush_to_back_apron_vertex_gap_mm": 7.7190394513309,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419252052903175,
+            "knee_separation_mm": 310.83173103064456,
+            "brush_tip_side_mm": 33.94356369972229
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0014537858987750951,
+            "left_boot_lift_mm": 116.31667613983154,
+            "left_knee_height_mm": 541.4560437202454,
+            "brush_tip_mm": 175.5545139312744,
+            "brush_root_mm": 974.4095802307129,
+            "brush_to_back_apron_vertex_gap_mm": 7.60484067723155,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419305138289928,
+            "knee_separation_mm": 328.7774366091101,
+            "brush_tip_side_mm": 6.140031851828098
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0017793391862142016,
+            "left_boot_lift_mm": 116.31634831428528,
+            "left_knee_height_mm": 539.6228432655334,
+            "brush_tip_mm": 164.90352153778076,
+            "brush_root_mm": 964.0226364135742,
+            "brush_to_back_apron_vertex_gap_mm": 7.506476249545813,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 348.9441323118925,
+            "brush_tip_side_mm": -22.22341299057007
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0019536205400072504,
+            "left_boot_lift_mm": 116.31625890731812,
+            "left_knee_height_mm": 538.0238890647888,
+            "brush_tip_mm": 154.5068919658661,
+            "brush_root_mm": 952.7631998062134,
+            "brush_to_back_apron_vertex_gap_mm": 7.423071190714836,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419271610677242,
+            "knee_separation_mm": 371.0897947401778,
+            "brush_tip_side_mm": -50.10087043046951
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0021996613668306964,
+            "left_boot_lift_mm": 116.3160502910614,
+            "left_knee_height_mm": 536.7363691329956,
+            "brush_tip_mm": 144.49545741081238,
+            "brush_root_mm": 940.7393932342529,
+            "brush_to_back_apron_vertex_gap_mm": 7.353873923420906,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419300481677055,
+            "knee_separation_mm": 394.8953100791506,
+            "brush_tip_side_mm": -77.51789689064026
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0027271491944702575,
+            "left_boot_lift_mm": 116.3155734539032,
+            "left_knee_height_mm": 535.819947719574,
+            "brush_tip_mm": 134.96088981628418,
+            "brush_root_mm": 928.0668497085571,
+            "brush_to_back_apron_vertex_gap_mm": 7.297963369637728,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 419.9785061286438,
+            "brush_tip_side_mm": -104.71675544977188
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.002772754214674933,
+            "left_boot_lift_mm": 116.31554365158081,
+            "left_knee_height_mm": 535.3139042854309,
+            "brush_tip_mm": 125.97674131393433,
+            "brush_root_mm": 914.8681163787842,
+            "brush_to_back_apron_vertex_gap_mm": 7.254112511873245,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 445.91272626148265,
+            "brush_tip_side_mm": -130.38064539432526
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.003019659970959765,
+            "left_boot_lift_mm": 116.31536483764648,
+            "left_knee_height_mm": 535.2337956428528,
+            "brush_tip_mm": 117.57943034172058,
+            "brush_root_mm": 901.2700319290161,
+            "brush_to_back_apron_vertex_gap_mm": 7.221512030810118,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 472.25028329419723,
+            "brush_tip_side_mm": -154.74195778369904
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0035532125366444234,
+            "left_boot_lift_mm": 116.31494760513306,
+            "left_knee_height_mm": 535.5724692344666,
+            "brush_tip_mm": 109.78183150291443,
+            "brush_root_mm": 887.4033689498901,
+            "brush_to_back_apron_vertex_gap_mm": 7.199124898761511,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 498.54424269388437,
+            "brush_tip_side_mm": -177.56988108158112
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0036296491998655256,
+            "left_boot_lift_mm": 116.3148581981659,
+            "left_knee_height_mm": 536.3013744354248,
+            "brush_tip_mm": 102.56242752075195,
+            "brush_root_mm": 873.4021186828613,
+            "brush_to_back_apron_vertex_gap_mm": 7.186029106378555,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 524.3720352125421,
+            "brush_tip_side_mm": -199.09457862377167
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.003817749075096799,
+            "left_boot_lift_mm": 116.31473898887634,
+            "left_knee_height_mm": 537.3724102973938,
+            "brush_tip_mm": 95.89406847953796,
+            "brush_root_mm": 859.400749206543,
+            "brush_to_back_apron_vertex_gap_mm": 7.181646768003702,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 549.3525921241121,
+            "brush_tip_side_mm": -218.1728482246399
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.004144247668591561,
+            "left_boot_lift_mm": 116.31444096565247,
+            "left_knee_height_mm": 538.722813129425,
+            "brush_tip_mm": 89.71191942691803,
+            "brush_root_mm": 845.5342054367065,
+            "brush_to_back_apron_vertex_gap_mm": 7.185622584074736,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 573.160714853541,
+            "brush_tip_side_mm": -235.50167679786682
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.004113010618311819,
+            "left_boot_lift_mm": 116.31450057029724,
+            "left_knee_height_mm": 540.2801036834717,
+            "brush_tip_mm": 83.96346867084503,
+            "brush_root_mm": 831.9361209869385,
+            "brush_to_back_apron_vertex_gap_mm": 7.19817029312253,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 595.5339785714182,
+            "brush_tip_side_mm": -250.5057454109192
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.004623069798981305,
+            "left_boot_lift_mm": 116.31402373313904,
+            "left_knee_height_mm": 541.965663433075,
+            "brush_tip_mm": 78.57911288738251,
+            "brush_root_mm": 818.737268447876,
+            "brush_to_back_apron_vertex_gap_mm": 7.2192964144051075,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 616.277095670999,
+            "brush_tip_side_mm": -263.07952404022217
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.004698786142398603,
+            "left_boot_lift_mm": 116.31402373313904,
+            "left_knee_height_mm": 543.7039732933044,
+            "brush_tip_mm": 73.48878681659698,
+            "brush_root_mm": 806.0648441314697,
+            "brush_to_back_apron_vertex_gap_mm": 7.249286863952875,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 635.2587383769669,
+            "brush_tip_side_mm": -273.1512784957886
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.004923108008370036,
+            "left_boot_lift_mm": 116.31381511688232,
+            "left_knee_height_mm": 545.4227924346924,
+            "brush_tip_mm": 68.62781941890717,
+            "brush_root_mm": 794.0410375595093,
+            "brush_to_back_apron_vertex_gap_mm": 7.288741879165173,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 652.4054446713574,
+            "brush_tip_side_mm": -280.6788682937622
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.004977746357326396,
+            "left_boot_lift_mm": 116.31378531455994,
+            "left_knee_height_mm": 547.0607876777649,
+            "brush_tip_mm": 63.93823027610779,
+            "brush_root_mm": 782.7814817428589,
+            "brush_to_back_apron_vertex_gap_mm": 7.338168099522591,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 667.6928971202879,
+            "brush_tip_side_mm": -285.64831614494324
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00538822769158287,
+            "left_boot_lift_mm": 116.3133978843689,
+            "left_knee_height_mm": 548.5683083534241,
+            "brush_tip_mm": 59.371426701545715,
+            "brush_root_mm": 772.3945379257202,
+            "brush_to_back_apron_vertex_gap_mm": 7.398955058306456,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 681.1355424675219,
+            "brush_tip_side_mm": -287.72974014282227
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.005335945843398804,
+            "left_boot_lift_mm": 116.31345748901367,
+            "left_knee_height_mm": 549.9109625816345,
+            "brush_tip_mm": 54.89028990268707,
+            "brush_root_mm": 762.9804611206055,
+            "brush_to_back_apron_vertex_gap_mm": 7.472238037735224,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 692.7766742313429,
+            "brush_tip_side_mm": -287.96517848968506
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.005415567102318164,
+            "left_boot_lift_mm": 116.31336808204651,
+            "left_knee_height_mm": 551.0668754577637,
+            "brush_tip_mm": 50.46796798706055,
+            "brush_root_mm": 754.6297311782837,
+            "brush_to_back_apron_vertex_gap_mm": 7.5595444068312645,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 702.675930304904,
+            "brush_tip_side_mm": -285.3846549987793
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.005664860509568825,
+            "left_boot_lift_mm": 116.3131594657898,
+            "left_knee_height_mm": 552.0270466804504,
+            "brush_tip_mm": 46.09125852584839,
+            "brush_root_mm": 747.4229335784912,
+            "brush_to_back_apron_vertex_gap_mm": 7.661801762878895,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 710.9012804132266,
+            "brush_tip_side_mm": -280.3812623023987
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.005687291377398651,
+            "left_boot_lift_mm": 116.31318926811218,
+            "left_knee_height_mm": 552.7929067611694,
+            "brush_tip_mm": 41.761547327041626,
+            "brush_root_mm": 741.4294481277466,
+            "brush_to_back_apron_vertex_gap_mm": 7.780406624078751,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 717.521197574121,
+            "brush_tip_side_mm": -273.01961183547974
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.005595753464149311,
+            "left_boot_lift_mm": 116.31324887275696,
+            "left_knee_height_mm": 553.3716678619385,
+            "brush_tip_mm": 37.492990493774414,
+            "brush_root_mm": 736.7068529129028,
+            "brush_to_back_apron_vertex_gap_mm": 7.91610311716795,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 722.5983055184629,
+            "brush_tip_side_mm": -263.36967945098877
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00560326316190185,
+            "left_boot_lift_mm": 116.31321907043457,
+            "left_knee_height_mm": 553.7739396095276,
+            "brush_tip_mm": 33.31819176673889,
+            "brush_root_mm": 733.3005666732788,
+            "brush_to_back_apron_vertex_gap_mm": 8.069437928497791,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 726.185567561556,
+            "brush_tip_side_mm": -251.50692462921143
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00568038103665458,
+            "left_boot_lift_mm": 116.31318926811218,
+            "left_knee_height_mm": 554.0104508399963,
+            "brush_tip_mm": 29.28769588470459,
+            "brush_root_mm": 731.2437295913696,
+            "brush_to_back_apron_vertex_gap_mm": 8.240461349487305,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 728.3216530134612,
+            "brush_tip_side_mm": -237.51184344291687
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.005737530045735184,
+            "left_boot_lift_mm": 116.31318926811218,
+            "left_knee_height_mm": 554.088294506073,
+            "brush_tip_mm": 25.47237277030945,
+            "brush_root_mm": 730.5558919906616,
+            "brush_to_back_apron_vertex_gap_mm": 8.30351933836937,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 729.030805373834,
+            "brush_tip_side_mm": -221.46986424922943
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00568038103665458,
+            "left_boot_lift_mm": 116.31318926811218,
+            "left_knee_height_mm": 554.0104508399963,
+            "brush_tip_mm": 21.965354681015015,
+            "brush_root_mm": 731.2437295913696,
+            "brush_to_back_apron_vertex_gap_mm": 8.099463768303394,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 728.3216530134612,
+            "brush_tip_side_mm": -203.4749835729599
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00560326316190185,
+            "left_boot_lift_mm": 116.31321907043457,
+            "left_knee_height_mm": 553.7739396095276,
+            "brush_tip_mm": 18.881678581237793,
+            "brush_root_mm": 733.3005666732788,
+            "brush_to_back_apron_vertex_gap_mm": 7.913272827863693,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 726.185567561556,
+            "brush_tip_side_mm": -183.63088369369507
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.005595753464149311,
+            "left_boot_lift_mm": 116.31324887275696,
+            "left_knee_height_mm": 553.3716678619385,
+            "brush_tip_mm": 16.359806060791016,
+            "brush_root_mm": 736.7068529129028,
+            "brush_to_back_apron_vertex_gap_mm": 7.7459667809307575,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 722.5983055184629,
+            "brush_tip_side_mm": -162.05739974975586
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.005687291377398651,
+            "left_boot_lift_mm": 116.31318926811218,
+            "left_knee_height_mm": 552.7929067611694,
+            "brush_tip_mm": 14.555633068084717,
+            "brush_root_mm": 741.4294481277466,
+            "brush_to_back_apron_vertex_gap_mm": 7.59847229346633,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 717.521197574121,
+            "brush_tip_side_mm": -138.89236748218536
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.005664860509568825,
+            "left_boot_lift_mm": 116.3131594657898,
+            "left_knee_height_mm": 552.0270466804504,
+            "brush_tip_mm": 13.629019260406494,
+            "brush_root_mm": 747.4229335784912,
+            "brush_to_back_apron_vertex_gap_mm": 7.470871787518263,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 710.9012804132266,
+            "brush_tip_side_mm": -114.70995098352432
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.005415567102318164,
+            "left_boot_lift_mm": 116.31336808204651,
+            "left_knee_height_mm": 551.0668754577637,
+            "brush_tip_mm": 13.773024082183838,
+            "brush_root_mm": 754.6297311782837,
+            "brush_to_back_apron_vertex_gap_mm": 7.363169454038143,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 702.675930304904,
+            "brush_tip_side_mm": -88.87836337089539
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.005335945843398804,
+            "left_boot_lift_mm": 116.31345748901367,
+            "left_knee_height_mm": 549.9109625816345,
+            "brush_tip_mm": 15.167057514190674,
+            "brush_root_mm": 762.9804611206055,
+            "brush_to_back_apron_vertex_gap_mm": 7.27475481107831,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 692.7766742313429,
+            "brush_tip_side_mm": -62.0279535651207
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00538822769158287,
+            "left_boot_lift_mm": 116.3133978843689,
+            "left_knee_height_mm": 548.5683083534241,
+            "brush_tip_mm": 17.97899603843689,
+            "brush_root_mm": 772.3945379257202,
+            "brush_to_back_apron_vertex_gap_mm": 7.204949855804443,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 681.1355424675219,
+            "brush_tip_side_mm": -34.410055726766586
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.004977746357326396,
+            "left_boot_lift_mm": 116.31378531455994,
+            "left_knee_height_mm": 547.0607876777649,
+            "brush_tip_mm": 22.353380918502808,
+            "brush_root_mm": 782.7814817428589,
+            "brush_to_back_apron_vertex_gap_mm": 7.15287122875452,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 667.6928971202879,
+            "brush_tip_side_mm": -6.787266582250595
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.004923108008370036,
+            "left_boot_lift_mm": 116.31381511688232,
+            "left_knee_height_mm": 545.4227924346924,
+            "brush_tip_mm": 28.38405966758728,
+            "brush_root_mm": 794.0410375595093,
+            "brush_to_back_apron_vertex_gap_mm": 7.117381785064936,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 652.4054446713574,
+            "brush_tip_side_mm": 21.49442955851555
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.004698786142398603,
+            "left_boot_lift_mm": 116.31402373313904,
+            "left_knee_height_mm": 543.7039732933044,
+            "brush_tip_mm": 36.1500084400177,
+            "brush_root_mm": 806.0648441314697,
+            "brush_to_back_apron_vertex_gap_mm": 7.097327150404453,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 635.2587383769669,
+            "brush_tip_side_mm": 49.62974786758423
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.004623069798981305,
+            "left_boot_lift_mm": 116.31402373313904,
+            "left_knee_height_mm": 541.965663433075,
+            "brush_tip_mm": 45.65057158470154,
+            "brush_root_mm": 818.737268447876,
+            "brush_to_back_apron_vertex_gap_mm": 7.091369014233351,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 616.277095670999,
+            "brush_tip_side_mm": 76.75610482692719
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.004113010618311819,
+            "left_boot_lift_mm": 116.31450057029724,
+            "left_knee_height_mm": 540.2801036834717,
+            "brush_tip_mm": 56.818604469299316,
+            "brush_root_mm": 831.9361209869385,
+            "brush_to_back_apron_vertex_gap_mm": 7.098304573446512,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 595.5339785714182,
+            "brush_tip_side_mm": 103.58323156833649
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.004144247668591561,
+            "left_boot_lift_mm": 116.31444096565247,
+            "left_knee_height_mm": 538.722813129425,
+            "brush_tip_mm": 69.53524053096771,
+            "brush_root_mm": 845.5342054367065,
+            "brush_to_back_apron_vertex_gap_mm": 7.117132190614939,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 573.160714853541,
+            "brush_tip_side_mm": 128.72648239135742
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.003817749075096799,
+            "left_boot_lift_mm": 116.31473898887634,
+            "left_knee_height_mm": 537.3724102973938,
+            "brush_tip_mm": 83.60858261585236,
+            "brush_root_mm": 859.400749206543,
+            "brush_to_back_apron_vertex_gap_mm": 7.146601099520922,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 549.3525921241121,
+            "brush_tip_side_mm": 152.9371738433838
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0036296491998655256,
+            "left_boot_lift_mm": 116.3148581981659,
+            "left_knee_height_mm": 536.3013744354248,
+            "brush_tip_mm": 98.77869486808777,
+            "brush_root_mm": 873.4021186828613,
+            "brush_to_back_apron_vertex_gap_mm": 7.185960654169321,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 524.3720352125421,
+            "brush_tip_side_mm": 174.90458488464355
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0035532125366444234,
+            "left_boot_lift_mm": 116.31494760513306,
+            "left_knee_height_mm": 535.5724692344666,
+            "brush_tip_mm": 114.75816369056702,
+            "brush_root_mm": 887.4033689498901,
+            "brush_to_back_apron_vertex_gap_mm": 7.234624121338129,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 498.54424269388437,
+            "brush_tip_side_mm": 194.94616985321045
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.003019659970959765,
+            "left_boot_lift_mm": 116.31536483764648,
+            "left_knee_height_mm": 535.2337956428528,
+            "brush_tip_mm": 131.21327757835388,
+            "brush_root_mm": 901.2700319290161,
+            "brush_to_back_apron_vertex_gap_mm": 7.291936781257391,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 472.25028329419723,
+            "brush_tip_side_mm": 213.22223544120789
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.002772754214674933,
+            "left_boot_lift_mm": 116.31554365158081,
+            "left_knee_height_mm": 535.3139042854309,
+            "brush_tip_mm": 147.7762758731842,
+            "brush_root_mm": 914.8681163787842,
+            "brush_to_back_apron_vertex_gap_mm": 7.357557769864798,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 445.91272626148265,
+            "brush_tip_side_mm": 228.79721224308014
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0027271491944702575,
+            "left_boot_lift_mm": 116.3155734539032,
+            "left_knee_height_mm": 535.819947719574,
+            "brush_tip_mm": 164.09632563591003,
+            "brush_root_mm": 928.0668497085571,
+            "brush_to_back_apron_vertex_gap_mm": 7.431305013597012,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 419.9785061286438,
+            "brush_tip_side_mm": 242.21353232860565
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0021996613668306964,
+            "left_boot_lift_mm": 116.3160502910614,
+            "left_knee_height_mm": 536.7363691329956,
+            "brush_tip_mm": 179.80557680130005,
+            "brush_root_mm": 940.7393932342529,
+            "brush_to_back_apron_vertex_gap_mm": 7.513450924307108,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419300481677055,
+            "knee_separation_mm": 394.8953100791506,
+            "brush_tip_side_mm": 252.83479690551758
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0019536205400072504,
+            "left_boot_lift_mm": 116.31625890731812,
+            "left_knee_height_mm": 538.0238890647888,
+            "brush_tip_mm": 194.56340372562408,
+            "brush_root_mm": 952.7631998062134,
+            "brush_to_back_apron_vertex_gap_mm": 7.604396436363459,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419271610677242,
+            "knee_separation_mm": 371.0897947401778,
+            "brush_tip_side_mm": 261.0313892364502
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0017793391862142016,
+            "left_boot_lift_mm": 116.31634831428528,
+            "left_knee_height_mm": 539.6228432655334,
+            "brush_tip_mm": 208.06775987148285,
+            "brush_root_mm": 964.0226364135742,
+            "brush_to_back_apron_vertex_gap_mm": 7.704568095505238,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419276267290115,
+            "knee_separation_mm": 348.9441323118925,
+            "brush_tip_side_mm": 266.5615975856781
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0014537858987750951,
+            "left_boot_lift_mm": 116.31667613983154,
+            "left_knee_height_mm": 541.4560437202454,
+            "brush_tip_mm": 220.05034983158112,
+            "brush_root_mm": 974.4095802307129,
+            "brush_to_back_apron_vertex_gap_mm": 7.8145042061805725,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419305138289928,
+            "knee_separation_mm": 328.7774366091101,
+            "brush_tip_side_mm": 269.420862197876
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0011440603202572674,
+            "left_boot_lift_mm": 116.31688475608826,
+            "left_knee_height_mm": 543.4316992759705,
+            "brush_tip_mm": 230.29184341430664,
+            "brush_root_mm": 983.8236570358276,
+            "brush_to_back_apron_vertex_gap_mm": 7.935091853141785,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419252052903175,
+            "knee_separation_mm": 310.83173103064456,
+            "brush_tip_side_mm": 269.62482929229736
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0009184376494886237,
+            "left_boot_lift_mm": 116.31712317466736,
+            "left_knee_height_mm": 545.449435710907,
+            "brush_tip_mm": 238.62546682357788,
+            "brush_root_mm": 992.1743869781494,
+            "brush_to_back_apron_vertex_gap_mm": 8.066942915320396,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419305138289928,
+            "knee_separation_mm": 295.26596964236495,
+            "brush_tip_side_mm": 267.2022581100464
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0008081751730060205,
+            "left_boot_lift_mm": 116.31715297698975,
+            "left_knee_height_mm": 547.4041104316711,
+            "brush_tip_mm": 244.93995308876038,
+            "brush_root_mm": 999.3810653686523,
+            "brush_to_back_apron_vertex_gap_mm": 8.210773579776287,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419305138289928,
+            "knee_separation_mm": 282.15831208539703,
+            "brush_tip_side_mm": 262.19457387924194
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0005749645879404852,
+            "left_boot_lift_mm": 116.31736159324646,
+            "left_knee_height_mm": 549.1915345191956,
+            "brush_tip_mm": 249.17878210544586,
+            "brush_root_mm": 1005.3746700286865,
+            "brush_to_back_apron_vertex_gap_mm": 8.36695171892643,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419280923902988,
+            "knee_separation_mm": 271.51829349857127,
+            "brush_tip_side_mm": 254.65399026870728
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0004802441253559664,
+            "left_boot_lift_mm": 116.31745100021362,
+            "left_knee_height_mm": 550.7118105888367,
+            "brush_tip_mm": 251.33761763572693,
+            "brush_root_mm": 1010.0973844528198,
+            "brush_to_back_apron_vertex_gap_mm": 8.535787463188171,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419252052903175,
+            "knee_separation_mm": 263.30822486675606,
+            "brush_tip_side_mm": 244.64264512062073
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0003034323583506193,
+            "left_boot_lift_mm": 116.31762981414795,
+            "left_knee_height_mm": 551.8749952316284,
+            "brush_tip_mm": 251.461923122406,
+            "brush_root_mm": 1013.5035514831543,
+            "brush_to_back_apron_vertex_gap_mm": 8.71705636382103,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419309794902802,
+            "knee_separation_mm": 257.4746634925521,
+            "brush_tip_side_mm": 232.2346717119217
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0003014990568317444,
+            "left_boot_lift_mm": 116.31760001182556,
+            "left_knee_height_mm": 552.6067018508911,
+            "brush_tip_mm": 249.6420443058014,
+            "brush_root_mm": 1015.5603885650635,
+            "brush_to_back_apron_vertex_gap_mm": 8.910148404538631,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419309794902802,
+            "knee_separation_mm": 253.97980431557048,
+            "brush_tip_side_mm": 217.51821041107178
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0003314292769118765,
+            "left_boot_lift_mm": 116.31754040718079,
+            "left_knee_height_mm": 552.8566241264343,
+            "brush_tip_mm": 246.0084706544876,
+            "brush_root_mm": 1016.2482261657715,
+            "brush_to_back_apron_vertex_gap_mm": 8.962525054812431,
+            "front_apron_to_trousers_vertex_gap_mm": 14.419309794902802,
+            "knee_separation_mm": 252.81417447680272,
+            "brush_tip_side_mm": 200.59731602668762
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00051,
+            1e-05
+          ],
+          "left_boot_lift_mm": [
+            116.31739,
+            116.31784
+          ],
+          "left_knee_height_mm": [
+            550.6106,
+            555.06414
+          ],
+          "brush_tip_mm": [
+            209.06363,
+            274.86375
+          ],
+          "brush_root_mm": [
+            1011.14666,
+            1021.34991
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            7.44113,
+            8.96253
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            14.41925,
+            14.41931
+          ],
+          "knee_separation_mm": [
+            248.86244,
+            255.86638
+          ],
+          "brush_tip_side_mm": [
+            -291.67959,
+            269.76693
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00188,
+            11.56423
+          ],
+          "left_boot_lift_mm": [
+            116.31656,
+            310.33587
+          ],
+          "left_knee_height_mm": [
+            495.43831,
+            677.64497
+          ],
+          "brush_tip_mm": [
+            195.73605,
+            246.86825
+          ],
+          "brush_root_mm": [
+            959.10966,
+            995.8415
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            7.16574,
+            8.61312
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            7.31298,
+            14.41931
+          ],
+          "knee_separation_mm": [
+            269.39034,
+            462.5712
+          ],
+          "brush_tip_side_mm": [
+            -303.95728,
+            282.17053
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00066,
+            -0.00013
+          ],
+          "left_boot_lift_mm": [
+            116.31724,
+            195.90208
+          ],
+          "left_knee_height_mm": [
+            521.61449,
+            572.70199
+          ],
+          "brush_tip_mm": [
+            188.83476,
+            258.42854
+          ],
+          "brush_root_mm": [
+            983.59776,
+            1016.24823
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            7.44117,
+            8.96259
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            14.41922,
+            14.41932
+          ],
+          "knee_separation_mm": [
+            227.14167,
+            278.35337
+          ],
+          "brush_tip_side_mm": [
+            -433.96103,
+            200.59732
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00137,
+            -0.00026
+          ],
+          "left_boot_lift_mm": [
+            116.3168,
+            222.37502
+          ],
+          "left_knee_height_mm": [
+            513.65024,
+            615.34941
+          ],
+          "brush_tip_mm": [
+            190.35918,
+            246.49307
+          ],
+          "brush_root_mm": [
+            981.55689,
+            1005.77724
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            7.44422,
+            8.96261
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            14.41925,
+            14.41931
+          ],
+          "knee_separation_mm": [
+            251.1013,
+            308.3373
+          ],
+          "brush_tip_side_mm": [
+            -305.11624,
+            283.33682
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, wheel straddle, apron clearance and brush swing; not a live solver"
+  },
+  "40m": {
+    "sha256": "2604db1a997b15b358f7bb05fbc909aeb895871aafde293858f2b5ce5ee40785",
+    "triangles_by_section": {
+      "heeled boot": 246,
+      "Knotted silk ends": 166,
+      "vented jacket": 367,
+      "Joined seat and folded trousers": 410,
+      "White tipped brush": 330,
+      "split apron": 398,
+      "working paw": 202,
+      "back apron": 399
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_732_wheel": {
+        "frames": 65,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00082,
+            0.00585
+          ],
+          "left_boot_lift_mm": [
+            116.31304,
+            116.31733
+          ],
+          "left_knee_height_mm": [
+            535.23362,
+            554.08829
+          ],
+          "brush_tip_mm": [
+            13.93077,
+            251.74958
+          ],
+          "brush_root_mm": [
+            730.55589,
+            1016.24811
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            8.33677,
+            12.36134
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            13.94843,
+            14.37073
+          ],
+          "knee_separation_mm": [
+            252.81417,
+            729.03085
+          ],
+          "brush_tip_side_mm": [
+            -289.66892,
+            271.58767
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.005798458005301654,
+            "left_boot_lift_mm": 116.31733179092407,
+            "left_knee_height_mm": 552.8565049171448,
+            "brush_tip_mm": 246.25349044799805,
+            "brush_root_mm": 1016.2481069564819,
+            "brush_to_back_apron_vertex_gap_mm": 10.335180908441544,
+            "front_apron_to_trousers_vertex_gap_mm": 13.99614941328764,
+            "knee_separation_mm": 252.8141744768096,
+            "brush_tip_side_mm": 202.55649089813232
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.005853379207110265,
+            "left_boot_lift_mm": 116.31730198860168,
+            "left_knee_height_mm": 552.6065230369568,
+            "brush_tip_mm": 240.93642830848694,
+            "brush_root_mm": 1015.5602693557739,
+            "brush_to_back_apron_vertex_gap_mm": 10.522992350161076,
+            "front_apron_to_trousers_vertex_gap_mm": 13.994090259075165,
+            "knee_separation_mm": 253.97980431557048,
+            "brush_tip_side_mm": 183.55929851531982
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.005775280442321673,
+            "left_boot_lift_mm": 116.31730198860168,
+            "left_knee_height_mm": 551.8748164176941,
+            "brush_tip_mm": 234.15450751781464,
+            "brush_root_mm": 1013.5034322738647,
+            "brush_to_back_apron_vertex_gap_mm": 10.7150599360466,
+            "front_apron_to_trousers_vertex_gap_mm": 13.988396152853966,
+            "knee_separation_mm": 257.47469242969817,
+            "brush_tip_side_mm": 162.62613236904144
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.005782266725873342,
+            "left_boot_lift_mm": 116.3172721862793,
+            "left_knee_height_mm": 550.7116913795471,
+            "brush_tip_mm": 226.1229157447815,
+            "brush_root_mm": 1010.0972652435303,
+            "brush_to_back_apron_vertex_gap_mm": 10.909173637628555,
+            "front_apron_to_trousers_vertex_gap_mm": 13.980366289615631,
+            "knee_separation_mm": 263.3082248667629,
+            "brush_tip_side_mm": 139.92637395858765
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.005560539193538716,
+            "left_boot_lift_mm": 116.31706357002258,
+            "left_knee_height_mm": 549.1913557052612,
+            "brush_tip_mm": 217.07101166248322,
+            "brush_root_mm": 1005.3746700286865,
+            "brush_to_back_apron_vertex_gap_mm": 11.10268384218216,
+            "front_apron_to_trousers_vertex_gap_mm": 13.971423730254173,
+            "knee_separation_mm": 271.51826605813295,
+            "brush_tip_side_mm": 115.65284430980682
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.005291796242090641,
+            "left_boot_lift_mm": 116.3167729973793,
+            "left_knee_height_mm": 547.403872013092,
+            "brush_tip_mm": 207.2354257106781,
+            "brush_root_mm": 999.3809461593628,
+            "brush_to_back_apron_vertex_gap_mm": 11.293066665530205,
+            "front_apron_to_trousers_vertex_gap_mm": 13.962889090180397,
+            "knee_separation_mm": 282.15831208540345,
+            "brush_tip_side_mm": 90.02566337585449
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.005550801688514184,
+            "left_boot_lift_mm": 116.31695181131363,
+            "left_knee_height_mm": 545.4493165016174,
+            "brush_tip_mm": 196.85393571853638,
+            "brush_root_mm": 992.1742677688599,
+            "brush_to_back_apron_vertex_gap_mm": 11.477233842015266,
+            "front_apron_to_trousers_vertex_gap_mm": 13.955678790807724,
+            "knee_separation_mm": 295.26591917545727,
+            "brush_tip_side_mm": 63.29013407230377
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.005264534138404997,
+            "left_boot_lift_mm": 116.31668359041214,
+            "left_knee_height_mm": 543.4315800666809,
+            "brush_tip_mm": 186.15522980690002,
+            "brush_root_mm": 983.8235378265381,
+            "brush_to_back_apron_vertex_gap_mm": 11.652040295302868,
+            "front_apron_to_trousers_vertex_gap_mm": 13.950667344033718,
+            "knee_separation_mm": 310.831790955188,
+            "brush_tip_side_mm": 35.71394830942154
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.005044494173489511,
+            "left_boot_lift_mm": 116.31644517183304,
+            "left_knee_height_mm": 541.4559245109558,
+            "brush_tip_mm": 175.35492777824402,
+            "brush_root_mm": 974.4094610214233,
+            "brush_to_back_apron_vertex_gap_mm": 11.814364232122898,
+            "front_apron_to_trousers_vertex_gap_mm": 13.948433101177216,
+            "knee_separation_mm": 328.77749326278604,
+            "brush_tip_side_mm": 7.585576735436916
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.004713565431302413,
+            "left_boot_lift_mm": 116.31620675325394,
+            "left_knee_height_mm": 539.6227836608887,
+            "brush_tip_mm": 164.64748978614807,
+            "brush_root_mm": 964.0226364135742,
+            "brush_to_back_apron_vertex_gap_mm": 11.961005628108978,
+            "front_apron_to_trousers_vertex_gap_mm": 13.9494389295578,
+            "knee_separation_mm": 348.9441856913542,
+            "brush_tip_side_mm": -20.790420472621918
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.0047147386794677,
+            "left_boot_lift_mm": 116.31608754396439,
+            "left_knee_height_mm": 538.0237698554993,
+            "brush_tip_mm": 154.20082211494446,
+            "brush_root_mm": 952.7630805969238,
+            "brush_to_back_apron_vertex_gap_mm": 12.088807299733162,
+            "front_apron_to_trousers_vertex_gap_mm": 13.954085297882557,
+            "knee_separation_mm": 371.0898148177504,
+            "brush_tip_side_mm": -49.09876361489296
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.004493459073273698,
+            "left_boot_lift_mm": 116.3158193230629,
+            "left_knee_height_mm": 536.736249923706,
+            "brush_tip_mm": 144.15201544761658,
+            "brush_root_mm": 940.7392740249634,
+            "brush_to_back_apron_vertex_gap_mm": 12.195143848657608,
+            "front_apron_to_trousers_vertex_gap_mm": 13.96248396486044,
+            "knee_separation_mm": 394.8953100791548,
+            "brush_tip_side_mm": -77.02125608921051
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00397853591493913,
+            "left_boot_lift_mm": 116.31537228822708,
+            "left_knee_height_mm": 535.8198285102844,
+            "brush_tip_mm": 134.60540771484375,
+            "brush_root_mm": 928.0667304992676,
+            "brush_to_back_apron_vertex_gap_mm": 12.277192436158657,
+            "front_apron_to_trousers_vertex_gap_mm": 13.974684290587902,
+            "knee_separation_mm": 419.97855934979583,
+            "brush_tip_side_mm": -104.24119234085083
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.003754581030079862,
+            "left_boot_lift_mm": 116.31528288125992,
+            "left_knee_height_mm": 535.3137254714966,
+            "brush_tip_mm": 125.6314218044281,
+            "brush_root_mm": 914.8681163787842,
+            "brush_to_back_apron_vertex_gap_mm": 12.333178892731667,
+            "front_apron_to_trousers_vertex_gap_mm": 13.9905521646142,
+            "knee_separation_mm": 445.9127763873025,
+            "brush_tip_side_mm": -130.45261800289154
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.0033774140320019796,
+            "left_boot_lift_mm": 116.31495505571365,
+            "left_knee_height_mm": 535.2336168289185,
+            "brush_tip_mm": 117.26611852645874,
+            "brush_root_mm": 901.2699127197266,
+            "brush_to_back_apron_vertex_gap_mm": 12.361341156065464,
+            "front_apron_to_trousers_vertex_gap_mm": 14.009865932166576,
+            "knee_separation_mm": 472.25040950828446,
+            "brush_tip_side_mm": -155.36485612392426
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.003256171567045385,
+            "left_boot_lift_mm": 116.31468683481216,
+            "left_knee_height_mm": 535.572350025177,
+            "brush_tip_mm": 109.51629281044006,
+            "brush_root_mm": 887.4033689498901,
+            "brush_to_back_apron_vertex_gap_mm": 12.360619381070137,
+            "front_apron_to_trousers_vertex_gap_mm": 14.032221399247646,
+            "knee_separation_mm": 498.54433236191323,
+            "brush_tip_side_mm": -178.71041595935822
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.0031103591027203947,
+            "left_boot_lift_mm": 116.31468683481216,
+            "left_knee_height_mm": 536.30131483078,
+            "brush_tip_mm": 102.36236453056335,
+            "brush_root_mm": 873.4019994735718,
+            "brush_to_back_apron_vertex_gap_mm": 12.330560944974422,
+            "front_apron_to_trousers_vertex_gap_mm": 14.057139866054058,
+            "knee_separation_mm": 524.3720920468473,
+            "brush_tip_side_mm": -200.25032758712769
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.002820167992467759,
+            "left_boot_lift_mm": 116.314597427845,
+            "left_knee_height_mm": 537.372350692749,
+            "brush_tip_mm": 95.76290845870972,
+            "brush_root_mm": 859.400749206543,
+            "brush_to_back_apron_vertex_gap_mm": 12.271266430616379,
+            "front_apron_to_trousers_vertex_gap_mm": 14.083235524594784,
+            "knee_separation_mm": 549.3527006239017,
+            "brush_tip_side_mm": -219.77518498897552
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.0027054229576606303,
+            "left_boot_lift_mm": 116.31432920694351,
+            "left_knee_height_mm": 538.7227535247803,
+            "brush_tip_mm": 89.66097235679626,
+            "brush_root_mm": 845.534086227417,
+            "brush_to_back_apron_vertex_gap_mm": 12.183627113699913,
+            "front_apron_to_trousers_vertex_gap_mm": 14.108146540820599,
+            "knee_separation_mm": 573.1607668499923,
+            "brush_tip_side_mm": -237.1113896369934
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.002658578523551114,
+            "left_boot_lift_mm": 116.3143590092659,
+            "left_knee_height_mm": 540.2800440788269,
+            "brush_tip_mm": 83.99036526679993,
+            "brush_root_mm": 831.9361209869385,
+            "brush_to_back_apron_vertex_gap_mm": 12.068920768797398,
+            "front_apron_to_trousers_vertex_gap_mm": 14.135288074612617,
+            "knee_separation_mm": 595.5340786574656,
+            "brush_tip_side_mm": -252.11942195892334
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.0019135900402034167,
+            "left_boot_lift_mm": 116.31385236978531,
+            "left_knee_height_mm": 541.9656038284302,
+            "brush_tip_mm": 78.67985963821411,
+            "brush_root_mm": 818.7371492385864,
+            "brush_to_back_apron_vertex_gap_mm": 11.929125525057316,
+            "front_apron_to_trousers_vertex_gap_mm": 14.164004474878311,
+            "knee_separation_mm": 616.2772165675973,
+            "brush_tip_side_mm": -264.6941542625427
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.0019429626263445243,
+            "left_boot_lift_mm": 116.31376296281815,
+            "left_knee_height_mm": 543.7038540840149,
+            "brush_tip_mm": 73.65983724594116,
+            "brush_root_mm": 806.0648441314697,
+            "brush_to_back_apron_vertex_gap_mm": 11.766592040657997,
+            "front_apron_to_trousers_vertex_gap_mm": 14.193523675203323,
+            "knee_separation_mm": 635.2587852906443,
+            "brush_tip_side_mm": -274.76462721824646
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.0017333759387838654,
+            "left_boot_lift_mm": 116.31367355585098,
+            "left_knee_height_mm": 545.4226732254028,
+            "brush_tip_mm": 68.86377930641174,
+            "brush_root_mm": 794.0410375595093,
+            "brush_to_back_apron_vertex_gap_mm": 11.58422976732254,
+            "front_apron_to_trousers_vertex_gap_mm": 14.223149977624416,
+            "knee_separation_mm": 652.4053304696585,
+            "brush_tip_side_mm": -282.2891175746918
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.001687592884991318,
+            "left_boot_lift_mm": 116.31367355585098,
+            "left_knee_height_mm": 547.0607280731201,
+            "brush_tip_mm": 64.23357129096985,
+            "brush_root_mm": 782.7814817428589,
+            "brush_to_back_apron_vertex_gap_mm": 11.38522382825613,
+            "front_apron_to_trousers_vertex_gap_mm": 14.252142049372196,
+            "knee_separation_mm": 667.6928971202913,
+            "brush_tip_side_mm": -287.2543931007385
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.0011702722986228764,
+            "left_boot_lift_mm": 116.31325632333755,
+            "left_knee_height_mm": 548.5682487487793,
+            "brush_tip_mm": 59.72038209438324,
+            "brush_root_mm": 772.3945379257202,
+            "brush_to_back_apron_vertex_gap_mm": 11.172985658049583,
+            "front_apron_to_trousers_vertex_gap_mm": 14.276771806180477,
+            "knee_separation_mm": 681.1356518522109,
+            "brush_tip_side_mm": -289.6689176559448
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.0013012941053602844,
+            "left_boot_lift_mm": 116.31334573030472,
+            "left_knee_height_mm": 549.9109029769897,
+            "brush_tip_mm": 55.284932255744934,
+            "brush_root_mm": 762.9804611206055,
+            "brush_to_back_apron_vertex_gap_mm": 10.951116681098938,
+            "front_apron_to_trousers_vertex_gap_mm": 14.298390597105026,
+            "knee_separation_mm": 692.7768032873024,
+            "brush_tip_side_mm": -289.5623445510864
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.0011546044333954342,
+            "left_boot_lift_mm": 116.31324887275696,
+            "left_knee_height_mm": 551.0668754577637,
+            "brush_tip_mm": 50.90180039405823,
+            "brush_root_mm": 754.6297311782837,
+            "brush_to_back_apron_vertex_gap_mm": 10.7233552262187,
+            "front_apron_to_trousers_vertex_gap_mm": 14.317409135401249,
+            "knee_separation_mm": 702.6759303049059,
+            "brush_tip_side_mm": -286.97818517684937
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.0008636525308247656,
+            "left_boot_lift_mm": 116.31304025650024,
+            "left_knee_height_mm": 552.0270466804504,
+            "brush_tip_mm": 46.55647277832031,
+            "brush_root_mm": 747.4229335784912,
+            "brush_to_back_apron_vertex_gap_mm": 10.493189096450806,
+            "front_apron_to_trousers_vertex_gap_mm": 14.333657920360565,
+            "knee_separation_mm": 710.9012804132284,
+            "brush_tip_side_mm": -281.9724678993225
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.0008175748007488437,
+            "left_boot_lift_mm": 116.31307005882263,
+            "left_knee_height_mm": 552.7928471565247,
+            "brush_tip_mm": 42.249858379364014,
+            "brush_root_mm": 741.4294481277466,
+            "brush_to_back_apron_vertex_gap_mm": 10.26394683867693,
+            "front_apron_to_trousers_vertex_gap_mm": 14.346982352435589,
+            "knee_separation_mm": 717.5212391092429,
+            "brush_tip_side_mm": -274.61013197898865
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.0009087279977393337,
+            "left_boot_lift_mm": 116.31309986114502,
+            "left_knee_height_mm": 553.3716678619385,
+            "brush_tip_mm": 37.995845079422,
+            "brush_root_mm": 736.7068529129028,
+            "brush_to_back_apron_vertex_gap_mm": 10.039065033197403,
+            "front_apron_to_trousers_vertex_gap_mm": 14.357381500303745,
+            "knee_separation_mm": 722.598429248289,
+            "brush_tip_side_mm": -264.96151089668274
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.0009397863323101774,
+            "left_boot_lift_mm": 116.31307005882263,
+            "left_knee_height_mm": 553.7739396095276,
+            "brush_tip_mm": 33.82650017738342,
+            "brush_root_mm": 733.3005666732788,
+            "brush_to_back_apron_vertex_gap_mm": 9.821338579058647,
+            "front_apron_to_trousers_vertex_gap_mm": 14.36480414122343,
+            "knee_separation_mm": 726.1858137987648,
+            "brush_tip_side_mm": -253.10200452804565
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.0008512415661243722,
+            "left_boot_lift_mm": 116.31312966346741,
+            "left_knee_height_mm": 554.0103912353516,
+            "brush_tip_mm": 29.792755842208862,
+            "brush_root_mm": 731.2437295913696,
+            "brush_to_back_apron_vertex_gap_mm": 9.613421745598316,
+            "front_apron_to_trousers_vertex_gap_mm": 14.369264245033264,
+            "knee_separation_mm": 728.3216530134661,
+            "brush_tip_side_mm": -239.1122281551361
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0010455369192641228,
+            "left_boot_lift_mm": 116.31312966346741,
+            "left_knee_height_mm": 554.088294506073,
+            "brush_tip_mm": 25.96476674079895,
+            "brush_root_mm": 730.5558919906616,
+            "brush_to_back_apron_vertex_gap_mm": 9.417569264769554,
+            "front_apron_to_trousers_vertex_gap_mm": 14.370731078088284,
+            "knee_separation_mm": 729.030846253206,
+            "brush_tip_side_mm": -223.07738661766052
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0008512415661243722,
+            "left_boot_lift_mm": 116.31312966346741,
+            "left_knee_height_mm": 554.0103912353516,
+            "brush_tip_mm": 22.43557572364807,
+            "brush_root_mm": 731.2437295913696,
+            "brush_to_back_apron_vertex_gap_mm": 9.23572201281786,
+            "front_apron_to_trousers_vertex_gap_mm": 14.369264245033264,
+            "knee_separation_mm": 728.3216530134661,
+            "brush_tip_side_mm": -205.09105920791626
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.0009397863323101774,
+            "left_boot_lift_mm": 116.31307005882263,
+            "left_knee_height_mm": 553.7739396095276,
+            "brush_tip_mm": 19.320577383041382,
+            "brush_root_mm": 733.3005666732788,
+            "brush_to_back_apron_vertex_gap_mm": 9.069206193089485,
+            "front_apron_to_trousers_vertex_gap_mm": 14.36480414122343,
+            "knee_separation_mm": 726.1858137987648,
+            "brush_tip_side_mm": -185.25654077529907
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.0009087279977393337,
+            "left_boot_lift_mm": 116.31309986114502,
+            "left_knee_height_mm": 553.3716678619385,
+            "brush_tip_mm": 16.757965087890625,
+            "brush_root_mm": 736.7068529129028,
+            "brush_to_back_apron_vertex_gap_mm": 8.919303305447102,
+            "front_apron_to_trousers_vertex_gap_mm": 14.357381500303745,
+            "knee_separation_mm": 722.598429248289,
+            "brush_tip_side_mm": -163.69310021400452
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.0008175748007488437,
+            "left_boot_lift_mm": 116.31307005882263,
+            "left_knee_height_mm": 552.7928471565247,
+            "brush_tip_mm": 14.903903007507324,
+            "brush_root_mm": 741.4294481277466,
+            "brush_to_back_apron_vertex_gap_mm": 8.786470629274845,
+            "front_apron_to_trousers_vertex_gap_mm": 14.346982352435589,
+            "knee_separation_mm": 717.5212391092429,
+            "brush_tip_side_mm": -140.53770899772644
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.0008636525308247656,
+            "left_boot_lift_mm": 116.31304025650024,
+            "left_knee_height_mm": 552.0270466804504,
+            "brush_tip_mm": 13.93076777458191,
+            "brush_root_mm": 747.4229335784912,
+            "brush_to_back_apron_vertex_gap_mm": 8.671409450471401,
+            "front_apron_to_trousers_vertex_gap_mm": 14.333657920360565,
+            "knee_separation_mm": 710.9012804132284,
+            "brush_tip_side_mm": -115.95238000154495
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.0011546044333954342,
+            "left_boot_lift_mm": 116.31324887275696,
+            "left_knee_height_mm": 551.0668754577637,
+            "brush_tip_mm": 14.020264148712158,
+            "brush_root_mm": 754.6297311782837,
+            "brush_to_back_apron_vertex_gap_mm": 8.573949337005615,
+            "front_apron_to_trousers_vertex_gap_mm": 14.317409135401249,
+            "knee_separation_mm": 702.6759303049059,
+            "brush_tip_side_mm": -90.12675285339355
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.0013012941053602844,
+            "left_boot_lift_mm": 116.31334573030472,
+            "left_knee_height_mm": 549.9109029769897,
+            "brush_tip_mm": 15.3522789478302,
+            "brush_root_mm": 762.9804611206055,
+            "brush_to_back_apron_vertex_gap_mm": 8.493882603943348,
+            "front_apron_to_trousers_vertex_gap_mm": 14.298390597105026,
+            "knee_separation_mm": 692.7768032873024,
+            "brush_tip_side_mm": -63.279688358306885
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.0011702722986228764,
+            "left_boot_lift_mm": 116.31325632333755,
+            "left_knee_height_mm": 548.5682487487793,
+            "brush_tip_mm": 18.095195293426514,
+            "brush_root_mm": 772.3945379257202,
+            "brush_to_back_apron_vertex_gap_mm": 8.430984802544117,
+            "front_apron_to_trousers_vertex_gap_mm": 14.276771806180477,
+            "knee_separation_mm": 681.1356518522109,
+            "brush_tip_side_mm": -35.661790519952774
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.001687592884991318,
+            "left_boot_lift_mm": 116.31367355585098,
+            "left_knee_height_mm": 547.0607280731201,
+            "brush_tip_mm": 22.39575982093811,
+            "brush_root_mm": 782.7814817428589,
+            "brush_to_back_apron_vertex_gap_mm": 8.384743705391884,
+            "front_apron_to_trousers_vertex_gap_mm": 14.252142049372196,
+            "knee_separation_mm": 667.6928971202913,
+            "brush_tip_side_mm": -7.553568109869957
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.0017333759387838654,
+            "left_boot_lift_mm": 116.31367355585098,
+            "left_knee_height_mm": 545.4226732254028,
+            "brush_tip_mm": 28.364092111587524,
+            "brush_root_mm": 794.0410375595093,
+            "brush_to_back_apron_vertex_gap_mm": 8.354207500815392,
+            "front_apron_to_trousers_vertex_gap_mm": 14.223149977624416,
+            "knee_separation_mm": 652.4053304696585,
+            "brush_tip_side_mm": 20.73805406689644
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0019429626263445243,
+            "left_boot_lift_mm": 116.31376296281815,
+            "left_knee_height_mm": 543.7038540840149,
+            "brush_tip_mm": 36.06438636779785,
+            "brush_root_mm": 806.0648441314697,
+            "brush_to_back_apron_vertex_gap_mm": 8.33851844072342,
+            "front_apron_to_trousers_vertex_gap_mm": 14.193523675203323,
+            "knee_separation_mm": 635.2587852906443,
+            "brush_tip_side_mm": 48.88767749071121
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.0019135900402034167,
+            "left_boot_lift_mm": 116.31385236978531,
+            "left_knee_height_mm": 541.9656038284302,
+            "brush_tip_mm": 45.50337791442871,
+            "brush_root_mm": 818.7371492385864,
+            "brush_to_back_apron_vertex_gap_mm": 8.336772210896015,
+            "front_apron_to_trousers_vertex_gap_mm": 14.164004474878311,
+            "knee_separation_mm": 616.2772165675973,
+            "brush_tip_side_mm": 76.55713707208633
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.002658578523551114,
+            "left_boot_lift_mm": 116.3143590092659,
+            "left_knee_height_mm": 540.2800440788269,
+            "brush_tip_mm": 56.625574827194214,
+            "brush_root_mm": 831.9361209869385,
+            "brush_to_back_apron_vertex_gap_mm": 8.347923867404461,
+            "front_apron_to_trousers_vertex_gap_mm": 14.135288074612617,
+            "knee_separation_mm": 595.5340786574656,
+            "brush_tip_side_mm": 103.40750217437744
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0027054229576606303,
+            "left_boot_lift_mm": 116.31432920694351,
+            "left_knee_height_mm": 538.7227535247803,
+            "brush_tip_mm": 69.3083256483078,
+            "brush_root_mm": 845.534086227417,
+            "brush_to_back_apron_vertex_gap_mm": 8.370979689061642,
+            "front_apron_to_trousers_vertex_gap_mm": 14.108146540820599,
+            "knee_separation_mm": 573.1607668499923,
+            "brush_tip_side_mm": 129.1075050830841
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.002820167992467759,
+            "left_boot_lift_mm": 116.314597427845,
+            "left_knee_height_mm": 537.372350692749,
+            "brush_tip_mm": 83.3638459444046,
+            "brush_root_mm": 859.400749206543,
+            "brush_to_back_apron_vertex_gap_mm": 8.405117318034172,
+            "front_apron_to_trousers_vertex_gap_mm": 14.083235524594784,
+            "knee_separation_mm": 549.3527006239017,
+            "brush_tip_side_mm": 153.34542095661163
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0031103591027203947,
+            "left_boot_lift_mm": 116.31468683481216,
+            "left_knee_height_mm": 536.30131483078,
+            "brush_tip_mm": 98.54419529438019,
+            "brush_root_mm": 873.4019994735718,
+            "brush_to_back_apron_vertex_gap_mm": 8.449486456811428,
+            "front_apron_to_trousers_vertex_gap_mm": 14.057139866054058,
+            "knee_separation_mm": 524.3720920468473,
+            "brush_tip_side_mm": 175.83835124969482
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.003256171567045385,
+            "left_boot_lift_mm": 116.31468683481216,
+            "left_knee_height_mm": 535.572350025177,
+            "brush_tip_mm": 114.55059051513672,
+            "brush_root_mm": 887.4033689498901,
+            "brush_to_back_apron_vertex_gap_mm": 8.50317720323801,
+            "front_apron_to_trousers_vertex_gap_mm": 14.032221399247646,
+            "knee_separation_mm": 498.54433236191323,
+            "brush_tip_side_mm": 196.33619487285614
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0033774140320019796,
+            "left_boot_lift_mm": 116.31495505571365,
+            "left_knee_height_mm": 535.2336168289185,
+            "brush_tip_mm": 131.04596734046936,
+            "brush_root_mm": 901.2699127197266,
+            "brush_to_back_apron_vertex_gap_mm": 8.565874770283699,
+            "front_apron_to_trousers_vertex_gap_mm": 14.009865932166576,
+            "knee_separation_mm": 472.25040950828446,
+            "brush_tip_side_mm": 214.63045477867126
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.003754581030079862,
+            "left_boot_lift_mm": 116.31528288125992,
+            "left_knee_height_mm": 535.3137254714966,
+            "brush_tip_mm": 147.66889810562134,
+            "brush_root_mm": 914.8681163787842,
+            "brush_to_back_apron_vertex_gap_mm": 8.636916987597942,
+            "front_apron_to_trousers_vertex_gap_mm": 13.9905521646142,
+            "knee_separation_mm": 445.9127763873025,
+            "brush_tip_side_mm": 230.5530607700348
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.00397853591493913,
+            "left_boot_lift_mm": 116.31537228822708,
+            "left_knee_height_mm": 535.8198285102844,
+            "brush_tip_mm": 164.04832899570465,
+            "brush_root_mm": 928.0667304992676,
+            "brush_to_back_apron_vertex_gap_mm": 8.716197684407234,
+            "front_apron_to_trousers_vertex_gap_mm": 13.974684290587902,
+            "knee_separation_mm": 419.97855934979583,
+            "brush_tip_side_mm": 243.9768761396408
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.004493459073273698,
+            "left_boot_lift_mm": 116.3158193230629,
+            "left_knee_height_mm": 536.736249923706,
+            "brush_tip_mm": 179.82153594493866,
+            "brush_root_mm": 940.7392740249634,
+            "brush_to_back_apron_vertex_gap_mm": 8.803518489003181,
+            "front_apron_to_trousers_vertex_gap_mm": 13.96248396486044,
+            "knee_separation_mm": 394.8953100791548,
+            "brush_tip_side_mm": 254.81358170509338
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0047147386794677,
+            "left_boot_lift_mm": 116.31608754396439,
+            "left_knee_height_mm": 538.0237698554993,
+            "brush_tip_mm": 194.6442425251007,
+            "brush_root_mm": 952.7630805969238,
+            "brush_to_back_apron_vertex_gap_mm": 8.898896165192127,
+            "front_apron_to_trousers_vertex_gap_mm": 13.954085297882557,
+            "knee_separation_mm": 371.0898148177504,
+            "brush_tip_side_mm": 263.0078196525574
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.004713565431302413,
+            "left_boot_lift_mm": 116.31620675325394,
+            "left_knee_height_mm": 539.6227836608887,
+            "brush_tip_mm": 208.20575952529907,
+            "brush_root_mm": 964.0226364135742,
+            "brush_to_back_apron_vertex_gap_mm": 9.002366103231907,
+            "front_apron_to_trousers_vertex_gap_mm": 13.9494389295578,
+            "knee_separation_mm": 348.9441856913542,
+            "brush_tip_side_mm": 268.5340344905853
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.005044494173489511,
+            "left_boot_lift_mm": 116.31644517183304,
+            "left_knee_height_mm": 541.4559245109558,
+            "brush_tip_mm": 220.23743391036987,
+            "brush_root_mm": 974.4094610214233,
+            "brush_to_back_apron_vertex_gap_mm": 9.114496409893036,
+            "front_apron_to_trousers_vertex_gap_mm": 13.948433101177216,
+            "knee_separation_mm": 328.77749326278604,
+            "brush_tip_side_mm": 271.38859033584595
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.005264534138404997,
+            "left_boot_lift_mm": 116.31668359041214,
+            "left_knee_height_mm": 543.4315800666809,
+            "brush_tip_mm": 230.5191457271576,
+            "brush_root_mm": 983.8235378265381,
+            "brush_to_back_apron_vertex_gap_mm": 9.23533271998167,
+            "front_apron_to_trousers_vertex_gap_mm": 13.950667344033718,
+            "knee_separation_mm": 310.831790955188,
+            "brush_tip_side_mm": 271.58766984939575
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.005550801688514184,
+            "left_boot_lift_mm": 116.31695181131363,
+            "left_knee_height_mm": 545.4493165016174,
+            "brush_tip_mm": 238.88394236564636,
+            "brush_root_mm": 992.1742677688599,
+            "brush_to_back_apron_vertex_gap_mm": 9.365431033074856,
+            "front_apron_to_trousers_vertex_gap_mm": 13.955678790807724,
+            "knee_separation_mm": 295.26591917545727,
+            "brush_tip_side_mm": 269.1607475280762
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.005291796242090641,
+            "left_boot_lift_mm": 116.3167729973793,
+            "left_knee_height_mm": 547.403872013092,
+            "brush_tip_mm": 245.22000551223755,
+            "brush_root_mm": 999.3809461593628,
+            "brush_to_back_apron_vertex_gap_mm": 9.504780173301697,
+            "front_apron_to_trousers_vertex_gap_mm": 13.962889090180397,
+            "knee_separation_mm": 282.15831208540345,
+            "brush_tip_side_mm": 264.14960622787476
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.005560539193538716,
+            "left_boot_lift_mm": 116.31706357002258,
+            "left_knee_height_mm": 549.1913557052612,
+            "brush_tip_mm": 249.471053481102,
+            "brush_root_mm": 1005.3746700286865,
+            "brush_to_back_apron_vertex_gap_mm": 9.653482586145401,
+            "front_apron_to_trousers_vertex_gap_mm": 13.971423730254173,
+            "knee_separation_mm": 271.51826605813295,
+            "brush_tip_side_mm": 256.60693645477295
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.005782266725873342,
+            "left_boot_lift_mm": 116.3172721862793,
+            "left_knee_height_mm": 550.7116913795471,
+            "brush_tip_mm": 251.6324520111084,
+            "brush_root_mm": 1010.0972652435303,
+            "brush_to_back_apron_vertex_gap_mm": 9.811291471123695,
+            "front_apron_to_trousers_vertex_gap_mm": 13.980366289615631,
+            "knee_separation_mm": 263.3082248667629,
+            "brush_tip_side_mm": 246.59503996372223
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.005775280442321673,
+            "left_boot_lift_mm": 116.31730198860168,
+            "left_knee_height_mm": 551.8748164176941,
+            "brush_tip_mm": 251.74957513809204,
+            "brush_root_mm": 1013.5034322738647,
+            "brush_to_back_apron_vertex_gap_mm": 9.97807551175356,
+            "front_apron_to_trousers_vertex_gap_mm": 13.988396152853966,
+            "knee_separation_mm": 257.47469242969817,
+            "brush_tip_side_mm": 234.1880202293396
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.005853379207110265,
+            "left_boot_lift_mm": 116.31730198860168,
+            "left_knee_height_mm": 552.6065230369568,
+            "brush_tip_mm": 249.9130666255951,
+            "brush_root_mm": 1015.5602693557739,
+            "brush_to_back_apron_vertex_gap_mm": 10.152964852750301,
+            "front_apron_to_trousers_vertex_gap_mm": 13.994090259075165,
+            "knee_separation_mm": 253.97980431557048,
+            "brush_tip_side_mm": 219.4739431142807
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.005798458005301654,
+            "left_boot_lift_mm": 116.31733179092407,
+            "left_knee_height_mm": 552.8565049171448,
+            "brush_tip_mm": 246.25349044799805,
+            "brush_root_mm": 1016.2481069564819,
+            "brush_to_back_apron_vertex_gap_mm": 10.335180908441544,
+            "front_apron_to_trousers_vertex_gap_mm": 13.99614941328764,
+            "knee_separation_mm": 252.8141744768096,
+            "brush_tip_side_mm": 202.55649089813232
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00565,
+            0.00599
+          ],
+          "left_boot_lift_mm": [
+            116.31718,
+            116.31754
+          ],
+          "left_knee_height_mm": [
+            550.61048,
+            555.06396
+          ],
+          "brush_tip_mm": [
+            208.59267,
+            275.22963
+          ],
+          "brush_root_mm": [
+            1011.14655,
+            1021.34979
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            8.75293,
+            12.72648
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            13.98421,
+            14.01367
+          ],
+          "knee_separation_mm": [
+            248.86244,
+            255.86638
+          ],
+          "brush_tip_side_mm": [
+            -293.90967,
+            271.79599
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00502,
+            12.42602
+          ],
+          "left_boot_lift_mm": [
+            116.31644,
+            310.33584
+          ],
+          "left_knee_height_mm": [
+            495.43825,
+            677.64497
+          ],
+          "brush_tip_mm": [
+            195.75012,
+            247.08098
+          ],
+          "brush_root_mm": [
+            959.1096,
+            995.84144
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            8.42808,
+            12.31177
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            6.08201,
+            14.13258
+          ],
+          "knee_separation_mm": [
+            269.39035,
+            462.57135
+          ],
+          "brush_tip_side_mm": [
+            -305.90671,
+            283.92011
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00538,
+            0.86136
+          ],
+          "left_boot_lift_mm": [
+            116.31701,
+            195.90172
+          ],
+          "left_knee_height_mm": [
+            521.61431,
+            572.70181
+          ],
+          "brush_tip_mm": [
+            188.58024,
+            258.70931
+          ],
+          "brush_root_mm": [
+            983.59764,
+            1016.24823
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            8.7529,
+            12.72645
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            13.94578,
+            13.99615
+          ],
+          "knee_separation_mm": [
+            227.14167,
+            278.3534
+          ],
+          "brush_tip_side_mm": [
+            -435.46945,
+            202.55649
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00526,
+            0.86129
+          ],
+          "left_boot_lift_mm": [
+            116.31662,
+            222.37496
+          ],
+          "left_knee_height_mm": [
+            513.65012,
+            615.34947
+          ],
+          "brush_tip_mm": [
+            190.09134,
+            246.76524
+          ],
+          "brush_root_mm": [
+            981.55677,
+            1005.77712
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            8.75644,
+            12.71681
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            13.94485,
+            14.05686
+          ],
+          "knee_separation_mm": [
+            251.1013,
+            308.33734
+          ],
+          "brush_tip_side_mm": [
+            -307.34199,
+            285.36278
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, wheel straddle, apron clearance and brush swing; not a live solver"
+  },
+  "120m": {
+    "sha256": "72a3b203748118540a1123d4973e68fb40545a24493e57abe0cd2a4ade77be80",
+    "triangles_by_section": {
+      "heeled boot": 92,
+      "Knotted silk ends": 24,
+      "vented jacket": 40,
+      "Joined seat and folded trousers": 110,
+      "White tipped brush": 96,
+      "split apron": 60,
+      "working paw": 72,
+      "back apron": 60
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_732_wheel": {
+        "frames": 65,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00621,
+            -0.00098
+          ],
+          "left_boot_lift_mm": [
+            116.31304,
+            116.31733
+          ],
+          "left_knee_height_mm": [
+            535.23362,
+            554.08829
+          ],
+          "brush_tip_mm": [
+            12.90274,
+            250.48983
+          ],
+          "brush_root_mm": [
+            730.55589,
+            1016.24811
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            23.56937,
+            24.34144
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            11.97387,
+            13.79111
+          ],
+          "knee_separation_mm": [
+            252.81417,
+            729.03085
+          ],
+          "brush_tip_side_mm": [
+            -285.84537,
+            267.93373
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0009829755072132684,
+            "left_boot_lift_mm": 116.31733179092407,
+            "left_knee_height_mm": 552.8565049171448,
+            "brush_tip_mm": 245.06065249443054,
+            "brush_root_mm": 1016.2481069564819,
+            "brush_to_back_apron_vertex_gap_mm": 23.8629300147295,
+            "front_apron_to_trousers_vertex_gap_mm": 13.791111297905445,
+            "knee_separation_mm": 252.8141744768096,
+            "brush_tip_side_mm": 198.91080260276794
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0010217985391136608,
+            "left_boot_lift_mm": 116.31730198860168,
+            "left_knee_height_mm": 552.6065230369568,
+            "brush_tip_mm": 239.80161547660828,
+            "brush_root_mm": 1015.5602693557739,
+            "brush_to_back_apron_vertex_gap_mm": 23.91853928565979,
+            "front_apron_to_trousers_vertex_gap_mm": 13.774429447948933,
+            "knee_separation_mm": 253.97980431557048,
+            "brush_tip_side_mm": 179.89471554756165
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0010766650575533276,
+            "left_boot_lift_mm": 116.31730198860168,
+            "left_knee_height_mm": 551.8748164176941,
+            "brush_tip_mm": 233.09379816055298,
+            "brush_root_mm": 1013.5034322738647,
+            "brush_to_back_apron_vertex_gap_mm": 23.977359756827354,
+            "front_apron_to_trousers_vertex_gap_mm": 13.726918958127499,
+            "knee_separation_mm": 257.47469242969817,
+            "brush_tip_side_mm": 158.9391827583313
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0011186979236299521,
+            "left_boot_lift_mm": 116.3172721862793,
+            "left_knee_height_mm": 550.7116913795471,
+            "brush_tip_mm": 225.15207529067993,
+            "brush_root_mm": 1010.0972652435303,
+            "brush_to_back_apron_vertex_gap_mm": 24.03862029314041,
+            "front_apron_to_trousers_vertex_gap_mm": 13.65427952259779,
+            "knee_separation_mm": 263.3082248667629,
+            "brush_tip_side_mm": 136.2147182226181
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0012903874448966235,
+            "left_boot_lift_mm": 116.31706357002258,
+            "left_knee_height_mm": 549.1913557052612,
+            "brush_tip_mm": 216.20520949363708,
+            "brush_root_mm": 1005.3746700286865,
+            "brush_to_back_apron_vertex_gap_mm": 24.101953953504562,
+            "front_apron_to_trousers_vertex_gap_mm": 13.562794774770737,
+            "knee_separation_mm": 271.51826605813295,
+            "brush_tip_side_mm": 111.9154766201973
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0017147858670796268,
+            "left_boot_lift_mm": 116.3167729973793,
+            "left_knee_height_mm": 547.403872013092,
+            "brush_tip_mm": 206.48914575576782,
+            "brush_root_mm": 999.3809461593628,
+            "brush_to_back_apron_vertex_gap_mm": 24.102402850985527,
+            "front_apron_to_trousers_vertex_gap_mm": 13.45781423151493,
+            "knee_separation_mm": 282.15831208540345,
+            "brush_tip_side_mm": 86.2630158662796
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0014762107412025216,
+            "left_boot_lift_mm": 116.31695181131363,
+            "left_knee_height_mm": 545.4493165016174,
+            "brush_tip_mm": 196.2406039237976,
+            "brush_root_mm": 992.1742677688599,
+            "brush_to_back_apron_vertex_gap_mm": 24.046702310442924,
+            "front_apron_to_trousers_vertex_gap_mm": 13.343296013772488,
+            "knee_separation_mm": 295.26591917545727,
+            "brush_tip_side_mm": 59.50416624546051
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0018129708223568741,
+            "left_boot_lift_mm": 116.31668359041214,
+            "left_knee_height_mm": 543.4315800666809,
+            "brush_tip_mm": 185.68706512451172,
+            "brush_root_mm": 983.8235378265381,
+            "brush_to_back_apron_vertex_gap_mm": 23.99311028420925,
+            "front_apron_to_trousers_vertex_gap_mm": 13.222592882812023,
+            "knee_separation_mm": 310.831790955188,
+            "brush_tip_side_mm": 31.908154487609863
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0020620143459382234,
+            "left_boot_lift_mm": 116.31644517183304,
+            "left_knee_height_mm": 541.4559245109558,
+            "brush_tip_mm": 175.04268884658813,
+            "brush_root_mm": 974.4094610214233,
+            "brush_to_back_apron_vertex_gap_mm": 23.94213154911995,
+            "front_apron_to_trousers_vertex_gap_mm": 13.098361901938915,
+            "knee_separation_mm": 328.77749326278604,
+            "brush_tip_side_mm": 3.764897584915161
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.002350349404878216,
+            "left_boot_lift_mm": 116.31620675325394,
+            "left_knee_height_mm": 539.6227836608887,
+            "brush_tip_mm": 164.50023651123047,
+            "brush_root_mm": 964.0226364135742,
+            "brush_to_back_apron_vertex_gap_mm": 23.894401267170906,
+            "front_apron_to_trousers_vertex_gap_mm": 12.972995638847351,
+            "knee_separation_mm": 348.9441856913542,
+            "brush_tip_side_mm": -24.619709700345993
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0025380759325344115,
+            "left_boot_lift_mm": 116.31608754396439,
+            "left_knee_height_mm": 538.0237698554993,
+            "brush_tip_mm": 154.17712926864624,
+            "brush_root_mm": 952.7630805969238,
+            "brush_to_back_apron_vertex_gap_mm": 23.850345984101295,
+            "front_apron_to_trousers_vertex_gap_mm": 12.848781421780586,
+            "knee_separation_mm": 371.0898148177504,
+            "brush_tip_side_mm": -49.113381654024124
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0029211867058620555,
+            "left_boot_lift_mm": 116.3158193230629,
+            "left_knee_height_mm": 536.736249923706,
+            "brush_tip_mm": 144.09971237182617,
+            "brush_root_mm": 940.7392740249634,
+            "brush_to_back_apron_vertex_gap_mm": 23.810453712940216,
+            "front_apron_to_trousers_vertex_gap_mm": 12.727616354823112,
+            "knee_separation_mm": 394.8953100791548,
+            "brush_tip_side_mm": -77.0273432135582
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.003345700179124833,
+            "left_boot_lift_mm": 116.31537228822708,
+            "left_knee_height_mm": 535.8198285102844,
+            "brush_tip_mm": 134.5246136188507,
+            "brush_root_mm": 928.0667304992676,
+            "brush_to_back_apron_vertex_gap_mm": 23.774949833750725,
+            "front_apron_to_trousers_vertex_gap_mm": 12.61153630912304,
+            "knee_separation_mm": 419.97855934979583,
+            "brush_tip_side_mm": -104.24001514911652
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0034648085147637175,
+            "left_boot_lift_mm": 116.31528288125992,
+            "left_knee_height_mm": 535.3137254714966,
+            "brush_tip_mm": 125.52177906036377,
+            "brush_root_mm": 914.8681163787842,
+            "brush_to_back_apron_vertex_gap_mm": 23.744329810142517,
+            "front_apron_to_trousers_vertex_gap_mm": 12.502276338636875,
+            "knee_separation_mm": 445.9127763873025,
+            "brush_tip_side_mm": -130.44533133506775
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.003866727183776675,
+            "left_boot_lift_mm": 116.31495505571365,
+            "left_knee_height_mm": 535.2336168289185,
+            "brush_tip_mm": 117.12658405303955,
+            "brush_root_mm": 901.2699127197266,
+            "brush_to_back_apron_vertex_gap_mm": 23.718934506177902,
+            "front_apron_to_trousers_vertex_gap_mm": 12.40131352096796,
+            "knee_separation_mm": 472.25040950828446,
+            "brush_tip_side_mm": -155.35250306129456
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.004186788828519639,
+            "left_boot_lift_mm": 116.31468683481216,
+            "left_knee_height_mm": 535.572350025177,
+            "brush_tip_mm": 109.34525728225708,
+            "brush_root_mm": 887.4033689498901,
+            "brush_to_back_apron_vertex_gap_mm": 23.698823526501656,
+            "front_apron_to_trousers_vertex_gap_mm": 12.310001067817211,
+            "knee_separation_mm": 498.54433236191323,
+            "brush_tip_side_mm": -178.6940097808838
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.004224266831442947,
+            "left_boot_lift_mm": 116.31468683481216,
+            "left_knee_height_mm": 536.30131483078,
+            "brush_tip_mm": 102.15753316879272,
+            "brush_root_mm": 873.4019994735718,
+            "brush_to_back_apron_vertex_gap_mm": 23.684384301304817,
+            "front_apron_to_trousers_vertex_gap_mm": 12.229302898049355,
+            "knee_separation_mm": 524.3720920468473,
+            "brush_tip_side_mm": -200.23076236248016
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.004412033831613371,
+            "left_boot_lift_mm": 116.314597427845,
+            "left_knee_height_mm": 537.372350692749,
+            "brush_tip_mm": 95.45356035232544,
+            "brush_root_mm": 859.400749206543,
+            "brush_to_back_apron_vertex_gap_mm": 23.67556095123291,
+            "front_apron_to_trousers_vertex_gap_mm": 12.15993519872427,
+            "knee_separation_mm": 549.3527006239017,
+            "brush_tip_side_mm": -215.77182412147522
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.004739461473945994,
+            "left_boot_lift_mm": 116.31432920694351,
+            "left_knee_height_mm": 538.7227535247803,
+            "brush_tip_mm": 89.16893601417542,
+            "brush_root_mm": 845.534086227417,
+            "brush_to_back_apron_vertex_gap_mm": 23.672599345445633,
+            "front_apron_to_trousers_vertex_gap_mm": 12.102173641324043,
+            "knee_separation_mm": 573.1607668499923,
+            "brush_tip_side_mm": -233.12267661094666
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.004705411811301019,
+            "left_boot_lift_mm": 116.3143590092659,
+            "left_knee_height_mm": 540.2800440788269,
+            "brush_tip_mm": 83.32529664039612,
+            "brush_root_mm": 831.9361209869385,
+            "brush_to_back_apron_vertex_gap_mm": 23.675166070461273,
+            "front_apron_to_trousers_vertex_gap_mm": 12.056117877364159,
+            "knee_separation_mm": 595.5340786574656,
+            "brush_tip_side_mm": -248.1517195701599
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00521711990586482,
+            "left_boot_lift_mm": 116.31385236978531,
+            "left_knee_height_mm": 541.9656038284302,
+            "brush_tip_mm": 77.85329222679138,
+            "brush_root_mm": 818.7371492385864,
+            "brush_to_back_apron_vertex_gap_mm": 23.683512583374977,
+            "front_apron_to_trousers_vertex_gap_mm": 12.02120166271925,
+            "knee_separation_mm": 616.2772165675973,
+            "brush_tip_side_mm": -260.7523500919342
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.005367423909774516,
+            "left_boot_lift_mm": 116.31376296281815,
+            "left_knee_height_mm": 543.7038540840149,
+            "brush_tip_mm": 72.68482446670532,
+            "brush_root_mm": 806.0648441314697,
+            "brush_to_back_apron_vertex_gap_mm": 23.6975084990263,
+            "front_apron_to_trousers_vertex_gap_mm": 11.996742337942123,
+            "knee_separation_mm": 635.2587852906443,
+            "brush_tip_side_mm": -270.85191011428833
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.005481630978465546,
+            "left_boot_lift_mm": 116.31367355585098,
+            "left_knee_height_mm": 545.4226732254028,
+            "brush_tip_mm": 67.75474548339844,
+            "brush_root_mm": 794.0410375595093,
+            "brush_to_back_apron_vertex_gap_mm": 23.716744035482407,
+            "front_apron_to_trousers_vertex_gap_mm": 11.981646530330181,
+            "knee_separation_mm": 652.4053304696585,
+            "brush_tip_side_mm": -278.40691804885864
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0054974339036562014,
+            "left_boot_lift_mm": 116.31367355585098,
+            "left_knee_height_mm": 547.0607280731201,
+            "brush_tip_mm": 63.00616264343262,
+            "brush_root_mm": 782.7814817428589,
+            "brush_to_back_apron_vertex_gap_mm": 23.74108135700226,
+            "front_apron_to_trousers_vertex_gap_mm": 11.974518187344074,
+            "knee_separation_mm": 667.6928971202913,
+            "brush_tip_side_mm": -283.4025025367737
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.005951403181825299,
+            "left_boot_lift_mm": 116.31325632333755,
+            "left_knee_height_mm": 548.5682487487793,
+            "brush_tip_mm": 58.39122831821442,
+            "brush_root_mm": 772.3945379257202,
+            "brush_to_back_apron_vertex_gap_mm": 23.7702876329422,
+            "front_apron_to_trousers_vertex_gap_mm": 11.973871849477291,
+            "knee_separation_mm": 681.1356518522109,
+            "brush_tip_side_mm": -285.8453691005707
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.005845989107911009,
+            "left_boot_lift_mm": 116.31334573030472,
+            "left_knee_height_mm": 549.9109029769897,
+            "brush_tip_mm": 53.871408104896545,
+            "brush_root_mm": 762.9804611206055,
+            "brush_to_back_apron_vertex_gap_mm": 23.803915828466415,
+            "front_apron_to_trousers_vertex_gap_mm": 11.978005059063435,
+            "knee_separation_mm": 692.7768032873024,
+            "brush_tip_side_mm": -285.7637107372284
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.005980306013952941,
+            "left_boot_lift_mm": 116.31324887275696,
+            "left_knee_height_mm": 551.0668754577637,
+            "brush_tip_mm": 49.42193627357483,
+            "brush_root_mm": 754.6297311782837,
+            "brush_to_back_apron_vertex_gap_mm": 23.841606453061104,
+            "front_apron_to_trousers_vertex_gap_mm": 11.985373683273792,
+            "knee_separation_mm": 702.6759303049059,
+            "brush_tip_side_mm": -283.1997275352478
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.006168735126266256,
+            "left_boot_lift_mm": 116.31304025650024,
+            "left_knee_height_mm": 552.0270466804504,
+            "brush_tip_mm": 45.0286865234375,
+            "brush_root_mm": 747.4229335784912,
+            "brush_to_back_apron_vertex_gap_mm": 23.882880806922913,
+            "front_apron_to_trousers_vertex_gap_mm": 11.99438888579607,
+            "knee_separation_mm": 710.9012804132284,
+            "brush_tip_side_mm": -278.20831537246704
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.006173208021209575,
+            "left_boot_lift_mm": 116.31307005882263,
+            "left_knee_height_mm": 552.7928471565247,
+            "brush_tip_mm": 40.69286584854126,
+            "brush_root_mm": 741.4294481277466,
+            "brush_to_back_apron_vertex_gap_mm": 23.927457630634308,
+            "front_apron_to_trousers_vertex_gap_mm": 12.003723531961441,
+            "knee_separation_mm": 717.5212391092429,
+            "brush_tip_side_mm": -270.853728055954
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.006156133622425841,
+            "left_boot_lift_mm": 116.31309986114502,
+            "left_knee_height_mm": 553.3716678619385,
+            "brush_tip_mm": 36.42851114273071,
+            "brush_root_mm": 736.7068529129028,
+            "brush_to_back_apron_vertex_gap_mm": 23.974653333425522,
+            "front_apron_to_trousers_vertex_gap_mm": 12.012179009616375,
+            "knee_separation_mm": 722.598429248289,
+            "brush_tip_side_mm": -261.205792427063
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.006162030331324786,
+            "left_boot_lift_mm": 116.31307005882263,
+            "left_knee_height_mm": 553.7739396095276,
+            "brush_tip_mm": 32.26765990257263,
+            "brush_root_mm": 733.3005666732788,
+            "brush_to_back_apron_vertex_gap_mm": 24.024032056331635,
+            "front_apron_to_trousers_vertex_gap_mm": 12.01887708157301,
+            "knee_separation_mm": 726.1858137987648,
+            "brush_tip_side_mm": -249.33978915214539
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.006209841558302287,
+            "left_boot_lift_mm": 116.31312966346741,
+            "left_knee_height_mm": 554.0103912353516,
+            "brush_tip_mm": 28.261244297027588,
+            "brush_root_mm": 731.2437295913696,
+            "brush_to_back_apron_vertex_gap_mm": 24.075238034129143,
+            "front_apron_to_trousers_vertex_gap_mm": 12.023155577480793,
+            "knee_separation_mm": 728.3216530134661,
+            "brush_tip_side_mm": -235.33648252487183
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00610947154200403,
+            "left_boot_lift_mm": 116.31312966346741,
+            "left_knee_height_mm": 554.088294506073,
+            "brush_tip_mm": 24.479210376739502,
+            "brush_root_mm": 730.5558919906616,
+            "brush_to_back_apron_vertex_gap_mm": 24.12768453359604,
+            "front_apron_to_trousers_vertex_gap_mm": 12.024600058794022,
+            "knee_separation_mm": 729.030846253206,
+            "brush_tip_side_mm": -219.2816585302353
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.006209841558302287,
+            "left_boot_lift_mm": 116.31312966346741,
+            "left_knee_height_mm": 554.0103912353516,
+            "brush_tip_mm": 21.014362573623657,
+            "brush_root_mm": 731.2437295913696,
+            "brush_to_back_apron_vertex_gap_mm": 24.180952459573746,
+            "front_apron_to_trousers_vertex_gap_mm": 12.023155577480793,
+            "knee_separation_mm": 728.3216530134661,
+            "brush_tip_side_mm": -201.26977562904358
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.006162030331324786,
+            "left_boot_lift_mm": 116.31307005882263,
+            "left_knee_height_mm": 553.7739396095276,
+            "brush_tip_mm": 17.98170804977417,
+            "brush_root_mm": 733.3005666732788,
+            "brush_to_back_apron_vertex_gap_mm": 24.234624579548836,
+            "front_apron_to_trousers_vertex_gap_mm": 12.01887708157301,
+            "knee_separation_mm": 726.1858137987648,
+            "brush_tip_side_mm": -181.4051866531372
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.006156133622425841,
+            "left_boot_lift_mm": 116.31309986114502,
+            "left_knee_height_mm": 553.3716678619385,
+            "brush_tip_mm": 15.51896333694458,
+            "brush_root_mm": 736.7068529129028,
+            "brush_to_back_apron_vertex_gap_mm": 24.28831346333027,
+            "front_apron_to_trousers_vertex_gap_mm": 12.012179009616375,
+            "knee_separation_mm": 722.598429248289,
+            "brush_tip_side_mm": -159.80859100818634
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.006173208021209575,
+            "left_boot_lift_mm": 116.31307005882263,
+            "left_knee_height_mm": 552.7928471565247,
+            "brush_tip_mm": 13.781815767288208,
+            "brush_root_mm": 741.4294481277466,
+            "brush_to_back_apron_vertex_gap_mm": 24.341443553566933,
+            "front_apron_to_trousers_vertex_gap_mm": 12.003723531961441,
+            "knee_separation_mm": 717.5212391092429,
+            "brush_tip_side_mm": -136.61855459213257
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.006168735126266256,
+            "left_boot_lift_mm": 116.31304025650024,
+            "left_knee_height_mm": 552.0270466804504,
+            "brush_tip_mm": 12.90273666381836,
+            "brush_root_mm": 747.4229335784912,
+            "brush_to_back_apron_vertex_gap_mm": 24.339813739061356,
+            "front_apron_to_trousers_vertex_gap_mm": 11.99438888579607,
+            "knee_separation_mm": 710.9012804132284,
+            "brush_tip_side_mm": -115.77045172452927
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.005980306013952941,
+            "left_boot_lift_mm": 116.31324887275696,
+            "left_knee_height_mm": 551.0668754577637,
+            "brush_tip_mm": 13.025164604187012,
+            "brush_root_mm": 754.6297311782837,
+            "brush_to_back_apron_vertex_gap_mm": 24.27035942673683,
+            "front_apron_to_trousers_vertex_gap_mm": 11.985373683273792,
+            "knee_separation_mm": 702.6759303049059,
+            "brush_tip_side_mm": -89.919812977314
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.005845989107911009,
+            "left_boot_lift_mm": 116.31334573030472,
+            "left_knee_height_mm": 549.9109029769897,
+            "brush_tip_mm": 14.40247893333435,
+            "brush_root_mm": 762.9804611206055,
+            "brush_to_back_apron_vertex_gap_mm": 24.200690910220146,
+            "front_apron_to_trousers_vertex_gap_mm": 11.978005059063435,
+            "knee_separation_mm": 692.7768032873024,
+            "brush_tip_side_mm": -63.049495220184326
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.005951403181825299,
+            "left_boot_lift_mm": 116.31325632333755,
+            "left_knee_height_mm": 548.5682487487793,
+            "brush_tip_mm": 17.202794551849365,
+            "brush_root_mm": 772.3945379257202,
+            "brush_to_back_apron_vertex_gap_mm": 24.13167990744114,
+            "front_apron_to_trousers_vertex_gap_mm": 11.973871849477291,
+            "knee_separation_mm": 681.1356518522109,
+            "brush_tip_side_mm": -35.41131690144539
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0054974339036562014,
+            "left_boot_lift_mm": 116.31367355585098,
+            "left_knee_height_mm": 547.0607280731201,
+            "brush_tip_mm": 21.571755409240723,
+            "brush_root_mm": 782.7814817428589,
+            "brush_to_back_apron_vertex_gap_mm": 24.064064025878906,
+            "front_apron_to_trousers_vertex_gap_mm": 11.974518187344074,
+            "knee_separation_mm": 667.6928971202913,
+            "brush_tip_side_mm": -7.287010550498962
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.005481630978465546,
+            "left_boot_lift_mm": 116.31367355585098,
+            "left_knee_height_mm": 545.4226732254028,
+            "brush_tip_mm": 27.618497610092163,
+            "brush_root_mm": 794.0410375595093,
+            "brush_to_back_apron_vertex_gap_mm": 23.998497053980827,
+            "front_apron_to_trousers_vertex_gap_mm": 11.981646530330181,
+            "knee_separation_mm": 652.4053304696585,
+            "brush_tip_side_mm": 21.015428006649017
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.005367423909774516,
+            "left_boot_lift_mm": 116.31376296281815,
+            "left_knee_height_mm": 543.7038540840149,
+            "brush_tip_mm": 35.40554642677307,
+            "brush_root_mm": 806.0648441314697,
+            "brush_to_back_apron_vertex_gap_mm": 23.935828357934952,
+            "front_apron_to_trousers_vertex_gap_mm": 11.996742337942123,
+            "knee_separation_mm": 635.2587852906443,
+            "brush_tip_side_mm": 49.16971176862717
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00521711990586482,
+            "left_boot_lift_mm": 116.31385236978531,
+            "left_knee_height_mm": 541.9656038284302,
+            "brush_tip_mm": 44.937849044799805,
+            "brush_root_mm": 818.7371492385864,
+            "brush_to_back_apron_vertex_gap_mm": 23.876486346125603,
+            "front_apron_to_trousers_vertex_gap_mm": 12.02120166271925,
+            "knee_separation_mm": 616.2772165675973,
+            "brush_tip_side_mm": 76.83704048395157
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.004705411811301019,
+            "left_boot_lift_mm": 116.3143590092659,
+            "left_knee_height_mm": 540.2800440788269,
+            "brush_tip_mm": 56.157827377319336,
+            "brush_root_mm": 831.9361209869385,
+            "brush_to_back_apron_vertex_gap_mm": 23.82117323577404,
+            "front_apron_to_trousers_vertex_gap_mm": 12.056117877364159,
+            "knee_separation_mm": 595.5340786574656,
+            "brush_tip_side_mm": 103.67816686630249
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.004739461473945994,
+            "left_boot_lift_mm": 116.31432920694351,
+            "left_knee_height_mm": 538.7227535247803,
+            "brush_tip_mm": 68.94053518772125,
+            "brush_root_mm": 845.534086227417,
+            "brush_to_back_apron_vertex_gap_mm": 23.77055585384369,
+            "front_apron_to_trousers_vertex_gap_mm": 12.102173641324043,
+            "knee_separation_mm": 573.1607668499923,
+            "brush_tip_side_mm": 129.3618381023407
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.004412033831613371,
+            "left_boot_lift_mm": 116.314597427845,
+            "left_knee_height_mm": 537.372350692749,
+            "brush_tip_mm": 83.09604227542877,
+            "brush_root_mm": 859.400749206543,
+            "brush_to_back_apron_vertex_gap_mm": 23.72472733259201,
+            "front_apron_to_trousers_vertex_gap_mm": 12.15993519872427,
+            "knee_separation_mm": 549.3527006239017,
+            "brush_tip_side_mm": 153.57676148414612
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.004224266831442947,
+            "left_boot_lift_mm": 116.31468683481216,
+            "left_knee_height_mm": 536.30131483078,
+            "brush_tip_mm": 98.37405383586884,
+            "brush_root_mm": 873.4019994735718,
+            "brush_to_back_apron_vertex_gap_mm": 23.68435449898243,
+            "front_apron_to_trousers_vertex_gap_mm": 12.229302898049355,
+            "knee_separation_mm": 524.3720920468473,
+            "brush_tip_side_mm": 176.04069411754608
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.004186788828519639,
+            "left_boot_lift_mm": 116.31468683481216,
+            "left_knee_height_mm": 535.572350025177,
+            "brush_tip_mm": 114.3127977848053,
+            "brush_root_mm": 887.4033689498901,
+            "brush_to_back_apron_vertex_gap_mm": 23.649655282497406,
+            "front_apron_to_trousers_vertex_gap_mm": 12.310001067817211,
+            "knee_separation_mm": 498.54433236191323,
+            "brush_tip_side_mm": 192.54635274410248
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.003866727183776675,
+            "left_boot_lift_mm": 116.31495505571365,
+            "left_knee_height_mm": 535.2336168289185,
+            "brush_tip_mm": 130.65999746322632,
+            "brush_root_mm": 901.2699127197266,
+            "brush_to_back_apron_vertex_gap_mm": 23.621033877134323,
+            "front_apron_to_trousers_vertex_gap_mm": 12.40131352096796,
+            "knee_separation_mm": 472.25040950828446,
+            "brush_tip_side_mm": 210.8459770679474
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0034648085147637175,
+            "left_boot_lift_mm": 116.31528288125992,
+            "left_knee_height_mm": 535.3137254714966,
+            "brush_tip_mm": 147.1419334411621,
+            "brush_root_mm": 914.8681163787842,
+            "brush_to_back_apron_vertex_gap_mm": 23.598413914442062,
+            "front_apron_to_trousers_vertex_gap_mm": 12.502276338636875,
+            "knee_separation_mm": 445.9127763873025,
+            "brush_tip_side_mm": 226.77983343601227
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.003345700179124833,
+            "left_boot_lift_mm": 116.31537228822708,
+            "left_knee_height_mm": 535.8198285102844,
+            "brush_tip_mm": 163.38911652565002,
+            "brush_root_mm": 928.0667304992676,
+            "brush_to_back_apron_vertex_gap_mm": 23.582296445965767,
+            "front_apron_to_trousers_vertex_gap_mm": 12.61153630912304,
+            "knee_separation_mm": 419.97855934979583,
+            "brush_tip_side_mm": 240.2196079492569
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0029211867058620555,
+            "left_boot_lift_mm": 116.3158193230629,
+            "left_knee_height_mm": 536.736249923706,
+            "brush_tip_mm": 179.0403425693512,
+            "brush_root_mm": 940.7392740249634,
+            "brush_to_back_apron_vertex_gap_mm": 23.572616279125214,
+            "front_apron_to_trousers_vertex_gap_mm": 12.727616354823112,
+            "knee_separation_mm": 394.8953100791548,
+            "brush_tip_side_mm": 251.07574462890625
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0025380759325344115,
+            "left_boot_lift_mm": 116.31608754396439,
+            "left_knee_height_mm": 538.0237698554993,
+            "brush_tip_mm": 193.75260174274445,
+            "brush_root_mm": 952.7630805969238,
+            "brush_to_back_apron_vertex_gap_mm": 23.569365963339806,
+            "front_apron_to_trousers_vertex_gap_mm": 12.848781421780586,
+            "knee_separation_mm": 371.0898148177504,
+            "brush_tip_side_mm": 259.291410446167
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.002350349404878216,
+            "left_boot_lift_mm": 116.31620675325394,
+            "left_knee_height_mm": 539.6227836608887,
+            "brush_tip_mm": 207.21636712551117,
+            "brush_root_mm": 964.0226364135742,
+            "brush_to_back_apron_vertex_gap_mm": 23.57248403131962,
+            "front_apron_to_trousers_vertex_gap_mm": 12.972995638847351,
+            "knee_separation_mm": 348.9441856913542,
+            "brush_tip_side_mm": 264.83964920043945
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0020620143459382234,
+            "left_boot_lift_mm": 116.31644517183304,
+            "left_knee_height_mm": 541.4559245109558,
+            "brush_tip_mm": 219.16386485099792,
+            "brush_root_mm": 974.4094610214233,
+            "brush_to_back_apron_vertex_gap_mm": 23.582065477967262,
+            "front_apron_to_trousers_vertex_gap_mm": 13.098361901938915,
+            "knee_separation_mm": 328.77749326278604,
+            "brush_tip_side_mm": 267.7154541015625
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0018129708223568741,
+            "left_boot_lift_mm": 116.31668359041214,
+            "left_knee_height_mm": 543.4315800666809,
+            "brush_tip_mm": 229.37576472759247,
+            "brush_root_mm": 983.8235378265381,
+            "brush_to_back_apron_vertex_gap_mm": 23.59790913760662,
+            "front_apron_to_trousers_vertex_gap_mm": 13.222592882812023,
+            "knee_separation_mm": 310.831790955188,
+            "brush_tip_side_mm": 267.93372631073
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0014762107412025216,
+            "left_boot_lift_mm": 116.31695181131363,
+            "left_knee_height_mm": 545.4493165016174,
+            "brush_tip_mm": 237.68572509288788,
+            "brush_root_mm": 992.1742677688599,
+            "brush_to_back_apron_vertex_gap_mm": 23.619644343852997,
+            "front_apron_to_trousers_vertex_gap_mm": 13.343296013772488,
+            "knee_separation_mm": 295.26591917545727,
+            "brush_tip_side_mm": 265.5227482318878
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0017147858670796268,
+            "left_boot_lift_mm": 116.3167729973793,
+            "left_knee_height_mm": 547.403872013092,
+            "brush_tip_mm": 243.98240447044373,
+            "brush_root_mm": 999.3809461593628,
+            "brush_to_back_apron_vertex_gap_mm": 23.647505789995193,
+            "front_apron_to_trousers_vertex_gap_mm": 13.45781423151493,
+            "knee_separation_mm": 282.15831208540345,
+            "brush_tip_side_mm": 260.52337884902954
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0012903874448966235,
+            "left_boot_lift_mm": 116.31706357002258,
+            "left_knee_height_mm": 549.1913557052612,
+            "brush_tip_mm": 248.2098937034607,
+            "brush_root_mm": 1005.3746700286865,
+            "brush_to_back_apron_vertex_gap_mm": 23.68076890707016,
+            "front_apron_to_trousers_vertex_gap_mm": 13.562794774770737,
+            "knee_separation_mm": 271.51826605813295,
+            "brush_tip_side_mm": 252.9875934123993
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0011186979236299521,
+            "left_boot_lift_mm": 116.3172721862793,
+            "left_knee_height_mm": 550.7116913795471,
+            "brush_tip_mm": 250.36388635635376,
+            "brush_root_mm": 1010.0972652435303,
+            "brush_to_back_apron_vertex_gap_mm": 23.719381541013718,
+            "front_apron_to_trousers_vertex_gap_mm": 13.65427952259779,
+            "knee_separation_mm": 263.3082248667629,
+            "brush_tip_side_mm": 242.97727644443512
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0010766650575533276,
+            "left_boot_lift_mm": 116.31730198860168,
+            "left_knee_height_mm": 551.8748164176941,
+            "brush_tip_mm": 250.48983097076416,
+            "brush_root_mm": 1013.5034322738647,
+            "brush_to_back_apron_vertex_gap_mm": 23.762913420796394,
+            "front_apron_to_trousers_vertex_gap_mm": 13.726918958127499,
+            "knee_separation_mm": 257.47469242969817,
+            "brush_tip_side_mm": 230.56623339653015
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0010217985391136608,
+            "left_boot_lift_mm": 116.31730198860168,
+            "left_knee_height_mm": 552.6065230369568,
+            "brush_tip_mm": 248.6785501241684,
+            "brush_root_mm": 1015.5602693557739,
+            "brush_to_back_apron_vertex_gap_mm": 23.81083369255066,
+            "front_apron_to_trousers_vertex_gap_mm": 13.774429447948933,
+            "knee_separation_mm": 253.97980431557048,
+            "brush_tip_side_mm": 215.84272384643555
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0009829755072132684,
+            "left_boot_lift_mm": 116.31733179092407,
+            "left_knee_height_mm": 552.8565049171448,
+            "brush_tip_mm": 245.06065249443054,
+            "brush_root_mm": 1016.2481069564819,
+            "brush_to_back_apron_vertex_gap_mm": 23.8629300147295,
+            "front_apron_to_trousers_vertex_gap_mm": 13.791111297905445,
+            "knee_separation_mm": 252.8141744768096,
+            "brush_tip_side_mm": 198.91080260276794
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0012,
+            -0.00072
+          ],
+          "left_boot_lift_mm": [
+            116.31718,
+            116.31754
+          ],
+          "left_knee_height_mm": [
+            550.61048,
+            555.06396
+          ],
+          "brush_tip_mm": [
+            208.84505,
+            273.95734
+          ],
+          "brush_root_mm": [
+            1011.14655,
+            1021.34979
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            23.50399,
+            24.11939
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            13.6902,
+            13.92049
+          ],
+          "knee_separation_mm": [
+            248.86244,
+            255.86638
+          ],
+          "brush_tip_side_mm": [
+            -290.04487,
+            268.13221
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00234,
+            11.56371
+          ],
+          "left_boot_lift_mm": [
+            116.31644,
+            310.33584
+          ],
+          "left_knee_height_mm": [
+            495.43825,
+            677.64497
+          ],
+          "brush_tip_mm": [
+            195.10731,
+            245.98834
+          ],
+          "brush_root_mm": [
+            959.1096,
+            995.84144
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            23.64153,
+            24.17753
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            9.00664,
+            14.83944
+          ],
+          "knee_separation_mm": [
+            269.39035,
+            462.57135
+          ],
+          "brush_tip_side_mm": [
+            -302.09267,
+            280.30592
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00135,
+            -0.00086
+          ],
+          "left_boot_lift_mm": [
+            116.31701,
+            195.90172
+          ],
+          "left_knee_height_mm": [
+            521.61431,
+            572.70181
+          ],
+          "brush_tip_mm": [
+            188.40984,
+            257.49648
+          ],
+          "brush_root_mm": [
+            983.59764,
+            1016.24823
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            23.50514,
+            24.06666
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            13.09561,
+            13.79111
+          ],
+          "knee_separation_mm": [
+            227.14167,
+            278.3534
+          ],
+          "brush_tip_side_mm": [
+            -432.25867,
+            198.9108
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "White tipped brush/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White tipped brush/vented jacket": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "split apron/Joined seat and folded trousers": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/back apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "vented jacket/split apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Knotted silk ends/working paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00213,
+            -0.00079
+          ],
+          "left_boot_lift_mm": [
+            116.31662,
+            222.37496
+          ],
+          "left_knee_height_mm": [
+            513.65012,
+            615.34947
+          ],
+          "brush_tip_mm": [
+            189.8686,
+            245.67507
+          ],
+          "brush_root_mm": [
+            981.55677,
+            1005.77712
+          ],
+          "brush_to_back_apron_vertex_gap_mm": [
+            23.50699,
+            24.10883
+          ],
+          "front_apron_to_trousers_vertex_gap_mm": [
+            12.55313,
+            14.18649
+          ],
+          "knee_separation_mm": [
+            251.1013,
+            308.33734
+          ],
+          "brush_tip_side_mm": [
+            -303.49198,
+            281.71253
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, wheel straddle, apron clearance and brush swing; not a live solver"
+  }
+}

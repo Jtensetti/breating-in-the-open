@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "243",
+    "errors": [],
+    "warnings": [],
+    "joints": 36,
+    "weighted_joints": 32,
+    "meshes": 32,
+    "vertices": 28556,
+    "clips": {
+      "action_243_ferry": {
+        "seconds": 2.133,
+        "deform_m": 0.1475,
+        "shift_m": 0.2219
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0365,
+        "shift_m": 0.0474
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.0914,
+        "shift_m": 0.1079
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0549,
+        "shift_m": 0.3303,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.062,
+        "shift_m": 0.0747
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/243.png": "ac5ea2bc36929272ba15f3c5072f9e3980d8f9e332d2358a12771c5520ff59ee",
+    "production/poses/243.json": "25cef289a1cf0c5403a3fac33290dc3ccfd7e4768d7da3971ac47e37f0ff2c07",
+    "rigged/243.glb": "2a8bd8d4767e6ea7511e76e04974f5b8c1aebe51389ea545a954b10bf9584659"
+  },
+  "godot": "243.glb  36 bones  32 meshes  action_243_ferry 68°, idle-loop 12° loop, run-loop 57° loop, turn 90°, walk-loop 42° loop"
+}

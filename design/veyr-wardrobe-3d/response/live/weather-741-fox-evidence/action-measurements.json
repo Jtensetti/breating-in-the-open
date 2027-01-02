@@ -1,0 +1,37 @@
+{
+  "id": "741",
+  "source_sha256": "a713f11f82d7c0154e4d46654729c0b3eda40b16402ca89bc2f6917b50c94c74",
+  "clip": "action_741_signal",
+  "frames": 129,
+  "left_arm_signal": {
+    "maximum_hand_lateral_from_chest_mm": 630.7985229492188,
+    "minimum_hand_above_shoulder_mm": -451.810546875,
+    "frames_in_long_signal_window": 48
+  },
+  "authored_hips_lateral_excursion_mm": 121.68875885009766,
+  "live_lower_coat_point_separation_mm": {
+    "minimum": 387.24616169929504,
+    "maximum": 543.717622756958
+  },
+  "live_distal_brush_to_pointed_tail_clearance_mm": {
+    "Left": {
+      "minimum": 120.07414549589157,
+      "maximum": 171.93086445331573,
+      "frames_below_1mm": 0
+    },
+    "Right": {
+      "minimum": 130.4103583097458,
+      "maximum": 149.09628033638,
+      "frames_below_1mm": 0
+    }
+  },
+  "pilot_mantle_live_additive_delta_mm": {
+    "maximum": 0.0,
+    "nonzero_frames": 0
+  },
+  "limits": [
+    "Discrete 60 Hz vertex and joint sampling; not continuous collision.",
+    "The asset contains no boat or rail mesh, so boat-height contact and deck friction are not measured.",
+    "The lower-coat selection is the bottom 20% of each tail in the first authored signal pose."
+  ]
+}

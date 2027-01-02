@@ -1,0 +1,429 @@
+{
+  "id": "133",
+  "scenario": "gust",
+  "sha256": "e817b5fbaf6f849974d5819938cd346cc9a34a5bd0b5706af7a2daf5777672c8",
+  "hz": 60,
+  "profile": {
+    "apron_textile": {
+      "absorbency": 0.7,
+      "char_affinity": 0.85,
+      "contact_cue": "cloth",
+      "corrosion_affinity": 0.0,
+      "damping": 0.56,
+      "dye_variation": 0.24,
+      "flexibility": 0.78,
+      "frost_affinity": 0.68,
+      "map": "weave",
+      "metallic": 0.0,
+      "normal_strength": 0.52,
+      "roughness": 0.84,
+      "tile_m": 0.08,
+      "water_film": 0.27
+    }
+  },
+  "poses": 809,
+  "clip_frames": {
+    "action_133_scoop": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 140,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Front striped picking apron": {
+      "peak_mm": 4.46464204788208,
+      "over_0_1mm": 583,
+      "phase_peak_mm": {
+        "0": 4.46464204788208,
+        "2": 3.0352916717529297,
+        "6": 1.7358856201171875
+      }
+    },
+    "Rear striped picking apron": {
+      "peak_mm": 5.155787467956543,
+      "over_0_1mm": 809,
+      "phase_peak_mm": {
+        "0": 5.155787467956543,
+        "2": 5.087026119232178,
+        "6": 3.1571125984191895
+      }
+    }
+  },
+  "pairs": {
+    "Front striped picking apron / Rear striped picking apron": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front striped picking apron / Joined seat and gathered legs": {
+      "authored": 410,
+      "candidate": 401,
+      "introduced": 0,
+      "changed_triangle_pairs": 103,
+      "peaks": [
+        {
+          "sample": [
+            "action_133_scoop",
+            20,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            21,
+            0
+          ],
+          "triangle_pair_count": 24
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            22,
+            0
+          ],
+          "triangle_pair_count": 38
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            23,
+            0
+          ],
+          "triangle_pair_count": 73
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Front striped picking apron / Joined shoulders sleeves wrists and palms": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 256,
+      "peaks": [
+        {
+          "sample": [
+            "action_133_scoop",
+            0,
+            0
+          ],
+          "triangle_pair_count": 45
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            1,
+            0
+          ],
+          "triangle_pair_count": 45
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 45
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            3,
+            0
+          ],
+          "triangle_pair_count": 45
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Front striped picking apron / Left fingers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front striped picking apron / Right fingers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front striped picking apron / Shirt and laced waistcoat": {
+      "authored": 256,
+      "candidate": 256,
+      "introduced": 0,
+      "changed_triangle_pairs": 17,
+      "peaks": [
+        {
+          "sample": [
+            "action_133_scoop",
+            40,
+            0
+          ],
+          "triangle_pair_count": 10
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            41,
+            0
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            42,
+            2
+          ],
+          "triangle_pair_count": 14
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            43,
+            2
+          ],
+          "triangle_pair_count": 16
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Front striped picking apron / Apron ties and jade": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 342,
+      "peaks": [
+        {
+          "sample": [
+            "action_133_scoop",
+            0,
+            0
+          ],
+          "triangle_pair_count": 129
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            1,
+            0
+          ],
+          "triangle_pair_count": 129
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 129
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            3,
+            0
+          ],
+          "triangle_pair_count": 129
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Front striped picking apron / Left wooden clog and stocking": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Front striped picking apron / Right wooden clog and stocking": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear striped picking apron / Joined seat and gathered legs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear striped picking apron / Joined shoulders sleeves wrists and palms": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 799,
+      "peaks": [
+        {
+          "sample": [
+            "action_133_scoop",
+            0,
+            0
+          ],
+          "triangle_pair_count": 58
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            1,
+            0
+          ],
+          "triangle_pair_count": 58
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 58
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            3,
+            0
+          ],
+          "triangle_pair_count": 58
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Rear striped picking apron / Left fingers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear striped picking apron / Right fingers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear striped picking apron / Shirt and laced waistcoat": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear striped picking apron / Apron ties and jade": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 109,
+      "peaks": [
+        {
+          "sample": [
+            "action_133_scoop",
+            0,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            1,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            2,
+            0
+          ],
+          "triangle_pair_count": 133
+        },
+        {
+          "sample": [
+            "action_133_scoop",
+            3,
+            0
+          ],
+          "triangle_pair_count": 133
+        }
+      ],
+      "introduced_samples": []
+    },
+    "Rear striped picking apron / Left wooden clog and stocking": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    },
+    "Rear striped picking apron / Right wooden clog and stocking": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "peaks": [],
+      "introduced_samples": []
+    }
+  },
+  "local_patch": {
+    "action_133_scoop": {
+      "baseline_hits": 2442,
+      "candidate_checks": 10700081,
+      "rejections": 21
+    },
+    "crossfade": {
+      "baseline_hits": 5490,
+      "candidate_checks": 23732241,
+      "rejections": 60
+    },
+    "idle-loop": {
+      "baseline_hits": 2561,
+      "candidate_checks": 11769938,
+      "rejections": 13
+    },
+    "run-loop": {
+      "baseline_hits": 1236,
+      "candidate_checks": 5783026,
+      "rejections": 4
+    },
+    "turn": {
+      "baseline_hits": 1417,
+      "candidate_checks": 7512395,
+      "rejections": 23
+    },
+    "walk-loop": {
+      "baseline_hits": 2584,
+      "candidate_checks": 6655818,
+      "rejections": 58
+    }
+  },
+  "pair_pose_count": 13753
+}

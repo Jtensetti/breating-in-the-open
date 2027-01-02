@@ -1,0 +1,19 @@
+{
+  "id": "S107",
+  "source_head": "ac26b724b61ffb29261350ba96c1fb2b86c93ede",
+  "source_note": "The branch changes after the source snapshot were confined to response/live. Every consumed source byte below was checked against the current branch lineage.",
+  "inputs": [
+    {"path": "design/veyr-wardrobe/images/skeld-watch/S107.png", "sha256": "c472bb7646d3bedd9ca2049da347307dccfdd481cbbc697f3d86f42195cec202"},
+    {"path": "design/veyr-wardrobe/plates/S107.md", "sha256": "2df5469a5e73b32fd2524f25d8968c776d5a7131f742798011e35c4db364861a"},
+    {"path": "design/veyr-wardrobe-3d/src/s107.py", "sha256": "d2dc05155cc3b42ee255f2b6f01bcaf461d4596f41cdba828e2e0de53bfd87e6"},
+    {"path": "design/veyr-wardrobe-3d/rigged/S107.glb", "sha256": "5b2d30dbdd70117aa53dd58ba69ce1ed43845485ee76d471ea237b89ec72f926"},
+    {"path": "design/veyr-wardrobe-3d/response/live/wardrobe_live_layer.gd", "sha256": "68f89c58673f1844460fd22a8bd36e56fb7529e8caa9f917f033f5fc44006d82"},
+    {"path": "design/veyr-wardrobe-3d/response/live/audit_hair_stress.py", "sha256": "23c93a18491828e6aeb652f4efedc4aa6c06e196ebba9c6d47140499447c4ee2"},
+    {"path": "design/veyr-wardrobe-3d/response/live/courier_fit_342.gd", "sha256": "8db82a5cd2c634424bc3ef388e768d2f2c768996ff19cbe578efb71c72a46763"},
+    {"path": "design/veyr-wardrobe-3d/materials/library.gd", "sha256": "e92621fa32f8db16589533ad9880c6d2c2c5a13ad1ed99ad0d7f9e3c3ad27861"},
+    {"path": "design/veyr-wardrobe-3d/materials/profiles.json", "sha256": "4e9f723e2d268c65372ad5f4afa74e5daac9536211447914942fe3dc337b8c16"},
+    {"path": "design/veyr-wardrobe-3d/materials/bindings/close-S.json", "sha256": "bdffeb0c1d5b8f54fe92bf1d715aeb0bc4b4fb93fcdc3486525051c0bfe54090"}
+  ],
+  "source_changes": "none",
+  "scope": "isolated response/live trial only"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "V306",
+  "close_sha256": "e92976b50cc960783341fe962076899662e978378d7e694d2839c80f6d8a32e9",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "2b70994b2cdeb28b859baf0fcf20c844ce2bb072717cc1aeb5caff215ee93bdf",
+      "triangles": 4999,
+      "bytes": 736548
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "ba4fe570eed9b061d88405422f86a4d0c2a97ecdd530c492505c0c3c45704626",
+      "triangles": 898,
+      "bytes": 420872
+    }
+  },
+  "validation": "lod/evidence/V306-validation.json",
+  "silhouette": "lod/evidence/V306-silhouettes.json",
+  "render": "lod/evidence/V306-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V306-silhouettes.json",
+  "switch_measurements": "lod/evidence/V306-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Fanfare at the Gate. 9,534 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V306-validation.json": "50eaf9b542d799dbb23513d84a2d86ef944f237abee92f9c8ae016e1ed0cb2d6",
+    "lod/evidence/V306-silhouettes.json": "8acb6875a06dc60f3e693a75b87feb37006ec1b5c7d1eeb266b3f3a0c68674f0",
+    "lod/evidence/V306-silhouettes.jpg": "e2de18710e871b5a151e6103fb4a16c535d69846789a4dbad1cbf25f783a296b"
+  }
+}

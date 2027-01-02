@@ -1,0 +1,32 @@
+{
+  "id": "812",
+  "close_sha256": "2f9b205858b9342c91e85c780a10ca82574a729b3ec6748b844bfe9921038e1e",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "2dad0f9e4f1ad48a2763aa5ebc5646d8b1e1d8ae19e698ce93d2bc0d8102a9b3",
+      "triangles": 4856,
+      "bytes": 732048
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "d4235fa2fb6660246d462733fc83c7deb3086e36d689e874e24492589d6794b4",
+      "triangles": 882,
+      "bytes": 369628
+    }
+  },
+  "validation": "lod/evidence/812-validation.json",
+  "silhouette": "lod/evidence/812-silhouettes.json",
+  "render": "lod/evidence/812-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/812-motion.json",
+  "switch_measurements": "lod/evidence/812-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted adult Bearfolk Skeld Watch guide. Fitted cape runoff landmarks, broad shoulders, articulated paws and boots, yellow harness; cape/map-pocket contacts and drip trajectories checked through 227 integer frames per tier. 29 projected silhouette comparisons, seven visual rows, 43 joints and 645 exact channels; Blender 5.3.1 and actual Godot 4.8 five clips and sixteen error-free distance switches. Continuous contact/live weather, close-art and device performance excluded.",
+  "evidence_sha256": {
+    "lod/evidence/812-validation.json": "b07419760d6179ec42c7c02e7607e378a4f4ea6f4f979781f635a5a9f0981854",
+    "lod/evidence/812-silhouettes.json": "992c27083f6222bcb5692405497304911a8ff24e8bd13a6af46421ae76ca48ca",
+    "lod/evidence/812-silhouettes.jpg": "fabe9b8040010a82fd45b9e9914c0b6051dc6745d827ec6e59cfe922bc6a77af",
+    "lod/evidence/812-motion.json": "a35dabadc1d9d66fe814be0410e0550e6fdafe25fe6440f18d923f177dbb0e6f",
+    "lod/evidence/812-switch.json": "1ff1c3eef0a80ae1b06425ff13526d2bddbcfa8d2fe75309e05d7ce77aef69a6"
+  }
+}

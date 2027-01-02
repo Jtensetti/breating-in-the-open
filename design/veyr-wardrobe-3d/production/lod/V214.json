@@ -1,0 +1,30 @@
+{
+  "id": "V214",
+  "close_sha256": "886e371408fe6bdc733d8a1156559f74b48d6f74231e973128294d646a5e7cf2",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "0e0a17f0766388297bd9e76f05b3afce2b99f349fb04993513cdb6d6d6e6434e",
+      "triangles": 5000,
+      "bytes": 764828
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "97f530aa8c29531d88bbeb64cf650e7219cb8d76bed819334dca233e84169fef",
+      "triangles": 899,
+      "bytes": 481736
+    }
+  },
+  "validation": "lod/evidence/V214-validation.json",
+  "silhouette": "lod/evidence/V214-silhouettes.json",
+  "render": "lod/evidence/V214-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V214-silhouettes.json",
+  "switch_measurements": "lod/evidence/V214-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Wind Reader. 15,436 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V214-validation.json": "3761c83cd938b98dc612a09011411ca7f1b3ee3fe8a0abf9b8742dea7bcb71cf",
+    "lod/evidence/V214-silhouettes.json": "e8966d8a8df1adf69c2bfe1c3caf699c1841b8c42adce9f405de313c1acf2681",
+    "lod/evidence/V214-silhouettes.jpg": "9c38293969b8fad36675b944adf7b713819dc17629dd3ae916582149bedb31d2"
+  }
+}

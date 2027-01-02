@@ -1,0 +1,13 @@
+{
+  "id": "131",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "db4d236b6fc27898c104fb34c8db7e37c9eaa011700c5404973f10c94ee8b6a0",
+  "evidence": {
+    "smoke": "131.glb  44 bones  24 meshes  action_131_harvest_spin 178°, idle-loop 6° loop, run-loop 64° loop, turn 90°, walk-loop 40° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/131.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

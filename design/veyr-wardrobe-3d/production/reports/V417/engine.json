@@ -1,0 +1,13 @@
+{
+  "id": "V417",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "0ad1586c898a1d267aed82d2b4cb60e1eb475a249019911d3bfd4ae2ab25e2c9",
+  "evidence": {
+    "smoke": "V417.glb  66 bones  56 meshes  action_V417_breeze 28°, idle-loop 7° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V417.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

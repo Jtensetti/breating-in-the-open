@@ -1,0 +1,13 @@
+{
+  "id": "V308",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "175dcf7ce3f88917e0d41d6a5d6eeb2eb1468ec7838e65d598583edba92e1495",
+  "evidence": {
+    "smoke": "V308.glb  45 bones  35 meshes  action_V308_train 64°, idle-loop 8° loop, run-loop 36° loop, turn 90°, walk-loop 22° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V308.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

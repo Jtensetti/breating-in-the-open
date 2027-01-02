@@ -1,0 +1,54 @@
+{
+  "id": "S404",
+  "source_sha256": "90acda37e6acf44a127ea431a54d36bfaa311e75c6c99dbb3dbe5fa772ec5418",
+  "clip": "action_S404_approach_bench",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "ownership": {
+    "live_owned_bones": [
+      "silk",
+      "pearls",
+      "tail.L",
+      "edge.L",
+      "tail.R",
+      "edge.R"
+    ],
+    "animator_owned_examples": [
+      "panel.L",
+      "hem.L",
+      "panel.R",
+      "hem.R",
+      "spine",
+      "chest",
+      "foot.L",
+      "foot.R"
+    ]
+  },
+  "settling": {
+    "sash_settle_frame": 64,
+    "pearl_border_settle_frame": 83,
+    "left_coat_tail_settle_frame": 92,
+    "right_coat_tail_settle_frame": 92,
+    "distinct_sash_tail_timing": true,
+    "terminal_envelope_mm": 4.0
+  },
+  "pearl_border_across_back": {
+    "minimum_sampled_pearl_to_split_tail_vertex_gap_mm": 40.868398004836436,
+    "sampled_pearl_tail_intersection_frames": [],
+    "centroid_path_length_mm": 96.76829528808594
+  },
+  "maximum_authored_to_live_vertex_displacement_mm": {
+    "Iris sash": 0.920421302318573,
+    "Outside pearls": 0.9592363238334656,
+    "Inner pearls": 0.8891968131065369,
+    "Left square tail": 1.1425968408584595,
+    "Right square tail": 1.0099190473556519
+  },
+  "accepted": true,
+  "limits": [
+    "The 4 mm terminal envelope is a transparent geometric proxy for readable settling, not force or tension.",
+    "Vertex gap and triangle BVH are discrete samples and do not prove continuous collision.",
+    "The already published hash-bound chain patch is consumed unchanged; this package does not overwrite it.",
+    "No GPU image, hardware-performance, crowd, global-system or game-client claim is made."
+  ]
+}

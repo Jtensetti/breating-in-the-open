@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "222",
+    "errors": [],
+    "warnings": [],
+    "joints": 50,
+    "weighted_joints": 39,
+    "meshes": 33,
+    "vertices": 30279,
+    "clips": {
+      "action_222_sit": {
+        "seconds": 2.133,
+        "deform_m": 0.1617,
+        "shift_m": 0.1929
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0271,
+        "shift_m": 0.0243
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2141,
+        "shift_m": 0.2197
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2175,
+        "shift_m": 0.4688,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1336,
+        "shift_m": 0.1398
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/222.png": "0e1582d1511dec756afa42c1603fe16f0e9df7e44405960d3b18e3d7f7e9023c",
+    "production/poses/222.json": "ced774463a6384acc8f33a582a84876b4960dc1b1c1977fb93c3b290ea2347f1",
+    "rigged/222.glb": "45e74bc7d7f495dfaed91564340de125b1754a0c64d320366345d02ee8481d48"
+  },
+  "godot": "222.glb  50 bones  33 meshes  action_222_sit 86°, idle-loop 5° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "S401",
+  "close_sha256": "e8caafdcd2c58caa686c06cfaa01f6bf20a7a31ae7f1aa4d3bdf49b93a2d8efb",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "7c37161abb672d0d7ba66c8776af6c724ac7c61b682a9044787d1d19d729bcbd",
+      "triangles": 4949,
+      "bytes": 792084
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "4c67ffa9f2ad1caf03e4129b23eb3a8c9a5b37ed44335099da2bca0880c672fb",
+      "triangles": 878,
+      "bytes": 448504
+    }
+  },
+  "validation": "lod/evidence/S401-validation.json",
+  "silhouette": "lod/evidence/S401-silhouettes.json",
+  "render": "lod/evidence/S401-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S401-motion.json",
+  "switch_measurements": "lod/evidence/S401-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Merefolk adult elf Pearl Merchant: pearl-rim mantle, shoulder fall, open draping gold-edged teal gown, fitted slippers and seven-link loose pearl strand. Eight named BVH pairs across 227 integer frames per tier; exact 810 animation channels, 54 joints, five clips and sixteen switches. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S401-validation.json": "770eb6fb9ee571dcdf1475ede4ac687cde27409f8bff33362b22c584189b1628",
+    "lod/evidence/S401-silhouettes.json": "729ba16e9f4f1dfc0ca7e7476cd84d71668f0f477ffc764d461c9942f93ef44e",
+    "lod/evidence/S401-silhouettes.jpg": "f75f24337952b91e970a05fead1aa54a1d504dfcc21f98c006042e355cd992e8",
+    "lod/evidence/S401-motion.json": "8dd289774259778adeb24241546a76e2d6a066cd775b03d58d5f66d133904614",
+    "lod/evidence/S401-switch.json": "e9bc91f9ea286f06a0d523017b8da4622b6e094c2efd990f1325a38d08af8cdb"
+  }
+}

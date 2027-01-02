@@ -1,0 +1,25 @@
+{
+  "id": "142",
+  "close_sha256": "9490c8b84790b62c44c86606b9459a7ab25825e0712f24e5f1476cdd4bfdf67c",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "f84eb59bb4150139220628b6bbc76cee89e9c0686841a59ff89313e94c8cb6ab",
+      "triangles": 4819,
+      "bytes": 755368
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "5da4fd97afc517d6fc37361de30b6df70e1a670bdfbd94f4bc025f252d95e48d",
+      "triangles": 887,
+      "bytes": 374020
+    }
+  },
+  "validation": "lod/evidence/142-validation.json",
+  "silhouette": "lod/evidence/142-silhouettes.json",
+  "render": "lod/evidence/142-silhouettes.jpg",
+  "fitting": "lod/evidence/142-fitting.json",
+  "scope": "Standalone skinned distance cuts with fitted asymmetric Merefolk mantle, plait, clasp column, sash, and lake-fibre stem motifs; 116 sampled pre-export braid/mantle BVH contact poses per tier with zero overlapping triangle pairs, three enlarged re-imported pose/view samples, 1080p projected silhouette masks, Python and Godot 4.8 five-clip playback and LOD switch phase. Simplified far details and open cloak surfaces. No continuous collision, live cloth physics, or mixed crowd rendering performance claim.",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/142-switch.json"
+}

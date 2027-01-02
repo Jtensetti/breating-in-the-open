@@ -1,0 +1,4622 @@
+{
+  "10m": {
+    "sha256": "2630c3cb981e322d3e1ccc3736eb3888c38d92563ade9bd2090c5743c23212c2",
+    "triangles_by_section": {
+      "Claret bodice": 540,
+      "leather clog": 1124,
+      "Individual kerchief fringes": 476,
+      "Right arm": 498,
+      "arm": 996,
+      "Right annulated horn": 736,
+      "leg": 944,
+      "Flowered kerchief": 1024,
+      "Left arm": 498,
+      "Scarf crown": 686,
+      "Apron strings and bow": 628,
+      "Gathered charcoal skirt": 1568,
+      "Pinstriped amber apron": 856,
+      "Neck and upper torso": 668,
+      "gathered upper sleeve": 720,
+      "Left leather clog": 562,
+      "Left annulated horn": 736,
+      "Right leather clog": 562,
+      "annulated horn": 1472,
+      "hand": 732
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_531_dance": {
+        "frames": 65,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00019,
+            0.00013
+          ],
+          "bearing_deg": [
+            -0.0,
+            175.99999
+          ],
+          "lower_hand_above_head_mm": [
+            -676.24354,
+            178.22206
+          ],
+          "crown_to_head_mm": [
+            152.57608,
+            152.57871
+          ],
+          "fringe_to_crown_mm": [
+            388.83159,
+            398.77275
+          ],
+          "fringe_above_bow_mm": [
+            112.68878,
+            158.764
+          ],
+          "horn_hand_gap_mm": [
+            363.06363,
+            708.11903
+          ],
+          "horn_sleeve_gap_mm": [
+            93.39353,
+            130.96957
+          ],
+          "left_sole_mm": [
+            -0.00018,
+            51.09554
+          ],
+          "right_sole_mm": [
+            -0.00019,
+            50.768
+          ],
+          "left_shoulder_contacts": [
+            44,
+            61
+          ],
+          "right_shoulder_contacts": [
+            46,
+            65
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -6.759489679097896e-05,
+            "bearing_deg": -1.8766233664602271e-06,
+            "lower_hand_above_head_mm": -676.2433052062988,
+            "crown_to_head_mm": 152.5776397301626,
+            "fringe_to_crown_mm": 394.8562466521887,
+            "fringe_above_bow_mm": 115.39053916931152,
+            "horn_hand_gap_mm": 708.0302238464355,
+            "horn_sleeve_gap_mm": 128.34633886814117,
+            "left_sole_mm": -6.525566220716428e-05,
+            "right_sole_mm": -6.759489679097896e-05,
+            "left_shoulder_contacts": 59,
+            "right_shoulder_contacts": 65
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00012456514753012016,
+            "bearing_deg": 0.57856329155102,
+            "lower_hand_above_head_mm": -671.7050671577454,
+            "crown_to_head_mm": 152.57699365150796,
+            "fringe_to_crown_mm": 395.034409134601,
+            "fringe_above_bow_mm": 116.86527729034424,
+            "horn_hand_gap_mm": 708.1190347671509,
+            "horn_sleeve_gap_mm": 128.15944850444794,
+            "left_sole_mm": -0.00012456514753012016,
+            "right_sole_mm": -0.0001239902758243261,
+            "left_shoulder_contacts": 61,
+            "right_shoulder_contacts": 63
+          },
+          {
+            "frame": 2,
+            "floor_mm": 4.64857095039406e-05,
+            "bearing_deg": 1.2089812532746034,
+            "lower_hand_above_head_mm": -657.2306156158447,
+            "crown_to_head_mm": 152.57747883143114,
+            "fringe_to_crown_mm": 395.2742613275681,
+            "fringe_above_bow_mm": 118.5760498046875,
+            "horn_hand_gap_mm": 706.663191318512,
+            "horn_sleeve_gap_mm": 127.88465619087219,
+            "left_sole_mm": 5.298252858665364e-05,
+            "right_sole_mm": 4.64857095039406e-05,
+            "left_shoulder_contacts": 57,
+            "right_shoulder_contacts": 59
+          },
+          {
+            "frame": 3,
+            "floor_mm": -1.80595236543013e-05,
+            "bearing_deg": 1.9322092232337804,
+            "lower_hand_above_head_mm": -631.1403512954712,
+            "crown_to_head_mm": 152.5771197451461,
+            "fringe_to_crown_mm": 395.5611485874961,
+            "fringe_above_bow_mm": 120.51117420196533,
+            "horn_hand_gap_mm": 702.981173992157,
+            "horn_sleeve_gap_mm": 127.56949663162231,
+            "left_sole_mm": -7.616293373757799e-06,
+            "right_sole_mm": -1.80595236543013e-05,
+            "left_shoulder_contacts": 53,
+            "right_shoulder_contacts": 55
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00018921326727650012,
+            "bearing_deg": 2.7759943852223796,
+            "lower_hand_above_head_mm": -591.288685798645,
+            "crown_to_head_mm": 152.57725749518102,
+            "fringe_to_crown_mm": 395.88139091795404,
+            "fringe_above_bow_mm": 122.66004085540771,
+            "horn_hand_gap_mm": 695.9495544433594,
+            "horn_sleeve_gap_mm": 127.2801011800766,
+            "left_sole_mm": -0.0001753386413838598,
+            "right_sole_mm": -0.00018921326727650012,
+            "left_shoulder_contacts": 51,
+            "right_shoulder_contacts": 53
+          },
+          {
+            "frame": 5,
+            "floor_mm": -7.851222960653104e-05,
+            "bearing_deg": 3.754408178518439,
+            "lower_hand_above_head_mm": -536.243200302124,
+            "crown_to_head_mm": 152.57617684940465,
+            "fringe_to_crown_mm": 396.2222395564203,
+            "fringe_above_bow_mm": 125.00083446502686,
+            "horn_hand_gap_mm": 684.4432950019836,
+            "horn_sleeve_gap_mm": 127.17394530773163,
+            "left_sole_mm": -7.398460866170353e-05,
+            "right_sole_mm": -7.851222960653104e-05,
+            "left_shoulder_contacts": 51,
+            "right_shoulder_contacts": 51
+          },
+          {
+            "frame": 6,
+            "floor_mm": -7.922417921690794e-05,
+            "bearing_deg": 4.86753779220213,
+            "lower_hand_above_head_mm": -466.21382236480713,
+            "crown_to_head_mm": 152.57813851664207,
+            "fringe_to_crown_mm": 396.5740276763953,
+            "fringe_above_bow_mm": 127.50303745269775,
+            "horn_hand_gap_mm": 667.7339673042297,
+            "horn_sleeve_gap_mm": 127.34752893447876,
+            "left_sole_mm": -7.922417921690794e-05,
+            "right_sole_mm": -2.8323270839791803e-05,
+            "left_shoulder_contacts": 52,
+            "right_shoulder_contacts": 52
+          },
+          {
+            "frame": 7,
+            "floor_mm": -2.7051257234234072e-05,
+            "bearing_deg": 6.102093514915557,
+            "lower_hand_above_head_mm": -383.5480213165283,
+            "crown_to_head_mm": 152.57692784028583,
+            "fringe_to_crown_mm": 396.92395885265114,
+            "fringe_above_bow_mm": 130.12266159057617,
+            "horn_hand_gap_mm": 646.2379693984985,
+            "horn_sleeve_gap_mm": 127.84503400325775,
+            "left_sole_mm": -2.7051257234234072e-05,
+            "right_sole_mm": -2.6280758902430534e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00014555052985087968,
+            "bearing_deg": 7.432047589342908,
+            "lower_hand_above_head_mm": -292.6607131958008,
+            "crown_to_head_mm": 152.57744996590952,
+            "fringe_to_crown_mm": 397.26200328538397,
+            "fringe_above_bow_mm": 132.80951976776123,
+            "horn_hand_gap_mm": 619.4372773170471,
+            "horn_sleeve_gap_mm": 128.66096198558807,
+            "left_sole_mm": -0.00014555052985087968,
+            "right_sole_mm": -9.685646773505141e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 9,
+            "floor_mm": -8.024227327041444e-05,
+            "bearing_deg": 8.820601009385474,
+            "lower_hand_above_head_mm": -199.3875503540039,
+            "crown_to_head_mm": 152.57700733473072,
+            "fringe_to_crown_mm": 397.579110660504,
+            "fringe_above_bow_mm": 135.50794124603271,
+            "horn_hand_gap_mm": 588.6675119400024,
+            "horn_sleeve_gap_mm": 129.74432110786438,
+            "left_sole_mm": -7.186507389178587e-05,
+            "right_sole_mm": -8.024227327041444e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 48
+          },
+          {
+            "frame": 10,
+            "floor_mm": -3.2173090858123032e-06,
+            "bearing_deg": 10.221354318738971,
+            "lower_hand_above_head_mm": -109.94362831115723,
+            "crown_to_head_mm": 152.57683008161354,
+            "fringe_to_crown_mm": 397.86897614509996,
+            "fringe_above_bow_mm": 138.16046714782715,
+            "horn_hand_gap_mm": 556.7856431007385,
+            "horn_sleeve_gap_mm": 130.9695690870285,
+            "left_sole_mm": 6.84110119664183e-05,
+            "right_sole_mm": -3.2173090858123032e-06,
+            "left_shoulder_contacts": 50,
+            "right_shoulder_contacts": 48
+          },
+          {
+            "frame": 11,
+            "floor_mm": -2.969738943647826e-05,
+            "bearing_deg": 11.585319505693999,
+            "lower_hand_above_head_mm": -29.787182807922363,
+            "crown_to_head_mm": 152.57746384281972,
+            "fringe_to_crown_mm": 398.1259153114888,
+            "fringe_above_bow_mm": 140.70892333984375,
+            "horn_hand_gap_mm": 513.8536691665649,
+            "horn_sleeve_gap_mm": 129.98250126838684,
+            "left_sole_mm": -2.969738943647826e-05,
+            "right_sole_mm": 3.369305545675161e-05,
+            "left_shoulder_contacts": 44,
+            "right_shoulder_contacts": 46
+          },
+          {
+            "frame": 12,
+            "floor_mm": -7.012617686541489e-05,
+            "bearing_deg": 13.196446136239725,
+            "lower_hand_above_head_mm": 37.26780414581299,
+            "crown_to_head_mm": 152.577569040249,
+            "fringe_to_crown_mm": 398.34101736750773,
+            "fringe_above_bow_mm": 143.09585094451904,
+            "horn_hand_gap_mm": 470.33005952835083,
+            "horn_sleeve_gap_mm": 117.93719977140427,
+            "left_sole_mm": 0.032527557777939364,
+            "right_sole_mm": -7.012617686541489e-05,
+            "left_shoulder_contacts": 44,
+            "right_shoulder_contacts": 46
+          },
+          {
+            "frame": 13,
+            "floor_mm": -2.71585065547697e-06,
+            "bearing_deg": 15.194119527982362,
+            "lower_hand_above_head_mm": 89.25759792327881,
+            "crown_to_head_mm": 152.5773729514194,
+            "fringe_to_crown_mm": 398.51634031552084,
+            "fringe_above_bow_mm": 145.26164531707764,
+            "horn_hand_gap_mm": 432.09174275398254,
+            "horn_sleeve_gap_mm": 108.30529779195786,
+            "left_sole_mm": 0.40500430623069406,
+            "right_sole_mm": -2.71585065547697e-06,
+            "left_shoulder_contacts": 46,
+            "right_shoulder_contacts": 46
+          },
+          {
+            "frame": 14,
+            "floor_mm": -3.113029833912151e-06,
+            "bearing_deg": 17.493715255594463,
+            "lower_hand_above_head_mm": 125.82576274871826,
+            "crown_to_head_mm": 152.57747442932768,
+            "fringe_to_crown_mm": 398.64644440842716,
+            "fringe_above_bow_mm": 147.1484899520874,
+            "horn_hand_gap_mm": 401.5007019042969,
+            "horn_sleeve_gap_mm": 101.53035074472427,
+            "left_sole_mm": 1.8222801154479384,
+            "right_sole_mm": -3.113029833912151e-06,
+            "left_shoulder_contacts": 44,
+            "right_shoulder_contacts": 48
+          },
+          {
+            "frame": 15,
+            "floor_mm": -6.88799133286011e-05,
+            "bearing_deg": 20.014989986776563,
+            "lower_hand_above_head_mm": 149.17230606079102,
+            "crown_to_head_mm": 152.57685125471667,
+            "fringe_to_crown_mm": 398.731368675473,
+            "fringe_above_bow_mm": 148.69654178619385,
+            "horn_hand_gap_mm": 378.8759112358093,
+            "horn_sleeve_gap_mm": 96.94300591945648,
+            "left_sole_mm": 5.237462464720011,
+            "right_sole_mm": -6.88799133286011e-05,
+            "left_shoulder_contacts": 46,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 16,
+            "floor_mm": -1.0253216942146537e-05,
+            "bearing_deg": 22.68521851156408,
+            "lower_hand_above_head_mm": 161.0710620880127,
+            "crown_to_head_mm": 152.57671811209144,
+            "fringe_to_crown_mm": 398.7727495469662,
+            "fringe_above_bow_mm": 149.84536170959473,
+            "horn_hand_gap_mm": 365.4268980026245,
+            "horn_sleeve_gap_mm": 94.2348912358284,
+            "left_sole_mm": 11.52797881513834,
+            "right_sole_mm": -1.0253216942146537e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 17,
+            "floor_mm": -2.2446272396337008e-05,
+            "bearing_deg": 25.455976961900397,
+            "lower_hand_above_head_mm": 163.15996646881104,
+            "crown_to_head_mm": 152.57631372403608,
+            "fringe_to_crown_mm": 398.7655849114848,
+            "fringe_above_bow_mm": 150.5603790283203,
+            "horn_hand_gap_mm": 363.06363344192505,
+            "horn_sleeve_gap_mm": 93.7652438879013,
+            "left_sole_mm": 20.967336371541023,
+            "right_sole_mm": -2.2446272396337008e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 18,
+            "floor_mm": -6.18670270569055e-05,
+            "bearing_deg": 28.442393112164158,
+            "lower_hand_above_head_mm": 163.1777286529541,
+            "crown_to_head_mm": 152.57655101602492,
+            "fringe_to_crown_mm": 398.73550907259477,
+            "fringe_above_bow_mm": 151.11422538757324,
+            "horn_hand_gap_mm": 363.2996678352356,
+            "horn_sleeve_gap_mm": 93.8480868935585,
+            "left_sole_mm": 32.58721902966499,
+            "right_sole_mm": -6.18670270569055e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 19,
+            "floor_mm": -4.3818531025863194e-05,
+            "bearing_deg": 31.663108621200678,
+            "lower_hand_above_head_mm": 163.2901430130005,
+            "crown_to_head_mm": 152.57765659344855,
+            "fringe_to_crown_mm": 398.67985970869665,
+            "fringe_above_bow_mm": 151.5982151031494,
+            "horn_hand_gap_mm": 363.5674715042114,
+            "horn_sleeve_gap_mm": 93.96184235811234,
+            "left_sole_mm": 43.766628950834274,
+            "right_sole_mm": -4.3818531025863194e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 20,
+            "floor_mm": 6.135729790912592e-05,
+            "bearing_deg": 35.095098037199506,
+            "lower_hand_above_head_mm": 163.49482536315918,
+            "crown_to_head_mm": 152.5787053204608,
+            "fringe_to_crown_mm": 398.5972061029822,
+            "fringe_above_bow_mm": 152.02367305755615,
+            "horn_hand_gap_mm": 363.864928483963,
+            "horn_sleeve_gap_mm": 94.1060408949852,
+            "left_sole_mm": 50.55864900350571,
+            "right_sole_mm": 6.135729790912592e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 21,
+            "floor_mm": -6.795272611270775e-05,
+            "bearing_deg": 38.71644047402269,
+            "lower_hand_above_head_mm": 163.7880802154541,
+            "crown_to_head_mm": 152.57842606755528,
+            "fringe_to_crown_mm": 398.4863406754987,
+            "fringe_above_bow_mm": 152.4050235748291,
+            "horn_hand_gap_mm": 364.1889989376068,
+            "horn_sleeve_gap_mm": 94.27956491708755,
+            "left_sole_mm": 49.152933061122894,
+            "right_sole_mm": -6.795272611270775e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 22,
+            "floor_mm": -1.723350351312547e-07,
+            "bearing_deg": 42.506904388390566,
+            "lower_hand_above_head_mm": 164.16513919830322,
+            "crown_to_head_mm": 152.57629808258977,
+            "fringe_to_crown_mm": 398.33746500467,
+            "fringe_above_bow_mm": 152.7574062347412,
+            "horn_hand_gap_mm": 364.53717947006226,
+            "horn_sleeve_gap_mm": 94.4814458489418,
+            "left_sole_mm": 38.24349865317345,
+            "right_sole_mm": -1.723350351312547e-07,
+            "left_shoulder_contacts": 50,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 23,
+            "floor_mm": -5.8770055488821527e-05,
+            "bearing_deg": 46.44725353156593,
+            "lower_hand_above_head_mm": 164.61944580078125,
+            "crown_to_head_mm": 152.57735940831003,
+            "fringe_to_crown_mm": 398.15597779711015,
+            "fringe_above_bow_mm": 153.0975103378296,
+            "horn_hand_gap_mm": 364.9064600467682,
+            "horn_sleeve_gap_mm": 94.70974653959274,
+            "left_sole_mm": 21.090485155582428,
+            "right_sole_mm": -5.8770055488821527e-05,
+            "left_shoulder_contacts": 50,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 24,
+            "floor_mm": -4.008882115158485e-07,
+            "bearing_deg": 50.51964166480955,
+            "lower_hand_above_head_mm": 165.14360904693604,
+            "crown_to_head_mm": 152.57709770179088,
+            "fringe_to_crown_mm": 397.93614442094747,
+            "fringe_above_bow_mm": 153.44130992889404,
+            "horn_hand_gap_mm": 365.2944564819336,
+            "horn_sleeve_gap_mm": 94.96351331472397,
+            "left_sole_mm": 5.43946260586381,
+            "right_sole_mm": -4.008882115158485e-07,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 25,
+            "floor_mm": -7.100017285210924e-05,
+            "bearing_deg": 54.70728489099205,
+            "lower_hand_above_head_mm": 165.72964191436768,
+            "crown_to_head_mm": 152.5772365665304,
+            "fringe_to_crown_mm": 397.67289075339136,
+            "fringe_above_bow_mm": 153.80501747131348,
+            "horn_hand_gap_mm": 365.6969964504242,
+            "horn_sleeve_gap_mm": 95.23997455835342,
+            "left_sole_mm": -7.100017285210924e-05,
+            "right_sole_mm": 0.1218225370394066,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.00013486690875197382,
+            "bearing_deg": 58.99448383354881,
+            "lower_hand_above_head_mm": 166.3684844970703,
+            "crown_to_head_mm": 152.57759288371793,
+            "fringe_to_crown_mm": 397.36874141396413,
+            "fringe_above_bow_mm": 154.20198440551758,
+            "horn_hand_gap_mm": 366.0317063331604,
+            "horn_sleeve_gap_mm": 95.53761780261993,
+            "left_sole_mm": 0.00013486690875197382,
+            "right_sole_mm": 9.431730955839157,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 27,
+            "floor_mm": 1.3055995395916398e-05,
+            "bearing_deg": 63.36640421044077,
+            "lower_hand_above_head_mm": 167.05024242401123,
+            "crown_to_head_mm": 152.5781326988568,
+            "fringe_to_crown_mm": 397.01793267000016,
+            "fringe_above_bow_mm": 154.64365482330322,
+            "horn_hand_gap_mm": 366.060346364975,
+            "horn_sleeve_gap_mm": 95.8537682890892,
+            "left_sole_mm": 1.3055995395916398e-05,
+            "right_sole_mm": 28.916843235492706,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 28,
+            "floor_mm": -5.747708087255887e-05,
+            "bearing_deg": 67.80910494577958,
+            "lower_hand_above_head_mm": 167.76549816131592,
+            "crown_to_head_mm": 152.57725106339151,
+            "fringe_to_crown_mm": 396.6266630449243,
+            "fringe_above_bow_mm": 155.13896942138672,
+            "horn_hand_gap_mm": 366.0711944103241,
+            "horn_sleeve_gap_mm": 96.18568420410156,
+            "left_sole_mm": -5.747708087255887e-05,
+            "right_sole_mm": 46.604909002780914,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 29,
+            "floor_mm": 4.920337914882111e-06,
+            "bearing_deg": 72.30944724032706,
+            "lower_hand_above_head_mm": 168.5047149658203,
+            "crown_to_head_mm": 152.57727013820667,
+            "fringe_to_crown_mm": 396.19552961821984,
+            "fringe_above_bow_mm": 155.6915044784546,
+            "horn_hand_gap_mm": 366.06356501579285,
+            "horn_sleeve_gap_mm": 96.52051329612732,
+            "left_sole_mm": 4.920337914882111e-06,
+            "right_sole_mm": 50.37466064095497,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 30,
+            "floor_mm": 6.387416817688063e-05,
+            "bearing_deg": 76.85445186136646,
+            "lower_hand_above_head_mm": 169.25787925720215,
+            "crown_to_head_mm": 152.57702350066256,
+            "fringe_to_crown_mm": 395.72541173174506,
+            "fringe_above_bow_mm": 156.30173683166504,
+            "horn_hand_gap_mm": 366.0387098789215,
+            "horn_sleeve_gap_mm": 96.79369628429413,
+            "left_sole_mm": 6.387416817688063e-05,
+            "right_sole_mm": 36.94653883576393,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 31,
+            "floor_mm": 1.9049792854275438e-06,
+            "bearing_deg": 81.43199547891984,
+            "lower_hand_above_head_mm": 170.01616954803467,
+            "crown_to_head_mm": 152.57651262777603,
+            "fringe_to_crown_mm": 395.2200879106538,
+            "fringe_above_bow_mm": 156.965970993042,
+            "horn_hand_gap_mm": 365.99642038345337,
+            "horn_sleeve_gap_mm": 97.0732569694519,
+            "left_sole_mm": 1.9049792854275438e-06,
+            "right_sole_mm": 15.338045544922352,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 32,
+            "floor_mm": 5.4424191375801456e-05,
+            "bearing_deg": 86.03000798907962,
+            "lower_hand_above_head_mm": 170.77016830444336,
+            "crown_to_head_mm": 152.57712165262936,
+            "fringe_to_crown_mm": 394.68741513015004,
+            "fringe_above_bow_mm": 157.6749086380005,
+            "horn_hand_gap_mm": 365.9374415874481,
+            "horn_sleeve_gap_mm": 97.35675901174545,
+            "left_sole_mm": 5.4424191375801456e-05,
+            "right_sole_mm": 1.0052841389551759,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 33,
+            "floor_mm": 7.110216415640025e-05,
+            "bearing_deg": 90.63664306564449,
+            "lower_hand_above_head_mm": 171.50700092315674,
+            "crown_to_head_mm": 152.57663349558896,
+            "fringe_to_crown_mm": 394.1326452927603,
+            "fringe_above_bow_mm": 158.4162712097168,
+            "horn_hand_gap_mm": 365.8623397350311,
+            "horn_sleeve_gap_mm": 97.64130413532257,
+            "left_sole_mm": 4.432613030076027,
+            "right_sole_mm": 7.110216415640025e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 34,
+            "floor_mm": -5.687894599759602e-07,
+            "bearing_deg": 95.24013644408636,
+            "lower_hand_above_head_mm": 172.2348928451538,
+            "crown_to_head_mm": 152.57753661312532,
+            "fringe_to_crown_mm": 393.5623398928993,
+            "fringe_above_bow_mm": 158.76400470733643,
+            "horn_hand_gap_mm": 365.7725751399994,
+            "horn_sleeve_gap_mm": 97.35375642776489,
+            "left_sole_mm": 23.10078591108322,
+            "right_sole_mm": -5.687894599759602e-07,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 35,
+            "floor_mm": 1.1311755088172504e-05,
+            "bearing_deg": 99.82826635417663,
+            "lower_hand_above_head_mm": 172.93179035186768,
+            "crown_to_head_mm": 152.5768921702995,
+            "fringe_to_crown_mm": 392.9872175379259,
+            "fringe_above_bow_mm": 158.21027755737305,
+            "horn_hand_gap_mm": 365.66847562789917,
+            "horn_sleeve_gap_mm": 96.98677808046341,
+            "left_sole_mm": 43.43149811029434,
+            "right_sole_mm": 1.1311755088172504e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 36,
+            "floor_mm": 7.692682402193896e-05,
+            "bearing_deg": 104.38890297494454,
+            "lower_hand_above_head_mm": 173.59685897827148,
+            "crown_to_head_mm": 152.57618267918633,
+            "fringe_to_crown_mm": 392.41418244336637,
+            "fringe_above_bow_mm": 157.70208835601807,
+            "horn_hand_gap_mm": 365.5513823032379,
+            "horn_sleeve_gap_mm": 96.5723767876625,
+            "left_sole_mm": 51.095541566610336,
+            "right_sole_mm": 7.692682402193896e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 37,
+            "floor_mm": 1.858377629559982e-05,
+            "bearing_deg": 108.90924851407561,
+            "lower_hand_above_head_mm": 174.2267608642578,
+            "crown_to_head_mm": 152.57672001957977,
+            "fringe_to_crown_mm": 391.85364624540887,
+            "fringe_above_bow_mm": 157.22894668579102,
+            "horn_hand_gap_mm": 365.4221296310425,
+            "horn_sleeve_gap_mm": 96.13975137472153,
+            "left_sole_mm": 41.31559655070305,
+            "right_sole_mm": 1.858377629559982e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 38,
+            "floor_mm": -5.456982421492285e-06,
+            "bearing_deg": 113.37597139580839,
+            "lower_hand_above_head_mm": 174.81720447540283,
+            "crown_to_head_mm": 152.57740633231774,
+            "fringe_to_crown_mm": 391.3158669023707,
+            "fringe_above_bow_mm": 156.77714347839355,
+            "horn_hand_gap_mm": 365.2820885181427,
+            "horn_sleeve_gap_mm": 95.72762250900269,
+            "left_sole_mm": 21.384475752711296,
+            "right_sole_mm": -5.456982421492285e-06,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 39,
+            "floor_mm": -5.8884324971586466e-05,
+            "bearing_deg": 117.7751170253143,
+            "lower_hand_above_head_mm": 175.36520957946777,
+            "crown_to_head_mm": 152.5771450073757,
+            "fringe_to_crown_mm": 390.8095570295208,
+            "fringe_above_bow_mm": 156.33141994476318,
+            "horn_hand_gap_mm": 365.13233184814453,
+            "horn_sleeve_gap_mm": 95.3398272395134,
+            "left_sole_mm": 4.471225664019585,
+            "right_sole_mm": -5.8884324971586466e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 40,
+            "floor_mm": -5.9262461604703276e-05,
+            "bearing_deg": 122.09192468537978,
+            "lower_hand_above_head_mm": 175.86874961853027,
+            "crown_to_head_mm": 152.57674748740843,
+            "fringe_to_crown_mm": 390.34233911676233,
+            "fringe_above_bow_mm": 155.8753252029419,
+            "horn_hand_gap_mm": 364.9744689464569,
+            "horn_sleeve_gap_mm": 94.97977793216705,
+            "left_sole_mm": -5.9262461604703276e-05,
+            "right_sole_mm": 0.41358679300174117,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 41,
+            "floor_mm": -5.731214258730688e-05,
+            "bearing_deg": 126.31057514343605,
+            "lower_hand_above_head_mm": 176.32722854614258,
+            "crown_to_head_mm": 152.576112674104,
+            "fringe_to_crown_mm": 389.92596720241033,
+            "fringe_above_bow_mm": 155.3955078125,
+            "horn_hand_gap_mm": 364.80912566185,
+            "horn_sleeve_gap_mm": 94.65008974075317,
+            "left_sole_mm": -5.731214258730688e-05,
+            "right_sole_mm": 10.30781865119934,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 42,
+            "floor_mm": -3.3624019124545157e-06,
+            "bearing_deg": 130.41421084144915,
+            "lower_hand_above_head_mm": 176.73897743225098,
+            "crown_to_head_mm": 152.5771617932248,
+            "fringe_to_crown_mm": 389.56921524693047,
+            "fringe_above_bow_mm": 154.87778186798096,
+            "horn_hand_gap_mm": 364.63841795921326,
+            "horn_sleeve_gap_mm": 94.35412287712097,
+            "left_sole_mm": -3.3624019124545157e-06,
+            "right_sole_mm": 27.569644153118134,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 43,
+            "floor_mm": 7.62622249794731e-05,
+            "bearing_deg": 134.38508681409888,
+            "lower_hand_above_head_mm": 177.10363864898682,
+            "crown_to_head_mm": 152.5768764335382,
+            "fringe_to_crown_mm": 389.27273680423326,
+            "fringe_above_bow_mm": 154.31201457977295,
+            "horn_hand_gap_mm": 364.4630014896393,
+            "horn_sleeve_gap_mm": 94.09409016370773,
+            "left_sole_mm": 7.62622249794731e-05,
+            "right_sole_mm": 43.17101463675499,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 44,
+            "floor_mm": -3.6704562944578356e-05,
+            "bearing_deg": 138.20402830209707,
+            "lower_hand_above_head_mm": 177.4219274520874,
+            "crown_to_head_mm": 152.57767833867985,
+            "fringe_to_crown_mm": 389.0518563678934,
+            "fringe_above_bow_mm": 153.69033813476562,
+            "horn_hand_gap_mm": 364.28484320640564,
+            "horn_sleeve_gap_mm": 93.87177973985672,
+            "left_sole_mm": -3.6704562944578356e-05,
+            "right_sole_mm": 50.76799541711807,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 45,
+            "floor_mm": 5.583021334132354e-05,
+            "bearing_deg": 141.85063022517295,
+            "lower_hand_above_head_mm": 177.69289016723633,
+            "crown_to_head_mm": 152.57608444316253,
+            "fringe_to_crown_mm": 388.9019030245282,
+            "fringe_above_bow_mm": 153.00977230072021,
+            "horn_hand_gap_mm": 364.10513520240784,
+            "horn_sleeve_gap_mm": 93.68962049484253,
+            "left_sole_mm": 5.583021334132354e-05,
+            "right_sole_mm": 48.88630658388138,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 46,
+            "floor_mm": -9.059806416189531e-05,
+            "bearing_deg": 145.30302301816886,
+            "lower_hand_above_head_mm": 177.9165267944336,
+            "crown_to_head_mm": 152.5762675626899,
+            "fringe_to_crown_mm": 388.8315928151042,
+            "fringe_above_bow_mm": 152.26995944976807,
+            "horn_hand_gap_mm": 363.9255166053772,
+            "horn_sleeve_gap_mm": 93.54865550994873,
+            "left_sole_mm": -9.059806416189531e-05,
+            "right_sole_mm": 40.024157613515854,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 47,
+            "floor_mm": -7.779448196743033e-06,
+            "bearing_deg": 148.5381557067144,
+            "lower_hand_above_head_mm": 178.0930757522583,
+            "crown_to_head_mm": 152.57779812814414,
+            "fringe_to_crown_mm": 388.8399052066562,
+            "fringe_above_bow_mm": 151.47674083709717,
+            "horn_hand_gap_mm": 363.7472987174988,
+            "horn_sleeve_gap_mm": 93.44949573278427,
+            "left_sole_mm": -7.779448196743033e-06,
+            "right_sole_mm": 28.281770646572113,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 48,
+            "floor_mm": -4.9571497129363706e-05,
+            "bearing_deg": 151.53132640670313,
+            "lower_hand_above_head_mm": 178.22206020355225,
+            "crown_to_head_mm": 152.57785802284104,
+            "fringe_to_crown_mm": 388.9250362137958,
+            "fringe_above_bow_mm": 150.63929557800293,
+            "horn_hand_gap_mm": 363.57221007347107,
+            "horn_sleeve_gap_mm": 93.39353442192078,
+            "left_sole_mm": -4.9571497129363706e-05,
+            "right_sole_mm": 17.23402366042137,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00010905213798650948,
+            "bearing_deg": 154.36817883149197,
+            "lower_hand_above_head_mm": 172.31273651123047,
+            "crown_to_head_mm": 152.57805182208128,
+            "fringe_to_crown_mm": 389.19676868132535,
+            "fringe_above_bow_mm": 149.18017387390137,
+            "horn_hand_gap_mm": 369.8044419288635,
+            "horn_sleeve_gap_mm": 94.66344863176346,
+            "left_sole_mm": -0.00010905213798650948,
+            "right_sole_mm": 8.894658647477627,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 50,
+            "floor_mm": -8.504619586346962e-05,
+            "bearing_deg": 157.10722262403098,
+            "lower_hand_above_head_mm": 154.15620803833008,
+            "crown_to_head_mm": 152.57764667457008,
+            "fringe_to_crown_mm": 389.7252963086539,
+            "fringe_above_bow_mm": 146.7200517654419,
+            "horn_hand_gap_mm": 387.94735074043274,
+            "horn_sleeve_gap_mm": 98.22417050600052,
+            "left_sole_mm": -8.504619586346962e-05,
+            "right_sole_mm": 3.71583946980536,
+            "left_shoulder_contacts": 46,
+            "right_shoulder_contacts": 48
+          },
+          {
+            "frame": 51,
+            "floor_mm": -5.5026433187777e-05,
+            "bearing_deg": 159.67371896864265,
+            "lower_hand_above_head_mm": 122.32637405395508,
+            "crown_to_head_mm": 152.57626908868505,
+            "fringe_to_crown_mm": 390.43165190194424,
+            "fringe_above_bow_mm": 143.6229944229126,
+            "horn_hand_gap_mm": 415.7562255859375,
+            "horn_sleeve_gap_mm": 103.82470488548279,
+            "left_sole_mm": -5.5026433187777e-05,
+            "right_sole_mm": 1.1341961799189448,
+            "left_shoulder_contacts": 44,
+            "right_shoulder_contacts": 48
+          },
+          {
+            "frame": 52,
+            "floor_mm": 1.8261516743223183e-06,
+            "bearing_deg": 161.98404551830848,
+            "lower_hand_above_head_mm": 75.02460479736328,
+            "crown_to_head_mm": 152.57714958533472,
+            "fringe_to_crown_mm": 391.23447912062375,
+            "fringe_above_bow_mm": 139.16122913360596,
+            "horn_hand_gap_mm": 452.6255428791046,
+            "horn_sleeve_gap_mm": 112.38767951726913,
+            "left_sole_mm": 1.8261516743223183e-06,
+            "right_sole_mm": 0.19476799934636801,
+            "left_shoulder_contacts": 44,
+            "right_shoulder_contacts": 46
+          },
+          {
+            "frame": 53,
+            "floor_mm": 6.124105311755557e-05,
+            "bearing_deg": 163.94930265642319,
+            "lower_hand_above_head_mm": 11.348128318786621,
+            "crown_to_head_mm": 152.5768987511265,
+            "fringe_to_crown_mm": 392.05113073753506,
+            "fringe_above_bow_mm": 133.8503360748291,
+            "horn_hand_gap_mm": 496.5932369232178,
+            "horn_sleeve_gap_mm": 123.939648270607,
+            "left_sole_mm": 6.124105311755557e-05,
+            "right_sole_mm": 0.00689424359734403,
+            "left_shoulder_contacts": 44,
+            "right_shoulder_contacts": 46
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0001247848757657266,
+            "bearing_deg": 165.4949602211255,
+            "lower_hand_above_head_mm": -67.71314144134521,
+            "crown_to_head_mm": 152.57721510735846,
+            "fringe_to_crown_mm": 392.81061746742523,
+            "fringe_above_bow_mm": 128.85057926177979,
+            "horn_hand_gap_mm": 544.1837310791016,
+            "horn_sleeve_gap_mm": 130.12614846229553,
+            "left_sole_mm": -0.00012196505849715322,
+            "right_sole_mm": -0.0001247848757657266,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 46
+          },
+          {
+            "frame": 55,
+            "floor_mm": -5.620154297503177e-05,
+            "bearing_deg": 166.93134478442303,
+            "lower_hand_above_head_mm": -158.79058837890625,
+            "crown_to_head_mm": 152.57712478805493,
+            "fringe_to_crown_mm": 393.4576557416734,
+            "fringe_above_bow_mm": 124.49097633361816,
+            "horn_hand_gap_mm": 578.5021185874939,
+            "horn_sleeve_gap_mm": 128.92545759677887,
+            "left_sole_mm": -5.620154297503177e-05,
+            "right_sole_mm": -5.0095891879209375e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 48
+          },
+          {
+            "frame": 56,
+            "floor_mm": -7.776522181757173e-05,
+            "bearing_deg": 168.36358260219504,
+            "lower_hand_above_head_mm": -256.33013248443604,
+            "crown_to_head_mm": 152.5775400465858,
+            "fringe_to_crown_mm": 393.96594936292684,
+            "fringe_above_bow_mm": 120.47970294952393,
+            "horn_hand_gap_mm": 610.4718446731567,
+            "horn_sleeve_gap_mm": 127.84387171268463,
+            "left_sole_mm": -5.155739302153961e-05,
+            "right_sole_mm": -7.776522181757173e-05,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 57,
+            "floor_mm": 5.565482297242852e-06,
+            "bearing_deg": 169.74029298346161,
+            "lower_hand_above_head_mm": -353.4621000289917,
+            "crown_to_head_mm": 152.57664839337818,
+            "fringe_to_crown_mm": 394.3224185451423,
+            "fringe_above_bow_mm": 117.12038516998291,
+            "horn_hand_gap_mm": 639.1298174858093,
+            "horn_sleeve_gap_mm": 127.0311176776886,
+            "left_sole_mm": 7.037391469566501e-05,
+            "right_sole_mm": 5.565482297242852e-06,
+            "left_shoulder_contacts": 48,
+            "right_shoulder_contacts": 50
+          },
+          {
+            "frame": 58,
+            "floor_mm": -5.5117709507612744e-05,
+            "bearing_deg": 171.01986369424512,
+            "lower_hand_above_head_mm": -443.3196783065796,
+            "crown_to_head_mm": 152.57703413488818,
+            "fringe_to_crown_mm": 394.54387713044923,
+            "fringe_above_bow_mm": 114.74990844726562,
+            "horn_hand_gap_mm": 662.527322769165,
+            "horn_sleeve_gap_mm": 126.56256556510925,
+            "left_sole_mm": 7.2542576390333124e-06,
+            "right_sole_mm": -5.5117709507612744e-05,
+            "left_shoulder_contacts": 50,
+            "right_shoulder_contacts": 52
+          },
+          {
+            "frame": 59,
+            "floor_mm": 5.1490090413608414e-05,
+            "bearing_deg": 172.1725919457505,
+            "lower_hand_above_head_mm": -520.3826427459717,
+            "crown_to_head_mm": 152.57789817516448,
+            "fringe_to_crown_mm": 394.6527067510648,
+            "fringe_above_bow_mm": 113.31593990325928,
+            "horn_hand_gap_mm": 680.7424426078796,
+            "horn_sleeve_gap_mm": 126.45453214645386,
+            "left_sole_mm": 6.147966757907852e-05,
+            "right_sole_mm": 5.1490090413608414e-05,
+            "left_shoulder_contacts": 51,
+            "right_shoulder_contacts": 51
+          },
+          {
+            "frame": 60,
+            "floor_mm": -5.616271891994984e-05,
+            "bearing_deg": 173.18257678436768,
+            "lower_hand_above_head_mm": -581.4228057861328,
+            "crown_to_head_mm": 152.57683434961544,
+            "fringe_to_crown_mm": 394.68911038467195,
+            "fringe_above_bow_mm": 112.68877983093262,
+            "horn_hand_gap_mm": 694.0015554428101,
+            "horn_sleeve_gap_mm": 126.66560709476471,
+            "left_sole_mm": -5.616271891994984e-05,
+            "right_sole_mm": -1.3897363260184648e-06,
+            "left_shoulder_contacts": 51,
+            "right_shoulder_contacts": 55
+          },
+          {
+            "frame": 61,
+            "floor_mm": -5.578985451393237e-05,
+            "bearing_deg": 174.04858126387947,
+            "lower_hand_above_head_mm": -625.7648468017578,
+            "crown_to_head_mm": 152.57673235864402,
+            "fringe_to_crown_mm": 394.6933205424831,
+            "fringe_above_bow_mm": 112.71512508392334,
+            "horn_hand_gap_mm": 701.8212676048279,
+            "horn_sleeve_gap_mm": 127.09365785121918,
+            "left_sole_mm": -5.578985451393237e-05,
+            "right_sole_mm": -9.40292466111714e-06,
+            "left_shoulder_contacts": 53,
+            "right_shoulder_contacts": 55
+          },
+          {
+            "frame": 62,
+            "floor_mm": 4.1494885749671084e-05,
+            "bearing_deg": 174.78477245484953,
+            "lower_hand_above_head_mm": -654.8073291778564,
+            "crown_to_head_mm": 152.57718653088975,
+            "fringe_to_crown_mm": 394.7017347507429,
+            "fringe_above_bow_mm": 113.24536800384521,
+            "horn_hand_gap_mm": 705.8886885643005,
+            "horn_sleeve_gap_mm": 127.56520509719849,
+            "left_sole_mm": 6.184913559081906e-05,
+            "right_sole_mm": 4.1494885749671084e-05,
+            "left_shoulder_contacts": 57,
+            "right_shoulder_contacts": 59
+          },
+          {
+            "frame": 63,
+            "floor_mm": -8.863496248068259e-05,
+            "bearing_deg": 175.42059195703519,
+            "lower_hand_above_head_mm": -670.9628105163574,
+            "crown_to_head_mm": 152.57714815472252,
+            "fringe_to_crown_mm": 394.74764230536096,
+            "fringe_above_bow_mm": 114.16149139404297,
+            "horn_hand_gap_mm": 707.425057888031,
+            "horn_sleeve_gap_mm": 128.0033141374588,
+            "left_sole_mm": 3.5007587939617224e-06,
+            "right_sole_mm": -8.863496248068259e-05,
+            "left_shoulder_contacts": 61,
+            "right_shoulder_contacts": 63
+          },
+          {
+            "frame": 64,
+            "floor_mm": 3.29602585225075e-05,
+            "bearing_deg": 175.99999449034388,
+            "lower_hand_above_head_mm": -676.2435436248779,
+            "crown_to_head_mm": 152.57760192039166,
+            "fringe_to_crown_mm": 394.85619659564213,
+            "fringe_above_bow_mm": 115.39065837860107,
+            "horn_hand_gap_mm": 708.0303430557251,
+            "horn_sleeve_gap_mm": 128.34633886814117,
+            "left_sole_mm": 3.29602585225075e-05,
+            "right_sole_mm": 0.0002379443486688615,
+            "left_shoulder_contacts": 59,
+            "right_shoulder_contacts": 65
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00018,
+            7e-05
+          ],
+          "bearing_deg": [
+            -5.79998,
+            5.79587
+          ],
+          "lower_hand_above_head_mm": [
+            -677.98829,
+            -675.51833
+          ],
+          "crown_to_head_mm": [
+            152.57559,
+            152.57835
+          ],
+          "fringe_to_crown_mm": [
+            393.68056,
+            396.70569
+          ],
+          "fringe_above_bow_mm": [
+            105.18801,
+            134.35709
+          ],
+          "horn_hand_gap_mm": [
+            704.94092,
+            708.32902
+          ],
+          "horn_sleeve_gap_mm": [
+            125.23882,
+            128.34634
+          ],
+          "left_sole_mm": [
+            -0.00015,
+            8e-05
+          ],
+          "right_sole_mm": [
+            -0.00018,
+            8e-05
+          ],
+          "left_shoulder_contacts": [
+            59,
+            63
+          ],
+          "right_shoulder_contacts": [
+            63,
+            65
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00035,
+            3.1593
+          ],
+          "bearing_deg": [
+            -5.78506,
+            5.76462
+          ],
+          "lower_hand_above_head_mm": [
+            -669.33244,
+            -643.04155
+          ],
+          "crown_to_head_mm": [
+            152.576,
+            152.57811
+          ],
+          "fringe_to_crown_mm": [
+            393.69279,
+            396.69463
+          ],
+          "fringe_above_bow_mm": [
+            115.32676,
+            146.40558
+          ],
+          "horn_hand_gap_mm": [
+            668.45763,
+            683.27528
+          ],
+          "horn_sleeve_gap_mm": [
+            122.01633,
+            126.16073
+          ],
+          "left_sole_mm": [
+            -0.00035,
+            120.34759
+          ],
+          "right_sole_mm": [
+            -0.00029,
+            120.34759
+          ],
+          "left_shoulder_contacts": [
+            55,
+            61
+          ],
+          "right_shoulder_contacts": [
+            57,
+            65
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00029,
+            1e-05
+          ],
+          "bearing_deg": [
+            -0.0,
+            90.0
+          ],
+          "lower_hand_above_head_mm": [
+            -677.98829,
+            -675.51821
+          ],
+          "crown_to_head_mm": [
+            152.57597,
+            152.57871
+          ],
+          "fringe_to_crown_mm": [
+            393.68214,
+            396.7079
+          ],
+          "fringe_above_bow_mm": [
+            105.22413,
+            134.3056
+          ],
+          "horn_hand_gap_mm": [
+            698.32766,
+            708.32902
+          ],
+          "horn_sleeve_gap_mm": [
+            120.49853,
+            128.34646
+          ],
+          "left_sole_mm": [
+            -0.00025,
+            73.64838
+          ],
+          "right_sole_mm": [
+            -0.00029,
+            73.64827
+          ],
+          "left_shoulder_contacts": [
+            59,
+            63
+          ],
+          "right_shoulder_contacts": [
+            63,
+            65
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00039,
+            -0.0001
+          ],
+          "bearing_deg": [
+            -5.76696,
+            5.75816
+          ],
+          "lower_hand_above_head_mm": [
+            -684.9829,
+            -675.68082
+          ],
+          "crown_to_head_mm": [
+            152.57554,
+            152.5781
+          ],
+          "fringe_to_crown_mm": [
+            393.68855,
+            396.69984
+          ],
+          "fringe_above_bow_mm": [
+            108.5124,
+            138.23307
+          ],
+          "horn_hand_gap_mm": [
+            699.11879,
+            706.93761
+          ],
+          "horn_sleeve_gap_mm": [
+            124.2449,
+            127.73311
+          ],
+          "left_sole_mm": [
+            -0.00039,
+            81.71129
+          ],
+          "right_sole_mm": [
+            -0.00031,
+            81.71131
+          ],
+          "left_shoulder_contacts": [
+            59,
+            63
+          ],
+          "right_shoulder_contacts": [
+            57,
+            65
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "59c4a4eac2e4c489bf4f461af28ce0d6d2d596c9e1f1e88a962ceea57b23bc8b",
+    "triangles_by_section": {
+      "Claret bodice": 152,
+      "leather clog": 292,
+      "Individual kerchief fringes": 118,
+      "Right arm": 146,
+      "arm": 292,
+      "Right annulated horn": 166,
+      "leg": 200,
+      "Flowered kerchief": 238,
+      "Left arm": 146,
+      "Scarf crown": 142,
+      "Apron strings and bow": 231,
+      "Gathered charcoal skirt": 361,
+      "Pinstriped amber apron": 241,
+      "Neck and upper torso": 208,
+      "gathered upper sleeve": 236,
+      "Left leather clog": 146,
+      "Left annulated horn": 166,
+      "Right leather clog": 146,
+      "annulated horn": 332,
+      "hand": 172
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_531_dance": {
+        "frames": 65,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00021,
+            0.00065
+          ],
+          "bearing_deg": [
+            0.10449,
+            176.10449
+          ],
+          "lower_hand_above_head_mm": [
+            -676.24354,
+            178.22194
+          ],
+          "crown_to_head_mm": [
+            146.60417,
+            146.60584
+          ],
+          "fringe_to_crown_mm": [
+            392.53067,
+            403.06406
+          ],
+          "fringe_above_bow_mm": [
+            114.82334,
+            161.58307
+          ],
+          "horn_hand_gap_mm": [
+            363.7813,
+            707.88252
+          ],
+          "horn_sleeve_gap_mm": [
+            95.17689,
+            136.3551
+          ],
+          "left_sole_mm": [
+            0.00037,
+            51.09616
+          ],
+          "right_sole_mm": [
+            0.00021,
+            50.76836
+          ],
+          "left_shoulder_contacts": [
+            26,
+            32
+          ],
+          "right_shoulder_contacts": [
+            26,
+            35
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0003033240716376895,
+            "bearing_deg": 0.1044906438173251,
+            "lower_hand_above_head_mm": -676.2434244155884,
+            "crown_to_head_mm": 146.60505004149942,
+            "fringe_to_crown_mm": 398.6122634508668,
+            "fringe_above_bow_mm": 117.42472648620605,
+            "horn_hand_gap_mm": 707.8825235366821,
+            "horn_sleeve_gap_mm": 124.80419874191284,
+            "left_sole_mm": 0.00044066393911634805,
+            "right_sole_mm": 0.0003033240716376895,
+            "left_shoulder_contacts": 32,
+            "right_shoulder_contacts": 35
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.00031514366582996445,
+            "bearing_deg": 0.6789150942163615,
+            "lower_hand_above_head_mm": -671.7052459716797,
+            "crown_to_head_mm": 146.60434069787698,
+            "fringe_to_crown_mm": 398.8102149744992,
+            "fringe_above_bow_mm": 118.91484260559082,
+            "horn_hand_gap_mm": 707.5108289718628,
+            "horn_sleeve_gap_mm": 125.03337860107422,
+            "left_sole_mm": 0.0004566260827232327,
+            "right_sole_mm": 0.00031514366582996445,
+            "left_shoulder_contacts": 32,
+            "right_shoulder_contacts": 33
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00034891382938440074,
+            "bearing_deg": 1.3058100988588666,
+            "lower_hand_above_head_mm": -657.2306156158447,
+            "crown_to_head_mm": 146.6058446733473,
+            "fringe_to_crown_mm": 399.0785501195566,
+            "fringe_above_bow_mm": 120.65112590789795,
+            "horn_hand_gap_mm": 706.1137557029724,
+            "horn_sleeve_gap_mm": 125.18371641635895,
+            "left_sole_mm": 0.0005735241757065523,
+            "right_sole_mm": 0.00034891382938440074,
+            "left_shoulder_contacts": 30,
+            "right_shoulder_contacts": 34
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00028735428259096807,
+            "bearing_deg": 2.026082018527588,
+            "lower_hand_above_head_mm": -631.1403512954712,
+            "crown_to_head_mm": 146.60472289533632,
+            "fringe_to_crown_mm": 399.3961873840963,
+            "fringe_above_bow_mm": 122.61927127838135,
+            "horn_hand_gap_mm": 702.7465105056763,
+            "horn_sleeve_gap_mm": 125.35470724105835,
+            "left_sole_mm": 0.0005241004146228079,
+            "right_sole_mm": 0.00028735428259096807,
+            "left_shoulder_contacts": 30,
+            "right_shoulder_contacts": 34
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.00037524029039559537,
+            "bearing_deg": 2.8674471961672103,
+            "lower_hand_above_head_mm": -591.2888050079346,
+            "crown_to_head_mm": 146.60519104438615,
+            "fringe_to_crown_mm": 399.75299857961045,
+            "fringe_above_bow_mm": 124.80556964874268,
+            "horn_hand_gap_mm": 696.2292194366455,
+            "horn_sleeve_gap_mm": 125.67250430583954,
+            "left_sole_mm": 0.0005227915380601189,
+            "right_sole_mm": 0.00037524029039559537,
+            "left_shoulder_contacts": 29,
+            "right_shoulder_contacts": 34
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0002923104602814419,
+            "bearing_deg": 3.8439768015067317,
+            "lower_hand_above_head_mm": -536.243200302124,
+            "crown_to_head_mm": 146.60508696796722,
+            "fringe_to_crown_mm": 400.13428524751606,
+            "fringe_above_bow_mm": 127.18749046325684,
+            "horn_hand_gap_mm": 684.761643409729,
+            "horn_sleeve_gap_mm": 126.25892460346222,
+            "left_sole_mm": 0.00038032868587833946,
+            "right_sole_mm": 0.0002923104602814419,
+            "left_shoulder_contacts": 29,
+            "right_shoulder_contacts": 32
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.00043612539002424455,
+            "bearing_deg": 4.955677541934117,
+            "lower_hand_above_head_mm": -466.21382236480713,
+            "crown_to_head_mm": 146.60508209185505,
+            "fringe_to_crown_mm": 400.52779592521415,
+            "fringe_above_bow_mm": 129.73129749298096,
+            "horn_hand_gap_mm": 668.5552000999451,
+            "horn_sleeve_gap_mm": 127.19601392745972,
+            "left_sole_mm": 0.0005689511226592003,
+            "right_sole_mm": 0.00043612539002424455,
+            "left_shoulder_contacts": 30,
+            "right_shoulder_contacts": 32
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.00035733464187615027,
+            "bearing_deg": 6.189261861229088,
+            "lower_hand_above_head_mm": -383.5480213165283,
+            "crown_to_head_mm": 146.60525787993862,
+            "fringe_to_crown_mm": 400.920432411454,
+            "fringe_above_bow_mm": 132.39264488220215,
+            "horn_hand_gap_mm": 646.4135050773621,
+            "horn_sleeve_gap_mm": 128.51659953594208,
+            "left_sole_mm": 0.000504351874042186,
+            "right_sole_mm": 0.00035733464187615027,
+            "left_shoulder_contacts": 30,
+            "right_shoulder_contacts": 32
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.00020742584183608415,
+            "bearing_deg": 7.5186577722145405,
+            "lower_hand_above_head_mm": -292.66083240509033,
+            "crown_to_head_mm": 146.60540565194344,
+            "fringe_to_crown_mm": 401.30259182891825,
+            "fringe_above_bow_mm": 135.11967658996582,
+            "horn_hand_gap_mm": 618.8287138938904,
+            "horn_sleeve_gap_mm": 130.19625842571259,
+            "left_sole_mm": 0.000366108821481248,
+            "right_sole_mm": 0.00020742584183608415,
+            "left_shoulder_contacts": 30,
+            "right_shoulder_contacts": 32
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.0004228298280395393,
+            "bearing_deg": 8.906993048374819,
+            "lower_hand_above_head_mm": -199.387788772583,
+            "crown_to_head_mm": 146.6055113876224,
+            "fringe_to_crown_mm": 401.66425344619387,
+            "fringe_above_bow_mm": 137.85624504089355,
+            "horn_hand_gap_mm": 588.6698961257935,
+            "horn_sleeve_gap_mm": 132.15063512325287,
+            "left_sole_mm": 0.0005631536623695865,
+            "right_sole_mm": 0.0004228298280395393,
+            "left_shoulder_contacts": 28,
+            "right_shoulder_contacts": 30
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00036888576460114564,
+            "bearing_deg": 10.307859529571097,
+            "lower_hand_above_head_mm": -109.94362831115723,
+            "crown_to_head_mm": 146.6053036880353,
+            "fringe_to_crown_mm": 401.9961302125111,
+            "fringe_above_bow_mm": 140.54512977600098,
+            "horn_hand_gap_mm": 557.7106475830078,
+            "horn_sleeve_gap_mm": 134.25230979919434,
+            "left_sole_mm": 0.00044938593646293157,
+            "right_sole_mm": 0.00036888576460114564,
+            "left_shoulder_contacts": 28,
+            "right_shoulder_contacts": 29
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0004124007375594374,
+            "bearing_deg": 11.672224362252425,
+            "lower_hand_above_head_mm": -29.787302017211914,
+            "crown_to_head_mm": 146.60566280713596,
+            "fringe_to_crown_mm": 402.2914144323823,
+            "fringe_above_bow_mm": 143.1267261505127,
+            "horn_hand_gap_mm": 514.6610140800476,
+            "horn_sleeve_gap_mm": 136.35510206222534,
+            "left_sole_mm": 0.0004873644456893089,
+            "right_sole_mm": 0.0004124007375594374,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 29
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00037597857271975954,
+            "bearing_deg": 13.283906966061028,
+            "lower_hand_above_head_mm": 37.26768493652344,
+            "crown_to_head_mm": 146.6048475419834,
+            "fringe_to_crown_mm": 402.54298919638177,
+            "fringe_above_bow_mm": 145.54381370544434,
+            "horn_hand_gap_mm": 471.0064232349396,
+            "horn_sleeve_gap_mm": 128.20370495319366,
+            "left_sole_mm": 0.0330412840412464,
+            "right_sole_mm": 0.00037597857271975954,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 29
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.00030123530336823023,
+            "bearing_deg": 15.28235204904931,
+            "lower_hand_above_head_mm": 89.25759792327881,
+            "crown_to_head_mm": 146.60565362568843,
+            "fringe_to_crown_mm": 402.7488075971022,
+            "fringe_above_bow_mm": 147.7372646331787,
+            "horn_hand_gap_mm": 433.8066279888153,
+            "horn_sleeve_gap_mm": 117.82581359148026,
+            "left_sole_mm": 0.4055271274410188,
+            "right_sole_mm": 0.00030123530336823023,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 29
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.00030341593060256855,
+            "bearing_deg": 17.58279454551223,
+            "lower_hand_above_head_mm": 125.82564353942871,
+            "crown_to_head_mm": 146.60523951699224,
+            "fringe_to_crown_mm": 402.9057973454813,
+            "fringe_above_bow_mm": 149.64830875396729,
+            "horn_hand_gap_mm": 402.45944261550903,
+            "horn_sleeve_gap_mm": 107.4574664235115,
+            "left_sole_mm": 1.8228626577183604,
+            "right_sole_mm": 0.00030341593060256855,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 29
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.000311134982666772,
+            "bearing_deg": 20.104987122253064,
+            "lower_hand_above_head_mm": 149.17218685150146,
+            "crown_to_head_mm": 146.60505072591852,
+            "fringe_to_crown_mm": 403.0113477845104,
+            "fringe_above_bow_mm": 151.21757984161377,
+            "horn_hand_gap_mm": 378.86276841163635,
+            "horn_sleeve_gap_mm": 99.91106390953064,
+            "left_sole_mm": 5.23791229352355,
+            "right_sole_mm": 0.000311134982666772,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 27
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.0003158467052344349,
+            "bearing_deg": 22.77607095451273,
+            "lower_hand_above_head_mm": 161.07070446014404,
+            "crown_to_head_mm": 146.60506601185045,
+            "fringe_to_crown_mm": 403.06405581235254,
+            "fringe_above_bow_mm": 152.38451957702637,
+            "horn_hand_gap_mm": 365.99889397621155,
+            "horn_sleeve_gap_mm": 95.86701542139053,
+            "left_sole_mm": 11.528556235134602,
+            "right_sole_mm": 0.0003158467052344349,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.00035344052662367176,
+            "bearing_deg": 25.547618607606683,
+            "lower_hand_above_head_mm": 163.15972805023193,
+            "crown_to_head_mm": 146.60520854812614,
+            "fringe_to_crown_mm": 403.0640520576164,
+            "fringe_above_bow_mm": 153.1137228012085,
+            "horn_hand_gap_mm": 363.78130316734314,
+            "horn_sleeve_gap_mm": 95.17689049243927,
+            "left_sole_mm": 20.967818796634674,
+            "right_sole_mm": 0.00035344052662367176,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.0004429953150975052,
+            "bearing_deg": 28.535194898090584,
+            "lower_hand_above_head_mm": 163.177490234375,
+            "crown_to_head_mm": 146.60482223082371,
+            "fringe_to_crown_mm": 403.03285072516707,
+            "fringe_above_bow_mm": 153.68163585662842,
+            "horn_hand_gap_mm": 364.02925848960876,
+            "horn_sleeve_gap_mm": 95.28116881847382,
+            "left_sole_mm": 32.587796449661255,
+            "right_sole_mm": 0.0004429953150975052,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.0004108171083316847,
+            "bearing_deg": 31.75748691541091,
+            "lower_hand_above_head_mm": 163.29002380371094,
+            "crown_to_head_mm": 146.60431560967353,
+            "fringe_to_crown_mm": 402.97570931906426,
+            "fringe_above_bow_mm": 154.18124198913574,
+            "horn_hand_gap_mm": 364.31095004081726,
+            "horn_sleeve_gap_mm": 95.42033821344376,
+            "left_sole_mm": 43.76727342605591,
+            "right_sole_mm": 0.0004108171083316847,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.000507084337186825,
+            "bearing_deg": 35.19144931047431,
+            "lower_hand_above_head_mm": 163.49446773529053,
+            "crown_to_head_mm": 146.60510968593294,
+            "fringe_to_crown_mm": 402.891799076412,
+            "fringe_above_bow_mm": 154.6233892440796,
+            "horn_hand_gap_mm": 364.6236062049866,
+            "horn_sleeve_gap_mm": 95.59325128793716,
+            "left_sole_mm": 50.55916681885719,
+            "right_sole_mm": 0.000507084337186825,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.000451632473641439,
+            "bearing_deg": 38.815125844385136,
+            "lower_hand_above_head_mm": 163.78819942474365,
+            "crown_to_head_mm": 146.60514303704173,
+            "fringe_to_crown_mm": 402.7739332669784,
+            "fringe_above_bow_mm": 155.02166748046875,
+            "horn_hand_gap_mm": 364.9488091468811,
+            "horn_sleeve_gap_mm": 95.79766541719437,
+            "left_sole_mm": 49.15349930524826,
+            "right_sole_mm": 0.000451632473641439,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.00044437604174163425,
+            "bearing_deg": 42.60827555835398,
+            "lower_hand_above_head_mm": 164.16501998901367,
+            "crown_to_head_mm": 146.60581164576465,
+            "fringe_to_crown_mm": 402.62106948998877,
+            "fringe_above_bow_mm": 155.39216995239258,
+            "horn_hand_gap_mm": 365.08122086524963,
+            "horn_sleeve_gap_mm": 96.03206068277359,
+            "left_sole_mm": 38.24407979846001,
+            "right_sole_mm": 0.00044437604174163425,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.0003912653596671589,
+            "bearing_deg": 46.55162195992431,
+            "lower_hand_above_head_mm": 164.6193265914917,
+            "crown_to_head_mm": 146.6049302250745,
+            "fringe_to_crown_mm": 402.4279561858021,
+            "fringe_above_bow_mm": 155.75039386749268,
+            "horn_hand_gap_mm": 365.20251631736755,
+            "horn_sleeve_gap_mm": 96.29391133785248,
+            "left_sole_mm": 21.091017872095108,
+            "right_sole_mm": 0.0003912653596671589,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.0002667636067599233,
+            "bearing_deg": 50.6273386444211,
+            "lower_hand_above_head_mm": 165.14337062835693,
+            "crown_to_head_mm": 146.6054876647215,
+            "fringe_to_crown_mm": 402.1948392997933,
+            "fringe_above_bow_mm": 156.1129093170166,
+            "horn_hand_gap_mm": 365.31203985214233,
+            "horn_sleeve_gap_mm": 96.58036381006241,
+            "left_sole_mm": 5.440031178295612,
+            "right_sole_mm": 0.0002667636067599233,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.00043742346633734996,
+            "bearing_deg": 54.81863167471539,
+            "lower_hand_above_head_mm": 165.72940349578857,
+            "crown_to_head_mm": 146.60554007346818,
+            "fringe_to_crown_mm": 401.91771580217227,
+            "fringe_above_bow_mm": 156.49521350860596,
+            "horn_hand_gap_mm": 365.40883779525757,
+            "horn_sleeve_gap_mm": 96.88867628574371,
+            "left_sole_mm": 0.00043742346633734996,
+            "right_sole_mm": 0.12229973799549043,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.0006313292146842286,
+            "bearing_deg": 59.10960695070273,
+            "lower_hand_above_head_mm": 166.36812686920166,
+            "crown_to_head_mm": 146.6045998894687,
+            "fringe_to_crown_mm": 401.5927226386132,
+            "fringe_above_bow_mm": 156.91089630126953,
+            "horn_hand_gap_mm": 365.49144983291626,
+            "horn_sleeve_gap_mm": 97.21558541059494,
+            "left_sole_mm": 0.0006313292146842286,
+            "right_sole_mm": 9.432180784642696,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.0005299236818245845,
+            "bearing_deg": 63.48567537496326,
+            "lower_hand_above_head_mm": 167.04988479614258,
+            "crown_to_head_mm": 146.60539793455106,
+            "fringe_to_crown_mm": 401.2251971725354,
+            "fringe_above_bow_mm": 157.37104415893555,
+            "horn_hand_gap_mm": 365.5596077442169,
+            "horn_sleeve_gap_mm": 97.55809605121613,
+            "left_sole_mm": 0.0005299236818245845,
+            "right_sole_mm": 28.917208313941956,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.0005133327931616805,
+            "bearing_deg": 67.93260306291508,
+            "lower_hand_above_head_mm": 167.76514053344727,
+            "crown_to_head_mm": 146.60546860699077,
+            "fringe_to_crown_mm": 400.81200639672625,
+            "fringe_above_bow_mm": 157.88400173187256,
+            "horn_hand_gap_mm": 365.61280488967896,
+            "horn_sleeve_gap_mm": 97.91311621665955,
+            "left_sole_mm": 0.0005133327931616805,
+            "right_sole_mm": 46.60526290535927,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.0005733367061111494,
+            "bearing_deg": 72.4372161867766,
+            "lower_hand_above_head_mm": 168.5044765472412,
+            "crown_to_head_mm": 146.60471443501245,
+            "fringe_to_crown_mm": 400.35341136400126,
+            "fringe_above_bow_mm": 158.4535837173462,
+            "horn_hand_gap_mm": 365.6504154205322,
+            "horn_sleeve_gap_mm": 98.2762947678566,
+            "left_sole_mm": 0.0005733367061111494,
+            "right_sole_mm": 50.375036895275116,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.0006395832201633311,
+            "bearing_deg": 76.9866996596331,
+            "lower_hand_above_head_mm": 169.2577600479126,
+            "crown_to_head_mm": 146.6052210547844,
+            "fringe_to_crown_mm": 399.8572693272532,
+            "fringe_above_bow_mm": 159.079909324646,
+            "horn_hand_gap_mm": 365.6727373600006,
+            "horn_sleeve_gap_mm": 98.6446961760521,
+            "left_sole_mm": 0.0006395832201633311,
+            "right_sole_mm": 36.94692999124527,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.0006238472565200937,
+            "bearing_deg": 81.5686607646065,
+            "lower_hand_above_head_mm": 170.01593112945557,
+            "crown_to_head_mm": 146.605716258038,
+            "fringe_to_crown_mm": 399.3242391301783,
+            "fringe_above_bow_mm": 159.75892543792725,
+            "horn_hand_gap_mm": 365.67890644073486,
+            "horn_sleeve_gap_mm": 99.01462495326996,
+            "left_sole_mm": 0.0006238472565200937,
+            "right_sole_mm": 15.338346362113953,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0005713330892831436,
+            "bearing_deg": 86.17113383132428,
+            "lower_hand_above_head_mm": 170.77016830444336,
+            "crown_to_head_mm": 146.60552810035418,
+            "fringe_to_crown_mm": 398.76080817302886,
+            "fringe_above_bow_mm": 160.48192977905273,
+            "horn_hand_gap_mm": 365.6691610813141,
+            "horn_sleeve_gap_mm": 99.38238561153412,
+            "left_sole_mm": 0.0005713330892831436,
+            "right_sole_mm": 1.0055870516225696,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0004387480885270634,
+            "bearing_deg": 90.78216562264734,
+            "lower_hand_above_head_mm": 171.5068817138672,
+            "crown_to_head_mm": 146.60462947968563,
+            "fringe_to_crown_mm": 398.17339369386895,
+            "fringe_above_bow_mm": 161.23592853546143,
+            "horn_hand_gap_mm": 365.64433574676514,
+            "horn_sleeve_gap_mm": 99.7447595000267,
+            "left_sole_mm": 4.433197900652885,
+            "right_sole_mm": 0.0004387480885270634,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.000377578828647529,
+            "bearing_deg": 95.38993317920728,
+            "lower_hand_above_head_mm": 172.2346544265747,
+            "crown_to_head_mm": 146.60522960348175,
+            "fringe_to_crown_mm": 397.571423004281,
+            "fringe_above_bow_mm": 161.5830659866333,
+            "horn_hand_gap_mm": 365.6041920185089,
+            "horn_sleeve_gap_mm": 100.0979095697403,
+            "left_sole_mm": 23.101363331079483,
+            "right_sole_mm": 0.000377578828647529,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.0003761596190088312,
+            "bearing_deg": 99.98222444797993,
+            "lower_hand_above_head_mm": 172.93155193328857,
+            "crown_to_head_mm": 146.60440906274664,
+            "fringe_to_crown_mm": 396.9616609835995,
+            "fringe_above_bow_mm": 161.03661060333252,
+            "horn_hand_gap_mm": 365.5491769313812,
+            "horn_sleeve_gap_mm": 99.78660941123962,
+            "left_sole_mm": 43.43212768435478,
+            "right_sole_mm": 0.0003761596190088312,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.0004806312290384085,
+            "bearing_deg": 104.54684304358209,
+            "lower_hand_above_head_mm": 173.59685897827148,
+            "crown_to_head_mm": 146.60517827406804,
+            "fringe_to_crown_mm": 396.35603364918506,
+            "fringe_above_bow_mm": 160.5360507965088,
+            "horn_hand_gap_mm": 365.479975938797,
+            "horn_sleeve_gap_mm": 99.42583739757538,
+            "left_sole_mm": 51.09615996479988,
+            "right_sole_mm": 0.0004806312290384085,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.0004169454825841967,
+            "bearing_deg": 109.07088692687465,
+            "lower_hand_above_head_mm": 174.2265224456787,
+            "crown_to_head_mm": 146.60498104587086,
+            "fringe_to_crown_mm": 395.76188164140376,
+            "fringe_above_bow_mm": 160.06898880004883,
+            "horn_hand_gap_mm": 365.3970956802368,
+            "horn_sleeve_gap_mm": 99.071204662323,
+            "left_sole_mm": 41.31615161895752,
+            "right_sole_mm": 0.0004169454825841967,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.00040001972934078367,
+            "bearing_deg": 113.54117143756945,
+            "lower_hand_above_head_mm": 174.81684684753418,
+            "crown_to_head_mm": 146.6050930103757,
+            "fringe_to_crown_mm": 395.19175091041444,
+            "fringe_above_bow_mm": 159.6214771270752,
+            "horn_hand_gap_mm": 365.30107259750366,
+            "horn_sleeve_gap_mm": 98.72689843177795,
+            "left_sole_mm": 21.38492278754711,
+            "right_sole_mm": 0.00040001972934078367,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.00033273971666858415,
+            "bearing_deg": 117.94352965116181,
+            "lower_hand_above_head_mm": 175.36509037017822,
+            "crown_to_head_mm": 146.60532646800436,
+            "fringe_to_crown_mm": 394.6533667536047,
+            "fringe_above_bow_mm": 159.1787338256836,
+            "horn_hand_gap_mm": 365.1930093765259,
+            "horn_sleeve_gap_mm": 98.39630126953125,
+            "left_sole_mm": 4.471724387258291,
+            "right_sole_mm": 0.00033273971666858415,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.00044025804868397245,
+            "bearing_deg": 122.26318853511056,
+            "lower_hand_above_head_mm": 175.86851119995117,
+            "crown_to_head_mm": 146.60539475826084,
+            "fringe_to_crown_mm": 394.1591367694241,
+            "fringe_above_bow_mm": 158.72442722320557,
+            "horn_hand_gap_mm": 365.07394909858704,
+            "horn_sleeve_gap_mm": 98.08346629142761,
+            "left_sole_mm": 0.00044025804868397245,
+            "right_sole_mm": 0.4140246019233018,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.0005201610520089162,
+            "bearing_deg": 126.48441384687116,
+            "lower_hand_above_head_mm": 176.32687091827393,
+            "crown_to_head_mm": 146.60450301205853,
+            "fringe_to_crown_mm": 393.7145333685212,
+            "fringe_above_bow_mm": 158.24425220489502,
+            "horn_hand_gap_mm": 364.9443984031677,
+            "horn_sleeve_gap_mm": 97.7916419506073,
+            "left_sole_mm": 0.0005201610520089162,
+            "right_sole_mm": 10.308156721293926,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.0006377755994435574,
+            "bearing_deg": 130.5902879710297,
+            "lower_hand_above_head_mm": 176.73873901367188,
+            "crown_to_head_mm": 146.60542255079798,
+            "fringe_to_crown_mm": 393.33331408039595,
+            "fringe_above_bow_mm": 157.72485733032227,
+            "horn_hand_gap_mm": 364.80551958084106,
+            "horn_sleeve_gap_mm": 97.52438217401505,
+            "left_sole_mm": 0.0006377755994435574,
+            "right_sole_mm": 27.570106089115143,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0006484740424639313,
+            "bearing_deg": 134.56299439226592,
+            "lower_hand_above_head_mm": 177.10363864898682,
+            "crown_to_head_mm": 146.60446807264898,
+            "fringe_to_crown_mm": 393.0167574061733,
+            "fringe_above_bow_mm": 157.15622901916504,
+            "horn_hand_gap_mm": 364.65877294540405,
+            "horn_sleeve_gap_mm": 97.28474915027618,
+            "left_sole_mm": 0.0006484740424639313,
+            "right_sole_mm": 43.17153990268707,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.0005889919520996045,
+            "bearing_deg": 138.38328967034354,
+            "lower_hand_above_head_mm": 177.4216890335083,
+            "crown_to_head_mm": 146.6049222843235,
+            "fringe_to_crown_mm": 392.7760968362514,
+            "fringe_above_bow_mm": 156.53002262115479,
+            "horn_hand_gap_mm": 364.50520157814026,
+            "horn_sleeve_gap_mm": 97.07531332969666,
+            "left_sole_mm": 0.0005889919520996045,
+            "right_sole_mm": 50.76836049556732,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0005783250003332796,
+            "bearing_deg": 142.03087161667338,
+            "lower_hand_above_head_mm": 177.69277095794678,
+            "crown_to_head_mm": 146.6054813121449,
+            "fringe_to_crown_mm": 392.6127641493393,
+            "fringe_above_bow_mm": 155.8438539505005,
+            "horn_hand_gap_mm": 364.3456995487213,
+            "horn_sleeve_gap_mm": 96.8991369009018,
+            "left_sole_mm": 0.0005783250003332796,
+            "right_sole_mm": 48.886705189943314,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0006041426559022511,
+            "bearing_deg": 145.48385652187014,
+            "lower_hand_above_head_mm": 177.91640758514404,
+            "crown_to_head_mm": 146.60502233775495,
+            "fringe_to_crown_mm": 392.5306679381043,
+            "fringe_above_bow_mm": 155.0968885421753,
+            "horn_hand_gap_mm": 364.1824424266815,
+            "horn_sleeve_gap_mm": 96.75808250904083,
+            "left_sole_mm": 0.0006041426559022511,
+            "right_sole_mm": 40.024593472480774,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.0005718214879379957,
+            "bearing_deg": 148.7191587201563,
+            "lower_hand_above_head_mm": 178.09271812438965,
+            "crown_to_head_mm": 146.60574573791436,
+            "fringe_to_crown_mm": 392.53110034621807,
+            "fringe_above_bow_mm": 154.29508686065674,
+            "horn_hand_gap_mm": 364.01617527008057,
+            "horn_sleeve_gap_mm": 96.65361046791077,
+            "left_sole_mm": 0.0005718214879379957,
+            "right_sole_mm": 28.282154351472855,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0005709464403480524,
+            "bearing_deg": 151.71203926466382,
+            "lower_hand_above_head_mm": 178.2219409942627,
+            "crown_to_head_mm": 146.60580171988548,
+            "fringe_to_crown_mm": 392.61387192541906,
+            "fringe_above_bow_mm": 153.44774723052979,
+            "horn_hand_gap_mm": 363.84883522987366,
+            "horn_sleeve_gap_mm": 96.58722579479218,
+            "left_sole_mm": 0.0005709464403480524,
+            "right_sole_mm": 17.23441667854786,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 26
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.00041576618059480097,
+            "bearing_deg": 154.54790689593955,
+            "lower_hand_above_head_mm": 172.31225967407227,
+            "crown_to_head_mm": 146.60476466032665,
+            "fringe_to_crown_mm": 392.8858727451995,
+            "fringe_above_bow_mm": 151.9707441329956,
+            "horn_hand_gap_mm": 370.44093012809753,
+            "horn_sleeve_gap_mm": 98.73370826244354,
+            "left_sole_mm": 0.00041576618059480097,
+            "right_sole_mm": 8.895021863281727,
+            "left_shoulder_contacts": 26,
+            "right_shoulder_contacts": 27
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0005057393082097406,
+            "bearing_deg": 157.28499754083364,
+            "lower_hand_above_head_mm": 154.15585041046143,
+            "crown_to_head_mm": 146.60485915533752,
+            "fringe_to_crown_mm": 393.4191879930036,
+            "fringe_above_bow_mm": 149.47807788848877,
+            "horn_hand_gap_mm": 388.8908624649048,
+            "horn_sleeve_gap_mm": 104.70963269472122,
+            "left_sole_mm": 0.0005057393082097406,
+            "right_sole_mm": 3.716281848028302,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 27
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0005118097874401428,
+            "bearing_deg": 159.8487216085135,
+            "lower_hand_above_head_mm": 122.32637405395508,
+            "crown_to_head_mm": 146.60503345479867,
+            "fringe_to_crown_mm": 394.1354276770004,
+            "fringe_above_bow_mm": 146.33476734161377,
+            "horn_hand_gap_mm": 416.52780771255493,
+            "horn_sleeve_gap_mm": 114.21820521354675,
+            "left_sole_mm": 0.0005118097874401428,
+            "right_sole_mm": 1.1345789534971118,
+            "left_shoulder_contacts": 29,
+            "right_shoulder_contacts": 29
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.0003873462901538005,
+            "bearing_deg": 162.15547062750255,
+            "lower_hand_above_head_mm": 75.02436637878418,
+            "crown_to_head_mm": 146.6051392651905,
+            "fringe_to_crown_mm": 394.9486335250447,
+            "fringe_above_bow_mm": 141.82400703430176,
+            "horn_hand_gap_mm": 453.6144733428955,
+            "horn_sleeve_gap_mm": 126.00275874137878,
+            "left_sole_mm": 0.0003873462901538005,
+            "right_sole_mm": 0.19518670160323381,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 29
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0006217281907083816,
+            "bearing_deg": 164.11642739285134,
+            "lower_hand_above_head_mm": 11.348128318786621,
+            "crown_to_head_mm": 146.60526373622912,
+            "fringe_to_crown_mm": 395.77562895547095,
+            "fringe_above_bow_mm": 136.4445686340332,
+            "horn_hand_gap_mm": 498.5745847225189,
+            "horn_sleeve_gap_mm": 132.96958804130554,
+            "left_sole_mm": 0.0006217281907083816,
+            "right_sole_mm": 0.007413852017634781,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 29
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.00033100462815127685,
+            "bearing_deg": 165.65724856764004,
+            "lower_hand_above_head_mm": -67.71326065063477,
+            "crown_to_head_mm": 146.60470440979944,
+            "fringe_to_crown_mm": 396.5411885432997,
+            "fringe_above_bow_mm": 131.3701868057251,
+            "horn_hand_gap_mm": 544.8793172836304,
+            "horn_sleeve_gap_mm": 131.0841292142868,
+            "left_sole_mm": 0.00045986365648786887,
+            "right_sole_mm": 0.00033100462815127685,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 29
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.0003765943574762787,
+            "bearing_deg": 167.088233183838,
+            "lower_hand_above_head_mm": -158.79058837890625,
+            "crown_to_head_mm": 146.60490312725986,
+            "fringe_to_crown_mm": 397.19551946184765,
+            "fringe_above_bow_mm": 126.93202495574951,
+            "horn_hand_gap_mm": 579.781711101532,
+            "horn_sleeve_gap_mm": 129.14016842842102,
+            "left_sole_mm": 0.0005074471118859947,
+            "right_sole_mm": 0.0003765943574762787,
+            "left_shoulder_contacts": 27,
+            "right_shoulder_contacts": 30
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.00022399632371161715,
+            "bearing_deg": 168.51471319984194,
+            "lower_hand_above_head_mm": -256.3300132751465,
+            "crown_to_head_mm": 146.6050780222244,
+            "fringe_to_crown_mm": 397.704740914049,
+            "fringe_above_bow_mm": 122.84421920776367,
+            "horn_hand_gap_mm": 610.4613542556763,
+            "horn_sleeve_gap_mm": 127.30209529399872,
+            "left_sole_mm": 0.00045216836497274926,
+            "right_sole_mm": 0.00022399632371161715,
+            "left_shoulder_contacts": 28,
+            "right_shoulder_contacts": 32
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.0003751738404389471,
+            "bearing_deg": 169.88537674763484,
+            "lower_hand_above_head_mm": -353.46198081970215,
+            "crown_to_head_mm": 146.60582311015423,
+            "fringe_to_crown_mm": 398.0623189833198,
+            "fringe_above_bow_mm": 119.41123008728027,
+            "horn_hand_gap_mm": 639.218270778656,
+            "horn_sleeve_gap_mm": 125.73254108428955,
+            "left_sole_mm": 0.000517028411195497,
+            "right_sole_mm": 0.0003751738404389471,
+            "left_shoulder_contacts": 30,
+            "right_shoulder_contacts": 32
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00044266235477152804,
+            "bearing_deg": 171.15871486713425,
+            "lower_hand_above_head_mm": -443.31955909729004,
+            "crown_to_head_mm": 146.6041715836312,
+            "fringe_to_crown_mm": 398.2784629359853,
+            "fringe_above_bow_mm": 116.98782444000244,
+            "horn_hand_gap_mm": 664.1300916671753,
+            "horn_sleeve_gap_mm": 124.56164509057999,
+            "left_sole_mm": 0.0005102913291921141,
+            "right_sole_mm": 0.00044266235477152804,
+            "left_shoulder_contacts": 30,
+            "right_shoulder_contacts": 32
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00047717662710056175,
+            "bearing_deg": 172.3051419650556,
+            "lower_hand_above_head_mm": -520.3825235366821,
+            "crown_to_head_mm": 146.6054710884663,
+            "fringe_to_crown_mm": 398.38678052359523,
+            "fringe_above_bow_mm": 115.50509929656982,
+            "horn_hand_gap_mm": 681.834876537323,
+            "horn_sleeve_gap_mm": 123.85538220405579,
+            "left_sole_mm": 0.0006269832510952256,
+            "right_sole_mm": 0.00047717662710056175,
+            "left_shoulder_contacts": 29,
+            "right_shoulder_contacts": 32
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.0003136136399461975,
+            "bearing_deg": 173.30890954254062,
+            "lower_hand_above_head_mm": -581.4226865768433,
+            "crown_to_head_mm": 146.60492593210603,
+            "fringe_to_crown_mm": 398.4201412299716,
+            "fringe_above_bow_mm": 114.83466625213623,
+            "horn_hand_gap_mm": 694.3626999855042,
+            "horn_sleeve_gap_mm": 123.60083311796188,
+            "left_sole_mm": 0.00045673897375309025,
+            "right_sole_mm": 0.0003136136399461975,
+            "left_shoulder_contacts": 29,
+            "right_shoulder_contacts": 34
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00022399110832793667,
+            "bearing_deg": 174.16887266078837,
+            "lower_hand_above_head_mm": -625.7646083831787,
+            "crown_to_head_mm": 146.60493431952406,
+            "fringe_to_crown_mm": 398.4230909739869,
+            "fringe_above_bow_mm": 114.8233413696289,
+            "horn_hand_gap_mm": 701.5298008918762,
+            "horn_sleeve_gap_mm": 123.71060252189636,
+            "left_sole_mm": 0.00043041393382736715,
+            "right_sole_mm": 0.00022399110832793667,
+            "left_shoulder_contacts": 30,
+            "right_shoulder_contacts": 34
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00042156051449637744,
+            "bearing_deg": 174.89933271062213,
+            "lower_hand_above_head_mm": -654.8072099685669,
+            "crown_to_head_mm": 146.60514255315292,
+            "fringe_to_crown_mm": 398.43528633139687,
+            "fringe_above_bow_mm": 115.32282829284668,
+            "horn_hand_gap_mm": 705.4120898246765,
+            "horn_sleeve_gap_mm": 124.04698133468628,
+            "left_sole_mm": 0.0005742490429838654,
+            "right_sole_mm": 0.00042156051449637744,
+            "left_shoulder_contacts": 30,
+            "right_shoulder_contacts": 34
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00022815233080564212,
+            "bearing_deg": 175.52985181093408,
+            "lower_hand_above_head_mm": -670.9626317024231,
+            "crown_to_head_mm": 146.60485409310633,
+            "fringe_to_crown_mm": 398.48913542303546,
+            "fringe_above_bow_mm": 116.21403694152832,
+            "horn_hand_gap_mm": 707.194983959198,
+            "horn_sleeve_gap_mm": 124.45519119501114,
+            "left_sole_mm": 0.0004448102117748931,
+            "right_sole_mm": 0.00022815233080564212,
+            "left_shoulder_contacts": 32,
+            "right_shoulder_contacts": 33
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0005504938371814205,
+            "bearing_deg": 176.10448901992956,
+            "lower_hand_above_head_mm": -676.2435436248779,
+            "crown_to_head_mm": 146.60474628491107,
+            "fringe_to_crown_mm": 398.6117569784306,
+            "fringe_above_bow_mm": 117.42496490478516,
+            "horn_hand_gap_mm": 707.8825235366821,
+            "horn_sleeve_gap_mm": 124.80432540178299,
+            "left_sole_mm": 0.0005504938371814205,
+            "right_sole_mm": 0.000613753968536912,
+            "left_shoulder_contacts": 32,
+            "right_shoulder_contacts": 35
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00018,
+            0.00044
+          ],
+          "bearing_deg": [
+            -5.6454,
+            5.86018
+          ],
+          "lower_hand_above_head_mm": [
+            -677.98829,
+            -675.51816
+          ],
+          "crown_to_head_mm": [
+            146.60397,
+            146.60599
+          ],
+          "fringe_to_crown_mm": [
+            397.2918,
+            400.6876
+          ],
+          "fringe_above_bow_mm": [
+            107.42831,
+            136.6477
+          ],
+          "horn_hand_gap_mm": [
+            704.2104,
+            707.88252
+          ],
+          "horn_sleeve_gap_mm": [
+            121.85816,
+            126.09312
+          ],
+          "left_sole_mm": [
+            0.00037,
+            0.00065
+          ],
+          "right_sole_mm": [
+            0.00018,
+            0.00044
+          ],
+          "left_shoulder_contacts": [
+            32,
+            34
+          ],
+          "right_shoulder_contacts": [
+            33,
+            38
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            7e-05,
+            3.1597
+          ],
+          "bearing_deg": [
+            -5.68715,
+            5.7719
+          ],
+          "lower_hand_above_head_mm": [
+            -669.3325,
+            -643.04149
+          ],
+          "crown_to_head_mm": [
+            146.60411,
+            146.60561
+          ],
+          "fringe_to_crown_mm": [
+            397.30334,
+            400.67598
+          ],
+          "fringe_above_bow_mm": [
+            117.47754,
+            148.77808
+          ],
+          "horn_hand_gap_mm": [
+            668.83272,
+            683.18236
+          ],
+          "horn_sleeve_gap_mm": [
+            118.00756,
+            123.9302
+          ],
+          "left_sole_mm": [
+            0.00024,
+            120.34816
+          ],
+          "right_sole_mm": [
+            7e-05,
+            120.34812
+          ],
+          "left_shoulder_contacts": [
+            31,
+            37
+          ],
+          "right_shoulder_contacts": [
+            33,
+            37
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.0002,
+            0.00056
+          ],
+          "bearing_deg": [
+            0.10449,
+            90.10449
+          ],
+          "lower_hand_above_head_mm": [
+            -677.98829,
+            -675.51827
+          ],
+          "crown_to_head_mm": [
+            146.60423,
+            146.60562
+          ],
+          "fringe_to_crown_mm": [
+            397.29128,
+            400.68617
+          ],
+          "fringe_above_bow_mm": [
+            107.45513,
+            136.61087
+          ],
+          "horn_hand_gap_mm": [
+            696.96307,
+            707.88252
+          ],
+          "horn_sleeve_gap_mm": [
+            118.89315,
+            125.31325
+          ],
+          "left_sole_mm": [
+            0.00029,
+            73.64891
+          ],
+          "right_sole_mm": [
+            0.0002,
+            73.64863
+          ],
+          "left_shoulder_contacts": [
+            32,
+            34
+          ],
+          "right_shoulder_contacts": [
+            33,
+            38
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0,
+            0.00044
+          ],
+          "bearing_deg": [
+            -5.62993,
+            5.80632
+          ],
+          "lower_hand_above_head_mm": [
+            -684.98296,
+            -675.68099
+          ],
+          "crown_to_head_mm": [
+            146.60437,
+            146.60576
+          ],
+          "fringe_to_crown_mm": [
+            397.29804,
+            400.68066
+          ],
+          "fringe_above_bow_mm": [
+            110.72218,
+            140.55133
+          ],
+          "horn_hand_gap_mm": [
+            697.88402,
+            706.62504
+          ],
+          "horn_sleeve_gap_mm": [
+            120.41029,
+            126.01231
+          ],
+          "left_sole_mm": [
+            0.0002,
+            81.71195
+          ],
+          "right_sole_mm": [
+            -0.0,
+            81.71176
+          ],
+          "left_shoulder_contacts": [
+            32,
+            34
+          ],
+          "right_shoulder_contacts": [
+            33,
+            37
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "dc7c397ce3cf38370bf2a1f93e0304c0d4ccc3a7e7fcb26fd485302071414589",
+    "triangles_by_section": {
+      "Left annulated horn": 36,
+      "gathered upper sleeve": 72,
+      "Right leather clog": 28,
+      "arm": 68,
+      "Flowered kerchief": 33,
+      "leg": 44,
+      "hand": 30,
+      "Gathered charcoal skirt": 80,
+      "Claret bodice": 60,
+      "Right arm": 34,
+      "Neck and upper torso": 44,
+      "Right annulated horn": 36,
+      "Pinstriped amber apron": 48,
+      "Individual kerchief fringes": 14,
+      "Left arm": 34,
+      "Left leather clog": 28,
+      "Scarf crown": 24,
+      "Apron strings and bow": 34,
+      "annulated horn": 72,
+      "leather clog": 56
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_531_dance": {
+        "frames": 65,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00019,
+            0.00063
+          ],
+          "bearing_deg": [
+            -1e-05,
+            176.0
+          ],
+          "lower_hand_above_head_mm": [
+            -676.24354,
+            178.22194
+          ],
+          "crown_to_head_mm": [
+            125.29933,
+            125.29999
+          ],
+          "fringe_to_crown_mm": [
+            347.59681,
+            356.49106
+          ],
+          "fringe_above_bow_mm": [
+            128.41594,
+            171.09323
+          ],
+          "horn_hand_gap_mm": [
+            384.5641,
+            727.56535
+          ],
+          "horn_sleeve_gap_mm": [
+            114.36031,
+            161.11566
+          ],
+          "left_sole_mm": [
+            0.00032,
+            51.09612
+          ],
+          "right_sole_mm": [
+            0.00019,
+            50.76834
+          ],
+          "left_shoulder_contacts": [
+            12,
+            19
+          ],
+          "right_shoulder_contacts": [
+            11,
+            16
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.00028842674737461493,
+            "bearing_deg": -5.19925055522836e-06,
+            "lower_hand_above_head_mm": -676.2434244155884,
+            "crown_to_head_mm": 125.29998969240627,
+            "fringe_to_crown_mm": 350.5860599779769,
+            "fringe_above_bow_mm": 132.32135772705078,
+            "horn_hand_gap_mm": 727.5652289390564,
+            "horn_sleeve_gap_mm": 152.94180810451508,
+            "left_sole_mm": 0.00040081636143440846,
+            "right_sole_mm": 0.00028842674737461493,
+            "left_shoulder_contacts": 19,
+            "right_shoulder_contacts": 16
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.0003045822154490452,
+            "bearing_deg": 0.5785598414132591,
+            "lower_hand_above_head_mm": -671.7052459716797,
+            "crown_to_head_mm": 125.29949644839222,
+            "fringe_to_crown_mm": 350.81859963341753,
+            "fringe_above_bow_mm": 134.0019702911377,
+            "horn_hand_gap_mm": 727.0735502243042,
+            "horn_sleeve_gap_mm": 153.4995287656784,
+            "left_sole_mm": 0.0004274807565707306,
+            "right_sole_mm": 0.0003045822154490452,
+            "left_shoulder_contacts": 19,
+            "right_shoulder_contacts": 16
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.0003318163521726092,
+            "bearing_deg": 1.2089780947740667,
+            "lower_hand_above_head_mm": -657.2306156158447,
+            "crown_to_head_mm": 125.29951244990059,
+            "fringe_to_crown_mm": 351.13309597422005,
+            "fringe_above_bow_mm": 135.9034776687622,
+            "horn_hand_gap_mm": 723.7582802772522,
+            "horn_sleeve_gap_mm": 155.15297651290894,
+            "left_sole_mm": 0.0005324139351614576,
+            "right_sole_mm": 0.0003318163521726092,
+            "left_shoulder_contacts": 19,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00027153538439961267,
+            "bearing_deg": 1.9322043886913554,
+            "lower_hand_above_head_mm": -631.1403512954712,
+            "crown_to_head_mm": 125.29968763525329,
+            "fringe_to_crown_mm": 351.51422597276235,
+            "fringe_above_bow_mm": 138.02528381347656,
+            "horn_hand_gap_mm": 717.4873948097229,
+            "horn_sleeve_gap_mm": 157.884880900383,
+            "left_sole_mm": 0.00048533559038332896,
+            "right_sole_mm": 0.00027153538439961267,
+            "left_shoulder_contacts": 16,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.0003662679262106394,
+            "bearing_deg": 2.775989778851087,
+            "lower_hand_above_head_mm": -591.2888050079346,
+            "crown_to_head_mm": 125.29985006709674,
+            "fringe_to_crown_mm": 351.9464853566068,
+            "fringe_above_bow_mm": 140.36321640014648,
+            "horn_hand_gap_mm": 707.4897885322571,
+            "horn_sleeve_gap_mm": 161.11566126346588,
+            "left_sole_mm": 0.0005028958867114852,
+            "right_sole_mm": 0.0003662679262106394,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0002782595345252048,
+            "bearing_deg": 3.7544159492308653,
+            "lower_hand_above_head_mm": -536.243200302124,
+            "crown_to_head_mm": 125.29966252064972,
+            "fringe_to_crown_mm": 352.4139630476466,
+            "fringe_above_bow_mm": 142.90165901184082,
+            "horn_hand_gap_mm": 693.0404305458069,
+            "horn_sleeve_gap_mm": 160.42396426200867,
+            "left_sole_mm": 0.0003476379504263605,
+            "right_sole_mm": 0.0002782595345252048,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.0004211636621676007,
+            "bearing_deg": 4.867533861728488,
+            "lower_hand_above_head_mm": -466.21382236480713,
+            "crown_to_head_mm": 125.2997126772663,
+            "fringe_to_crown_mm": 352.90370574784487,
+            "fringe_above_bow_mm": 145.61045169830322,
+            "horn_hand_gap_mm": 673.7753748893738,
+            "horn_sleeve_gap_mm": 159.7810834646225,
+            "left_sole_mm": 0.0005301698138282518,
+            "right_sole_mm": 0.0004211636621676007,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0003405870643291564,
+            "bearing_deg": 6.1020934549707935,
+            "lower_hand_above_head_mm": -383.5480213165283,
+            "crown_to_head_mm": 125.29971751146302,
+            "fringe_to_crown_mm": 353.40192776503415,
+            "fringe_above_bow_mm": 148.4454870223999,
+            "horn_hand_gap_mm": 649.8668789863586,
+            "horn_sleeve_gap_mm": 159.5432162284851,
+            "left_sole_mm": 0.00046367378558898054,
+            "right_sole_mm": 0.0003405870643291564,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.00018957496195071144,
+            "bearing_deg": 7.432056022791828,
+            "lower_hand_above_head_mm": -292.66083240509033,
+            "crown_to_head_mm": 125.29944248456945,
+            "fringe_to_crown_mm": 353.8954207940144,
+            "fringe_above_bow_mm": 151.35324001312256,
+            "horn_hand_gap_mm": 622.1022605895996,
+            "horn_sleeve_gap_mm": 159.80371832847595,
+            "left_sole_mm": 0.00032238352787317126,
+            "right_sole_mm": 0.00018957496195071144,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.00040877534956962336,
+            "bearing_deg": 8.820583972492498,
+            "lower_hand_above_head_mm": -199.387788772583,
+            "crown_to_head_mm": 125.29976563566342,
+            "fringe_to_crown_mm": 354.3730073878351,
+            "fringe_above_bow_mm": 154.272198677063,
+            "horn_hand_gap_mm": 591.8512344360352,
+            "horn_sleeve_gap_mm": 160.57348251342773,
+            "left_sole_mm": 0.0005291821025821264,
+            "right_sole_mm": 0.00040877534956962336,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00035648116636366467,
+            "bearing_deg": 10.221352783746918,
+            "lower_hand_above_head_mm": -109.94362831115723,
+            "crown_to_head_mm": 125.29949239448287,
+            "fringe_to_crown_mm": 354.8221398134522,
+            "fringe_above_bow_mm": 157.13822841644287,
+            "horn_hand_gap_mm": 560.9142780303955,
+            "horn_sleeve_gap_mm": 159.4674587249756,
+            "left_sole_mm": 0.00042063010141646373,
+            "right_sole_mm": 0.00035648116636366467,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.00039709985344416054,
+            "bearing_deg": 11.58534027019553,
+            "lower_hand_above_head_mm": -29.787302017211914,
+            "crown_to_head_mm": 125.29962589396737,
+            "fringe_to_crown_mm": 355.2336382988369,
+            "fringe_above_bow_mm": 159.88314151763916,
+            "horn_hand_gap_mm": 529.0160775184631,
+            "horn_sleeve_gap_mm": 149.68731999397278,
+            "left_sole_mm": 0.00044687979539048683,
+            "right_sole_mm": 0.00039709985344416054,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.000361981307150927,
+            "bearing_deg": 13.196434050378015,
+            "lower_hand_above_head_mm": 37.26768493652344,
+            "crown_to_head_mm": 125.29951782849741,
+            "fringe_to_crown_mm": 355.5980239048723,
+            "fringe_above_bow_mm": 162.44053840637207,
+            "horn_hand_gap_mm": 491.28589034080505,
+            "horn_sleeve_gap_mm": 140.17993211746216,
+            "left_sole_mm": 0.03300386742921546,
+            "right_sole_mm": 0.000361981307150927,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.00028771938787031104,
+            "bearing_deg": 15.194111460881805,
+            "lower_hand_above_head_mm": 89.25759792327881,
+            "crown_to_head_mm": 125.29984974772071,
+            "fringe_to_crown_mm": 355.9086519454843,
+            "fringe_above_bow_mm": 164.7409200668335,
+            "horn_hand_gap_mm": 454.8109769821167,
+            "horn_sleeve_gap_mm": 132.83328711986542,
+            "left_sole_mm": 0.40548996184952557,
+            "right_sole_mm": 0.00028771938787031104,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.0002896433386467834,
+            "bearing_deg": 17.493693918335453,
+            "lower_hand_above_head_mm": 125.82564353942871,
+            "crown_to_head_mm": 125.29963675277087,
+            "fringe_to_crown_mm": 356.15854129943966,
+            "fringe_above_bow_mm": 166.71669483184814,
+            "horn_hand_gap_mm": 423.32980036735535,
+            "horn_sleeve_gap_mm": 127.70983576774597,
+            "left_sole_mm": 1.8228300614282489,
+            "right_sole_mm": 0.0002896433386467834,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.00029735522844021034,
+            "bearing_deg": 20.014982992287187,
+            "lower_hand_above_head_mm": 149.17218685150146,
+            "crown_to_head_mm": 125.29959807916698,
+            "fringe_to_crown_mm": 356.3419505713437,
+            "fringe_above_bow_mm": 168.30039024353027,
+            "horn_hand_gap_mm": 400.03398060798645,
+            "horn_sleeve_gap_mm": 124.06348437070847,
+            "left_sole_mm": 5.23787597194314,
+            "right_sole_mm": 0.00029735522844021034,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.00030477008294838015,
+            "bearing_deg": 22.6852012566247,
+            "lower_hand_above_head_mm": 161.07070446014404,
+            "crown_to_head_mm": 125.29945848245544,
+            "fringe_to_crown_mm": 356.4530327692453,
+            "fringe_above_bow_mm": 169.42572593688965,
+            "horn_hand_gap_mm": 387.1508538722992,
+            "horn_sleeve_gap_mm": 120.71478366851807,
+            "left_sole_mm": 11.528505012392998,
+            "right_sole_mm": 0.00030477008294838015,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.0003363995801919373,
+            "bearing_deg": 25.455926235085933,
+            "lower_hand_above_head_mm": 163.15972805023193,
+            "crown_to_head_mm": 125.29943850687336,
+            "fringe_to_crown_mm": 356.48927842029775,
+            "fringe_above_bow_mm": 170.05491256713867,
+            "horn_hand_gap_mm": 384.86766815185547,
+            "horn_sleeve_gap_mm": 120.11605501174927,
+            "left_sole_mm": 20.967772230505943,
+            "right_sole_mm": 0.0003363995801919373,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.0004287791171009303,
+            "bearing_deg": 28.442354470890702,
+            "lower_hand_above_head_mm": 163.177490234375,
+            "crown_to_head_mm": 125.29961294469783,
+            "fringe_to_crown_mm": 356.49106372215476,
+            "fringe_above_bow_mm": 170.47321796417236,
+            "horn_hand_gap_mm": 385.0344121456146,
+            "horn_sleeve_gap_mm": 120.14877051115036,
+            "left_sole_mm": 32.587770372629166,
+            "right_sole_mm": 0.0004287791171009303,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.0003982806617841561,
+            "bearing_deg": 31.663111018374988,
+            "lower_hand_above_head_mm": 163.29002380371094,
+            "crown_to_head_mm": 125.29954093976642,
+            "fringe_to_crown_mm": 356.46790831288746,
+            "fringe_above_bow_mm": 170.77600955963135,
+            "horn_hand_gap_mm": 385.22452116012573,
+            "horn_sleeve_gap_mm": 120.20159512758255,
+            "left_sole_mm": 43.76724362373352,
+            "right_sole_mm": 0.0003982806617841561,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.000494036157761002,
+            "bearing_deg": 35.09511166951599,
+            "lower_hand_above_head_mm": 163.49446773529053,
+            "crown_to_head_mm": 125.29981688102087,
+            "fringe_to_crown_mm": 356.41840676438096,
+            "fringe_above_bow_mm": 170.97556591033936,
+            "horn_hand_gap_mm": 385.43689250946045,
+            "horn_sleeve_gap_mm": 120.2746257185936,
+            "left_sole_mm": 50.55912584066391,
+            "right_sole_mm": 0.000494036157761002,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.0004347117510405951,
+            "bearing_deg": 38.716463424053714,
+            "lower_hand_above_head_mm": 163.78819942474365,
+            "crown_to_head_mm": 125.29980294460846,
+            "fringe_to_crown_mm": 356.33885740465615,
+            "fringe_above_bow_mm": 171.08666896820068,
+            "horn_hand_gap_mm": 385.66896319389343,
+            "horn_sleeve_gap_mm": 120.36750465631485,
+            "left_sole_mm": 49.15347322821617,
+            "right_sole_mm": 0.0004347117510405951,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.00042020158730338153,
+            "bearing_deg": 42.50692379391589,
+            "lower_hand_above_head_mm": 164.16501998901367,
+            "crown_to_head_mm": 125.29985961934264,
+            "fringe_to_crown_mm": 356.2266711284596,
+            "fringe_above_bow_mm": 171.09322547912598,
+            "horn_hand_gap_mm": 385.9187960624695,
+            "horn_sleeve_gap_mm": 120.48037350177765,
+            "left_sole_mm": 38.244061172008514,
+            "right_sole_mm": 0.00042020158730338153,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.0003653917417523189,
+            "bearing_deg": 46.44723990618107,
+            "lower_hand_above_head_mm": 164.6193265914917,
+            "crown_to_head_mm": 125.29964221120649,
+            "fringe_to_crown_mm": 356.08005883183324,
+            "fringe_above_bow_mm": 170.95303535461426,
+            "horn_hand_gap_mm": 386.18385791778564,
+            "horn_sleeve_gap_mm": 120.6127479672432,
+            "left_sole_mm": 21.090997382998466,
+            "right_sole_mm": 0.0003653917417523189,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.00023585403141623829,
+            "bearing_deg": 50.519607234035576,
+            "lower_hand_above_head_mm": 165.14337062835693,
+            "crown_to_head_mm": 125.29967472954145,
+            "fringe_to_crown_mm": 355.89689497686163,
+            "fringe_above_bow_mm": 170.7700490951538,
+            "horn_hand_gap_mm": 386.4622712135315,
+            "horn_sleeve_gap_mm": 120.7638680934906,
+            "left_sole_mm": 5.440009757876396,
+            "right_sole_mm": 0.00023585403141623829,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.0004164928384398081,
+            "bearing_deg": 54.707290020818455,
+            "lower_hand_above_head_mm": 165.72940349578857,
+            "crown_to_head_mm": 125.29997993693107,
+            "fringe_to_crown_mm": 355.6759801394023,
+            "fringe_above_bow_mm": 170.5644130706787,
+            "horn_hand_gap_mm": 386.6243064403534,
+            "horn_sleeve_gap_mm": 120.7672506570816,
+            "left_sole_mm": 0.0004164928384398081,
+            "right_sole_mm": 0.12225922546349466,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.000610940617207234,
+            "bearing_deg": 58.994441699338886,
+            "lower_hand_above_head_mm": 166.36812686920166,
+            "crown_to_head_mm": 125.29956091533218,
+            "fringe_to_crown_mm": 355.4145226669192,
+            "fringe_above_bow_mm": 170.35388946533203,
+            "horn_hand_gap_mm": 386.6632282733917,
+            "horn_sleeve_gap_mm": 120.4347237944603,
+            "left_sole_mm": 0.000610940617207234,
+            "right_sole_mm": 9.432138875126839,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.0005106643357066787,
+            "bearing_deg": 63.36640121379742,
+            "lower_hand_above_head_mm": 167.04988479614258,
+            "crown_to_head_mm": 125.29946336021338,
+            "fringe_to_crown_mm": 355.1144196328281,
+            "fringe_above_bow_mm": 170.15516757965088,
+            "horn_hand_gap_mm": 386.6872787475586,
+            "horn_sleeve_gap_mm": 120.08208781480789,
+            "left_sole_mm": 0.0005106643357066787,
+            "right_sole_mm": 28.917182236909866,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.0004932547312819224,
+            "bearing_deg": 67.80911843523702,
+            "lower_hand_above_head_mm": 167.76514053344727,
+            "crown_to_head_mm": 125.2993558172206,
+            "fringe_to_crown_mm": 354.7754627124701,
+            "fringe_above_bow_mm": 169.9826717376709,
+            "horn_hand_gap_mm": 386.69583201408386,
+            "horn_sleeve_gap_mm": 119.71289664506912,
+            "left_sole_mm": 0.0004932547312819224,
+            "right_sole_mm": 46.605248004198074,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 14
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.0005549223942580284,
+            "bearing_deg": 72.30940768778014,
+            "lower_hand_above_head_mm": 168.5044765472412,
+            "crown_to_head_mm": 125.29938461924067,
+            "fringe_to_crown_mm": 354.39931031129663,
+            "fringe_above_bow_mm": 169.84641551971436,
+            "horn_hand_gap_mm": 386.6886496543884,
+            "horn_sleeve_gap_mm": 119.3310096859932,
+            "left_sole_mm": 0.0005549223942580284,
+            "right_sole_mm": 50.37502571940422,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.0006105620968810399,
+            "bearing_deg": 76.85445946498415,
+            "lower_hand_above_head_mm": 169.2577600479126,
+            "crown_to_head_mm": 125.29966509017876,
+            "fringe_to_crown_mm": 353.9893074971696,
+            "fringe_above_bow_mm": 169.75319385528564,
+            "horn_hand_gap_mm": 386.6664469242096,
+            "horn_sleeve_gap_mm": 118.94054710865021,
+            "left_sole_mm": 0.0006105620968810399,
+            "right_sole_mm": 36.94690763950348,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.0005929978215135634,
+            "bearing_deg": 81.43198108134628,
+            "lower_hand_above_head_mm": 170.01593112945557,
+            "crown_to_head_mm": 125.29980393177107,
+            "fringe_to_crown_mm": 353.5477415533544,
+            "fringe_above_bow_mm": 169.70646381378174,
+            "horn_hand_gap_mm": 386.628657579422,
+            "horn_sleeve_gap_mm": 118.54540556669235,
+            "left_sole_mm": 0.0005929978215135634,
+            "right_sole_mm": 15.338331460952759,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0005364244088923442,
+            "bearing_deg": 86.0300008400165,
+            "lower_hand_above_head_mm": 170.77016830444336,
+            "crown_to_head_mm": 125.29953099553373,
+            "fringe_to_crown_mm": 353.0794470604413,
+            "fringe_above_bow_mm": 169.70491409301758,
+            "horn_hand_gap_mm": 386.57626509666443,
+            "horn_sleeve_gap_mm": 118.1497722864151,
+            "left_sole_mm": 0.0005364244088923442,
+            "right_sole_mm": 1.0055729653686285,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.00042777162434504135,
+            "bearing_deg": 90.63664353899514,
+            "lower_hand_above_head_mm": 171.5068817138672,
+            "crown_to_head_mm": 125.29942221161025,
+            "fringe_to_crown_mm": 352.5905789435397,
+            "fringe_above_bow_mm": 169.74282264709473,
+            "horn_hand_gap_mm": 386.51004433631897,
+            "horn_sleeve_gap_mm": 117.75761097669601,
+            "left_sole_mm": 4.433167167007923,
+            "right_sole_mm": 0.00042777162434504135,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.00036416972193364927,
+            "bearing_deg": 95.24012648992729,
+            "lower_hand_above_head_mm": 172.2346544265747,
+            "crown_to_head_mm": 125.2996805509032,
+            "fringe_to_crown_mm": 352.0874627324274,
+            "fringe_above_bow_mm": 169.81101036071777,
+            "horn_hand_gap_mm": 386.4305913448334,
+            "horn_sleeve_gap_mm": 117.37224459648132,
+            "left_sole_mm": 23.101331666111946,
+            "right_sole_mm": 0.00036416972193364927,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.0003636176586496731,
+            "bearing_deg": 99.82827725297452,
+            "lower_hand_above_head_mm": 172.93155193328857,
+            "crown_to_head_mm": 125.29962966841791,
+            "fringe_to_crown_mm": 351.5764687332651,
+            "fringe_above_bow_mm": 169.897198677063,
+            "horn_hand_gap_mm": 386.33862137794495,
+            "horn_sleeve_gap_mm": 116.99798703193665,
+            "left_sole_mm": 43.432094156742096,
+            "right_sole_mm": 0.0003636176586496731,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.00045969125039846404,
+            "bearing_deg": 104.38891566974308,
+            "lower_hand_above_head_mm": 173.59685897827148,
+            "crown_to_head_mm": 125.2993314284081,
+            "fringe_to_crown_mm": 351.06523963895086,
+            "fringe_above_bow_mm": 169.98529434204102,
+            "horn_hand_gap_mm": 386.23520731925964,
+            "horn_sleeve_gap_mm": 116.63799732923508,
+            "left_sole_mm": 51.096122711896896,
+            "right_sole_mm": 0.00045969125039846404,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.0003909387942258036,
+            "bearing_deg": 108.90922209899428,
+            "lower_hand_above_head_mm": 174.2265224456787,
+            "crown_to_head_mm": 125.29952328693822,
+            "fringe_to_crown_mm": 350.56242732817435,
+            "fringe_above_bow_mm": 170.05717754364014,
+            "horn_hand_gap_mm": 386.12163066864014,
+            "horn_sleeve_gap_mm": 116.29555374383926,
+            "left_sole_mm": 41.31612554192543,
+            "right_sole_mm": 0.0003909387942258036,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.00036036880146639305,
+            "bearing_deg": 113.37597699866481,
+            "lower_hand_above_head_mm": 174.81684684753418,
+            "crown_to_head_mm": 125.29959575642764,
+            "fringe_to_crown_mm": 350.0758387842397,
+            "fringe_above_bow_mm": 170.09401321411133,
+            "horn_hand_gap_mm": 385.9986960887909,
+            "horn_sleeve_gap_mm": 115.97380042076111,
+            "left_sole_mm": 21.38490229845047,
+            "right_sole_mm": 0.00036036880146639305,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.0003043481626718858,
+            "bearing_deg": 117.77510849202267,
+            "lower_hand_above_head_mm": 175.36509037017822,
+            "crown_to_head_mm": 125.2994294481781,
+            "fringe_to_crown_mm": 349.6130702993519,
+            "fringe_above_bow_mm": 170.07625102996826,
+            "horn_hand_gap_mm": 385.8681917190552,
+            "horn_sleeve_gap_mm": 115.67521095275879,
+            "left_sole_mm": 4.471704363822937,
+            "right_sole_mm": 0.0003043481626718858,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.00042014207224383426,
+            "bearing_deg": 122.09190163343197,
+            "lower_hand_above_head_mm": 175.86851119995117,
+            "crown_to_head_mm": 125.29981734556794,
+            "fringe_to_crown_mm": 349.1829403452921,
+            "fringe_above_bow_mm": 169.9838638305664,
+            "horn_hand_gap_mm": 385.73119044303894,
+            "horn_sleeve_gap_mm": 115.4026985168457,
+            "left_sole_mm": 0.00042014207224383426,
+            "right_sole_mm": 0.41396886808797717,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.0005002840453016688,
+            "bearing_deg": 126.31054699390909,
+            "lower_hand_above_head_mm": 176.32687091827393,
+            "crown_to_head_mm": 125.29991071949084,
+            "fringe_to_crown_mm": 348.7922112226065,
+            "fringe_above_bow_mm": 169.79992389678955,
+            "horn_hand_gap_mm": 385.5888247489929,
+            "horn_sleeve_gap_mm": 115.1585578918457,
+            "left_sole_mm": 0.0005002840453016688,
+            "right_sole_mm": 10.30813530087471,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.0006181980438668688,
+            "bearing_deg": 130.41423166404206,
+            "lower_hand_above_head_mm": 176.73873901367188,
+            "crown_to_head_mm": 125.29968494958781,
+            "fringe_to_crown_mm": 348.4477729496457,
+            "fringe_above_bow_mm": 169.50786113739014,
+            "horn_hand_gap_mm": 385.44270396232605,
+            "horn_sleeve_gap_mm": 114.94379490613937,
+            "left_sole_mm": 0.0006181980438668688,
+            "right_sole_mm": 27.570074424147606,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0006300824679783545,
+            "bearing_deg": 134.38513668194287,
+            "lower_hand_above_head_mm": 177.10363864898682,
+            "crown_to_head_mm": 125.29963013296563,
+            "fringe_to_crown_mm": 348.155828027835,
+            "fringe_above_bow_mm": 169.09539699554443,
+            "horn_hand_gap_mm": 385.29422879219055,
+            "horn_sleeve_gap_mm": 114.76120352745056,
+            "left_sole_mm": 0.0006300824679783545,
+            "right_sole_mm": 43.17152500152588,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.0005708278649763088,
+            "bearing_deg": 138.20402229165902,
+            "lower_hand_above_head_mm": 177.4216890335083,
+            "crown_to_head_mm": 125.2995112086859,
+            "fringe_to_crown_mm": 347.9209997531061,
+            "fringe_above_bow_mm": 168.55359077453613,
+            "horn_hand_gap_mm": 385.14479994773865,
+            "horn_sleeve_gap_mm": 114.61121588945389,
+            "left_sole_mm": 0.0005708278649763088,
+            "right_sole_mm": 50.76834186911583,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0005599562200586661,
+            "bearing_deg": 141.85061399458144,
+            "lower_hand_above_head_mm": 177.69277095794678,
+            "crown_to_head_mm": 125.29957717451126,
+            "fringe_to_crown_mm": 347.74816495467263,
+            "fringe_above_bow_mm": 167.87850856781006,
+            "horn_hand_gap_mm": 384.9954307079315,
+            "horn_sleeve_gap_mm": 114.49576914310455,
+            "left_sole_mm": 0.0005599562200586661,
+            "right_sole_mm": 48.88668283820152,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0005837532626173925,
+            "bearing_deg": 145.30302907978347,
+            "lower_hand_above_head_mm": 177.91640758514404,
+            "crown_to_head_mm": 125.29969981510835,
+            "fringe_to_crown_mm": 347.6398389136066,
+            "fringe_above_bow_mm": 167.069673538208,
+            "horn_hand_gap_mm": 384.8482370376587,
+            "horn_sleeve_gap_mm": 114.41531032323837,
+            "left_sole_mm": 0.0005837532626173925,
+            "right_sole_mm": 40.02458602190018,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.0005349736511561787,
+            "bearing_deg": 148.53812978212616,
+            "lower_hand_above_head_mm": 178.09271812438965,
+            "crown_to_head_mm": 125.29969935056087,
+            "fringe_to_crown_mm": 347.5968056927884,
+            "fringe_above_bow_mm": 166.13268852233887,
+            "horn_hand_gap_mm": 384.70396399497986,
+            "horn_sleeve_gap_mm": 114.36979472637177,
+            "left_sole_mm": 0.0005349736511561787,
+            "right_sole_mm": 28.28214131295681,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0005452505433822807,
+            "bearing_deg": 151.53131815953304,
+            "lower_hand_above_head_mm": 178.2219409942627,
+            "crown_to_head_mm": 125.2996022600977,
+            "fringe_to_crown_mm": 347.619842380271,
+            "fringe_above_bow_mm": 165.07840156555176,
+            "horn_hand_gap_mm": 384.5641016960144,
+            "horn_sleeve_gap_mm": 114.36031013727188,
+            "left_sole_mm": 0.0005452505433822807,
+            "right_sole_mm": 17.234403640031815,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.0003739543217307073,
+            "bearing_deg": 154.36817592800222,
+            "lower_hand_above_head_mm": 172.31225967407227,
+            "crown_to_head_mm": 125.29961433834124,
+            "fringe_to_crown_mm": 347.7673446835394,
+            "fringe_above_bow_mm": 163.14077377319336,
+            "horn_hand_gap_mm": 391.1970555782318,
+            "horn_sleeve_gap_mm": 115.51740020513535,
+            "left_sole_mm": 0.0003739543217307073,
+            "right_sole_mm": 8.895009756088257,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0004690244850280578,
+            "bearing_deg": 157.107211306906,
+            "lower_hand_above_head_mm": 154.15585041046143,
+            "crown_to_head_mm": 125.29957369040162,
+            "fringe_to_crown_mm": 348.07244446675,
+            "fringe_above_bow_mm": 159.78479385375977,
+            "horn_hand_gap_mm": 410.4137420654297,
+            "horn_sleeve_gap_mm": 118.59744787216187,
+            "left_sole_mm": 0.0004690244850280578,
+            "right_sole_mm": 3.7162641528993845,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.00047691639792901697,
+            "bearing_deg": 159.67370248171858,
+            "lower_hand_above_head_mm": 122.32637405395508,
+            "crown_to_head_mm": 125.2996484826003,
+            "fringe_to_crown_mm": 348.4850725384104,
+            "fringe_above_bow_mm": 155.43138980865479,
+            "horn_hand_gap_mm": 439.4463300704956,
+            "horn_sleeve_gap_mm": 123.2520192861557,
+            "left_sole_mm": 0.00047691639792901697,
+            "right_sole_mm": 1.1345645179972053,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.0003559529204721912,
+            "bearing_deg": 161.98405100213347,
+            "lower_hand_above_head_mm": 75.02436637878418,
+            "crown_to_head_mm": 125.2994877490002,
+            "fringe_to_crown_mm": 348.94947689000855,
+            "fringe_above_bow_mm": 150.53963661193848,
+            "horn_hand_gap_mm": 474.9692976474762,
+            "horn_sleeve_gap_mm": 130.34719228744507,
+            "left_sole_mm": 0.0003559529204721912,
+            "right_sole_mm": 0.1951698650373146,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 11
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0005878721367480466,
+            "bearing_deg": 163.9492760079458,
+            "lower_hand_above_head_mm": 11.348128318786621,
+            "crown_to_head_mm": 125.29954186886258,
+            "fringe_to_crown_mm": 349.41032273331297,
+            "fringe_above_bow_mm": 145.55978775024414,
+            "horn_hand_gap_mm": 514.0438675880432,
+            "horn_sleeve_gap_mm": 139.91117477416992,
+            "left_sole_mm": 0.0005878721367480466,
+            "right_sole_mm": 0.007400783943012357,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0003226933813493815,
+            "bearing_deg": 165.49495201039883,
+            "lower_hand_above_head_mm": -67.71326065063477,
+            "crown_to_head_mm": 125.2996174740389,
+            "fringe_to_crown_mm": 349.8208302884366,
+            "fringe_above_bow_mm": 140.88964462280273,
+            "horn_hand_gap_mm": 550.9241223335266,
+            "horn_sleeve_gap_mm": 151.335209608078,
+            "left_sole_mm": 0.0004303551861539745,
+            "right_sole_mm": 0.0003226933813493815,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.00036608295772566635,
+            "bearing_deg": 166.9313274758789,
+            "lower_hand_above_head_mm": -158.79058837890625,
+            "crown_to_head_mm": 125.29950273068118,
+            "fringe_to_crown_mm": 350.1474127001114,
+            "fringe_above_bow_mm": 136.8396282196045,
+            "horn_hand_gap_mm": 582.909107208252,
+            "horn_sleeve_gap_mm": 155.82099556922913,
+            "left_sole_mm": 0.0004772025476995623,
+            "right_sole_mm": 0.00036608295772566635,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.0002073274458780361,
+            "bearing_deg": 168.36358488166812,
+            "lower_hand_above_head_mm": -256.3300132751465,
+            "crown_to_head_mm": 125.29967298748801,
+            "fringe_to_crown_mm": 350.37357438745323,
+            "fringe_above_bow_mm": 133.6148977279663,
+            "horn_hand_gap_mm": 614.2337918281555,
+            "horn_sleeve_gap_mm": 155.23435175418854,
+            "left_sole_mm": 0.00041727912503120024,
+            "right_sole_mm": 0.0002073274458780361,
+            "left_shoulder_contacts": 12,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.0003664017924620566,
+            "bearing_deg": 169.74030078171424,
+            "lower_hand_above_head_mm": -353.46198081970215,
+            "crown_to_head_mm": 125.29974853451678,
+            "fringe_to_crown_mm": 350.4984415738757,
+            "fringe_above_bow_mm": 131.18290901184082,
+            "horn_hand_gap_mm": 643.3410048484802,
+            "horn_sleeve_gap_mm": 155.216246843338,
+            "left_sole_mm": 0.0005069338158136816,
+            "right_sole_mm": 0.0003664017924620566,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.0004342545025792788,
+            "bearing_deg": 171.01985561765468,
+            "lower_hand_above_head_mm": -443.31955909729004,
+            "crown_to_head_mm": 125.29978424658603,
+            "fringe_to_crown_mm": 350.536090194702,
+            "fringe_above_bow_mm": 129.44698333740234,
+            "horn_hand_gap_mm": 668.7235236167908,
+            "horn_sleeve_gap_mm": 155.7951718568802,
+            "left_sole_mm": 0.000493046627525473,
+            "right_sole_mm": 0.0004342545025792788,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00046146149657033675,
+            "bearing_deg": 172.1725855298272,
+            "lower_hand_above_head_mm": -520.3825235366821,
+            "crown_to_head_mm": 125.2998533479594,
+            "fringe_to_crown_mm": 350.511869327406,
+            "fringe_above_bow_mm": 128.56829166412354,
+            "horn_hand_gap_mm": 689.3466711044312,
+            "horn_sleeve_gap_mm": 156.89873695373535,
+            "left_sole_mm": 0.0005887961833650479,
+            "right_sole_mm": 0.00046146149657033675,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.00030091644021013053,
+            "bearing_deg": 173.18256908925332,
+            "lower_hand_above_head_mm": -581.4226865768433,
+            "crown_to_head_mm": 125.29970306694074,
+            "fringe_to_crown_mm": 350.45743107242214,
+            "fringe_above_bow_mm": 128.41594219207764,
+            "horn_hand_gap_mm": 704.882562160492,
+            "horn_sleeve_gap_mm": 158.3675593137741,
+            "left_sole_mm": 0.00042258582766407926,
+            "right_sole_mm": 0.00030091644021013053,
+            "left_shoulder_contacts": 14,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00020827238245146873,
+            "bearing_deg": 174.04858158840528,
+            "lower_hand_above_head_mm": -625.7646083831787,
+            "crown_to_head_mm": 125.2994613858828,
+            "fringe_to_crown_mm": 350.4071931413109,
+            "fringe_above_bow_mm": 128.83925437927246,
+            "horn_hand_gap_mm": 715.6486511230469,
+            "horn_sleeve_gap_mm": 158.2029014825821,
+            "left_sole_mm": 0.0003967064685639343,
+            "right_sole_mm": 0.00020827238245146873,
+            "left_shoulder_contacts": 16,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.0004067883878633438,
+            "bearing_deg": 174.78477676787398,
+            "lower_hand_above_head_mm": -654.8072099685669,
+            "crown_to_head_mm": 125.29962126300678,
+            "fringe_to_crown_mm": 350.39471590469833,
+            "fringe_above_bow_mm": 129.69648838043213,
+            "horn_hand_gap_mm": 722.4177122116089,
+            "horn_sleeve_gap_mm": 155.31592071056366,
+            "left_sole_mm": 0.0005373758540372364,
+            "right_sole_mm": 0.0004067883878633438,
+            "left_shoulder_contacts": 19,
+            "right_shoulder_contacts": 13
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00021232270341897674,
+            "bearing_deg": 175.4205967613714,
+            "lower_hand_above_head_mm": -670.9626317024231,
+            "crown_to_head_mm": 125.29946651043194,
+            "fringe_to_crown_mm": 350.4466765455099,
+            "fringe_above_bow_mm": 130.87761402130127,
+            "horn_hand_gap_mm": 726.1342406272888,
+            "horn_sleeve_gap_mm": 153.5516381263733,
+            "left_sole_mm": 0.00040824392044669366,
+            "right_sole_mm": 0.00021232270341897674,
+            "left_shoulder_contacts": 19,
+            "right_shoulder_contacts": 16
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0005087557042315893,
+            "bearing_deg": 175.9999971649512,
+            "lower_hand_above_head_mm": -676.2435436248779,
+            "crown_to_head_mm": 125.2999749575737,
+            "fringe_to_crown_mm": 350.5861046088041,
+            "fringe_above_bow_mm": 132.32147693634033,
+            "horn_hand_gap_mm": 727.565348148346,
+            "horn_sleeve_gap_mm": 152.94192731380463,
+            "left_sole_mm": 0.0005087557042315893,
+            "right_sole_mm": 0.0006006246167089557,
+            "left_shoulder_contacts": 19,
+            "right_shoulder_contacts": 16
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00017,
+            0.00044
+          ],
+          "bearing_deg": [
+            -5.79998,
+            5.79587
+          ],
+          "lower_hand_above_head_mm": [
+            -677.98829,
+            -675.51816
+          ],
+          "crown_to_head_mm": [
+            125.29929,
+            125.29999
+          ],
+          "fringe_to_crown_mm": [
+            349.15433,
+            353.14268
+          ],
+          "fringe_above_bow_mm": [
+            119.73274,
+            152.75633
+          ],
+          "horn_hand_gap_mm": [
+            723.16074,
+            728.01447
+          ],
+          "horn_sleeve_gap_mm": [
+            152.39966,
+            153.02484
+          ],
+          "left_sole_mm": [
+            0.00032,
+            0.00062
+          ],
+          "right_sole_mm": [
+            0.00017,
+            0.00044
+          ],
+          "left_shoulder_contacts": [
+            19,
+            19
+          ],
+          "right_shoulder_contacts": [
+            13,
+            16
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            6e-05,
+            3.15968
+          ],
+          "bearing_deg": [
+            -5.78507,
+            5.7646
+          ],
+          "lower_hand_above_head_mm": [
+            -669.3325,
+            -643.04149
+          ],
+          "crown_to_head_mm": [
+            125.29927,
+            125.29992
+          ],
+          "fringe_to_crown_mm": [
+            349.1563,
+            353.14088
+          ],
+          "fringe_above_bow_mm": [
+            130.98872,
+            165.58039
+          ],
+          "horn_hand_gap_mm": [
+            688.88724,
+            703.73595
+          ],
+          "horn_sleeve_gap_mm": [
+            144.35311,
+            152.24421
+          ],
+          "left_sole_mm": [
+            0.0002,
+            120.3481
+          ],
+          "right_sole_mm": [
+            6e-05,
+            120.34809
+          ],
+          "left_shoulder_contacts": [
+            16,
+            21
+          ],
+          "right_shoulder_contacts": [
+            13,
+            18
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00018,
+            0.00053
+          ],
+          "bearing_deg": [
+            -1e-05,
+            90.0
+          ],
+          "lower_hand_above_head_mm": [
+            -677.98829,
+            -675.51827
+          ],
+          "crown_to_head_mm": [
+            125.29913,
+            125.30008
+          ],
+          "fringe_to_crown_mm": [
+            349.15955,
+            353.13598
+          ],
+          "fringe_above_bow_mm": [
+            119.76016,
+            152.62771
+          ],
+          "horn_hand_gap_mm": [
+            714.40148,
+            727.56523
+          ],
+          "horn_sleeve_gap_mm": [
+            150.12936,
+            155.9221
+          ],
+          "left_sole_mm": [
+            0.00025,
+            73.64888
+          ],
+          "right_sole_mm": [
+            0.00018,
+            73.64862
+          ],
+          "left_shoulder_contacts": [
+            19,
+            19
+          ],
+          "right_shoulder_contacts": [
+            13,
+            16
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "annulated horn/gathered upper sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "annulated horn/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Flowered kerchief/Apron strings and bow": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/arm": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Individual kerchief fringes/Claret bodice": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Gathered charcoal skirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "hand/Pinstriped amber apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Gathered charcoal skirt/leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pinstriped amber apron/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left leather clog/Right leather clog": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -2e-05,
+            0.00041
+          ],
+          "bearing_deg": [
+            -5.76697,
+            5.75817
+          ],
+          "lower_hand_above_head_mm": [
+            -684.98296,
+            -675.68099
+          ],
+          "crown_to_head_mm": [
+            125.29929,
+            125.29983
+          ],
+          "fringe_to_crown_mm": [
+            349.15578,
+            353.14112
+          ],
+          "fringe_above_bow_mm": [
+            123.42834,
+            156.82185
+          ],
+          "horn_hand_gap_mm": [
+            716.33869,
+            727.4822
+          ],
+          "horn_sleeve_gap_mm": [
+            149.40012,
+            155.13612
+          ],
+          "left_sole_mm": [
+            0.00016,
+            81.71189
+          ],
+          "right_sole_mm": [
+            -2e-05,
+            81.71174
+          ],
+          "left_shoulder_contacts": [
+            19,
+            21
+          ],
+          "right_shoulder_contacts": [
+            13,
+            18
+          ]
+        }
+      }
+    }
+  }
+}

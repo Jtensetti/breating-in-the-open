@@ -1,0 +1,11 @@
+# Finishing assignment for Claude · V108
+
+Work from Jtensetti/breating-in-the-open, design/veyr-kit-1.5.1. Base revision b90230a6b336740023eb9472c029e47d833eefb1. Codex audited the 60 static bases at this revision via production/run.py audit (Blender 5.3.1, Godot 4.8, saved checksums and the selected fit checks). The initial validator patch passed 25 tests. A throwaway V108 fixture passed both checks. Frozen-walk and unweighted controls failed as expected. None of that approves a playable rig.
+
+## Deliver the cold-store worker
+
+Use only the V108 reference, its atlas motion_check, and copies of the original source and study. Work in a separate scratch folder. Do not edit the eight static studies, change branches, modify any Git ref, commit, push or open a PR. Return a patch containing reproducible English source and evidence through this session. Keep all destinations under design/veyr-wardrobe-3d. Use a dedicated src/finish_v108.py and rigged/V108.glb. Codex handles integration, regeneration and publishing. Leave the client and other IDs alone.
+
+Inspect the V108 image, resolve conflicting views, correct the broad bear anatomy and keep paw and jaw clearance. Rebuild the padded elbow with continuous loops and roll control. Seat the knee plates. Keep belt cases rigid. Use UVs, an economical material palette and a starting budget of 18,000 triangles. Follow FINISHING.md for core bones and clips. Give this figure a grounded, weighty walk, run, shifting idle and stepping turn. Fold an elbow across the belt to its limit in action_v108_reach. Preserve sleeve volume, compress the bellows and keep the paw clear of cases. Bake independent motion for the tail and free garment ends. Record rigid hardware attachment points, contact pairs and controls for wind and fur.
+
+Run validate_rig.py, rig_smoke.gd and a pose and collision review against rest, including elbow and belt, thigh and case, knee and boot, jaw and collar. Return observations, remaining defects and tested commands. No fixture as deliverable. The gate requires inspected renders of the actual exported poses. State what could not be tested. If binary delivery is impractical, prioritise a runnable source patch that regenerates the GLB and pose sheet.

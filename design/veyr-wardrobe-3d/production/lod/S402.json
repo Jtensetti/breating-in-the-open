@@ -1,0 +1,32 @@
+{
+  "id": "S402",
+  "close_sha256": "e853de1866fdb4d0932986ff817d85f701f000b3d8bffd573baaf794827a7630",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "8bc841df476fd364925eaf5b5252488cff09da77c9b7cd0e0cab715050fed5a7",
+      "triangles": 4981,
+      "bytes": 815240
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "dc581d5a5e80ad739c378fa8949ef9f95087f2983e35199345ff1ce90e5da0a3",
+      "triangles": 894,
+      "bytes": 422512
+    }
+  },
+  "validation": "lod/evidence/S402-validation.json",
+  "silhouette": "lod/evidence/S402-silhouettes.json",
+  "render": "lod/evidence/S402-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S402-motion.json",
+  "switch_measurements": "lod/evidence/S402-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Merefolk adult Knytling Shipping Company Chair: pleated hat, ivory plume, returning pearl drapery, brocade, rear gold ship and tail ventilation. Seven named BVH pairs across 227 integer frames per tier; exact 750 animation channels, 50 joints, five clips and sixteen switches. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S402-validation.json": "afbc9fd17bba36ac238110c9ff2de27f6d178b79757a6ac5bbc14a557f82c36f",
+    "lod/evidence/S402-silhouettes.json": "b94e97a6ac1d7d5217b910bc72951b399efc7d51de20bac783524199d35fefed",
+    "lod/evidence/S402-silhouettes.jpg": "95b55bfeb2f63f23e327636982b4bd4125d6809f27e824aa446ab78ee5689660",
+    "lod/evidence/S402-motion.json": "2ec0dcf3de97512a5e15b6db3ff9c4da235d0b0dfc0f30b2d69086333f32b732",
+    "lod/evidence/S402-switch.json": "79bda411135690817be0b5226a3323e2834b6d0ebc2228882a385b66dcc59036"
+  }
+}

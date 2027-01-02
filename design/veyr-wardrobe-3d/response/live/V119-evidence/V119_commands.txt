@@ -1,0 +1,8 @@
+python3 design/veyr-wardrobe-3d/response/live/V119_ownership_audit.py design/veyr-wardrobe-3d/rigged/V119.glb design/veyr-wardrobe/images/skeld-watch/V119.png design/veyr-wardrobe-3d/response/live/V119-evidence/V119_ownership.json
+blender -b -P design/veyr-wardrobe-3d/response/live/V119_action_audit.py -- design/veyr-wardrobe-3d/rigged/V119.glb design/veyr-wardrobe-3d/response/live/V119-evidence/V119_action.json
+godot4 --headless --path . --script design/veyr-wardrobe-3d/response/live/V119_test_ownership.gd -- design/veyr-wardrobe-3d/rigged/V119.glb design/veyr-wardrobe-3d/response/live/V119-evidence/V119_ownership.json design/veyr-wardrobe-3d/response/live/V119-evidence/V119_lifecycle.json
+python3 design/veyr-wardrobe-3d/src/validate_rig.py design/veyr-wardrobe-3d/rigged/V119.glb
+tmpdir=$(mktemp -d /tmp/v119-smoke.XXXXXX); cp design/veyr-wardrobe-3d/rigged/V119.glb "$tmpdir/V119.glb"; godot4 --headless --path design/veyr-wardrobe-3d --script rig_smoke.gd -- "$tmpdir"
+python3 design/veyr-wardrobe-3d/response/live/V119_make_comparison.py . design/veyr-wardrobe-3d/response/live/V119-evidence
+python3 design/veyr-wardrobe-3d/response/live/V119_verify.py . design/veyr-wardrobe-3d/response/live/V119-evidence design/veyr-wardrobe-3d/response/live/V119-evidence/V119_verification.json
+python3 design/veyr-wardrobe-3d/response/live/V119_build_manifest.py . design/veyr-wardrobe-3d/response/live/V119_manifest.json

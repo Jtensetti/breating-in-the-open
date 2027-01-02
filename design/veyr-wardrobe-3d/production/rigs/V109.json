@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V109",
+    "errors": [],
+    "warnings": [],
+    "joints": 48,
+    "weighted_joints": 38,
+    "meshes": 41,
+    "vertices": 14342,
+    "clips": {
+      "action_V109_cable_step": {
+        "seconds": 2.133,
+        "deform_m": 0.1897,
+        "shift_m": 0.2761
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0364,
+        "shift_m": 0.0553
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4906,
+        "shift_m": 0.5299
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2819,
+        "shift_m": 0.6379,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3495,
+        "shift_m": 0.3292
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V109.png": "14dbd9bef230ebadd72adddc3261c8dfae5b6861279f0f1ce156c7b82d7829fa",
+    "production/poses/V109.json": "2e066668f0248a9e780d31cedef367825936b75ae6bbe956477225942a44c139",
+    "rigged/V109.glb": "b58114118f0135357f5fda2d690761d3d1f524e5240756b60e5b54e7cc800c54"
+  },
+  "godot": "V109.glb  48 bones  41 meshes  action_V109_cable_step 70°, idle-loop 14° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop"
+}

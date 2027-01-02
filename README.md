@@ -80,6 +80,13 @@ Open `design/veyr-boards.html` from a downloaded branch. Choose a series and use
 
 ## Try the models
 
+**[Veyr wardrobe atlas](design/veyr-wardrobe/README.md)** · [213 illustrated character sheets](design/veyr-wardrobe/index.md) · [Faction recognition study](design/veyr-wardrobe/recognition.md)
+
+**[Blender wardrobe production](design/veyr-wardrobe-3d/production/index.md)** · [Original eight studies](design/veyr-wardrobe-3d/README.md) · [Cast at one scale](design/veyr-wardrobe-3d/renders/collection.jpg) · [GLB exports](design/veyr-wardrobe-3d/glb/)
+
+
+[Creature concept register](design/veyr-kit/fauna/concepts/concepts.json) · [World reference studies](design/world-reference/INDEX.md) · [Old Kettle pilot](docs/OLD_KETTLE_PILOT.md)
+
 [![Sixteen animals from the model archive, rendered in Blender](design/veyr-kit/renders/fauna.webp)](design/veyr-kit/)
 
 The [model archive](design/veyr-kit/) contains 39 GLB files with 90 attachment points, Blender sources and a standalone viewer. Open it with `godot --path design/veyr-kit` in Godot 4.8. Choose an animal and press F to show its attachment points. The playable client uses [selected models and attachment points](docs/STAGE2_MODELS.md) from the studies.

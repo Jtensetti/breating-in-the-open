@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V103",
+    "errors": [],
+    "warnings": [],
+    "joints": 56,
+    "weighted_joints": 42,
+    "meshes": 39,
+    "vertices": 20129,
+    "clips": {
+      "action_V103_overhead_inspect": {
+        "seconds": 2.133,
+        "deform_m": 0.662,
+        "shift_m": 0.5143
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0313,
+        "shift_m": 0.0285
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2884,
+        "shift_m": 0.3146
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2712,
+        "shift_m": 0.9322,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1901,
+        "shift_m": 0.2219
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V103.png": "349a621a4db45f7344d26d024dcd3b471bcf2646ea79fa7ee4928b3afaa2240e",
+    "production/poses/V103.json": "f386abeea6b4ceb5bca9c5bd11d987a24275b41482dd0a49286ab464fd9b3350",
+    "rigged/V103.glb": "c42ef678bf8945ee9477df6daefd12bd4381d641927e46a3124307420ee69ec0"
+  },
+  "godot": "V103.glb  56 bones  39 meshes  action_V103_overhead_inspect 41°, idle-loop 3° loop, run-loop 28° loop, turn 90°, walk-loop 18° loop"
+}

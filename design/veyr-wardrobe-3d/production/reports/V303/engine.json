@@ -1,0 +1,13 @@
+{
+  "id": "V303",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "ba81f0c72d0a3700c34552587a3cb80c130dbf973ec3d5203b8ea53cf104b1c1",
+  "evidence": {
+    "smoke": "V303.glb  63 bones  26 meshes  action_V303_basket_turn 178°, idle-loop 10° loop, run-loop 39° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V303.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

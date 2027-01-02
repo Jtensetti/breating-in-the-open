@@ -1,0 +1,11 @@
+# Run from repository root at exact HEAD 4f632245ca5c8b34b76c283f2a8523125fcec7a1.
+python3 design/veyr-wardrobe-3d/response/live/V120_ownership_audit.py design/veyr-wardrobe-3d/rigged/V120.glb design/veyr-wardrobe/images/skeld-watch/V120.png design/veyr-wardrobe-3d/response/live/V120-evidence/V120_ownership.json
+blender -b -P design/veyr-wardrobe-3d/response/live/V120_action_audit.py -- design/veyr-wardrobe-3d/rigged/V120.glb design/veyr-wardrobe-3d/response/live/V120-evidence/V120_action.json
+godot --headless --path . --script design/veyr-wardrobe-3d/response/live/V120_test_ownership.gd -- design/veyr-wardrobe-3d/rigged/V120.glb design/veyr-wardrobe-3d/response/live/V120-evidence/V120_ownership.json design/veyr-wardrobe-3d/response/live/V120-evidence/V120_lifecycle.json
+python3 design/veyr-wardrobe-3d/src/validate_rig.py design/veyr-wardrobe-3d/rigged/V120.glb
+mkdir -p /tmp/V120-rigged && cp design/veyr-wardrobe-3d/rigged/V120.glb /tmp/V120-rigged/
+godot --headless --path . --script design/veyr-wardrobe-3d/rig_smoke.gd -- /tmp/V120-rigged
+blender -b -P design/veyr-wardrobe-3d/response/live/V120_visual.py -- design/veyr-wardrobe-3d/rigged/V120.glb /tmp/V120-visual
+python3 design/veyr-wardrobe-3d/response/live/V120_make_comparison.py design/veyr-wardrobe/images/skeld-watch/V120.png /tmp/V120-visual design/veyr-wardrobe-3d/response/live/V120-evidence
+python3 design/veyr-wardrobe-3d/response/live/V120_verify.py . design/veyr-wardrobe-3d/response/live/V120-evidence design/veyr-wardrobe-3d/response/live/V120-evidence/V120_verification.json
+python3 design/veyr-wardrobe-3d/response/live/V120_build_manifest.py . design/veyr-wardrobe-3d/response/live/V120-manifest.json

@@ -1,0 +1,30 @@
+{
+  "id": "V320",
+  "close_sha256": "408366c58488cb3162bb83b55cbfb97278bdde96db49f0f22e8fb6fa5ba08ecf",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "fb74322bf8b322593ee02de1b149ef6a5da6b0f956fa369deaa93648237f58b6",
+      "triangles": 4999,
+      "bytes": 599972
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a5faec9412fed135ade8f1b406cad494ac04e1040b9c11b4fac4c5eefda5a8b5",
+      "triangles": 899,
+      "bytes": 305472
+    }
+  },
+  "validation": "lod/evidence/V320-validation.json",
+  "silhouette": "lod/evidence/V320-silhouettes.json",
+  "render": "lod/evidence/V320-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V320-silhouettes.json",
+  "switch_measurements": "lod/evidence/V320-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Hostess at the Last Toast. 4,703 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V320-validation.json": "c2834e058cad09e49e1c93fa782ced446dda79f2987497db4fdabac9fdaa7ea4",
+    "lod/evidence/V320-silhouettes.json": "08ba04daea347f3bbcd5eaf3b792a8ab806df47b6c8482cd67dd27da9879b4bb",
+    "lod/evidence/V320-silhouettes.jpg": "1f495461a313f6116864395b1c694dfffda3164e9440bb22c085c57f3f409802"
+  }
+}

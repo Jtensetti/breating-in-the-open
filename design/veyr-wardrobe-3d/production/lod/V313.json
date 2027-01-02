@@ -1,0 +1,30 @@
+{
+  "id": "V313",
+  "close_sha256": "8bb2fa2b0176508fafdc9661971bde11056f09e127a77681ceba09f12ecfa166",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "18f8cba5bf733599fa78eded1072e694b7149b94483964b7d8ab3b2bde34f20c",
+      "triangles": 4999,
+      "bytes": 616616
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "4641585bee5998a905106eb640afae10872af2d187dc1eb47118b2dfcd9efdbf",
+      "triangles": 899,
+      "bytes": 318648
+    }
+  },
+  "validation": "lod/evidence/V313-validation.json",
+  "silhouette": "lod/evidence/V313-silhouettes.json",
+  "render": "lod/evidence/V313-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V313-silhouettes.json",
+  "switch_measurements": "lod/evidence/V313-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Wrestler Before Roll Call. 3,405 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V313-validation.json": "913e5663c3371d59ed52cd9087c43a1e43553343b85024035f3069999c5144e2",
+    "lod/evidence/V313-silhouettes.json": "7412ffc15baeb63e9e1407daf0aac278dfc96900250444f2ea07b6a5f1b7c7c2",
+    "lod/evidence/V313-silhouettes.jpg": "e35f93a7db1472ead4b772d3627cb29993a02909b3d173dd944e51b2d30843ac"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V410",
+    "errors": [],
+    "warnings": [],
+    "joints": 55,
+    "weighted_joints": 47,
+    "meshes": 38,
+    "vertices": 21039,
+    "clips": {
+      "action_V410_seated_inspection": {
+        "seconds": 2.133,
+        "deform_m": 0.5582,
+        "shift_m": 0.5361
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.13,
+        "shift_m": 0.1308
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3356,
+        "shift_m": 0.2677
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1519,
+        "shift_m": 0.6732,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2492,
+        "shift_m": 0.1753
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V410.png": "e4555a10644e6fffed9e7cf5b41059a1ebfcfa97cfecec43b671fb3597c1ebb9",
+    "production/poses/V410.json": "34f03e8c6608fcc379952471511438924d053669a5a486c45d4ea8345429e6c6",
+    "rigged/V410.glb": "69f902d4875b6460cfab031b23c38d55685c3a592406a1506ba9b09521f532b0"
+  },
+  "godot": "V410.glb  55 bones  38 meshes  action_V410_seated_inspection 59°, idle-loop 20° loop, run-loop 45° loop, turn 90°, walk-loop 26° loop"
+}

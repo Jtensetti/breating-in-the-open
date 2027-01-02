@@ -1,0 +1,32 @@
+{
+  "id": "V111",
+  "close_sha256": "483d73deb0cad7b3a7d4e265bbc348ca31462706d1e954dbf2400cfa2afb7c5d",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "d20296b37cd3610c88d3fcfbde8579da3f1744f008a7278c08013f51fa7a3b7e",
+      "triangles": 4356,
+      "bytes": 844112
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "68f58136bdeca781e94c14fa9c4ee26ffd359a98cca4aa88aa041006b6079278",
+      "triangles": 850,
+      "bytes": 538264
+    }
+  },
+  "validation": "lod/evidence/V111-validation.json",
+  "silhouette": "lod/evidence/V111-silhouettes.json",
+  "render": "lod/evidence/V111-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V111-motion.json",
+  "switch_measurements": "lod/evidence/V111-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Individually fitted distance candidates including all four exact translucent wing textures and named animated wings/signature gear. All 227 integer frames per tier checked for 39 named BVH pairs. Existing close and 40m feeler/altimeter contact persists; 120m refit removes it. No new named overlap. Enlarged hair fidelity and full solver/weather/performance gates remain open.",
+  "evidence_sha256": {
+    "lod/evidence/V111-validation.json": "c73600c669fb785a61f63b745a617f644834f8c1250d3e686785b5a51322c39d",
+    "lod/evidence/V111-silhouettes.json": "498bc49fbda0b171fe458b8ced5f0e908f026d5386bde1e8330b784940870134",
+    "lod/evidence/V111-silhouettes.jpg": "90b4987f0c6c4c2ff5521fb582cde1b5671ae152dfe04676ccacfa6c3888c600",
+    "lod/evidence/V111-motion.json": "b2ab42f3694c8d1b38ea5097526dc0788232a031ca1093018f61c57e108016d0",
+    "lod/evidence/V111-switch.json": "77aa0056606f0a7ea32bee6c5d748aa9b5bb250137fdf43307f81810024ad2f5"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "443",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "bed14ef0c12dc600e2434a7ce835b9fe2d7809cc16225a3684d326d78d36b411",
+  "evidence": {
+    "smoke": "443.glb  41 bones  29 meshes  action_443_rail 39°, idle-loop 5° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/443.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "V105",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "1aaa5232d473d72b401a83e8f4638d4516290b43849761acd280ffb0b2c4e83a",
+  "evidence": {
+    "smoke": "V105.glb  40 bones  36 meshes  action_V105_points 70°, idle-loop 4° loop, run-loop 38° loop, turn 90°, walk-loop 26° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V105.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

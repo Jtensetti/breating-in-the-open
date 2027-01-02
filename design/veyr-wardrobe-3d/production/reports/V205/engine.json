@@ -1,0 +1,13 @@
+{
+  "id": "V205",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "432e63951b8042f702e05b141c74373dae1c0eb6512f9b3b7944c4b21a2aa424",
+  "evidence": {
+    "smoke": "V205.glb  42 bones  38 meshes  action_V205_cast 176°, idle-loop 7° loop, run-loop 38° loop, turn 90°, walk-loop 27° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V205.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

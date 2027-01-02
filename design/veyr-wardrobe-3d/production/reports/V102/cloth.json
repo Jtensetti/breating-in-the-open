@@ -1,0 +1,33 @@
+{
+  "id": "V102",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "ef8fb73ba0c6075db8056b605920bc432f5932e15c7165ffc99c8cf93265db0c",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V102.json",
+    "pairs": [
+      "Grasping tail / Jacket body",
+      "Grasping tail / Coat braid",
+      "Flow wheel / Fixed grille",
+      "Flow wheel / Return wheel",
+      "Flow wheel / Jacket body",
+      "Flow wheel / guard",
+      "Flow wheel / hand",
+      "hand / thigh case",
+      "guard / thigh case",
+      "thigh case / shoe",
+      "coolant / cooling shell",
+      "Fixed grille / hand",
+      "Return wheel / hand",
+      "Fixed grille / guard",
+      "Return wheel / guard",
+      "guard / Jacket body",
+      "Wrist gauge / Fixed grille",
+      "Wrist gauge / Flow wheel",
+      "Wrist gauge / thigh case"
+    ],
+    "notes": "knyt-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "V211",
+  "source_sha256": "b259636d39436b1a8064a7a41edd3127b03be0900936036ce6626f59ee689d45",
+  "candidate_sha256": "1135f2bcf5e7cd9285a55cd40082bfba3175b6c4c468c794943715b3d5209190",
+  "sections": {
+    "Profile": {
+      "triangle_dyes": {
+        "d5c6b7": 132,
+        "87432a": 96
+      },
+      "source_triangles": 228,
+      "source_vertices": 242,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "nose and skin profile",
+          "family": "skin",
+          "dyes": [
+            "87432a"
+          ],
+          "triangles": 96,
+          "vertices": 97
+        },
+        {
+          "slot": 1,
+          "name": "silver moustache",
+          "family": "hair",
+          "dyes": [
+            "d5c6b7"
+          ],
+          "triangles": 132,
+          "vertices": 145
+        }
+      ],
+      "compact_vertices": 242,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "wing_men.portrait: nasal loft uses skin; both tapered moustache stripes use SILVER hair."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1491260,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification."
+}

@@ -1,0 +1,64 @@
+{
+  "id": "V221",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "69d3aae0021c635e78e96d9bdf74711a6a1696ff98e5c8bd11fc97301ed5c19e",
+  "evidence": {
+    "clips": {
+      "action_V221_saddle": {
+        "seconds": 2.133,
+        "deform_m": 0.4866,
+        "shift_m": 0.4961
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0384,
+        "shift_m": 0.0507
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4627,
+        "shift_m": 0.4157
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0384,
+        "shift_m": 0.6153,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3516,
+        "shift_m": 0.292
+      }
+    },
+    "action": "action_V221_saddle",
+    "fixture": "poses/V221-saddle.json",
+    "sampled_seat_frames": 36,
+    "min_cantle_gap_mm": 46.369,
+    "fixture_overlap_pairs": 0,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0069
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_V221_saddle": [
+        -0.0,
+        0.1029
+      ]
+    },
+    "scope": "Saddle lean with abducted hips and stirrup feet. 36 sampled seat frames, no mount animation."
+  }
+}

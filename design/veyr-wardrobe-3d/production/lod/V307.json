@@ -1,0 +1,30 @@
+{
+  "id": "V307",
+  "close_sha256": "7cd56c713db88d4457199b3a645cf72be99806d947f9cff36fc0ed4172e09594",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "91479108687b1643231435a06321668486e124d3788aefd82775bc799206b2bf",
+      "triangles": 4993,
+      "bytes": 669984
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "9e8bb7d7c8d41d8be5a0d8fe10d4d70c17282c683dc4488da1d3c68812b147e4",
+      "triangles": 886,
+      "bytes": 353992
+    }
+  },
+  "validation": "lod/evidence/V307-validation.json",
+  "silhouette": "lod/evidence/V307-silhouettes.json",
+  "render": "lod/evidence/V307-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V307-silhouettes.json",
+  "switch_measurements": "lod/evidence/V307-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Memory Weaver at Her Loom. 2,724 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V307-validation.json": "542df9238dae504afce22b4266e51aad7a2d313aa9df5ca431d7ba240cfeaf0d",
+    "lod/evidence/V307-silhouettes.json": "02d9aab5efebd55661c64bad50baa2873d3ff783de9b8f6afecebef690838dd5",
+    "lod/evidence/V307-silhouettes.jpg": "70e35560ec39dbc1a6043265036729063fcbd0467d991775157a46bfd51a2ada"
+  }
+}

@@ -1,0 +1,990 @@
+{
+  "id": "V119",
+  "source_head": "620658874be15ef68cf60dece19c9588baa07e0f",
+  "glb_sha256": "93ba4e767a4924a0a116f919ce04b02cbcc9ae6e8a47985bd90a17e0b443ae50",
+  "concept_sha256": "2b3ee0bd0ed357f8633f6128622273be9fdb7332a22d3cee9fd9beebb29d5b9a",
+  "joint_count": 59,
+  "geometry_influencing_joint_count": 49,
+  "clips": [
+    "action_V119_spread_to_tuck",
+    "idle-loop",
+    "run-loop",
+    "turn",
+    "walk-loop"
+  ],
+  "safe_unkeyed_geometry_joints": [],
+  "zero_weight_joints": [
+    "root",
+    "Seat",
+    "ear.L",
+    "ear.R",
+    "shoulder.L",
+    "GripL",
+    "shoulder.R",
+    "GripR",
+    "Sole.L",
+    "Sole.R"
+  ],
+  "decision": "no live ownership accepted",
+  "required_repair": "Author and weight a dedicated visible plait, antenna, or ornament chain; leave it unkeyed in all five clips; preserve all wing hinges and pouch controls; re-export and rerun the plate-specific action, BVH, lifecycle, portrait, distance, and registry checks.",
+  "joints": [
+    {
+      "name": "root",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "hips",
+      "weighted_vertex_influences": 2035,
+      "weighted_meshes": [
+        "Joined seat and folded trousers",
+        "Load straps",
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "load.L",
+      "weighted_vertex_influences": 657,
+      "weighted_meshes": [
+        "Left pouch",
+        "Load straps"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "load.R",
+      "weighted_vertex_influences": 658,
+      "weighted_meshes": [
+        "Load straps",
+        "Right pouch"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "Seat",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "spine",
+      "weighted_vertex_influences": 1339,
+      "weighted_meshes": [
+        "Halter",
+        "Harness",
+        "Orange ties",
+        "Rib fasteners",
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "chest",
+      "weighted_vertex_influences": 2388,
+      "weighted_meshes": [
+        "Halter",
+        "Harness",
+        "Nape",
+        "Rib fasteners",
+        "Shoulders and continuous sleeves",
+        "Wing sockets"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "fore_root.L",
+      "weighted_vertex_influences": 47,
+      "weighted_meshes": [
+        "Left long wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "fore_mid.L",
+      "weighted_vertex_influences": 59,
+      "weighted_meshes": [
+        "Left long wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "fore_tip.L",
+      "weighted_vertex_influences": 47,
+      "weighted_meshes": [
+        "Left long wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "fore_root.R",
+      "weighted_vertex_influences": 47,
+      "weighted_meshes": [
+        "Right long wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "fore_mid.R",
+      "weighted_vertex_influences": 59,
+      "weighted_meshes": [
+        "Right long wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "fore_tip.R",
+      "weighted_vertex_influences": 47,
+      "weighted_meshes": [
+        "Right long wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hind_root.L",
+      "weighted_vertex_influences": 47,
+      "weighted_meshes": [
+        "Left lesser wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hind_mid.L",
+      "weighted_vertex_influences": 59,
+      "weighted_meshes": [
+        "Left lesser wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hind_tip.L",
+      "weighted_vertex_influences": 47,
+      "weighted_meshes": [
+        "Left lesser wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hind_root.R",
+      "weighted_vertex_influences": 47,
+      "weighted_meshes": [
+        "Right lesser wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hind_mid.R",
+      "weighted_vertex_influences": 59,
+      "weighted_meshes": [
+        "Right lesser wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hind_tip.R",
+      "weighted_vertex_influences": 47,
+      "weighted_meshes": [
+        "Right lesser wing"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "neck",
+      "weighted_vertex_influences": 84,
+      "weighted_meshes": [
+        "Nape"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "head",
+      "weighted_vertex_influences": 4191,
+      "weighted_meshes": [
+        "Brows and mouth",
+        "Cheeks and nose bridge",
+        "Combed hair",
+        "Crown",
+        "Left feelers",
+        "Nape",
+        "Plait",
+        "Pollen",
+        "Right feelers"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "ear.L",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "ear.R",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "feel.L",
+      "weighted_vertex_influences": 196,
+      "weighted_meshes": [
+        "Left feelers"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "sensor.L",
+      "weighted_vertex_influences": 262,
+      "weighted_meshes": [
+        "Left feelers"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "feel.R",
+      "weighted_vertex_influences": 196,
+      "weighted_meshes": [
+        "Right feelers"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "sensor.R",
+      "weighted_vertex_influences": 262,
+      "weighted_meshes": [
+        "Right feelers"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "plait",
+      "weighted_vertex_influences": 1012,
+      "weighted_meshes": [
+        "Plait"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "tress",
+      "weighted_vertex_influences": 1108,
+      "weighted_meshes": [
+        "Plait"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "ribbon",
+      "weighted_vertex_influences": 792,
+      "weighted_meshes": [
+        "Plait"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "shoulder.L",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm.L",
+      "weighted_vertex_influences": 135,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm.L",
+      "weighted_vertex_influences": 281,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm_twist1.L",
+      "weighted_vertex_influences": 93,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm_twist2.L",
+      "weighted_vertex_influences": 109,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hand.L",
+      "weighted_vertex_influences": 587,
+      "weighted_meshes": [
+        "Left hand",
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "GripL",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm_twist1.L",
+      "weighted_vertex_influences": 45,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm_twist2.L",
+      "weighted_vertex_influences": 59,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "shoulder.R",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm.R",
+      "weighted_vertex_influences": 142,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm.R",
+      "weighted_vertex_influences": 276,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm_twist1.R",
+      "weighted_vertex_influences": 95,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "forearm_twist2.R",
+      "weighted_vertex_influences": 107,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "hand.R",
+      "weighted_vertex_influences": 595,
+      "weighted_meshes": [
+        "Right hand",
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "GripR",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm_twist1.R",
+      "weighted_vertex_influences": 47,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "upper_arm_twist2.R",
+      "weighted_vertex_influences": 64,
+      "weighted_meshes": [
+        "Shoulders and continuous sleeves"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "lace",
+      "weighted_vertex_influences": 158,
+      "weighted_meshes": [
+        "Orange ties"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "thigh.L",
+      "weighted_vertex_influences": 771,
+      "weighted_meshes": [
+        "Joined seat and folded trousers",
+        "Left thigh harness"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "shin.L",
+      "weighted_vertex_influences": 692,
+      "weighted_meshes": [
+        "Joined seat and folded trousers",
+        "Left shoe"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "foot.L",
+      "weighted_vertex_influences": 854,
+      "weighted_meshes": [
+        "Joined seat and folded trousers",
+        "Left shoe"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "Sole.L",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "toe.L",
+      "weighted_vertex_influences": 61,
+      "weighted_meshes": [
+        "Left shoe"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "thigh.R",
+      "weighted_vertex_influences": 913,
+      "weighted_meshes": [
+        "Joined seat and folded trousers",
+        "Right knee brace",
+        "Right thigh harness"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "shin.R",
+      "weighted_vertex_influences": 698,
+      "weighted_meshes": [
+        "Joined seat and folded trousers",
+        "Right shoe"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "foot.R",
+      "weighted_vertex_influences": 850,
+      "weighted_meshes": [
+        "Joined seat and folded trousers",
+        "Right shoe"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    },
+    {
+      "name": "Sole.R",
+      "weighted_vertex_influences": 0,
+      "weighted_meshes": [],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": false,
+      "unkeyed": false
+    },
+    {
+      "name": "toe.R",
+      "weighted_vertex_influences": 60,
+      "weighted_meshes": [
+        "Right shoe"
+      ],
+      "keyed_clips": [
+        "action_V119_spread_to_tuck",
+        "idle-loop",
+        "run-loop",
+        "turn",
+        "walk-loop"
+      ],
+      "geometry_influencing": true,
+      "unkeyed": false
+    }
+  ],
+  "checks": 65,
+  "failures": [],
+  "passed": true,
+  "scope": "Exact static GLB ownership audit; no model mutation, deformation pass, live-response acceptance, or performance claim."
+}

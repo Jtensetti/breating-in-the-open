@@ -1,0 +1,33 @@
+{
+  "id": "212",
+  "close_sha256": "e3bceb031f9ca84644dfda39423f7fce14f9d16d796238d0f3f7cdec6bd426f4",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "5f92d4dd0b30f5006a2797f750a2ae34e43611daa9ae4fb4fe4c033f6c1a24fd",
+      "triangles": 4737,
+      "bytes": 969900
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "17e25ac476b54801d093933e036dcf32c8f5e8a71d771099d8303533dd5ca708",
+      "triangles": 897,
+      "bytes": 380892
+    }
+  },
+  "validation": "lod/evidence/212-validation.json",
+  "silhouette": "lod/evidence/212-silhouettes.json",
+  "render": "lod/evidence/212-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/212-ladder.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/212-switch.json",
+  "scope": "Standalone individually fitted adult Knytling distance meshes, 65 sampled ladder frames with brace/belt contact, 30mm vest lift, positive radial hand clearance, zero selected arm/vest and distal tail/seat overlaps; proximal tail/seat aggregate overlaps remain at the attachment (65 middle, 12 far frames). Exact animated joint and sample parity, Godot 4.8 five-clip and 16 switches; no whole-body, live collision or crowd verification claim.",
+  "source": "src/lod_212.py",
+  "evidence_sha256": {
+    "lod/evidence/212-validation.json": "e7a11d543559e7e953d0cc050fb662729ec8d49a485e0b15c3cad9fcc62b8465",
+    "lod/evidence/212-silhouettes.json": "404780ae18489ff7bf2a7d5481c9f761193991b08e49aef4e9108fce65b0f84b",
+    "lod/evidence/212-silhouettes.jpg": "05ebb6dbbcc719ed460dfd750f1c4e70592b1cfd9a7b7724ddc25ca6ef8af32a",
+    "lod/evidence/212-ladder.json": "973eeaab4733136a53dcb0bc94d1635763186bbef01ef099676272db9ae836b7",
+    "lod/evidence/212-switch.json": "20c454371c129f7ac81698f53235d07d79afaf118eb92c219a2cda23afa5be54"
+  }
+}

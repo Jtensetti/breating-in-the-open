@@ -1,0 +1,60 @@
+{
+  "id": "S108",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "b2ef14d2d88323b1a02150f7dbce3017808f0508bf7bd52ddfb7dd921af990d7",
+  "evidence": {
+    "clips": {
+      "action_S108_snow": {
+        "seconds": 2.133,
+        "deform_m": 0.8351,
+        "shift_m": 1.3068
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0407,
+        "shift_m": 0.0616
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3917,
+        "shift_m": 0.4649
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2462,
+        "shift_m": 0.9242,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2534,
+        "shift_m": 0.2667
+      }
+    },
+    "action": "action_S108_snow",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        -0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0022
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_S108_snow": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

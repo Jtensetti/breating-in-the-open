@@ -1,0 +1,45 @@
+{
+  "id": "212",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "e3bceb031f9ca84644dfda39423f7fce14f9d16d796238d0f3f7cdec6bd426f4",
+  "evidence": {
+    "clips": {
+      "action_212_ladder": {
+        "seconds": 2.133,
+        "deform_m": 0.6768,
+        "shift_m": 0.7507
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0213,
+        "shift_m": 0.0227
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2528,
+        "shift_m": 0.2415
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2429,
+        "shift_m": 0.4496,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1576,
+        "shift_m": 0.1539
+      }
+    },
+    "action": "action_212_ladder",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": null,
+      "walk-loop": null,
+      "run-loop": null,
+      "turn": null,
+      "action_212_ladder": null
+    }
+  }
+}

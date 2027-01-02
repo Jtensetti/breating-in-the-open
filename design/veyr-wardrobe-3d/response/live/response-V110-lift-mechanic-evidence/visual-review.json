@@ -1,0 +1,20 @@
+{
+  "id": "V110",
+  "reviewed": ["authored-live-montage.jpg", "concept-comparison.jpg"],
+  "same_pose": true,
+  "accepted": true,
+  "observations": {
+    "identity": "The toad-like green Knytling, amber eyes and goggles, navy coverall, red front satchel, single articulated metal arm, external knee coils, oversized red-toe boots and spiral tail read clearly in front, quarter and rear views.",
+    "live_response": "The final scale-bound response is deliberately subtle: only the spiral tail changes. The close rear pair shows a small free-end offset without changing its root, vent, trousers, springs, satchel or limbs.",
+    "action": "The mechanism close view preserves open coil spacing and the boot/stop/piston assembly. The reach close view preserves the hand, buckle and satchel exactly.",
+    "silhouette": "No visible tail snap, root detachment, knee-coil intersection, bag drift or metal-arm drift was observed in the selected same-pose pairs."
+  },
+  "concept_deviations": [
+    "The game mesh is deliberately lower-poly and cleaner than the painted concept, with less fabric weathering, micro-folding and scale microdetail.",
+    "The head, boots and front satchel are slightly broader/boxier in the game silhouette.",
+    "The pale articulated shoulder/back plate is larger and more angular than the concept's restrained rear hardware.",
+    "The external spring assemblies sit farther outboard and read as exposed service hardware; the concept tucks them closer beneath the knees.",
+    "The 3D tail is paler, thicker at the free spiral and more vertically presented than the painted rear reference."
+  ],
+  "limits": "Blender proxy renders from exact Godot CPU-skinned captured transforms. This is visual review, not Godot GPU output, hardware performance, continuous collision, or physical spring validation."
+}

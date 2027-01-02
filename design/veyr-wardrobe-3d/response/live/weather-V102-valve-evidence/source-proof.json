@@ -1,0 +1,49 @@
+{
+  "id": "V102",
+  "branch_head": "17d3e3069f931eb0e1583908a080d3dc44941dd4",
+  "source_files": {
+    "rigged/V102.glb": {
+      "sha256": "ef8fb73ba0c6075db8056b605920bc432f5932e15c7165ffc99c8cf93265db0c",
+      "bytes": 1635364
+    },
+    "src/v102.py": {
+      "sha256": "31d21505591da2c2060ba5c96b1b63a333eaa8a9ed99da66b36f62147c9df6d0",
+      "bytes": 5325
+    },
+    "images/skeld-watch/V102.png": {
+      "sha256": "12ed888d28fcee54db52729bf1ae769438a188ad6d5eb055b19b5bfaaee96a88",
+      "bytes": 2533307
+    },
+    "production/poses/V102.json": {
+      "sha256": "a9c2dacbe205ba7b8035a55772e39738f2119837ed424d5e2e3f2497cbb48451",
+      "bytes": 4706
+    },
+    "production/poses/V102.png": {
+      "sha256": "6c30fafd44e63dd5ca8dadcc714b406cbe01a168a6cc0664d75e2c3f40f2744f",
+      "bytes": 881564
+    },
+    "production/rigs/V102.json": {
+      "sha256": "1ec1e31bcf5ea02d6481b64f7fff4aec274173631b9569e98e260131d5f3642d",
+      "bytes": 1218
+    }
+  },
+  "concept_read": {
+    "title": "The Steam Valve Cleaner",
+    "people": "Knytling woman",
+    "faction": "Skeld Watch",
+    "plate_specific_check": "The collar fitting resembles a grille and the visible wheels sit lower. Establish which part turns before testing a gloved reach."
+  },
+  "imported_asset": {
+    "bones": 49,
+    "weighted_bones": 39,
+    "meshes": 39,
+    "vertices": 18460,
+    "clips": ["action_V102_regulate", "idle-loop", "run-loop", "turn", "walk-loop"]
+  },
+  "live_ownership": {
+    "bones": ["tail_0", "tail_1", "tail_2", "tail_3", "tail_4", "tail_5", "tail_6", "tail_7", "tail_8", "tail_9", "tail_10"],
+    "moving_named_sections": ["Grasping tail", "Tail scutes"],
+    "animator_owned_named_sections": 37,
+    "note": "The Flow wheel, Fixed grille, Return wheel, gloves, coolant tubes, cooling shells, clothing and all locomotion/action animation remain animator-owned."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "id": "V107",
+  "source_sha256": "c693c8e4f464bb1428d18ab5cc4e55cd76095020ca6bfd78e97a849523f568f5",
+  "sample": [
+    "action_V107_deploy",
+    8,
+    0,
+    0,
+    0
+  ],
+  "same_pose": true,
+  "camera": "shared orthographic framing per authored/live pair",
+  "views": [
+    "front",
+    "quarter",
+    "rear",
+    "skirt-close",
+    "stud-close"
+  ],
+  "material_note": "Blender proxy uses captured source vertex colour plus source metallic/roughness. No Godot shader, GPU renderer, alpha sorting, or hardware-performance claim."
+}

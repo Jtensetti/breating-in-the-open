@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V310",
+    "errors": [],
+    "warnings": [],
+    "joints": 56,
+    "weighted_joints": 48,
+    "meshes": 37,
+    "vertices": 20090,
+    "clips": {
+      "action_V310_seated_bend": {
+        "seconds": 2.133,
+        "deform_m": 0.2233,
+        "shift_m": 0.2002
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.027,
+        "shift_m": 0.0392
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.244,
+        "shift_m": 0.2918
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1234,
+        "shift_m": 0.5553,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1672,
+        "shift_m": 0.1914
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V310.png": "b65870467c41bcd497bae8dee94ed1e6a9e337170565caaeb64b0b73b999fcab",
+    "production/poses/V310.json": "2db204b9fda7e71075bcc329d85474a510ecbcc5dcf4451b99f8aa346df2de41",
+    "rigged/V310.glb": "4ee7eb242cdfa3a3234eed2c974b7615376fcb6fb8e3e70c2cebd8c2c6585fd8"
+  },
+  "godot": "V310.glb  56 bones  37 meshes  action_V310_seated_bend 72°, idle-loop 5° loop, run-loop 45° loop, turn 90°, walk-loop 26° loop"
+}

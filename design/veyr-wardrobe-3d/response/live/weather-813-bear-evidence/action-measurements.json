@@ -1,0 +1,89 @@
+{
+  "id": "813",
+  "source_sha256": "6b53515525ddc0f723c578d7cb30c4a7bf1da16ea065ad5379700c9bc556a338",
+  "clip": "action_813_sled",
+  "frames": 129,
+  "toggle_grip_proxy": {
+    "toggles": {
+      "Wood toggle 425": {
+        "maximum_dimension_mm": 146.2417449951172,
+        "minimum_dimension_mm": 51.086997985839844,
+        "mean_dimensions_mm": [
+          146.24197387695312,
+          58.534305572509766,
+          51.086952209472656
+        ],
+        "nearest_paw": {
+          "Left paw": {
+            "minimum_vertex_clearance_mm": 63.691968067877234,
+            "nearest_frame": 65
+          },
+          "Right paw": {
+            "minimum_vertex_clearance_mm": 225.28958164296174,
+            "nearest_frame": 18
+          }
+        }
+      },
+      "Wood toggle 517": {
+        "maximum_dimension_mm": 147.3905029296875,
+        "minimum_dimension_mm": 50.79615020751953,
+        "mean_dimensions_mm": [
+          146.8645782470703,
+          58.965484619140625,
+          58.50993347167969
+        ],
+        "nearest_paw": {
+          "Left paw": {
+            "minimum_vertex_clearance_mm": 7.72936816515539,
+            "nearest_frame": 82
+          },
+          "Right paw": {
+            "minimum_vertex_clearance_mm": 246.95825539495848,
+            "nearest_frame": 34
+          }
+        }
+      },
+      "Wood toggle 602": {
+        "maximum_dimension_mm": 147.53675842285156,
+        "minimum_dimension_mm": 50.52857208251953,
+        "mean_dimensions_mm": [
+          146.7237091064453,
+          58.79737854003906,
+          64.9655532836914
+        ],
+        "nearest_paw": {
+          "Left paw": {
+            "minimum_vertex_clearance_mm": 0.5405216167752035,
+            "nearest_frame": 50
+          },
+          "Right paw": {
+            "minimum_vertex_clearance_mm": 275.2975093197965,
+            "nearest_frame": 48
+          }
+        }
+      }
+    },
+    "interpretation": "Actual toggle size and discrete paw-to-toggle vertex clearance; no mitten mesh is present."
+  },
+  "seat_reinforcement": {
+    "depth_mm_at_start": 239.16900634765625,
+    "minimum_depth_mm": 185.4222869873047,
+    "minimum_depth_frame": 68,
+    "maximum_depth_change_from_start_mm": 53.74671936035156,
+    "maximum_centroid_rearward_change_mm": 32.398902893066406,
+    "seatpadding_relative_principal_scale_min": 0.7299998998641968,
+    "seatpadding_relative_principal_scale_max": 1.0000001192092896,
+    "additive_vertex_delta_mm": 0.0
+  },
+  "tail_opening": {
+    "minimum_tail_to_seat_reinforcement_clearance_mm": 10.059678945698847,
+    "minimum_tail_to_rear_brace_clearance_mm": 7.63991290565888,
+    "minimum_tail_centroid_lateral_margin_inside_seat_bounds_mm": 216.89566040039062,
+    "sample_count": 129
+  },
+  "limits": [
+    "The GLB contains no sledge or mitten mesh.",
+    "Seat depth and principal scale are discrete authored-pose measurements, not pressure simulation.",
+    "Tail clearance is discrete live vertex sampling, not continuous collision."
+  ]
+}

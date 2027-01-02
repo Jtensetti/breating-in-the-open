@@ -1,0 +1,312 @@
+{
+ "10m": {
+  "sha256": "e92976b50cc960783341fe962076899662e978378d7e694d2839c80f6d8a32e9",
+  "contact_source": "production/poses/V306.json",
+  "section_triangles": {
+   "Bill": 276,
+   "Cream embroidered apron": 660,
+   "Flowered bell skirt": 1344,
+   "Golden crest": 1204,
+   "Joined legs and scaled ankles": 2290,
+   "Lace collar": 1872,
+   "Left hair ribbon": 104,
+   "Left hallux": 154,
+   "Left toe": 154,
+   "Left toe_inner": 154,
+   "Left toe_outer": 154,
+   "Right hair ribbon": 104,
+   "Right hallux": 154,
+   "Right toe": 154,
+   "Right toe_inner": 154,
+   "Right toe_outer": 154,
+   "Tail fan -1": 192,
+   "Tail fan 0": 192,
+   "Tail fan 1": 192,
+   "fan 0": 128,
+   "fan 1": 128,
+   "fan 2": 128,
+   "fan 3": 128,
+   "fan 4": 128,
+   "hair ribbon": 208
+  },
+  "clips": {
+   "action_V306_gate_steps": {
+    "frames": 65,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0001,
+     365.5084
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 42,
+    "lowest_mm": [
+     -0.0,
+     0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 42,
+    "lowest_mm": [
+     -0.0001,
+     1.1286
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 42,
+    "lowest_mm": [
+     -0.0,
+     0.001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0001,
+     0.0011
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "2b70994b2cdeb28b859baf0fcf20c844ce2bb072717cc1aeb5caff215ee93bdf",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Bill": 44,
+   "Cream embroidered apron": 45,
+   "Flowered bell skirt": 346,
+   "Golden crest": 688,
+   "Joined legs and scaled ankles": 594,
+   "Lace collar": 8,
+   "Left hair ribbon": 10,
+   "Left hallux": 34,
+   "Left toe": 40,
+   "Left toe_inner": 32,
+   "Left toe_outer": 38,
+   "Right hair ribbon": 10,
+   "Right hallux": 34,
+   "Right toe": 40,
+   "Right toe_inner": 32,
+   "Right toe_outer": 38,
+   "Tail fan -1": 156,
+   "Tail fan 0": 156,
+   "Tail fan 1": 156,
+   "fan 0": 90,
+   "fan 1": 92,
+   "fan 2": 92,
+   "fan 3": 92,
+   "fan 4": 92,
+   "hair ribbon": 20
+  },
+  "clips": {
+   "action_V306_gate_steps": {
+    "frames": 65,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0001,
+     365.5086
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0,
+     0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 42,
+    "lowest_mm": [
+     -0.0,
+     1.3248
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0,
+     0.001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0002,
+     0.0013
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.967298,
+   "mean": 0.978855,
+   "views": {
+    "action_V306_gate_steps@16:0": 0.980367,
+    "action_V306_gate_steps@16:90": 0.972766,
+    "action_V306_gate_steps@16:180": 0.980367,
+    "action_V306_gate_steps@16:270": 0.972766,
+    "action_V306_gate_steps@32:0": 0.975995,
+    "action_V306_gate_steps@32:90": 0.969379,
+    "action_V306_gate_steps@32:180": 0.975995,
+    "action_V306_gate_steps@32:270": 0.969379,
+    "action_V306_gate_steps@40:0": 0.985434,
+    "action_V306_gate_steps@40:90": 0.967298,
+    "action_V306_gate_steps@40:180": 0.985434,
+    "action_V306_gate_steps@40:270": 0.967298,
+    "action_V306_gate_steps@48:0": 0.981703,
+    "action_V306_gate_steps@48:90": 0.979149,
+    "action_V306_gate_steps@48:180": 0.981703,
+    "action_V306_gate_steps@48:270": 0.979149,
+    "idle-loop@18:0": 0.983719,
+    "idle-loop@18:90": 0.980919,
+    "idle-loop@18:180": 0.983719,
+    "idle-loop@18:270": 0.980919,
+    "run-loop@7:0": 0.990648,
+    "run-loop@7:90": 0.974832,
+    "run-loop@7:180": 0.990648,
+    "run-loop@7:270": 0.974832,
+    "turn@15:0": 0.983323,
+    "turn@15:90": 0.977629,
+    "turn@15:180": 0.983323,
+    "turn@15:270": 0.977629,
+    "walk-loop@15:0": 0.984355,
+    "walk-loop@15:90": 0.97416,
+    "walk-loop@15:180": 0.984355,
+    "walk-loop@15:270": 0.97416
+   }
+  }
+ },
+ "120m": {
+  "sha256": "ba4fe570eed9b061d88405422f86a4d0c2a97ecdd530c492505c0c3c45704626",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Bill": 16,
+   "Cream embroidered apron": 10,
+   "Flowered bell skirt": 102,
+   "Golden crest": 42,
+   "Joined legs and scaled ankles": 242,
+   "Lace collar": 4,
+   "Left hair ribbon": 4,
+   "Left hallux": 4,
+   "Left toe": 10,
+   "Left toe_inner": 4,
+   "Left toe_outer": 4,
+   "Right hair ribbon": 4,
+   "Right hallux": 4,
+   "Right toe": 10,
+   "Right toe_inner": 4,
+   "Right toe_outer": 4,
+   "Tail fan -1": 40,
+   "Tail fan 0": 55,
+   "Tail fan 1": 43,
+   "fan 0": 7,
+   "fan 1": 8,
+   "fan 2": 7,
+   "fan 3": 8,
+   "fan 4": 9,
+   "hair ribbon": 8
+  },
+  "clips": {
+   "action_V306_gate_steps": {
+    "frames": 65,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0002,
+     365.5086
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0,
+     0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 42,
+    "lowest_mm": [
+     -0.0,
+     1.3248
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0,
+     0.001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 42,
+    "lowest_mm": [
+     0.0002,
+     0.0013
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.835227,
+   "mean": 0.870346,
+   "views": {
+    "action_V306_gate_steps@16:0": 0.852273,
+    "action_V306_gate_steps@16:90": 0.867188,
+    "action_V306_gate_steps@16:180": 0.852273,
+    "action_V306_gate_steps@16:270": 0.867188,
+    "action_V306_gate_steps@32:0": 0.853107,
+    "action_V306_gate_steps@32:90": 0.906977,
+    "action_V306_gate_steps@32:180": 0.853107,
+    "action_V306_gate_steps@32:270": 0.906977,
+    "action_V306_gate_steps@40:0": 0.853801,
+    "action_V306_gate_steps@40:90": 0.859375,
+    "action_V306_gate_steps@40:180": 0.853801,
+    "action_V306_gate_steps@40:270": 0.859375,
+    "action_V306_gate_steps@48:0": 0.845304,
+    "action_V306_gate_steps@48:90": 0.919355,
+    "action_V306_gate_steps@48:180": 0.845304,
+    "action_V306_gate_steps@48:270": 0.919355,
+    "idle-loop@18:0": 0.837838,
+    "idle-loop@18:90": 0.898438,
+    "idle-loop@18:180": 0.837838,
+    "idle-loop@18:270": 0.898438,
+    "run-loop@7:0": 0.835227,
+    "run-loop@7:90": 0.91129,
+    "run-loop@7:180": 0.835227,
+    "run-loop@7:270": 0.91129,
+    "turn@15:0": 0.846154,
+    "turn@15:90": 0.901961,
+    "turn@15:180": 0.846154,
+    "turn@15:270": 0.901961,
+    "walk-loop@15:0": 0.861272,
+    "walk-loop@15:90": 0.875969,
+    "walk-loop@15:180": 0.861272,
+    "walk-loop@15:270": 0.875969
+   }
+  }
+ }
+}

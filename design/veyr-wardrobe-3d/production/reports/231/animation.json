@@ -1,0 +1,45 @@
+{
+  "id": "231",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "697f12cb6c4e8a475df6b102328d12ea0f9dd7f4105003e0bb7bdbe151cd9b85",
+  "evidence": {
+    "clips": {
+      "action_231_squat": {
+        "seconds": 2.133,
+        "deform_m": 0.2186,
+        "shift_m": 0.2198
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0286,
+        "shift_m": 0.0315
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.219,
+        "shift_m": 0.2401
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2073,
+        "shift_m": 0.5475,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1438,
+        "shift_m": 0.1564
+      }
+    },
+    "action": "action_231_squat",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": null,
+      "walk-loop": null,
+      "run-loop": null,
+      "turn": null,
+      "action_231_squat": null
+    }
+  }
+}

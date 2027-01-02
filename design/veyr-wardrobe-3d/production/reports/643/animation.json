@@ -1,0 +1,60 @@
+{
+  "id": "643",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "30a201a873644a501b795a6ea6ff05d7752fa5982d09b4bb9ba017385883affa",
+  "evidence": {
+    "clips": {
+      "action_643_plant_web": {
+        "seconds": 2.133,
+        "deform_m": 0.118,
+        "shift_m": 0.1246
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0701,
+        "shift_m": 0.0783
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.1631,
+        "shift_m": 0.1522
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1354,
+        "shift_m": 0.5709,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1063,
+        "shift_m": 0.0998
+      }
+    },
+    "action": "action_643_plant_web",
+    "frame": 49,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0006
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_643_plant_web": [
+        -0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "S107",
+  "source_sha256": "5b2d30dbdd70117aa53dd58ba69ce1ed43845485ee76d471ea237b89ec72f926",
+  "clip": "action_S107_cutback",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "ownership": {
+    "live_owned_bones": [
+      "ear.L",
+      "ear_tip.L",
+      "ear.R",
+      "ear_tip.R"
+    ],
+    "animator_owned_tail_bones": [
+      "brush_00",
+      "brush_01",
+      "brush_02",
+      "brush_03",
+      "brush_04",
+      "brush_05",
+      "brush_06"
+    ],
+    "animator_owned_case_bones": [
+      "hips",
+      "latch.L",
+      "latch.R"
+    ],
+    "maximum_authored_to_live_tail_vertex_displacement_mm": 0.0,
+    "maximum_authored_to_live_case_vertex_displacement_mm": 0.0,
+    "ear_live_peak_mm": {
+      "Left cupped ear": 2.240710973739624,
+      "Left ear receiver": 0.7410754561424255,
+      "Right cupped ear": 2.260413885116577
+    }
+  },
+  "cutback": {
+    "brush_06_majority_vertex_count": 271,
+    "tail_tip_lateral_relative_to_rear_case_midpoint_mm": {
+      "minimum": -526.962646484375,
+      "maximum": 176.38221740722656,
+      "excursion": 703.3448486328125,
+      "minimum_frame": 72,
+      "maximum_frame": 0
+    },
+    "tail_tip_between_rear_case_centroids_frames": 43,
+    "tail_tip_outside_rear_case_centroids_frames": 86,
+    "tail_to_case_nearest_vertex": {
+      "Left front case": {
+        "minimum_nearest_vertex_mm": 221.99416376003262,
+        "frame": 56
+      },
+      "Left rear case": {
+        "minimum_nearest_vertex_mm": 68.18469552761803,
+        "frame": 82
+      },
+      "Left side case": {
+        "minimum_nearest_vertex_mm": 171.68931519546499,
+        "frame": 24
+      },
+      "Right front case": {
+        "minimum_nearest_vertex_mm": 221.55237095400335,
+        "frame": 82
+      },
+      "Right rear case": {
+        "minimum_nearest_vertex_mm": 69.92564773200287,
+        "frame": 24
+      },
+      "Right side case": {
+        "minimum_nearest_vertex_mm": 171.19674970401795,
+        "frame": 92
+      }
+    },
+    "sampled_tail_case_triangle_intersection_frames": {
+      "Left front case": [],
+      "Left rear case": [],
+      "Left side case": [],
+      "Right front case": [],
+      "Right rear case": [],
+      "Right side case": []
+    },
+    "case_centroid_relative_to_belt": {
+      "Left front case": {
+        "distance_to_belt_centroid_mm": {
+          "minimum": 223.90829467773438,
+          "maximum": 231.54461669921875,
+          "range": 7.636322021484375
+        }
+      },
+      "Left rear case": {
+        "distance_to_belt_centroid_mm": {
+          "minimum": 310.5566711425781,
+          "maximum": 310.55804443359375,
+          "range": 0.001373291015625
+        }
+      },
+      "Left side case": {
+        "distance_to_belt_centroid_mm": {
+          "minimum": 280.1325988769531,
+          "maximum": 280.1341552734375,
+          "range": 0.001556396484375
+        }
+      },
+      "Right front case": {
+        "distance_to_belt_centroid_mm": {
+          "minimum": 221.30355834960938,
+          "maximum": 229.10177612304688,
+          "range": 7.7982177734375
+        }
+      },
+      "Right rear case": {
+        "distance_to_belt_centroid_mm": {
+          "minimum": 308.3182373046875,
+          "maximum": 308.31964111328125,
+          "range": 0.00140380859375
+        }
+      },
+      "Right side case": {
+        "distance_to_belt_centroid_mm": {
+          "minimum": 276.41461181640625,
+          "maximum": 276.4162902832031,
+          "range": 0.001678466796875
+        }
+      }
+    }
+  },
+  "accepted": true,
+  "limits": [
+    "Tail-tip lateral excursion uses vertices with more than 50% brush_06 weight; it is a transparent turn proxy, not a semantic contact solver.",
+    "Nearest-vertex gaps and BVH intersections are discrete 60 Hz CPU-skinned measurements, not continuous collision.",
+    "Case-to-belt centroid distances are rotation-invariant geometric follow proxies, not fastener, inertia, or load simulation.",
+    "The tail and all cases remain animator-owned; only the ear chains receive bounded additive response.",
+    "No low-light renderer, emissive visibility, GPU, hardware-performance, or global model claim is made."
+  ]
+}

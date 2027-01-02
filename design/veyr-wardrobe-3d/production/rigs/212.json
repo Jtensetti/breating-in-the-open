@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "212",
+    "errors": [],
+    "warnings": [],
+    "joints": 49,
+    "weighted_joints": 40,
+    "meshes": 39,
+    "vertices": 27834,
+    "clips": {
+      "action_212_ladder": {
+        "seconds": 2.133,
+        "deform_m": 0.6768,
+        "shift_m": 0.7507
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0213,
+        "shift_m": 0.0227
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2528,
+        "shift_m": 0.2415
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2429,
+        "shift_m": 0.4496,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1576,
+        "shift_m": 0.1539
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/212.png": "6a81e04d9a4de5eaecf74928ef209602fe725933194ecbc974504abdfbca0a8b",
+    "production/poses/212.json": "4e88010ec80a220adb3c34992581037ee2144c825a6868b8e649c917d2f2a775",
+    "rigged/212.glb": "e3bceb031f9ca84644dfda39423f7fce14f9d16d796238d0f3f7cdec6bd426f4"
+  },
+  "godot": "212.glb  49 bones  39 meshes  action_212_ladder 110°, idle-loop 4° loop, run-loop 37° loop, turn 90°, walk-loop 22° loop"
+}

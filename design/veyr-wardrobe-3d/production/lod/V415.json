@@ -1,0 +1,30 @@
+{
+  "id": "V415",
+  "close_sha256": "d70856f5fd1c94ba6b07c6cefd4eeeacf9a6cc6b66a8f23d33b84442cda2c5aa",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "04f9b4d250b7e2d9c191de8fb6ddfe422b10f80460ce5769316547a2eb381d80",
+      "triangles": 4997,
+      "bytes": 673736
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "836558528bc4f21e412a08071ce7c4daf93584ca5245b900e2a2be6ad403b209",
+      "triangles": 888,
+      "bytes": 350544
+    }
+  },
+  "validation": "lod/evidence/V415-validation.json",
+  "silhouette": "lod/evidence/V415-silhouettes.json",
+  "render": "lod/evidence/V415-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V415-silhouettes.json",
+  "switch_measurements": "lod/evidence/V415-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Gaming House’s Youngest Partner. 1,362 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V415-validation.json": "ccbd37b3b3ac437f0967fb9709a273fbf9adaa51949588d3e305d162e3a896bb",
+    "lod/evidence/V415-silhouettes.json": "597caa844e6726825f56ab137fc921e5b6810d4526e3b3a804cfba960af40db5",
+    "lod/evidence/V415-silhouettes.jpg": "b96fb42fae8aa32b0640c05ae28109304bae4ebab147f05756d988f483741a4a"
+  }
+}

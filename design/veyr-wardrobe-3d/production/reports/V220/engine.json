@@ -1,0 +1,13 @@
+{
+  "id": "V220",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "885ee51372c13782f5e7bc93cf8c0276611135143ede2b3566e7f6863e4eb3df",
+  "evidence": {
+    "smoke": "V220.glb  41 bones  36 meshes  action_V220_race 82°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 28° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V220.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

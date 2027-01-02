@@ -1,0 +1,32 @@
+{
+  "id": "V122",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "2d23e0691426b4ef7b314fd439b2f82be5ee7cba69eff1b49bdcb863da9e2d08",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V122.json",
+    "pairs": [
+      "antler / sleeve",
+      "antler / hand",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Left hand / Right hand",
+      "Front tails / amber vial",
+      "Front tails / leg",
+      "Front tails / hand",
+      "Front tails / shoe",
+      "rear tail / amber vial",
+      "rear tail / leg",
+      "rear tail / hand",
+      "rear tail / shoe",
+      "amber vial / sleeve",
+      "amber vial / hand",
+      "amber vial / leg",
+      "suspension / hand",
+      "Braided mantle / antler"
+    ],
+    "notes": "horn-seeds-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

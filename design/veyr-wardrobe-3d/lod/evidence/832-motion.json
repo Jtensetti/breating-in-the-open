@@ -1,0 +1,3479 @@
+{
+  "10m": {
+    "sha256": "44633ae6f652f30deae946188f1cc7f1c8e9690f70ef6997d8908c5e63e43777",
+    "triangles_by_section": {
+      "Left lacing": 544,
+      "Right paw": 592,
+      "Soot black tail": 168,
+      "apron closure": 302,
+      "trousers": 552,
+      "Right lacing": 544,
+      "Left paw": 592,
+      "Left forge sleeve": 444,
+      "Right forge sleeve": 444,
+      "paw": 1184,
+      "Long sash fall": 360,
+      "apron return": 1188,
+      "Hammer apron": 604
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_832_strike": {
+        "frames": 65,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00064,
+            0.00031
+          ],
+          "left_boot_lift_mm": [
+            150.82633,
+            150.82708
+          ],
+          "left_knee_height_mm": [
+            598.29229,
+            626.63758
+          ],
+          "yaw_degrees": [
+            -6.15013,
+            8.69837
+          ],
+          "hammer_head_height_mm": [
+            1019.31512,
+            2235.25572
+          ],
+          "off_hand_clearance_mm": [
+            787.9806,
+            1196.85023
+          ],
+          "apron_centre_offset_mm": [
+            2.83323,
+            2.88901
+          ],
+          "max_lace_distance_mm": [
+            21.45858,
+            21.48586
+          ],
+          "tail_return_gap_mm": [
+            3.23593,
+            4.50741
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0001336850061761652,
+            "left_boot_lift_mm": 150.82696080207825,
+            "left_knee_height_mm": 625.4709959030151,
+            "yaw_degrees": 0.0,
+            "hammer_head_height_mm": 1019.3151235580444,
+            "off_hand_clearance_mm": 958.3666801452637,
+            "apron_centre_offset_mm": 2.8773546298987984,
+            "max_lace_distance_mm": 21.47447317838669,
+            "tail_return_gap_mm": 3.750367322936654
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.00010959467999782646,
+            "left_boot_lift_mm": 150.82693099975586,
+            "left_knee_height_mm": 625.6063580513,
+            "yaw_degrees": 0.8526008852977452,
+            "hammer_head_height_mm": 1031.6739082336426,
+            "off_hand_clearance_mm": 962.3450517654419,
+            "apron_centre_offset_mm": 2.878365048673004,
+            "max_lace_distance_mm": 21.47310972213745,
+            "tail_return_gap_mm": 3.77941713668406
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.00013296619272296084,
+            "left_boot_lift_mm": 150.82702040672302,
+            "left_knee_height_mm": 625.7401704788208,
+            "yaw_degrees": 1.6969484800435322,
+            "hammer_head_height_mm": 1069.6719884872437,
+            "off_hand_clearance_mm": 972.9626655578613,
+            "apron_centre_offset_mm": 2.8793447418138385,
+            "max_lace_distance_mm": 21.471763029694557,
+            "tail_return_gap_mm": 3.8129105232656
+          },
+          {
+            "frame": 3,
+            "floor_mm": 6.20162268205604e-05,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 625.8702278137207,
+            "yaw_degrees": 2.524977902011086,
+            "hammer_head_height_mm": 1134.4890594482422,
+            "off_hand_clearance_mm": 991.0326480865479,
+            "apron_centre_offset_mm": 2.880292944610119,
+            "max_lace_distance_mm": 21.470393985509872,
+            "tail_return_gap_mm": 3.850613720715046
+          },
+          {
+            "frame": 4,
+            "floor_mm": 2.199118398493738e-05,
+            "left_boot_lift_mm": 150.82693099975586,
+            "left_knee_height_mm": 625.994861125946,
+            "yaw_degrees": 3.3287636227539834,
+            "hammer_head_height_mm": 1227.339744567871,
+            "off_hand_clearance_mm": 1017.1753644943237,
+            "apron_centre_offset_mm": 2.8812233358621597,
+            "max_lace_distance_mm": 21.469080820679665,
+            "tail_return_gap_mm": 3.7688857410103083
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0002220787109763478,
+            "left_boot_lift_mm": 150.8270800113678,
+            "left_knee_height_mm": 626.1119842529297,
+            "yaw_degrees": 4.100581013712646,
+            "hammer_head_height_mm": 1347.0962047576904,
+            "off_hand_clearance_mm": 1040.1649951934814,
+            "apron_centre_offset_mm": 2.882105764001608,
+            "max_lace_distance_mm": 21.4677881449461,
+            "tail_return_gap_mm": 3.476279554888606
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.00017623216308493284,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 626.2195110321045,
+            "yaw_degrees": 4.832922652719557,
+            "hammer_head_height_mm": 1488.7051582336426,
+            "off_hand_clearance_mm": 1063.9459371566772,
+            "apron_centre_offset_mm": 2.8829541988670826,
+            "max_lace_distance_mm": 21.466603502631187,
+            "tail_return_gap_mm": 3.2687876373529434
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0003054178421280085,
+            "left_boot_lift_mm": 150.8270800113678,
+            "left_knee_height_mm": 626.316249370575,
+            "yaw_degrees": 5.518824786552502,
+            "hammer_head_height_mm": 1642.883062362671,
+            "off_hand_clearance_mm": 1089.6333932876587,
+            "apron_centre_offset_mm": 2.883797511458397,
+            "max_lace_distance_mm": 21.465396508574486,
+            "tail_return_gap_mm": 3.235928015783429
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.0001497291179930471,
+            "left_boot_lift_mm": 150.82696080207825,
+            "left_knee_height_mm": 626.4006495475769,
+            "yaw_degrees": 6.151541091972654,
+            "hammer_head_height_mm": 1797.2689867019653,
+            "off_hand_clearance_mm": 1115.1477575302124,
+            "apron_centre_offset_mm": 2.884533256292343,
+            "max_lace_distance_mm": 21.464288234710693,
+            "tail_return_gap_mm": 3.391473088413477
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0002184158915952139,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 626.471996307373,
+            "yaw_degrees": 6.724992874885409,
+            "hammer_head_height_mm": 1938.7599229812622,
+            "off_hand_clearance_mm": 1138.5586738586426,
+            "apron_centre_offset_mm": 2.885277383029461,
+            "max_lace_distance_mm": 21.463215351104736,
+            "tail_return_gap_mm": 3.7134275771677494
+          },
+          {
+            "frame": 10,
+            "floor_mm": 8.291237918456318e-06,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 626.5301704406738,
+            "yaw_degrees": 7.233581151174688,
+            "hammer_head_height_mm": 2056.2798976898193,
+            "off_hand_clearance_mm": 1158.4444522857666,
+            "apron_centre_offset_mm": 2.8859544545412064,
+            "max_lace_distance_mm": 21.462364122271538,
+            "tail_return_gap_mm": 4.158910363912582
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0002896610169500491,
+            "left_boot_lift_mm": 150.8270800113678,
+            "left_knee_height_mm": 626.5751123428345,
+            "yaw_degrees": 7.672438718135183,
+            "hammer_head_height_mm": 2143.0838108062744,
+            "off_hand_clearance_mm": 1174.055027961731,
+            "apron_centre_offset_mm": 2.8865784406661987,
+            "max_lace_distance_mm": 21.461505442857742,
+            "tail_return_gap_mm": 4.274869803339243
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.0001859038718521333,
+            "left_boot_lift_mm": 150.82702040672302,
+            "left_knee_height_mm": 626.6070008277893,
+            "yaw_degrees": 8.037300767386322,
+            "hammer_head_height_mm": 2197.8445053100586,
+            "off_hand_clearance_mm": 1185.272741317749,
+            "apron_centre_offset_mm": 2.887122333049774,
+            "max_lace_distance_mm": 21.460730582475662,
+            "tail_return_gap_mm": 4.336295183748007
+          },
+          {
+            "frame": 13,
+            "floor_mm": 6.596570756300935e-05,
+            "left_boot_lift_mm": 150.8270800113678,
+            "left_knee_height_mm": 626.6270279884338,
+            "yaw_degrees": 8.324674394314142,
+            "hammer_head_height_mm": 2224.315881729126,
+            "off_hand_clearance_mm": 1192.4379348754883,
+            "apron_centre_offset_mm": 2.8876513242721558,
+            "max_lace_distance_mm": 21.460039541125298,
+            "tail_return_gap_mm": 4.397377837449312
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.00013525217923415767,
+            "left_boot_lift_mm": 150.82702040672302,
+            "left_knee_height_mm": 626.6366839408875,
+            "yaw_degrees": 8.531798953966744,
+            "hammer_head_height_mm": 2229.8619747161865,
+            "off_hand_clearance_mm": 1196.1150646209717,
+            "apron_centre_offset_mm": 2.888089045882225,
+            "max_lace_distance_mm": 21.459471434354782,
+            "tail_return_gap_mm": 4.171647131443024
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.0001283388826323062,
+            "left_boot_lift_mm": 150.8270502090454,
+            "left_knee_height_mm": 626.6375780105591,
+            "yaw_degrees": 8.656740878679875,
+            "hammer_head_height_mm": 2223.4737873077393,
+            "off_hand_clearance_mm": 1196.8502283096313,
+            "apron_centre_offset_mm": 2.8884653002023697,
+            "max_lace_distance_mm": 21.459177136421204,
+            "tail_return_gap_mm": 3.973844461143017
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.00015176880197032006,
+            "left_boot_lift_mm": 150.8270502090454,
+            "left_knee_height_mm": 626.6316175460815,
+            "yaw_degrees": 8.698372233424845,
+            "hammer_head_height_mm": 2213.879346847534,
+            "off_hand_clearance_mm": 1194.944667816162,
+            "apron_centre_offset_mm": 2.8887856751680374,
+            "max_lace_distance_mm": 21.458717063069344,
+            "tail_return_gap_mm": 3.87788750231266
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.000281269024071662,
+            "left_boot_lift_mm": 150.8270800113678,
+            "left_knee_height_mm": 626.6204118728638,
+            "yaw_degrees": 8.656332664735217,
+            "hammer_head_height_mm": 2208.0464363098145,
+            "off_hand_clearance_mm": 1190.225887298584,
+            "apron_centre_offset_mm": 2.8890129178762436,
+            "max_lace_distance_mm": 21.45858108997345,
+            "tail_return_gap_mm": 3.8690066430717707
+          },
+          {
+            "frame": 18,
+            "floor_mm": 9.787612498257658e-05,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 626.4585256576538,
+            "yaw_degrees": 8.56609483869486,
+            "hammer_head_height_mm": 2210.547924041748,
+            "off_hand_clearance_mm": 1182.2414875030518,
+            "apron_centre_offset_mm": 2.8885528445243835,
+            "max_lace_distance_mm": 21.45860530436039,
+            "tail_return_gap_mm": 3.9243586361408234
+          },
+          {
+            "frame": 19,
+            "floor_mm": 3.900254341715481e-06,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 625.7573366165161,
+            "yaw_degrees": 8.513795959703815,
+            "hammer_head_height_mm": 2221.379518508911,
+            "off_hand_clearance_mm": 1170.8077669143677,
+            "apron_centre_offset_mm": 2.886047586798668,
+            "max_lace_distance_mm": 21.458640694618225,
+            "tail_return_gap_mm": 4.018778447061777
+          },
+          {
+            "frame": 20,
+            "floor_mm": -1.8023683878709562e-05,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 624.5077848434448,
+            "yaw_degrees": 8.486735316118592,
+            "hammer_head_height_mm": 2233.212947845459,
+            "off_hand_clearance_mm": 1153.7671566009521,
+            "apron_centre_offset_mm": 2.882095053792,
+            "max_lace_distance_mm": 21.458767354488373,
+            "tail_return_gap_mm": 4.129133652895689
+          },
+          {
+            "frame": 21,
+            "floor_mm": 4.095454642083496e-06,
+            "left_boot_lift_mm": 150.82678198814392,
+            "left_knee_height_mm": 622.7574348449707,
+            "yaw_degrees": 8.467168187389767,
+            "hammer_head_height_mm": 2235.255718231201,
+            "off_hand_clearance_mm": 1128.8148641586304,
+            "apron_centre_offset_mm": 2.877425402402878,
+            "max_lace_distance_mm": 21.45903930068016,
+            "tail_return_gap_mm": 4.235976375639439
+          },
+          {
+            "frame": 22,
+            "floor_mm": 2.3606617105542682e-05,
+            "left_boot_lift_mm": 150.82696080207825,
+            "left_knee_height_mm": 620.5855011940002,
+            "yaw_degrees": 8.438515445729358,
+            "hammer_head_height_mm": 2215.2249813079834,
+            "off_hand_clearance_mm": 1096.9204187393188,
+            "apron_centre_offset_mm": 2.872450277209282,
+            "max_lace_distance_mm": 21.459434181451797,
+            "tail_return_gap_mm": 4.32495167478919
+          },
+          {
+            "frame": 23,
+            "floor_mm": -9.182087978842901e-05,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 618.0868148803711,
+            "yaw_degrees": 8.385865732992324,
+            "hammer_head_height_mm": 2162.165641784668,
+            "off_hand_clearance_mm": 1058.8622570037842,
+            "apron_centre_offset_mm": 2.867399714887142,
+            "max_lace_distance_mm": 21.460125222802162,
+            "tail_return_gap_mm": 4.386082291603088
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0001162259195552906,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 615.3650879859924,
+            "yaw_degrees": 8.296028709214502,
+            "hammer_head_height_mm": 2069.8750019073486,
+            "off_hand_clearance_mm": 1016.9040441513062,
+            "apron_centre_offset_mm": 2.862490713596344,
+            "max_lace_distance_mm": 21.46071009337902,
+            "tail_return_gap_mm": 4.413571208715439
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00014925905134077766,
+            "left_boot_lift_mm": 150.82672238349915,
+            "left_knee_height_mm": 612.5277280807495,
+            "yaw_degrees": 8.15758728720829,
+            "hammer_head_height_mm": 1939.6743774414062,
+            "off_hand_clearance_mm": 974.6484041213989,
+            "apron_centre_offset_mm": 2.857798244804144,
+            "max_lace_distance_mm": 21.461427211761475,
+            "tail_return_gap_mm": 4.405317362397909
+          },
+          {
+            "frame": 26,
+            "floor_mm": -5.727156349166762e-05,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 609.6853017807007,
+            "yaw_degrees": 7.960431921111876,
+            "hammer_head_height_mm": 1781.1362743377686,
+            "off_hand_clearance_mm": 936.3720893859863,
+            "apron_centre_offset_mm": 2.8535043820738792,
+            "max_lace_distance_mm": 21.462157368659973,
+            "tail_return_gap_mm": 4.3629128485918045
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00035885051374862087,
+            "left_boot_lift_mm": 150.8265733718872,
+            "left_knee_height_mm": 606.9488525390625,
+            "yaw_degrees": 7.695380478086285,
+            "hammer_head_height_mm": 1610.1223230361938,
+            "off_hand_clearance_mm": 889.2724990844727,
+            "apron_centre_offset_mm": 2.849530537787359,
+            "max_lace_distance_mm": 21.463215351104736,
+            "tail_return_gap_mm": 4.291492979973555
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0002737078830250539,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 604.4316291809082,
+            "yaw_degrees": 7.353165023042603,
+            "hammer_head_height_mm": 1444.8262453079224,
+            "off_hand_clearance_mm": 845.9879040718079,
+            "apron_centre_offset_mm": 2.845781622454524,
+            "max_lace_distance_mm": 21.46417833864689,
+            "tail_return_gap_mm": 4.200160037726164
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0006343988161461311,
+            "left_boot_lift_mm": 150.8263349533081,
+            "left_knee_height_mm": 602.2458076477051,
+            "yaw_degrees": 6.9241503446932535,
+            "hammer_head_height_mm": 1301.5681505203247,
+            "off_hand_clearance_mm": 815.4722929000854,
+            "apron_centre_offset_mm": 2.8425194323062897,
+            "max_lace_distance_mm": 21.465351805090904,
+            "tail_return_gap_mm": 4.102442879229784
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0005472164730235818,
+            "left_boot_lift_mm": 150.82642436027527,
+            "left_knee_height_mm": 600.5049347877502,
+            "yaw_degrees": 6.397479059022513,
+            "hammer_head_height_mm": 1192.1569108963013,
+            "off_hand_clearance_mm": 798.1778860092163,
+            "apron_centre_offset_mm": 2.839917317032814,
+            "max_lace_distance_mm": 21.46657183766365,
+            "tail_return_gap_mm": 4.016126040369272
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0004953634515914018,
+            "left_boot_lift_mm": 150.82651376724243,
+            "left_knee_height_mm": 599.3205308914185,
+            "yaw_degrees": 5.760748210852081,
+            "hammer_head_height_mm": 1123.7956285476685,
+            "off_hand_clearance_mm": 790.3359413146973,
+            "apron_centre_offset_mm": 2.838027663528919,
+            "max_lace_distance_mm": 21.4676633477211,
+            "tail_return_gap_mm": 3.9630369283258915
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0005003567480343918,
+            "left_boot_lift_mm": 150.82651376724243,
+            "left_knee_height_mm": 598.803460597992,
+            "yaw_degrees": 4.999999192229618,
+            "hammer_head_height_mm": 1101.3084650039673,
+            "off_hand_clearance_mm": 787.9806041717529,
+            "apron_centre_offset_mm": 2.836925908923149,
+            "max_lace_distance_mm": 21.469011902809143,
+            "tail_return_gap_mm": 3.9671692065894604
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0004444654564395023,
+            "left_boot_lift_mm": 150.82651376724243,
+            "left_knee_height_mm": 598.6566543579102,
+            "yaw_degrees": 4.1731161706342474,
+            "hammer_head_height_mm": 1103.4480333328247,
+            "off_hand_clearance_mm": 788.0957007408142,
+            "apron_centre_offset_mm": 2.8361957520246506,
+            "max_lace_distance_mm": 21.47025242447853,
+            "tail_return_gap_mm": 4.050809424370527
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0005914475309509726,
+            "left_boot_lift_mm": 150.82642436027527,
+            "left_knee_height_mm": 598.5113382339478,
+            "yaw_degrees": 3.353408706022737,
+            "hammer_head_height_mm": 1105.5973768234253,
+            "off_hand_clearance_mm": 789.3688559532166,
+            "apron_centre_offset_mm": 2.8354953974485397,
+            "max_lace_distance_mm": 21.471528336405754,
+            "tail_return_gap_mm": 4.230203106999397
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0006215443590917857,
+            "left_boot_lift_mm": 150.82645416259766,
+            "left_knee_height_mm": 598.368763923645,
+            "yaw_degrees": 2.5487848116263456,
+            "hammer_head_height_mm": 1107.7338457107544,
+            "off_hand_clearance_mm": 791.817057132721,
+            "apron_centre_offset_mm": 2.8347205370664597,
+            "max_lace_distance_mm": 21.473053842782974,
+            "tail_return_gap_mm": 4.507408477365971
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0005087075010123954,
+            "left_boot_lift_mm": 150.82648396492004,
+            "left_knee_height_mm": 598.2922911643982,
+            "yaw_degrees": 1.7552558587376321,
+            "hammer_head_height_mm": 1109.5136404037476,
+            "off_hand_clearance_mm": 795.42236328125,
+            "apron_centre_offset_mm": 2.8340453281998634,
+            "max_lace_distance_mm": 21.474331617355347,
+            "tail_return_gap_mm": 4.494186490774155
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0005048572688792774,
+            "left_boot_lift_mm": 150.82648396492004,
+            "left_knee_height_mm": 598.4035730361938,
+            "yaw_degrees": 0.9570962216649614,
+            "hammer_head_height_mm": 1110.2734804153442,
+            "off_hand_clearance_mm": 800.0602602958679,
+            "apron_centre_offset_mm": 2.8335638344287872,
+            "max_lace_distance_mm": 21.475613117218018,
+            "tail_return_gap_mm": 4.436707589775324
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0006351859838105156,
+            "left_boot_lift_mm": 150.8263647556305,
+            "left_knee_height_mm": 598.69384765625,
+            "yaw_degrees": 0.16286607073623446,
+            "hammer_head_height_mm": 1110.0424528121948,
+            "off_hand_clearance_mm": 805.6304335594177,
+            "apron_centre_offset_mm": 2.8332890942692757,
+            "max_lace_distance_mm": 21.477030590176582,
+            "tail_return_gap_mm": 4.378051962703466
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0005736511070608685,
+            "left_boot_lift_mm": 150.82645416259766,
+            "left_knee_height_mm": 599.1508960723877,
+            "yaw_degrees": -0.618364701182286,
+            "hammer_head_height_mm": 1108.878254890442,
+            "off_hand_clearance_mm": 812.030303478241,
+            "apron_centre_offset_mm": 2.8332332149147987,
+            "max_lace_distance_mm": 21.47812955081463,
+            "tail_return_gap_mm": 3.968123346567154
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0003930337015844998,
+            "left_boot_lift_mm": 150.82654356956482,
+            "left_knee_height_mm": 599.7619032859802,
+            "yaw_degrees": -1.3775550017864737,
+            "hammer_head_height_mm": 1106.8545579910278,
+            "off_hand_clearance_mm": 819.1534757614136,
+            "apron_centre_offset_mm": 2.833345904946327,
+            "max_lace_distance_mm": 21.479468792676926,
+            "tail_return_gap_mm": 3.634562250226736
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0004251321570336586,
+            "left_boot_lift_mm": 150.8266031742096,
+            "left_knee_height_mm": 600.5141735076904,
+            "yaw_degrees": -2.106021639489189,
+            "hammer_head_height_mm": 1104.0500402450562,
+            "off_hand_clearance_mm": 826.8862843513489,
+            "apron_centre_offset_mm": 2.8336849063634872,
+            "max_lace_distance_mm": 21.480517461895943,
+            "tail_return_gap_mm": 3.4511443227529526
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.0004629223440133501,
+            "left_boot_lift_mm": 150.82654356956482,
+            "left_knee_height_mm": 601.3945937156677,
+            "yaw_degrees": -2.795361747202122,
+            "hammer_head_height_mm": 1100.5555391311646,
+            "off_hand_clearance_mm": 835.1107716560364,
+            "apron_centre_offset_mm": 2.8341878205537796,
+            "max_lace_distance_mm": 21.481696516275406,
+            "tail_return_gap_mm": 3.4419011790305376
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0005769605877503636,
+            "left_boot_lift_mm": 150.82639455795288,
+            "left_knee_height_mm": 602.3901700973511,
+            "yaw_degrees": -3.437699821057778,
+            "hammer_head_height_mm": 1096.4661836624146,
+            "off_hand_clearance_mm": 843.7034368515015,
+            "apron_centre_offset_mm": 2.8348839841783047,
+            "max_lace_distance_mm": 21.48250676691532,
+            "tail_return_gap_mm": 3.6014916840940714
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00037501115457416745,
+            "left_boot_lift_mm": 150.8266031742096,
+            "left_knee_height_mm": 603.4882068634033,
+            "yaw_degrees": -4.025648875243967,
+            "hammer_head_height_mm": 1091.8809175491333,
+            "off_hand_clearance_mm": 852.5385737419128,
+            "apron_centre_offset_mm": 2.8357491828501225,
+            "max_lace_distance_mm": 21.4834101498127,
+            "tail_return_gap_mm": 3.8802516646683216
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0005634968260892492,
+            "left_boot_lift_mm": 150.82639455795288,
+            "left_knee_height_mm": 604.6744585037231,
+            "yaw_degrees": -4.552470113481316,
+            "hammer_head_height_mm": 1086.9017839431763,
+            "off_hand_clearance_mm": 861.4902377128601,
+            "apron_centre_offset_mm": 2.8368160128593445,
+            "max_lace_distance_mm": 21.484117954969406,
+            "tail_return_gap_mm": 3.987826406955719
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.000406853246204264,
+            "left_boot_lift_mm": 150.82651376724243,
+            "left_knee_height_mm": 605.9362292289734,
+            "yaw_degrees": -5.012099086783424,
+            "hammer_head_height_mm": 1081.6340446472168,
+            "off_hand_clearance_mm": 870.4349875450134,
+            "apron_centre_offset_mm": 2.838033251464367,
+            "max_lace_distance_mm": 21.48481272161007,
+            "tail_return_gap_mm": 3.94110893830657
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0002971377739413583,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 607.2596311569214,
+            "yaw_degrees": -5.399314151325401,
+            "hammer_head_height_mm": 1076.1804580688477,
+            "off_hand_clearance_mm": 879.255223274231,
+            "apron_centre_offset_mm": 2.839443739503622,
+            "max_lace_distance_mm": 21.48526720702648,
+            "tail_return_gap_mm": 3.897725138813257
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0002917303163485485,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 608.6305379867554,
+            "yaw_degrees": -5.709753725009593,
+            "hammer_head_height_mm": 1070.6416368484497,
+            "off_hand_clearance_mm": 887.843120098114,
+            "apron_centre_offset_mm": 2.8410134837031364,
+            "max_lace_distance_mm": 21.485688164830208,
+            "tail_return_gap_mm": 3.857806557789445
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00028481713343353476,
+            "left_boot_lift_mm": 150.82669258117676,
+            "left_knee_height_mm": 610.0351810455322,
+            "yaw_degrees": -5.939944837496722,
+            "hammer_head_height_mm": 1065.1144981384277,
+            "off_hand_clearance_mm": 896.1006283760071,
+            "apron_centre_offset_mm": 2.842786256223917,
+            "max_lace_distance_mm": 21.485792472958565,
+            "tail_return_gap_mm": 3.8214903324842453
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.00016350998066627653,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 611.4593744277954,
+            "yaw_degrees": -6.087287784648984,
+            "hammer_head_height_mm": 1059.6907138824463,
+            "off_hand_clearance_mm": 903.9453744888306,
+            "apron_centre_offset_mm": 2.8446814976632595,
+            "max_lace_distance_mm": 21.485857665538788,
+            "tail_return_gap_mm": 3.7889510858803988
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0002592208829810261,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 612.8886938095093,
+            "yaw_degrees": -6.150129422062497,
+            "hammer_head_height_mm": 1054.4521808624268,
+            "off_hand_clearance_mm": 911.3094091415405,
+            "apron_centre_offset_mm": 2.8467285446822643,
+            "max_lace_distance_mm": 21.485811099410057,
+            "tail_return_gap_mm": 3.760049818083644
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0001790714918570302,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 614.3090724945068,
+            "yaw_degrees": -6.1277532870903055,
+            "hammer_head_height_mm": 1049.4728088378906,
+            "off_hand_clearance_mm": 918.1410551071167,
+            "apron_centre_offset_mm": 2.8489527758210897,
+            "max_lace_distance_mm": 21.485723555088043,
+            "tail_return_gap_mm": 3.734997007995844
+          },
+          {
+            "frame": 53,
+            "floor_mm": -5.914353096159175e-05,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 615.7057881355286,
+            "yaw_degrees": -6.020352591402984,
+            "hammer_head_height_mm": 1044.813632965088,
+            "off_hand_clearance_mm": 924.4068145751953,
+            "apron_centre_offset_mm": 2.8512622229754925,
+            "max_lace_distance_mm": 21.48524485528469,
+            "tail_return_gap_mm": 3.713872516527772
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0002644503638293827,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 617.0641183853149,
+            "yaw_degrees": -5.828934866128622,
+            "hammer_head_height_mm": 1040.5240058898926,
+            "off_hand_clearance_mm": 930.0868988037109,
+            "apron_centre_offset_mm": 2.8537430334836245,
+            "max_lace_distance_mm": 21.484805271029472,
+            "tail_return_gap_mm": 3.6966886837035418
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.000155148995872878,
+            "left_boot_lift_mm": 150.82672238349915,
+            "left_knee_height_mm": 618.3699369430542,
+            "yaw_degrees": -5.555378746220145,
+            "hammer_head_height_mm": 1036.6406440734863,
+            "off_hand_clearance_mm": 935.1790428161621,
+            "apron_centre_offset_mm": 2.8563463129103184,
+            "max_lace_distance_mm": 21.484242752194405,
+            "tail_return_gap_mm": 3.6834380589425564
+          },
+          {
+            "frame": 56,
+            "floor_mm": -3.3841871527329204e-05,
+            "left_boot_lift_mm": 150.8268117904663,
+            "left_knee_height_mm": 619.6086406707764,
+            "yaw_degrees": -5.202181558048858,
+            "hammer_head_height_mm": 1033.1840515136719,
+            "off_hand_clearance_mm": 939.6921873092651,
+            "apron_centre_offset_mm": 2.859011059626937,
+            "max_lace_distance_mm": 21.48345671594143,
+            "tail_return_gap_mm": 3.6742936354130507
+          },
+          {
+            "frame": 57,
+            "floor_mm": -1.346484168607276e-05,
+            "left_boot_lift_mm": 150.82690119743347,
+            "left_knee_height_mm": 620.7659244537354,
+            "yaw_degrees": -4.7725994342735305,
+            "hammer_head_height_mm": 1030.1616191864014,
+            "off_hand_clearance_mm": 943.6470746994019,
+            "apron_centre_offset_mm": 2.8617032803595066,
+            "max_lace_distance_mm": 21.48258313536644,
+            "tail_return_gap_mm": 3.669083584100008
+          },
+          {
+            "frame": 58,
+            "floor_mm": 2.3250777303474024e-05,
+            "left_boot_lift_mm": 150.82690119743347,
+            "left_knee_height_mm": 621.8276023864746,
+            "yaw_degrees": -4.270404477383221,
+            "hammer_head_height_mm": 1027.5661945343018,
+            "off_hand_clearance_mm": 947.0723152160645,
+            "apron_centre_offset_mm": 2.8644349658861756,
+            "max_lace_distance_mm": 21.48166485130787,
+            "tail_return_gap_mm": 3.6679022014141083
+          },
+          {
+            "frame": 59,
+            "floor_mm": 8.634270898255636e-05,
+            "left_boot_lift_mm": 150.82690119743347,
+            "left_knee_height_mm": 622.7802038192749,
+            "yaw_degrees": -3.699985073128247,
+            "hammer_head_height_mm": 1025.3790616989136,
+            "off_hand_clearance_mm": 950.000810623169,
+            "apron_centre_offset_mm": 2.8670839965343475,
+            "max_lace_distance_mm": 21.480603143572807,
+            "tail_return_gap_mm": 3.670866833999753
+          },
+          {
+            "frame": 60,
+            "floor_mm": 4.067413783559459e-05,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 623.6105561256409,
+            "yaw_degrees": -3.0660043692578838,
+            "hammer_head_height_mm": 1023.5704183578491,
+            "off_hand_clearance_mm": 952.4695158004761,
+            "apron_centre_offset_mm": 2.8696919325739145,
+            "max_lace_distance_mm": 21.479494869709015,
+            "tail_return_gap_mm": 3.6781008820980787
+          },
+          {
+            "frame": 61,
+            "floor_mm": 1.3274387811179622e-05,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 624.3062019348145,
+            "yaw_degrees": -2.373575538795019,
+            "hammer_head_height_mm": 1022.1010446548462,
+            "off_hand_clearance_mm": 954.5118093490601,
+            "apron_centre_offset_mm": 2.8721213748212904,
+            "max_lace_distance_mm": 21.478306502103806,
+            "tail_return_gap_mm": 3.6895156372338533
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00011903011909453198,
+            "left_boot_lift_mm": 150.82693099975586,
+            "left_knee_height_mm": 624.855637550354,
+            "yaw_degrees": -1.6280628772122703,
+            "hammer_head_height_mm": 1020.9305286407471,
+            "off_hand_clearance_mm": 956.1594009399414,
+            "apron_centre_offset_mm": 2.874294892535545,
+            "max_lace_distance_mm": 21.477073431015015,
+            "tail_return_gap_mm": 3.70552740059793
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.0002140908463843516,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 625.247597694397,
+            "yaw_degrees": -0.8349673424468526,
+            "hammer_head_height_mm": 1020.0141668319702,
+            "off_hand_clearance_mm": 957.4382781982422,
+            "apron_centre_offset_mm": 2.8760601744579617,
+            "max_lace_distance_mm": 21.475808694958687,
+            "tail_return_gap_mm": 3.725731046870351
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0001336850061761652,
+            "left_boot_lift_mm": 150.82696080207825,
+            "left_knee_height_mm": 625.4709959030151,
+            "yaw_degrees": 0.0,
+            "hammer_head_height_mm": 1019.3151235580444,
+            "off_hand_clearance_mm": 958.3666801452637,
+            "apron_centre_offset_mm": 2.8773546298987984,
+            "max_lace_distance_mm": 21.47447317838669,
+            "tail_return_gap_mm": 3.750367322936654
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -5e-05,
+            0.00031
+          ],
+          "left_boot_lift_mm": [
+            150.82675,
+            150.82711
+          ],
+          "left_knee_height_mm": [
+            624.07625,
+            626.82813
+          ],
+          "yaw_degrees": [
+            -8.69982,
+            8.69428
+          ],
+          "hammer_head_height_mm": [
+            1007.93028,
+            1026.42155
+          ],
+          "off_hand_clearance_mm": [
+            941.41262,
+            981.15389
+          ],
+          "apron_centre_offset_mm": [
+            2.87011,
+            2.892
+          ],
+          "max_lace_distance_mm": [
+            21.45854,
+            21.48587
+          ],
+          "tail_return_gap_mm": [
+            3.24406,
+            4.51916
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00121,
+            4.87332
+          ],
+          "left_boot_lift_mm": [
+            150.82595,
+            336.45651
+          ],
+          "left_knee_height_mm": [
+            561.07539,
+            744.80337
+          ],
+          "yaw_degrees": [
+            -8.65456,
+            8.61123
+          ],
+          "hammer_head_height_mm": [
+            879.31794,
+            1235.71873
+          ],
+          "off_hand_clearance_mm": [
+            879.33998,
+            1129.49185
+          ],
+          "apron_centre_offset_mm": [
+            2.76396,
+            2.81784
+          ],
+          "max_lace_distance_mm": [
+            21.44646,
+            21.50089
+          ],
+          "tail_return_gap_mm": [
+            3.23308,
+            4.53884
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00011,
+            0.00054
+          ],
+          "left_boot_lift_mm": [
+            150.82675,
+            245.09321
+          ],
+          "left_knee_height_mm": [
+            574.08094,
+            645.11001
+          ],
+          "yaw_degrees": [
+            0.0,
+            90.00001
+          ],
+          "hammer_head_height_mm": [
+            964.80906,
+            1020.78795
+          ],
+          "off_hand_clearance_mm": [
+            941.43705,
+            981.09918
+          ],
+          "apron_centre_offset_mm": [
+            0.39066,
+            295.1497
+          ],
+          "max_lace_distance_mm": [
+            21.45859,
+            21.48591
+          ],
+          "tail_return_gap_mm": [
+            3.24404,
+            4.51915
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00086,
+            0.00017
+          ],
+          "left_boot_lift_mm": [
+            150.82619,
+            254.36723
+          ],
+          "left_knee_height_mm": [
+            588.41455,
+            688.06082
+          ],
+          "yaw_degrees": [
+            -8.64969,
+            8.63414
+          ],
+          "hammer_head_height_mm": [
+            886.86222,
+            1073.74763
+          ],
+          "off_hand_clearance_mm": [
+            919.78132,
+            1056.74975
+          ],
+          "apron_centre_offset_mm": [
+            2.7947,
+            2.85711
+          ],
+          "max_lace_distance_mm": [
+            21.44648,
+            21.50098
+          ],
+          "tail_return_gap_mm": [
+            3.51598,
+            4.9091
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, hammer proxy, cuff lacing distance and apron alignment; not a live solver"
+  },
+  "40m": {
+    "sha256": "30a67e696dee293abf02d368f6cb07c8c3b2d21036b424c6e3f11937b40b3095",
+    "triangles_by_section": {
+      "Left lacing": 63,
+      "Right paw": 156,
+      "Soot black tail": 80,
+      "apron closure": 127,
+      "trousers": 244,
+      "Right lacing": 63,
+      "Left paw": 156,
+      "Left forge sleeve": 210,
+      "Right forge sleeve": 210,
+      "paw": 312,
+      "Long sash fall": 144,
+      "apron return": 368,
+      "Hammer apron": 224
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_832_strike": {
+        "frames": 65,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.0007,
+            0.00159
+          ],
+          "left_boot_lift_mm": [
+            150.8262,
+            150.82699
+          ],
+          "left_knee_height_mm": [
+            598.29229,
+            626.63764
+          ],
+          "yaw_degrees": [
+            -6.15013,
+            8.69837
+          ],
+          "hammer_head_height_mm": [
+            1019.31512,
+            2235.25548
+          ],
+          "off_hand_clearance_mm": [
+            789.80528,
+            1195.71929
+          ],
+          "apron_centre_offset_mm": [
+            1.27174,
+            1.27775
+          ],
+          "max_lace_distance_mm": [
+            20.65871,
+            21.10364
+          ],
+          "tail_return_gap_mm": [
+            3.61392,
+            6.30938
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0014054849089006893,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 625.4710555076599,
+            "yaw_degrees": 9.844572054497092e-07,
+            "hammer_head_height_mm": 1019.3151235580444,
+            "off_hand_clearance_mm": 958.3538055419922,
+            "apron_centre_offset_mm": 1.2757331161057373,
+            "max_lace_distance_mm": 21.03191614151001,
+            "tail_return_gap_mm": 3.7340004928410053
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.0014630122677772306,
+            "left_boot_lift_mm": 150.82696080207825,
+            "left_knee_height_mm": 625.6064772605896,
+            "yaw_degrees": 0.8526018696458936,
+            "hammer_head_height_mm": 1031.6740274429321,
+            "off_hand_clearance_mm": 962.5329256057739,
+            "apron_centre_offset_mm": 1.2758792727254331,
+            "max_lace_distance_mm": 21.037708967924118,
+            "tail_return_gap_mm": 3.629503306001425
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.001414566213497892,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 625.7402300834656,
+            "yaw_degrees": 1.6969504480947075,
+            "hammer_head_height_mm": 1069.6721076965332,
+            "off_hand_clearance_mm": 973.6501455307007,
+            "apron_centre_offset_mm": 1.276039402000606,
+            "max_lace_distance_mm": 21.04358561336994,
+            "tail_return_gap_mm": 3.613921580836177
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.0012254695320734754,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 625.8702874183655,
+            "yaw_degrees": 2.5249770919901433,
+            "hammer_head_height_mm": 1134.488582611084,
+            "off_hand_clearance_mm": 992.4291849136353,
+            "apron_centre_offset_mm": 1.2761382386088371,
+            "max_lace_distance_mm": 21.049372851848602,
+            "tail_return_gap_mm": 3.71224875561893
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.0012786620118276915,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 625.9949207305908,
+            "yaw_degrees": 3.32876509694892,
+            "hammer_head_height_mm": 1227.3398637771606,
+            "off_hand_clearance_mm": 1019.3803787231445,
+            "apron_centre_offset_mm": 1.2763533741235733,
+            "max_lace_distance_mm": 21.05524204671383,
+            "tail_return_gap_mm": 3.936152905225754
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0013894255062041339,
+            "left_boot_lift_mm": 150.82693099975586,
+            "left_knee_height_mm": 626.1120438575745,
+            "yaw_degrees": 4.100583259172137,
+            "hammer_head_height_mm": 1347.0962047576904,
+            "off_hand_clearance_mm": 1039.2412424087524,
+            "apron_centre_offset_mm": 1.2765205465257168,
+            "max_lace_distance_mm": 21.061044186353683,
+            "tail_return_gap_mm": 4.281359259039164
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.0014777160686207935,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 626.2195706367493,
+            "yaw_degrees": 4.832922652719557,
+            "hammer_head_height_mm": 1488.7046813964844,
+            "off_hand_clearance_mm": 1061.8839740753174,
+            "apron_centre_offset_mm": 1.276638824492693,
+            "max_lace_distance_mm": 21.06647938489914,
+            "tail_return_gap_mm": 4.3647876009345055
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.0013823782865074463,
+            "left_boot_lift_mm": 150.82690119743347,
+            "left_knee_height_mm": 626.316249370575,
+            "yaw_degrees": 5.518825054029572,
+            "hammer_head_height_mm": 1642.8829431533813,
+            "off_hand_clearance_mm": 1086.6960763931274,
+            "apron_centre_offset_mm": 1.2767817825078964,
+            "max_lace_distance_mm": 21.071890369057655,
+            "tail_return_gap_mm": 4.462576005607843
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.0014267977803683607,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 626.4007687568665,
+            "yaw_degrees": 6.151541581367043,
+            "hammer_head_height_mm": 1797.2689867019653,
+            "off_hand_clearance_mm": 1111.673879623413,
+            "apron_centre_offset_mm": 1.2769214808940887,
+            "max_lace_distance_mm": 21.076908335089684,
+            "tail_return_gap_mm": 4.544160794466734
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.0011233246368647087,
+            "left_boot_lift_mm": 150.82669258117676,
+            "left_knee_height_mm": 626.4720559120178,
+            "yaw_degrees": 6.72499189720157,
+            "hammer_head_height_mm": 1938.7598037719727,
+            "off_hand_clearance_mm": 1134.9066972732544,
+            "apron_centre_offset_mm": 1.2770546600222588,
+            "max_lace_distance_mm": 21.08166739344597,
+            "tail_return_gap_mm": 4.501617513597012
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.0011857532626891043,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 626.5302300453186,
+            "yaw_degrees": 7.233580670383214,
+            "hammer_head_height_mm": 2056.2798976898193,
+            "off_hand_clearance_mm": 1154.9376726150513,
+            "apron_centre_offset_mm": 1.2771803885698318,
+            "max_lace_distance_mm": 21.086161956191063,
+            "tail_return_gap_mm": 4.593828227370977
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0015872947187745012,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 626.575231552124,
+            "yaw_degrees": 7.672438230313175,
+            "hammer_head_height_mm": 2143.0838108062744,
+            "off_hand_clearance_mm": 1170.9419965744019,
+            "apron_centre_offset_mm": 1.2773126363754272,
+            "max_lace_distance_mm": 21.090025082230568,
+            "tail_return_gap_mm": 4.808297380805016
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.0013318549463292584,
+            "left_boot_lift_mm": 150.82693099975586,
+            "left_knee_height_mm": 626.6070604324341,
+            "yaw_degrees": 8.037298754626361,
+            "hammer_head_height_mm": 2197.8445053100586,
+            "off_hand_clearance_mm": 1182.700800895691,
+            "apron_centre_offset_mm": 1.2773945927619934,
+            "max_lace_distance_mm": 21.093640476465225,
+            "tail_return_gap_mm": 5.113579332828522
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.0013014171145186992,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 626.6270279884338,
+            "yaw_degrees": 8.324672446143317,
+            "hammer_head_height_mm": 2224.315404891968,
+            "off_hand_clearance_mm": 1190.4448747634888,
+            "apron_centre_offset_mm": 1.2775063514709473,
+            "max_lace_distance_mm": 21.09660394489765,
+            "tail_return_gap_mm": 5.25947380810976
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.001427914185114787,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 626.6366839408875,
+            "yaw_degrees": 8.531799343320651,
+            "hammer_head_height_mm": 2229.8619747161865,
+            "off_hand_clearance_mm": 1194.6336507797241,
+            "apron_centre_offset_mm": 1.2775417417287827,
+            "max_lace_distance_mm": 21.0992731153965,
+            "tail_return_gap_mm": 5.404310766607523
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.0013654860140377423,
+            "left_boot_lift_mm": 150.82690119743347,
+            "left_knee_height_mm": 626.6376376152039,
+            "yaw_degrees": 8.656739312734429,
+            "hammer_head_height_mm": 2223.473072052002,
+            "off_hand_clearance_mm": 1195.719289779663,
+            "apron_centre_offset_mm": 1.277664676308632,
+            "max_lace_distance_mm": 21.101215854287148,
+            "tail_return_gap_mm": 5.545539781451225
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.0014211502730177017,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 626.6317367553711,
+            "yaw_degrees": 8.698372015501175,
+            "hammer_head_height_mm": 2213.878631591797,
+            "off_hand_clearance_mm": 1193.9284086227417,
+            "apron_centre_offset_mm": 1.2777019292116165,
+            "max_lace_distance_mm": 21.10269106924534,
+            "tail_return_gap_mm": 5.680600646883249
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.0014819822808931349,
+            "left_boot_lift_mm": 150.82693099975586,
+            "left_knee_height_mm": 626.6204714775085,
+            "yaw_degrees": 8.656332284163343,
+            "hammer_head_height_mm": 2208.0459594726562,
+            "off_hand_clearance_mm": 1189.0310525894165,
+            "apron_centre_offset_mm": 1.2777503579854965,
+            "max_lace_distance_mm": 21.103644743561745,
+            "tail_return_gap_mm": 5.807153880596161
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.0013320952803042019,
+            "left_boot_lift_mm": 150.8268117904663,
+            "left_knee_height_mm": 626.4585852622986,
+            "yaw_degrees": 8.566093665611088,
+            "hammer_head_height_mm": 2210.547685623169,
+            "off_hand_clearance_mm": 1180.531907081604,
+            "apron_centre_offset_mm": 1.2776628136634827,
+            "max_lace_distance_mm": 21.10116370022297,
+            "tail_return_gap_mm": 5.923085380345583
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.0013266019323054934,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 625.7573962211609,
+            "yaw_degrees": 8.513794793731245,
+            "hammer_head_height_mm": 2221.379518508911,
+            "off_hand_clearance_mm": 1168.259310722351,
+            "apron_centre_offset_mm": 1.2771990150213242,
+            "max_lace_distance_mm": 21.088851615786552,
+            "tail_return_gap_mm": 6.026456132531166
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.001293803734370158,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 624.5078444480896,
+            "yaw_degrees": 8.486735316118592,
+            "hammer_head_height_mm": 2233.212947845459,
+            "off_hand_clearance_mm": 1150.8635759353638,
+            "apron_centre_offset_mm": 1.276480033993721,
+            "max_lace_distance_mm": 21.067632362246513,
+            "tail_return_gap_mm": 6.115601863712072
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.0012578732366819168,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 622.7574944496155,
+            "yaw_degrees": 8.467169555031951,
+            "hammer_head_height_mm": 2235.255479812622,
+            "off_hand_clearance_mm": 1127.044129371643,
+            "apron_centre_offset_mm": 1.2757442891597748,
+            "max_lace_distance_mm": 21.039161831140518,
+            "tail_return_gap_mm": 6.189127452671528
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.0013410226529231295,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 620.585560798645,
+            "yaw_degrees": 8.438514471918445,
+            "hammer_head_height_mm": 2215.2249813079834,
+            "off_hand_clearance_mm": 1096.176552772522,
+            "apron_centre_offset_mm": 1.27495639026165,
+            "max_lace_distance_mm": 21.004904061555862,
+            "tail_return_gap_mm": 6.245983298867941
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.0011008960427716374,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 618.0868744850159,
+            "yaw_degrees": 8.385862636474956,
+            "hammer_head_height_mm": 2162.165880203247,
+            "off_hand_clearance_mm": 1058.8199377059937,
+            "apron_centre_offset_mm": 1.2743016704916954,
+            "max_lace_distance_mm": 20.966852083802223,
+            "tail_return_gap_mm": 6.285205017775297
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.0011448535133240512,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 615.3651475906372,
+            "yaw_degrees": 8.296027329028906,
+            "hammer_head_height_mm": 2069.8750019073486,
+            "off_hand_clearance_mm": 1017.0175313949585,
+            "apron_centre_offset_mm": 1.2736991047859192,
+            "max_lace_distance_mm": 20.925957709550858,
+            "tail_return_gap_mm": 6.306419149041176
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.001163891511168913,
+            "left_boot_lift_mm": 150.8266031742096,
+            "left_knee_height_mm": 612.5277876853943,
+            "yaw_degrees": 8.157590353885503,
+            "hammer_head_height_mm": 1939.6742582321167,
+            "off_hand_clearance_mm": 974.2023229598999,
+            "apron_centre_offset_mm": 1.2731789611279964,
+            "max_lace_distance_mm": 20.88436484336853,
+            "tail_return_gap_mm": 6.309383548796177
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.0011771965091611492,
+            "left_boot_lift_mm": 150.82664787769318,
+            "left_knee_height_mm": 609.6853017807007,
+            "yaw_degrees": 7.960435821223548,
+            "hammer_head_height_mm": 1781.1362743377686,
+            "off_hand_clearance_mm": 934.5943212509155,
+            "apron_centre_offset_mm": 1.2728190049529076,
+            "max_lace_distance_mm": 20.842881873250008,
+            "tail_return_gap_mm": 6.2941936776041985
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.0009952061645890353,
+            "left_boot_lift_mm": 150.82652866840363,
+            "left_knee_height_mm": 606.9489121437073,
+            "yaw_degrees": 7.695385435334261,
+            "hammer_head_height_mm": 1610.122561454773,
+            "off_hand_clearance_mm": 889.5729660987854,
+            "apron_centre_offset_mm": 1.2724959160550497,
+            "max_lace_distance_mm": 20.8034235984087,
+            "tail_return_gap_mm": 6.261227652430534
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.0009420141395821702,
+            "left_boot_lift_mm": 150.826558470726,
+            "left_knee_height_mm": 604.431688785553,
+            "yaw_degrees": 7.35316451903581,
+            "hammer_head_height_mm": 1444.8262453079224,
+            "off_hand_clearance_mm": 848.2036471366882,
+            "apron_centre_offset_mm": 1.2722488027065992,
+            "max_lace_distance_mm": 20.7672156393528,
+            "tail_return_gap_mm": 6.211227271705866
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.0008180147688108264,
+            "left_boot_lift_mm": 150.82620084285736,
+            "left_knee_height_mm": 602.2458672523499,
+            "yaw_degrees": 6.9241464354560565,
+            "hammer_head_height_mm": 1301.5680313110352,
+            "off_hand_clearance_mm": 819.3786025047302,
+            "apron_centre_offset_mm": 1.2720562517642975,
+            "max_lace_distance_mm": 20.73562704026699,
+            "tail_return_gap_mm": 6.145200692117214
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.0007830453796486836,
+            "left_boot_lift_mm": 150.8263200521469,
+            "left_knee_height_mm": 600.5049347877502,
+            "yaw_degrees": 6.397482533614507,
+            "hammer_head_height_mm": 1192.15726852417,
+            "off_hand_clearance_mm": 801.0489225387573,
+            "apron_centre_offset_mm": 1.2719575315713882,
+            "max_lace_distance_mm": 20.70990763604641,
+            "tail_return_gap_mm": 6.064495537430048
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.0008081444775598357,
+            "left_boot_lift_mm": 150.82649886608124,
+            "left_knee_height_mm": 599.3205904960632,
+            "yaw_degrees": 5.760748210852081,
+            "hammer_head_height_mm": 1123.795986175537,
+            "off_hand_clearance_mm": 792.4588799476624,
+            "apron_centre_offset_mm": 1.2718858197331429,
+            "max_lace_distance_mm": 20.69142460823059,
+            "tail_return_gap_mm": 5.9706722386181355
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.0009391042112838477,
+            "left_boot_lift_mm": 150.8263200521469,
+            "left_knee_height_mm": 598.803460597992,
+            "yaw_degrees": 5.000002771869338,
+            "hammer_head_height_mm": 1101.308822631836,
+            "off_hand_clearance_mm": 789.805281162262,
+            "apron_centre_offset_mm": 1.2718569487333298,
+            "max_lace_distance_mm": 20.681291818618774,
+            "tail_return_gap_mm": 5.86558785289526
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0008116464869090123,
+            "left_boot_lift_mm": 150.82643926143646,
+            "left_knee_height_mm": 598.6567139625549,
+            "yaw_degrees": 4.173123165771397,
+            "hammer_head_height_mm": 1103.448510169983,
+            "off_hand_clearance_mm": 789.9033904075623,
+            "apron_centre_offset_mm": 1.271842047572136,
+            "max_lace_distance_mm": 20.676027983427048,
+            "tail_return_gap_mm": 5.751276854425669
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.0007406601980619598,
+            "left_boot_lift_mm": 150.82646906375885,
+            "left_knee_height_mm": 598.5114574432373,
+            "yaw_degrees": 3.3534082453310567,
+            "hammer_head_height_mm": 1105.5974960327148,
+            "off_hand_clearance_mm": 791.1923408508301,
+            "apron_centre_offset_mm": 1.2717973440885544,
+            "max_lace_distance_mm": 20.670758560299873,
+            "tail_return_gap_mm": 5.630084313452244
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.000737226855562767,
+            "left_boot_lift_mm": 150.82629024982452,
+            "left_knee_height_mm": 598.3688235282898,
+            "yaw_degrees": 2.548784636504299,
+            "hammer_head_height_mm": 1107.733964920044,
+            "off_hand_clearance_mm": 793.6885237693787,
+            "apron_centre_offset_mm": 1.2717973440885544,
+            "max_lace_distance_mm": 20.665282383561134,
+            "tail_return_gap_mm": 5.504342261701822
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.0008535262168152258,
+            "left_boot_lift_mm": 150.8263498544693,
+            "left_knee_height_mm": 598.2922911643982,
+            "yaw_degrees": 1.7552558587376321,
+            "hammer_head_height_mm": 1109.5136404037476,
+            "off_hand_clearance_mm": 797.3547458648682,
+            "apron_centre_offset_mm": 1.2718075886368752,
+            "max_lace_distance_mm": 20.660756155848503,
+            "tail_return_gap_mm": 5.376619752496481
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.0009453190159547376,
+            "left_boot_lift_mm": 150.82646906375885,
+            "left_knee_height_mm": 598.4036922454834,
+            "yaw_degrees": 0.9570922840055076,
+            "hammer_head_height_mm": 1110.273838043213,
+            "off_hand_clearance_mm": 802.0297169685364,
+            "apron_centre_offset_mm": 1.2717582285404205,
+            "max_lace_distance_mm": 20.6587091088295,
+            "tail_return_gap_mm": 5.249352194368839
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.0007396558885375271,
+            "left_boot_lift_mm": 150.82623064517975,
+            "left_knee_height_mm": 598.6939072608948,
+            "yaw_degrees": 0.16287002024917605,
+            "hammer_head_height_mm": 1110.0425720214844,
+            "off_hand_clearance_mm": 807.614254951477,
+            "apron_centre_offset_mm": 1.271781511604786,
+            "max_lace_distance_mm": 20.659111440181732,
+            "tail_return_gap_mm": 5.004858132451773
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.0006986517746554455,
+            "left_boot_lift_mm": 150.8263796567917,
+            "left_knee_height_mm": 599.1509556770325,
+            "yaw_degrees": -0.6183647436872056,
+            "hammer_head_height_mm": 1108.8789701461792,
+            "off_hand_clearance_mm": 814.0082836151123,
+            "apron_centre_offset_mm": 1.2718001380562782,
+            "max_lace_distance_mm": 20.661672577261925,
+            "tail_return_gap_mm": 4.836936015635729
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.0009543998658045894,
+            "left_boot_lift_mm": 150.82649886608124,
+            "left_knee_height_mm": 599.7620224952698,
+            "yaw_degrees": -1.3775510643717033,
+            "hammer_head_height_mm": 1106.8546772003174,
+            "off_hand_clearance_mm": 821.1072564125061,
+            "apron_centre_offset_mm": 1.271778717637062,
+            "max_lace_distance_mm": 20.666522905230522,
+            "tail_return_gap_mm": 4.786377772688866
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.001045404133037664,
+            "left_boot_lift_mm": 150.82652866840363,
+            "left_knee_height_mm": 600.5142331123352,
+            "yaw_degrees": -2.1060175587818035,
+            "hammer_head_height_mm": 1104.0503978729248,
+            "off_hand_clearance_mm": 828.7992358207703,
+            "apron_centre_offset_mm": 1.2717749923467636,
+            "max_lace_distance_mm": 20.67340724170208,
+            "tail_return_gap_mm": 4.791193641722202
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.0009963478078134358,
+            "left_boot_lift_mm": 150.8265882730484,
+            "left_knee_height_mm": 601.3947129249573,
+            "yaw_degrees": -2.7953656811894816,
+            "hammer_head_height_mm": 1100.5561351776123,
+            "off_hand_clearance_mm": 836.9684100151062,
+            "apron_centre_offset_mm": 1.2717414647340775,
+            "max_lace_distance_mm": 20.682182163000107,
+            "tail_return_gap_mm": 4.698789678514004
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0008112085652101086,
+            "left_boot_lift_mm": 150.8263200521469,
+            "left_knee_height_mm": 602.3902297019958,
+            "yaw_degrees": -3.437699821057778,
+            "hammer_head_height_mm": 1096.466064453125,
+            "off_hand_clearance_mm": 845.4921722412109,
+            "apron_centre_offset_mm": 1.271796878427267,
+            "max_lace_distance_mm": 20.692594349384308,
+            "tail_return_gap_mm": 4.617481958121061
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.000900023223948665,
+            "left_boot_lift_mm": 150.826558470726,
+            "left_knee_height_mm": 603.4882664680481,
+            "yaw_degrees": -4.025648875243967,
+            "hammer_head_height_mm": 1091.8809175491333,
+            "off_hand_clearance_mm": 854.2468428611755,
+            "apron_centre_offset_mm": 1.2718276120722294,
+            "max_lace_distance_mm": 20.704708993434906,
+            "tail_return_gap_mm": 4.506493918597698
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0007251062470459146,
+            "left_boot_lift_mm": 150.82640945911407,
+            "left_knee_height_mm": 604.6745777130127,
+            "yaw_degrees": -4.552465874670344,
+            "hammer_head_height_mm": 1086.9017839431763,
+            "off_hand_clearance_mm": 863.1077289581299,
+            "apron_centre_offset_mm": 1.271866261959076,
+            "max_lace_distance_mm": 20.718470215797424,
+            "tail_return_gap_mm": 4.1886442340910435
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.000966150764725171,
+            "left_boot_lift_mm": 150.826558470726,
+            "left_knee_height_mm": 605.9363484382629,
+            "yaw_degrees": -5.012099086783424,
+            "hammer_head_height_mm": 1081.6341638565063,
+            "off_hand_clearance_mm": 871.9530582427979,
+            "apron_centre_offset_mm": 1.2718616053462029,
+            "max_lace_distance_mm": 20.733267068862915,
+            "tail_return_gap_mm": 3.9827860891819
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.0008799374882073607,
+            "left_boot_lift_mm": 150.82652866840363,
+            "left_knee_height_mm": 607.2596907615662,
+            "yaw_degrees": -5.399310230334251,
+            "hammer_head_height_mm": 1076.1804580688477,
+            "off_hand_clearance_mm": 880.6666612625122,
+            "apron_centre_offset_mm": 1.2719756923615932,
+            "max_lace_distance_mm": 20.74957638978958,
+            "tail_return_gap_mm": 3.889316925778985
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.001068510755430907,
+            "left_boot_lift_mm": 150.8265882730484,
+            "left_knee_height_mm": 608.6305975914001,
+            "yaw_degrees": -5.709757643841124,
+            "hammer_head_height_mm": 1070.6417560577393,
+            "off_hand_clearance_mm": 889.141845703125,
+            "apron_centre_offset_mm": 1.2719808146357536,
+            "max_lace_distance_mm": 20.766744390130043,
+            "tail_return_gap_mm": 3.8959255907684565
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.001201899522129679,
+            "left_boot_lift_mm": 150.82664787769318,
+            "left_knee_height_mm": 610.035240650177,
+            "yaw_degrees": -5.939946796061429,
+            "hammer_head_height_mm": 1065.1148557662964,
+            "off_hand_clearance_mm": 897.2825288772583,
+            "apron_centre_offset_mm": 1.2720548547804356,
+            "max_lace_distance_mm": 20.78516222536564,
+            "tail_return_gap_mm": 3.9798766374588013
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0011301060567348031,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 611.4594340324402,
+            "yaw_degrees": -6.087293240994471,
+            "hammer_head_height_mm": 1059.6909523010254,
+            "off_hand_clearance_mm": 905.0077080726624,
+            "apron_centre_offset_mm": 1.2722066603600979,
+            "max_lace_distance_mm": 20.80387994647026,
+            "tail_return_gap_mm": 4.114133305847645
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0011214626738365041,
+            "left_boot_lift_mm": 150.8265733718872,
+            "left_knee_height_mm": 612.888753414154,
+            "yaw_degrees": -6.150127886250533,
+            "hammer_head_height_mm": 1054.4521808624268,
+            "off_hand_clearance_mm": 912.2504472732544,
+            "apron_centre_offset_mm": 1.2723016552627087,
+            "max_lace_distance_mm": 20.823366940021515,
+            "tail_return_gap_mm": 4.272200632840395
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.0012706284451269312,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 614.3091320991516,
+            "yaw_degrees": -6.1277532870903055,
+            "hammer_head_height_mm": 1049.4728088378906,
+            "off_hand_clearance_mm": 918.9616322517395,
+            "apron_centre_offset_mm": 1.2724546249955893,
+            "max_lace_distance_mm": 20.843101665377617,
+            "tail_return_gap_mm": 4.300211556255817
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.001214088115375489,
+            "left_boot_lift_mm": 150.82678198814392,
+            "left_knee_height_mm": 615.7058477401733,
+            "yaw_degrees": -6.020350633279662,
+            "hammer_head_height_mm": 1044.8135137557983,
+            "off_hand_clearance_mm": 925.1084804534912,
+            "apron_centre_offset_mm": 1.272618304938078,
+            "max_lace_distance_mm": 20.863069221377373,
+            "tail_return_gap_mm": 4.285584203898907
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0011227755294385133,
+            "left_boot_lift_mm": 150.8266031742096,
+            "left_knee_height_mm": 617.0642375946045,
+            "yaw_degrees": -5.82893682490824,
+            "hammer_head_height_mm": 1040.5241250991821,
+            "off_hand_clearance_mm": 930.6729316711426,
+            "apron_centre_offset_mm": 1.272834138944745,
+            "max_lace_distance_mm": 20.883148536086082,
+            "tail_return_gap_mm": 4.269903525710106
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.0011871522929141065,
+            "left_boot_lift_mm": 150.82663297653198,
+            "left_knee_height_mm": 618.369996547699,
+            "yaw_degrees": -5.555378746220145,
+            "hammer_head_height_mm": 1036.6405248641968,
+            "off_hand_clearance_mm": 935.6545686721802,
+            "apron_centre_offset_mm": 1.2730681337416172,
+            "max_lace_distance_mm": 20.902851596474648,
+            "tail_return_gap_mm": 4.252379760146141
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.0011894269391632406,
+            "left_boot_lift_mm": 150.82669258117676,
+            "left_knee_height_mm": 619.6087002754211,
+            "yaw_degrees": -5.202183518870709,
+            "hammer_head_height_mm": 1033.1839323043823,
+            "off_hand_clearance_mm": 940.0634050369263,
+            "apron_centre_offset_mm": 1.2733337935060263,
+            "max_lace_distance_mm": 20.92212811112404,
+            "tail_return_gap_mm": 4.2327456176280975
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.0013461208254739176,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 620.7659840583801,
+            "yaw_degrees": -4.772597799810392,
+            "hammer_head_height_mm": 1030.1613807678223,
+            "off_hand_clearance_mm": 943.9222097396851,
+            "apron_centre_offset_mm": 1.2736269272863865,
+            "max_lace_distance_mm": 20.94075456261635,
+            "tail_return_gap_mm": 4.2111496441066265
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.001276953980777762,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 621.8276023864746,
+            "yaw_degrees": -4.270403495656562,
+            "hammer_head_height_mm": 1027.5661945343018,
+            "off_hand_clearance_mm": 947.2610235214233,
+            "apron_centre_offset_mm": 1.2739148223772645,
+            "max_lace_distance_mm": 20.958516746759415,
+            "tail_return_gap_mm": 4.188050050288439
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.0014349614048114745,
+            "left_boot_lift_mm": 150.8268117904663,
+            "left_knee_height_mm": 622.7802634239197,
+            "yaw_degrees": -3.6999833624317726,
+            "hammer_head_height_mm": 1025.3790616989136,
+            "off_hand_clearance_mm": 950.1150131225586,
+            "apron_centre_offset_mm": 1.2742690742015839,
+            "max_lace_distance_mm": 20.97507379949093,
+            "tail_return_gap_mm": 4.164338111877441
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.0014061201909498777,
+            "left_boot_lift_mm": 150.82678198814392,
+            "left_knee_height_mm": 623.6106157302856,
+            "yaw_degrees": -3.0660043692578838,
+            "hammer_head_height_mm": 1023.5702991485596,
+            "off_hand_clearance_mm": 952.5223255157471,
+            "apron_centre_offset_mm": 1.2745822314172983,
+            "max_lace_distance_mm": 20.99021151661873,
+            "tail_return_gap_mm": 4.141438752412796
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.0013192284313845448,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 624.3062615394592,
+            "yaw_degrees": -2.37357471826687,
+            "hammer_head_height_mm": 1022.1011638641357,
+            "off_hand_clearance_mm": 954.5189619064331,
+            "apron_centre_offset_mm": 1.2749106099363416,
+            "max_lace_distance_mm": 21.003780886530876,
+            "tail_return_gap_mm": 4.120903555303812
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.0014062743503018282,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 624.8556971549988,
+            "yaw_degrees": -1.628060797213606,
+            "hammer_head_height_mm": 1020.9305286407471,
+            "off_hand_clearance_mm": 956.1388969421387,
+            "apron_centre_offset_mm": 1.275236383662559,
+            "max_lace_distance_mm": 21.015411242842674,
+            "tail_return_gap_mm": 4.086483735591173
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.0015285909285012167,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 625.2476572990417,
+            "yaw_degrees": -0.8349673424468526,
+            "hammer_head_height_mm": 1020.0144052505493,
+            "off_hand_clearance_mm": 957.4100255966187,
+            "apron_centre_offset_mm": 1.2754966446664184,
+            "max_lace_distance_mm": 21.024899557232857,
+            "tail_return_gap_mm": 3.8962841499596834
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0014054849089006893,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 625.4710555076599,
+            "yaw_degrees": 9.844572054497092e-07,
+            "hammer_head_height_mm": 1019.3151235580444,
+            "off_hand_clearance_mm": 958.3538055419922,
+            "apron_centre_offset_mm": 1.2757331161057373,
+            "max_lace_distance_mm": 21.03191614151001,
+            "tail_return_gap_mm": 3.7340004928410053
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00119,
+            0.00158
+          ],
+          "left_boot_lift_mm": [
+            150.82669,
+            150.82702
+          ],
+          "left_knee_height_mm": [
+            624.07631,
+            626.82819
+          ],
+          "yaw_degrees": [
+            -8.69982,
+            8.69429
+          ],
+          "hammer_head_height_mm": [
+            1007.93004,
+            1026.42155
+          ],
+          "off_hand_clearance_mm": [
+            940.70654,
+            981.94485
+          ],
+          "apron_centre_offset_mm": [
+            1.27465,
+            1.27834
+          ],
+          "max_lace_distance_mm": [
+            20.98433,
+            21.10393
+          ],
+          "tail_return_gap_mm": [
+            3.60826,
+            6.30996
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00013,
+            5.35841
+          ],
+          "left_boot_lift_mm": [
+            150.82604,
+            336.45648
+          ],
+          "left_knee_height_mm": [
+            561.07527,
+            744.80343
+          ],
+          "yaw_degrees": [
+            -8.65456,
+            8.61124
+          ],
+          "hammer_head_height_mm": [
+            879.31818,
+            1235.71897
+          ],
+          "off_hand_clearance_mm": [
+            876.53838,
+            1126.88761
+          ],
+          "apron_centre_offset_mm": [
+            1.27195,
+            1.28097
+          ],
+          "max_lace_distance_mm": [
+            20.92635,
+            21.16397
+          ],
+          "tail_return_gap_mm": [
+            3.73403,
+            8.7821
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00125,
+            0.4859
+          ],
+          "left_boot_lift_mm": [
+            150.82671,
+            245.09311
+          ],
+          "left_knee_height_mm": [
+            574.081,
+            645.11013
+          ],
+          "yaw_degrees": [
+            0.0,
+            90.00001
+          ],
+          "hammer_head_height_mm": [
+            964.80912,
+            1020.78784
+          ],
+          "off_hand_clearance_mm": [
+            940.73336,
+            981.88834
+          ],
+          "apron_centre_offset_mm": [
+            0.7144,
+            297.96014
+          ],
+          "max_lace_distance_mm": [
+            20.98431,
+            21.10388
+          ],
+          "tail_return_gap_mm": [
+            3.60823,
+            6.31004
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.00044,
+            0.48552
+          ],
+          "left_boot_lift_mm": [
+            150.82625,
+            254.36711
+          ],
+          "left_knee_height_mm": [
+            588.41461,
+            688.06094
+          ],
+          "yaw_degrees": [
+            -8.64969,
+            8.63415
+          ],
+          "hammer_head_height_mm": [
+            886.86234,
+            1073.7474
+          ],
+          "off_hand_clearance_mm": [
+            917.52033,
+            1056.95801
+          ],
+          "apron_centre_offset_mm": [
+            1.27172,
+            1.27398
+          ],
+          "max_lace_distance_mm": [
+            20.92616,
+            21.16423
+          ],
+          "tail_return_gap_mm": [
+            3.62011,
+            6.30247
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, hammer proxy, cuff lacing distance and apron alignment; not a live solver"
+  },
+  "120m": {
+    "sha256": "01250e13609ec3b1d2e9e10c24fb7f504d748a30880b22dc3825ce968de3dc92",
+    "triangles_by_section": {
+      "Left lacing": 12,
+      "Right paw": 36,
+      "Soot black tail": 14,
+      "apron closure": 46,
+      "trousers": 80,
+      "Right lacing": 12,
+      "Left paw": 36,
+      "Left forge sleeve": 40,
+      "Right forge sleeve": 40,
+      "paw": 72,
+      "Long sash fall": 12,
+      "apron return": 48,
+      "Hammer apron": 36
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_832_strike": {
+        "frames": 65,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00133,
+            -0.00035
+          ],
+          "left_boot_lift_mm": [
+            150.8262,
+            150.82699
+          ],
+          "left_knee_height_mm": [
+            598.29229,
+            626.63764
+          ],
+          "yaw_degrees": [
+            -6.15013,
+            8.69837
+          ],
+          "hammer_head_height_mm": [
+            1019.31512,
+            2235.25548
+          ],
+          "off_hand_clearance_mm": [
+            835.76607,
+            1242.71302
+          ],
+          "apron_centre_offset_mm": [
+            0.0,
+            9e-05
+          ],
+          "max_lace_distance_mm": [
+            26.04328,
+            29.83181
+          ],
+          "tail_return_gap_mm": [
+            16.85338,
+            26.13151
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0005296824383549392,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 625.4710555076599,
+            "yaw_degrees": 9.844572054497092e-07,
+            "hammer_head_height_mm": 1019.3151235580444,
+            "off_hand_clearance_mm": 993.353533744812,
+            "apron_centre_offset_mm": 4.470630043940105e-05,
+            "max_lace_distance_mm": 26.18475630879402,
+            "tail_return_gap_mm": 18.558593466877937
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0004045152195431001,
+            "left_boot_lift_mm": 150.82696080207825,
+            "left_knee_height_mm": 625.6064772605896,
+            "yaw_degrees": 0.8526018696458936,
+            "hammer_head_height_mm": 1031.6740274429321,
+            "off_hand_clearance_mm": 996.5000629425049,
+            "apron_centre_offset_mm": 2.695014700293541e-05,
+            "max_lace_distance_mm": 26.171965524554253,
+            "tail_return_gap_mm": 18.91949214041233
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00046705741851837956,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 625.7402300834656,
+            "yaw_degrees": 1.6969504480947075,
+            "hammer_head_height_mm": 1069.6721076965332,
+            "off_hand_clearance_mm": 1004.5341730117798,
+            "apron_centre_offset_mm": 2.3166649043560028e-05,
+            "max_lace_distance_mm": 26.160828769207,
+            "tail_return_gap_mm": 19.305093213915825
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0005608010837931943,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 625.8702874183655,
+            "yaw_degrees": 2.5249770919901433,
+            "hammer_head_height_mm": 1134.488582611084,
+            "off_hand_clearance_mm": 1017.9416418075562,
+            "apron_centre_offset_mm": 3.259629011154175e-05,
+            "max_lace_distance_mm": 26.175107806921005,
+            "tail_return_gap_mm": 19.71198059618473
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0004955946906193276,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 625.9949207305908,
+            "yaw_degrees": 3.32876509694892,
+            "hammer_head_height_mm": 1227.3398637771606,
+            "off_hand_clearance_mm": 1037.0600700378418,
+            "apron_centre_offset_mm": 5.4016709327697754e-05,
+            "max_lace_distance_mm": 26.189809665083885,
+            "tail_return_gap_mm": 20.136483013629913
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00041342337908645277,
+            "left_boot_lift_mm": 150.82693099975586,
+            "left_knee_height_mm": 626.1120438575745,
+            "yaw_degrees": 4.100583259172137,
+            "hammer_head_height_mm": 1347.0962047576904,
+            "off_hand_clearance_mm": 1061.4880800247192,
+            "apron_centre_offset_mm": 5.727633833885193e-05,
+            "max_lace_distance_mm": 26.204876601696014,
+            "tail_return_gap_mm": 20.574524998664856
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0004911746600555489,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 626.2195706367493,
+            "yaw_degrees": 4.832922652719557,
+            "hammer_head_height_mm": 1488.7046813964844,
+            "off_hand_clearance_mm": 1089.8757457733154,
+            "apron_centre_offset_mm": 3.259629011154175e-06,
+            "max_lace_distance_mm": 26.220014318823814,
+            "tail_return_gap_mm": 21.022234112024307
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00044647111963058705,
+            "left_boot_lift_mm": 150.82690119743347,
+            "left_knee_height_mm": 626.316249370575,
+            "yaw_degrees": 5.518825054029572,
+            "hammer_head_height_mm": 1642.8829431533813,
+            "off_hand_clearance_mm": 1120.1184272766113,
+            "apron_centre_offset_mm": 5.029141902923584e-05,
+            "max_lace_distance_mm": 26.23545192182064,
+            "tail_return_gap_mm": 21.475160494446754
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00034598912179717445,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 626.4007687568665,
+            "yaw_degrees": 6.151541581367043,
+            "hammer_head_height_mm": 1797.2689867019653,
+            "off_hand_clearance_mm": 1149.8185873031616,
+            "apron_centre_offset_mm": 2.60770320892334e-05,
+            "max_lace_distance_mm": 26.25042013823986,
+            "tail_return_gap_mm": 21.92910388112068
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0006470683047155035,
+            "left_boot_lift_mm": 150.82669258117676,
+            "left_knee_height_mm": 626.4720559120178,
+            "yaw_degrees": 6.72499189720157,
+            "hammer_head_height_mm": 1938.7598037719727,
+            "off_hand_clearance_mm": 1176.80983543396,
+            "apron_centre_offset_mm": 2.514570951461792e-05,
+            "max_lace_distance_mm": 26.265203952789307,
+            "tail_return_gap_mm": 22.379692643880844
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0006039057325324393,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 626.5302300453186,
+            "yaw_degrees": 7.233580670383214,
+            "hammer_head_height_mm": 2056.2798976898193,
+            "off_hand_clearance_mm": 1199.536371231079,
+            "apron_centre_offset_mm": 3.166496753692627e-05,
+            "max_lace_distance_mm": 26.27924084663391,
+            "tail_return_gap_mm": 22.822465747594833
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.00035771790862781927,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 626.575231552124,
+            "yaw_degrees": 7.672438230313175,
+            "hammer_head_height_mm": 2143.0838108062744,
+            "off_hand_clearance_mm": 1217.2216653823853,
+            "apron_centre_offset_mm": 4.470348358154297e-05,
+            "max_lace_distance_mm": 26.292510330677032,
+            "tail_return_gap_mm": 23.25316146016121
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.0004406092273256945,
+            "left_boot_lift_mm": 150.82693099975586,
+            "left_knee_height_mm": 626.6070604324341,
+            "yaw_degrees": 8.037298754626361,
+            "hammer_head_height_mm": 2197.8445053100586,
+            "off_hand_clearance_mm": 1229.811716079712,
+            "apron_centre_offset_mm": 2.2351741790771484e-05,
+            "max_lace_distance_mm": 26.305019855499268,
+            "tail_return_gap_mm": 23.66746962070465
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0004976781724508328,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 626.6270279884338,
+            "yaw_degrees": 8.324672446143317,
+            "hammer_head_height_mm": 2224.315404891968,
+            "off_hand_clearance_mm": 1237.77596950531,
+            "apron_centre_offset_mm": 2.9802322387695312e-05,
+            "max_lace_distance_mm": 26.315776631236076,
+            "tail_return_gap_mm": 24.0612905472517
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00046627701522083953,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 626.6366839408875,
+            "yaw_degrees": 8.531799343320651,
+            "hammer_head_height_mm": 2229.8619747161865,
+            "off_hand_clearance_mm": 1241.8412446975708,
+            "apron_centre_offset_mm": 2.0489096641540527e-05,
+            "max_lace_distance_mm": 26.325171813368797,
+            "tail_return_gap_mm": 24.43053014576435
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00042994878413082915,
+            "left_boot_lift_mm": 150.82690119743347,
+            "left_knee_height_mm": 626.6376376152039,
+            "yaw_degrees": 8.656739312734429,
+            "hammer_head_height_mm": 2223.473072052002,
+            "off_hand_clearance_mm": 1242.7130222320557,
+            "apron_centre_offset_mm": 3.91155481338501e-05,
+            "max_lace_distance_mm": 26.332469657063484,
+            "tail_return_gap_mm": 24.77167546749115
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0003482393537979078,
+            "left_boot_lift_mm": 150.82699060440063,
+            "left_knee_height_mm": 626.6317367553711,
+            "yaw_degrees": 8.698372015501175,
+            "hammer_head_height_mm": 2213.878631591797,
+            "off_hand_clearance_mm": 1240.8222436904907,
+            "apron_centre_offset_mm": 1.6763806343078613e-05,
+            "max_lace_distance_mm": 26.337822899222374,
+            "tail_return_gap_mm": 25.080978870391846
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0003833258688246133,
+            "left_boot_lift_mm": 150.82693099975586,
+            "left_knee_height_mm": 626.6204714775085,
+            "yaw_degrees": 8.656332284163343,
+            "hammer_head_height_mm": 2208.0459594726562,
+            "off_hand_clearance_mm": 1236.064600944519,
+            "apron_centre_offset_mm": 2.0489096641540527e-05,
+            "max_lace_distance_mm": 26.340683922171593,
+            "tail_return_gap_mm": 25.35530924797058
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0005234419973021431,
+            "left_boot_lift_mm": 150.8268117904663,
+            "left_knee_height_mm": 626.4585852622986,
+            "yaw_degrees": 8.566093665611088,
+            "hammer_head_height_mm": 2210.547685623169,
+            "off_hand_clearance_mm": 1227.9825687408447,
+            "apron_centre_offset_mm": 7.450580596923828e-06,
+            "max_lace_distance_mm": 26.333807036280632,
+            "tail_return_gap_mm": 25.591708719730377
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0005066341373094474,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 625.7573962211609,
+            "yaw_degrees": 8.513794793731245,
+            "hammer_head_height_mm": 2221.379518508911,
+            "off_hand_clearance_mm": 1216.3118600845337,
+            "apron_centre_offset_mm": 2.0489096641540527e-05,
+            "max_lace_distance_mm": 26.30055882036686,
+            "tail_return_gap_mm": 25.787724182009697
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0006226202913239831,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 624.5078444480896,
+            "yaw_degrees": 8.486735316118592,
+            "hammer_head_height_mm": 2233.212947845459,
+            "off_hand_clearance_mm": 1199.404525756836,
+            "apron_centre_offset_mm": 3.166496753692627e-05,
+            "max_lace_distance_mm": 26.244651526212692,
+            "tail_return_gap_mm": 25.941206142306328
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0006772978622393566,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 622.7574944496155,
+            "yaw_degrees": 8.467169555031951,
+            "hammer_head_height_mm": 2235.255479812622,
+            "off_hand_clearance_mm": 1175.5804300308228,
+            "apron_centre_offset_mm": 7.078051567077637e-05,
+            "max_lace_distance_mm": 26.171239092946053,
+            "tail_return_gap_mm": 26.050366461277008
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0005201839030632982,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 620.585560798645,
+            "yaw_degrees": 8.438514471918445,
+            "hammer_head_height_mm": 2215.2249813079834,
+            "off_hand_clearance_mm": 1143.5969352722168,
+            "apron_centre_offset_mm": 5.774199962615967e-05,
+            "max_lace_distance_mm": 26.085227727890015,
+            "tail_return_gap_mm": 26.1140838265419
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0006657955964328721,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 618.0868744850159,
+            "yaw_degrees": 8.385862636474956,
+            "hammer_head_height_mm": 2162.165880203247,
+            "off_hand_clearance_mm": 1102.9072284698486,
+            "apron_centre_offset_mm": 5.8673322200775146e-05,
+            "max_lace_distance_mm": 26.043275371193886,
+            "tail_return_gap_mm": 26.131512597203255
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0006426609502341307,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 615.3651475906372,
+            "yaw_degrees": 8.296027329028906,
+            "hammer_head_height_mm": 2069.8750019073486,
+            "off_hand_clearance_mm": 1056.809949874878,
+            "apron_centre_offset_mm": 3.725290298461914e-05,
+            "max_lace_distance_mm": 26.050088927149773,
+            "tail_return_gap_mm": 26.10224112868309
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.0007892328426351014,
+            "left_boot_lift_mm": 150.8266031742096,
+            "left_knee_height_mm": 612.5277876853943,
+            "yaw_degrees": 8.157590353885503,
+            "hammer_head_height_mm": 1939.6742582321167,
+            "off_hand_clearance_mm": 1009.4924449920654,
+            "apron_centre_offset_mm": 5.3551048040390015e-05,
+            "max_lace_distance_mm": 26.3510812073946,
+            "tail_return_gap_mm": 26.026707142591476
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.0007881542387622176,
+            "left_boot_lift_mm": 150.82664787769318,
+            "left_knee_height_mm": 609.6853017807007,
+            "yaw_degrees": 7.960435821223548,
+            "hammer_head_height_mm": 1781.1362743377686,
+            "off_hand_clearance_mm": 963.7669801712036,
+            "apron_centre_offset_mm": 5.122274160385132e-05,
+            "max_lace_distance_mm": 26.919839903712273,
+            "tail_return_gap_mm": 25.905504822731018
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.000885130759797903,
+            "left_boot_lift_mm": 150.82652866840363,
+            "left_knee_height_mm": 606.9489121437073,
+            "yaw_degrees": 7.695385435334261,
+            "hammer_head_height_mm": 1610.122561454773,
+            "off_hand_clearance_mm": 923.550534248352,
+            "apron_centre_offset_mm": 4.105822881683707e-05,
+            "max_lace_distance_mm": 27.53242291510105,
+            "tail_return_gap_mm": 25.739731267094612
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0009000542036119441,
+            "left_boot_lift_mm": 150.826558470726,
+            "left_knee_height_mm": 604.431688785553,
+            "yaw_degrees": 7.35316451903581,
+            "hammer_head_height_mm": 1444.8262453079224,
+            "off_hand_clearance_mm": 891.5508270263672,
+            "apron_centre_offset_mm": 4.7264620661735535e-05,
+            "max_lace_distance_mm": 28.145110234618187,
+            "tail_return_gap_mm": 25.531211867928505
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.0013254591522127157,
+            "left_boot_lift_mm": 150.82620084285736,
+            "left_knee_height_mm": 602.2458672523499,
+            "yaw_degrees": 6.9241464354560565,
+            "hammer_head_height_mm": 1301.5680313110352,
+            "off_hand_clearance_mm": 863.8547539710999,
+            "apron_centre_offset_mm": 3.3527612686157227e-05,
+            "max_lace_distance_mm": 28.711143881082535,
+            "tail_return_gap_mm": 25.28190426528454
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.0011940485364902997,
+            "left_boot_lift_mm": 150.8263200521469,
+            "left_knee_height_mm": 600.5049347877502,
+            "yaw_degrees": 6.397482533614507,
+            "hammer_head_height_mm": 1192.15726852417,
+            "off_hand_clearance_mm": 846.8027591705322,
+            "apron_centre_offset_mm": 5.4016709327697754e-05,
+            "max_lace_distance_mm": 29.182251542806625,
+            "tail_return_gap_mm": 24.994656443595886
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0009916502676787786,
+            "left_boot_lift_mm": 150.82649886608124,
+            "left_knee_height_mm": 599.3205904960632,
+            "yaw_degrees": 5.760748210852081,
+            "hammer_head_height_mm": 1123.795986175537,
+            "off_hand_clearance_mm": 838.4261608123779,
+            "apron_centre_offset_mm": 2.7008354663848877e-05,
+            "max_lace_distance_mm": 29.513157904148102,
+            "tail_return_gap_mm": 24.67215247452259
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0012021860129607376,
+            "left_boot_lift_mm": 150.8263200521469,
+            "left_knee_height_mm": 598.803460597992,
+            "yaw_degrees": 5.000002771869338,
+            "hammer_head_height_mm": 1101.308822631836,
+            "off_hand_clearance_mm": 835.766065120697,
+            "apron_centre_offset_mm": 5.774199962615967e-05,
+            "max_lace_distance_mm": 29.662400484085083,
+            "tail_return_gap_mm": 24.318097159266472
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0010490880413271952,
+            "left_boot_lift_mm": 150.82643926143646,
+            "left_knee_height_mm": 598.6567139625549,
+            "yaw_degrees": 4.173123165771397,
+            "hammer_head_height_mm": 1103.448510169983,
+            "off_hand_clearance_mm": 835.9070301055908,
+            "apron_centre_offset_mm": 4.284083843231201e-05,
+            "max_lace_distance_mm": 29.708614572882652,
+            "tail_return_gap_mm": 23.93592707812786
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.0010518356248212513,
+            "left_boot_lift_mm": 150.82646906375885,
+            "left_knee_height_mm": 598.5114574432373,
+            "yaw_degrees": 3.3534082453310567,
+            "hammer_head_height_mm": 1105.5974960327148,
+            "off_hand_clearance_mm": 837.2673273086548,
+            "apron_centre_offset_mm": 4.284083843231201e-05,
+            "max_lace_distance_mm": 29.754912480711937,
+            "tail_return_gap_mm": 23.529889062047005
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00124013831737102,
+            "left_boot_lift_mm": 150.82629024982452,
+            "left_knee_height_mm": 598.3688235282898,
+            "yaw_degrees": 2.548784636504299,
+            "hammer_head_height_mm": 1107.733964920044,
+            "off_hand_clearance_mm": 839.845883846283,
+            "apron_centre_offset_mm": 8.754432201385498e-05,
+            "max_lace_distance_mm": 29.800761491060257,
+            "tail_return_gap_mm": 23.104118183255196
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.001182960886580986,
+            "left_boot_lift_mm": 150.8263498544693,
+            "left_knee_height_mm": 598.2922911643982,
+            "yaw_degrees": 1.7552558587376321,
+            "hammer_head_height_mm": 1109.5136404037476,
+            "off_hand_clearance_mm": 843.5838103294373,
+            "apron_centre_offset_mm": 6.798654794692993e-05,
+            "max_lace_distance_mm": 29.831811785697937,
+            "tail_return_gap_mm": 22.662989795207977
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.0010304213446943322,
+            "left_boot_lift_mm": 150.82646906375885,
+            "left_knee_height_mm": 598.4036922454834,
+            "yaw_degrees": 0.9570922840055076,
+            "hammer_head_height_mm": 1110.273838043213,
+            "off_hand_clearance_mm": 848.2950806617737,
+            "apron_centre_offset_mm": 1.862645149230957e-05,
+            "max_lace_distance_mm": 29.820984229445457,
+            "tail_return_gap_mm": 22.211188450455666
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.0012853749922214774,
+            "left_boot_lift_mm": 150.82623064517975,
+            "left_knee_height_mm": 598.6939072608948,
+            "yaw_degrees": 0.16287002024917605,
+            "hammer_head_height_mm": 1110.0425720214844,
+            "off_hand_clearance_mm": 853.8368821144104,
+            "apron_centre_offset_mm": 4.190951585769653e-05,
+            "max_lace_distance_mm": 29.770242050290108,
+            "tail_return_gap_mm": 21.753165870904922
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0011577903933357447,
+            "left_boot_lift_mm": 150.8263796567917,
+            "left_knee_height_mm": 599.1509556770325,
+            "yaw_degrees": -0.6183647436872056,
+            "hammer_head_height_mm": 1108.8789701461792,
+            "off_hand_clearance_mm": 860.1375102996826,
+            "apron_centre_offset_mm": 7.543712854385376e-05,
+            "max_lace_distance_mm": 29.682602733373642,
+            "tail_return_gap_mm": 21.29371650516987
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0009905620572681073,
+            "left_boot_lift_mm": 150.82649886608124,
+            "left_knee_height_mm": 599.7620224952698,
+            "yaw_degrees": -1.3775510643717033,
+            "hammer_head_height_mm": 1106.8546772003174,
+            "off_hand_clearance_mm": 867.1330690383911,
+            "apron_centre_offset_mm": 6.891787052154541e-05,
+            "max_lace_distance_mm": 29.56138364970684,
+            "tail_return_gap_mm": 20.837385207414627
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0010003811894421233,
+            "left_boot_lift_mm": 150.82652866840363,
+            "left_knee_height_mm": 600.5142331123352,
+            "yaw_degrees": -2.1060175587818035,
+            "hammer_head_height_mm": 1104.0503978729248,
+            "off_hand_clearance_mm": 874.7104287147522,
+            "apron_centre_offset_mm": 5.029141902923584e-05,
+            "max_lace_distance_mm": 29.40995618700981,
+            "tail_return_gap_mm": 20.388590171933174
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.000903074635516532,
+            "left_boot_lift_mm": 150.8265882730484,
+            "left_knee_height_mm": 601.3947129249573,
+            "yaw_degrees": -2.7953656811894816,
+            "hammer_head_height_mm": 1100.5561351776123,
+            "off_hand_clearance_mm": 882.7532410621643,
+            "apron_centre_offset_mm": 1.30385160446167e-05,
+            "max_lace_distance_mm": 29.232317581772804,
+            "tail_return_gap_mm": 19.951747730374336
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.0011997462934232317,
+            "left_boot_lift_mm": 150.8263200521469,
+            "left_knee_height_mm": 602.3902297019958,
+            "yaw_degrees": -3.437699821057778,
+            "hammer_head_height_mm": 1096.466064453125,
+            "off_hand_clearance_mm": 891.1386013031006,
+            "apron_centre_offset_mm": 5.727633833885193e-05,
+            "max_lace_distance_mm": 29.031744226813316,
+            "tail_return_gap_mm": 19.531050696969032
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.0009366552262690675,
+            "left_boot_lift_mm": 150.826558470726,
+            "left_knee_height_mm": 603.4882664680481,
+            "yaw_degrees": -4.025648875243967,
+            "hammer_head_height_mm": 1091.8809175491333,
+            "off_hand_clearance_mm": 899.7433662414551,
+            "apron_centre_offset_mm": 1.3504177331924438e-05,
+            "max_lace_distance_mm": 28.811974450945854,
+            "tail_return_gap_mm": 19.130196422338486
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.0010984235814248677,
+            "left_boot_lift_mm": 150.82640945911407,
+            "left_knee_height_mm": 604.6745777130127,
+            "yaw_degrees": -4.552465874670344,
+            "hammer_head_height_mm": 1086.9017839431763,
+            "off_hand_clearance_mm": 908.4434986114502,
+            "apron_centre_offset_mm": 3.725290298461914e-05,
+            "max_lace_distance_mm": 28.576958924531937,
+            "tail_return_gap_mm": 18.753042444586754
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.0008572224601266498,
+            "left_boot_lift_mm": 150.826558470726,
+            "left_knee_height_mm": 605.9363484382629,
+            "yaw_degrees": -5.012099086783424,
+            "hammer_head_height_mm": 1081.6341638565063,
+            "off_hand_clearance_mm": 917.0428991317749,
+            "apron_centre_offset_mm": 3.259629011154175e-05,
+            "max_lace_distance_mm": 28.330259025096893,
+            "tail_return_gap_mm": 18.402835354208946
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.0009895184120978229,
+            "left_boot_lift_mm": 150.82652866840363,
+            "left_knee_height_mm": 607.2596907615662,
+            "yaw_degrees": -5.399310230334251,
+            "hammer_head_height_mm": 1076.1804580688477,
+            "off_hand_clearance_mm": 925.3350973129272,
+            "apron_centre_offset_mm": 5.727633833885193e-05,
+            "max_lace_distance_mm": 28.07549014687538,
+            "tail_return_gap_mm": 18.082547932863235
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0008789573371359438,
+            "left_boot_lift_mm": 150.8265882730484,
+            "left_knee_height_mm": 608.6305975914001,
+            "yaw_degrees": -5.709757643841124,
+            "hammer_head_height_mm": 1070.6417560577393,
+            "off_hand_clearance_mm": 933.2333087921143,
+            "apron_centre_offset_mm": 1.7695128917694092e-05,
+            "max_lace_distance_mm": 27.816690504550934,
+            "tail_return_gap_mm": 17.794989049434662
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.000767555320635438,
+            "left_boot_lift_mm": 150.82664787769318,
+            "left_knee_height_mm": 610.035240650177,
+            "yaw_degrees": -5.939946796061429,
+            "hammer_head_height_mm": 1065.1148557662964,
+            "off_hand_clearance_mm": 940.6693458557129,
+            "apron_centre_offset_mm": 6.193295121192932e-05,
+            "max_lace_distance_mm": 27.557095512747765,
+            "tail_return_gap_mm": 17.542369663715363
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0007705629627707822,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 611.4594340324402,
+            "yaw_degrees": -6.087293240994471,
+            "hammer_head_height_mm": 1059.6909523010254,
+            "off_hand_clearance_mm": 947.5931406021118,
+            "apron_centre_offset_mm": 3.4924596548080444e-05,
+            "max_lace_distance_mm": 27.300015091896057,
+            "tail_return_gap_mm": 17.326967790722847
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0008439804446425114,
+            "left_boot_lift_mm": 150.8265733718872,
+            "left_knee_height_mm": 612.888753414154,
+            "yaw_degrees": -6.150127886250533,
+            "hammer_head_height_mm": 1054.4521808624268,
+            "off_hand_clearance_mm": 953.9720296859741,
+            "apron_centre_offset_mm": 5.541369318962097e-05,
+            "max_lace_distance_mm": 27.048777788877487,
+            "tail_return_gap_mm": 17.15020090341568
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.0008069039836300362,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 614.3091320991516,
+            "yaw_degrees": -6.1277532870903055,
+            "hammer_head_height_mm": 1049.4728088378906,
+            "off_hand_clearance_mm": 959.7898006439209,
+            "apron_centre_offset_mm": 4.44706529378891e-05,
+            "max_lace_distance_mm": 26.80613100528717,
+            "tail_return_gap_mm": 17.01359637081623
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0006383719437508262,
+            "left_boot_lift_mm": 150.82678198814392,
+            "left_knee_height_mm": 615.7058477401733,
+            "yaw_degrees": -6.020350633279662,
+            "hammer_head_height_mm": 1044.8135137557983,
+            "off_hand_clearance_mm": 965.044903755188,
+            "apron_centre_offset_mm": 5.9138983488082886e-05,
+            "max_lace_distance_mm": 26.574617251753807,
+            "tail_return_gap_mm": 16.918154433369637
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.0008285815624731185,
+            "left_boot_lift_mm": 150.8266031742096,
+            "left_knee_height_mm": 617.0642375946045,
+            "yaw_degrees": -5.82893682490824,
+            "hammer_head_height_mm": 1040.5241250991821,
+            "off_hand_clearance_mm": 969.746994972229,
+            "apron_centre_offset_mm": 5.145557224750519e-05,
+            "max_lace_distance_mm": 26.35638788342476,
+            "tail_return_gap_mm": 16.86461828649044
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0007708485441071389,
+            "left_boot_lift_mm": 150.82663297653198,
+            "left_knee_height_mm": 618.369996547699,
+            "yaw_degrees": -5.555378746220145,
+            "hammer_head_height_mm": 1036.6405248641968,
+            "off_hand_clearance_mm": 973.9178895950317,
+            "apron_centre_offset_mm": 4.7031790018081665e-05,
+            "max_lace_distance_mm": 26.275286450982094,
+            "tail_return_gap_mm": 16.85338094830513
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0006843918072263477,
+            "left_boot_lift_mm": 150.82669258117676,
+            "left_knee_height_mm": 619.6087002754211,
+            "yaw_degrees": -5.202183518870709,
+            "hammer_head_height_mm": 1033.1839323043823,
+            "off_hand_clearance_mm": 977.6025295257568,
+            "apron_centre_offset_mm": 5.9371814131736755e-05,
+            "max_lace_distance_mm": 26.268620043992996,
+            "tail_return_gap_mm": 16.88452437520027
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0005134074854140636,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 620.7659840583801,
+            "yaw_degrees": -4.772597799810392,
+            "hammer_head_height_mm": 1030.1613807678223,
+            "off_hand_clearance_mm": 980.8425188064575,
+            "apron_centre_offset_mm": 2.468004822731018e-05,
+            "max_lace_distance_mm": 26.260942220687866,
+            "tail_return_gap_mm": 16.957804560661316
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0007339873491218896,
+            "left_boot_lift_mm": 150.82666277885437,
+            "left_knee_height_mm": 621.8276023864746,
+            "yaw_degrees": -4.270403495656562,
+            "hammer_head_height_mm": 1027.5661945343018,
+            "off_hand_clearance_mm": 983.6621761322021,
+            "apron_centre_offset_mm": 1.4551915228366852e-05,
+            "max_lace_distance_mm": 26.252200827002525,
+            "tail_return_gap_mm": 17.072636634111404
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0005350723881747399,
+            "left_boot_lift_mm": 150.8268117904663,
+            "left_knee_height_mm": 622.7802634239197,
+            "yaw_degrees": -3.6999833624317726,
+            "hammer_head_height_mm": 1025.3790616989136,
+            "off_hand_clearance_mm": 986.0904693603516,
+            "apron_centre_offset_mm": 2.60770320892334e-05,
+            "max_lace_distance_mm": 26.242677122354507,
+            "tail_return_gap_mm": 17.228009179234505
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0006039153959136456,
+            "left_boot_lift_mm": 150.82678198814392,
+            "left_knee_height_mm": 623.6106157302856,
+            "yaw_degrees": -3.0660043692578838,
+            "hammer_head_height_mm": 1023.5702991485596,
+            "off_hand_clearance_mm": 988.1585121154785,
+            "apron_centre_offset_mm": 5.611218512058258e-05,
+            "max_lace_distance_mm": 26.232246309518814,
+            "tail_return_gap_mm": 17.422819510102272
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.000625320126346196,
+            "left_boot_lift_mm": 150.82675218582153,
+            "left_knee_height_mm": 624.3062615394592,
+            "yaw_degrees": -2.37357471826687,
+            "hammer_head_height_mm": 1022.1011638641357,
+            "off_hand_clearance_mm": 989.8953914642334,
+            "apron_centre_offset_mm": 2.686283551156521e-05,
+            "max_lace_distance_mm": 26.221152395009995,
+            "tail_return_gap_mm": 17.65545643866062
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0004491963068176119,
+            "left_boot_lift_mm": 150.82687139511108,
+            "left_knee_height_mm": 624.8556971549988,
+            "yaw_degrees": -1.628060797213606,
+            "hammer_head_height_mm": 1020.9305286407471,
+            "off_hand_clearance_mm": 991.3273334503174,
+            "apron_centre_offset_mm": 3.971217665821314e-05,
+            "max_lace_distance_mm": 26.209402829408646,
+            "tail_return_gap_mm": 17.92384684085846
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0005320870286595891,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 625.2476572990417,
+            "yaw_degrees": -0.8349673424468526,
+            "hammer_head_height_mm": 1020.0144052505493,
+            "off_hand_clearance_mm": 992.4755573272705,
+            "apron_centre_offset_mm": 4.665344022214413e-05,
+            "max_lace_distance_mm": 26.1972825974226,
+            "tail_return_gap_mm": 18.225718289613724
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0005296824383549392,
+            "left_boot_lift_mm": 150.8268415927887,
+            "left_knee_height_mm": 625.4710555076599,
+            "yaw_degrees": 9.844572054497092e-07,
+            "hammer_head_height_mm": 1019.3151235580444,
+            "off_hand_clearance_mm": 993.353533744812,
+            "apron_centre_offset_mm": 4.470630043940105e-05,
+            "max_lace_distance_mm": 26.18475630879402,
+            "tail_return_gap_mm": 18.558593466877937
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00066,
+            -0.00032
+          ],
+          "left_boot_lift_mm": [
+            150.82669,
+            150.82702
+          ],
+          "left_knee_height_mm": [
+            624.07631,
+            626.82819
+          ],
+          "yaw_degrees": [
+            -8.69982,
+            8.69429
+          ],
+          "hammer_head_height_mm": [
+            1007.93004,
+            1026.42155
+          ],
+          "off_hand_clearance_mm": [
+            978.28727,
+            1013.5812
+          ],
+          "apron_centre_offset_mm": [
+            0.0,
+            7e-05
+          ],
+          "max_lace_distance_mm": [
+            26.16184,
+            26.29104
+          ],
+          "tail_return_gap_mm": [
+            16.85479,
+            26.13057
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00162,
+            4.87282
+          ],
+          "left_boot_lift_mm": [
+            150.82604,
+            336.45648
+          ],
+          "left_knee_height_mm": [
+            561.07527,
+            744.80343
+          ],
+          "yaw_degrees": [
+            -8.65456,
+            8.61124
+          ],
+          "hammer_head_height_mm": [
+            879.31818,
+            1235.71897
+          ],
+          "off_hand_clearance_mm": [
+            915.04346,
+            1157.32782
+          ],
+          "apron_centre_offset_mm": [
+            2e-05,
+            8e-05
+          ],
+          "max_lace_distance_mm": [
+            26.18941,
+            26.41659
+          ],
+          "tail_return_gap_mm": [
+            16.85504,
+            25.8219
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00068,
+            -0.00016
+          ],
+          "left_boot_lift_mm": [
+            150.82671,
+            245.09311
+          ],
+          "left_knee_height_mm": [
+            574.081,
+            645.11013
+          ],
+          "yaw_degrees": [
+            0.0,
+            90.00001
+          ],
+          "hammer_head_height_mm": [
+            964.80912,
+            1020.78784
+          ],
+          "off_hand_clearance_mm": [
+            978.28739,
+            1013.56487
+          ],
+          "apron_centre_offset_mm": [
+            4e-05,
+            298.3904
+          ],
+          "max_lace_distance_mm": [
+            26.16191,
+            26.29106
+          ],
+          "tail_return_gap_mm": [
+            16.85479,
+            26.13056
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "trousers/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/apron closure": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Hammer apron": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Soot black tail/apron return": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00136,
+            -0.00042
+          ],
+          "left_boot_lift_mm": [
+            150.82625,
+            254.36711
+          ],
+          "left_knee_height_mm": [
+            588.41461,
+            688.06094
+          ],
+          "yaw_degrees": [
+            -8.64969,
+            8.63415
+          ],
+          "hammer_head_height_mm": [
+            886.86234,
+            1073.7474
+          ],
+          "off_hand_clearance_mm": [
+            956.92568,
+            1075.50578
+          ],
+          "apron_centre_offset_mm": [
+            1e-05,
+            8e-05
+          ],
+          "max_lace_distance_mm": [
+            26.16251,
+            26.41726
+          ],
+          "tail_return_gap_mm": [
+            16.86267,
+            26.12362
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, hammer proxy, cuff lacing distance and apron alignment; not a live solver"
+  }
+}

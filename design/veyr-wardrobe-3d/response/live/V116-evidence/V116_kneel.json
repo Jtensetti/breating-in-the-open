@@ -1,0 +1,81 @@
+{
+  "id": "V116",
+  "source_head": "a349a8bae863f961dd6313e99aa0a9bb261db8bf",
+  "glb_sha256": "cfb8b49639f8970c2deffd26ef7773d96473c2e32b79526d17a28cd048c29d5c",
+  "clip": "action_V116_kneel",
+  "sample_rate_hz": 60,
+  "duration_seconds": 2.1333335240681968,
+  "sample_count": 129,
+  "moving_sections": [
+    "Left lamellar row 1",
+    "Left lamellar row 2",
+    "Left lamellar row 3",
+    "Right lamellar row 1",
+    "Right lamellar row 2",
+    "Right lamellar row 3"
+  ],
+  "named_section_count": 46,
+  "moving_vs_all_pair_count": 270,
+  "pair_pose_checks": 34830,
+  "authored_contact_frames": {
+    "Left lamellar row 1 / Arming doublet": 129,
+    "Left lamellar row 1 / Left belt pouch": 93,
+    "Left lamellar row 1 / Left lamellar row 2": 123,
+    "Left lamellar row 1 / Studded waist belt": 129,
+    "Left lamellar row 2 / Arming doublet": 75,
+    "Left lamellar row 2 / Left belt pouch": 83,
+    "Left lamellar row 2 / Left lamellar row 1": 123,
+    "Left lamellar row 2 / Left lamellar row 3": 127,
+    "Left lamellar row 2 / Studded waist belt": 80,
+    "Left lamellar row 3 / Arming doublet": 24,
+    "Left lamellar row 3 / Left belt pouch": 36,
+    "Left lamellar row 3 / Left full sleeve": 18,
+    "Left lamellar row 3 / Left lamellar row 2": 127,
+    "Left lamellar row 3 / Left vambrace": 14,
+    "Right lamellar row 1 / Arming doublet": 127,
+    "Right lamellar row 1 / Right belt pouch": 129,
+    "Right lamellar row 1 / Right lamellar row 2": 120,
+    "Right lamellar row 1 / Right lamellar row 3": 33,
+    "Right lamellar row 1 / Studded waist belt": 129,
+    "Right lamellar row 2 / Right belt pouch": 129,
+    "Right lamellar row 2 / Right lamellar row 1": 120,
+    "Right lamellar row 2 / Right lamellar row 3": 118,
+    "Right lamellar row 3 / Right lamellar row 1": 33,
+    "Right lamellar row 3 / Right lamellar row 2": 118
+  },
+  "authored_contact_pair_count": 24,
+  "critical_bottom_row_clearance": {
+    "Left lamellar row 3 / Left boot fastenings": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 101.801045,
+      "maximum_surface_gap_mm": 257.429898
+    },
+    "Left lamellar row 3 / Left welted boot": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 95.955871,
+      "maximum_surface_gap_mm": 229.81073
+    },
+    "Right lamellar row 3 / Right boot fastenings": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 79.025991,
+      "maximum_surface_gap_mm": 248.756737
+    },
+    "Right lamellar row 3 / Right welted boot": {
+      "intersection_frames": 0,
+      "minimum_surface_gap_mm": 74.579895,
+      "maximum_surface_gap_mm": 223.705903
+    }
+  },
+  "critical_intersection_frame_total": 0,
+  "hips_z_range_mm": [
+    491.817176,
+    1044.352889
+  ],
+  "root_z_range_mm": [
+    0.0,
+    0.0
+  ],
+  "passed": true,
+  "failures": [],
+  "scope": "Exact imported authored action sampled at 60 Hz; discrete BVH is not continuous collision detection and does not establish a live-response pass."
+}

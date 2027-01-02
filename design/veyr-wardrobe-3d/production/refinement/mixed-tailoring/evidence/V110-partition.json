@@ -1,0 +1,56 @@
+{
+  "id": "V110",
+  "source_sha256": "10dd2c987f918c8d8a709041153a8eea226fc5bc86f2b5efafff8498411cb30b",
+  "candidate_sha256": "c4e4db35230a2bb1bef3a1d4068301954e7d892f0f81017efbc15675b1905a03",
+  "sections": {
+    "Twin inspection lenses": {
+      "triangle_dyes": {
+        "4e362a": 92,
+        "73543a": 56,
+        "e1f3ea": 16,
+        "fbe4b7": 2
+      },
+      "source_triangles": 166,
+      "source_vertices": 346,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "leather surrounds",
+          "family": "leather",
+          "dyes": [
+            "4e362a",
+            "73543a"
+          ],
+          "triangles": 148,
+          "vertices": 306
+        },
+        {
+          "slot": 2,
+          "name": "painted optical catchlights",
+          "family": "glass",
+          "dyes": [
+            "e1f3ea",
+            "fbe4b7"
+          ],
+          "triangles": 18,
+          "vertices": 40
+        }
+      ],
+      "compact_vertices": 346,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "v110.py: hide and worn-rim discs versus two surface catchlight shapes; leave actual original lens and metal primitive unchanged. Catchlights are authored geometry, glass is a rendering proxy."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 2059868,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification."
+}

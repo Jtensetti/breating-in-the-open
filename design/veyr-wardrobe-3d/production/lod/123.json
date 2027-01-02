@@ -1,0 +1,30 @@
+{
+  "id": "123",
+  "close_sha256": "467415a8dab271d9bb41a8b656e293e11c9c8559e903c6d5bb41c69b0518fdd6",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "521dee44ab946113d8e2e5ddae9efb8d44a49eb9431d9d460946b66af15a1283",
+      "triangles": 4676,
+      "bytes": 732632
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "24c4b37b5119420e5e1e2dec53404621e985f9c0d2ee9cee02e131dc37955893",
+      "triangles": 894,
+      "bytes": 365852
+    }
+  },
+  "validation": "lod/evidence/123-validation.json",
+  "silhouette": "lod/evidence/123-silhouettes.json",
+  "render": "lod/evidence/123-silhouettes.jpg",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/123-switch.json",
+  "scope": "Standalone individually fitted distance models, re-imported pose comparison and closure-zone pommel fitting proxy, isolated Python/Godot motion and distance switch continuity. No live cloth, actual saddle simulation or rendered crowd benchmark.",
+  "evidence_sha256": {
+    "lod/evidence/123-validation.json": "7bb685431ca75848d87c2b31c14151e05cd53f0337dcfc53d222d474d52237f2",
+    "lod/evidence/123-silhouettes.json": "96775b66b41c700c8e739a397ce4819424733fd4a8e752278d06bdb756febfc5",
+    "lod/evidence/123-silhouettes.jpg": "74b79d9eb65f78c2e0f641cbeb5aef05afa283debaa9ae007130463d880722a4",
+    "lod/evidence/123-switch.json": "708c3b3cc92a6126d062b1b1f9633c5b756533931ed254324eafb4be47c77263"
+  }
+}

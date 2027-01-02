@@ -1,0 +1,15 @@
+{
+  "id": "V421",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "74d018592bc769baac375daa03a8018bcd841e09e57dcb383bd4c08230f280c3",
+  "evidence": {
+    "smoke": "V421.glb  46 bones  33 meshes  action_V421_procession 26°, idle-loop 11° loop, run-loop 37° loop, turn 90°, walk-loop 31° loop",
+    "version": "4.8-stable (official)",
+    "preview": "src/preview_buyer.gd",
+    "evidence": "poses/V421-godot.json",
+    "check": "src/test_v421.gd",
+    "min_side_gap_mm": 253.375,
+    "scope": "Headless clip playback and CPU evaluation of imported weights and bind poses. No GPU or game-client benchmark."
+  }
+}

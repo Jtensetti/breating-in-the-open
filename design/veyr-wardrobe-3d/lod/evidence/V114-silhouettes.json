@@ -1,0 +1,319 @@
+{
+ "10m": {
+  "sha256": "dbeb271880e96c82a26ee61a39ea4b2ac713aca944eb7e2c3ae4120e4d02d80d",
+  "contact_source": "production/poses/V114.json",
+  "section_triangles": {
+   "Back battery": 432,
+   "Battery vent": 180,
+   "Bill": 276,
+   "Brass sight": 548,
+   "Joined legs and scaled ankles": 1714,
+   "Left coat corner": 760,
+   "Left hallux": 154,
+   "Left toe": 154,
+   "Left toe_inner": 154,
+   "Left toe_outer": 154,
+   "Pointed front": 144,
+   "Right coat corner": 760,
+   "Right hallux": 154,
+   "Right toe": 154,
+   "Right toe_inner": 154,
+   "Right toe_outer": 154,
+   "Shield collar": 960,
+   "Tail fan -1": 192,
+   "Tail fan 0": 192,
+   "Tail fan 1": 192,
+   "belt pouch": 510,
+   "coat corner": 1520,
+   "coverts": 1056,
+   "fan 0": 128,
+   "fan 1": 128,
+   "fan 2": 128,
+   "fan 3": 128,
+   "fan 4": 128,
+   "gaiter": 520,
+   "hallux": 308
+  },
+  "clips": {
+   "action_V114_lower_wings": {
+    "frames": 65,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0001,
+     0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0001,
+     0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0003,
+     0.7697
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 52,
+    "lowest_mm": [
+     0.0001,
+     0.0006
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0001,
+     0.0005
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "c8c372ca7dfa2cfce96b4915140deecce764829f79f02d3d9a7d3afde4f27247",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Back battery": 44,
+   "Battery vent": 19,
+   "Bill": 58,
+   "Brass sight": 102,
+   "Joined legs and scaled ankles": 566,
+   "Left coat corner": 260,
+   "Left hallux": 28,
+   "Left toe": 32,
+   "Left toe_inner": 32,
+   "Left toe_outer": 32,
+   "Pointed front": 20,
+   "Right coat corner": 254,
+   "Right hallux": 28,
+   "Right toe": 32,
+   "Right toe_inner": 32,
+   "Right toe_outer": 32,
+   "Shield collar": 148,
+   "Tail fan -1": 156,
+   "Tail fan 0": 156,
+   "Tail fan 1": 156,
+   "belt pouch": 48,
+   "coat corner": 514,
+   "coverts": 750,
+   "fan 0": 90,
+   "fan 1": 92,
+   "fan 2": 92,
+   "fan 3": 92,
+   "fan 4": 92,
+   "gaiter": 200,
+   "hallux": 56
+  },
+  "clips": {
+   "action_V114_lower_wings": {
+    "frames": 65,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0003,
+     0.9705
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 52,
+    "lowest_mm": [
+     0.0,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0001,
+     0.0005
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.979821,
+   "mean": 0.98578,
+   "views": {
+    "action_V114_lower_wings@16:0": 0.988926,
+    "action_V114_lower_wings@16:90": 0.979821,
+    "action_V114_lower_wings@16:180": 0.988926,
+    "action_V114_lower_wings@16:270": 0.979821,
+    "action_V114_lower_wings@32:0": 0.987279,
+    "action_V114_lower_wings@32:90": 0.98048,
+    "action_V114_lower_wings@32:180": 0.987279,
+    "action_V114_lower_wings@32:270": 0.98048,
+    "action_V114_lower_wings@48:0": 0.989989,
+    "action_V114_lower_wings@48:90": 0.983764,
+    "action_V114_lower_wings@48:180": 0.989989,
+    "action_V114_lower_wings@48:270": 0.983764,
+    "idle-loop@18:0": 0.988956,
+    "idle-loop@18:90": 0.980407,
+    "idle-loop@18:180": 0.988956,
+    "idle-loop@18:270": 0.980407,
+    "run-loop@7:0": 0.990359,
+    "run-loop@7:90": 0.983301,
+    "run-loop@7:180": 0.990359,
+    "run-loop@7:270": 0.983301,
+    "turn@15:0": 0.985792,
+    "turn@15:90": 0.988115,
+    "turn@15:180": 0.985792,
+    "turn@15:270": 0.988115,
+    "walk-loop@15:0": 0.984914,
+    "walk-loop@15:90": 0.988819,
+    "walk-loop@15:180": 0.984914,
+    "walk-loop@15:270": 0.988819
+   }
+  }
+ },
+ "120m": {
+  "sha256": "7590d01efa677df4573d20e91a73751a3ff8a3795e9e3a8efe30f0ce4afd2545",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Back battery": 12,
+   "Battery vent": 7,
+   "Bill": 22,
+   "Brass sight": 4,
+   "Joined legs and scaled ankles": 186,
+   "Left coat corner": 44,
+   "Left hallux": 4,
+   "Left toe": 8,
+   "Left toe_inner": 6,
+   "Left toe_outer": 4,
+   "Pointed front": 4,
+   "Right coat corner": 44,
+   "Right hallux": 4,
+   "Right toe": 8,
+   "Right toe_inner": 6,
+   "Right toe_outer": 4,
+   "Shield collar": 25,
+   "Tail fan -1": 57,
+   "Tail fan 0": 69,
+   "Tail fan 1": 67,
+   "belt pouch": 24,
+   "coat corner": 88,
+   "coverts": 9,
+   "fan 0": 7,
+   "fan 1": 8,
+   "fan 2": 8,
+   "fan 3": 8,
+   "fan 4": 9,
+   "gaiter": 36,
+   "hallux": 8
+  },
+  "clips": {
+   "action_V114_lower_wings": {
+    "frames": 65,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0001,
+     0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0003,
+     0.9705
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 52,
+    "lowest_mm": [
+     0.0,
+     0.0005
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 52,
+    "lowest_mm": [
+     -0.0001,
+     0.0005
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.848684,
+   "mean": 0.886629,
+   "views": {
+    "action_V114_lower_wings@16:0": 0.897436,
+    "action_V114_lower_wings@16:90": 0.848684,
+    "action_V114_lower_wings@16:180": 0.897436,
+    "action_V114_lower_wings@16:270": 0.848684,
+    "action_V114_lower_wings@32:0": 0.896373,
+    "action_V114_lower_wings@32:90": 0.916667,
+    "action_V114_lower_wings@32:180": 0.896373,
+    "action_V114_lower_wings@32:270": 0.916667,
+    "action_V114_lower_wings@48:0": 0.871795,
+    "action_V114_lower_wings@48:90": 0.897959,
+    "action_V114_lower_wings@48:180": 0.871795,
+    "action_V114_lower_wings@48:270": 0.897959,
+    "idle-loop@18:0": 0.881443,
+    "idle-loop@18:90": 0.878378,
+    "idle-loop@18:180": 0.881443,
+    "idle-loop@18:270": 0.878378,
+    "run-loop@7:0": 0.890476,
+    "run-loop@7:90": 0.890805,
+    "run-loop@7:180": 0.890476,
+    "run-loop@7:270": 0.890805,
+    "turn@15:0": 0.878049,
+    "turn@15:90": 0.873096,
+    "turn@15:180": 0.878049,
+    "turn@15:270": 0.873096,
+    "walk-loop@15:0": 0.869565,
+    "walk-loop@15:90": 0.922078,
+    "walk-loop@15:180": 0.869565,
+    "walk-loop@15:270": 0.922078
+   }
+  }
+ }
+}

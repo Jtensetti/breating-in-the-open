@@ -1,0 +1,3974 @@
+{
+  "10m": {
+    "sha256": "18960fd893e42f033dfea661adcc48f935ba5b778accabdc95517c1c02fe1990",
+    "triangles_by_section": {
+      "Long striped underskirt": 1594,
+      "brocade cuff": 440,
+      "Jacket back flower": 178,
+      "Hip knot and fringed ends": 736,
+      "speckled wrist and hand": 1140,
+      "leg": 1096,
+      "linen sleeve": 376,
+      "Saffron neck wrap": 408,
+      "Right dance slipper": 756,
+      "Pearl mask with raised brow": 1140,
+      "Crossed and lifted overskirt": 1612,
+      "Broad folded side sash": 1112,
+      "Raised hood": 1960,
+      "dance slipper": 1512,
+      "Left dance slipper": 756
+    },
+    "rest_landmark_distance_mm": {
+      "Long striped underskirt": 20.522067323327065,
+      "Crossed and lifted overskirt": 57.504769414663315
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_431_lunge": {
+        "frames": 65,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00048,
+            4e-05
+          ],
+          "hip_z_m": [
+            0.85033,
+            0.94705
+          ],
+          "ankle_span_mm": [
+            137.02017,
+            427.18175
+          ],
+          "wrap_gap_mm": [
+            12.26168,
+            12.91736
+          ],
+          "fold_landmark_span_mm": [
+            56.4721,
+            78.73418
+          ],
+          "surface_landmark_span_mm": [
+            39.1952,
+            64.72497
+          ],
+          "mask_hood_gap_mm": [
+            6.15019,
+            6.15039
+          ],
+          "left_sole_mm": [
+            -0.00048,
+            24.17959
+          ],
+          "right_sole_mm": [
+            -0.00046,
+            4e-05
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -7e-05,
+            "hip_z_m": 0.9470499157905579,
+            "ankle_span_mm": 137.02017068862915,
+            "wrap_gap_mm": 12.91731372475624,
+            "fold_landmark_span_mm": 56.747085080926645,
+            "surface_landmark_span_mm": 39.43825833495324,
+            "mask_hood_gap_mm": 6.150312721729279,
+            "left_sole_mm": -6.707506372549688e-05,
+            "right_sole_mm": 6.736343038937775e-06
+          },
+          {
+            "frame": 1,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.9468171000480652,
+            "ankle_span_mm": 137.71870732307434,
+            "wrap_gap_mm": 12.917316518723965,
+            "fold_landmark_span_mm": 57.01544426591018,
+            "surface_landmark_span_mm": 39.73033811541455,
+            "mask_hood_gap_mm": 6.150288973003626,
+            "left_sole_mm": 0.2322696236660704,
+            "right_sole_mm": 3.949770643885131e-05
+          },
+          {
+            "frame": 2,
+            "floor_mm": -4e-05,
+            "hip_z_m": 0.9461206197738647,
+            "ankle_span_mm": 139.80785012245178,
+            "wrap_gap_mm": 12.91735004633665,
+            "fold_landmark_span_mm": 57.37312677053205,
+            "surface_landmark_span_mm": 40.135835808418975,
+            "mask_hood_gap_mm": 6.150368135422468,
+            "left_sole_mm": 0.9200762142427266,
+            "right_sole_mm": -3.9443428079266596e-05
+          },
+          {
+            "frame": 3,
+            "floor_mm": -6e-05,
+            "hip_z_m": 0.94496750831604,
+            "ankle_span_mm": 143.26724410057068,
+            "wrap_gap_mm": 12.917285785079002,
+            "fold_landmark_span_mm": 57.819364315807334,
+            "surface_landmark_span_mm": 40.65272565474704,
+            "mask_hood_gap_mm": 6.150394212454557,
+            "left_sole_mm": 2.0373931620270014,
+            "right_sole_mm": -6.360521354054072e-05
+          },
+          {
+            "frame": 4,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.9433687329292297,
+            "ankle_span_mm": 148.0637639760971,
+            "wrap_gap_mm": 12.91731372475624,
+            "fold_landmark_span_mm": 58.35408478895427,
+            "surface_landmark_span_mm": 41.2789679598333,
+            "mask_hood_gap_mm": 6.150393281131983,
+            "left_sole_mm": 3.5409803967922926,
+            "right_sole_mm": -3.4129932657833706e-05
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.0,
+            "hip_z_m": 0.9413396120071411,
+            "ankle_span_mm": 154.15111184120178,
+            "wrap_gap_mm": 12.917355634272099,
+            "fold_landmark_span_mm": 58.974748686060416,
+            "surface_landmark_span_mm": 42.010026292037864,
+            "mask_hood_gap_mm": 6.150391884148121,
+            "left_sole_mm": 5.372980143874884,
+            "right_sole_mm": 1.8909034338321362e-06
+          },
+          {
+            "frame": 6,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.93889981508255,
+            "ankle_span_mm": 161.47074103355408,
+            "wrap_gap_mm": 12.91731372475624,
+            "fold_landmark_span_mm": 59.678895524607434,
+            "surface_landmark_span_mm": 42.84090359110645,
+            "mask_hood_gap_mm": 6.15032110363245,
+            "left_sole_mm": 7.463198155164719,
+            "right_sole_mm": -3.300306161690969e-05
+          },
+          {
+            "frame": 7,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9360727071762085,
+            "ankle_span_mm": 169.95199024677277,
+            "wrap_gap_mm": 12.917355634272099,
+            "fold_landmark_span_mm": 60.46260580932668,
+            "surface_landmark_span_mm": 43.764631052597906,
+            "mask_hood_gap_mm": 6.150270346552134,
+            "left_sole_mm": 9.731126017868519,
+            "right_sole_mm": -9.258085498231594e-05
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.9328856468200684,
+            "ankle_span_mm": 179.51340973377228,
+            "wrap_gap_mm": 12.917285785079002,
+            "fold_landmark_span_mm": 61.320710483789355,
+            "surface_landmark_span_mm": 44.773303152780386,
+            "mask_hood_gap_mm": 6.150322034955025,
+            "left_sole_mm": 12.089894153177738,
+            "right_sole_mm": -0.00011002671840287803
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.00015,
+            "hip_z_m": 0.9293690919876099,
+            "ankle_span_mm": 190.06268680095673,
+            "wrap_gap_mm": 12.91735004633665,
+            "fold_landmark_span_mm": 62.24728857208223,
+            "surface_landmark_span_mm": 45.85797664660625,
+            "mask_hood_gap_mm": 6.150301080197096,
+            "left_sole_mm": 14.448273926973343,
+            "right_sole_mm": -0.00015221235116769094
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.00016,
+            "hip_z_m": 0.9255573153495789,
+            "ankle_span_mm": 201.49847120046616,
+            "wrap_gap_mm": 12.91731372475624,
+            "fold_landmark_span_mm": 63.23372027636375,
+            "surface_landmark_span_mm": 47.007568846398094,
+            "mask_hood_gap_mm": 6.150252185761929,
+            "left_sole_mm": 16.716400161385536,
+            "right_sole_mm": -0.0001575773183049023
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.9214866757392883,
+            "ankle_span_mm": 213.71044218540192,
+            "wrap_gap_mm": 12.917316518723965,
+            "fold_landmark_span_mm": 64.27164519482861,
+            "surface_landmark_span_mm": 48.21080749026238,
+            "mask_hood_gap_mm": 6.150207947939634,
+            "left_sole_mm": 18.80643703043461,
+            "right_sole_mm": -9.873668460613771e-05
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00019,
+            "hip_z_m": 0.91719651222229,
+            "ankle_span_mm": 226.5811190009117,
+            "wrap_gap_mm": 12.917299754917622,
+            "fold_landmark_span_mm": 65.35147504464345,
+            "surface_landmark_span_mm": 49.45587982170321,
+            "mask_hood_gap_mm": 6.150238215923309,
+            "left_sole_mm": 20.63857764005661,
+            "right_sole_mm": -0.00018863633499677235
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.00021,
+            "hip_z_m": 0.9127281904220581,
+            "ankle_span_mm": 239.98644948005676,
+            "wrap_gap_mm": 12.917336076498032,
+            "fold_landmark_span_mm": 66.46148228951733,
+            "surface_landmark_span_mm": 50.7291242025212,
+            "mask_hood_gap_mm": 6.1503020115196705,
+            "left_sole_mm": 22.142210975289345,
+            "right_sole_mm": -0.00021243749870336615
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.9081244468688965,
+            "ankle_span_mm": 253.7972629070282,
+            "wrap_gap_mm": 12.917299754917622,
+            "fold_landmark_span_mm": 67.5906062572718,
+            "surface_landmark_span_mm": 52.01776190344182,
+            "mask_hood_gap_mm": 6.1502838507294655,
+            "left_sole_mm": 23.25921505689621,
+            "right_sole_mm": -9.931243738492412e-05
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00031,
+            "hip_z_m": 0.9034300446510315,
+            "ankle_span_mm": 267.8806558251381,
+            "wrap_gap_mm": 12.917316518723965,
+            "fold_landmark_span_mm": 68.72610829664688,
+            "surface_landmark_span_mm": 53.307651865509705,
+            "mask_hood_gap_mm": 6.1502959579229355,
+            "left_sole_mm": 23.947300389409065,
+            "right_sole_mm": -0.00031151270718510204
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.00034,
+            "hip_z_m": 0.898689866065979,
+            "ankle_span_mm": 282.1011617779732,
+            "wrap_gap_mm": 12.917333282530308,
+            "fold_landmark_span_mm": 69.85550001334411,
+            "surface_landmark_span_mm": 54.58549636170783,
+            "mask_hood_gap_mm": 6.150230299681425,
+            "left_sole_mm": 24.17958900332451,
+            "right_sole_mm": -0.0003381363740118104
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00018,
+            "hip_z_m": 0.8939498662948608,
+            "ankle_span_mm": 296.32167518138885,
+            "wrap_gap_mm": 12.917284853756428,
+            "fold_landmark_span_mm": 70.96608263371286,
+            "surface_landmark_span_mm": 55.83757099177681,
+            "mask_hood_gap_mm": 6.150360219180584,
+            "left_sole_mm": 23.947259411215782,
+            "right_sole_mm": -0.00018093257381224248
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.00027,
+            "hip_z_m": 0.8892554044723511,
+            "ankle_span_mm": 310.4049488902092,
+            "wrap_gap_mm": 12.917278334498405,
+            "fold_landmark_span_mm": 72.04484237522557,
+            "surface_landmark_span_mm": 57.05065084933534,
+            "mask_hood_gap_mm": 6.150308530777693,
+            "left_sole_mm": 23.25926534831524,
+            "right_sole_mm": -0.0002691883196348499
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00018,
+            "hip_z_m": 0.884651780128479,
+            "ankle_span_mm": 324.21573251485825,
+            "wrap_gap_mm": 12.917284853756428,
+            "fold_landmark_span_mm": 73.07913641608093,
+            "surface_landmark_span_mm": 58.211803809299624,
+            "mask_hood_gap_mm": 6.1502959579229355,
+            "left_sole_mm": 22.14209735393524,
+            "right_sole_mm": -0.0001823014201818296
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00032,
+            "hip_z_m": 0.8801833391189575,
+            "ankle_span_mm": 337.6212492585182,
+            "wrap_gap_mm": 12.917284853756428,
+            "fold_landmark_span_mm": 74.0570784626721,
+            "surface_landmark_span_mm": 59.30876329283195,
+            "mask_hood_gap_mm": 6.150332745164633,
+            "left_sole_mm": 20.63843421638012,
+            "right_sole_mm": -0.00032372344094255823
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00026,
+            "hip_z_m": 0.875893235206604,
+            "ankle_span_mm": 350.4917100071907,
+            "wrap_gap_mm": 12.917278334498405,
+            "fold_landmark_span_mm": 74.96714111215101,
+            "surface_landmark_span_mm": 60.330265436267936,
+            "mask_hood_gap_mm": 6.15030899643898,
+            "left_sole_mm": 18.80647987127304,
+            "right_sole_mm": -0.0002560949496910325
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00027,
+            "hip_z_m": 0.8718225955963135,
+            "ankle_span_mm": 362.70375549793243,
+            "wrap_gap_mm": 12.917334213852882,
+            "fold_landmark_span_mm": 75.79802526081336,
+            "surface_landmark_span_mm": 61.26515160637719,
+            "mask_hood_gap_mm": 6.150251720100641,
+            "left_sole_mm": 16.71624556183815,
+            "right_sole_mm": -0.0002696742456009815
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00028,
+            "hip_z_m": 0.8680106401443481,
+            "ankle_span_mm": 374.1394057869911,
+            "wrap_gap_mm": 12.917284853756428,
+            "fold_landmark_span_mm": 76.5407236114735,
+            "surface_landmark_span_mm": 62.10437839280789,
+            "mask_hood_gap_mm": 6.150261964648962,
+            "left_sole_mm": 14.448117464780807,
+            "right_sole_mm": -0.00027644165356832673
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.00027,
+            "hip_z_m": 0.864494264125824,
+            "ankle_span_mm": 384.68851894140244,
+            "wrap_gap_mm": 12.917316518723965,
+            "fold_landmark_span_mm": 77.18569385617661,
+            "surface_landmark_span_mm": 62.83870669416508,
+            "mask_hood_gap_mm": 6.1502899043262005,
+            "left_sole_mm": 12.089602649211884,
+            "right_sole_mm": -0.0002664217504388944
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00023,
+            "hip_z_m": 0.8613072633743286,
+            "ankle_span_mm": 394.24996078014374,
+            "wrap_gap_mm": 12.917310930788517,
+            "fold_landmark_span_mm": 77.72620310313516,
+            "surface_landmark_span_mm": 63.46120556885454,
+            "mask_hood_gap_mm": 6.150252651423216,
+            "left_sole_mm": 9.731107391417027,
+            "right_sole_mm": -0.0002317672738172405
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00042,
+            "hip_z_m": 0.8584800958633423,
+            "ankle_span_mm": 402.731291949749,
+            "wrap_gap_mm": 12.917310930788517,
+            "fold_landmark_span_mm": 78.1554119607643,
+            "surface_landmark_span_mm": 63.96528828080607,
+            "mask_hood_gap_mm": 6.150318775326014,
+            "left_sole_mm": 7.462852634489536,
+            "right_sole_mm": -0.0004230159902363084
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.00033,
+            "hip_z_m": 0.8560402393341064,
+            "ankle_span_mm": 410.0509136915207,
+            "wrap_gap_mm": 12.78548501431942,
+            "fold_landmark_span_mm": 78.46852990078138,
+            "surface_landmark_span_mm": 64.34619361698023,
+            "mask_hood_gap_mm": 6.150292232632637,
+            "left_sole_mm": 5.3726676851511,
+            "right_sole_mm": -0.00033462848136878165
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0004,
+            "hip_z_m": 0.854011058807373,
+            "ankle_span_mm": 416.1381274461746,
+            "wrap_gap_mm": 12.631267309188843,
+            "fold_landmark_span_mm": 78.66212055410747,
+            "surface_landmark_span_mm": 64.60010502423985,
+            "mask_hood_gap_mm": 6.1503746546804905,
+            "left_sole_mm": 3.540542908012867,
+            "right_sole_mm": -0.0003955904901431495
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00046,
+            "hip_z_m": 0.8524122834205627,
+            "ankle_span_mm": 420.93463987112045,
+            "wrap_gap_mm": 12.502683326601982,
+            "fold_landmark_span_mm": 78.734179375299,
+            "surface_landmark_span_mm": 64.72497337749705,
+            "mask_hood_gap_mm": 6.150295492261648,
+            "left_sole_mm": 2.0368960686028004,
+            "right_sole_mm": -0.00046339832238118106
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.00041,
+            "hip_z_m": 0.8512591123580933,
+            "ankle_span_mm": 424.39429461956024,
+            "wrap_gap_mm": 12.400736100971699,
+            "fold_landmark_span_mm": 78.68402692494361,
+            "surface_landmark_span_mm": 64.71977876830877,
+            "mask_hood_gap_mm": 6.150269880890846,
+            "left_sole_mm": 0.9197274339385331,
+            "right_sole_mm": -0.00040646844468028576
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00025,
+            "hip_z_m": 0.8505628108978271,
+            "ankle_span_mm": 426.4831319451332,
+            "wrap_gap_mm": 12.326330877840519,
+            "fold_landmark_span_mm": 78.51248728282252,
+            "surface_landmark_span_mm": 64.5848832137535,
+            "mask_hood_gap_mm": 6.1503080651164055,
+            "left_sole_mm": 0.23183987650554627,
+            "right_sole_mm": -0.00024779308205324924
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00048,
+            "hip_z_m": 0.8503298759460449,
+            "ankle_span_mm": 427.18175053596497,
+            "wrap_gap_mm": 12.279803864657879,
+            "fold_landmark_span_mm": 78.22213411603391,
+            "surface_landmark_span_mm": 64.322324446347,
+            "mask_hood_gap_mm": 6.150324363261461,
+            "left_sole_mm": -0.0004825960218113323,
+            "right_sole_mm": -0.0003091473388394661
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00025,
+            "hip_z_m": 0.8505628108978271,
+            "ankle_span_mm": 426.4831319451332,
+            "wrap_gap_mm": 12.261681258678436,
+            "fold_landmark_span_mm": 77.81672228446487,
+            "surface_landmark_span_mm": 63.93542413975076,
+            "mask_hood_gap_mm": 6.150185130536556,
+            "left_sole_mm": 0.23183987650554627,
+            "right_sole_mm": -0.00024779308205324924
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.00041,
+            "hip_z_m": 0.8512591123580933,
+            "ankle_span_mm": 424.39429461956024,
+            "wrap_gap_mm": 12.27202545851469,
+            "fold_landmark_span_mm": 77.30127176237247,
+            "surface_landmark_span_mm": 63.42828868200881,
+            "mask_hood_gap_mm": 6.150355096906424,
+            "left_sole_mm": 0.9197274339385331,
+            "right_sole_mm": -0.00040646844468028576
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00046,
+            "hip_z_m": 0.8524122834205627,
+            "ankle_span_mm": 420.93463987112045,
+            "wrap_gap_mm": 12.310604564845562,
+            "fold_landmark_span_mm": 76.68224100313134,
+            "surface_landmark_span_mm": 62.80672629382244,
+            "mask_hood_gap_mm": 6.150270346552134,
+            "left_sole_mm": 2.0368960686028004,
+            "right_sole_mm": -0.00046339832238118106
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.0004,
+            "hip_z_m": 0.854011058807373,
+            "ankle_span_mm": 416.1381274461746,
+            "wrap_gap_mm": 12.377050705254078,
+            "fold_landmark_span_mm": 75.96765108873527,
+            "surface_landmark_span_mm": 62.078007801105144,
+            "mask_hood_gap_mm": 6.1502959579229355,
+            "left_sole_mm": 3.540542908012867,
+            "right_sole_mm": -0.0003955904901431495
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.00033,
+            "hip_z_m": 0.8560402393341064,
+            "ankle_span_mm": 410.0509136915207,
+            "wrap_gap_mm": 12.470911256968975,
+            "fold_landmark_span_mm": 75.16614831990722,
+            "surface_landmark_span_mm": 61.25008221025934,
+            "mask_hood_gap_mm": 6.150270812213421,
+            "left_sole_mm": 5.3726676851511,
+            "right_sole_mm": -0.00033462848136878165
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.00042,
+            "hip_z_m": 0.8584800958633423,
+            "ankle_span_mm": 402.731291949749,
+            "wrap_gap_mm": 12.59123720228672,
+            "fold_landmark_span_mm": 74.28733271907434,
+            "surface_landmark_span_mm": 60.33166199259631,
+            "mask_hood_gap_mm": 6.150216795504093,
+            "left_sole_mm": 7.462852634489536,
+            "right_sole_mm": -0.0004230159902363084
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.00023,
+            "hip_z_m": 0.8613072633743286,
+            "ankle_span_mm": 394.24996078014374,
+            "wrap_gap_mm": 12.736978009343147,
+            "fold_landmark_span_mm": 73.34188029378228,
+            "surface_landmark_span_mm": 59.33286095416482,
+            "mask_hood_gap_mm": 6.150331813842058,
+            "left_sole_mm": 9.731107391417027,
+            "right_sole_mm": -0.0002317672738172405
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00027,
+            "hip_z_m": 0.864494264125824,
+            "ankle_span_mm": 384.68851894140244,
+            "wrap_gap_mm": 12.907054275274277,
+            "fold_landmark_span_mm": 72.34084768815656,
+            "surface_landmark_span_mm": 58.26415753879058,
+            "mask_hood_gap_mm": 6.1503443866968155,
+            "left_sole_mm": 12.089602649211884,
+            "right_sole_mm": -0.0002664217504388944
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.00028,
+            "hip_z_m": 0.8680106401443481,
+            "ankle_span_mm": 374.1394057869911,
+            "wrap_gap_mm": 12.917284853756428,
+            "fold_landmark_span_mm": 71.29636614435766,
+            "surface_landmark_span_mm": 57.137155548575585,
+            "mask_hood_gap_mm": 6.150231696665287,
+            "left_sole_mm": 14.448117464780807,
+            "right_sole_mm": -0.00027644165356832673
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00027,
+            "hip_z_m": 0.8718225955963135,
+            "ankle_span_mm": 362.70375549793243,
+            "wrap_gap_mm": 12.917334213852882,
+            "fold_landmark_span_mm": 70.21984924674797,
+            "surface_landmark_span_mm": 55.963242395817346,
+            "mask_hood_gap_mm": 6.150311324745417,
+            "left_sole_mm": 16.71624556183815,
+            "right_sole_mm": -0.0002696742456009815
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.00026,
+            "hip_z_m": 0.875893235206604,
+            "ankle_span_mm": 350.4917100071907,
+            "wrap_gap_mm": 12.917278334498405,
+            "fold_landmark_span_mm": 69.12402999298496,
+            "surface_landmark_span_mm": 54.75484265213024,
+            "mask_hood_gap_mm": 6.15026755258441,
+            "left_sole_mm": 18.80647987127304,
+            "right_sole_mm": -0.0002560949496910325
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00032,
+            "hip_z_m": 0.8801833391189575,
+            "ankle_span_mm": 337.6212492585182,
+            "wrap_gap_mm": 12.917284853756428,
+            "fold_landmark_span_mm": 68.02046350197521,
+            "surface_landmark_span_mm": 53.5240585232377,
+            "mask_hood_gap_mm": 6.150275003165007,
+            "left_sole_mm": 20.63843421638012,
+            "right_sole_mm": -0.00032372344094255823
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.00018,
+            "hip_z_m": 0.884651780128479,
+            "ankle_span_mm": 324.21573251485825,
+            "wrap_gap_mm": 12.917284853756428,
+            "fold_landmark_span_mm": 66.92115160914102,
+            "surface_landmark_span_mm": 52.28329998190361,
+            "mask_hood_gap_mm": 6.150286179035902,
+            "left_sole_mm": 22.14209735393524,
+            "right_sole_mm": -0.0001823014201818296
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.00027,
+            "hip_z_m": 0.8892554044723511,
+            "ankle_span_mm": 310.4049488902092,
+            "wrap_gap_mm": 12.917278334498405,
+            "fold_landmark_span_mm": 65.83736732687942,
+            "surface_landmark_span_mm": 51.044692604939605,
+            "mask_hood_gap_mm": 6.150336936116219,
+            "left_sole_mm": 23.25926534831524,
+            "right_sole_mm": -0.0002691883196348499
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00018,
+            "hip_z_m": 0.8939498662948608,
+            "ankle_span_mm": 296.32167518138885,
+            "wrap_gap_mm": 12.917284853756428,
+            "fold_landmark_span_mm": 64.7794141246612,
+            "surface_landmark_span_mm": 49.81994512070192,
+            "mask_hood_gap_mm": 6.150364875793457,
+            "left_sole_mm": 23.947259411215782,
+            "right_sole_mm": -0.00018093257381224248
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.00034,
+            "hip_z_m": 0.898689866065979,
+            "ankle_span_mm": 282.1011617779732,
+            "wrap_gap_mm": 12.917333282530308,
+            "fold_landmark_span_mm": 63.75762207466358,
+            "surface_landmark_span_mm": 48.62076808156167,
+            "mask_hood_gap_mm": 6.150293629616499,
+            "left_sole_mm": 24.17958900332451,
+            "right_sole_mm": -0.0003381363740118104
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00031,
+            "hip_z_m": 0.9034300446510315,
+            "ankle_span_mm": 267.8806558251381,
+            "wrap_gap_mm": 12.917316518723965,
+            "fold_landmark_span_mm": 62.78043318422749,
+            "surface_landmark_span_mm": 47.4577163851242,
+            "mask_hood_gap_mm": 6.15032110363245,
+            "left_sole_mm": 23.947300389409065,
+            "right_sole_mm": -0.00031151270718510204
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.9081244468688965,
+            "ankle_span_mm": 253.7972629070282,
+            "wrap_gap_mm": 12.917299754917622,
+            "fold_landmark_span_mm": 61.85623071813712,
+            "surface_landmark_span_mm": 46.341527081651705,
+            "mask_hood_gap_mm": 6.150270346552134,
+            "left_sole_mm": 23.25921505689621,
+            "right_sole_mm": -9.931243738492412e-05
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.00021,
+            "hip_z_m": 0.9127281904220581,
+            "ankle_span_mm": 239.98644948005676,
+            "wrap_gap_mm": 12.917336076498032,
+            "fold_landmark_span_mm": 60.991243897509236,
+            "surface_landmark_span_mm": 45.28082097846084,
+            "mask_hood_gap_mm": 6.1503383331000805,
+            "left_sole_mm": 22.142210975289345,
+            "right_sole_mm": -0.00021243749870336615
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.00019,
+            "hip_z_m": 0.91719651222229,
+            "ankle_span_mm": 226.5811190009117,
+            "wrap_gap_mm": 12.917299754917622,
+            "fold_landmark_span_mm": 60.191832791465,
+            "surface_landmark_span_mm": 44.284917657321664,
+            "mask_hood_gap_mm": 6.150364875793457,
+            "left_sole_mm": 20.63857764005661,
+            "right_sole_mm": -0.00018863633499677235
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.9214866757392883,
+            "ankle_span_mm": 213.71044218540192,
+            "wrap_gap_mm": 12.917316518723965,
+            "fold_landmark_span_mm": 59.46234294966797,
+            "surface_landmark_span_mm": 43.36099950490103,
+            "mask_hood_gap_mm": 6.150294095277786,
+            "left_sole_mm": 18.80643703043461,
+            "right_sole_mm": -9.873668460613771e-05
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.00016,
+            "hip_z_m": 0.9255573153495789,
+            "ankle_span_mm": 201.49847120046616,
+            "wrap_gap_mm": 12.91731372475624,
+            "fold_landmark_span_mm": 58.80706274310023,
+            "surface_landmark_span_mm": 42.516430070145994,
+            "mask_hood_gap_mm": 6.150232162326574,
+            "left_sole_mm": 16.716400161385536,
+            "right_sole_mm": -0.0001575773183049023
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.00015,
+            "hip_z_m": 0.9293690919876099,
+            "ankle_span_mm": 190.06268680095673,
+            "wrap_gap_mm": 12.91735004633665,
+            "fold_landmark_span_mm": 58.228487230974125,
+            "surface_landmark_span_mm": 41.7568604607888,
+            "mask_hood_gap_mm": 6.150300614535809,
+            "left_sole_mm": 14.448273926973343,
+            "right_sole_mm": -0.00015221235116769094
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.9328856468200684,
+            "ankle_span_mm": 179.51340973377228,
+            "wrap_gap_mm": 12.917285785079002,
+            "fold_landmark_span_mm": 57.72897541074898,
+            "surface_landmark_span_mm": 41.087685447331445,
+            "mask_hood_gap_mm": 6.150341592729092,
+            "left_sole_mm": 12.089894153177738,
+            "right_sole_mm": -0.00011002671840287803
+          },
+          {
+            "frame": 57,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.9360727071762085,
+            "ankle_span_mm": 169.95199024677277,
+            "wrap_gap_mm": 12.917355634272099,
+            "fold_landmark_span_mm": 57.310720714576426,
+            "surface_landmark_span_mm": 40.513746223943315,
+            "mask_hood_gap_mm": 6.150334142148495,
+            "left_sole_mm": 9.731126017868519,
+            "right_sole_mm": -9.258085498231594e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.93889981508255,
+            "ankle_span_mm": 161.47074103355408,
+            "wrap_gap_mm": 12.91731372475624,
+            "fold_landmark_span_mm": 56.974860628846834,
+            "surface_landmark_span_mm": 40.03902597396627,
+            "mask_hood_gap_mm": 6.150360219180584,
+            "left_sole_mm": 7.463198155164719,
+            "right_sole_mm": -3.300306161690969e-05
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.0,
+            "hip_z_m": 0.9413396120071411,
+            "ankle_span_mm": 154.15111184120178,
+            "wrap_gap_mm": 12.917355634272099,
+            "fold_landmark_span_mm": 56.72232476643377,
+            "surface_landmark_span_mm": 39.66682388291371,
+            "mask_hood_gap_mm": 6.1502959579229355,
+            "left_sole_mm": 5.372980143874884,
+            "right_sole_mm": 1.8909034338321362e-06
+          },
+          {
+            "frame": 60,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.9433687329292297,
+            "ankle_span_mm": 148.0637639760971,
+            "wrap_gap_mm": 12.91731372475624,
+            "fold_landmark_span_mm": 56.55441102005466,
+            "surface_landmark_span_mm": 39.40037563228242,
+            "mask_hood_gap_mm": 6.150214932858944,
+            "left_sole_mm": 3.5409803967922926,
+            "right_sole_mm": -3.4129932657833706e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": -6e-05,
+            "hip_z_m": 0.94496750831604,
+            "ankle_span_mm": 143.26724410057068,
+            "wrap_gap_mm": 12.917285785079002,
+            "fold_landmark_span_mm": 56.472095592569985,
+            "surface_landmark_span_mm": 39.24247994739705,
+            "mask_hood_gap_mm": 6.150295492261648,
+            "left_sole_mm": 2.0373931620270014,
+            "right_sole_mm": -6.360521354054072e-05
+          },
+          {
+            "frame": 62,
+            "floor_mm": -4e-05,
+            "hip_z_m": 0.9461206197738647,
+            "ankle_span_mm": 139.80785012245178,
+            "wrap_gap_mm": 12.91735004633665,
+            "fold_landmark_span_mm": 56.47625534951251,
+            "surface_landmark_span_mm": 39.195197066721036,
+            "mask_hood_gap_mm": 6.150281522423029,
+            "left_sole_mm": 0.9200762142427266,
+            "right_sole_mm": -3.9443428079266596e-05
+          },
+          {
+            "frame": 63,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.9468171000480652,
+            "ankle_span_mm": 137.71870732307434,
+            "wrap_gap_mm": 12.917316518723965,
+            "fold_landmark_span_mm": 56.56758714004315,
+            "surface_landmark_span_mm": 39.2600010118345,
+            "mask_hood_gap_mm": 6.150265224277973,
+            "left_sole_mm": 0.2322696236660704,
+            "right_sole_mm": 3.949770643885131e-05
+          },
+          {
+            "frame": 64,
+            "floor_mm": -7e-05,
+            "hip_z_m": 0.9470499157905579,
+            "ankle_span_mm": 137.02017068862915,
+            "wrap_gap_mm": 12.91731372475624,
+            "fold_landmark_span_mm": 56.747085080926645,
+            "surface_landmark_span_mm": 39.43825833495324,
+            "mask_hood_gap_mm": 6.150312721729279,
+            "left_sole_mm": -6.707506372549688e-05,
+            "right_sole_mm": 6.736343038937775e-06
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00023,
+            4e-05
+          ],
+          "hip_z_m": [
+            0.94584,
+            0.95229
+          ],
+          "ankle_span_mm": [
+            137.02016,
+            137.02036
+          ],
+          "wrap_gap_mm": [
+            12.91729,
+            12.91735
+          ],
+          "fold_landmark_span_mm": [
+            56.0149,
+            65.26825
+          ],
+          "surface_landmark_span_mm": [
+            38.66806,
+            48.19332
+          ],
+          "mask_hood_gap_mm": [
+            6.15022,
+            6.15041
+          ],
+          "left_sole_mm": [
+            -0.00023,
+            4e-05
+          ],
+          "right_sole_mm": [
+            -0.00023,
+            4e-05
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00072,
+            2.16237
+          ],
+          "hip_z_m": [
+            0.89667,
+            0.92005
+          ],
+          "ankle_span_mm": [
+            137.0208,
+            137.02142
+          ],
+          "wrap_gap_mm": [
+            12.91727,
+            12.91734
+          ],
+          "fold_landmark_span_mm": [
+            56.01372,
+            65.27035
+          ],
+          "surface_landmark_span_mm": [
+            38.66676,
+            48.19541
+          ],
+          "mask_hood_gap_mm": [
+            6.15021,
+            6.15039
+          ],
+          "left_sole_mm": [
+            -0.00072,
+            82.37199
+          ],
+          "right_sole_mm": [
+            -0.0006,
+            82.37226
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00023,
+            8e-05
+          ],
+          "hip_z_m": [
+            0.9287,
+            0.95099
+          ],
+          "ankle_span_mm": [
+            1e-05,
+            160.18073
+          ],
+          "wrap_gap_mm": [
+            12.91728,
+            12.91736
+          ],
+          "fold_landmark_span_mm": [
+            56.01908,
+            65.26161
+          ],
+          "surface_landmark_span_mm": [
+            38.6725,
+            48.18658
+          ],
+          "mask_hood_gap_mm": [
+            6.15023,
+            6.15038
+          ],
+          "left_sole_mm": [
+            -0.00023,
+            32.13085
+          ],
+          "right_sole_mm": [
+            -0.00021,
+            32.13064
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00043,
+            -0.00011
+          ],
+          "hip_z_m": [
+            0.91682,
+            0.93598
+          ],
+          "ankle_span_mm": [
+            137.02045,
+            137.02103
+          ],
+          "wrap_gap_mm": [
+            12.91729,
+            12.91736
+          ],
+          "fold_landmark_span_mm": [
+            56.01357,
+            65.27035
+          ],
+          "surface_landmark_span_mm": [
+            38.66666,
+            48.19538
+          ],
+          "mask_hood_gap_mm": [
+            6.15021,
+            6.15038
+          ],
+          "left_sole_mm": [
+            -0.00042,
+            56.41956
+          ],
+          "right_sole_mm": [
+            -0.00043,
+            56.4195
+          ]
+        }
+      }
+    }
+  },
+  "40m": {
+    "sha256": "cab76636bc43e99b7e8cfc4af504f0f0c7a833b9bc8866e6f521e950185f9355",
+    "triangles_by_section": {
+      "Long striped underskirt": 664,
+      "brocade cuff": 92,
+      "Jacket back flower": 119,
+      "Hip knot and fringed ends": 196,
+      "speckled wrist and hand": 196,
+      "leg": 195,
+      "linen sleeve": 240,
+      "Saffron neck wrap": 130,
+      "Right dance slipper": 99,
+      "Pearl mask with raised brow": 449,
+      "Crossed and lifted overskirt": 680,
+      "Broad folded side sash": 331,
+      "Raised hood": 294,
+      "dance slipper": 198,
+      "Left dance slipper": 99
+    },
+    "rest_landmark_distance_mm": {
+      "Long striped underskirt": 20.777825266122818,
+      "Crossed and lifted overskirt": 58.395471423864365
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_431_lunge": {
+        "frames": 65,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00022,
+            0.00027
+          ],
+          "hip_z_m": [
+            0.85033,
+            0.94705
+          ],
+          "ankle_span_mm": [
+            137.02017,
+            427.18171
+          ],
+          "wrap_gap_mm": [
+            4.1698,
+            14.2991
+          ],
+          "fold_landmark_span_mm": [
+            40.43723,
+            63.21678
+          ],
+          "surface_landmark_span_mm": [
+            41.12516,
+            65.52973
+          ],
+          "mask_hood_gap_mm": [
+            7.15368,
+            7.15389
+          ],
+          "left_sole_mm": [
+            -0.00021,
+            24.17967
+          ],
+          "right_sole_mm": [
+            -0.00022,
+            0.00027
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.0,
+            "hip_z_m": 0.9470498561859131,
+            "ankle_span_mm": 137.02017068862915,
+            "wrap_gap_mm": 14.298954047262669,
+            "fold_landmark_span_mm": 40.60240935290399,
+            "surface_landmark_span_mm": 41.34083189087909,
+            "mask_hood_gap_mm": 7.153735030442476,
+            "left_sole_mm": 2.479502825281088e-06,
+            "right_sole_mm": 0.00015121136698326154
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.00027,
+            "hip_z_m": 0.9468170404434204,
+            "ankle_span_mm": 137.71872222423553,
+            "wrap_gap_mm": 14.298941008746624,
+            "fold_landmark_span_mm": 40.8419651512726,
+            "surface_landmark_span_mm": 41.61394517312619,
+            "mask_hood_gap_mm": 7.153789512813091,
+            "left_sole_mm": 0.23243999748956412,
+            "right_sole_mm": 0.0002680671968846582
+          },
+          {
+            "frame": 2,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.94612056016922,
+            "ankle_span_mm": 139.80782777071,
+            "wrap_gap_mm": 14.2988795414567,
+            "fold_landmark_span_mm": 41.18504339922391,
+            "surface_landmark_span_mm": 41.99619329552663,
+            "mask_hood_gap_mm": 7.153787184506655,
+            "left_sole_mm": 0.9202787186950445,
+            "right_sole_mm": 4.286935961772542e-05
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.9449674487113953,
+            "ankle_span_mm": 143.2672217488289,
+            "wrap_gap_mm": 14.299064874649048,
+            "fold_landmark_span_mm": 41.62916034039323,
+            "surface_landmark_span_mm": 42.48538413603884,
+            "mask_hood_gap_mm": 7.153813261538744,
+            "left_sole_mm": 2.03766324557364,
+            "right_sole_mm": 0.0001399270672663988
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.943368673324585,
+            "ankle_span_mm": 148.06371182203293,
+            "wrap_gap_mm": 14.298980124294758,
+            "fold_landmark_span_mm": 42.17150403276033,
+            "surface_landmark_span_mm": 43.07855858479089,
+            "mask_hood_gap_mm": 7.153778802603483,
+            "left_sole_mm": 3.5411803983151913,
+            "right_sole_mm": 9.761409813791033e-05
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.00016,
+            "hip_z_m": 0.9413395524024963,
+            "ankle_span_mm": 154.1510671377182,
+            "wrap_gap_mm": 14.298951253294945,
+            "fold_landmark_span_mm": 42.80776561287033,
+            "surface_landmark_span_mm": 43.771518663644265,
+            "mask_hood_gap_mm": 7.1537490002810955,
+            "left_sole_mm": 5.3731226362288,
+            "right_sole_mm": 0.00015721875001872831
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9388997554779053,
+            "ankle_span_mm": 161.4706888794899,
+            "wrap_gap_mm": 14.298961497843266,
+            "fold_landmark_span_mm": 43.53282290889933,
+            "surface_landmark_span_mm": 44.558961955259974,
+            "mask_hood_gap_mm": 7.153722923249006,
+            "left_sole_mm": 7.4634128250181675,
+            "right_sole_mm": 0.0001531774103114003
+          },
+          {
+            "frame": 7,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9360726475715637,
+            "ankle_span_mm": 169.95195299386978,
+            "wrap_gap_mm": 14.299008063971996,
+            "fold_landmark_span_mm": 44.34016931643718,
+            "surface_landmark_span_mm": 45.434046301056796,
+            "mask_hood_gap_mm": 7.1537913754582405,
+            "left_sole_mm": 9.731371887028217,
+            "right_sole_mm": 4.97215708605836e-05
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9328855872154236,
+            "ankle_span_mm": 179.51342463493347,
+            "wrap_gap_mm": 14.299077913165092,
+            "fold_landmark_span_mm": 45.22260265638779,
+            "surface_landmark_span_mm": 46.38926662173666,
+            "mask_hood_gap_mm": 7.153802551329136,
+            "left_sole_mm": 12.090090662240982,
+            "right_sole_mm": 0.00010901224101189655
+          },
+          {
+            "frame": 9,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.9293690323829651,
+            "ankle_span_mm": 190.06270170211792,
+            "wrap_gap_mm": 14.299006201326847,
+            "fold_landmark_span_mm": 46.17208107358562,
+            "surface_landmark_span_mm": 47.41599649431371,
+            "mask_hood_gap_mm": 7.153864949941635,
+            "left_sole_mm": 14.448371715843678,
+            "right_sole_mm": 3.766711387243049e-05
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9255572557449341,
+            "ankle_span_mm": 201.49844884872437,
+            "wrap_gap_mm": 13.951854780316353,
+            "fold_landmark_span_mm": 47.179367448981125,
+            "surface_landmark_span_mm": 48.50420919851984,
+            "mask_hood_gap_mm": 7.153679616749287,
+            "left_sole_mm": 16.716593876481056,
+            "right_sole_mm": 0.00012777880442627065
+          },
+          {
+            "frame": 11,
+            "floor_mm": 3e-05,
+            "hip_z_m": 0.9214866161346436,
+            "ankle_span_mm": 213.7104496359825,
+            "wrap_gap_mm": 13.41529656201601,
+            "fold_landmark_span_mm": 48.23439951246669,
+            "surface_landmark_span_mm": 49.643142351794566,
+            "mask_hood_gap_mm": 7.153787184506655,
+            "left_sole_mm": 18.806619569659233,
+            "right_sole_mm": 2.848354085926985e-05
+          },
+          {
+            "frame": 12,
+            "floor_mm": -4e-05,
+            "hip_z_m": 0.9171964526176453,
+            "ankle_span_mm": 226.58105939626694,
+            "wrap_gap_mm": 12.850753031671047,
+            "fold_landmark_span_mm": 49.3271168087927,
+            "surface_landmark_span_mm": 50.82184001535048,
+            "mask_hood_gap_mm": 7.153707556426525,
+            "left_sole_mm": 20.638713613152504,
+            "right_sole_mm": -4.4438941415592126e-05
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9127281308174133,
+            "ankle_span_mm": 239.98647928237915,
+            "wrap_gap_mm": 12.263677082955837,
+            "fold_landmark_span_mm": 50.44631285311194,
+            "surface_landmark_span_mm": 52.027985164127735,
+            "mask_hood_gap_mm": 7.153769489377737,
+            "left_sole_mm": 22.142356261610985,
+            "right_sole_mm": 0.00010403972083850022
+          },
+          {
+            "frame": 14,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9081243872642517,
+            "ankle_span_mm": 253.79718095064163,
+            "wrap_gap_mm": 11.659715324640274,
+            "fold_landmark_span_mm": 51.580686194410234,
+            "surface_landmark_span_mm": 53.24934915618617,
+            "mask_hood_gap_mm": 7.153734564781189,
+            "left_sole_mm": 23.259414359927177,
+            "right_sole_mm": -1.1750788786457633e-05
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00017,
+            "hip_z_m": 0.9034299850463867,
+            "ankle_span_mm": 267.8806036710739,
+            "wrap_gap_mm": 11.045008897781372,
+            "fold_landmark_span_mm": 52.71852537119414,
+            "surface_landmark_span_mm": 54.473220863986015,
+            "mask_hood_gap_mm": 7.153774611651897,
+            "left_sole_mm": 23.94753135740757,
+            "right_sole_mm": -0.00016856071738402534
+          },
+          {
+            "frame": 16,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8986898064613342,
+            "ankle_span_mm": 282.1010947227478,
+            "wrap_gap_mm": 10.425393469631672,
+            "fold_landmark_span_mm": 53.848567377008735,
+            "surface_landmark_span_mm": 55.687169143701894,
+            "mask_hood_gap_mm": 7.153742481023073,
+            "left_sole_mm": 24.179670959711075,
+            "right_sole_mm": -9.382516452660639e-05
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.8939498066902161,
+            "ankle_span_mm": 296.32170498371124,
+            "wrap_gap_mm": 9.806825779378414,
+            "fold_landmark_span_mm": 54.95895421942619,
+            "surface_landmark_span_mm": 56.87820771280731,
+            "mask_hood_gap_mm": 7.153842132538557,
+            "left_sole_mm": 23.947440087795258,
+            "right_sole_mm": -0.00011149086986961265
+          },
+          {
+            "frame": 18,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8892553448677063,
+            "ankle_span_mm": 310.40485948324203,
+            "wrap_gap_mm": 9.195364080369473,
+            "fold_landmark_span_mm": 56.03841517806929,
+            "surface_landmark_span_mm": 58.03411223525929,
+            "mask_hood_gap_mm": 7.1537005715072155,
+            "left_sole_mm": 23.259470239281654,
+            "right_sole_mm": -9.458784688831656e-05
+          },
+          {
+            "frame": 19,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8846517205238342,
+            "ankle_span_mm": 324.21574741601944,
+            "wrap_gap_mm": 8.596817031502724,
+            "fold_landmark_span_mm": 57.07609250011877,
+            "surface_landmark_span_mm": 59.14310528150605,
+            "mask_hood_gap_mm": 7.15380534529686,
+            "left_sole_mm": 22.14222028851509,
+            "right_sole_mm": -9.246081589253663e-05
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00012,
+            "hip_z_m": 0.8801832795143127,
+            "ankle_span_mm": 337.62113749980927,
+            "wrap_gap_mm": 8.0167381092906,
+            "fold_landmark_span_mm": 58.06094029171987,
+            "surface_landmark_span_mm": 60.19312050682046,
+            "mask_hood_gap_mm": 7.153755985200405,
+            "left_sole_mm": 20.638642832636833,
+            "right_sole_mm": -0.00012193032716822927
+          },
+          {
+            "frame": 21,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.8758931756019592,
+            "ankle_span_mm": 350.49156844615936,
+            "wrap_gap_mm": 7.460785564035177,
+            "fold_landmark_span_mm": 58.98342346930206,
+            "surface_landmark_span_mm": 61.17381653225802,
+            "mask_hood_gap_mm": 7.15374480932951,
+            "left_sole_mm": 18.806567415595055,
+            "right_sole_mm": -1.0554916940463954e-05
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00014,
+            "hip_z_m": 0.8718225359916687,
+            "ankle_span_mm": 362.7036511898041,
+            "wrap_gap_mm": 6.93418737500906,
+            "fold_landmark_span_mm": 59.83380423114493,
+            "surface_landmark_span_mm": 62.07475687131845,
+            "mask_hood_gap_mm": 7.153816986829042,
+            "left_sole_mm": 16.716420650482178,
+            "right_sole_mm": -0.0001370504776332382
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.8680105805397034,
+            "ankle_span_mm": 374.1393983364105,
+            "wrap_gap_mm": 6.441896315664053,
+            "fold_landmark_span_mm": 60.60402858709072,
+            "surface_landmark_span_mm": 62.887041566624305,
+            "mask_hood_gap_mm": 7.153862621635199,
+            "left_sole_mm": 14.448307454586029,
+            "right_sole_mm": -0.00010361247859691503
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.8644942045211792,
+            "ankle_span_mm": 384.688563644886,
+            "wrap_gap_mm": 5.988422781229019,
+            "fold_landmark_span_mm": 61.285720066816864,
+            "surface_landmark_span_mm": 63.602049748598844,
+            "mask_hood_gap_mm": 7.153718266636133,
+            "left_sole_mm": 12.089695781469345,
+            "right_sole_mm": -9.50440224301019e-05
+          },
+          {
+            "frame": 25,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.8613072633743286,
+            "ankle_span_mm": 394.2498713731766,
+            "wrap_gap_mm": 5.5779567919671535,
+            "fold_landmark_span_mm": 61.8726478453792,
+            "surface_landmark_span_mm": 64.21288734075988,
+            "mask_hood_gap_mm": 7.153712213039398,
+            "left_sole_mm": 9.731330908834934,
+            "right_sole_mm": 4.625353255960363e-05
+          },
+          {
+            "frame": 26,
+            "floor_mm": 6e-05,
+            "hip_z_m": 0.8584800958633423,
+            "ankle_span_mm": 402.7312248945236,
+            "wrap_gap_mm": 5.214344244450331,
+            "fold_landmark_span_mm": 62.358691333784535,
+            "surface_landmark_span_mm": 64.71322105804494,
+            "mask_hood_gap_mm": 7.153698708862066,
+            "left_sole_mm": 7.463084068149328,
+            "right_sole_mm": 5.6382319257863855e-05
+          },
+          {
+            "frame": 27,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.8560402393341064,
+            "ankle_span_mm": 410.0509509444237,
+            "wrap_gap_mm": 4.900940228253603,
+            "fold_landmark_span_mm": 62.73923986495393,
+            "surface_landmark_span_mm": 65.09811586832359,
+            "mask_hood_gap_mm": 7.153721526265144,
+            "left_sole_mm": 5.37285627797246,
+            "right_sole_mm": 4.0829000624853506e-05
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00022,
+            "hip_z_m": 0.854011058807373,
+            "ankle_span_mm": 416.13806039094925,
+            "wrap_gap_mm": 4.640526138246059,
+            "fold_landmark_span_mm": 63.01062995115278,
+            "surface_landmark_span_mm": 65.36404854370794,
+            "mask_hood_gap_mm": 7.153788581490517,
+            "left_sole_mm": 3.5407443065196276,
+            "right_sole_mm": -0.00021590415144601138
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00018,
+            "hip_z_m": 0.852412223815918,
+            "ankle_span_mm": 420.93461006879807,
+            "wrap_gap_mm": 4.4355797581374645,
+            "fold_landmark_span_mm": 63.170295742768374,
+            "surface_landmark_span_mm": 65.5083134962713,
+            "mask_hood_gap_mm": 7.1538216434419155,
+            "left_sole_mm": 2.0369919948279858,
+            "right_sole_mm": -0.00017658337014836434
+          },
+          {
+            "frame": 30,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.8512591123580933,
+            "ankle_span_mm": 424.39424991607666,
+            "wrap_gap_mm": 4.287996795028448,
+            "fold_landmark_span_mm": 63.21678373281439,
+            "surface_landmark_span_mm": 65.5297348031079,
+            "mask_hood_gap_mm": 7.153740152716637,
+            "left_sole_mm": 0.9199224296025932,
+            "right_sole_mm": -2.6478939929575063e-05
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.8505628108978271,
+            "ankle_span_mm": 426.4831617474556,
+            "wrap_gap_mm": 4.199201241135597,
+            "fold_landmark_span_mm": 63.15004107905005,
+            "surface_landmark_span_mm": 65.42858347032488,
+            "mask_hood_gap_mm": 7.153763435781002,
+            "left_sole_mm": 0.23207282356452197,
+            "right_sole_mm": -0.00010960700080886454
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.00021,
+            "hip_z_m": 0.8503298759460449,
+            "ankle_span_mm": 427.181713283062,
+            "wrap_gap_mm": 4.169796127825975,
+            "fold_landmark_span_mm": 62.970953783276066,
+            "surface_landmark_span_mm": 65.20608737299328,
+            "mask_hood_gap_mm": 7.153734099119902,
+            "left_sole_mm": -0.0002137862793460954,
+            "right_sole_mm": -9.697507863393184e-05
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.8505628108978271,
+            "ankle_span_mm": 426.4831617474556,
+            "wrap_gap_mm": 4.200227092951536,
+            "fold_landmark_span_mm": 62.681777553737454,
+            "surface_landmark_span_mm": 64.86507326931206,
+            "mask_hood_gap_mm": 7.153780199587345,
+            "left_sole_mm": 0.23207282356452197,
+            "right_sole_mm": -0.00010960700080886454
+          },
+          {
+            "frame": 34,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.8512591123580933,
+            "ankle_span_mm": 424.39424991607666,
+            "wrap_gap_mm": 4.29019657894969,
+            "fold_landmark_span_mm": 62.285598495829674,
+            "surface_landmark_span_mm": 64.4092717682284,
+            "mask_hood_gap_mm": 7.153775077313185,
+            "left_sole_mm": 0.9199224296025932,
+            "right_sole_mm": -2.6478939929575063e-05
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00018,
+            "hip_z_m": 0.852412223815918,
+            "ankle_span_mm": 420.93461006879807,
+            "wrap_gap_mm": 4.438998177647591,
+            "fold_landmark_span_mm": 61.786516305655546,
+            "surface_landmark_span_mm": 63.843493247852116,
+            "mask_hood_gap_mm": 7.15370150282979,
+            "left_sole_mm": 2.0369919948279858,
+            "right_sole_mm": -0.00017658337014836434
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00022,
+            "hip_z_m": 0.854011058807373,
+            "ankle_span_mm": 416.13806039094925,
+            "wrap_gap_mm": 4.645169712603092,
+            "fold_landmark_span_mm": 61.19015515302898,
+            "surface_landmark_span_mm": 63.174238923777935,
+            "mask_hood_gap_mm": 7.153772283345461,
+            "left_sole_mm": 3.5407443065196276,
+            "right_sole_mm": -0.00021590415144601138
+          },
+          {
+            "frame": 37,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.8560402393341064,
+            "ankle_span_mm": 410.0509509444237,
+            "wrap_gap_mm": 4.906900227069855,
+            "fold_landmark_span_mm": 60.50292706222104,
+            "surface_landmark_span_mm": 62.40870795160518,
+            "mask_hood_gap_mm": 7.153860293328762,
+            "left_sole_mm": 5.37285627797246,
+            "right_sole_mm": 4.0829000624853506e-05
+          },
+          {
+            "frame": 38,
+            "floor_mm": 6e-05,
+            "hip_z_m": 0.8584800958633423,
+            "ankle_span_mm": 402.7312248945236,
+            "wrap_gap_mm": 5.221861880272627,
+            "fold_landmark_span_mm": 59.73146189129114,
+            "surface_landmark_span_mm": 61.55473144071908,
+            "mask_hood_gap_mm": 7.153732236474752,
+            "left_sole_mm": 7.463084068149328,
+            "right_sole_mm": 5.6382319257863855e-05
+          },
+          {
+            "frame": 39,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.8613072633743286,
+            "ankle_span_mm": 394.2498713731766,
+            "wrap_gap_mm": 5.5871084332466125,
+            "fold_landmark_span_mm": 58.88433473341382,
+            "surface_landmark_span_mm": 60.621640358699906,
+            "mask_hood_gap_mm": 7.153796963393688,
+            "left_sole_mm": 9.731330908834934,
+            "right_sole_mm": 4.625353255960363e-05
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.8644942045211792,
+            "ankle_span_mm": 384.688563644886,
+            "wrap_gap_mm": 5.999266169965267,
+            "fold_landmark_span_mm": 57.969873758371655,
+            "surface_landmark_span_mm": 59.6189451839296,
+            "mask_hood_gap_mm": 7.153769955039024,
+            "left_sole_mm": 12.089695781469345,
+            "right_sole_mm": -9.50440224301019e-05
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.8680105805397034,
+            "ankle_span_mm": 374.1393983364105,
+            "wrap_gap_mm": 6.454742513597012,
+            "fold_landmark_span_mm": 56.997598128308304,
+            "surface_landmark_span_mm": 58.557226798441135,
+            "mask_hood_gap_mm": 7.1537792682647705,
+            "left_sole_mm": 14.448307454586029,
+            "right_sole_mm": -0.00010361247859691503
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00014,
+            "hip_z_m": 0.8718225359916687,
+            "ankle_span_mm": 362.7036511898041,
+            "wrap_gap_mm": 6.949017755687237,
+            "fold_landmark_span_mm": 55.9773148103793,
+            "surface_landmark_span_mm": 57.447372645977254,
+            "mask_hood_gap_mm": 7.153727114200592,
+            "left_sole_mm": 16.716420650482178,
+            "right_sole_mm": -0.0001370504776332382
+          },
+          {
+            "frame": 43,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.8758931756019592,
+            "ankle_span_mm": 350.49156844615936,
+            "wrap_gap_mm": 7.4777244590222836,
+            "fold_landmark_span_mm": 54.9193140610689,
+            "surface_landmark_span_mm": 56.30093433695048,
+            "mask_hood_gap_mm": 7.153808604925871,
+            "left_sole_mm": 18.806567415595055,
+            "right_sole_mm": -1.0554916940463954e-05
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00012,
+            "hip_z_m": 0.8801832795143127,
+            "ankle_span_mm": 337.62113749980927,
+            "wrap_gap_mm": 8.035664446651936,
+            "fold_landmark_span_mm": 53.83393444725633,
+            "surface_landmark_span_mm": 55.128885696500284,
+            "mask_hood_gap_mm": 7.153788581490517,
+            "left_sole_mm": 20.638642832636833,
+            "right_sole_mm": -0.00012193032716822927
+          },
+          {
+            "frame": 45,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8846517205238342,
+            "ankle_span_mm": 324.21574741601944,
+            "wrap_gap_mm": 8.617646060883999,
+            "fold_landmark_span_mm": 52.731957645111414,
+            "surface_landmark_span_mm": 53.94344290684709,
+            "mask_hood_gap_mm": 7.153843995183706,
+            "left_sole_mm": 22.14222028851509,
+            "right_sole_mm": -9.246081589253663e-05
+          },
+          {
+            "frame": 46,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8892553448677063,
+            "ankle_span_mm": 310.40485948324203,
+            "wrap_gap_mm": 9.218243882060051,
+            "fold_landmark_span_mm": 51.623959978186335,
+            "surface_landmark_span_mm": 52.75568101210974,
+            "mask_hood_gap_mm": 7.1537429466843605,
+            "left_sole_mm": 23.259470239281654,
+            "right_sole_mm": -9.458784688831656e-05
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.8939498066902161,
+            "ankle_span_mm": 296.32170498371124,
+            "wrap_gap_mm": 9.831510484218597,
+            "fold_landmark_span_mm": 50.52061520111334,
+            "surface_landmark_span_mm": 51.57735185782583,
+            "mask_hood_gap_mm": 7.153699174523354,
+            "left_sole_mm": 23.947440087795258,
+            "right_sole_mm": -0.00011149086986961265
+          },
+          {
+            "frame": 48,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8986898064613342,
+            "ankle_span_mm": 282.1010947227478,
+            "wrap_gap_mm": 10.451676324009895,
+            "fold_landmark_span_mm": 49.43225580096279,
+            "surface_landmark_span_mm": 50.41932175574874,
+            "mask_hood_gap_mm": 7.153787184506655,
+            "left_sole_mm": 24.179670959711075,
+            "right_sole_mm": -9.382516452660639e-05
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00017,
+            "hip_z_m": 0.9034299850463867,
+            "ankle_span_mm": 267.8806036710739,
+            "wrap_gap_mm": 11.072658933699131,
+            "fold_landmark_span_mm": 48.36897878145152,
+            "surface_landmark_span_mm": 49.292455300719965,
+            "mask_hood_gap_mm": 7.153706159442663,
+            "left_sole_mm": 23.94753135740757,
+            "right_sole_mm": -0.00016856071738402534
+          },
+          {
+            "frame": 50,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9081243872642517,
+            "ankle_span_mm": 253.79718095064163,
+            "wrap_gap_mm": 11.688425205647945,
+            "fold_landmark_span_mm": 47.34072827290427,
+            "surface_landmark_span_mm": 48.20700959889892,
+            "mask_hood_gap_mm": 7.153716869652271,
+            "left_sole_mm": 23.259414359927177,
+            "right_sole_mm": -1.1750788786457633e-05
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9127281308174133,
+            "ankle_span_mm": 239.98647928237915,
+            "wrap_gap_mm": 12.293007224798203,
+            "fold_landmark_span_mm": 46.35621796633408,
+            "surface_landmark_span_mm": 47.17199574185692,
+            "mask_hood_gap_mm": 7.153787650167942,
+            "left_sole_mm": 22.142356261610985,
+            "right_sole_mm": 0.00010403972083850022
+          },
+          {
+            "frame": 52,
+            "floor_mm": -4e-05,
+            "hip_z_m": 0.9171964526176453,
+            "ankle_span_mm": 226.58105939626694,
+            "wrap_gap_mm": 12.880334630608559,
+            "fold_landmark_span_mm": 45.4244846604943,
+            "surface_landmark_span_mm": 46.19667437011391,
+            "mask_hood_gap_mm": 7.153876591473818,
+            "left_sole_mm": 20.638713613152504,
+            "right_sole_mm": -4.4438941415592126e-05
+          },
+          {
+            "frame": 53,
+            "floor_mm": 3e-05,
+            "hip_z_m": 0.9214866161346436,
+            "ankle_span_mm": 213.7104496359825,
+            "wrap_gap_mm": 13.444853015244007,
+            "fold_landmark_span_mm": 44.55329761360858,
+            "surface_landmark_span_mm": 45.28878865635064,
+            "mask_hood_gap_mm": 7.153765764087439,
+            "left_sole_mm": 18.806619569659233,
+            "right_sole_mm": 2.848354085926985e-05
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9255572557449341,
+            "ankle_span_mm": 201.49844884872437,
+            "wrap_gap_mm": 13.98081798106432,
+            "fold_landmark_span_mm": 43.750261527901884,
+            "surface_landmark_span_mm": 44.4559503474089,
+            "mask_hood_gap_mm": 7.153784390538931,
+            "left_sole_mm": 16.716593876481056,
+            "right_sole_mm": 0.00012777880442627065
+          },
+          {
+            "frame": 55,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.9293690323829651,
+            "ankle_span_mm": 190.06270170211792,
+            "wrap_gap_mm": 14.299093745648861,
+            "fold_landmark_span_mm": 43.02186783195162,
+            "surface_landmark_span_mm": 43.704490961802584,
+            "mask_hood_gap_mm": 7.153755519539118,
+            "left_sole_mm": 14.448371715843678,
+            "right_sole_mm": 3.766711387243049e-05
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9328855872154236,
+            "ankle_span_mm": 179.51342463493347,
+            "wrap_gap_mm": 14.299101196229458,
+            "fold_landmark_span_mm": 42.37414968641952,
+            "surface_landmark_span_mm": 43.040113021304585,
+            "mask_hood_gap_mm": 7.153888698667288,
+            "left_sole_mm": 12.090090662240982,
+            "right_sole_mm": 0.00010901224101189655
+          },
+          {
+            "frame": 57,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9360726475715637,
+            "ankle_span_mm": 169.95195299386978,
+            "wrap_gap_mm": 14.299014583230019,
+            "fold_landmark_span_mm": 41.81254813695682,
+            "surface_landmark_span_mm": 42.46811269145716,
+            "mask_hood_gap_mm": 7.153842132538557,
+            "left_sole_mm": 9.731371887028217,
+            "right_sole_mm": 4.97215708605836e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9388997554779053,
+            "ankle_span_mm": 161.4706888794899,
+            "wrap_gap_mm": 14.299045316874981,
+            "fold_landmark_span_mm": 41.341892449077505,
+            "surface_landmark_span_mm": 41.99290205658044,
+            "mask_hood_gap_mm": 7.153733167797327,
+            "left_sole_mm": 7.4634128250181675,
+            "right_sole_mm": 0.0001531774103114003
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00016,
+            "hip_z_m": 0.9413395524024963,
+            "ankle_span_mm": 154.1510671377182,
+            "wrap_gap_mm": 14.298904687166214,
+            "fold_landmark_span_mm": 40.965887052210704,
+            "surface_landmark_span_mm": 41.61800765503076,
+            "mask_hood_gap_mm": 7.153705693781376,
+            "left_sole_mm": 5.3731226362288,
+            "right_sole_mm": 0.00015721875001872831
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.943368673324585,
+            "ankle_span_mm": 148.06371182203293,
+            "wrap_gap_mm": 14.298939146101475,
+            "fold_landmark_span_mm": 40.68801966309803,
+            "surface_landmark_span_mm": 41.346710201688154,
+            "mask_hood_gap_mm": 7.153806276619434,
+            "left_sole_mm": 3.5411803983151913,
+            "right_sole_mm": 9.761409813791033e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.9449674487113953,
+            "ankle_span_mm": 143.2672217488289,
+            "wrap_gap_mm": 14.299049973487854,
+            "fold_landmark_span_mm": 40.51108662134887,
+            "surface_landmark_span_mm": 41.181814111606954,
+            "mask_hood_gap_mm": 7.153748068958521,
+            "left_sole_mm": 2.03766324557364,
+            "right_sole_mm": 0.0001399270672663988
+          },
+          {
+            "frame": 62,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.94612056016922,
+            "ankle_span_mm": 139.80782777071,
+            "wrap_gap_mm": 14.298923313617706,
+            "fold_landmark_span_mm": 40.437227686965024,
+            "surface_landmark_span_mm": 41.125157678486275,
+            "mask_hood_gap_mm": 7.153778802603483,
+            "left_sole_mm": 0.9202787186950445,
+            "right_sole_mm": 4.286935961772542e-05
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00027,
+            "hip_z_m": 0.9468170404434204,
+            "ankle_span_mm": 137.71872222423553,
+            "wrap_gap_mm": 14.298996888101101,
+            "fold_landmark_span_mm": 40.46738400278149,
+            "surface_landmark_span_mm": 41.17788458539694,
+            "mask_hood_gap_mm": 7.153777405619621,
+            "left_sole_mm": 0.23243999748956412,
+            "right_sole_mm": 0.0002680671968846582
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.0,
+            "hip_z_m": 0.9470498561859131,
+            "ankle_span_mm": 137.02017068862915,
+            "wrap_gap_mm": 14.298954047262669,
+            "fold_landmark_span_mm": 40.60240935290399,
+            "surface_landmark_span_mm": 41.34083189087909,
+            "mask_hood_gap_mm": 7.153735030442476,
+            "left_sole_mm": 2.479502825281088e-06,
+            "right_sole_mm": 0.00015121136698326154
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -4e-05,
+            0.00023
+          ],
+          "hip_z_m": [
+            0.94584,
+            0.95229
+          ],
+          "ankle_span_mm": [
+            137.02016,
+            137.02036
+          ],
+          "wrap_gap_mm": [
+            14.29884,
+            14.29904
+          ],
+          "fold_landmark_span_mm": [
+            39.98137,
+            47.13628
+          ],
+          "surface_landmark_span_mm": [
+            40.62037,
+            49.08562
+          ],
+          "mask_hood_gap_mm": [
+            7.15365,
+            7.15386
+          ],
+          "left_sole_mm": [
+            -4e-05,
+            0.00026
+          ],
+          "right_sole_mm": [
+            -1e-05,
+            0.00026
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00053,
+            2.16252
+          ],
+          "hip_z_m": [
+            0.89667,
+            0.92005
+          ],
+          "ankle_span_mm": [
+            137.02081,
+            137.02142
+          ],
+          "wrap_gap_mm": [
+            14.29901,
+            14.29917
+          ],
+          "fold_landmark_span_mm": [
+            39.98025,
+            47.13773
+          ],
+          "surface_landmark_span_mm": [
+            40.619,
+            49.08734
+          ],
+          "mask_hood_gap_mm": [
+            7.15373,
+            7.15385
+          ],
+          "left_sole_mm": [
+            -0.00053,
+            82.37218
+          ],
+          "right_sole_mm": [
+            -0.00043,
+            82.37236
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0001,
+            0.00023
+          ],
+          "hip_z_m": [
+            0.9287,
+            0.95099
+          ],
+          "ankle_span_mm": [
+            -2e-05,
+            160.18072
+          ],
+          "wrap_gap_mm": [
+            14.29883,
+            14.29901
+          ],
+          "fold_landmark_span_mm": [
+            39.98503,
+            47.1314
+          ],
+          "surface_landmark_span_mm": [
+            40.6246,
+            49.0798
+          ],
+          "mask_hood_gap_mm": [
+            7.15362,
+            7.15386
+          ],
+          "left_sole_mm": [
+            -0.0001,
+            32.13103
+          ],
+          "right_sole_mm": [
+            -8e-05,
+            32.13078
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00027,
+            4e-05
+          ],
+          "hip_z_m": [
+            0.91682,
+            0.93598
+          ],
+          "ankle_span_mm": [
+            137.02042,
+            137.021
+          ],
+          "wrap_gap_mm": [
+            14.29887,
+            14.29907
+          ],
+          "fold_landmark_span_mm": [
+            39.98025,
+            47.13777
+          ],
+          "surface_landmark_span_mm": [
+            40.61904,
+            49.08738
+          ],
+          "mask_hood_gap_mm": [
+            7.15369,
+            7.15386
+          ],
+          "left_sole_mm": [
+            -0.00023,
+            56.41971
+          ],
+          "right_sole_mm": [
+            -0.00027,
+            56.41961
+          ]
+        }
+      }
+    }
+  },
+  "120m": {
+    "sha256": "73f2cd44a1574933f5d199dc17613af28117019fdf0b5e52c6352e510b7dc903",
+    "triangles_by_section": {
+      "Long striped underskirt": 78,
+      "brocade cuff": 16,
+      "Jacket back flower": 16,
+      "Hip knot and fringed ends": 23,
+      "speckled wrist and hand": 56,
+      "leg": 76,
+      "linen sleeve": 60,
+      "Saffron neck wrap": 20,
+      "Right dance slipper": 24,
+      "Pearl mask with raised brow": 53,
+      "Crossed and lifted overskirt": 66,
+      "Broad folded side sash": 70,
+      "Raised hood": 61,
+      "dance slipper": 48,
+      "Left dance slipper": 24
+    },
+    "rest_landmark_distance_mm": {
+      "Long striped underskirt": 25.32031387090683,
+      "Crossed and lifted overskirt": 80.97129315137863
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_431_lunge": {
+        "frames": 65,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00022,
+            0.00027
+          ],
+          "hip_z_m": [
+            0.85033,
+            0.94705
+          ],
+          "ankle_span_mm": [
+            137.02017,
+            427.18171
+          ],
+          "wrap_gap_mm": [
+            15.8885,
+            20.85723
+          ],
+          "fold_landmark_span_mm": [
+            183.64912,
+            198.77359
+          ],
+          "surface_landmark_span_mm": [
+            58.10261,
+            86.80732
+          ],
+          "mask_hood_gap_mm": [
+            10.5836,
+            17.88595
+          ],
+          "left_sole_mm": [
+            0.00047,
+            24.18025
+          ],
+          "right_sole_mm": [
+            -0.00022,
+            0.00027
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9470498561859131,
+            "ankle_span_mm": 137.02017068862915,
+            "wrap_gap_mm": 20.846476778388023,
+            "fold_landmark_span_mm": 184.03791246490243,
+            "surface_landmark_span_mm": 58.490877941886446,
+            "mask_hood_gap_mm": 14.371158555150032,
+            "left_sole_mm": 0.0005505713716047467,
+            "right_sole_mm": 0.00015019909938018827
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.00027,
+            "hip_z_m": 0.9468170404434204,
+            "ankle_span_mm": 137.71872222423553,
+            "wrap_gap_mm": 20.857229828834534,
+            "fold_landmark_span_mm": 184.29044835747217,
+            "surface_landmark_span_mm": 58.88259122586958,
+            "mask_hood_gap_mm": 14.0108997002244,
+            "left_sole_mm": 0.23299772874452174,
+            "right_sole_mm": 0.0002673847063761059
+          },
+          {
+            "frame": 2,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.94612056016922,
+            "ankle_span_mm": 139.80782777071,
+            "wrap_gap_mm": 20.84694616496563,
+            "fold_landmark_span_mm": 184.60275873194527,
+            "surface_landmark_span_mm": 59.403359224904705,
+            "mask_hood_gap_mm": 13.652685098350048,
+            "left_sole_mm": 0.9207840193994343,
+            "right_sole_mm": 4.206779635751445e-05
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.9449674487113953,
+            "ankle_span_mm": 143.2672217488289,
+            "wrap_gap_mm": 20.81548050045967,
+            "fold_landmark_span_mm": 184.97284074916942,
+            "surface_landmark_span_mm": 60.049240907604904,
+            "mask_hood_gap_mm": 13.30000814050436,
+            "left_sole_mm": 2.0382246002554893,
+            "right_sole_mm": 0.0001391621111679342
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.943368673324585,
+            "ankle_span_mm": 148.06371182203293,
+            "wrap_gap_mm": 20.763302221894264,
+            "fold_landmark_span_mm": 185.3983498643507,
+            "surface_landmark_span_mm": 60.8156395644001,
+            "mask_hood_gap_mm": 12.956337071955204,
+            "left_sole_mm": 3.5416237078607082,
+            "right_sole_mm": 9.694689140360424e-05
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.00016,
+            "hip_z_m": 0.9413395524024963,
+            "ankle_span_mm": 154.1510671377182,
+            "wrap_gap_mm": 20.690500736236572,
+            "fold_landmark_span_mm": 185.8768091022368,
+            "surface_landmark_span_mm": 61.696253559183184,
+            "mask_hood_gap_mm": 12.62504979968071,
+            "left_sole_mm": 5.3737047128379345,
+            "right_sole_mm": 0.00015655153617899487
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9388997554779053,
+            "ankle_span_mm": 161.4706888794899,
+            "wrap_gap_mm": 20.59745043516159,
+            "fold_landmark_span_mm": 186.40468847011775,
+            "surface_landmark_span_mm": 62.68356326789422,
+            "mask_hood_gap_mm": 12.309445068240166,
+            "left_sole_mm": 7.463918998837471,
+            "right_sole_mm": 0.00015237586126204405
+          },
+          {
+            "frame": 7,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9360726475715637,
+            "ankle_span_mm": 169.95195299386978,
+            "wrap_gap_mm": 20.484866574406624,
+            "fold_landmark_span_mm": 186.97818023678929,
+            "surface_landmark_span_mm": 63.76848037402973,
+            "mask_hood_gap_mm": 12.012581340968609,
+            "left_sole_mm": 9.731979109346867,
+            "right_sole_mm": 4.888644866696268e-05
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9328855872154236,
+            "ankle_span_mm": 179.51342463493347,
+            "wrap_gap_mm": 20.353101193904877,
+            "fold_landmark_span_mm": 187.5933568061587,
+            "surface_landmark_span_mm": 64.94121533559401,
+            "mask_hood_gap_mm": 11.737437918782234,
+            "left_sole_mm": 12.090620584785938,
+            "right_sole_mm": 0.00010811910300390082
+          },
+          {
+            "frame": 9,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.9293690323829651,
+            "ankle_span_mm": 190.06270170211792,
+            "wrap_gap_mm": 20.203476771712303,
+            "fold_landmark_span_mm": 188.24538781590275,
+            "surface_landmark_span_mm": 66.19066945158649,
+            "mask_hood_gap_mm": 11.486654169857502,
+            "left_sole_mm": 14.448970556259155,
+            "right_sole_mm": 3.69755071005784e-05
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9255572557449341,
+            "ankle_span_mm": 201.49844884872437,
+            "wrap_gap_mm": 20.03655582666397,
+            "fold_landmark_span_mm": 188.92859787745667,
+            "surface_landmark_span_mm": 67.50444563849993,
+            "mask_hood_gap_mm": 11.262704618275166,
+            "left_sole_mm": 16.717176884412766,
+            "right_sole_mm": 0.00012679713279339921
+          },
+          {
+            "frame": 11,
+            "floor_mm": 3e-05,
+            "hip_z_m": 0.9214866161346436,
+            "ankle_span_mm": 213.7104496359825,
+            "wrap_gap_mm": 19.853780046105385,
+            "fold_landmark_span_mm": 189.63747819110043,
+            "surface_landmark_span_mm": 68.86955430398902,
+            "mask_hood_gap_mm": 11.067799292504787,
+            "left_sole_mm": 18.80723610520363,
+            "right_sole_mm": 2.789275299619476e-05
+          },
+          {
+            "frame": 12,
+            "floor_mm": -5e-05,
+            "hip_z_m": 0.9171964526176453,
+            "ankle_span_mm": 226.58105939626694,
+            "wrap_gap_mm": 19.656309857964516,
+            "fold_landmark_span_mm": 190.36552428769616,
+            "surface_landmark_span_mm": 70.27258460238698,
+            "mask_hood_gap_mm": 10.903796181082726,
+            "left_sole_mm": 20.639387890696526,
+            "right_sole_mm": -4.546333798316482e-05
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9127281308174133,
+            "ankle_span_mm": 239.98647928237915,
+            "wrap_gap_mm": 19.446030259132385,
+            "fold_landmark_span_mm": 191.10624275296786,
+            "surface_landmark_span_mm": 71.69915420224852,
+            "mask_hood_gap_mm": 10.772274807095528,
+            "left_sole_mm": 22.142963483929634,
+            "right_sole_mm": 0.00010337566180851354
+          },
+          {
+            "frame": 14,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9081243872642517,
+            "ankle_span_mm": 253.79718095064163,
+            "wrap_gap_mm": 19.22418549656868,
+            "fold_landmark_span_mm": 191.8520616534471,
+            "surface_landmark_span_mm": 73.1346859373111,
+            "mask_hood_gap_mm": 10.674522258341312,
+            "left_sole_mm": 23.260120302438736,
+            "right_sole_mm": -1.2127834736475052e-05
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.00017,
+            "hip_z_m": 0.9034299850463867,
+            "ankle_span_mm": 267.8806036710739,
+            "wrap_gap_mm": 18.993107602000237,
+            "fold_landmark_span_mm": 192.59608345319916,
+            "surface_landmark_span_mm": 74.56446114628562,
+            "mask_hood_gap_mm": 10.61142049729824,
+            "left_sole_mm": 23.948151618242264,
+            "right_sole_mm": -0.00016923087287068483
+          },
+          {
+            "frame": 16,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8986898064613342,
+            "ankle_span_mm": 282.1010947227478,
+            "wrap_gap_mm": 18.754664808511734,
+            "fold_landmark_span_mm": 193.33049619924006,
+            "surface_landmark_span_mm": 75.97405701038836,
+            "mask_hood_gap_mm": 10.5836046859622,
+            "left_sole_mm": 24.180253967642784,
+            "right_sole_mm": -9.437623305075249e-05
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.8939498066902161,
+            "ankle_span_mm": 296.32170498371124,
+            "wrap_gap_mm": 18.51101405918598,
+            "fold_landmark_span_mm": 194.04735026286767,
+            "surface_landmark_span_mm": 77.34882384452976,
+            "mask_hood_gap_mm": 10.591236874461174,
+            "left_sole_mm": 23.94813671708107,
+            "right_sole_mm": -0.0001123228372534868
+          },
+          {
+            "frame": 18,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8892553448677063,
+            "ankle_span_mm": 310.40485948324203,
+            "wrap_gap_mm": 18.264610320329666,
+            "fold_landmark_span_mm": 194.738945129675,
+            "surface_landmark_span_mm": 78.67481506757832,
+            "mask_hood_gap_mm": 10.634250938892365,
+            "left_sole_mm": 23.259960114955902,
+            "right_sole_mm": -9.489768615367211e-05
+          },
+          {
+            "frame": 19,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8846517205238342,
+            "ankle_span_mm": 324.21574741601944,
+            "wrap_gap_mm": 18.017999827861786,
+            "fold_landmark_span_mm": 195.39799815658878,
+            "surface_landmark_span_mm": 79.93861656181832,
+            "mask_hood_gap_mm": 10.712153278291225,
+            "left_sole_mm": 22.14285358786583,
+            "right_sole_mm": -9.302712555836479e-05
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.00012,
+            "hip_z_m": 0.8801832795143127,
+            "ankle_span_mm": 337.62113749980927,
+            "wrap_gap_mm": 17.773594707250595,
+            "fold_landmark_span_mm": 196.01611653791232,
+            "surface_landmark_span_mm": 81.12673401274346,
+            "mask_hood_gap_mm": 10.824190452694893,
+            "left_sole_mm": 20.639369264245033,
+            "right_sole_mm": -0.00012289359574424452
+          },
+          {
+            "frame": 21,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.8758931756019592,
+            "ankle_span_mm": 350.49156844615936,
+            "wrap_gap_mm": 17.53401942551136,
+            "fold_landmark_span_mm": 196.58709699326087,
+            "surface_landmark_span_mm": 82.2279387186732,
+            "mask_hood_gap_mm": 10.969161055982113,
+            "left_sole_mm": 18.807291984558105,
+            "right_sole_mm": -1.0825040419604193e-05
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.00014,
+            "hip_z_m": 0.8718225359916687,
+            "ankle_span_mm": 362.7036511898041,
+            "wrap_gap_mm": 17.30181649327278,
+            "fold_landmark_span_mm": 197.10351460594052,
+            "surface_landmark_span_mm": 83.23052975268382,
+            "mask_hood_gap_mm": 11.145660653710365,
+            "left_sole_mm": 16.717074438929558,
+            "right_sole_mm": -0.0001375953786464379
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.8680105805397034,
+            "ankle_span_mm": 374.1393983364105,
+            "wrap_gap_mm": 17.07995869219303,
+            "fold_landmark_span_mm": 197.55964450962162,
+            "surface_landmark_span_mm": 84.12495549210176,
+            "mask_hood_gap_mm": 11.35193556547165,
+            "left_sole_mm": 14.448927715420723,
+            "right_sole_mm": -0.00010436502861921326
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.8644942045211792,
+            "ankle_span_mm": 384.688563644886,
+            "wrap_gap_mm": 16.87050051987171,
+            "fold_landmark_span_mm": 197.94994133223173,
+            "surface_landmark_span_mm": 84.9018933126516,
+            "mask_hood_gap_mm": 11.58592663705349,
+            "left_sole_mm": 12.090274132788181,
+            "right_sole_mm": -9.539964906934983e-05
+          },
+          {
+            "frame": 25,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.8613072633743286,
+            "ankle_span_mm": 394.2498713731766,
+            "wrap_gap_mm": 16.67611487209797,
+            "fold_landmark_span_mm": 198.26936359358223,
+            "surface_landmark_span_mm": 85.55398581075733,
+            "mask_hood_gap_mm": 11.845380999147892,
+            "left_sole_mm": 9.731823578476906,
+            "right_sole_mm": 4.554369326115193e-05
+          },
+          {
+            "frame": 26,
+            "floor_mm": 6e-05,
+            "hip_z_m": 0.8584800958633423,
+            "ankle_span_mm": 402.7312248945236,
+            "wrap_gap_mm": 16.49905927479267,
+            "fold_landmark_span_mm": 198.51415692442993,
+            "surface_landmark_span_mm": 86.07488996357856,
+            "mask_hood_gap_mm": 12.127685360610485,
+            "left_sole_mm": 7.463648449629545,
+            "right_sole_mm": 5.593818031002229e-05
+          },
+          {
+            "frame": 27,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.8560402393341064,
+            "ankle_span_mm": 410.0509509444237,
+            "wrap_gap_mm": 16.341356560587883,
+            "fold_landmark_span_mm": 198.6808559690981,
+            "surface_landmark_span_mm": 86.45950955058582,
+            "mask_hood_gap_mm": 12.430153787136078,
+            "left_sole_mm": 5.373634397983551,
+            "right_sole_mm": 4.045506329930504e-05
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00022,
+            "hip_z_m": 0.854011058807373,
+            "ankle_span_mm": 416.13806039094925,
+            "wrap_gap_mm": 16.204912215471268,
+            "fold_landmark_span_mm": 198.76787146508505,
+            "surface_landmark_span_mm": 86.70438296283186,
+            "mask_hood_gap_mm": 12.74983398616314,
+            "left_sole_mm": 3.5413207951933146,
+            "right_sole_mm": -0.00021629635682529624
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00018,
+            "hip_z_m": 0.852412223815918,
+            "ankle_span_mm": 420.93461006879807,
+            "wrap_gap_mm": 16.091348603367805,
+            "fold_landmark_span_mm": 198.77358898433056,
+            "surface_landmark_span_mm": 86.80731668937504,
+            "mask_hood_gap_mm": 13.083567842841148,
+            "left_sole_mm": 2.0377205219119787,
+            "right_sole_mm": -0.00017739702684593794
+          },
+          {
+            "frame": 30,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.8512591123580933,
+            "ankle_span_mm": 424.39424991607666,
+            "wrap_gap_mm": 16.00201427936554,
+            "fold_landmark_span_mm": 198.69805641073577,
+            "surface_landmark_span_mm": 86.76763318800158,
+            "mask_hood_gap_mm": 13.428203761577606,
+            "left_sole_mm": 0.9206312242895365,
+            "right_sole_mm": -2.6669617625429964e-05
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.8505628108978271,
+            "ankle_span_mm": 426.4831617474556,
+            "wrap_gap_mm": 15.938013792037964,
+            "fold_landmark_span_mm": 198.54183142408328,
+            "surface_landmark_span_mm": 86.58624424312563,
+            "mask_hood_gap_mm": 13.780388981103897,
+            "left_sole_mm": 0.23270364908967167,
+            "right_sole_mm": -0.00011009085199020774
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.8503298759460449,
+            "ankle_span_mm": 427.181713283062,
+            "wrap_gap_mm": 15.900025144219398,
+            "fold_landmark_span_mm": 198.3070693108211,
+            "surface_landmark_span_mm": 86.26529170292181,
+            "mask_hood_gap_mm": 14.136750251054764,
+            "left_sole_mm": 0.00046911762296986126,
+            "right_sole_mm": -9.719021676346529e-05
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.8505628108978271,
+            "ankle_span_mm": 426.4831617474556,
+            "wrap_gap_mm": 15.888500958681107,
+            "fold_landmark_span_mm": 197.9963726462101,
+            "surface_landmark_span_mm": 85.80856580673453,
+            "mask_hood_gap_mm": 14.49387427419424,
+            "left_sole_mm": 0.23270364908967167,
+            "right_sole_mm": -0.00011009085199020774
+          },
+          {
+            "frame": 34,
+            "floor_mm": -3e-05,
+            "hip_z_m": 0.8512591123580933,
+            "ankle_span_mm": 424.39424991607666,
+            "wrap_gap_mm": 15.903554856777191,
+            "fold_landmark_span_mm": 197.61353841575917,
+            "surface_landmark_span_mm": 85.2209509517504,
+            "mask_hood_gap_mm": 14.848370105028152,
+            "left_sole_mm": 0.9206312242895365,
+            "right_sole_mm": -2.6669617625429964e-05
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.00018,
+            "hip_z_m": 0.852412223815918,
+            "ankle_span_mm": 420.93461006879807,
+            "wrap_gap_mm": 15.944935381412506,
+            "fold_landmark_span_mm": 197.1629555430005,
+            "surface_landmark_span_mm": 84.50846175059615,
+            "mask_hood_gap_mm": 15.196839347481728,
+            "left_sole_mm": 2.0377205219119787,
+            "right_sole_mm": -0.00017739702684593794
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.00022,
+            "hip_z_m": 0.854011058807373,
+            "ankle_span_mm": 416.13806039094925,
+            "wrap_gap_mm": 16.01218990981579,
+            "fold_landmark_span_mm": 196.65050116016505,
+            "surface_landmark_span_mm": 83.6790816614395,
+            "mask_hood_gap_mm": 15.535980463027954,
+            "left_sole_mm": 3.5413207951933146,
+            "right_sole_mm": -0.00021629635682529624
+          },
+          {
+            "frame": 37,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.8560402393341064,
+            "ankle_span_mm": 410.0509509444237,
+            "wrap_gap_mm": 16.104357317090034,
+            "fold_landmark_span_mm": 196.0818551642946,
+            "surface_landmark_span_mm": 82.74130533070658,
+            "mask_hood_gap_mm": 15.862595289945602,
+            "left_sole_mm": 5.373634397983551,
+            "right_sole_mm": 4.045506329930504e-05
+          },
+          {
+            "frame": 38,
+            "floor_mm": 6e-05,
+            "hip_z_m": 0.8584800958633423,
+            "ankle_span_mm": 402.7312248945236,
+            "wrap_gap_mm": 16.220347955822945,
+            "fold_landmark_span_mm": 195.4638949379412,
+            "surface_landmark_span_mm": 81.7046917384677,
+            "mask_hood_gap_mm": 16.173573210835457,
+            "left_sole_mm": 7.463648449629545,
+            "right_sole_mm": 5.593818031002229e-05
+          },
+          {
+            "frame": 39,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.8613072633743286,
+            "ankle_span_mm": 394.2498713731766,
+            "wrap_gap_mm": 16.35872758924961,
+            "fold_landmark_span_mm": 194.80392186302873,
+            "surface_landmark_span_mm": 80.5800628647301,
+            "mask_hood_gap_mm": 16.46602712571621,
+            "left_sole_mm": 9.731823578476906,
+            "right_sole_mm": 4.554369326115193e-05
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.8644942045211792,
+            "ankle_span_mm": 384.688563644886,
+            "wrap_gap_mm": 16.51786081492901,
+            "fold_landmark_span_mm": 194.10911128950795,
+            "surface_landmark_span_mm": 79.37869853105215,
+            "mask_hood_gap_mm": 16.737189143896103,
+            "left_sole_mm": 12.090274132788181,
+            "right_sole_mm": -9.539964906934983e-05
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.0001,
+            "hip_z_m": 0.8680105805397034,
+            "ankle_span_mm": 374.1393983364105,
+            "wrap_gap_mm": 16.695886850357056,
+            "fold_landmark_span_mm": 193.38770010802318,
+            "surface_landmark_span_mm": 78.11275326584291,
+            "mask_hood_gap_mm": 16.98451116681099,
+            "left_sole_mm": 14.448927715420723,
+            "right_sole_mm": -0.00010436502861921326
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.00014,
+            "hip_z_m": 0.8718225359916687,
+            "ankle_span_mm": 362.7036511898041,
+            "wrap_gap_mm": 16.890453174710274,
+            "fold_landmark_span_mm": 192.64728033366717,
+            "surface_landmark_span_mm": 76.79487497193472,
+            "mask_hood_gap_mm": 17.205657437443733,
+            "left_sole_mm": 16.717074438929558,
+            "right_sole_mm": -0.0001375953786464379
+          },
+          {
+            "frame": 43,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.8758931756019592,
+            "ankle_span_mm": 350.49156844615936,
+            "wrap_gap_mm": 17.099855467677116,
+            "fold_landmark_span_mm": 191.89651965368114,
+            "surface_landmark_span_mm": 75.43836132975508,
+            "mask_hood_gap_mm": 17.398547381162643,
+            "left_sole_mm": 18.807291984558105,
+            "right_sole_mm": -1.0825040419604193e-05
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.00012,
+            "hip_z_m": 0.8801832795143127,
+            "ankle_span_mm": 337.62113749980927,
+            "wrap_gap_mm": 17.321234568953514,
+            "fold_landmark_span_mm": 191.14278202960068,
+            "surface_landmark_span_mm": 74.05617202135467,
+            "mask_hood_gap_mm": 17.561422660946846,
+            "left_sole_mm": 20.639369264245033,
+            "right_sole_mm": -0.00012289359574424452
+          },
+          {
+            "frame": 45,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8846517205238342,
+            "ankle_span_mm": 324.21574741601944,
+            "wrap_gap_mm": 17.552252858877182,
+            "fold_landmark_span_mm": 190.39411625221396,
+            "surface_landmark_span_mm": 72.66191933416864,
+            "mask_hood_gap_mm": 17.6926888525486,
+            "left_sole_mm": 22.14285358786583,
+            "right_sole_mm": -9.302712555836479e-05
+          },
+          {
+            "frame": 46,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8892553448677063,
+            "ankle_span_mm": 310.40485948324203,
+            "wrap_gap_mm": 17.79049076139927,
+            "fold_landmark_span_mm": 189.6577152393778,
+            "surface_landmark_span_mm": 71.26871889989012,
+            "mask_hood_gap_mm": 17.791111022233963,
+            "left_sole_mm": 23.259960114955902,
+            "right_sole_mm": -9.489768615367211e-05
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.00011,
+            "hip_z_m": 0.8939498066902161,
+            "ankle_span_mm": 296.32170498371124,
+            "wrap_gap_mm": 18.033301457762718,
+            "fold_landmark_span_mm": 188.94088509139127,
+            "surface_landmark_span_mm": 69.88983805584591,
+            "mask_hood_gap_mm": 17.855746671557426,
+            "left_sole_mm": 23.94813671708107,
+            "right_sole_mm": -0.0001123228372534868
+          },
+          {
+            "frame": 48,
+            "floor_mm": -9e-05,
+            "hip_z_m": 0.8986898064613342,
+            "ankle_span_mm": 282.1010947227478,
+            "wrap_gap_mm": 18.27813871204853,
+            "fold_landmark_span_mm": 188.24984959004297,
+            "surface_landmark_span_mm": 68.53809495519306,
+            "mask_hood_gap_mm": 17.885953187942505,
+            "left_sole_mm": 24.180253967642784,
+            "right_sole_mm": -9.437623305075249e-05
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.00017,
+            "hip_z_m": 0.9034299850463867,
+            "ankle_span_mm": 267.8806036710739,
+            "wrap_gap_mm": 18.522584810853004,
+            "fold_landmark_span_mm": 187.59121219150458,
+            "surface_landmark_span_mm": 67.22585133143696,
+            "mask_hood_gap_mm": 17.881402745842934,
+            "left_sole_mm": 23.948151618242264,
+            "right_sole_mm": -0.00016923087287068483
+          },
+          {
+            "frame": 50,
+            "floor_mm": -1e-05,
+            "hip_z_m": 0.9081243872642517,
+            "ankle_span_mm": 253.79718095064163,
+            "wrap_gap_mm": 18.764227628707886,
+            "fold_landmark_span_mm": 186.97015218525854,
+            "surface_landmark_span_mm": 65.96514373644898,
+            "mask_hood_gap_mm": 17.842121422290802,
+            "left_sole_mm": 23.260120302438736,
+            "right_sole_mm": -1.2127834736475052e-05
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.9127281308174133,
+            "ankle_span_mm": 239.98647928237915,
+            "wrap_gap_mm": 19.000982865691185,
+            "fold_landmark_span_mm": 186.3916416572644,
+            "surface_landmark_span_mm": 64.76655614440082,
+            "mask_hood_gap_mm": 17.768412828445435,
+            "left_sole_mm": 22.142963483929634,
+            "right_sole_mm": 0.00010337566180851354
+          },
+          {
+            "frame": 52,
+            "floor_mm": -5e-05,
+            "hip_z_m": 0.9171964526176453,
+            "ankle_span_mm": 226.58105939626694,
+            "wrap_gap_mm": 19.2301943898201,
+            "fold_landmark_span_mm": 185.86023904586344,
+            "surface_landmark_span_mm": 63.64104207839612,
+            "mask_hood_gap_mm": 17.660921439528465,
+            "left_sole_mm": 20.639387890696526,
+            "right_sole_mm": -4.546333798316482e-05
+          },
+          {
+            "frame": 53,
+            "floor_mm": 3e-05,
+            "hip_z_m": 0.9214866161346436,
+            "ankle_span_mm": 213.7104496359825,
+            "wrap_gap_mm": 19.450362771749496,
+            "fold_landmark_span_mm": 185.3796697670319,
+            "surface_landmark_span_mm": 62.5979407708699,
+            "mask_hood_gap_mm": 17.52060279250145,
+            "left_sole_mm": 18.80723610520363,
+            "right_sole_mm": 2.789275299619476e-05
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.00013,
+            "hip_z_m": 0.9255572557449341,
+            "ankle_span_mm": 201.49844884872437,
+            "wrap_gap_mm": 19.65933106839657,
+            "fold_landmark_span_mm": 184.95321595833985,
+            "surface_landmark_span_mm": 61.64645109304755,
+            "mask_hood_gap_mm": 17.34871231019497,
+            "left_sole_mm": 16.717176884412766,
+            "right_sole_mm": 0.00012679713279339921
+          },
+          {
+            "frame": 55,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.9293690323829651,
+            "ankle_span_mm": 190.06270170211792,
+            "wrap_gap_mm": 19.855517894029617,
+            "fold_landmark_span_mm": 184.5836375400817,
+            "surface_landmark_span_mm": 60.794107806602725,
+            "mask_hood_gap_mm": 17.146838828921318,
+            "left_sole_mm": 14.448970556259155,
+            "right_sole_mm": 3.69755071005784e-05
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.00011,
+            "hip_z_m": 0.9328855872154236,
+            "ankle_span_mm": 179.51342463493347,
+            "wrap_gap_mm": 20.037172362208366,
+            "fold_landmark_span_mm": 184.27296397108086,
+            "surface_landmark_span_mm": 60.0482051672504,
+            "mask_hood_gap_mm": 16.91688783466816,
+            "left_sole_mm": 12.090620584785938,
+            "right_sole_mm": 0.00010811910300390082
+          },
+          {
+            "frame": 57,
+            "floor_mm": 5e-05,
+            "hip_z_m": 0.9360726475715637,
+            "ankle_span_mm": 169.95195299386978,
+            "wrap_gap_mm": 20.203327760100365,
+            "fold_landmark_span_mm": 184.02310152929127,
+            "surface_landmark_span_mm": 59.41505700438394,
+            "mask_hood_gap_mm": 16.6609063744545,
+            "left_sole_mm": 9.731979109346867,
+            "right_sole_mm": 4.888644866696268e-05
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9388997554779053,
+            "ankle_span_mm": 161.4706888794899,
+            "wrap_gap_mm": 20.352471619844437,
+            "fold_landmark_span_mm": 183.83540723472603,
+            "surface_landmark_span_mm": 58.900387899009964,
+            "mask_hood_gap_mm": 16.38139598071575,
+            "left_sole_mm": 7.463918998837471,
+            "right_sole_mm": 0.00015237586126204405
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00016,
+            "hip_z_m": 0.9413395524024963,
+            "ankle_span_mm": 154.1510671377182,
+            "wrap_gap_mm": 20.483769476413727,
+            "fold_landmark_span_mm": 183.71045836575732,
+            "surface_landmark_span_mm": 58.50831150585691,
+            "mask_hood_gap_mm": 16.080958768725395,
+            "left_sole_mm": 5.3737047128379345,
+            "right_sole_mm": 0.00015655153617899487
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.0001,
+            "hip_z_m": 0.943368673324585,
+            "ankle_span_mm": 148.06371182203293,
+            "wrap_gap_mm": 20.596230402588844,
+            "fold_landmark_span_mm": 183.64911545662142,
+            "surface_landmark_span_mm": 58.242825584814774,
+            "mask_hood_gap_mm": 15.762457624077797,
+            "left_sole_mm": 3.5416237078607082,
+            "right_sole_mm": 9.694689140360424e-05
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.00014,
+            "hip_z_m": 0.9449674487113953,
+            "ankle_span_mm": 143.2672217488289,
+            "wrap_gap_mm": 20.6892192363739,
+            "fold_landmark_span_mm": 183.65160773160497,
+            "surface_landmark_span_mm": 58.106957093979986,
+            "mask_hood_gap_mm": 15.428949147462845,
+            "left_sole_mm": 2.0382246002554893,
+            "right_sole_mm": 0.0001391621111679342
+          },
+          {
+            "frame": 62,
+            "floor_mm": 4e-05,
+            "hip_z_m": 0.94612056016922,
+            "ankle_span_mm": 139.80782777071,
+            "wrap_gap_mm": 20.762331783771515,
+            "fold_landmark_span_mm": 183.71762612015146,
+            "surface_landmark_span_mm": 58.10261116293927,
+            "mask_hood_gap_mm": 15.083648264408112,
+            "left_sole_mm": 0.9207840193994343,
+            "right_sole_mm": 4.206779635751445e-05
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00027,
+            "hip_z_m": 0.9468170404434204,
+            "ankle_span_mm": 137.71872222423553,
+            "wrap_gap_mm": 20.814795047044754,
+            "fold_landmark_span_mm": 183.84658325020507,
+            "surface_landmark_span_mm": 58.23048073357518,
+            "mask_hood_gap_mm": 14.729912392795086,
+            "left_sole_mm": 0.23299772874452174,
+            "right_sole_mm": 0.0002673847063761059
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.00015,
+            "hip_z_m": 0.9470498561859131,
+            "ankle_span_mm": 137.02017068862915,
+            "wrap_gap_mm": 20.846476778388023,
+            "fold_landmark_span_mm": 184.03791246490243,
+            "surface_landmark_span_mm": 58.490877941886446,
+            "mask_hood_gap_mm": 14.371158555150032,
+            "left_sole_mm": 0.0005505713716047467,
+            "right_sole_mm": 0.00015019909938018827
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -1e-05,
+            0.00026
+          ],
+          "hip_z_m": [
+            0.94584,
+            0.95229
+          ],
+          "ankle_span_mm": [
+            137.02016,
+            137.02036
+          ],
+          "wrap_gap_mm": [
+            20.71783,
+            21.20806
+          ],
+          "fold_landmark_span_mm": [
+            183.29407,
+            191.2902
+          ],
+          "surface_landmark_span_mm": [
+            57.41306,
+            69.75008
+          ],
+          "mask_hood_gap_mm": [
+            10.58359,
+            17.88593
+          ],
+          "left_sole_mm": [
+            0.00047,
+            0.00074
+          ],
+          "right_sole_mm": [
+            -1e-05,
+            0.00026
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00043,
+            2.16273
+          ],
+          "hip_z_m": [
+            0.89667,
+            0.92005
+          ],
+          "ankle_span_mm": [
+            137.02081,
+            137.02142
+          ],
+          "wrap_gap_mm": [
+            19.66036,
+            20.16734
+          ],
+          "fold_landmark_span_mm": [
+            183.29263,
+            191.29173
+          ],
+          "surface_landmark_span_mm": [
+            57.41144,
+            69.75212
+          ],
+          "mask_hood_gap_mm": [
+            13.43142,
+            18.59906
+          ],
+          "left_sole_mm": [
+            9e-05,
+            82.37287
+          ],
+          "right_sole_mm": [
+            -0.00043,
+            82.37236
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -8e-05,
+            0.00078
+          ],
+          "hip_z_m": [
+            0.9287,
+            0.95099
+          ],
+          "ankle_span_mm": [
+            -2e-05,
+            160.18072
+          ],
+          "wrap_gap_mm": [
+            20.71782,
+            21.20807
+          ],
+          "fold_landmark_span_mm": [
+            183.2986,
+            191.28506
+          ],
+          "surface_landmark_span_mm": [
+            57.42115,
+            69.73988
+          ],
+          "mask_hood_gap_mm": [
+            5.54363,
+            18.599
+          ],
+          "left_sole_mm": [
+            0.00043,
+            32.13173
+          ],
+          "right_sole_mm": [
+            -8e-05,
+            32.13078
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Right dance slipper/Left dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Saffron neck wrap": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pearl mask with raised brow/Raised hood": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/dance slipper": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Long striped underskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Crossed and lifted overskirt/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/leg": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/Crossed and lifted overskirt": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Hip knot and fringed ends/brocade cuff": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Broad folded side sash/speckled wrist and hand": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Jacket back flower/linen sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00027,
+            0.00071
+          ],
+          "hip_z_m": [
+            0.91682,
+            0.93598
+          ],
+          "ankle_span_mm": [
+            137.02042,
+            137.021
+          ],
+          "wrap_gap_mm": [
+            20.36919,
+            20.8671
+          ],
+          "fold_landmark_span_mm": [
+            183.2927,
+            191.29171
+          ],
+          "surface_landmark_span_mm": [
+            57.41144,
+            69.75221
+          ],
+          "mask_hood_gap_mm": [
+            11.17696,
+            18.44086
+          ],
+          "left_sole_mm": [
+            0.0004,
+            56.42038
+          ],
+          "right_sole_mm": [
+            -0.00027,
+            56.41961
+          ]
+        }
+      }
+    }
+  }
+}

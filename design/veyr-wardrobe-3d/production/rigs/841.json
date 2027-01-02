@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "841",
+    "errors": [],
+    "warnings": [],
+    "joints": 45,
+    "weighted_joints": 35,
+    "meshes": 33,
+    "vertices": 29307,
+    "clips": {
+      "action_841_address": {
+        "seconds": 2.133,
+        "deform_m": 0.8853,
+        "shift_m": 0.9722
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0615,
+        "shift_m": 0.0792
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4108,
+        "shift_m": 0.5207
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.25,
+        "shift_m": 0.8804,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2577,
+        "shift_m": 0.3131
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/841.png": "a763d73313c20721caaa44957c6863ba61fd6543c24480720724a40a0c3e71e8",
+    "production/poses/841.json": "c749a7832e43ca2bad715947f131f1a20339587475e2177f8be36eac436ad9a9",
+    "rigged/841.glb": "3c80e6b50bc51c212b37ce9b1d9ba9ef615ddf02f6f27c127daf58995681fb2f"
+  },
+  "godot": "841.glb  45 bones  33 meshes  action_841_address 63°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 22° loop"
+}

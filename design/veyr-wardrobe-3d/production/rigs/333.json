@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "333",
+    "errors": [],
+    "warnings": [],
+    "joints": 55,
+    "weighted_joints": 52,
+    "meshes": 44,
+    "vertices": 24804,
+    "clips": {
+      "action_333_touch_clasps": {
+        "seconds": 2.133,
+        "deform_m": 0.4917,
+        "shift_m": 0.4374
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0815,
+        "shift_m": 0.0828
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2379,
+        "shift_m": 0.2237
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1581,
+        "shift_m": 0.7567,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1536,
+        "shift_m": 0.1503
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/333.png": "3eb0a2a55bffa8955c562221c1444855a24b8aa9045aaea07d85fe7bf05b4832",
+    "production/poses/333.json": "70c4e46aae1063415cca10290d3aec8caa83cf27d2265f3fc7da574f9a353d0a",
+    "rigged/333.glb": "720aa9fd061ef6926e5c73de36b0a2965bd327d6da65e36386c614da944b3c32"
+  },
+  "godot": "333.glb  55 bones  44 meshes  action_333_touch_clasps 92°, idle-loop 9° loop, run-loop 31° loop, turn 90°, walk-loop 20° loop"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "S202",
+  "close_sha256": "bdb27bef4cae18f5248694a7e658fd789dd55e9e1ac82ba7754b3ae0338c255a",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "ec3c67cd1c59fe44f08f017592fe4eb2bb81e6d4c94439d0f1b489c76e40ee68",
+      "triangles": 4964,
+      "bytes": 837160
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "afa052a8020af867662975d7d693c4cf07542fee86b1be5c4f7f9222687ef8ab",
+      "triangles": 899,
+      "bytes": 462648
+    }
+  },
+  "validation": "lod/evidence/S202-validation.json",
+  "silhouette": "lod/evidence/S202-silhouettes.json",
+  "render": "lod/evidence/S202-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S202-motion.json",
+  "switch_measurements": "lod/evidence/S202-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Stormkin adult Knytling Saddler\u2019s Seal: contrasting radial fan, six independently weighted blue pendants, red ribbons, burgundy split horse-motif coat, boots, and ten-joint prehensile tail. Nine named BVH pairs across 227 integer frames per tier; exact 885 animation channels, 59 joints, five clips and sixteen switches. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S202-validation.json": "959610ba2fd3316f81cebf1da1ec6d87365d9349763e34ec26e2f7ed6cd6fffa",
+    "lod/evidence/S202-silhouettes.json": "2cf5b53f4cf848ee1842d97e551fad6d11626c318af8f0f4ac2d9bc51672e974",
+    "lod/evidence/S202-silhouettes.jpg": "228c570672ddcb7e83071a8e1fa93af93f6330d52c88f3ea1f3eb8978ccc2029",
+    "lod/evidence/S202-motion.json": "1300a72f196052f483ac71bfaeec16343e95fecb521668945920b5f3d30b4f35",
+    "lod/evidence/S202-switch.json": "1629f914f51d4391810f4906a33db55f82b718df269768fcd49f53cf879996f5"
+  }
+}

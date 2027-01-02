@@ -1,0 +1,3533 @@
+{
+  "10m": {
+    "sha256": "7d321b7674aa0a6ceddd362211e9c85c58a1a26ba35991c468e35a55ab89ad74",
+    "triangles_by_section": {
+      "paw": 1184,
+      "Belt knot": 344,
+      "jacket skirts": 1716,
+      "Short sash fall": 360,
+      "Right shoulder mantle": 1248,
+      "Nape and cheek ruff": 1732,
+      "open gusset": 1112,
+      "Pale rear brush": 144,
+      "Left rolled sleeve": 444,
+      "Long sash fall": 360,
+      "trousers": 552
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_842_lever": {
+        "frames": 65,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00037,
+            0.00023
+          ],
+          "left_boot_lift_mm": [
+            156.87144,
+            156.87203
+          ],
+          "left_knee_height_mm": [
+            630.87922,
+            651.84617
+          ],
+          "yaw_degrees": [
+            -4.64388,
+            8.6996
+          ],
+          "grip_height_mm": [
+            1055.87149,
+            2367.5921
+          ],
+          "above_head_mm": [
+            -1135.41794,
+            173.86961
+          ],
+          "relative_to_hip_mm": [
+            1.89388,
+            1310.00841
+          ],
+          "elbow_to_belt_ends_mm": [
+            328.72462,
+            651.622
+          ],
+          "tail_to_skirt_gap_mm": [
+            28.06504,
+            39.50021
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.00015739368564027245,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 650.6314277648926,
+            "yaw_degrees": 9.465241455294126e-07,
+            "grip_height_mm": 1055.8714866638184,
+            "above_head_mm": -1135.4179382324219,
+            "relative_to_hip_mm": 1.8938779830932617,
+            "elbow_to_belt_ends_mm": 403.7897288799286,
+            "tail_to_skirt_gap_mm": 29.04418297111988
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0003188606569892727,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 650.770902633667,
+            "yaw_degrees": 0.8526044871842913,
+            "grip_height_mm": 1063.632845878601,
+            "above_head_mm": -1128.0089616775513,
+            "relative_to_hip_mm": 9.294986724853516,
+            "elbow_to_belt_ends_mm": 400.1469314098358,
+            "tail_to_skirt_gap_mm": 29.383176937699318
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0003681651605802472,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 650.9065628051758,
+            "yaw_degrees": 1.6969685656612807,
+            "grip_height_mm": 1090.6336307525635,
+            "above_head_mm": -1101.2191772460938,
+            "relative_to_hip_mm": 35.93885898590088,
+            "elbow_to_belt_ends_mm": 387.9678249359131,
+            "tail_to_skirt_gap_mm": 29.768293723464012
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0001444045665266458,
+            "left_boot_lift_mm": 156.8717062473297,
+            "left_knee_height_mm": 651.0368585586548,
+            "yaw_degrees": 2.5250310238918914,
+            "grip_height_mm": 1146.6200351715088,
+            "above_head_mm": -1045.464277267456,
+            "relative_to_hip_mm": 91.575026512146,
+            "elbow_to_belt_ends_mm": 373.98526072502136,
+            "tail_to_skirt_gap_mm": 30.196649953722954
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0002110524519594037,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 651.1587500572205,
+            "yaw_degrees": 3.328867749670459,
+            "grip_height_mm": 1241.3147687911987,
+            "above_head_mm": -951.3131380081177,
+            "relative_to_hip_mm": 185.9302520751953,
+            "elbow_to_belt_ends_mm": 364.56793546676636,
+            "tail_to_skirt_gap_mm": 30.665548518300056
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.00018482376162864966,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.270866394043,
+            "yaw_degrees": 4.10072922551486,
+            "grip_height_mm": 1378.1124353408813,
+            "above_head_mm": -815.0173425674438,
+            "relative_to_hip_mm": 322.401762008667,
+            "elbow_to_belt_ends_mm": 360.89470982551575,
+            "tail_to_skirt_gap_mm": 31.171517446637154
+          },
+          {
+            "frame": 6,
+            "floor_mm": -9.102689091378124e-05,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 651.3715982437134,
+            "yaw_degrees": 4.833092934251844,
+            "grip_height_mm": 1550.195813179016,
+            "above_head_mm": -643.3402299880981,
+            "relative_to_hip_mm": 494.1755533218384,
+            "elbow_to_belt_ends_mm": 374.7168481349945,
+            "tail_to_skirt_gap_mm": 31.71025961637497
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.00017855404621514026,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 651.4596939086914,
+            "yaw_degrees": 5.518978974931058,
+            "grip_height_mm": 1740.7457828521729,
+            "above_head_mm": -453.0653953552246,
+            "relative_to_hip_mm": 684.4357252120972,
+            "elbow_to_belt_ends_mm": 410.7179045677185,
+            "tail_to_skirt_gap_mm": 32.277461141347885
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.00014593490504921647,
+            "left_boot_lift_mm": 156.87158703804016,
+            "left_knee_height_mm": 651.5355110168457,
+            "yaw_degrees": 6.1516394875528055,
+            "grip_height_mm": 1927.483081817627,
+            "above_head_mm": -266.4613723754883,
+            "relative_to_hip_mm": 870.9056377410889,
+            "elbow_to_belt_ends_mm": 461.55720949172974,
+            "tail_to_skirt_gap_mm": 32.86806866526604
+          },
+          {
+            "frame": 9,
+            "floor_mm": -8.703602816240164e-05,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 651.6000032424927,
+            "yaw_degrees": 6.72500851608614,
+            "grip_height_mm": 2089.628219604492,
+            "above_head_mm": -104.31909561157227,
+            "relative_to_hip_mm": 1032.8084230422974,
+            "elbow_to_belt_ends_mm": 514.9502754211426,
+            "tail_to_skirt_gap_mm": 33.408768475055695
+          },
+          {
+            "frame": 10,
+            "floor_mm": -5.2556970331352204e-05,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 651.6546607017517,
+            "yaw_degrees": 7.233528150560616,
+            "grip_height_mm": 2213.9945030212402,
+            "above_head_mm": 20.13683319091797,
+            "relative_to_hip_mm": 1156.9596529006958,
+            "elbow_to_belt_ends_mm": 564.8738145828247,
+            "tail_to_skirt_gap_mm": 33.989232033491135
+          },
+          {
+            "frame": 11,
+            "floor_mm": 6.854997991467826e-05,
+            "left_boot_lift_mm": 156.87191486358643,
+            "left_knee_height_mm": 651.7015695571899,
+            "yaw_degrees": 7.672362646170779,
+            "grip_height_mm": 2297.496795654297,
+            "above_head_mm": 103.76834869384766,
+            "relative_to_hip_mm": 1240.2764558792114,
+            "elbow_to_belt_ends_mm": 606.2439680099487,
+            "tail_to_skirt_gap_mm": 34.61543470621109
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00034916689628516906,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 651.7427563667297,
+            "yaw_degrees": 8.037308192753452,
+            "grip_height_mm": 2345.3052043914795,
+            "above_head_mm": 151.67784690856934,
+            "relative_to_hip_mm": 1287.9308462142944,
+            "elbow_to_belt_ends_mm": 635.2758407592773,
+            "tail_to_skirt_gap_mm": 35.277243703603745
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0002444646725052735,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 651.7813205718994,
+            "yaw_degrees": 8.324910524996778,
+            "grip_height_mm": 2365.792751312256,
+            "above_head_mm": 172.17302322387695,
+            "relative_to_hip_mm": 1308.296799659729,
+            "elbow_to_belt_ends_mm": 650.0768065452576,
+            "tail_to_skirt_gap_mm": 35.962704569101334
+          },
+          {
+            "frame": 14,
+            "floor_mm": -8.03238435764797e-05,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 651.816725730896,
+            "yaw_degrees": 8.532386665799542,
+            "grip_height_mm": 2367.5920963287354,
+            "above_head_mm": 173.86960983276367,
+            "relative_to_hip_mm": 1310.0084066390991,
+            "elbow_to_belt_ends_mm": 651.6219973564148,
+            "tail_to_skirt_gap_mm": 36.57493367791176
+          },
+          {
+            "frame": 15,
+            "floor_mm": -8.477786650473718e-05,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 651.8388986587524,
+            "yaw_degrees": 8.6576826501436,
+            "grip_height_mm": 2367.35463142395,
+            "above_head_mm": 173.55656623840332,
+            "relative_to_hip_mm": 1309.7180128097534,
+            "elbow_to_belt_ends_mm": 651.5352725982666,
+            "tail_to_skirt_gap_mm": 37.160273641347885
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0001511502887296956,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 651.846170425415,
+            "yaw_degrees": 8.699599791877572,
+            "grip_height_mm": 2367.163896560669,
+            "above_head_mm": 173.3376979827881,
+            "relative_to_hip_mm": 1309.5096349716187,
+            "elbow_to_belt_ends_mm": 651.4184474945068,
+            "tail_to_skirt_gap_mm": 37.719305604696274
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.00010623841717460891,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 651.780366897583,
+            "yaw_degrees": 8.670721338388898,
+            "grip_height_mm": 2364.8104667663574,
+            "above_head_mm": 171.11778259277344,
+            "relative_to_hip_mm": 1307.3168992996216,
+            "elbow_to_belt_ends_mm": 649.6593356132507,
+            "tail_to_skirt_gap_mm": 38.2455512881279
+          },
+          {
+            "frame": 18,
+            "floor_mm": 4.505466222326504e-05,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 651.5882015228271,
+            "yaw_degrees": 8.583294631264744,
+            "grip_height_mm": 2358.0892086029053,
+            "above_head_mm": 164.79873657226562,
+            "relative_to_hip_mm": 1301.0646104812622,
+            "elbow_to_belt_ends_mm": 644.7784900665283,
+            "tail_to_skirt_gap_mm": 38.733161985874176
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.00028725338552249013,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.2771844863892,
+            "yaw_degrees": 8.43671123962917,
+            "grip_height_mm": 2346.780300140381,
+            "above_head_mm": 154.14977073669434,
+            "relative_to_hip_mm": 1290.5133962631226,
+            "elbow_to_belt_ends_mm": 636.9596123695374,
+            "tail_to_skirt_gap_mm": 38.84248435497284
+          },
+          {
+            "frame": 20,
+            "floor_mm": -8.878890866981237e-05,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 650.8562564849854,
+            "yaw_degrees": 8.231116895788578,
+            "grip_height_mm": 2330.4460048675537,
+            "above_head_mm": 138.72456550598145,
+            "relative_to_hip_mm": 1275.2045392990112,
+            "elbow_to_belt_ends_mm": 626.3760328292847,
+            "tail_to_skirt_gap_mm": 38.910672068595886
+          },
+          {
+            "frame": 21,
+            "floor_mm": -7.590188033645973e-06,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 650.3329277038574,
+            "yaw_degrees": 7.967494309971849,
+            "grip_height_mm": 2308.525562286377,
+            "above_head_mm": 117.95616149902344,
+            "relative_to_hip_mm": 1254.5572519302368,
+            "elbow_to_belt_ends_mm": 613.0738854408264,
+            "tail_to_skirt_gap_mm": 38.98550197482109
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.0003120208020845894,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 649.7161388397217,
+            "yaw_degrees": 7.647554557788874,
+            "grip_height_mm": 2280.4343700408936,
+            "above_head_mm": 91.25351905822754,
+            "relative_to_hip_mm": 1227.9657125473022,
+            "elbow_to_belt_ends_mm": 597.2575545310974,
+            "tail_to_skirt_gap_mm": 39.06165063381195
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.00015505281680816552,
+            "left_boot_lift_mm": 156.87158703804016,
+            "left_knee_height_mm": 649.0148305892944,
+            "yaw_degrees": 7.273733820054993,
+            "grip_height_mm": 2245.6541061401367,
+            "above_head_mm": 58.091163635253906,
+            "relative_to_hip_mm": 1194.8903799057007,
+            "elbow_to_belt_ends_mm": 579.2468190193176,
+            "tail_to_skirt_gap_mm": 39.13431242108345
+          },
+          {
+            "frame": 24,
+            "floor_mm": -6.909544936206657e-05,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 648.2380628585815,
+            "yaw_degrees": 6.849095146245222,
+            "grip_height_mm": 2203.817367553711,
+            "above_head_mm": 18.094539642333984,
+            "relative_to_hip_mm": 1154.9421548843384,
+            "elbow_to_belt_ends_mm": 559.3189001083374,
+            "tail_to_skirt_gap_mm": 39.200086146593094
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.00017838686972027062,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 647.3946571350098,
+            "yaw_degrees": 6.377469868397605,
+            "grip_height_mm": 2154.7775268554688,
+            "above_head_mm": -28.891563415527344,
+            "relative_to_hip_mm": 1107.9531908035278,
+            "elbow_to_belt_ends_mm": 537.804901599884,
+            "tail_to_skirt_gap_mm": 39.25693407654762
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.00029668422030226793,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 646.4945673942566,
+            "yaw_degrees": 5.8631952554517355,
+            "grip_height_mm": 2098.668336868286,
+            "above_head_mm": -82.74483680725098,
+            "relative_to_hip_mm": 1054.0344715118408,
+            "elbow_to_belt_ends_mm": 515.1011347770691,
+            "tail_to_skirt_gap_mm": 39.304088801145554
+          },
+          {
+            "frame": 27,
+            "floor_mm": -2.1796950022689998e-05,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 645.5469131469727,
+            "yaw_degrees": 5.311262449669086,
+            "grip_height_mm": 2035.9306335449219,
+            "above_head_mm": -143.0368423461914,
+            "relative_to_hip_mm": 993.6050176620483,
+            "elbow_to_belt_ends_mm": 491.67048931121826,
+            "tail_to_skirt_gap_mm": 39.34253007173538
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.00015416935639223084,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 644.5610523223877,
+            "yaw_degrees": 4.726965578265597,
+            "grip_height_mm": 1967.3255681991577,
+            "above_head_mm": -209.0216875076294,
+            "relative_to_hip_mm": 927.4036884307861,
+            "elbow_to_belt_ends_mm": 467.966765165329,
+            "tail_to_skirt_gap_mm": 39.374180138111115
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.00016058845631050644,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 643.546998500824,
+            "yaw_degrees": 4.11616011070493,
+            "grip_height_mm": 1893.9168453216553,
+            "above_head_mm": -279.65474128723145,
+            "relative_to_hip_mm": 856.4711809158325,
+            "elbow_to_belt_ends_mm": 443.66195797920227,
+            "tail_to_skirt_gap_mm": 39.402417838573456
+          },
+          {
+            "frame": 30,
+            "floor_mm": -7.901599019533023e-05,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 642.5138711929321,
+            "yaw_degrees": 3.484957309325354,
+            "grip_height_mm": 1817.0249462127686,
+            "above_head_mm": -353.6343574523926,
+            "relative_to_hip_mm": 782.105565071106,
+            "elbow_to_belt_ends_mm": 419.9695587158203,
+            "tail_to_skirt_gap_mm": 39.431627839803696
+          },
+          {
+            "frame": 31,
+            "floor_mm": 8.634589221401257e-05,
+            "left_boot_lift_mm": 156.87179565429688,
+            "left_knee_height_mm": 641.4715051651001,
+            "yaw_degrees": 2.83970064283931,
+            "grip_height_mm": 1738.164782524109,
+            "above_head_mm": -429.47065830230713,
+            "relative_to_hip_mm": 705.7987451553345,
+            "elbow_to_belt_ends_mm": 397.8835940361023,
+            "tail_to_skirt_gap_mm": 39.46732357144356
+          },
+          {
+            "frame": 32,
+            "floor_mm": -7.09816276867059e-05,
+            "left_boot_lift_mm": 156.87179565429688,
+            "left_knee_height_mm": 640.4290199279785,
+            "yaw_degrees": 2.186856679929162,
+            "grip_height_mm": 1658.9595079421997,
+            "above_head_mm": -505.56647777557373,
+            "relative_to_hip_mm": 629.1511058807373,
+            "elbow_to_belt_ends_mm": 378.0961036682129,
+            "tail_to_skirt_gap_mm": 39.50021415948868
+          },
+          {
+            "frame": 33,
+            "floor_mm": 9.442101145396009e-05,
+            "left_boot_lift_mm": 156.87188506126404,
+            "left_knee_height_mm": 639.3959522247314,
+            "yaw_degrees": 1.53299446804729,
+            "grip_height_mm": 1581.047773361206,
+            "above_head_mm": -580.3120136260986,
+            "relative_to_hip_mm": 553.7782907485962,
+            "elbow_to_belt_ends_mm": 361.2402379512787,
+            "tail_to_skirt_gap_mm": 39.097148925065994
+          },
+          {
+            "frame": 34,
+            "floor_mm": 5.8407408687344287e-05,
+            "left_boot_lift_mm": 156.87188506126404,
+            "left_knee_height_mm": 638.3814811706543,
+            "yaw_degrees": 0.8847142290107631,
+            "grip_height_mm": 1505.9927701950073,
+            "above_head_mm": -652.1764993667603,
+            "relative_to_hip_mm": 481.2207221984863,
+            "elbow_to_belt_ends_mm": 347.8204011917114,
+            "tail_to_skirt_gap_mm": 38.64576295018196
+          },
+          {
+            "frame": 35,
+            "floor_mm": -7.238350008265115e-05,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 637.394905090332,
+            "yaw_degrees": 0.2483573688522338,
+            "grip_height_mm": 1435.1931810379028,
+            "above_head_mm": -719.7960615158081,
+            "relative_to_hip_mm": 412.8539562225342,
+            "elbow_to_belt_ends_mm": 338.13440799713135,
+            "tail_to_skirt_gap_mm": 38.15144672989845
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.0001243066094502865,
+            "left_boot_lift_mm": 156.87185525894165,
+            "left_knee_height_mm": 636.4454030990601,
+            "yaw_degrees": -0.3698512410713882,
+            "grip_height_mm": 1369.8135614395142,
+            "above_head_mm": -782.0428609848022,
+            "relative_to_hip_mm": 349.8198986053467,
+            "elbow_to_belt_ends_mm": 332.1884870529175,
+            "tail_to_skirt_gap_mm": 37.61964291334152
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.00018892899333877722,
+            "left_boot_lift_mm": 156.87203407287598,
+            "left_knee_height_mm": 635.5419158935547,
+            "yaw_degrees": -0.9640167278166847,
+            "grip_height_mm": 1310.7339143753052,
+            "above_head_mm": -838.0774259567261,
+            "relative_to_hip_mm": 292.97566413879395,
+            "elbow_to_belt_ends_mm": 329.1303813457489,
+            "tail_to_skirt_gap_mm": 37.05618530511856
+          },
+          {
+            "frame": 38,
+            "floor_mm": 2.1005234884796664e-05,
+            "left_boot_lift_mm": 156.87185525894165,
+            "left_knee_height_mm": 634.6930265426636,
+            "yaw_degrees": -1.5285020368291993,
+            "grip_height_mm": 1258.5264444351196,
+            "above_head_mm": -887.4119520187378,
+            "relative_to_hip_mm": 242.87128448486328,
+            "elbow_to_belt_ends_mm": 328.72462272644043,
+            "tail_to_skirt_gap_mm": 36.442190408706665
+          },
+          {
+            "frame": 39,
+            "floor_mm": -5.32885451320908e-05,
+            "left_boot_lift_mm": 156.8717062473297,
+            "left_knee_height_mm": 633.9077949523926,
+            "yaw_degrees": -2.058267410057193,
+            "grip_height_mm": 1213.4591341018677,
+            "above_head_mm": -930.0342798233032,
+            "relative_to_hip_mm": 199.7518539428711,
+            "elbow_to_belt_ends_mm": 330.25267720222473,
+            "tail_to_skirt_gap_mm": 35.82501783967018
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.0001286774704567506,
+            "left_boot_lift_mm": 156.87185525894165,
+            "left_knee_height_mm": 633.195161819458,
+            "yaw_degrees": -2.5486082117131725,
+            "grip_height_mm": 1175.5205392837524,
+            "above_head_mm": -965.7377004623413,
+            "relative_to_hip_mm": 163.58375549316406,
+            "elbow_to_belt_ends_mm": 333.175927400589,
+            "tail_to_skirt_gap_mm": 35.231299698352814
+          },
+          {
+            "frame": 41,
+            "floor_mm": -5.887204679311253e-05,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 632.5632333755493,
+            "yaw_degrees": -2.9954822465486344,
+            "grip_height_mm": 1144.4722414016724,
+            "above_head_mm": -994.7766065597534,
+            "relative_to_hip_mm": 134.10663604736328,
+            "elbow_to_belt_ends_mm": 337.234765291214,
+            "tail_to_skirt_gap_mm": 34.6120223402977
+          },
+          {
+            "frame": 42,
+            "floor_mm": 9.348286766908132e-05,
+            "left_boot_lift_mm": 156.87182545661926,
+            "left_knee_height_mm": 632.0207118988037,
+            "yaw_degrees": -3.395354215989119,
+            "grip_height_mm": 1119.9159622192383,
+            "above_head_mm": -1017.5902843475342,
+            "relative_to_hip_mm": 110.9004020690918,
+            "elbow_to_belt_ends_mm": 341.7010009288788,
+            "tail_to_skirt_gap_mm": 33.985838294029236
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0001735951400405611,
+            "left_boot_lift_mm": 156.8720042705536,
+            "left_knee_height_mm": 631.5759420394897,
+            "yaw_degrees": -3.7454235206520523,
+            "grip_height_mm": 1101.3764142990112,
+            "above_head_mm": -1034.694790840149,
+            "relative_to_hip_mm": 93.4683084487915,
+            "elbow_to_belt_ends_mm": 345.71000933647156,
+            "tail_to_skirt_gap_mm": 33.366527408361435
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.000187939576790086,
+            "left_boot_lift_mm": 156.8720042705536,
+            "left_knee_height_mm": 631.2370300292969,
+            "yaw_degrees": -4.043486748491205,
+            "grip_height_mm": 1088.3922576904297,
+            "above_head_mm": -1046.5905666351318,
+            "relative_to_hip_mm": 81.32767677307129,
+            "elbow_to_belt_ends_mm": 347.26762771606445,
+            "tail_to_skirt_gap_mm": 32.76005759835243
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.00019055744360230165,
+            "left_boot_lift_mm": 156.87191486358643,
+            "left_knee_height_mm": 631.0121417045593,
+            "yaw_degrees": -4.288057170110672,
+            "grip_height_mm": 1080.6124210357666,
+            "above_head_mm": -1053.666353225708,
+            "relative_to_hip_mm": 74.10657405853271,
+            "elbow_to_belt_ends_mm": 348.2990562915802,
+            "tail_to_skirt_gap_mm": 32.172221690416336
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.00020355287233542185,
+            "left_boot_lift_mm": 156.87191486358643,
+            "left_knee_height_mm": 630.9094429016113,
+            "yaw_degrees": -4.478320325400943,
+            "grip_height_mm": 1077.8940916061401,
+            "above_head_mm": -1056.099534034729,
+            "relative_to_hip_mm": 71.64156436920166,
+            "elbow_to_belt_ends_mm": 348.5025465488434,
+            "tail_to_skirt_gap_mm": 31.60850703716278
+          },
+          {
+            "frame": 47,
+            "floor_mm": 9.988320925913285e-05,
+            "left_boot_lift_mm": 156.87188506126404,
+            "left_knee_height_mm": 630.8867931365967,
+            "yaw_degrees": -4.602409336408223,
+            "grip_height_mm": 1078.119397163391,
+            "above_head_mm": -1055.8499097824097,
+            "relative_to_hip_mm": 71.92075252532959,
+            "elbow_to_belt_ends_mm": 348.2270836830139,
+            "tail_to_skirt_gap_mm": 31.07396513223648
+          },
+          {
+            "frame": 48,
+            "floor_mm": 5.1500478548405226e-05,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 630.8792233467102,
+            "yaw_degrees": -4.643875591370015,
+            "grip_height_mm": 1078.3331394195557,
+            "above_head_mm": -1055.6285381317139,
+            "relative_to_hip_mm": 72.1522569656372,
+            "elbow_to_belt_ends_mm": 348.13395142555237,
+            "tail_to_skirt_gap_mm": 30.573220923542976
+          },
+          {
+            "frame": 49,
+            "floor_mm": 9.988320925913285e-05,
+            "left_boot_lift_mm": 156.87188506126404,
+            "left_knee_height_mm": 630.8867931365967,
+            "yaw_degrees": -4.602187275324846,
+            "grip_height_mm": 1078.5163640975952,
+            "above_head_mm": -1055.453896522522,
+            "relative_to_hip_mm": 72.31771945953369,
+            "elbow_to_belt_ends_mm": 348.2276201248169,
+            "tail_to_skirt_gap_mm": 30.1100704818964
+          },
+          {
+            "frame": 50,
+            "floor_mm": 2.9318016459001228e-05,
+            "left_boot_lift_mm": 156.8719744682312,
+            "left_knee_height_mm": 630.9108734130859,
+            "yaw_degrees": -4.4781719986280715,
+            "grip_height_mm": 1078.6635875701904,
+            "above_head_mm": -1055.3369522094727,
+            "relative_to_hip_mm": 72.40772247314453,
+            "elbow_to_belt_ends_mm": 348.50969910621643,
+            "tail_to_skirt_gap_mm": 29.68834713101387
+          },
+          {
+            "frame": 51,
+            "floor_mm": 6.750246939191129e-05,
+            "left_boot_lift_mm": 156.87179565429688,
+            "left_knee_height_mm": 631.2567591667175,
+            "yaw_degrees": -4.34021421409259,
+            "grip_height_mm": 1078.208327293396,
+            "above_head_mm": -1056.8886995315552,
+            "relative_to_hip_mm": 71.13015651702881,
+            "elbow_to_belt_ends_mm": 349.407434463501,
+            "tail_to_skirt_gap_mm": 29.310783371329308
+          },
+          {
+            "frame": 52,
+            "floor_mm": 3.3298874768661335e-05,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 632.0921182632446,
+            "yaw_degrees": -4.227005178137634,
+            "grip_height_mm": 1076.8617391586304,
+            "above_head_mm": -1060.9532594680786,
+            "relative_to_hip_mm": 67.79694557189941,
+            "elbow_to_belt_ends_mm": 351.1805832386017,
+            "tail_to_skirt_gap_mm": 28.980089351534843
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.00022880522010382265,
+            "left_boot_lift_mm": 156.87191486358643,
+            "left_knee_height_mm": 633.3363056182861,
+            "yaw_degrees": -4.123314583155804,
+            "grip_height_mm": 1074.828863143921,
+            "above_head_mm": -1067.002534866333,
+            "relative_to_hip_mm": 62.80374526977539,
+            "elbow_to_belt_ends_mm": 353.7687957286835,
+            "tail_to_skirt_gap_mm": 28.698261827230453
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.00019384265215194318,
+            "left_boot_lift_mm": 156.87191486358643,
+            "left_knee_height_mm": 634.9074840545654,
+            "yaw_degrees": -4.014581611745379,
+            "grip_height_mm": 1072.3307132720947,
+            "above_head_mm": -1074.483871459961,
+            "relative_to_hip_mm": 56.56301975250244,
+            "elbow_to_belt_ends_mm": 357.1184277534485,
+            "tail_to_skirt_gap_mm": 28.46691384911537
+          },
+          {
+            "frame": 55,
+            "floor_mm": -9.938753464666661e-05,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 636.7236971855164,
+            "yaw_degrees": -3.8870913955535022,
+            "grip_height_mm": 1069.5891380310059,
+            "above_head_mm": -1082.8499794006348,
+            "relative_to_hip_mm": 49.488186836242676,
+            "elbow_to_belt_ends_mm": 361.1641228199005,
+            "tail_to_skirt_gap_mm": 28.287192806601524
+          },
+          {
+            "frame": 56,
+            "floor_mm": 8.484084901283495e-05,
+            "left_boot_lift_mm": 156.87188506126404,
+            "left_knee_height_mm": 638.7030482292175,
+            "yaw_degrees": -3.7278224925113888,
+            "grip_height_mm": 1066.8129920959473,
+            "above_head_mm": -1091.5868282318115,
+            "relative_to_hip_mm": 41.979432106018066,
+            "elbow_to_belt_ends_mm": 365.8164441585541,
+            "tail_to_skirt_gap_mm": 28.16004864871502
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.00011042823189200135,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 640.7623291015625,
+            "yaw_degrees": -3.524687104588599,
+            "grip_height_mm": 1064.1814470291138,
+            "above_head_mm": -1100.2377271652222,
+            "relative_to_hip_mm": 34.40821170806885,
+            "elbow_to_belt_ends_mm": 370.9534704685211,
+            "tail_to_skirt_gap_mm": 28.085770085453987
+          },
+          {
+            "frame": 58,
+            "floor_mm": -9.786526788957417e-05,
+            "left_boot_lift_mm": 156.8717062473297,
+            "left_knee_height_mm": 642.818808555603,
+            "yaw_degrees": -3.266329765779694,
+            "grip_height_mm": 1061.8352890014648,
+            "above_head_mm": -1108.4175109863281,
+            "relative_to_hip_mm": 27.107596397399902,
+            "elbow_to_belt_ends_mm": 376.41826272010803,
+            "tail_to_skirt_gap_mm": 28.065035119652748
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00014449574337049853,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 644.7901725769043,
+            "yaw_degrees": -2.942216969053097,
+            "grip_height_mm": 1059.8677396774292,
+            "above_head_mm": -1115.8233880996704,
+            "relative_to_hip_mm": 20.36309242248535,
+            "elbow_to_belt_ends_mm": 382.01990723609924,
+            "tail_to_skirt_gap_mm": 28.097568079829216
+          },
+          {
+            "frame": 60,
+            "floor_mm": -5.951926596026169e-05,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 646.5948820114136,
+            "yaw_degrees": -2.5423106237167894,
+            "grip_height_mm": 1058.322548866272,
+            "above_head_mm": -1122.2320795059204,
+            "relative_to_hip_mm": 14.411211013793945,
+            "elbow_to_belt_ends_mm": 387.5381052494049,
+            "tail_to_skirt_gap_mm": 28.183171525597572
+          },
+          {
+            "frame": 61,
+            "floor_mm": 7.1911472332431e-06,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 648.1541395187378,
+            "yaw_degrees": -2.0571962921700857,
+            "grip_height_mm": 1057.195782661438,
+            "above_head_mm": -1127.4937391281128,
+            "relative_to_hip_mm": 9.440779685974121,
+            "elbow_to_belt_ends_mm": 392.73110032081604,
+            "tail_to_skirt_gap_mm": 28.321437537670135
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00010122130333911628,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 649.3924260139465,
+            "yaw_degrees": -1.4777354418444635,
+            "grip_height_mm": 1056.4489364624023,
+            "above_head_mm": -1131.5069198608398,
+            "relative_to_hip_mm": 5.606293678283691,
+            "elbow_to_belt_ends_mm": 397.3439931869507,
+            "tail_to_skirt_gap_mm": 28.511805459856987
+          },
+          {
+            "frame": 63,
+            "floor_mm": -4.805565367860254e-05,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 650.2401828765869,
+            "yaw_degrees": -0.794972295393998,
+            "grip_height_mm": 1056.024193763733,
+            "above_head_mm": -1134.1854333877563,
+            "relative_to_hip_mm": 3.042936325073242,
+            "elbow_to_belt_ends_mm": 401.1191725730896,
+            "tail_to_skirt_gap_mm": 28.75315584242344
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.00015739368564027245,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 650.6314277648926,
+            "yaw_degrees": 9.465241455294126e-07,
+            "grip_height_mm": 1055.8714866638184,
+            "above_head_mm": -1135.4179382324219,
+            "relative_to_hip_mm": 1.8938779830932617,
+            "elbow_to_belt_ends_mm": 403.7897288799286,
+            "tail_to_skirt_gap_mm": 29.04418297111988
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00032,
+            0.00012
+          ],
+          "left_boot_lift_mm": [
+            156.87135,
+            156.87177
+          ],
+          "left_knee_height_mm": [
+            649.1763,
+            652.04799
+          ],
+          "yaw_degrees": [
+            -8.69982,
+            8.69429
+          ],
+          "grip_height_mm": [
+            1050.32182,
+            1062.40153
+          ],
+          "above_head_mm": [
+            -1144.93096,
+            -1125.64015
+          ],
+          "relative_to_hip_mm": [
+            -7.28071,
+            12.08651
+          ],
+          "elbow_to_belt_ends_mm": [
+            377.10753,
+            429.03033
+          ],
+          "tail_to_skirt_gap_mm": [
+            28.06502,
+            39.50021
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00055,
+            5.06766
+          ],
+          "left_boot_lift_mm": [
+            156.87107,
+            349.94277
+          ],
+          "left_knee_height_mm": [
+            583.55671,
+            774.65951
+          ],
+          "yaw_degrees": [
+            -8.65456,
+            8.61123
+          ],
+          "grip_height_mm": [
+            1001.63126,
+            1124.40801
+          ],
+          "above_head_mm": [
+            -1133.40187,
+            -991.57906
+          ],
+          "relative_to_hip_mm": [
+            -1.51062,
+            139.06145
+          ],
+          "elbow_to_belt_ends_mm": [
+            336.58829,
+            481.97654
+          ],
+          "tail_to_skirt_gap_mm": [
+            28.06697,
+            39.50024
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00034,
+            0.00023
+          ],
+          "left_boot_lift_mm": [
+            156.87132,
+            254.91646
+          ],
+          "left_knee_height_mm": [
+            597.45932,
+            671.17238
+          ],
+          "yaw_degrees": [
+            0.0,
+            90.00001
+          ],
+          "grip_height_mm": [
+            1001.95849,
+            1056.57732
+          ],
+          "above_head_mm": [
+            -1144.91177,
+            -1125.67091
+          ],
+          "relative_to_hip_mm": [
+            -7.26974,
+            12.04073
+          ],
+          "elbow_to_belt_ends_mm": [
+            377.10747,
+            429.03027
+          ],
+          "tail_to_skirt_gap_mm": [
+            28.0807,
+            39.50013
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.0004,
+            0.00029
+          ],
+          "left_boot_lift_mm": [
+            156.8712,
+            264.56276
+          ],
+          "left_knee_height_mm": [
+            612.05226,
+            715.65211
+          ],
+          "yaw_degrees": [
+            -8.64969,
+            8.63415
+          ],
+          "grip_height_mm": [
+            995.92,
+            1053.19858
+          ],
+          "above_head_mm": [
+            -1158.82838,
+            -1101.24278
+          ],
+          "relative_to_hip_mm": [
+            -21.98458,
+            35.48157
+          ],
+          "elbow_to_belt_ends_mm": [
+            363.81286,
+            444.62669
+          ],
+          "tail_to_skirt_gap_mm": [
+            28.0669,
+            39.50022
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, lever-grip height, elbow-to-belt contact and split-skirt clearance; not a live solver"
+  },
+  "40m": {
+    "sha256": "b245dc3fc84ba4160431b9251e47f7fa40847f4a2373f513e2d8df109f927cb4",
+    "triangles_by_section": {
+      "paw": 310,
+      "Belt knot": 118,
+      "jacket skirts": 488,
+      "Short sash fall": 144,
+      "Right shoulder mantle": 380,
+      "Nape and cheek ruff": 360,
+      "open gusset": 300,
+      "Pale rear brush": 72,
+      "Left rolled sleeve": 180,
+      "Long sash fall": 144,
+      "trousers": 244
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_842_lever": {
+        "frames": 65,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.60769,
+            0.60837
+          ],
+          "left_boot_lift_mm": [
+            156.87126,
+            156.87186
+          ],
+          "left_knee_height_mm": [
+            630.87916,
+            651.84611
+          ],
+          "yaw_degrees": [
+            -4.64388,
+            8.6996
+          ],
+          "grip_height_mm": [
+            1055.87137,
+            2367.5921
+          ],
+          "above_head_mm": [
+            -1135.78904,
+            171.72217
+          ],
+          "relative_to_hip_mm": [
+            1.89376,
+            1310.00841
+          ],
+          "elbow_to_belt_ends_mm": [
+            328.03398,
+            652.91554
+          ],
+          "tail_to_skirt_gap_mm": [
+            26.21483,
+            41.00842
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.6078947335481644,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 650.6313681602478,
+            "yaw_degrees": 0.0,
+            "grip_height_mm": 1055.8713674545288,
+            "above_head_mm": -1135.7890367507935,
+            "relative_to_hip_mm": 1.893758773803711,
+            "elbow_to_belt_ends_mm": 407.48655796051025,
+            "tail_to_skirt_gap_mm": 27.62346714735031
+          },
+          {
+            "frame": 1,
+            "floor_mm": 0.6078293663449585,
+            "left_boot_lift_mm": 156.8712592124939,
+            "left_knee_height_mm": 650.7707834243774,
+            "yaw_degrees": 0.8526035407650346,
+            "grip_height_mm": 1063.6327266693115,
+            "above_head_mm": -1128.3893585205078,
+            "relative_to_hip_mm": 9.294867515563965,
+            "elbow_to_belt_ends_mm": 404.1728377342224,
+            "tail_to_skirt_gap_mm": 28.05478125810623
+          },
+          {
+            "frame": 2,
+            "floor_mm": 0.60769182164222,
+            "left_boot_lift_mm": 156.8712592124939,
+            "left_knee_height_mm": 650.9064435958862,
+            "yaw_degrees": 1.6969695117704324,
+            "grip_height_mm": 1090.633511543274,
+            "above_head_mm": -1101.5368700027466,
+            "relative_to_hip_mm": 35.93873977661133,
+            "elbow_to_belt_ends_mm": 392.25852489471436,
+            "tail_to_skirt_gap_mm": 28.538092970848083
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.6081031751818955,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.0367393493652,
+            "yaw_degrees": 2.5250310238918914,
+            "grip_height_mm": 1146.620273590088,
+            "above_head_mm": -1045.760154724121,
+            "relative_to_hip_mm": 91.5752649307251,
+            "elbow_to_belt_ends_mm": 375.4955530166626,
+            "tail_to_skirt_gap_mm": 29.0702935308218
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.6078372825868428,
+            "left_boot_lift_mm": 156.87134861946106,
+            "left_knee_height_mm": 651.1586904525757,
+            "yaw_degrees": 3.3288672772067534,
+            "grip_height_mm": 1241.3147687911987,
+            "above_head_mm": -951.7799615859985,
+            "relative_to_hip_mm": 185.9302520751953,
+            "elbow_to_belt_ends_mm": 363.3297085762024,
+            "tail_to_skirt_gap_mm": 29.647720977663994
+          },
+          {
+            "frame": 5,
+            "floor_mm": 0.6078978185541928,
+            "left_boot_lift_mm": 156.8712592124939,
+            "left_knee_height_mm": 651.2707471847534,
+            "yaw_degrees": 4.100729024208625,
+            "grip_height_mm": 1378.112554550171,
+            "above_head_mm": -815.6900405883789,
+            "relative_to_hip_mm": 322.40188121795654,
+            "elbow_to_belt_ends_mm": 359.02413725852966,
+            "tail_to_skirt_gap_mm": 30.265990644693375
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.6078924052417278,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 651.3714790344238,
+            "yaw_degrees": 4.833093253243396,
+            "grip_height_mm": 1550.1961708068848,
+            "above_head_mm": -644.2418098449707,
+            "relative_to_hip_mm": 494.17591094970703,
+            "elbow_to_belt_ends_mm": 373.31968545913696,
+            "tail_to_skirt_gap_mm": 30.9197586029768
+          },
+          {
+            "frame": 7,
+            "floor_mm": 0.6079372833482921,
+            "left_boot_lift_mm": 156.87131881713867,
+            "left_knee_height_mm": 651.4595746994019,
+            "yaw_degrees": 5.518977925855916,
+            "grip_height_mm": 1740.7461404800415,
+            "above_head_mm": -454.20730113983154,
+            "relative_to_hip_mm": 684.4360828399658,
+            "elbow_to_belt_ends_mm": 409.71165895462036,
+            "tail_to_skirt_gap_mm": 31.603682786226273
+          },
+          {
+            "frame": 8,
+            "floor_mm": 0.6079177255742252,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 651.5354514122009,
+            "yaw_degrees": 6.151639422734767,
+            "grip_height_mm": 1927.4832010269165,
+            "above_head_mm": -267.8419351577759,
+            "relative_to_hip_mm": 870.9057569503784,
+            "elbow_to_belt_ends_mm": 460.5676531791687,
+            "tail_to_skirt_gap_mm": 32.3110893368721
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.6080394377931952,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.5998840332031,
+            "yaw_degrees": 6.72500807271829,
+            "grip_height_mm": 2089.628219604492,
+            "above_head_mm": -105.926513671875,
+            "relative_to_hip_mm": 1032.8084230422974,
+            "elbow_to_belt_ends_mm": 515.3525471687317,
+            "tail_to_skirt_gap_mm": 33.03537890315056
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.6079981685616076,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 651.6546010971069,
+            "yaw_degrees": 7.2335276882913355,
+            "grip_height_mm": 2213.9949798583984,
+            "above_head_mm": 18.32890510559082,
+            "relative_to_hip_mm": 1156.960129737854,
+            "elbow_to_belt_ends_mm": 565.9893751144409,
+            "tail_to_skirt_gap_mm": 33.769238740205765
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.6081109750084579,
+            "left_boot_lift_mm": 156.8717062473297,
+            "left_knee_height_mm": 651.7014503479004,
+            "yaw_degrees": 7.6723611661958095,
+            "grip_height_mm": 2297.497034072876,
+            "above_head_mm": 101.79471969604492,
+            "relative_to_hip_mm": 1240.2766942977905,
+            "elbow_to_belt_ends_mm": 608.0442070960999,
+            "tail_to_skirt_gap_mm": 34.50532630085945
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.607755093369633,
+            "left_boot_lift_mm": 156.87131881713867,
+            "left_knee_height_mm": 651.7426371574402,
+            "yaw_degrees": 8.037308192753452,
+            "grip_height_mm": 2345.3052043914795,
+            "above_head_mm": 149.58691596984863,
+            "relative_to_hip_mm": 1287.9308462142944,
+            "elbow_to_belt_ends_mm": 636.9106769561768,
+            "tail_to_skirt_gap_mm": 35.2356918156147
+          },
+          {
+            "frame": 13,
+            "floor_mm": 0.6078253500163555,
+            "left_boot_lift_mm": 156.87131881713867,
+            "left_knee_height_mm": 651.7812013626099,
+            "yaw_degrees": 8.324910524996778,
+            "grip_height_mm": 2365.792751312256,
+            "above_head_mm": 170.02511024475098,
+            "relative_to_hip_mm": 1308.296799659729,
+            "elbow_to_belt_ends_mm": 651.3931751251221,
+            "tail_to_skirt_gap_mm": 35.95255687832832
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.6079665618017316,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.8166065216064,
+            "yaw_degrees": 8.532386291488393,
+            "grip_height_mm": 2367.5920963287354,
+            "above_head_mm": 171.7221736907959,
+            "relative_to_hip_mm": 1310.0084066390991,
+            "elbow_to_belt_ends_mm": 652.9155373573303,
+            "tail_to_skirt_gap_mm": 36.64827346801758
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.607999216299504,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 651.8387794494629,
+            "yaw_degrees": 8.6576826501436,
+            "grip_height_mm": 2367.354393005371,
+            "above_head_mm": 171.41246795654297,
+            "relative_to_hip_mm": 1309.7177743911743,
+            "elbow_to_belt_ends_mm": 652.8369784355164,
+            "tail_to_skirt_gap_mm": 37.31491416692734
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.6079321028664708,
+            "left_boot_lift_mm": 156.87137842178345,
+            "left_knee_height_mm": 651.8461108207703,
+            "yaw_degrees": 8.699599791877572,
+            "grip_height_mm": 2367.16365814209,
+            "above_head_mm": 171.19264602661133,
+            "relative_to_hip_mm": 1309.5093965530396,
+            "elbow_to_belt_ends_mm": 652.7241468429565,
+            "tail_to_skirt_gap_mm": 37.94531896710396
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.607954163569957,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.7803072929382,
+            "yaw_degrees": 8.670721338388898,
+            "grip_height_mm": 2364.8109436035156,
+            "above_head_mm": 168.9774990081787,
+            "relative_to_hip_mm": 1307.3173761367798,
+            "elbow_to_belt_ends_mm": 651.0007381439209,
+            "tail_to_skirt_gap_mm": 38.53251412510872
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.6081039318814874,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 651.5881419181824,
+            "yaw_degrees": 8.583295938047296,
+            "grip_height_mm": 2358.0892086029053,
+            "above_head_mm": 162.67657279968262,
+            "relative_to_hip_mm": 1301.0646104812622,
+            "elbow_to_belt_ends_mm": 646.2207436561584,
+            "tail_to_skirt_gap_mm": 39.06974941492081
+          },
+          {
+            "frame": 19,
+            "floor_mm": 0.607849273364991,
+            "left_boot_lift_mm": 156.87134861946106,
+            "left_knee_height_mm": 651.2771248817444,
+            "yaw_degrees": 8.436711795113375,
+            "grip_height_mm": 2346.780300140381,
+            "above_head_mm": 152.05979347229004,
+            "relative_to_hip_mm": 1290.5133962631226,
+            "elbow_to_belt_ends_mm": 638.5675072669983,
+            "tail_to_skirt_gap_mm": 39.55097496509552
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.6080610910430551,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 650.8561372756958,
+            "yaw_degrees": 8.231118769336003,
+            "grip_height_mm": 2330.446243286133,
+            "above_head_mm": 136.67964935302734,
+            "relative_to_hip_mm": 1275.2047777175903,
+            "elbow_to_belt_ends_mm": 628.1425356864929,
+            "tail_to_skirt_gap_mm": 39.9707555770874
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.608038273639977,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 650.3328680992126,
+            "yaw_degrees": 7.967492322993697,
+            "grip_height_mm": 2308.525800704956,
+            "above_head_mm": 115.9675121307373,
+            "relative_to_hip_mm": 1254.557490348816,
+            "elbow_to_belt_ends_mm": 614.854097366333,
+            "tail_to_skirt_gap_mm": 40.32430797815323
+          },
+          {
+            "frame": 22,
+            "floor_mm": 0.6078688893467188,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 649.7160792350769,
+            "yaw_degrees": 7.6475540539386975,
+            "grip_height_mm": 2280.4341316223145,
+            "above_head_mm": 89.33067321777344,
+            "relative_to_hip_mm": 1227.9654741287231,
+            "elbow_to_belt_ends_mm": 598.7682938575745,
+            "tail_to_skirt_gap_mm": 40.60764238238335
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.6079853628762066,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 649.0148305892944,
+            "yaw_degrees": 7.273734749059107,
+            "grip_height_mm": 2245.654344558716,
+            "above_head_mm": 56.244850158691406,
+            "relative_to_hip_mm": 1194.8906183242798,
+            "elbow_to_belt_ends_mm": 580.3869366645813,
+            "tail_to_skirt_gap_mm": 40.81764072179794
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.6080155726522207,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 648.2380628585815,
+            "yaw_degrees": 6.849095146245222,
+            "grip_height_mm": 2203.817844390869,
+            "above_head_mm": 16.332387924194336,
+            "relative_to_hip_mm": 1154.9426317214966,
+            "elbow_to_belt_ends_mm": 560.0636005401611,
+            "tail_to_skirt_gap_mm": 40.95165804028511
+          },
+          {
+            "frame": 25,
+            "floor_mm": 0.6078951992094517,
+            "left_boot_lift_mm": 156.87137842178345,
+            "left_knee_height_mm": 647.3945379257202,
+            "yaw_degrees": 6.377469398063144,
+            "grip_height_mm": 2154.778242111206,
+            "above_head_mm": -30.56192398071289,
+            "relative_to_hip_mm": 1107.9539060592651,
+            "elbow_to_belt_ends_mm": 538.1422638893127,
+            "tail_to_skirt_gap_mm": 41.008416563272476
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.6079080631025136,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 646.4943885803223,
+            "yaw_degrees": 5.863194313876205,
+            "grip_height_mm": 2098.6685752868652,
+            "above_head_mm": -84.31720733642578,
+            "relative_to_hip_mm": 1054.03470993042,
+            "elbow_to_belt_ends_mm": 515.0337815284729,
+            "tail_to_skirt_gap_mm": 40.98697006702423
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.6080380990169942,
+            "left_boot_lift_mm": 156.87158703804016,
+            "left_knee_height_mm": 645.5467939376831,
+            "yaw_degrees": 5.31126197843708,
+            "grip_height_mm": 2035.930871963501,
+            "above_head_mm": -144.50573921203613,
+            "relative_to_hip_mm": 993.6052560806274,
+            "elbow_to_belt_ends_mm": 491.21925234794617,
+            "tail_to_skirt_gap_mm": 40.887679904699326
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.6079287268221378,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 644.5609927177429,
+            "yaw_degrees": 4.726965578265597,
+            "grip_height_mm": 1967.326045036316,
+            "above_head_mm": -210.3818655014038,
+            "relative_to_hip_mm": 927.4041652679443,
+            "elbow_to_belt_ends_mm": 467.19926595687866,
+            "tail_to_skirt_gap_mm": 40.711626410484314
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.6080703460611403,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 643.5469388961792,
+            "yaw_degrees": 4.116160382467572,
+            "grip_height_mm": 1893.9168453216553,
+            "above_head_mm": -280.902624130249,
+            "relative_to_hip_mm": 856.4711809158325,
+            "elbow_to_belt_ends_mm": 443.183958530426,
+            "tail_to_skirt_gap_mm": 40.46081751585007
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.6080347811803222,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 642.5138711929321,
+            "yaw_degrees": 3.4849591988814517,
+            "grip_height_mm": 1817.0254230499268,
+            "above_head_mm": -354.7670841217041,
+            "relative_to_hip_mm": 782.1060419082642,
+            "elbow_to_belt_ends_mm": 419.6338951587677,
+            "tail_to_skirt_gap_mm": 40.137890726327896
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.6080871098674834,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 641.4714455604553,
+            "yaw_degrees": 2.839701588204745,
+            "grip_height_mm": 1738.1649017333984,
+            "above_head_mm": -430.48667907714844,
+            "relative_to_hip_mm": 705.798864364624,
+            "elbow_to_belt_ends_mm": 397.5962698459625,
+            "tail_to_skirt_gap_mm": 39.7467277944088
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.6080031744204462,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 640.428900718689,
+            "yaw_degrees": 2.1868547882540255,
+            "grip_height_mm": 1658.9593887329102,
+            "above_head_mm": -506.46495819091797,
+            "relative_to_hip_mm": 629.1509866714478,
+            "elbow_to_belt_ends_mm": 377.79033184051514,
+            "tail_to_skirt_gap_mm": 39.29157182574272
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.608209811616689,
+            "left_boot_lift_mm": 156.8717062473297,
+            "left_knee_height_mm": 639.3958330154419,
+            "yaw_degrees": 1.53299446804729,
+            "grip_height_mm": 1581.0476541519165,
+            "above_head_mm": -581.0927152633667,
+            "relative_to_hip_mm": 553.7781715393066,
+            "elbow_to_belt_ends_mm": 360.8420193195343,
+            "tail_to_skirt_gap_mm": 38.777321577072144
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.6081551546230912,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 638.3813619613647,
+            "yaw_degrees": 0.8847180146594764,
+            "grip_height_mm": 1505.9927701950073,
+            "above_head_mm": -652.8407335281372,
+            "relative_to_hip_mm": 481.2207221984863,
+            "elbow_to_belt_ends_mm": 347.2544252872467,
+            "tail_to_skirt_gap_mm": 38.21009770035744
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.6082453182898462,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 637.3948454856873,
+            "yaw_degrees": 0.2483592618828439,
+            "grip_height_mm": 1435.1933002471924,
+            "above_head_mm": -720.3459739685059,
+            "relative_to_hip_mm": 412.85407543182373,
+            "elbow_to_belt_ends_mm": 337.3315930366516,
+            "tail_to_skirt_gap_mm": 37.59618476033211
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.6083716871216893,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 636.4452838897705,
+            "yaw_degrees": -0.36985126551093783,
+            "grip_height_mm": 1369.8136806488037,
+            "above_head_mm": -782.482385635376,
+            "relative_to_hip_mm": 349.82001781463623,
+            "elbow_to_belt_ends_mm": 331.123024225235,
+            "tail_to_skirt_gap_mm": 36.94210946559906
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.6083602784201503,
+            "left_boot_lift_mm": 156.87185525894165,
+            "left_knee_height_mm": 635.5417966842651,
+            "yaw_degrees": -0.9640167278166847,
+            "grip_height_mm": 1310.7341527938843,
+            "above_head_mm": -838.410496711731,
+            "relative_to_hip_mm": 292.97590255737305,
+            "elbow_to_belt_ends_mm": 328.36592197418213,
+            "tail_to_skirt_gap_mm": 36.25548258423805
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.6080872844904661,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 634.692907333374,
+            "yaw_degrees": -1.528505821588935,
+            "grip_height_mm": 1258.5266828536987,
+            "above_head_mm": -887.6358270645142,
+            "relative_to_hip_mm": 242.87152290344238,
+            "elbow_to_belt_ends_mm": 328.033983707428,
+            "tail_to_skirt_gap_mm": 35.54370254278183
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.608201720751822,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 633.9077949523926,
+            "yaw_degrees": -2.058269301894423,
+            "grip_height_mm": 1213.4592533111572,
+            "above_head_mm": -930.3765296936035,
+            "relative_to_hip_mm": 199.75197315216064,
+            "elbow_to_belt_ends_mm": 329.621285200119,
+            "tail_to_skirt_gap_mm": 34.81461852788925
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.6081126048229635,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 633.1949830055237,
+            "yaw_degrees": -2.5486082117131725,
+            "grip_height_mm": 1175.5205392837524,
+            "above_head_mm": -966.1644697189331,
+            "relative_to_hip_mm": 163.58375549316406,
+            "elbow_to_belt_ends_mm": 332.7716886997223,
+            "tail_to_skirt_gap_mm": 34.07616168260574
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.6081244791857898,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 632.5632333755493,
+            "yaw_degrees": -2.995486225379533,
+            "grip_height_mm": 1144.4722414016724,
+            "above_head_mm": -995.278000831604,
+            "relative_to_hip_mm": 134.10663604736328,
+            "elbow_to_belt_ends_mm": 337.0669484138489,
+            "tail_to_skirt_gap_mm": 33.33606570959091
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.6081817555241287,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 632.0207118988037,
+            "yaw_degrees": -3.395354215989119,
+            "grip_height_mm": 1119.9159622192383,
+            "above_head_mm": -1018.1548595428467,
+            "relative_to_hip_mm": 110.9004020690918,
+            "elbow_to_belt_ends_mm": 340.79238772392273,
+            "tail_to_skirt_gap_mm": 32.60216489434242
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.6083028274588287,
+            "left_boot_lift_mm": 156.87179565429688,
+            "left_knee_height_mm": 631.5758228302002,
+            "yaw_degrees": -3.7454240153061495,
+            "grip_height_mm": 1101.3764142990112,
+            "above_head_mm": -1035.309910774231,
+            "relative_to_hip_mm": 93.4683084487915,
+            "elbow_to_belt_ends_mm": 343.478262424469,
+            "tail_to_skirt_gap_mm": 31.882036477327347
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.6081931642256677,
+            "left_boot_lift_mm": 156.87179565429688,
+            "left_knee_height_mm": 631.2369108200073,
+            "yaw_degrees": -4.043491059238724,
+            "grip_height_mm": 1088.3922576904297,
+            "above_head_mm": -1047.2424030303955,
+            "relative_to_hip_mm": 81.32767677307129,
+            "elbow_to_belt_ends_mm": 345.785528421402,
+            "tail_to_skirt_gap_mm": 31.18276409804821
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.6082511972635984,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 631.0120820999146,
+            "yaw_degrees": -4.288057170110672,
+            "grip_height_mm": 1080.612301826477,
+            "above_head_mm": -1054.3400049209595,
+            "relative_to_hip_mm": 74.10645484924316,
+            "elbow_to_belt_ends_mm": 347.2709655761719,
+            "tail_to_skirt_gap_mm": 30.51120974123478
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.6082855397835374,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 630.9093236923218,
+            "yaw_degrees": -4.478320325400943,
+            "grip_height_mm": 1077.8940916061401,
+            "above_head_mm": -1056.7775964736938,
+            "relative_to_hip_mm": 71.64156436920166,
+            "elbow_to_belt_ends_mm": 347.6107120513916,
+            "tail_to_skirt_gap_mm": 29.873399063944817
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.6082822801545262,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 630.8866739273071,
+            "yaw_degrees": -4.602413110452421,
+            "grip_height_mm": 1078.1192779541016,
+            "above_head_mm": -1056.5247535705566,
+            "relative_to_hip_mm": 71.92063331604004,
+            "elbow_to_belt_ends_mm": 347.2907841205597,
+            "tail_to_skirt_gap_mm": 29.275039210915565
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.6081758183427155,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 630.8791637420654,
+            "yaw_degrees": -4.6438796717408755,
+            "grip_height_mm": 1078.333020210266,
+            "above_head_mm": -1056.3052892684937,
+            "relative_to_hip_mm": 72.15213775634766,
+            "elbow_to_belt_ends_mm": 347.18039631843567,
+            "tail_to_skirt_gap_mm": 28.72108668088913
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.6082822801545262,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 630.8866739273071,
+            "yaw_degrees": -4.602187275324846,
+            "grip_height_mm": 1078.5162448883057,
+            "above_head_mm": -1056.1373233795166,
+            "relative_to_hip_mm": 72.31760025024414,
+            "elbow_to_belt_ends_mm": 347.2854793071747,
+            "tail_to_skirt_gap_mm": 28.215566650032997
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.6082823965698481,
+            "left_boot_lift_mm": 156.87182545661926,
+            "left_knee_height_mm": 630.9107542037964,
+            "yaw_degrees": -4.478175773316528,
+            "grip_height_mm": 1078.6635875701904,
+            "above_head_mm": -1056.0319423675537,
+            "relative_to_hip_mm": 72.40772247314453,
+            "elbow_to_belt_ends_mm": 347.60797023773193,
+            "tail_to_skirt_gap_mm": 27.762148529291153
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.6082067848183215,
+            "left_boot_lift_mm": 156.8717062473297,
+            "left_knee_height_mm": 631.2566995620728,
+            "yaw_degrees": -4.34021421409259,
+            "grip_height_mm": 1078.208327293396,
+            "above_head_mm": -1057.585597038269,
+            "relative_to_hip_mm": 71.13015651702881,
+            "elbow_to_belt_ends_mm": 348.68448972702026,
+            "tail_to_skirt_gap_mm": 27.3637343198061
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.6082633044570684,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 632.0919990539551,
+            "yaw_degrees": -4.227008954057872,
+            "grip_height_mm": 1076.86185836792,
+            "above_head_mm": -1061.6340637207031,
+            "relative_to_hip_mm": 67.79706478118896,
+            "elbow_to_belt_ends_mm": 350.8320748806,
+            "tail_to_skirt_gap_mm": 27.02251262962818
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.6082787876948714,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 633.3361864089966,
+            "yaw_degrees": -4.12331512763649,
+            "grip_height_mm": 1074.828863143921,
+            "above_head_mm": -1067.6538944244385,
+            "relative_to_hip_mm": 62.80374526977539,
+            "elbow_to_belt_ends_mm": 353.95607352256775,
+            "tail_to_skirt_gap_mm": 26.739902794361115
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.6082236650399864,
+            "left_boot_lift_mm": 156.87182545661926,
+            "left_knee_height_mm": 634.9074244499207,
+            "yaw_degrees": -4.014581346673694,
+            "grip_height_mm": 1072.3304748535156,
+            "above_head_mm": -1075.0954151153564,
+            "relative_to_hip_mm": 56.56278133392334,
+            "elbow_to_belt_ends_mm": 357.96666145324707,
+            "tail_to_skirt_gap_mm": 26.517366990447044
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.6080095190554857,
+            "left_boot_lift_mm": 156.87158703804016,
+            "left_knee_height_mm": 636.7236375808716,
+            "yaw_degrees": -3.887089506829092,
+            "grip_height_mm": 1069.5891380310059,
+            "above_head_mm": -1083.41383934021,
+            "relative_to_hip_mm": 49.488186836242676,
+            "elbow_to_belt_ends_mm": 362.7626597881317,
+            "tail_to_skirt_gap_mm": 26.355458423495293
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.6080868188291788,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 638.702929019928,
+            "yaw_degrees": -3.7278224925113888,
+            "grip_height_mm": 1066.8129920959473,
+            "above_head_mm": -1092.099666595459,
+            "relative_to_hip_mm": 41.979432106018066,
+            "elbow_to_belt_ends_mm": 368.2193160057068,
+            "tail_to_skirt_gap_mm": 26.254553347826004
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.6080999155528843,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 640.762209892273,
+            "yaw_degrees": -3.524687104588599,
+            "grip_height_mm": 1064.1813278198242,
+            "above_head_mm": -1100.6991863250732,
+            "relative_to_hip_mm": 34.4080924987793,
+            "elbow_to_belt_ends_mm": 374.1706311702728,
+            "tail_to_skirt_gap_mm": 26.214834302663803
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.6079511367715895,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 642.8186893463135,
+            "yaw_degrees": -3.266329765779694,
+            "grip_height_mm": 1061.8351697921753,
+            "above_head_mm": -1108.8310480117798,
+            "relative_to_hip_mm": 27.10747718811035,
+            "elbow_to_belt_ends_mm": 380.26538491249084,
+            "tail_to_skirt_gap_mm": 26.23637579381466
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.6079868180677295,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 644.7900533676147,
+            "yaw_degrees": -2.942216969053097,
+            "grip_height_mm": 1059.8678588867188,
+            "above_head_mm": -1116.1952018737793,
+            "relative_to_hip_mm": 20.363211631774902,
+            "elbow_to_belt_ends_mm": 386.2451910972595,
+            "tail_to_skirt_gap_mm": 26.3187475502491
+          },
+          {
+            "frame": 60,
+            "floor_mm": 0.6079809390939772,
+            "left_boot_lift_mm": 156.87140822410583,
+            "left_knee_height_mm": 646.594762802124,
+            "yaw_degrees": -2.5423106237167894,
+            "grip_height_mm": 1058.3224296569824,
+            "above_head_mm": -1122.572422027588,
+            "relative_to_hip_mm": 14.411091804504395,
+            "elbow_to_belt_ends_mm": 391.9062912464142,
+            "tail_to_skirt_gap_mm": 26.46174654364586
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.6081615574657917,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 648.1540203094482,
+            "yaw_degrees": -2.0571952103455713,
+            "grip_height_mm": 1057.195782661438,
+            "above_head_mm": -1127.8148889541626,
+            "relative_to_hip_mm": 9.440779685974121,
+            "elbow_to_belt_ends_mm": 397.04930782318115,
+            "tail_to_skirt_gap_mm": 26.6646109521389
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.6079502054490149,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 649.3923664093018,
+            "yaw_degrees": -1.4777373342632938,
+            "grip_height_mm": 1056.4488172531128,
+            "above_head_mm": -1131.8246126174927,
+            "relative_to_hip_mm": 5.606174468994141,
+            "elbow_to_belt_ends_mm": 401.4810025691986,
+            "tail_to_skirt_gap_mm": 26.92667581140995
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.6079537561163306,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 650.2400636672974,
+            "yaw_degrees": -0.7949713489609997,
+            "grip_height_mm": 1056.0243129730225,
+            "above_head_mm": -1134.5188617706299,
+            "relative_to_hip_mm": 3.043055534362793,
+            "elbow_to_belt_ends_mm": 405.0174355506897,
+            "tail_to_skirt_gap_mm": 27.246959507465363
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.6078947335481644,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 650.6313681602478,
+            "yaw_degrees": 0.0,
+            "grip_height_mm": 1055.8713674545288,
+            "above_head_mm": -1135.7890367507935,
+            "relative_to_hip_mm": 1.893758773803711,
+            "elbow_to_belt_ends_mm": 407.48655796051025,
+            "tail_to_skirt_gap_mm": 27.62346714735031
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.60776,
+            0.60817
+          ],
+          "left_boot_lift_mm": [
+            156.87126,
+            156.87162
+          ],
+          "left_knee_height_mm": [
+            649.17624,
+            652.04787
+          ],
+          "yaw_degrees": [
+            -8.69982,
+            8.69429
+          ],
+          "grip_height_mm": [
+            1050.32182,
+            1062.40153
+          ],
+          "above_head_mm": [
+            -1145.74599,
+            -1126.31392
+          ],
+          "relative_to_hip_mm": [
+            -7.28083,
+            12.08651
+          ],
+          "elbow_to_belt_ends_mm": [
+            381.10015,
+            431.30299
+          ],
+          "tail_to_skirt_gap_mm": [
+            26.21626,
+            41.00583
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.60761,
+            5.67585
+          ],
+          "left_boot_lift_mm": [
+            156.87086,
+            349.94254
+          ],
+          "left_knee_height_mm": [
+            583.55665,
+            774.65945
+          ],
+          "yaw_degrees": [
+            -8.65456,
+            8.61123
+          ],
+          "grip_height_mm": [
+            1001.63138,
+            1124.40777
+          ],
+          "above_head_mm": [
+            -1133.97956,
+            -992.48409
+          ],
+          "relative_to_hip_mm": [
+            -1.51038,
+            139.06121
+          ],
+          "elbow_to_belt_ends_mm": [
+            335.99743,
+            484.80743
+          ],
+          "tail_to_skirt_gap_mm": [
+            26.22046,
+            42.60193
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.60785,
+            0.60863
+          ],
+          "left_boot_lift_mm": [
+            156.8712,
+            254.91628
+          ],
+          "left_knee_height_mm": [
+            597.45926,
+            671.17232
+          ],
+          "yaw_degrees": [
+            0.0,
+            90.00001
+          ],
+          "grip_height_mm": [
+            1001.95837,
+            1056.57744
+          ],
+          "above_head_mm": [
+            -1145.66267,
+            -1126.34087
+          ],
+          "relative_to_hip_mm": [
+            -7.26986,
+            12.04073
+          ],
+          "elbow_to_belt_ends_mm": [
+            381.10012,
+            431.30293
+          ],
+          "tail_to_skirt_gap_mm": [
+            26.2162,
+            41.00591
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            0.60771,
+            0.60862
+          ],
+          "left_boot_lift_mm": [
+            156.87099,
+            264.56258
+          ],
+          "left_knee_height_mm": [
+            612.05208,
+            715.65205
+          ],
+          "yaw_degrees": [
+            -8.64969,
+            8.63415
+          ],
+          "grip_height_mm": [
+            995.92,
+            1053.19858
+          ],
+          "above_head_mm": [
+            -1159.15942,
+            -1101.80151
+          ],
+          "relative_to_hip_mm": [
+            -21.98517,
+            35.48145
+          ],
+          "elbow_to_belt_ends_mm": [
+            365.96054,
+            446.98706
+          ],
+          "tail_to_skirt_gap_mm": [
+            26.22042,
+            41.00478
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, lever-grip height, elbow-to-belt contact and split-skirt clearance; not a live solver"
+  },
+  "120m": {
+    "sha256": "3d71bb1ee64306ea505ecdee4487c8534ff6e1b7db952ac93b72ee63ea0483bb",
+    "triangles_by_section": {
+      "paw": 72,
+      "Belt knot": 11,
+      "jacket skirts": 80,
+      "Short sash fall": 8,
+      "Right shoulder mantle": 62,
+      "Nape and cheek ruff": 72,
+      "open gusset": 32,
+      "Pale rear brush": 14,
+      "Left rolled sleeve": 40,
+      "Long sash fall": 8,
+      "trousers": 80
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_842_lever": {
+        "frames": 65,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -7e-05,
+            0.00055
+          ],
+          "left_boot_lift_mm": [
+            156.87126,
+            156.87186
+          ],
+          "left_knee_height_mm": [
+            630.87916,
+            651.84611
+          ],
+          "yaw_degrees": [
+            -4.64388,
+            8.6996
+          ],
+          "grip_height_mm": [
+            1055.87137,
+            2367.5921
+          ],
+          "above_head_mm": [
+            -1138.83746,
+            173.82312
+          ],
+          "relative_to_hip_mm": [
+            1.89376,
+            1310.00841
+          ],
+          "elbow_to_belt_ends_mm": [
+            325.57482,
+            639.58353
+          ],
+          "tail_to_skirt_gap_mm": [
+            17.05848,
+            40.36346
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 0.00020869606487394776,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 650.6313681602478,
+            "yaw_degrees": 0.0,
+            "grip_height_mm": 1055.8713674545288,
+            "above_head_mm": -1138.837456703186,
+            "relative_to_hip_mm": 1.893758773803711,
+            "elbow_to_belt_ends_mm": 416.532427072525,
+            "tail_to_skirt_gap_mm": 19.34630051255226
+          },
+          {
+            "frame": 1,
+            "floor_mm": -6.752816261723638e-05,
+            "left_boot_lift_mm": 156.8712592124939,
+            "left_knee_height_mm": 650.7707834243774,
+            "yaw_degrees": 0.8526035407650346,
+            "grip_height_mm": 1063.6327266693115,
+            "above_head_mm": -1131.408452987671,
+            "relative_to_hip_mm": 9.294867515563965,
+            "elbow_to_belt_ends_mm": 413.3829176425934,
+            "tail_to_skirt_gap_mm": 20.08972503244877
+          },
+          {
+            "frame": 2,
+            "floor_mm": -4.675354148275801e-05,
+            "left_boot_lift_mm": 156.8712592124939,
+            "left_knee_height_mm": 650.9064435958862,
+            "yaw_degrees": 1.6969695117704324,
+            "grip_height_mm": 1090.633511543274,
+            "above_head_mm": -1104.7340631484985,
+            "relative_to_hip_mm": 35.93873977661133,
+            "elbow_to_belt_ends_mm": 402.8840661048889,
+            "tail_to_skirt_gap_mm": 20.923493430018425
+          },
+          {
+            "frame": 3,
+            "floor_mm": 0.000196966027488088,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.0367393493652,
+            "yaw_degrees": 2.5250310238918914,
+            "grip_height_mm": 1146.620273590088,
+            "above_head_mm": -1049.044132232666,
+            "relative_to_hip_mm": 91.5752649307251,
+            "elbow_to_belt_ends_mm": 381.0073137283325,
+            "tail_to_skirt_gap_mm": 21.831601858139038
+          },
+          {
+            "frame": 4,
+            "floor_mm": 0.00010755911716842093,
+            "left_boot_lift_mm": 156.87134861946106,
+            "left_knee_height_mm": 651.1586904525757,
+            "yaw_degrees": 3.3288672772067534,
+            "grip_height_mm": 1241.3147687911987,
+            "above_head_mm": -954.5756578445435,
+            "relative_to_hip_mm": 185.9302520751953,
+            "elbow_to_belt_ends_mm": 360.65414547920227,
+            "tail_to_skirt_gap_mm": 22.806264460086823
+          },
+          {
+            "frame": 5,
+            "floor_mm": 4.273994136383408e-05,
+            "left_boot_lift_mm": 156.8712592124939,
+            "left_knee_height_mm": 651.2707471847534,
+            "yaw_degrees": 4.100729024208625,
+            "grip_height_mm": 1378.112554550171,
+            "above_head_mm": -817.8930282592773,
+            "relative_to_hip_mm": 322.40188121795654,
+            "elbow_to_belt_ends_mm": 353.31374406814575,
+            "tail_to_skirt_gap_mm": 23.83824996650219
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.00013355020200833678,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 651.3714790344238,
+            "yaw_degrees": 4.833093253243396,
+            "grip_height_mm": 1550.1961708068848,
+            "above_head_mm": -645.782470703125,
+            "relative_to_hip_mm": 494.17591094970703,
+            "elbow_to_belt_ends_mm": 366.9451177120209,
+            "tail_to_skirt_gap_mm": 24.91767890751362
+          },
+          {
+            "frame": 7,
+            "floor_mm": 8.176402843673714e-05,
+            "left_boot_lift_mm": 156.87131881713867,
+            "left_knee_height_mm": 651.4595746994019,
+            "yaw_degrees": 5.518977925855916,
+            "grip_height_mm": 1740.7461404800415,
+            "above_head_mm": -455.0513029098511,
+            "relative_to_hip_mm": 684.4360828399658,
+            "elbow_to_belt_ends_mm": 401.7605185508728,
+            "tail_to_skirt_gap_mm": 26.03459358215332
+          },
+          {
+            "frame": 8,
+            "floor_mm": 8.921028893382754e-05,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 651.5354514122009,
+            "yaw_degrees": 6.151639422734767,
+            "grip_height_mm": 1927.4832010269165,
+            "above_head_mm": -267.99023151397705,
+            "relative_to_hip_mm": 870.9057569503784,
+            "elbow_to_belt_ends_mm": 450.5491554737091,
+            "tail_to_skirt_gap_mm": 27.17788703739643
+          },
+          {
+            "frame": 9,
+            "floor_mm": 0.00027049719619753887,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.5998840332031,
+            "yaw_degrees": 6.72500807271829,
+            "grip_height_mm": 2089.628219604492,
+            "above_head_mm": -105.41367530822754,
+            "relative_to_hip_mm": 1032.8084230422974,
+            "elbow_to_belt_ends_mm": 503.8111209869385,
+            "tail_to_skirt_gap_mm": 28.336692601442337
+          },
+          {
+            "frame": 10,
+            "floor_mm": 0.00031538411349174567,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 651.6546010971069,
+            "yaw_degrees": 7.2335276882913355,
+            "grip_height_mm": 2213.9949798583984,
+            "above_head_mm": 19.43206787109375,
+            "relative_to_hip_mm": 1156.960129737854,
+            "elbow_to_belt_ends_mm": 553.5898208618164,
+            "tail_to_skirt_gap_mm": 29.49962019920349
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.0004204109700367553,
+            "left_boot_lift_mm": 156.8717062473297,
+            "left_knee_height_mm": 651.7014503479004,
+            "yaw_degrees": 7.6723611661958095,
+            "grip_height_mm": 2297.497034072876,
+            "above_head_mm": 103.38282585144043,
+            "relative_to_hip_mm": 1240.2766942977905,
+            "elbow_to_belt_ends_mm": 594.501793384552,
+            "tail_to_skirt_gap_mm": 30.655160546302795
+          },
+          {
+            "frame": 12,
+            "floor_mm": 6.170398592075799e-05,
+            "left_boot_lift_mm": 156.87131881713867,
+            "left_knee_height_mm": 651.7426371574402,
+            "yaw_degrees": 8.037308192753452,
+            "grip_height_mm": 2345.3052043914795,
+            "above_head_mm": 151.5200138092041,
+            "relative_to_hip_mm": 1287.9308462142944,
+            "elbow_to_belt_ends_mm": 623.3221292495728,
+            "tail_to_skirt_gap_mm": 31.79188445210457
+          },
+          {
+            "frame": 13,
+            "floor_mm": 8.207109658542322e-06,
+            "left_boot_lift_mm": 156.87131881713867,
+            "left_knee_height_mm": 651.7812013626099,
+            "yaw_degrees": 8.324910524996778,
+            "grip_height_mm": 2365.792751312256,
+            "above_head_mm": 172.12772369384766,
+            "relative_to_hip_mm": 1308.296799659729,
+            "elbow_to_belt_ends_mm": 638.0565762519836,
+            "tail_to_skirt_gap_mm": 32.89826586842537
+          },
+          {
+            "frame": 14,
+            "floor_mm": 0.00023314510144700762,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.8166065216064,
+            "yaw_degrees": 8.532386291488393,
+            "grip_height_mm": 2367.5920963287354,
+            "above_head_mm": 173.82311820983887,
+            "relative_to_hip_mm": 1310.0084066390991,
+            "elbow_to_belt_ends_mm": 639.5835280418396,
+            "tail_to_skirt_gap_mm": 33.96334499120712
+          },
+          {
+            "frame": 15,
+            "floor_mm": 0.000265316828063078,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 651.8387794494629,
+            "yaw_degrees": 8.6576826501436,
+            "grip_height_mm": 2367.354393005371,
+            "above_head_mm": 173.50316047668457,
+            "relative_to_hip_mm": 1309.7177743911743,
+            "elbow_to_belt_ends_mm": 639.4907236099243,
+            "tail_to_skirt_gap_mm": 34.97623652219772
+          },
+          {
+            "frame": 16,
+            "floor_mm": 0.00010471399036759976,
+            "left_boot_lift_mm": 156.87137842178345,
+            "left_knee_height_mm": 651.8461108207703,
+            "yaw_degrees": 8.699599791877572,
+            "grip_height_mm": 2367.16365814209,
+            "above_head_mm": 173.28739166259766,
+            "relative_to_hip_mm": 1309.5093965530396,
+            "elbow_to_belt_ends_mm": 639.3740177154541,
+            "tail_to_skirt_gap_mm": 35.9266921877861
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.00024390027419940452,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 651.7803072929382,
+            "yaw_degrees": 8.670721338388898,
+            "grip_height_mm": 2364.8109436035156,
+            "above_head_mm": 171.05984687805176,
+            "relative_to_hip_mm": 1307.3173761367798,
+            "elbow_to_belt_ends_mm": 637.6309394836426,
+            "tail_to_skirt_gap_mm": 36.80533543229103
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.0004059749016960268,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 651.5881419181824,
+            "yaw_degrees": 8.583295938047296,
+            "grip_height_mm": 2358.0892086029053,
+            "above_head_mm": 164.7017002105713,
+            "relative_to_hip_mm": 1301.0646104812622,
+            "elbow_to_belt_ends_mm": 632.7895522117615,
+            "tail_to_skirt_gap_mm": 37.60283812880516
+          },
+          {
+            "frame": 19,
+            "floor_mm": 3.8009432046237634e-05,
+            "left_boot_lift_mm": 156.87134861946106,
+            "left_knee_height_mm": 651.2771248817444,
+            "yaw_degrees": 8.436711795113375,
+            "grip_height_mm": 2346.780300140381,
+            "above_head_mm": 153.98716926574707,
+            "relative_to_hip_mm": 1290.5133962631226,
+            "elbow_to_belt_ends_mm": 625.0300407409668,
+            "tail_to_skirt_gap_mm": 38.31120207905769
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.0002049328600151057,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 650.8561372756958,
+            "yaw_degrees": 8.231118769336003,
+            "grip_height_mm": 2330.446243286133,
+            "above_head_mm": 138.4720802307129,
+            "relative_to_hip_mm": 1275.2047777175903,
+            "elbow_to_belt_ends_mm": 614.5194172859192,
+            "tail_to_skirt_gap_mm": 38.923509418964386
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.0002478031433383876,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 650.3328680992126,
+            "yaw_degrees": 7.967492322993697,
+            "grip_height_mm": 2308.525800704956,
+            "above_head_mm": 117.59114265441895,
+            "relative_to_hip_mm": 1254.557490348816,
+            "elbow_to_belt_ends_mm": 601.4279127120972,
+            "tail_to_skirt_gap_mm": 39.43333774805069
+          },
+          {
+            "frame": 22,
+            "floor_mm": 6.935982810318819e-05,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 649.7160792350769,
+            "yaw_degrees": 7.6475540539386975,
+            "grip_height_mm": 2280.4341316223145,
+            "above_head_mm": 90.75474739074707,
+            "relative_to_hip_mm": 1227.9654741287231,
+            "elbow_to_belt_ends_mm": 585.9405398368835,
+            "tail_to_skirt_gap_mm": 39.83566164970398
+          },
+          {
+            "frame": 23,
+            "floor_mm": 0.0002264014256070368,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 649.0148305892944,
+            "yaw_degrees": 7.273734749059107,
+            "grip_height_mm": 2245.654344558716,
+            "above_head_mm": 57.442426681518555,
+            "relative_to_hip_mm": 1194.8906183242798,
+            "elbow_to_belt_ends_mm": 568.272590637207,
+            "tail_to_skirt_gap_mm": 40.126536041498184
+          },
+          {
+            "frame": 24,
+            "floor_mm": 0.00032260777516057715,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 648.2380628585815,
+            "yaw_degrees": 6.849095146245222,
+            "grip_height_mm": 2203.817844390869,
+            "above_head_mm": 17.279386520385742,
+            "relative_to_hip_mm": 1154.9426317214966,
+            "elbow_to_belt_ends_mm": 548.6800074577332,
+            "tail_to_skirt_gap_mm": 40.30285030603409
+          },
+          {
+            "frame": 25,
+            "floor_mm": 1.3480757843353786e-05,
+            "left_boot_lift_mm": 156.87137842178345,
+            "left_knee_height_mm": 647.3945379257202,
+            "yaw_degrees": 6.377469398063144,
+            "grip_height_mm": 2154.778242111206,
+            "above_head_mm": -29.886484146118164,
+            "relative_to_hip_mm": 1107.9539060592651,
+            "elbow_to_belt_ends_mm": 527.4702906608582,
+            "tail_to_skirt_gap_mm": 40.36346450448036
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.00015228761185426265,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 646.4943885803223,
+            "yaw_degrees": 5.863194313876205,
+            "grip_height_mm": 2098.6685752868652,
+            "above_head_mm": -83.93192291259766,
+            "relative_to_hip_mm": 1054.03470993042,
+            "elbow_to_belt_ends_mm": 505.0121545791626,
+            "tail_to_skirt_gap_mm": 40.307410061359406
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.00025929489311238285,
+            "left_boot_lift_mm": 156.87158703804016,
+            "left_knee_height_mm": 645.5467939376831,
+            "yaw_degrees": 5.31126197843708,
+            "grip_height_mm": 2035.930871963501,
+            "above_head_mm": -144.4246768951416,
+            "relative_to_hip_mm": 993.6052560806274,
+            "elbow_to_belt_ends_mm": 481.739342212677,
+            "tail_to_skirt_gap_mm": 40.13584554195404
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00023868585685704602,
+            "left_boot_lift_mm": 156.87143802642822,
+            "left_knee_height_mm": 644.5609927177429,
+            "yaw_degrees": 4.726965578265597,
+            "grip_height_mm": 1967.326045036316,
+            "above_head_mm": -210.61837673187256,
+            "relative_to_hip_mm": 927.4041652679443,
+            "elbow_to_belt_ends_mm": 458.15226435661316,
+            "tail_to_skirt_gap_mm": 39.85055163502693
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00019205583612347255,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 643.5469388961792,
+            "yaw_degrees": 4.116160382467572,
+            "grip_height_mm": 1893.9168453216553,
+            "above_head_mm": -281.4655303955078,
+            "relative_to_hip_mm": 856.4711809158325,
+            "elbow_to_belt_ends_mm": 434.8142743110657,
+            "tail_to_skirt_gap_mm": 39.45458307862282
+          },
+          {
+            "frame": 30,
+            "floor_mm": 0.00033932212772924686,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 642.5138711929321,
+            "yaw_degrees": 3.4849591988814517,
+            "grip_height_mm": 1817.0254230499268,
+            "above_head_mm": -355.66258430480957,
+            "relative_to_hip_mm": 782.1060419082642,
+            "elbow_to_belt_ends_mm": 412.341445684433,
+            "tail_to_skirt_gap_mm": 38.95217925310135
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.0004102275852346793,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 641.4714455604553,
+            "yaw_degrees": 2.839701588204745,
+            "grip_height_mm": 1738.1649017333984,
+            "above_head_mm": -431.7183494567871,
+            "relative_to_hip_mm": 705.798864364624,
+            "elbow_to_belt_ends_mm": 391.37858152389526,
+            "tail_to_skirt_gap_mm": 38.34892064332962
+          },
+          {
+            "frame": 32,
+            "floor_mm": 0.00024029316136875423,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 640.428900718689,
+            "yaw_degrees": 2.1868547882540255,
+            "grip_height_mm": 1658.9593887329102,
+            "above_head_mm": -508.03375244140625,
+            "relative_to_hip_mm": 629.1509866714478,
+            "elbow_to_belt_ends_mm": 372.56523966789246,
+            "tail_to_skirt_gap_mm": 37.65079751610756
+          },
+          {
+            "frame": 33,
+            "floor_mm": 0.0002944603920695954,
+            "left_boot_lift_mm": 156.8717062473297,
+            "left_knee_height_mm": 639.3958330154419,
+            "yaw_degrees": 1.53299446804729,
+            "grip_height_mm": 1581.0476541519165,
+            "above_head_mm": -582.9960107803345,
+            "relative_to_hip_mm": 553.7781715393066,
+            "elbow_to_belt_ends_mm": 356.48253560066223,
+            "tail_to_skirt_gap_mm": 36.86491400003433
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.00023270411020348547,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 638.3813619613647,
+            "yaw_degrees": 0.8847180146594764,
+            "grip_height_mm": 1505.9927701950073,
+            "above_head_mm": -655.0732851028442,
+            "relative_to_hip_mm": 481.2207221984863,
+            "elbow_to_belt_ends_mm": 343.59097480773926,
+            "tail_to_skirt_gap_mm": 35.999596118927
+          },
+          {
+            "frame": 35,
+            "floor_mm": 0.0003593083306441258,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 637.3948454856873,
+            "yaw_degrees": 0.2483592618828439,
+            "grip_height_mm": 1435.1933002471924,
+            "above_head_mm": -722.8991985321045,
+            "relative_to_hip_mm": 412.85407543182373,
+            "elbow_to_belt_ends_mm": 334.1620862483978,
+            "tail_to_skirt_gap_mm": 35.06345674395561
+          },
+          {
+            "frame": 36,
+            "floor_mm": 0.00045147839955461677,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 636.4452838897705,
+            "yaw_degrees": -0.36985126551093783,
+            "grip_height_mm": 1369.8136806488037,
+            "above_head_mm": -785.3448390960693,
+            "relative_to_hip_mm": 349.82001781463623,
+            "elbow_to_belt_ends_mm": 328.2300531864166,
+            "tail_to_skirt_gap_mm": 34.065794199705124
+          },
+          {
+            "frame": 37,
+            "floor_mm": 0.0004932735464535654,
+            "left_boot_lift_mm": 156.87185525894165,
+            "left_knee_height_mm": 635.5417966842651,
+            "yaw_degrees": -0.9640167278166847,
+            "grip_height_mm": 1310.7341527938843,
+            "above_head_mm": -841.5673971176147,
+            "relative_to_hip_mm": 292.97590255737305,
+            "elbow_to_belt_ends_mm": 325.5748152732849,
+            "tail_to_skirt_gap_mm": 33.016808331012726
+          },
+          {
+            "frame": 38,
+            "floor_mm": 0.00034241145385749405,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 634.692907333374,
+            "yaw_degrees": -1.528505821588935,
+            "grip_height_mm": 1258.5266828536987,
+            "above_head_mm": -891.0337686538696,
+            "relative_to_hip_mm": 242.87152290344238,
+            "elbow_to_belt_ends_mm": 325.75032114982605,
+            "tail_to_skirt_gap_mm": 31.92669153213501
+          },
+          {
+            "frame": 39,
+            "floor_mm": 0.0004099700845472398,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 633.9077949523926,
+            "yaw_degrees": -2.058269301894423,
+            "grip_height_mm": 1213.4592533111572,
+            "above_head_mm": -933.5181713104248,
+            "relative_to_hip_mm": 199.75197315216064,
+            "elbow_to_belt_ends_mm": 328.14744114875793,
+            "tail_to_skirt_gap_mm": 30.806269496679306
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.00026413596287966357,
+            "left_boot_lift_mm": 156.87155723571777,
+            "left_knee_height_mm": 633.1949830055237,
+            "yaw_degrees": -2.5486082117131725,
+            "grip_height_mm": 1175.5205392837524,
+            "above_head_mm": -969.0736532211304,
+            "relative_to_hip_mm": 163.58375549316406,
+            "elbow_to_belt_ends_mm": 332.0727050304413,
+            "tail_to_skirt_gap_mm": 29.66631017625332
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.00039628207559871953,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 632.5632333755493,
+            "yaw_degrees": -2.995486225379533,
+            "grip_height_mm": 1144.4722414016724,
+            "above_head_mm": -997.9816675186157,
+            "relative_to_hip_mm": 134.10663604736328,
+            "elbow_to_belt_ends_mm": 336.8203341960907,
+            "tail_to_skirt_gap_mm": 28.517695143818855
+          },
+          {
+            "frame": 42,
+            "floor_mm": 0.000465832101781416,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 632.0207118988037,
+            "yaw_degrees": -3.395354215989119,
+            "grip_height_mm": 1119.9159622192383,
+            "above_head_mm": -1020.6844806671143,
+            "relative_to_hip_mm": 110.9004020690918,
+            "elbow_to_belt_ends_mm": 341.72606468200684,
+            "tail_to_skirt_gap_mm": 27.37150341272354
+          },
+          {
+            "frame": 43,
+            "floor_mm": 0.0004476131039155007,
+            "left_boot_lift_mm": 156.87179565429688,
+            "left_knee_height_mm": 631.5758228302002,
+            "yaw_degrees": -3.7454240153061495,
+            "grip_height_mm": 1101.3764142990112,
+            "above_head_mm": -1037.6993417739868,
+            "relative_to_hip_mm": 93.4683084487915,
+            "elbow_to_belt_ends_mm": 346.19975090026855,
+            "tail_to_skirt_gap_mm": 26.238802820444107
+          },
+          {
+            "frame": 44,
+            "floor_mm": 0.0004960149908583844,
+            "left_boot_lift_mm": 156.87179565429688,
+            "left_knee_height_mm": 631.2369108200073,
+            "yaw_degrees": -4.043491059238724,
+            "grip_height_mm": 1088.3922576904297,
+            "above_head_mm": -1049.5305061340332,
+            "relative_to_hip_mm": 81.32767677307129,
+            "elbow_to_belt_ends_mm": 349.73984956741333,
+            "tail_to_skirt_gap_mm": 25.12975037097931
+          },
+          {
+            "frame": 45,
+            "floor_mm": 0.0005528841029445175,
+            "left_boot_lift_mm": 156.8717658519745,
+            "left_knee_height_mm": 631.0120820999146,
+            "yaw_degrees": -4.288057170110672,
+            "grip_height_mm": 1080.612301826477,
+            "above_head_mm": -1056.5687417984009,
+            "relative_to_hip_mm": 74.10645484924316,
+            "elbow_to_belt_ends_mm": 351.94069147109985,
+            "tail_to_skirt_gap_mm": 24.05487559735775
+          },
+          {
+            "frame": 46,
+            "floor_mm": 0.0004116782292840071,
+            "left_boot_lift_mm": 156.87167644500732,
+            "left_knee_height_mm": 630.9093236923218,
+            "yaw_degrees": -4.478320325400943,
+            "grip_height_mm": 1077.8940916061401,
+            "above_head_mm": -1058.9929819107056,
+            "relative_to_hip_mm": 71.64156436920166,
+            "elbow_to_belt_ends_mm": 352.4946868419647,
+            "tail_to_skirt_gap_mm": 23.024126887321472
+          },
+          {
+            "frame": 47,
+            "floor_mm": 0.000376739194507536,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 630.8866739273071,
+            "yaw_degrees": -4.602413110452421,
+            "grip_height_mm": 1078.1192779541016,
+            "above_head_mm": -1058.7491989135742,
+            "relative_to_hip_mm": 71.92063331604004,
+            "elbow_to_belt_ends_mm": 352.1116375923157,
+            "tail_to_skirt_gap_mm": 22.046903148293495
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0003558445769158425,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 630.8791637420654,
+            "yaw_degrees": -4.6438796717408755,
+            "grip_height_mm": 1078.333020210266,
+            "above_head_mm": -1058.5249662399292,
+            "relative_to_hip_mm": 72.15213775634766,
+            "elbow_to_belt_ends_mm": 351.9730567932129,
+            "tail_to_skirt_gap_mm": 21.132424473762512
+          },
+          {
+            "frame": 49,
+            "floor_mm": 0.000376739194507536,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 630.8866739273071,
+            "yaw_degrees": -4.602187275324846,
+            "grip_height_mm": 1078.5162448883057,
+            "above_head_mm": -1058.3388805389404,
+            "relative_to_hip_mm": 72.31760025024414,
+            "elbow_to_belt_ends_mm": 352.0870804786682,
+            "tail_to_skirt_gap_mm": 20.299628376960754
+          },
+          {
+            "frame": 50,
+            "floor_mm": 0.0003020786607521586,
+            "left_boot_lift_mm": 156.87182545661926,
+            "left_knee_height_mm": 630.9107542037964,
+            "yaw_degrees": -4.478175773316528,
+            "grip_height_mm": 1078.6635875701904,
+            "above_head_mm": -1058.201551437378,
+            "relative_to_hip_mm": 72.40772247314453,
+            "elbow_to_belt_ends_mm": 352.45612263679504,
+            "tail_to_skirt_gap_mm": 19.559066742658615
+          },
+          {
+            "frame": 51,
+            "floor_mm": 0.0004591781248564075,
+            "left_boot_lift_mm": 156.8717062473297,
+            "left_knee_height_mm": 631.2566995620728,
+            "yaw_degrees": -4.34021421409259,
+            "grip_height_mm": 1078.208327293396,
+            "above_head_mm": -1059.7501993179321,
+            "relative_to_hip_mm": 71.13015651702881,
+            "elbow_to_belt_ends_mm": 353.73222827911377,
+            "tail_to_skirt_gap_mm": 18.913893029093742
+          },
+          {
+            "frame": 52,
+            "floor_mm": 0.00039442454635718605,
+            "left_boot_lift_mm": 156.87161684036255,
+            "left_knee_height_mm": 632.0919990539551,
+            "yaw_degrees": -4.227008954057872,
+            "grip_height_mm": 1076.86185836792,
+            "above_head_mm": -1063.8420581817627,
+            "relative_to_hip_mm": 67.79706478118896,
+            "elbow_to_belt_ends_mm": 356.2929928302765,
+            "tail_to_skirt_gap_mm": 18.365029245615005
+          },
+          {
+            "frame": 53,
+            "floor_mm": 0.0004269055011718592,
+            "left_boot_lift_mm": 156.8717360496521,
+            "left_knee_height_mm": 633.3361864089966,
+            "yaw_degrees": -4.12331512763649,
+            "grip_height_mm": 1074.828863143921,
+            "above_head_mm": -1069.944143295288,
+            "relative_to_hip_mm": 62.80374526977539,
+            "elbow_to_belt_ends_mm": 360.0076735019684,
+            "tail_to_skirt_gap_mm": 17.912952229380608
+          },
+          {
+            "frame": 54,
+            "floor_mm": 0.0005417255124484655,
+            "left_boot_lift_mm": 156.87182545661926,
+            "left_knee_height_mm": 634.9074244499207,
+            "yaw_degrees": -4.014581346673694,
+            "grip_height_mm": 1072.3304748535156,
+            "above_head_mm": -1077.4967670440674,
+            "relative_to_hip_mm": 56.56278133392334,
+            "elbow_to_belt_ends_mm": 364.7487461566925,
+            "tail_to_skirt_gap_mm": 17.556898295879364
+          },
+          {
+            "frame": 55,
+            "floor_mm": 0.00018553328118287027,
+            "left_boot_lift_mm": 156.87158703804016,
+            "left_knee_height_mm": 636.7236375808716,
+            "yaw_degrees": -3.887089506829092,
+            "grip_height_mm": 1069.5891380310059,
+            "above_head_mm": -1085.9460830688477,
+            "relative_to_hip_mm": 49.488186836242676,
+            "elbow_to_belt_ends_mm": 370.3767657279968,
+            "tail_to_skirt_gap_mm": 17.296170815825462
+          },
+          {
+            "frame": 56,
+            "floor_mm": 0.00025470922082604375,
+            "left_boot_lift_mm": 156.87164664268494,
+            "left_knee_height_mm": 638.702929019928,
+            "yaw_degrees": -3.7278224925113888,
+            "grip_height_mm": 1066.8129920959473,
+            "above_head_mm": -1094.7728157043457,
+            "relative_to_hip_mm": 41.979432106018066,
+            "elbow_to_belt_ends_mm": 376.7293095588684,
+            "tail_to_skirt_gap_mm": 17.130063846707344
+          },
+          {
+            "frame": 57,
+            "floor_mm": 0.00031840613701206166,
+            "left_boot_lift_mm": 156.87152743339539,
+            "left_knee_height_mm": 640.762209892273,
+            "yaw_degrees": -3.524687104588599,
+            "grip_height_mm": 1064.1813278198242,
+            "above_head_mm": -1103.5137176513672,
+            "relative_to_hip_mm": 34.4080924987793,
+            "elbow_to_belt_ends_mm": 383.61555337905884,
+            "tail_to_skirt_gap_mm": 17.058484256267548
+          },
+          {
+            "frame": 58,
+            "floor_mm": 0.00012451550901459996,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 642.8186893463135,
+            "yaw_degrees": -3.266329765779694,
+            "grip_height_mm": 1061.8351697921753,
+            "above_head_mm": -1111.7783784866333,
+            "relative_to_hip_mm": 27.10747718811035,
+            "elbow_to_belt_ends_mm": 390.8149003982544,
+            "tail_to_skirt_gap_mm": 17.08252727985382
+          },
+          {
+            "frame": 59,
+            "floor_mm": 0.00025740666842466453,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 644.7900533676147,
+            "yaw_degrees": -2.942216969053097,
+            "grip_height_mm": 1059.8678588867188,
+            "above_head_mm": -1119.2569732666016,
+            "relative_to_hip_mm": 20.363211631774902,
+            "elbow_to_belt_ends_mm": 397.44600653648376,
+            "tail_to_skirt_gap_mm": 17.20365136861801
+          },
+          {
+            "frame": 60,
+            "floor_mm": 9.285315627494128e-05,
+            "left_boot_lift_mm": 156.87140822410583,
+            "left_knee_height_mm": 646.594762802124,
+            "yaw_degrees": -2.5423106237167894,
+            "grip_height_mm": 1058.3224296569824,
+            "above_head_mm": -1125.7219314575195,
+            "relative_to_hip_mm": 14.411091804504395,
+            "elbow_to_belt_ends_mm": 402.242511510849,
+            "tail_to_skirt_gap_mm": 17.424356192350388
+          },
+          {
+            "frame": 61,
+            "floor_mm": 0.0002653275714692427,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 648.1540203094482,
+            "yaw_degrees": -2.0571952103455713,
+            "grip_height_mm": 1057.195782661438,
+            "above_head_mm": -1131.0158967971802,
+            "relative_to_hip_mm": 9.440779685974121,
+            "elbow_to_belt_ends_mm": 406.7850708961487,
+            "tail_to_skirt_gap_mm": 17.74708181619644
+          },
+          {
+            "frame": 62,
+            "floor_mm": 0.00013017859146202682,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 649.3923664093018,
+            "yaw_degrees": -1.4777373342632938,
+            "grip_height_mm": 1056.4488172531128,
+            "above_head_mm": -1135.0313425064087,
+            "relative_to_hip_mm": 5.606174468994141,
+            "elbow_to_belt_ends_mm": 410.8383059501648,
+            "tail_to_skirt_gap_mm": 18.17423664033413
+          },
+          {
+            "frame": 63,
+            "floor_mm": 0.00025655162971816026,
+            "left_boot_lift_mm": 156.871497631073,
+            "left_knee_height_mm": 650.2400636672974,
+            "yaw_degrees": -0.7949713489609997,
+            "grip_height_mm": 1056.0243129730225,
+            "above_head_mm": -1137.6774311065674,
+            "relative_to_hip_mm": 3.043055534362793,
+            "elbow_to_belt_ends_mm": 414.16385769844055,
+            "tail_to_skirt_gap_mm": 18.707411363720894
+          },
+          {
+            "frame": 64,
+            "floor_mm": 0.00020869606487394776,
+            "left_boot_lift_mm": 156.8714678287506,
+            "left_knee_height_mm": 650.6313681602478,
+            "yaw_degrees": 0.0,
+            "grip_height_mm": 1055.8713674545288,
+            "above_head_mm": -1138.837456703186,
+            "relative_to_hip_mm": 1.893758773803711,
+            "elbow_to_belt_ends_mm": 416.532427072525,
+            "tail_to_skirt_gap_mm": 19.34630051255226
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -5e-05,
+            0.00037
+          ],
+          "left_boot_lift_mm": [
+            156.87126,
+            156.87162
+          ],
+          "left_knee_height_mm": [
+            649.17624,
+            652.04787
+          ],
+          "yaw_degrees": [
+            -8.69982,
+            8.69429
+          ],
+          "grip_height_mm": [
+            1050.32182,
+            1062.40153
+          ],
+          "above_head_mm": [
+            -1147.48585,
+            -1128.51214
+          ],
+          "relative_to_hip_mm": [
+            -7.28083,
+            12.08651
+          ],
+          "elbow_to_belt_ends_mm": [
+            391.8595,
+            440.78726
+          ],
+          "tail_to_skirt_gap_mm": [
+            17.06177,
+            40.36239
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00046,
+            5.06814
+          ],
+          "left_boot_lift_mm": [
+            156.87086,
+            349.94254
+          ],
+          "left_knee_height_mm": [
+            583.55665,
+            774.65945
+          ],
+          "yaw_degrees": [
+            -8.65456,
+            8.61123
+          ],
+          "grip_height_mm": [
+            1001.63138,
+            1124.40777
+          ],
+          "above_head_mm": [
+            -1136.46865,
+            -993.99781
+          ],
+          "relative_to_hip_mm": [
+            -1.51038,
+            139.06121
+          ],
+          "elbow_to_belt_ends_mm": [
+            336.597,
+            490.77296
+          ],
+          "tail_to_skirt_gap_mm": [
+            18.79638,
+            40.86319
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -7e-05,
+            0.00059
+          ],
+          "left_boot_lift_mm": [
+            156.8712,
+            254.91628
+          ],
+          "left_knee_height_mm": [
+            597.45926,
+            671.17232
+          ],
+          "yaw_degrees": [
+            0.0,
+            90.00001
+          ],
+          "grip_height_mm": [
+            1001.95837,
+            1056.57744
+          ],
+          "above_head_mm": [
+            -1147.48037,
+            -1128.56412
+          ],
+          "relative_to_hip_mm": [
+            -7.26986,
+            12.04073
+          ],
+          "elbow_to_belt_ends_mm": [
+            391.85953,
+            440.7872
+          ],
+          "tail_to_skirt_gap_mm": [
+            17.06176,
+            40.36245
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "trousers/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "trousers/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "paw/open gusset": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Belt knot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Long sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Short sash fall": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Pale rear brush/jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left rolled sleeve/Right shoulder mantle": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "floor_mm": [
+            -0.00037,
+            0.00047
+          ],
+          "left_boot_lift_mm": [
+            156.87099,
+            264.56258
+          ],
+          "left_knee_height_mm": [
+            612.05208,
+            715.65205
+          ],
+          "yaw_degrees": [
+            -8.64969,
+            8.63415
+          ],
+          "grip_height_mm": [
+            995.92,
+            1053.19858
+          ],
+          "above_head_mm": [
+            -1162.29224,
+            -1104.29847
+          ],
+          "relative_to_hip_mm": [
+            -21.98517,
+            35.48145
+          ],
+          "elbow_to_belt_ends_mm": [
+            373.66605,
+            455.94585
+          ],
+          "tail_to_skirt_gap_mm": [
+            17.06146,
+            40.3437
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; sole grounding, lever-grip height, elbow-to-belt contact and split-skirt clearance; not a live solver"
+  }
+}

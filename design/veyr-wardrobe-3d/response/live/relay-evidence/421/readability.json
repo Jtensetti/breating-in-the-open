@@ -1,0 +1,80 @@
+{
+  "still": {
+    "scenario": "still",
+    "sha256": "f4d45bec612c457214586664f6e5eb40a09212b3f90af33e58951e1acc2f9c73",
+    "rows": {
+      "Left": {
+        "mount_frames": 129,
+        "projection_min_authored": 0.9904277324676514,
+        "projection_min_live": 0.9904277324676514,
+        "max_absolute_projection_change": 4.76837158203125e-07,
+        "plane_rms_max_authored_mm": 2.6648511852259023,
+        "plane_rms_max_live_mm": 2.6648525142345187,
+        "emblem_to_garment_vertex_surface_min_authored_mm": 18.986858427524567,
+        "emblem_to_garment_vertex_surface_min_live_mm": 18.986856564879417
+      },
+      "Right": {
+        "mount_frames": 129,
+        "projection_min_authored": 0.8596726059913635,
+        "projection_min_live": 0.8596723079681396,
+        "max_absolute_projection_change": 4.172325134277344e-07,
+        "plane_rms_max_authored_mm": 2.664780747769226,
+        "plane_rms_max_live_mm": 2.664780747769226,
+        "emblem_to_garment_vertex_surface_min_authored_mm": 17.574820667505264,
+        "emblem_to_garment_vertex_surface_min_live_mm": 17.574820667505264
+      }
+    }
+  },
+  "gust": {
+    "scenario": "gust",
+    "sha256": "f4d45bec612c457214586664f6e5eb40a09212b3f90af33e58951e1acc2f9c73",
+    "rows": {
+      "Left": {
+        "mount_frames": 129,
+        "projection_min_authored": 0.9904277324676514,
+        "projection_min_live": 0.9904261231422424,
+        "max_absolute_projection_change": 0.0019921064376831055,
+        "plane_rms_max_authored_mm": 2.6648511852259023,
+        "plane_rms_max_live_mm": 2.6648511852259023,
+        "emblem_to_garment_vertex_surface_min_authored_mm": 18.986858427524567,
+        "emblem_to_garment_vertex_surface_min_live_mm": 18.986839801073074
+      },
+      "Right": {
+        "mount_frames": 129,
+        "projection_min_authored": 0.8596726059913635,
+        "projection_min_live": 0.8614708781242371,
+        "max_absolute_projection_change": 0.0030714869499206543,
+        "plane_rms_max_authored_mm": 2.664780747769226,
+        "plane_rms_max_live_mm": 2.664781127485974,
+        "emblem_to_garment_vertex_surface_min_authored_mm": 17.574820667505264,
+        "emblem_to_garment_vertex_surface_min_live_mm": 17.57476106286049
+      }
+    }
+  },
+  "reverse": {
+    "scenario": "reverse",
+    "sha256": "f4d45bec612c457214586664f6e5eb40a09212b3f90af33e58951e1acc2f9c73",
+    "rows": {
+      "Left": {
+        "mount_frames": 129,
+        "projection_min_authored": 0.9904277324676514,
+        "projection_min_live": 0.989595890045166,
+        "max_absolute_projection_change": 0.0021419525146484375,
+        "plane_rms_max_authored_mm": 2.6648511852259023,
+        "plane_rms_max_live_mm": 2.6648513750842757,
+        "emblem_to_garment_vertex_surface_min_authored_mm": 18.986858427524567,
+        "emblem_to_garment_vertex_surface_min_live_mm": 18.986858427524567
+      },
+      "Right": {
+        "mount_frames": 129,
+        "projection_min_authored": 0.8596726059913635,
+        "projection_min_live": 0.8578221797943115,
+        "max_absolute_projection_change": 0.003144204616546631,
+        "plane_rms_max_authored_mm": 2.664780747769226,
+        "plane_rms_max_live_mm": 2.6647813173443478,
+        "emblem_to_garment_vertex_surface_min_authored_mm": 17.574820667505264,
+        "emblem_to_garment_vertex_surface_min_live_mm": 17.574766650795937
+      }
+    }
+  }
+}

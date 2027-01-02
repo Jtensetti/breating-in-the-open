@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "131",
+    "errors": [],
+    "warnings": [],
+    "joints": 44,
+    "weighted_joints": 34,
+    "meshes": 24,
+    "vertices": 15787,
+    "clips": {
+      "action_131_harvest_spin": {
+        "seconds": 2.133,
+        "deform_m": 0.4866,
+        "shift_m": 1.3105
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0926,
+        "shift_m": 0.1362
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.5766,
+        "shift_m": 0.6482
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1893,
+        "shift_m": 0.7256,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.4398,
+        "shift_m": 0.4536
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/131.png": "bef3dc199eaed111f3ad34631b3c16f7f181c3704d08a160efd0c0f06bf9fe27",
+    "production/poses/131.json": "e838c3d81689829ca39132f8a065633f22398c81957a12472aec9ad07faca4f3",
+    "rigged/131.glb": "db4d236b6fc27898c104fb34c8db7e37c9eaa011700c5404973f10c94ee8b6a0"
+  },
+  "godot": "131.glb  44 bones  24 meshes  action_131_harvest_spin 178°, idle-loop 6° loop, run-loop 64° loop, turn 90°, walk-loop 40° loop"
+}

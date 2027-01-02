@@ -1,0 +1,13 @@
+{
+  "id": "S303",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "5fdbdb19474369e5a4e686e68cac64345d2d7a473534ad33e0c99723373e0082",
+  "evidence": {
+    "smoke": "S303.glb  57 bones  28 meshes  action_S303_reach_trunk 81°, idle-loop 7° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S303.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

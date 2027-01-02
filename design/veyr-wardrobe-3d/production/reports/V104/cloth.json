@@ -1,0 +1,34 @@
+{
+  "id": "V104",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "077b3750d2900c73f576044292c9f5f1fec306b83e87b9a82507725c7a9a0be3",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V104.json",
+    "pairs": [
+      "Porcelain / sleeve",
+      "Porcelain / hand",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Left hand / Right hand",
+      "Left boot / Right boot",
+      "translucent shell / hand",
+      "translucent shell / leg",
+      "translucent shell / shoe",
+      "translucent shell / boot",
+      "translucent shell / greaves",
+      "seam / hand",
+      "seam / leg",
+      "seam / shoe",
+      "seam / boot",
+      "seam / greaves",
+      "Folding collar / Porcelain",
+      "Folding collar / lens",
+      "Storm hood / lens",
+      "hand / Cerise skirt"
+    ],
+    "notes": "shadow-lantern-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

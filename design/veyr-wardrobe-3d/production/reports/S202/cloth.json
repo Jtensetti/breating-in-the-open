@@ -1,0 +1,27 @@
+{
+  "id": "S202",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "bdb27bef4cae18f5248694a7e658fd789dd55e9e1ac82ba7754b3ae0338c255a",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/S202.json",
+    "pairs": [
+      "Grasping tail / ribbon",
+      "Grasping tail / coat point",
+      "Grasping tail / Belt",
+      "ribbon / hand",
+      "ribbon / sleeve",
+      "hand / coat point",
+      "Left shoe / Right shoe",
+      "Left drop 0 / Left drop 1",
+      "Left drop 1 / Left drop 2",
+      "Right drop 0 / Right drop 1",
+      "Right drop 1 / Right drop 2",
+      "drop 2 / eye",
+      "drop 2 / sleeve"
+    ],
+    "notes": "knyt-interim-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

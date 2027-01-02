@@ -1,0 +1,60 @@
+{
+  "id": "V408",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "362846831f109be7ca535180b9d3e43f93b2c3147b78964aae91ca364f40e249",
+  "evidence": {
+    "clips": {
+      "action_V408_bids": {
+        "seconds": 2.133,
+        "deform_m": 1.062,
+        "shift_m": 1.2141
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0848,
+        "shift_m": 0.1389
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4917,
+        "shift_m": 0.458
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2597,
+        "shift_m": 1.1686,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2743,
+        "shift_m": 0.2625
+      }
+    },
+    "action": "action_V408_bids",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        -0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0022
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_V408_bids": [
+        -0.0,
+        -0.0
+      ]
+    }
+  }
+}

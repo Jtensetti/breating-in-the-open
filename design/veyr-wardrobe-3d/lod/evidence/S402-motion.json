@@ -1,0 +1,3719 @@
+{
+  "10m": {
+    "sha256": "e853de1866fdb4d0932986ff817d85f701f000b3d8bffd573baaf794827a7630",
+    "triangles_by_section": {
+      "Jacket body": 700,
+      "Rear diagonal sash": 396,
+      "eye": 1580,
+      "Front pearls": 1040,
+      "Company ship": 170,
+      "White plume": 1008,
+      "Rear pearls": 1040,
+      "Grasping tail": 716
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_S402_procession": {
+        "frames": 65,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84681,
+            10.17408
+          ],
+          "silk_rear_flex_deg": [
+            7.29982,
+            10.69997
+          ],
+          "plume_ship_vertical_margin_mm": [
+            159.73151,
+            282.55928
+          ],
+          "floor_mm": [
+            -4e-05,
+            0.00017
+          ],
+          "plume_flex_deg": [
+            2.9997,
+            9.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92385,
+            10.03838
+          ],
+          "tail_tip_height_mm": [
+            239.62577,
+            255.79152
+          ],
+          "tail_rear_pearls_mm": [
+            204.99958,
+            207.22538
+          ],
+          "silk_flex_deg": [
+            10.3001,
+            13.69977
+          ],
+          "plume_ship_mm": [
+            256.89122,
+            382.64662
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 9.430846148461569e-05,
+            "tail_rear_pearls_mm": 205.6884467601776,
+            "plume_ship_mm": 305.70855736732483,
+            "plume_ship_vertical_margin_mm": 209.5993161201477,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9313396068510524,
+            "plume_tip_flex_deg": 2.8820582978855294,
+            "silk_flex_deg": 12.51855085703873,
+            "silk_rear_flex_deg": 8.199948603339312,
+            "tail_tip_height_mm": 240.09889364242554
+          },
+          {
+            "frame": 1,
+            "floor_mm": 8.69104468392834e-05,
+            "tail_rear_pearls_mm": 205.77548444271088,
+            "plume_ship_mm": 304.8129677772522,
+            "plume_ship_vertical_margin_mm": 212.79585361480713,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9489111222645565,
+            "plume_tip_flex_deg": 2.85312348212724,
+            "silk_flex_deg": 12.357393397345925,
+            "silk_rear_flex_deg": 8.350745519834854,
+            "tail_tip_height_mm": 240.6417727470398
+          },
+          {
+            "frame": 2,
+            "floor_mm": 5.880132647462233e-05,
+            "tail_rear_pearls_mm": 205.86687326431274,
+            "plume_ship_mm": 305.2324652671814,
+            "plume_ship_vertical_margin_mm": 216.93497896194458,
+            "plume_flex_deg": 2.999704464357591,
+            "plume_mid_flex_deg": 2.974547810427376,
+            "plume_tip_flex_deg": 2.8468064109186244,
+            "silk_flex_deg": 12.192764494007461,
+            "silk_rear_flex_deg": 8.507808281120235,
+            "tail_tip_height_mm": 241.38009548187256
+          },
+          {
+            "frame": 3,
+            "floor_mm": 1.9265547379632153e-05,
+            "tail_rear_pearls_mm": 205.96159994602203,
+            "plume_ship_mm": 306.8874478340149,
+            "plume_ship_vertical_margin_mm": 221.86428308486938,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 3.003355413912374,
+            "plume_tip_flex_deg": 2.864623172812014,
+            "silk_flex_deg": 12.026282048082985,
+            "silk_rear_flex_deg": 8.669803292760013,
+            "tail_tip_height_mm": 242.29805171489716
+          },
+          {
+            "frame": 4,
+            "floor_mm": 6.304185262706596e-05,
+            "tail_rear_pearls_mm": 206.0587853193283,
+            "plume_ship_mm": 309.5858693122864,
+            "plume_ship_vertical_margin_mm": 227.367103099823,
+            "plume_flex_deg": 3.020508153352392,
+            "plume_mid_flex_deg": 3.051191497538205,
+            "plume_tip_flex_deg": 2.921710534225215,
+            "silk_flex_deg": 11.859520418176185,
+            "silk_rear_flex_deg": 8.834865059337126,
+            "tail_tip_height_mm": 243.37327480316162
+          },
+          {
+            "frame": 5,
+            "floor_mm": 5.973048189389374e-05,
+            "tail_rear_pearls_mm": 206.15755021572113,
+            "plume_ship_mm": 313.1029009819031,
+            "plume_ship_vertical_margin_mm": 233.3747148513794,
+            "plume_flex_deg": 3.10409494119795,
+            "plume_mid_flex_deg": 3.1531339918913495,
+            "plume_tip_flex_deg": 3.0483682815334623,
+            "silk_flex_deg": 11.694077014779197,
+            "silk_rear_flex_deg": 9.001518259990853,
+            "tail_tip_height_mm": 244.5773482322693
+          },
+          {
+            "frame": 6,
+            "floor_mm": 0.00016987985418381868,
+            "tail_rear_pearls_mm": 206.25685155391693,
+            "plume_ship_mm": 317.58370995521545,
+            "plume_ship_vertical_margin_mm": 240.01771211624146,
+            "plume_flex_deg": 3.251401631027615,
+            "plume_mid_flex_deg": 3.3077316952165914,
+            "plume_tip_flex_deg": 3.2359566523235124,
+            "silk_flex_deg": 11.531639748390662,
+            "silk_rear_flex_deg": 9.167969116290417,
+            "tail_tip_height_mm": 245.8769828081131
+          },
+          {
+            "frame": 7,
+            "floor_mm": 6.812146580159606e-05,
+            "tail_rear_pearls_mm": 206.35578036308289,
+            "plume_ship_mm": 323.14929366111755,
+            "plume_ship_vertical_margin_mm": 247.3629117012024,
+            "plume_flex_deg": 3.4563273698086845,
+            "plume_mid_flex_deg": 3.5124920153536996,
+            "plume_tip_flex_deg": 3.4777767251234635,
+            "silk_flex_deg": 11.373784685161558,
+            "silk_rear_flex_deg": 9.332968557391354,
+            "tail_tip_height_mm": 247.23464250564575
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.5834970668038295e-05,
+            "tail_rear_pearls_mm": 206.4533829689026,
+            "plume_ship_mm": 329.833060503006,
+            "plume_ship_vertical_margin_mm": 255.37294149398804,
+            "plume_flex_deg": 3.710392691129999,
+            "plume_mid_flex_deg": 3.7625599684632642,
+            "plume_tip_flex_deg": 3.76713448765988,
+            "silk_flex_deg": 11.221820660091591,
+            "silk_rear_flex_deg": 9.494776592602602,
+            "tail_tip_height_mm": 248.610720038414
+          },
+          {
+            "frame": 9,
+            "floor_mm": 8.39928446794147e-05,
+            "tail_rear_pearls_mm": 206.5487951040268,
+            "plume_ship_mm": 337.5425338745117,
+            "plume_ship_vertical_margin_mm": 263.8852596282959,
+            "plume_flex_deg": 3.998781207134509,
+            "plume_mid_flex_deg": 4.050714550488701,
+            "plume_tip_flex_deg": 4.096643730675629,
+            "silk_flex_deg": 11.077406555375426,
+            "silk_rear_flex_deg": 9.651850452945386,
+            "tail_tip_height_mm": 249.96404349803925
+          },
+          {
+            "frame": 10,
+            "floor_mm": -1.687539175065922e-05,
+            "tail_rear_pearls_mm": 206.64091408252716,
+            "plume_ship_mm": 346.0443317890167,
+            "plume_ship_vertical_margin_mm": 272.57591485977173,
+            "plume_flex_deg": 4.307901054817299,
+            "plume_mid_flex_deg": 4.364949356086185,
+            "plume_tip_flex_deg": 4.455481805987412,
+            "silk_flex_deg": 10.941984394701583,
+            "silk_rear_flex_deg": 9.802657614724682,
+            "tail_tip_height_mm": 251.25396251678467
+          },
+          {
+            "frame": 11,
+            "floor_mm": 0.00011139253075498345,
+            "tail_rear_pearls_mm": 206.7289650440216,
+            "plume_ship_mm": 354.9705743789673,
+            "plume_ship_vertical_margin_mm": 274.0434408187866,
+            "plume_flex_deg": 4.624475627092337,
+            "plume_mid_flex_deg": 4.692538889058336,
+            "plume_tip_flex_deg": 4.829518332862942,
+            "silk_flex_deg": 10.816688843245931,
+            "silk_rear_flex_deg": 9.945671530660993,
+            "tail_tip_height_mm": 252.44209170341492
+          },
+          {
+            "frame": 12,
+            "floor_mm": 0.00013320429559371405,
+            "tail_rear_pearls_mm": 206.8120539188385,
+            "plume_ship_mm": 363.858163356781,
+            "plume_ship_vertical_margin_mm": 273.87768030166626,
+            "plume_flex_deg": 4.939157810080457,
+            "plume_mid_flex_deg": 5.020596716875457,
+            "plume_tip_flex_deg": 5.2033153762307,
+            "silk_flex_deg": 10.702680179393724,
+            "silk_rear_flex_deg": 10.079590195943787,
+            "tail_tip_height_mm": 253.49217653274536
+          },
+          {
+            "frame": 13,
+            "floor_mm": -2.7358531440313527e-05,
+            "tail_rear_pearls_mm": 206.88940584659576,
+            "plume_ship_mm": 372.19759821891785,
+            "plume_ship_vertical_margin_mm": 273.7423777580261,
+            "plume_flex_deg": 5.249456292281898,
+            "plume_mid_flex_deg": 5.339516605356747,
+            "plume_tip_flex_deg": 5.560192760363866,
+            "silk_flex_deg": 10.601208327763075,
+            "silk_rear_flex_deg": 10.2030040302831,
+            "tail_tip_height_mm": 254.37313318252563
+          },
+          {
+            "frame": 14,
+            "floor_mm": 9.859124361355498e-05,
+            "tail_rear_pearls_mm": 206.96023106575012,
+            "plume_ship_mm": 379.4952630996704,
+            "plume_ship_vertical_margin_mm": 273.5636234283447,
+            "plume_flex_deg": 5.561178442038464,
+            "plume_mid_flex_deg": 5.6458565660473425,
+            "plume_tip_flex_deg": 5.886882842799691,
+            "silk_flex_deg": 10.513305500692304,
+            "silk_rear_flex_deg": 10.314921802475638,
+            "tail_tip_height_mm": 255.05921244621277
+          },
+          {
+            "frame": 15,
+            "floor_mm": 8.935398909670766e-05,
+            "tail_rear_pearls_mm": 207.02385902404785,
+            "plume_ship_mm": 382.07265734672546,
+            "plume_ship_vertical_margin_mm": 273.29516410827637,
+            "plume_flex_deg": 5.885419474770016,
+            "plume_mid_flex_deg": 5.943407780823424,
+            "plume_tip_flex_deg": 6.176134097073738,
+            "silk_flex_deg": 10.439615443510682,
+            "silk_rear_flex_deg": 10.414208847345527,
+            "tail_tip_height_mm": 255.53113222122192
+          },
+          {
+            "frame": 16,
+            "floor_mm": 3.864934683406318e-05,
+            "tail_rear_pearls_mm": 207.07961916923523,
+            "plume_ship_mm": 381.97043538093567,
+            "plume_ship_vertical_margin_mm": 273.0379104614258,
+            "plume_flex_deg": 6.23657017217095,
+            "plume_mid_flex_deg": 6.243723087779245,
+            "plume_tip_flex_deg": 6.4306828677222425,
+            "silk_flex_deg": 10.381042302509593,
+            "silk_rear_flex_deg": 10.499878202557705,
+            "tail_tip_height_mm": 255.77673316001892
+          },
+          {
+            "frame": 17,
+            "floor_mm": 0.00013129356091212685,
+            "tail_rear_pearls_mm": 207.12704956531525,
+            "plume_ship_mm": 381.86800479888916,
+            "plume_ship_vertical_margin_mm": 272.79728651046753,
+            "plume_flex_deg": 6.626915056350355,
+            "plume_mid_flex_deg": 6.563030589495933,
+            "plume_tip_flex_deg": 6.662037596609854,
+            "silk_flex_deg": 10.337994181491942,
+            "silk_rear_flex_deg": 10.571147811452203,
+            "tail_tip_height_mm": 255.79151511192322
+          },
+          {
+            "frame": 18,
+            "floor_mm": 0.00013550784672133886,
+            "tail_rear_pearls_mm": 207.16559886932373,
+            "plume_ship_mm": 381.76876306533813,
+            "plume_ship_vertical_margin_mm": 272.5808620452881,
+            "plume_flex_deg": 7.061500783331226,
+            "plume_mid_flex_deg": 6.91740470929829,
+            "plume_tip_flex_deg": 6.892679851389667,
+            "silk_flex_deg": 10.310893698412622,
+            "silk_rear_flex_deg": 10.627127188115981,
+            "tail_tip_height_mm": 255.57824969291687
+          },
+          {
+            "frame": 19,
+            "floor_mm": 3.993384467548822e-05,
+            "tail_rear_pearls_mm": 207.1949690580368,
+            "plume_ship_mm": 381.67616724967957,
+            "plume_ship_vertical_margin_mm": 272.39787578582764,
+            "plume_flex_deg": 7.534247630978604,
+            "plume_mid_flex_deg": 7.31739339369893,
+            "plume_tip_flex_deg": 7.149567961828901,
+            "silk_flex_deg": 10.300095169334833,
+            "silk_rear_flex_deg": 10.667615695742171,
+            "tail_tip_height_mm": 255.14739751815796
+          },
+          {
+            "frame": 20,
+            "floor_mm": 0.00012963347728600638,
+            "tail_rear_pearls_mm": 207.2148472070694,
+            "plume_ship_mm": 381.59340620040894,
+            "plume_ship_vertical_margin_mm": 270.43092250823975,
+            "plume_flex_deg": 8.02752047774234,
+            "plume_mid_flex_deg": 7.761508515232438,
+            "plume_tip_flex_deg": 7.457238101860357,
+            "silk_flex_deg": 10.305800084839086,
+            "silk_rear_flex_deg": 10.691835546539036,
+            "tail_tip_height_mm": 254.5168101787567
+          },
+          {
+            "frame": 21,
+            "floor_mm": 0.00011682375600230444,
+            "tail_rear_pearls_mm": 207.2250097990036,
+            "plume_ship_mm": 375.9186267852783,
+            "plume_ship_vertical_margin_mm": 256.68448209762573,
+            "plume_flex_deg": 8.513239135284042,
+            "plume_mid_flex_deg": 8.235695252134219,
+            "plume_tip_flex_deg": 7.829232402174053,
+            "silk_flex_deg": 10.327678888297928,
+            "silk_rear_flex_deg": 10.699970301840521,
+            "tail_tip_height_mm": 253.7102997303009
+          },
+          {
+            "frame": 22,
+            "floor_mm": 2.9547916113870087e-05,
+            "tail_rear_pearls_mm": 207.22538232803345,
+            "plume_ship_mm": 368.36937069892883,
+            "plume_ship_vertical_margin_mm": 241.52547121047974,
+            "plume_flex_deg": 8.95885519088766,
+            "plume_mid_flex_deg": 8.713429418536176,
+            "plume_tip_flex_deg": 8.26076802280369,
+            "silk_flex_deg": 10.365704258954683,
+            "silk_rear_flex_deg": 10.691542702178372,
+            "tail_tip_height_mm": 252.75713205337524
+          },
+          {
+            "frame": 23,
+            "floor_mm": 4.84063988892558e-05,
+            "tail_rear_pearls_mm": 207.2160243988037,
+            "plume_ship_mm": 359.4555854797363,
+            "plume_ship_vertical_margin_mm": 225.70979595184326,
+            "plume_flex_deg": 9.331037321403532,
+            "plume_mid_flex_deg": 9.160274054416751,
+            "plume_tip_flex_deg": 8.728881013986038,
+            "silk_flex_deg": 10.419474923195608,
+            "silk_rear_flex_deg": 10.66702829947355,
+            "tail_tip_height_mm": 251.6915500164032
+          },
+          {
+            "frame": 24,
+            "floor_mm": 5.1018268720781634e-05,
+            "tail_rear_pearls_mm": 207.19683170318604,
+            "plume_ship_mm": 349.3615388870239,
+            "plume_ship_vertical_margin_mm": 210.0403904914856,
+            "plume_flex_deg": 9.602443425810451,
+            "plume_mid_flex_deg": 9.539648374128646,
+            "plume_tip_flex_deg": 9.195190835227502,
+            "silk_flex_deg": 10.488450442302629,
+            "silk_rear_flex_deg": 10.626242678618466,
+            "tail_tip_height_mm": 250.55018067359924
+          },
+          {
+            "frame": 25,
+            "floor_mm": 9.194347683205706e-05,
+            "tail_rear_pearls_mm": 207.16825127601624,
+            "plume_ship_mm": 337.91518211364746,
+            "plume_ship_vertical_margin_mm": 195.32334804534912,
+            "plume_flex_deg": 9.75457564428873,
+            "plume_mid_flex_deg": 9.817515837490397,
+            "plume_tip_flex_deg": 9.614187936088289,
+            "silk_flex_deg": 10.572037443591597,
+            "silk_rear_flex_deg": 10.570035344391139,
+            "tail_tip_height_mm": 249.37152862548828
+          },
+          {
+            "frame": 26,
+            "floor_mm": 0.00012171931018656323,
+            "tail_rear_pearls_mm": 207.13043212890625,
+            "plume_ship_mm": 324.2207169532776,
+            "plume_ship_vertical_margin_mm": 182.35814571380615,
+            "plume_flex_deg": 9.781530985848185,
+            "plume_mid_flex_deg": 9.968496315319884,
+            "plume_tip_flex_deg": 9.939760001934347,
+            "silk_flex_deg": 10.66930616756175,
+            "silk_rear_flex_deg": 10.498459230757636,
+            "tail_tip_height_mm": 248.19479882717133
+          },
+          {
+            "frame": 27,
+            "floor_mm": 0.00010307558540034734,
+            "tail_rear_pearls_mm": 207.08374679088593,
+            "plume_ship_mm": 309.92498993873596,
+            "plume_ship_vertical_margin_mm": 171.8950867652893,
+            "plume_flex_deg": 9.690903767072225,
+            "plume_mid_flex_deg": 9.978475221697272,
+            "plume_tip_flex_deg": 10.132786270520786,
+            "silk_flex_deg": 10.779449798117374,
+            "silk_rear_flex_deg": 10.41270279063354,
+            "tail_tip_height_mm": 247.05755710601807
+          },
+          {
+            "frame": 28,
+            "floor_mm": 0.00012267298643564573,
+            "tail_rear_pearls_mm": 207.02862739562988,
+            "plume_ship_mm": 295.72856426239014,
+            "plume_ship_vertical_margin_mm": 164.5069718360901,
+            "plume_flex_deg": 9.510444192784965,
+            "plume_mid_flex_deg": 9.856153363851513,
+            "plume_tip_flex_deg": 10.174081594242683,
+            "silk_flex_deg": 10.901361844612932,
+            "silk_rear_flex_deg": 10.31317412782176,
+            "tail_tip_height_mm": 245.99528312683105
+          },
+          {
+            "frame": 29,
+            "floor_mm": 0.00013885937732993625,
+            "tail_rear_pearls_mm": 206.96566998958588,
+            "plume_ship_mm": 282.4382781982422,
+            "plume_ship_vertical_margin_mm": 160.37702560424805,
+            "plume_flex_deg": 9.317592094022363,
+            "plume_mid_flex_deg": 9.669776284422083,
+            "plume_tip_flex_deg": 10.10800634421198,
+            "silk_flex_deg": 11.033800066393127,
+            "silk_rear_flex_deg": 10.20092936032271,
+            "tail_tip_height_mm": 245.0394481420517
+          },
+          {
+            "frame": 30,
+            "floor_mm": 7.694959691662007e-05,
+            "tail_rear_pearls_mm": 206.89542591571808,
+            "plume_ship_mm": 270.91488242149353,
+            "plume_ship_vertical_margin_mm": 159.73150730133057,
+            "plume_flex_deg": 9.151716681160371,
+            "plume_mid_flex_deg": 9.455412504868526,
+            "plume_tip_flex_deg": 9.95189468676852,
+            "silk_flex_deg": 11.175479534120347,
+            "silk_rear_flex_deg": 10.077334525970391,
+            "tail_tip_height_mm": 244.21657621860504
+          },
+          {
+            "frame": 31,
+            "floor_mm": 0.00014231393663521885,
+            "tail_rear_pearls_mm": 206.81864023208618,
+            "plume_ship_mm": 262.1571719646454,
+            "plume_ship_vertical_margin_mm": 162.65887022018433,
+            "plume_flex_deg": 9.039647791032449,
+            "plume_mid_flex_deg": 9.245497739785584,
+            "plume_tip_flex_deg": 9.72585384505518,
+            "silk_flex_deg": 11.325224601483706,
+            "silk_rear_flex_deg": 9.943228884259067,
+            "tail_tip_height_mm": 243.54751408100128
+          },
+          {
+            "frame": 32,
+            "floor_mm": 3.428591810461512e-05,
+            "tail_rear_pearls_mm": 206.73610270023346,
+            "plume_ship_mm": 257.1960687637329,
+            "plume_ship_vertical_margin_mm": 169.10415887832642,
+            "plume_flex_deg": 8.999864500438063,
+            "plume_mid_flex_deg": 9.073128524570205,
+            "plume_tip_flex_deg": 9.461211335473866,
+            "silk_flex_deg": 11.481355895721027,
+            "silk_rear_flex_deg": 9.800019454157765,
+            "tail_tip_height_mm": 243.04638803005219
+          },
+          {
+            "frame": 33,
+            "floor_mm": 4.8948010089588934e-05,
+            "tail_rear_pearls_mm": 206.64848387241364,
+            "plume_ship_mm": 256.8912208080292,
+            "plume_ship_vertical_margin_mm": 178.8156032562256,
+            "plume_flex_deg": 9.039647791032449,
+            "plume_mid_flex_deg": 8.967421101880502,
+            "plume_tip_flex_deg": 9.19689496742542,
+            "silk_flex_deg": 11.64260727051492,
+            "silk_rear_flex_deg": 9.649171311243448,
+            "tail_tip_height_mm": 242.72063374519348
+          },
+          {
+            "frame": 34,
+            "floor_mm": 0.00010480084000619172,
+            "tail_rear_pearls_mm": 206.55672252178192,
+            "plume_ship_mm": 261.6894841194153,
+            "plume_ship_vertical_margin_mm": 191.44552946090698,
+            "plume_flex_deg": 9.151887435889622,
+            "plume_mid_flex_deg": 8.946340576780903,
+            "plume_tip_flex_deg": 8.975455965665375,
+            "silk_flex_deg": 11.8071755559245,
+            "silk_rear_flex_deg": 9.492053054671059,
+            "tail_tip_height_mm": 242.5701469182968
+          },
+          {
+            "frame": 35,
+            "floor_mm": 7.296270609913336e-05,
+            "tail_rear_pearls_mm": 206.46171271800995,
+            "plume_ship_mm": 271.4158296585083,
+            "plume_ship_vertical_margin_mm": 206.54773712158203,
+            "plume_flex_deg": 9.317760287430673,
+            "plume_mid_flex_deg": 9.013261062721396,
+            "plume_tip_flex_deg": 8.834687474418706,
+            "silk_flex_deg": 11.973615313166663,
+            "silk_rear_flex_deg": 9.33019720813562,
+            "tail_tip_height_mm": 242.58816242218018
+          },
+          {
+            "frame": 36,
+            "floor_mm": 3.6729709051996906e-05,
+            "tail_rear_pearls_mm": 206.36433362960815,
+            "plume_ship_mm": 285.3206396102905,
+            "plume_ship_vertical_margin_mm": 223.51938486099243,
+            "plume_flex_deg": 9.510362230514925,
+            "plume_mid_flex_deg": 9.156252780542905,
+            "plume_tip_flex_deg": 8.800212948356712,
+            "silk_flex_deg": 12.14042987703953,
+            "silk_rear_flex_deg": 9.16497749343395,
+            "tail_tip_height_mm": 242.76113510131836
+          },
+          {
+            "frame": 37,
+            "floor_mm": 2.29617143077121e-05,
+            "tail_rear_pearls_mm": 206.26558363437653,
+            "plume_ship_mm": 302.4214208126068,
+            "plume_ship_vertical_margin_mm": 241.66244268417358,
+            "plume_flex_deg": 9.699956329043431,
+            "plume_mid_flex_deg": 9.350750101121836,
+            "plume_tip_flex_deg": 8.877946477526981,
+            "silk_flex_deg": 12.305756313446981,
+            "silk_rear_flex_deg": 8.998384056935462,
+            "tail_tip_height_mm": 243.06951463222504
+          },
+          {
+            "frame": 38,
+            "floor_mm": -1.0230632341290402e-05,
+            "tail_rear_pearls_mm": 206.1663269996643,
+            "plume_ship_mm": 321.4429020881653,
+            "plume_ship_vertical_margin_mm": 260.2125406265259,
+            "plume_flex_deg": 9.858617354594596,
+            "plume_mid_flex_deg": 9.565487833532451,
+            "plume_tip_flex_deg": 9.052986296707838,
+            "silk_flex_deg": 12.468208093987505,
+            "silk_rear_flex_deg": 8.831849530818566,
+            "tail_tip_height_mm": 243.48855018615723
+          },
+          {
+            "frame": 39,
+            "floor_mm": 2.8290365605698753e-05,
+            "tail_rear_pearls_mm": 206.06763660907745,
+            "plume_ship_mm": 341.1179184913635,
+            "plume_ship_vertical_margin_mm": 278.37270498275757,
+            "plume_flex_deg": 9.963384772499776,
+            "plume_mid_flex_deg": 9.768142961301315,
+            "plume_tip_flex_deg": 9.29401598855477,
+            "silk_flex_deg": 12.626155364770403,
+            "silk_rear_flex_deg": 8.666911561420159,
+            "tail_tip_height_mm": 243.98931860923767
+          },
+          {
+            "frame": 40,
+            "floor_mm": 0.00011996318960427743,
+            "tail_rear_pearls_mm": 205.97036182880402,
+            "plume_ship_mm": 360.31487584114075,
+            "plume_ship_vertical_margin_mm": 280.3565263748169,
+            "plume_flex_deg": 9.999970680788948,
+            "plume_mid_flex_deg": 9.929347378544662,
+            "plume_tip_flex_deg": 9.56147253607413,
+            "silk_flex_deg": 12.778108290782969,
+            "silk_rear_flex_deg": 8.50495326204717,
+            "tail_tip_height_mm": 244.54066157341003
+          },
+          {
+            "frame": 41,
+            "floor_mm": 0.00014678711579563242,
+            "tail_rear_pearls_mm": 205.8754712343216,
+            "plume_ship_mm": 378.1058192253113,
+            "plume_ship_vertical_margin_mm": 280.9600830078125,
+            "plume_flex_deg": 9.963384772499776,
+            "plume_mid_flex_deg": 10.026893578949846,
+            "plume_tip_flex_deg": 9.814322724053417,
+            "silk_flex_deg": 12.922457508702019,
+            "silk_rear_flex_deg": 8.34802454322425,
+            "tail_tip_height_mm": 245.10912597179413
+          },
+          {
+            "frame": 42,
+            "floor_mm": -3.412351645692979e-05,
+            "tail_rear_pearls_mm": 205.78384399414062,
+            "plume_ship_mm": 382.64599442481995,
+            "plume_ship_vertical_margin_mm": 281.5161347389221,
+            "plume_flex_deg": 9.8497107879169,
+            "plume_mid_flex_deg": 10.038375980718284,
+            "plume_tip_flex_deg": 10.008117388921482,
+            "silk_flex_deg": 13.058012858064677,
+            "silk_rear_flex_deg": 8.197178107857225,
+            "tail_tip_height_mm": 245.6614077091217
+          },
+          {
+            "frame": 43,
+            "floor_mm": 9.022885194553965e-05,
+            "tail_rear_pearls_mm": 205.66512644290924,
+            "plume_ship_mm": 382.6466202735901,
+            "plume_ship_vertical_margin_mm": 282.0066809654236,
+            "plume_flex_deg": 9.598281279284976,
+            "plume_mid_flex_deg": 9.881880125134012,
+            "plume_tip_flex_deg": 10.035721598452088,
+            "silk_flex_deg": 13.183258890648846,
+            "silk_rear_flex_deg": 8.054310187214423,
+            "tail_tip_height_mm": 246.16597592830658
+          },
+          {
+            "frame": 44,
+            "floor_mm": 6.738689251051255e-05,
+            "tail_rear_pearls_mm": 205.55096864700317,
+            "plume_ship_mm": 382.6272785663605,
+            "plume_ship_vertical_margin_mm": 282.4171185493469,
+            "plume_flex_deg": 9.230485837763544,
+            "plume_mid_flex_deg": 9.560161139753488,
+            "plume_tip_flex_deg": 9.869818864833416,
+            "silk_flex_deg": 13.297247063933543,
+            "silk_rear_flex_deg": 7.920247234185412,
+            "tail_tip_height_mm": 246.5931475162506
+          },
+          {
+            "frame": 45,
+            "floor_mm": -4.108547813075347e-05,
+            "tail_rear_pearls_mm": 205.44514060020447,
+            "plume_ship_mm": 382.5954794883728,
+            "plume_ship_vertical_margin_mm": 282.55927562713623,
+            "plume_flex_deg": 8.79344423088923,
+            "plume_mid_flex_deg": 9.11156114525622,
+            "plume_tip_flex_deg": 9.521807066242927,
+            "silk_flex_deg": 13.398683057071048,
+            "silk_rear_flex_deg": 7.796850475319023,
+            "tail_tip_height_mm": 246.9174861907959
+          },
+          {
+            "frame": 46,
+            "floor_mm": 8.99348151506274e-05,
+            "tail_rear_pearls_mm": 205.34878969192505,
+            "plume_ship_mm": 382.5579881668091,
+            "plume_ship_vertical_margin_mm": 282.53644704818726,
+            "plume_flex_deg": 8.33055206555371,
+            "plume_mid_flex_deg": 8.584077588487183,
+            "plume_tip_flex_deg": 9.02203614825757,
+            "silk_flex_deg": 13.486628572824133,
+            "silk_rear_flex_deg": 7.6849378257683645,
+            "tail_tip_height_mm": 247.11863696575165
+          },
+          {
+            "frame": 47,
+            "floor_mm": 9.579352422406373e-05,
+            "tail_rear_pearls_mm": 205.2627056837082,
+            "plume_ship_mm": 382.52177834510803,
+            "plume_ship_vertical_margin_mm": 282.46086835861206,
+            "plume_flex_deg": 7.874921245079562,
+            "plume_mid_flex_deg": 8.02625177010401,
+            "plume_tip_flex_deg": 8.415318128248154,
+            "silk_flex_deg": 13.56030155453283,
+            "silk_rear_flex_deg": 7.585636266746487,
+            "tail_tip_height_mm": 247.18166887760162
+          },
+          {
+            "frame": 48,
+            "floor_mm": 0.0001005604630677226,
+            "tail_rear_pearls_mm": 205.18770813941956,
+            "plume_ship_mm": 382.49096274375916,
+            "plume_ship_vertical_margin_mm": 282.3449969291687,
+            "plume_flex_deg": 7.444413567920011,
+            "plume_mid_flex_deg": 7.480413787487856,
+            "plume_tip_flex_deg": 7.755249500631768,
+            "silk_flex_deg": 13.618954096483021,
+            "silk_rear_flex_deg": 7.499967765307956,
+            "tail_tip_height_mm": 247.09786474704742
+          },
+          {
+            "frame": 49,
+            "floor_mm": 9.93430759876901e-05,
+            "tail_rear_pearls_mm": 205.12451231479645,
+            "plume_ship_mm": 382.4683725833893,
+            "plume_ship_vertical_margin_mm": 282.20051527023315,
+            "plume_flex_deg": 7.039618137890974,
+            "plume_mid_flex_deg": 6.9742323100796195,
+            "plume_tip_flex_deg": 7.095688868334902,
+            "silk_flex_deg": 13.66191854768334,
+            "silk_rear_flex_deg": 7.428825368686749,
+            "tail_tip_height_mm": 246.86630070209503
+          },
+          {
+            "frame": 50,
+            "floor_mm": 7.296270609913336e-05,
+            "tail_rear_pearls_mm": 205.07366955280304,
+            "plume_ship_mm": 382.45609402656555,
+            "plume_ship_vertical_margin_mm": 282.03755617141724,
+            "plume_flex_deg": 6.649212208895862,
+            "plume_mid_flex_deg": 6.5172909470584734,
+            "plume_tip_flex_deg": 6.481868305362318,
+            "silk_flex_deg": 13.689054035482155,
+            "silk_rear_flex_deg": 7.372629133516823,
+            "tail_tip_height_mm": 246.4916706085205
+          },
+          {
+            "frame": 51,
+            "floor_mm": -2.3517092273550588e-05,
+            "tail_rear_pearls_mm": 205.03568649291992,
+            "plume_ship_mm": 382.4548125267029,
+            "plume_ship_vertical_margin_mm": 268.4897780418396,
+            "plume_flex_deg": 6.25650237171634,
+            "plume_mid_flex_deg": 6.102282676672975,
+            "plume_tip_flex_deg": 5.94222188922878,
+            "silk_flex_deg": 13.699767187195318,
+            "silk_rear_flex_deg": 7.332363460812306,
+            "tail_tip_height_mm": 245.98641693592072
+          },
+          {
+            "frame": 52,
+            "floor_mm": 3.421359906496946e-05,
+            "tail_rear_pearls_mm": 205.01095056533813,
+            "plume_ship_mm": 382.46452808380127,
+            "plume_ship_vertical_margin_mm": 255.51247596740723,
+            "plume_flex_deg": 5.848048094726291,
+            "plume_mid_flex_deg": 5.711900653339957,
+            "plume_tip_flex_deg": 5.48347991758769,
+            "silk_flex_deg": 13.694096422636916,
+            "silk_rear_flex_deg": 7.307861010938532,
+            "tail_tip_height_mm": 245.36888301372528
+          },
+          {
+            "frame": 53,
+            "floor_mm": 9.436102743620722e-05,
+            "tail_rear_pearls_mm": 204.99958097934723,
+            "plume_ship_mm": 375.04374980926514,
+            "plume_ship_vertical_margin_mm": 243.77530813217163,
+            "plume_flex_deg": 5.417688120407543,
+            "plume_mid_flex_deg": 5.327037849743133,
+            "plume_tip_flex_deg": 5.093824882514456,
+            "silk_flex_deg": 13.672250916350277,
+            "silk_rear_flex_deg": 7.299819316964488,
+            "tail_tip_height_mm": 244.66314911842346
+          },
+          {
+            "frame": 54,
+            "floor_mm": -2.8980435828884765e-05,
+            "tail_rear_pearls_mm": 205.0018012523651,
+            "plume_ship_mm": 365.4269874095917,
+            "plume_ship_vertical_margin_mm": 233.66695642471313,
+            "plume_flex_deg": 4.970759387822813,
+            "plume_mid_flex_deg": 4.935510489063669,
+            "plume_tip_flex_deg": 4.750079817721109,
+            "silk_flex_deg": 13.634211031541536,
+            "silk_rear_flex_deg": 7.308182883603168,
+            "tail_tip_height_mm": 243.8976764678955
+          },
+          {
+            "frame": 55,
+            "floor_mm": 9.185075811046772e-05,
+            "tail_rear_pearls_mm": 205.017551779747,
+            "plume_ship_mm": 355.9344708919525,
+            "plume_ship_vertical_margin_mm": 225.39877891540527,
+            "plume_flex_deg": 4.521932289535642,
+            "plume_mid_flex_deg": 4.536279528774077,
+            "plume_tip_flex_deg": 4.429930068302394,
+            "silk_flex_deg": 13.5804770795674,
+            "silk_rear_flex_deg": 7.332897069341213,
+            "tail_tip_height_mm": 243.10500919818878
+          },
+          {
+            "frame": 56,
+            "floor_mm": 6.580685862900282e-05,
+            "tail_rear_pearls_mm": 205.04669845104218,
+            "plume_ship_mm": 347.0991253852844,
+            "plume_ship_vertical_margin_mm": 219.00135278701782,
+            "plume_flex_deg": 4.093585086587932,
+            "plume_mid_flex_deg": 4.138282271403319,
+            "plume_tip_flex_deg": 4.120271489448818,
+            "silk_flex_deg": 13.511443503852435,
+            "silk_rear_flex_deg": 7.3734794920684905,
+            "tail_tip_height_mm": 242.31916666030884
+          },
+          {
+            "frame": 57,
+            "floor_mm": -8.698947340235463e-06,
+            "tail_rear_pearls_mm": 205.08888363838196,
+            "plume_ship_mm": 339.1449749469757,
+            "plume_ship_vertical_margin_mm": 214.33424949645996,
+            "plume_flex_deg": 3.709970926948751,
+            "plume_mid_flex_deg": 3.761103430622759,
+            "plume_tip_flex_deg": 3.819962158908521,
+            "silk_flex_deg": 13.427867601620866,
+            "silk_rear_flex_deg": 7.429985647072006,
+            "tail_tip_height_mm": 241.5759265422821
+          },
+          {
+            "frame": 58,
+            "floor_mm": 2.503197116254796e-05,
+            "tail_rear_pearls_mm": 205.1437944173813,
+            "plume_ship_mm": 332.15317130088806,
+            "plume_ship_vertical_margin_mm": 211.1196517944336,
+            "plume_flex_deg": 3.3946262156111398,
+            "plume_mid_flex_deg": 3.429498173305463,
+            "plume_tip_flex_deg": 3.54046142656149,
+            "silk_flex_deg": 13.33059546255613,
+            "silk_rear_flex_deg": 7.501325265405496,
+            "tail_tip_height_mm": 240.91023206710815
+          },
+          {
+            "frame": 59,
+            "floor_mm": 5.020005389155813e-05,
+            "tail_rear_pearls_mm": 205.21099865436554,
+            "plume_ship_mm": 326.04748010635376,
+            "plume_ship_vertical_margin_mm": 208.99569988250732,
+            "plume_flex_deg": 3.1647805316432787,
+            "plume_mid_flex_deg": 3.1689825920867176,
+            "plume_tip_flex_deg": 3.302284192466683,
+            "silk_flex_deg": 13.220453539547798,
+            "silk_rear_flex_deg": 7.587288318751984,
+            "tail_tip_height_mm": 240.35491049289703
+          },
+          {
+            "frame": 60,
+            "floor_mm": 6.805858276948129e-05,
+            "tail_rear_pearls_mm": 205.2897810935974,
+            "plume_ship_mm": 320.61895728111267,
+            "plume_ship_vertical_margin_mm": 207.5866460800171,
+            "plume_flex_deg": 3.032405915999731,
+            "plume_mid_flex_deg": 3.002573357252408,
+            "plume_tip_flex_deg": 3.129460983114908,
+            "silk_flex_deg": 13.09861662513311,
+            "silk_rear_flex_deg": 7.686772585334158,
+            "tail_tip_height_mm": 239.93973433971405
+          },
+          {
+            "frame": 61,
+            "floor_mm": 5.054275931115626e-05,
+            "tail_rear_pearls_mm": 205.3793966770172,
+            "plume_ship_mm": 315.59672951698303,
+            "plume_ship_vertical_margin_mm": 206.5967321395874,
+            "plume_flex_deg": 2.999704464357591,
+            "plume_mid_flex_deg": 2.9438633990245053,
+            "plume_tip_flex_deg": 3.0432281372962047,
+            "silk_flex_deg": 12.966206577883241,
+            "silk_rear_flex_deg": 7.798960149998911,
+            "tail_tip_height_mm": 239.6901398897171
+          },
+          {
+            "frame": 62,
+            "floor_mm": 8.050601252307388e-05,
+            "tail_rear_pearls_mm": 205.47905564308167,
+            "plume_ship_mm": 311.23360991477966,
+            "plume_ship_vertical_margin_mm": 206.45028352737427,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9284007045172427,
+            "plume_tip_flex_deg": 2.985579846597416,
+            "silk_flex_deg": 12.82442721863941,
+            "silk_rear_flex_deg": 7.922521687179026,
+            "tail_tip_height_mm": 239.62576687335968
+          },
+          {
+            "frame": 63,
+            "floor_mm": 7.146677205582819e-05,
+            "tail_rear_pearls_mm": 205.58781921863556,
+            "plume_ship_mm": 307.8837990760803,
+            "plume_ship_vertical_margin_mm": 207.46034383773804,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9238530791904838,
+            "plume_tip_flex_deg": 2.9286679356685195,
+            "silk_flex_deg": 12.67475984467786,
+            "silk_rear_flex_deg": 8.0567408807853,
+            "tail_tip_height_mm": 239.7598922252655
+          },
+          {
+            "frame": 64,
+            "floor_mm": 9.430846148461569e-05,
+            "tail_rear_pearls_mm": 205.6884467601776,
+            "plume_ship_mm": 305.70855736732483,
+            "plume_ship_vertical_margin_mm": 209.5993161201477,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9313396068510524,
+            "plume_tip_flex_deg": 2.8820582978855294,
+            "silk_flex_deg": 12.51855085703873,
+            "silk_rear_flex_deg": 8.199948603339312,
+            "tail_tip_height_mm": 240.09889364242554
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84626,
+            3.14593
+          ],
+          "silk_rear_flex_deg": [
+            2.30092,
+            5.69886
+          ],
+          "plume_ship_vertical_margin_mm": [
+            209.26553,
+            270.24597
+          ],
+          "floor_mm": [
+            -3e-05,
+            0.00018
+          ],
+          "plume_flex_deg": [
+            2.99944,
+            2.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92412,
+            3.07368
+          ],
+          "tail_tip_height_mm": [
+            258.02034,
+            267.18503
+          ],
+          "tail_rear_pearls_mm": [
+            200.69648,
+            203.42435
+          ],
+          "silk_flex_deg": [
+            2.30126,
+            5.69873
+          ],
+          "plume_ship_mm": [
+            306.22363,
+            372.3726
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.87036,
+            3.14568
+          ],
+          "silk_rear_flex_deg": [
+            7.31622,
+            10.68362
+          ],
+          "plume_ship_vertical_margin_mm": [
+            202.07083,
+            265.55955
+          ],
+          "floor_mm": [
+            -9e-05,
+            0.67774
+          ],
+          "plume_flex_deg": [
+            2.99944,
+            3.00023
+          ],
+          "plume_mid_flex_deg": [
+            2.93134,
+            3.07267
+          ],
+          "tail_tip_height_mm": [
+            228.76343,
+            247.06562
+          ],
+          "tail_rear_pearls_mm": [
+            205.00648,
+            207.22282
+          ],
+          "silk_flex_deg": [
+            15.29998,
+            18.69992
+          ],
+          "plume_ship_mm": [
+            303.41783,
+            368.47126
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84626,
+            3.13795
+          ],
+          "silk_rear_flex_deg": [
+            7.30078,
+            10.69902
+          ],
+          "plume_ship_vertical_margin_mm": [
+            209.33634,
+            270.20115
+          ],
+          "floor_mm": [
+            -5e-05,
+            0.00017
+          ],
+          "plume_flex_deg": [
+            2.9997,
+            2.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92653,
+            3.07368
+          ],
+          "tail_tip_height_mm": [
+            242.64808,
+            264.62343
+          ],
+          "tail_rear_pearls_mm": [
+            204.99878,
+            207.22622
+          ],
+          "silk_flex_deg": [
+            10.30131,
+            13.69868
+          ],
+          "plume_ship_mm": [
+            306.44032,
+            372.37251
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84791,
+            3.14568
+          ],
+          "silk_rear_flex_deg": [
+            7.30078,
+            10.69902
+          ],
+          "plume_ship_vertical_margin_mm": [
+            206.40326,
+            268.27741
+          ],
+          "floor_mm": [
+            -5e-05,
+            0.00016
+          ],
+          "plume_flex_deg": [
+            2.99944,
+            2.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92385,
+            3.07241
+          ],
+          "tail_tip_height_mm": [
+            239.62303,
+            255.78433
+          ],
+          "tail_rear_pearls_mm": [
+            204.99885,
+            207.22623
+          ],
+          "silk_flex_deg": [
+            10.30002,
+            13.69994
+          ],
+          "plume_ship_mm": [
+            305.38383,
+            370.77633
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; plume/ship separation and tail clearance beneath pearl drapery; not a live solver"
+  },
+  "40m": {
+    "sha256": "8bc841df476fd364925eaf5b5252488cff09da77c9b7cd0e0cab715050fed5a7",
+    "triangles_by_section": {
+      "Jacket body": 430,
+      "Rear diagonal sash": 144,
+      "eye": 278,
+      "Front pearls": 288,
+      "Company ship": 144,
+      "White plume": 184,
+      "Rear pearls": 288,
+      "Grasping tail": 350
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S402_procession": {
+        "frames": 65,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84681,
+            10.17408
+          ],
+          "silk_rear_flex_deg": [
+            7.29982,
+            10.69997
+          ],
+          "plume_ship_vertical_margin_mm": [
+            129.18848,
+            286.59993
+          ],
+          "floor_mm": [
+            -0.20204,
+            -0.2018
+          ],
+          "plume_flex_deg": [
+            2.9997,
+            9.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92412,
+            10.03838
+          ],
+          "tail_tip_height_mm": [
+            239.62587,
+            255.79143
+          ],
+          "tail_rear_pearls_mm": [
+            206.19106,
+            208.27518
+          ],
+          "silk_flex_deg": [
+            10.3001,
+            13.69977
+          ],
+          "plume_ship_mm": [
+            239.69097,
+            390.67173
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.20194388343952596,
+            "tail_rear_pearls_mm": 206.6936045885086,
+            "plume_ship_mm": 296.1695194244385,
+            "plume_ship_vertical_margin_mm": 187.94751167297363,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9313396068510524,
+            "plume_tip_flex_deg": 2.8820582978855294,
+            "silk_flex_deg": 12.51855085703873,
+            "silk_rear_flex_deg": 8.199852980690931,
+            "tail_tip_height_mm": 240.09902775287628
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.20190035866107792,
+            "tail_rear_pearls_mm": 206.78360760211945,
+            "plume_ship_mm": 294.97334361076355,
+            "plume_ship_vertical_margin_mm": 191.57397747039795,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9489111222645565,
+            "plume_tip_flex_deg": 2.85312348212724,
+            "silk_flex_deg": 12.357393397345925,
+            "silk_rear_flex_deg": 8.350745519834854,
+            "tail_tip_height_mm": 240.64184725284576
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.20196694822516292,
+            "tail_rear_pearls_mm": 206.87799155712128,
+            "plume_ship_mm": 295.2668070793152,
+            "plume_ship_vertical_margin_mm": 196.32351398468018,
+            "plume_flex_deg": 2.999704464357591,
+            "plume_mid_flex_deg": 2.974547810427376,
+            "plume_tip_flex_deg": 2.8468064109186244,
+            "silk_flex_deg": 12.192764494007461,
+            "silk_rear_flex_deg": 8.50790048867403,
+            "tail_tip_height_mm": 241.38011038303375
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.20201625011395663,
+            "tail_rear_pearls_mm": 206.9757878780365,
+            "plume_ship_mm": 297.01557755470276,
+            "plume_ship_vertical_margin_mm": 202.02147960662842,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 3.003355413912374,
+            "plume_tip_flex_deg": 2.864623172812014,
+            "silk_flex_deg": 12.026282048082985,
+            "silk_rear_flex_deg": 8.669623146520653,
+            "tail_tip_height_mm": 242.29812622070312
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.20198583661112934,
+            "tail_rear_pearls_mm": 207.07614719867706,
+            "plume_ship_mm": 299.96219277381897,
+            "plume_ship_vertical_margin_mm": 208.03433656692505,
+            "plume_flex_deg": 3.020508153352392,
+            "plume_mid_flex_deg": 3.051191497538205,
+            "plume_tip_flex_deg": 2.921710534225215,
+            "silk_flex_deg": 11.859520418176185,
+            "silk_rear_flex_deg": 8.834776266877915,
+            "tail_tip_height_mm": 243.37325990200043
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.20197496633045375,
+            "tail_rear_pearls_mm": 207.177996635437,
+            "plume_ship_mm": 303.83744835853577,
+            "plume_ship_vertical_margin_mm": 214.5843505859375,
+            "plume_flex_deg": 3.10409494119795,
+            "plume_mid_flex_deg": 3.1531339918913495,
+            "plume_tip_flex_deg": 3.0483682815334623,
+            "silk_flex_deg": 11.694077014779197,
+            "silk_rear_flex_deg": 9.001344090167017,
+            "tail_tip_height_mm": 244.57743763923645
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.20186886831652373,
+            "tail_rear_pearls_mm": 207.2804570198059,
+            "plume_ship_mm": 308.8028132915497,
+            "plume_ship_vertical_margin_mm": 221.84818983078003,
+            "plume_flex_deg": 3.251401631027615,
+            "plume_mid_flex_deg": 3.3077316952165914,
+            "plume_tip_flex_deg": 3.2359566523235124,
+            "silk_flex_deg": 11.531639748390662,
+            "silk_rear_flex_deg": 9.167969116290417,
+            "tail_tip_height_mm": 245.8770126104355
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.20193829550407827,
+            "tail_rear_pearls_mm": 207.38250017166138,
+            "plume_ship_mm": 314.99215960502625,
+            "plume_ship_vertical_margin_mm": 229.90411520004272,
+            "plume_flex_deg": 3.4563273698086845,
+            "plume_mid_flex_deg": 3.5124920153536996,
+            "plume_tip_flex_deg": 3.4775515423242647,
+            "silk_flex_deg": 11.373784685161558,
+            "silk_rear_flex_deg": 9.333052227208686,
+            "tail_tip_height_mm": 247.23473191261292
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.20203582243993878,
+            "tail_rear_pearls_mm": 207.48312771320343,
+            "plume_ship_mm": 322.4421739578247,
+            "plume_ship_vertical_margin_mm": 238.71856927871704,
+            "plume_flex_deg": 3.710392691129999,
+            "plume_mid_flex_deg": 3.7625599684632642,
+            "plume_tip_flex_deg": 3.76713448765988,
+            "silk_flex_deg": 11.221820660091591,
+            "silk_rear_flex_deg": 9.494859408646288,
+            "tail_tip_height_mm": 248.61077964305878
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.201969756744802,
+            "tail_rear_pearls_mm": 207.58138597011566,
+            "plume_ship_mm": 331.04783296585083,
+            "plume_ship_vertical_margin_mm": 247.98858165740967,
+            "plume_flex_deg": 3.998781207134509,
+            "plume_mid_flex_deg": 4.050714550488701,
+            "plume_tip_flex_deg": 4.096643730675629,
+            "silk_flex_deg": 11.077406555375426,
+            "silk_rear_flex_deg": 9.651850452945386,
+            "tail_tip_height_mm": 249.9641329050064
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.2020374668063596,
+            "tail_rear_pearls_mm": 207.6762616634369,
+            "plume_ship_mm": 340.54550528526306,
+            "plume_ship_vertical_margin_mm": 257.46744871139526,
+            "plume_flex_deg": 4.307901054817299,
+            "plume_mid_flex_deg": 4.364949356086185,
+            "plume_tip_flex_deg": 4.455481805987412,
+            "silk_flex_deg": 10.941984394701583,
+            "silk_rear_flex_deg": 9.802657614724682,
+            "tail_tip_height_mm": 251.25405192375183
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.20196833065710962,
+            "tail_rear_pearls_mm": 207.76690542697906,
+            "plume_ship_mm": 350.52525997161865,
+            "plume_ship_vertical_margin_mm": 266.7202949523926,
+            "plume_flex_deg": 4.624475627092337,
+            "plume_mid_flex_deg": 4.692538889058336,
+            "plume_tip_flex_deg": 4.829680122968907,
+            "silk_flex_deg": 10.816688843245931,
+            "silk_rear_flex_deg": 9.945671530660993,
+            "tail_tip_height_mm": 252.44206190109253
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.20190293435007334,
+            "tail_rear_pearls_mm": 207.85239338874817,
+            "plume_ship_mm": 360.4731261730194,
+            "plume_ship_vertical_margin_mm": 275.1886248588562,
+            "plume_flex_deg": 4.938840633170874,
+            "plume_mid_flex_deg": 5.020596716875457,
+            "plume_tip_flex_deg": 5.2033153762307,
+            "silk_flex_deg": 10.702680179393724,
+            "silk_rear_flex_deg": 10.079512502541979,
+            "tail_tip_height_mm": 253.49217653274536
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.20202579617034644,
+            "tail_rear_pearls_mm": 207.93195068836212,
+            "plume_ship_mm": 369.82837319374084,
+            "plume_ship_vertical_margin_mm": 277.4229645729065,
+            "plume_flex_deg": 5.249456292281898,
+            "plume_mid_flex_deg": 5.339516605356747,
+            "plume_tip_flex_deg": 5.560192760363866,
+            "silk_flex_deg": 10.601208327763075,
+            "silk_rear_flex_deg": 10.2030040302831,
+            "tail_tip_height_mm": 254.37304377555847
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.2018884988501668,
+            "tail_rear_pearls_mm": 208.0046832561493,
+            "plume_ship_mm": 378.04993987083435,
+            "plume_ship_vertical_margin_mm": 277.2197723388672,
+            "plume_flex_deg": 5.561178442038464,
+            "plume_mid_flex_deg": 5.6458565660473425,
+            "plume_tip_flex_deg": 5.886882842799691,
+            "silk_flex_deg": 10.513305500692304,
+            "silk_rear_flex_deg": 10.314921802475638,
+            "tail_tip_height_mm": 255.059152841568
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.2019876119447872,
+            "tail_rear_pearls_mm": 208.06999504566193,
+            "plume_ship_mm": 383.0084502696991,
+            "plume_ship_vertical_margin_mm": 277.0601511001587,
+            "plume_flex_deg": 5.885419474770016,
+            "plume_mid_flex_deg": 5.943275872795079,
+            "plume_tip_flex_deg": 6.176134097073738,
+            "silk_flex_deg": 10.439615443510682,
+            "silk_rear_flex_deg": 10.414283979426399,
+            "tail_tip_height_mm": 255.53107261657715
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.20192957890685648,
+            "tail_rear_pearls_mm": 208.1272155046463,
+            "plume_ship_mm": 386.1081004142761,
+            "plume_ship_vertical_margin_mm": 276.9455909729004,
+            "plume_flex_deg": 6.23657017217095,
+            "plume_mid_flex_deg": 6.243597583053247,
+            "plume_tip_flex_deg": 6.4306828677222425,
+            "silk_flex_deg": 10.381042302509593,
+            "silk_rear_flex_deg": 10.499952480864929,
+            "tail_tip_height_mm": 255.77673316001892
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.20189440692774951,
+            "tail_rear_pearls_mm": 208.17573368549347,
+            "plume_ship_mm": 387.35148310661316,
+            "plume_ship_vertical_margin_mm": 276.877224445343,
+            "plume_flex_deg": 6.626915056350355,
+            "plume_mid_flex_deg": 6.563030589495933,
+            "plume_tip_flex_deg": 6.662037596609854,
+            "silk_flex_deg": 10.337994181491942,
+            "silk_rear_flex_deg": 10.570999254837755,
+            "tail_tip_height_mm": 255.79142570495605
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.20189248607493937,
+            "tail_rear_pearls_mm": 208.2151472568512,
+            "plume_ship_mm": 386.67723536491394,
+            "plume_ship_vertical_margin_mm": 276.8557071685791,
+            "plume_flex_deg": 7.061500783331226,
+            "plume_mid_flex_deg": 6.917517834306419,
+            "plume_tip_flex_deg": 6.892679851389667,
+            "silk_flex_deg": 10.310893698412622,
+            "silk_rear_flex_deg": 10.627201466423205,
+            "tail_tip_height_mm": 255.5781900882721
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.2019810926867649,
+            "tail_rear_pearls_mm": 208.24505388736725,
+            "plume_ship_mm": 384.10598039627075,
+            "plume_ship_vertical_margin_mm": 268.75555515289307,
+            "plume_flex_deg": 7.534247630978604,
+            "plume_mid_flex_deg": 7.31739339369893,
+            "plume_tip_flex_deg": 7.149567961828901,
+            "silk_flex_deg": 10.300095169334833,
+            "silk_rear_flex_deg": 10.667615695742171,
+            "tail_tip_height_mm": 255.14742732048035
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.20193960517644882,
+            "tail_rear_pearls_mm": 208.26509594917297,
+            "plume_ship_mm": 379.6752393245697,
+            "plume_ship_vertical_margin_mm": 256.0659646987915,
+            "plume_flex_deg": 8.02752047774234,
+            "plume_mid_flex_deg": 7.761508515232438,
+            "plume_tip_flex_deg": 7.457238101860357,
+            "silk_flex_deg": 10.305800084839086,
+            "silk_rear_flex_deg": 10.691835546539036,
+            "tail_tip_height_mm": 254.5168697834015
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.2019214880419895,
+            "tail_rear_pearls_mm": 208.2751840353012,
+            "plume_ship_mm": 373.5791742801666,
+            "plume_ship_vertical_margin_mm": 241.2148118019104,
+            "plume_flex_deg": 8.513239135284042,
+            "plume_mid_flex_deg": 8.235695252134219,
+            "plume_tip_flex_deg": 7.829232402174053,
+            "silk_flex_deg": 10.327678888297928,
+            "silk_rear_flex_deg": 10.699970301840521,
+            "tail_tip_height_mm": 253.71026992797852
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.2020227548200637,
+            "tail_rear_pearls_mm": 208.27509462833405,
+            "plume_ship_mm": 365.82377552986145,
+            "plume_ship_vertical_margin_mm": 224.87443685531616,
+            "plume_flex_deg": 8.95885519088766,
+            "plume_mid_flex_deg": 8.713429418536176,
+            "plume_tip_flex_deg": 8.26076802280369,
+            "silk_flex_deg": 10.365704258954683,
+            "silk_rear_flex_deg": 10.691542702178372,
+            "tail_tip_height_mm": 252.75719165802002
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.20197179401293397,
+            "tail_rear_pearls_mm": 208.2650065422058,
+            "plume_ship_mm": 356.56553506851196,
+            "plume_ship_vertical_margin_mm": 207.81517028808594,
+            "plume_flex_deg": 9.331037321403532,
+            "plume_mid_flex_deg": 9.160274054416751,
+            "plume_tip_flex_deg": 8.728970660218895,
+            "silk_flex_deg": 10.419474923195608,
+            "silk_rear_flex_deg": 10.66702829947355,
+            "tail_tip_height_mm": 251.6915500164032
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.20191881048958749,
+            "tail_rear_pearls_mm": 208.24481546878815,
+            "plume_ship_mm": 345.9680676460266,
+            "plume_ship_vertical_margin_mm": 190.87165594100952,
+            "plume_flex_deg": 9.602443425810451,
+            "plume_mid_flex_deg": 9.539648374128646,
+            "plume_tip_flex_deg": 9.195276212592127,
+            "silk_flex_deg": 10.488450442302629,
+            "silk_rear_flex_deg": 10.626242678618466,
+            "tail_tip_height_mm": 250.55018067359924
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.201893737539649,
+            "tail_rear_pearls_mm": 208.2149088382721,
+            "plume_ship_mm": 334.2691957950592,
+            "plume_ship_vertical_margin_mm": 173.6447811126709,
+            "plume_flex_deg": 9.75457564428873,
+            "plume_mid_flex_deg": 9.817515837490397,
+            "plume_tip_flex_deg": 9.614105973818248,
+            "silk_flex_deg": 10.572037443591597,
+            "silk_rear_flex_deg": 10.569887641550336,
+            "tail_tip_height_mm": 249.37152862548828
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.20188248890917748,
+            "tail_rear_pearls_mm": 208.1754356622696,
+            "plume_ship_mm": 320.61102986335754,
+            "plume_ship_vertical_margin_mm": 157.9933762550354,
+            "plume_flex_deg": 9.781530985848185,
+            "plume_mid_flex_deg": 9.968496315319884,
+            "plume_tip_flex_deg": 9.939760001934347,
+            "silk_flex_deg": 10.66930616756175,
+            "silk_rear_flex_deg": 10.498534362838505,
+            "tail_tip_height_mm": 248.19479882717133
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.2019512903643772,
+            "tail_rear_pearls_mm": 208.12684297561646,
+            "plume_ship_mm": 304.55276370048523,
+            "plume_ship_vertical_margin_mm": 145.1767086982727,
+            "plume_flex_deg": 9.690984875568619,
+            "plume_mid_flex_deg": 9.978475221697272,
+            "plume_tip_flex_deg": 10.132709430892623,
+            "silk_flex_deg": 10.779449798117374,
+            "silk_rear_flex_deg": 10.4125525264718,
+            "tail_tip_height_mm": 247.05758690834045
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.20192832744214684,
+            "tail_rear_pearls_mm": 208.0696076154709,
+            "plume_ship_mm": 288.29425573349,
+            "plume_ship_vertical_margin_mm": 135.94293594360352,
+            "plume_flex_deg": 9.510444192784965,
+            "plume_mid_flex_deg": 9.856153363851513,
+            "plume_tip_flex_deg": 10.174081594242683,
+            "silk_flex_deg": 10.901361844612932,
+            "silk_rear_flex_deg": 10.31317412782176,
+            "tail_tip_height_mm": 245.99522352218628
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.20194404351059347,
+            "tail_rear_pearls_mm": 208.00428092479706,
+            "plume_ship_mm": 272.7324366569519,
+            "plume_ship_vertical_margin_mm": 130.53661584854126,
+            "plume_flex_deg": 9.317592094022363,
+            "plume_mid_flex_deg": 9.669776284422083,
+            "plume_tip_flex_deg": 10.10800634421198,
+            "silk_flex_deg": 11.033800066393127,
+            "silk_rear_flex_deg": 10.20092936032271,
+            "tail_tip_height_mm": 245.03947794437408
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.2019481617026031,
+            "tail_rear_pearls_mm": 207.9315334558487,
+            "plume_ship_mm": 258.85605812072754,
+            "plume_ship_vertical_margin_mm": 129.18847799301147,
+            "plume_flex_deg": 9.151802058524996,
+            "plume_mid_flex_deg": 9.455412504868526,
+            "plume_tip_flex_deg": 9.95189468676852,
+            "silk_flex_deg": 11.175479534120347,
+            "silk_rear_flex_deg": 10.077256832568581,
+            "tail_tip_height_mm": 244.21657621860504
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.2018906088778749,
+            "tail_rear_pearls_mm": 207.8520506620407,
+            "plume_ship_mm": 247.8720247745514,
+            "plume_ship_vertical_margin_mm": 132.0197582244873,
+            "plume_flex_deg": 9.039647791032449,
+            "plume_mid_flex_deg": 9.245497739785584,
+            "plume_tip_flex_deg": 9.72585384505518,
+            "silk_flex_deg": 11.325224601483706,
+            "silk_rear_flex_deg": 9.94307093613451,
+            "tail_tip_height_mm": 243.5474842786789
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.20200347353238612,
+            "tail_rear_pearls_mm": 207.7666074037552,
+            "plume_ship_mm": 241.0971075296402,
+            "plume_ship_vertical_margin_mm": 138.9802098274231,
+            "plume_flex_deg": 8.999864500438063,
+            "plume_mid_flex_deg": 9.073128524570205,
+            "plume_tip_flex_deg": 9.461211335473866,
+            "silk_flex_deg": 11.481355895721027,
+            "silk_rear_flex_deg": 9.800019454157765,
+            "tail_tip_height_mm": 243.04643273353577
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.2019509847741574,
+            "tail_rear_pearls_mm": 207.6759934425354,
+            "plume_ship_mm": 239.69097435474396,
+            "plume_ship_vertical_margin_mm": 149.84208345413208,
+            "plume_flex_deg": 9.039647791032449,
+            "plume_mid_flex_deg": 8.967421101880502,
+            "plume_tip_flex_deg": 9.19689496742542,
+            "silk_flex_deg": 11.64260727051492,
+            "silk_rear_flex_deg": 9.649090202747054,
+            "tail_tip_height_mm": 242.72066354751587
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.20189082715660334,
+            "tail_rear_pearls_mm": 207.58116245269775,
+            "plume_ship_mm": 244.30353939533234,
+            "plume_ship_vertical_margin_mm": 164.20406103134155,
+            "plume_flex_deg": 9.151887435889622,
+            "plume_mid_flex_deg": 8.946340576780903,
+            "plume_tip_flex_deg": 8.975455965665375,
+            "silk_flex_deg": 11.8071755559245,
+            "silk_rear_flex_deg": 9.491888276357333,
+            "tail_tip_height_mm": 242.5701767206192
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.20193758246023208,
+            "tail_rear_pearls_mm": 207.48303830623627,
+            "plume_ship_mm": 254.82144951820374,
+            "plume_ship_vertical_margin_mm": 181.5086007118225,
+            "plume_flex_deg": 9.317760287430673,
+            "plume_mid_flex_deg": 9.013261062721396,
+            "plume_tip_flex_deg": 8.834776266877915,
+            "silk_flex_deg": 11.973615313166663,
+            "silk_rear_flex_deg": 9.33019720813562,
+            "tail_tip_height_mm": 242.58825182914734
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.20197697449475527,
+            "tail_rear_pearls_mm": 207.38251507282257,
+            "plume_ship_mm": 270.3794240951538,
+            "plume_ship_vertical_margin_mm": 201.06148719787598,
+            "plume_flex_deg": 9.510444192784965,
+            "plume_mid_flex_deg": 9.156252780542905,
+            "plume_tip_flex_deg": 8.800212948356712,
+            "silk_flex_deg": 12.14042987703953,
+            "silk_rear_flex_deg": 9.16497749343395,
+            "tail_tip_height_mm": 242.76116490364075
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.2019553357968107,
+            "tail_rear_pearls_mm": 207.28056132793427,
+            "plume_ship_mm": 289.61625695228577,
+            "plume_ship_vertical_margin_mm": 222.05978631973267,
+            "plume_flex_deg": 9.699956329043431,
+            "plume_mid_flex_deg": 9.350750101121836,
+            "plume_tip_flex_deg": 8.877946477526981,
+            "silk_flex_deg": 12.305756313446981,
+            "silk_rear_flex_deg": 8.998384056935462,
+            "tail_tip_height_mm": 243.06954443454742
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.20194798707962036,
+            "tail_rear_pearls_mm": 207.17822015285492,
+            "plume_ship_mm": 310.99602580070496,
+            "plume_ship_vertical_margin_mm": 242.3633337020874,
+            "plume_flex_deg": 9.858617354594596,
+            "plume_mid_flex_deg": 9.56556979580249,
+            "plume_tip_flex_deg": 9.052986296707838,
+            "silk_flex_deg": 12.468208093987505,
+            "silk_rear_flex_deg": 8.831849530818566,
+            "tail_tip_height_mm": 243.48853528499603
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.20189490169286728,
+            "tail_rear_pearls_mm": 207.07643032073975,
+            "plume_ship_mm": 333.0489695072174,
+            "plume_ship_vertical_margin_mm": 262.309730052948,
+            "plume_flex_deg": 9.963384772499776,
+            "plume_mid_flex_deg": 9.768142961301315,
+            "plume_tip_flex_deg": 9.29401598855477,
+            "silk_flex_deg": 12.626155364770403,
+            "silk_rear_flex_deg": 8.666730561407153,
+            "tail_tip_height_mm": 243.98937821388245
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.2017977967625484,
+            "tail_rear_pearls_mm": 206.97619020938873,
+            "plume_ship_mm": 354.5050024986267,
+            "plume_ship_vertical_margin_mm": 281.05616569519043,
+            "plume_flex_deg": 9.999970680788948,
+            "plume_mid_flex_deg": 9.929347378544662,
+            "plume_tip_flex_deg": 9.56139057380409,
+            "silk_flex_deg": 12.778108290782969,
+            "silk_rear_flex_deg": 8.50495326204717,
+            "tail_tip_height_mm": 244.54070627689362
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.2018319646595046,
+            "tail_rear_pearls_mm": 206.8784385919571,
+            "plume_ship_mm": 374.3501901626587,
+            "plume_ship_vertical_margin_mm": 284.92629528045654,
+            "plume_flex_deg": 9.963384772499776,
+            "plume_mid_flex_deg": 10.02681503177439,
+            "plume_tip_flex_deg": 9.814322724053417,
+            "silk_flex_deg": 12.922457508702019,
+            "silk_rear_flex_deg": 8.34802454322425,
+            "tail_tip_height_mm": 245.1092004776001
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.20196552213747054,
+            "tail_rear_pearls_mm": 206.78414404392242,
+            "plume_ship_mm": 390.3324604034424,
+            "plume_ship_vertical_margin_mm": 285.28082370758057,
+            "plume_flex_deg": 9.8497107879169,
+            "plume_mid_flex_deg": 10.038375980718284,
+            "plume_tip_flex_deg": 10.008117388921482,
+            "silk_flex_deg": 13.058012858064677,
+            "silk_rear_flex_deg": 8.197178107857225,
+            "tail_tip_height_mm": 245.66146731376648
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.20189679344184697,
+            "tail_rear_pearls_mm": 206.69420063495636,
+            "plume_ship_mm": 390.36211371421814,
+            "plume_ship_vertical_margin_mm": 285.60131788253784,
+            "plume_flex_deg": 9.598281279284976,
+            "plume_mid_flex_deg": 9.881880125134012,
+            "plume_tip_flex_deg": 10.035876985255706,
+            "silk_flex_deg": 13.183258890648846,
+            "silk_rear_flex_deg": 8.054115526823077,
+            "tail_tip_height_mm": 246.16597592830658
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.20190037321299314,
+            "tail_rear_pearls_mm": 206.60945773124695,
+            "plume_ship_mm": 390.39522409439087,
+            "plume_ship_vertical_margin_mm": 285.88467836380005,
+            "plume_flex_deg": 9.230485837763544,
+            "plume_mid_flex_deg": 9.560079177483447,
+            "plume_tip_flex_deg": 9.869818864833416,
+            "silk_flex_deg": 13.297247063933543,
+            "silk_rear_flex_deg": 7.920247234185412,
+            "tail_tip_height_mm": 246.59313261508942
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.20198282436467707,
+            "tail_rear_pearls_mm": 206.53066039085388,
+            "plume_ship_mm": 390.43229818344116,
+            "plume_ship_vertical_margin_mm": 286.1285209655762,
+            "plume_flex_deg": 8.79344423088923,
+            "plume_mid_flex_deg": 9.11156114525622,
+            "plume_tip_flex_deg": 9.521807066242927,
+            "silk_flex_deg": 13.398683057071048,
+            "silk_rear_flex_deg": 7.796850475319023,
+            "tail_tip_height_mm": 246.9175010919571
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.20181290165055543,
+            "tail_rear_pearls_mm": 206.4586728811264,
+            "plume_ship_mm": 390.4728293418884,
+            "plume_ship_vertical_margin_mm": 286.3299250602722,
+            "plume_flex_deg": 8.33055206555371,
+            "plume_mid_flex_deg": 8.584077588487183,
+            "plume_tip_flex_deg": 9.02203614825757,
+            "silk_flex_deg": 13.486628572824133,
+            "silk_rear_flex_deg": 7.6849378257683645,
+            "tail_tip_height_mm": 247.11865186691284
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.20185665925964713,
+            "tail_rear_pearls_mm": 206.39409124851227,
+            "plume_ship_mm": 390.5174434185028,
+            "plume_ship_vertical_margin_mm": 286.4876389503479,
+            "plume_flex_deg": 7.875020282822526,
+            "plume_mid_flex_deg": 8.026349100299683,
+            "plume_tip_flex_deg": 8.415318128248154,
+            "silk_flex_deg": 13.56030155453283,
+            "silk_rear_flex_deg": 7.585636266746487,
+            "tail_tip_height_mm": 247.18165397644043
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.20189244241919369,
+            "tail_rear_pearls_mm": 206.33752644062042,
+            "plume_ship_mm": 390.5657231807709,
+            "plume_ship_vertical_margin_mm": 286.59993410110474,
+            "plume_flex_deg": 7.444413567920011,
+            "plume_mid_flex_deg": 7.480413787487856,
+            "plume_tip_flex_deg": 7.755249500631768,
+            "silk_flex_deg": 13.618954096483021,
+            "silk_rear_flex_deg": 7.499967765307956,
+            "tail_tip_height_mm": 247.0979392528534
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.2018362283706665,
+            "tail_rear_pearls_mm": 206.28954470157623,
+            "plume_ship_mm": 390.6172811985016,
+            "plume_ship_vertical_margin_mm": 282.9388976097107,
+            "plume_flex_deg": 7.039618137890974,
+            "plume_mid_flex_deg": 6.974344581314101,
+            "plume_tip_flex_deg": 7.095688868334902,
+            "silk_flex_deg": 13.66191854768334,
+            "silk_rear_flex_deg": 7.428825368686749,
+            "tail_tip_height_mm": 246.86625599861145
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.20189843780826777,
+            "tail_rear_pearls_mm": 206.2506228685379,
+            "plume_ship_mm": 390.6717300415039,
+            "plume_ship_vertical_margin_mm": 268.13870668411255,
+            "plume_flex_deg": 6.649212208895862,
+            "plume_mid_flex_deg": 6.5172909470584734,
+            "plume_tip_flex_deg": 6.481868305362318,
+            "silk_flex_deg": 13.689054035482155,
+            "silk_rear_flex_deg": 7.372735855222605,
+            "tail_tip_height_mm": 246.4917004108429
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.2019994135480374,
+            "tail_rear_pearls_mm": 206.22104406356812,
+            "plume_ship_mm": 389.5975649356842,
+            "plume_ship_vertical_margin_mm": 253.32039594650269,
+            "plume_flex_deg": 6.25650237171634,
+            "plume_mid_flex_deg": 6.102282676672975,
+            "plume_tip_flex_deg": 5.94222188922878,
+            "silk_flex_deg": 13.699767187195318,
+            "silk_rear_flex_deg": 7.3321500174007435,
+            "tail_tip_height_mm": 245.98640203475952
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.20194484386593103,
+            "tail_rear_pearls_mm": 206.20118081569672,
+            "plume_ship_mm": 380.801260471344,
+            "plume_ship_vertical_margin_mm": 239.23271894454956,
+            "plume_flex_deg": 5.848048094726291,
+            "plume_mid_flex_deg": 5.711763622669734,
+            "plume_tip_flex_deg": 5.48347991758769,
+            "silk_flex_deg": 13.694096422636916,
+            "silk_rear_flex_deg": 7.307861010938532,
+            "tail_tip_height_mm": 245.36897242069244
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.2018803934333846,
+            "tail_rear_pearls_mm": 206.19113743305206,
+            "plume_ship_mm": 371.71104550361633,
+            "plume_ship_vertical_margin_mm": 226.473867893219,
+            "plume_flex_deg": 5.417688120407543,
+            "plume_mid_flex_deg": 5.327185125697112,
+            "plume_tip_flex_deg": 5.093824882514456,
+            "silk_flex_deg": 13.672250916350277,
+            "silk_rear_flex_deg": 7.299819316964488,
+            "tail_tip_height_mm": 244.66320872306824
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.20198327547404915,
+            "tail_rear_pearls_mm": 206.1910629272461,
+            "plume_ship_mm": 362.6907169818878,
+            "plume_ship_vertical_margin_mm": 215.46846628189087,
+            "plume_flex_deg": 4.970759387822813,
+            "plume_mid_flex_deg": 4.935510489063669,
+            "plume_tip_flex_deg": 4.750079817721109,
+            "silk_flex_deg": 13.634211031541536,
+            "silk_rear_flex_deg": 7.308290459082596,
+            "tail_tip_height_mm": 243.8976913690567
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.20192706142552197,
+            "tail_rear_pearls_mm": 206.20097219944,
+            "plume_ship_mm": 353.1980514526367,
+            "plume_ship_vertical_margin_mm": 206.4516544342041,
+            "plume_flex_deg": 4.521932289535642,
+            "plume_mid_flex_deg": 4.536279528774077,
+            "plume_tip_flex_deg": 4.429930068302394,
+            "silk_flex_deg": 13.5804770795674,
+            "silk_rear_flex_deg": 7.332897069341213,
+            "tail_tip_height_mm": 243.10503900051117
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.20184916502330452,
+            "tail_rear_pearls_mm": 206.22076094150543,
+            "plume_ship_mm": 343.39404106140137,
+            "plume_ship_vertical_margin_mm": 199.4611620903015,
+            "plume_flex_deg": 4.093585086587932,
+            "plume_mid_flex_deg": 4.138282271403319,
+            "plume_tip_flex_deg": 4.120271489448818,
+            "silk_flex_deg": 13.511443503852435,
+            "silk_rear_flex_deg": 7.3734794920684905,
+            "tail_tip_height_mm": 242.31931567192078
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.2019438979914412,
+            "tail_rear_pearls_mm": 206.25019073486328,
+            "plume_ship_mm": 334.4987630844116,
+            "plume_ship_vertical_margin_mm": 194.3497657775879,
+            "plume_flex_deg": 3.709970926948751,
+            "plume_mid_flex_deg": 3.761103430622759,
+            "plume_tip_flex_deg": 3.819962158908521,
+            "silk_flex_deg": 13.427867601620866,
+            "silk_rear_flex_deg": 7.4297747649813815,
+            "tail_tip_height_mm": 241.57606065273285
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.20193376985844225,
+            "tail_rear_pearls_mm": 206.28905296325684,
+            "plume_ship_mm": 326.62367820739746,
+            "plume_ship_vertical_margin_mm": 190.6406283378601,
+            "plume_flex_deg": 3.3946262156111398,
+            "plume_mid_flex_deg": 3.429498173305463,
+            "plume_tip_flex_deg": 3.54046142656149,
+            "silk_flex_deg": 13.33059546255613,
+            "silk_rear_flex_deg": 7.501325265405496,
+            "tail_tip_height_mm": 240.91029167175293
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.20190684881526977,
+            "tail_rear_pearls_mm": 206.33693039417267,
+            "plume_ship_mm": 319.70393657684326,
+            "plume_ship_vertical_margin_mm": 187.98112869262695,
+            "plume_flex_deg": 3.1647805316432787,
+            "plume_mid_flex_deg": 3.168735424616128,
+            "plume_tip_flex_deg": 3.302284192466683,
+            "silk_flex_deg": 13.220453539547798,
+            "silk_rear_flex_deg": 7.587288318751984,
+            "tail_tip_height_mm": 240.3550148010254
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.20186863548588008,
+            "tail_rear_pearls_mm": 206.39346539974213,
+            "plume_ship_mm": 313.5206401348114,
+            "plume_ship_vertical_margin_mm": 186.16539239883423,
+            "plume_flex_deg": 3.032405915999731,
+            "plume_mid_flex_deg": 3.002573357252408,
+            "plume_tip_flex_deg": 3.129460983114908,
+            "silk_flex_deg": 13.09861662513311,
+            "silk_rear_flex_deg": 7.686772585334158,
+            "tail_tip_height_mm": 239.93989825248718
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.2018664963543415,
+            "tail_rear_pearls_mm": 206.45801723003387,
+            "plume_ship_mm": 307.77594447135925,
+            "plume_ship_vertical_margin_mm": 184.84097719192505,
+            "plume_flex_deg": 2.999704464357591,
+            "plume_mid_flex_deg": 2.9438633990245053,
+            "plume_tip_flex_deg": 3.043485336607138,
+            "silk_flex_deg": 12.966206577883241,
+            "silk_rear_flex_deg": 7.798960149998911,
+            "tail_tip_height_mm": 239.69027400016785
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.20183308515697718,
+            "tail_rear_pearls_mm": 206.53001964092255,
+            "plume_ship_mm": 302.7362823486328,
+            "plume_ship_vertical_margin_mm": 184.52900648117065,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9284007045172427,
+            "plume_tip_flex_deg": 2.985579846597416,
+            "silk_flex_deg": 12.82442721863941,
+            "silk_rear_flex_deg": 7.922620724921992,
+            "tail_tip_height_mm": 239.62587118148804
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.20192077499814332,
+            "tail_rear_pearls_mm": 206.60878717899323,
+            "plume_ship_mm": 298.8017201423645,
+            "plume_ship_vertical_margin_mm": 185.5730414390564,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.924120737228584,
+            "plume_tip_flex_deg": 2.9286679356685195,
+            "silk_flex_deg": 12.67475984467786,
+            "silk_rear_flex_deg": 8.0567408807853,
+            "tail_tip_height_mm": 239.75996673107147
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.20194388343952596,
+            "tail_rear_pearls_mm": 206.6936045885086,
+            "plume_ship_mm": 296.1695194244385,
+            "plume_ship_vertical_margin_mm": 187.94751167297363,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9313396068510524,
+            "plume_tip_flex_deg": 2.8820582978855294,
+            "silk_flex_deg": 12.51855085703873,
+            "silk_rear_flex_deg": 8.199852980690931,
+            "tail_tip_height_mm": 240.09902775287628
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84626,
+            3.14593
+          ],
+          "silk_rear_flex_deg": [
+            2.30092,
+            5.699
+          ],
+          "plume_ship_vertical_margin_mm": [
+            187.1981,
+            254.78858
+          ],
+          "floor_mm": [
+            -0.20202,
+            -0.20183
+          ],
+          "plume_flex_deg": [
+            2.99944,
+            2.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92412,
+            3.07368
+          ],
+          "tail_tip_height_mm": [
+            258.02049,
+            267.18506
+          ],
+          "tail_rear_pearls_mm": [
+            202.9044,
+            204.93597
+          ],
+          "silk_flex_deg": [
+            2.30126,
+            5.69873
+          ],
+          "plume_ship_mm": [
+            296.35867,
+            369.86458
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.8709,
+            3.14568
+          ],
+          "silk_rear_flex_deg": [
+            7.31622,
+            10.68369
+          ],
+          "plume_ship_vertical_margin_mm": [
+            180.6879,
+            250.51737
+          ],
+          "floor_mm": [
+            -0.20216,
+            0.47574
+          ],
+          "plume_flex_deg": [
+            2.99944,
+            3.00023
+          ],
+          "plume_mid_flex_deg": [
+            2.93134,
+            3.07267
+          ],
+          "tail_tip_height_mm": [
+            228.76357,
+            247.06568
+          ],
+          "tail_rear_pearls_mm": [
+            206.19382,
+            208.27228
+          ],
+          "silk_flex_deg": [
+            15.29998,
+            18.69992
+          ],
+          "plume_ship_mm": [
+            294.02503,
+            365.96203
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84626,
+            3.13795
+          ],
+          "silk_rear_flex_deg": [
+            7.30078,
+            10.69902
+          ],
+          "plume_ship_vertical_margin_mm": [
+            187.19834,
+            254.78536
+          ],
+          "floor_mm": [
+            -0.20202,
+            -0.20179
+          ],
+          "plume_flex_deg": [
+            2.9997,
+            2.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92653,
+            3.07368
+          ],
+          "tail_tip_height_mm": [
+            242.64815,
+            264.62352
+          ],
+          "tail_rear_pearls_mm": [
+            206.19,
+            208.27626
+          ],
+          "silk_flex_deg": [
+            10.30131,
+            13.69868
+          ],
+          "plume_ship_mm": [
+            296.44257,
+            369.77425
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84791,
+            3.14568
+          ],
+          "silk_rear_flex_deg": [
+            7.30078,
+            10.69902
+          ],
+          "plume_ship_vertical_margin_mm": [
+            184.49259,
+            252.94185
+          ],
+          "floor_mm": [
+            -0.20204,
+            -0.20178
+          ],
+          "plume_flex_deg": [
+            2.99944,
+            2.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92385,
+            3.07241
+          ],
+          "tail_tip_height_mm": [
+            239.62314,
+            255.7843
+          ],
+          "tail_rear_pearls_mm": [
+            206.19002,
+            208.27629
+          ],
+          "silk_flex_deg": [
+            10.30002,
+            13.69994
+          ],
+          "plume_ship_mm": [
+            295.41767,
+            368.34183
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; plume/ship separation and tail clearance beneath pearl drapery; not a live solver"
+  },
+  "120m": {
+    "sha256": "dc581d5a5e80ad739c378fa8949ef9f95087f2983e35199345ff1ce90e5da0a3",
+    "triangles_by_section": {
+      "Jacket body": 118,
+      "Rear diagonal sash": 30,
+      "eye": 24,
+      "Front pearls": 36,
+      "Company ship": 10,
+      "White plume": 28,
+      "Rear pearls": 36,
+      "Grasping tail": 110
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_S402_procession": {
+        "frames": 65,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84681,
+            10.17408
+          ],
+          "silk_rear_flex_deg": [
+            7.29982,
+            10.69997
+          ],
+          "plume_ship_vertical_margin_mm": [
+            134.10252,
+            291.58413
+          ],
+          "floor_mm": [
+            1.14712,
+            1.14736
+          ],
+          "plume_flex_deg": [
+            2.9997,
+            9.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92412,
+            10.03838
+          ],
+          "tail_tip_height_mm": [
+            239.62587,
+            255.79143
+          ],
+          "tail_rear_pearls_mm": [
+            212.21226,
+            216.62457
+          ],
+          "silk_flex_deg": [
+            10.3001,
+            13.69977
+          ],
+          "plume_ship_mm": [
+            243.39889,
+            394.86292
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": 1.1472307378426194,
+            "tail_rear_pearls_mm": 213.35525810718536,
+            "plume_ship_mm": 305.4756820201874,
+            "plume_ship_vertical_margin_mm": 192.87943840026855,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9313396068510524,
+            "plume_tip_flex_deg": 2.8820582978855294,
+            "silk_flex_deg": 12.51855085703873,
+            "silk_rear_flex_deg": 8.199852980690931,
+            "tail_tip_height_mm": 240.09902775287628
+          },
+          {
+            "frame": 1,
+            "floor_mm": 1.1472426122054458,
+            "tail_rear_pearls_mm": 213.55220675468445,
+            "plume_ship_mm": 304.6278655529022,
+            "plume_ship_vertical_margin_mm": 196.50393724441528,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9489111222645565,
+            "plume_tip_flex_deg": 2.85312348212724,
+            "silk_flex_deg": 12.357393397345925,
+            "silk_rear_flex_deg": 8.350745519834854,
+            "tail_tip_height_mm": 240.64184725284576
+          },
+          {
+            "frame": 2,
+            "floor_mm": 1.1472246842458844,
+            "tail_rear_pearls_mm": 213.75729143619537,
+            "plume_ship_mm": 305.3722381591797,
+            "plume_ship_vertical_margin_mm": 201.25168561935425,
+            "plume_flex_deg": 2.999704464357591,
+            "plume_mid_flex_deg": 2.974547810427376,
+            "plume_tip_flex_deg": 2.8468064109186244,
+            "silk_flex_deg": 12.192764494007461,
+            "silk_rear_flex_deg": 8.50790048867403,
+            "tail_tip_height_mm": 241.38011038303375
+          },
+          {
+            "frame": 3,
+            "floor_mm": 1.147208153270185,
+            "tail_rear_pearls_mm": 213.9684408903122,
+            "plume_ship_mm": 307.65408277511597,
+            "plume_ship_vertical_margin_mm": 206.9476842880249,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 3.003355413912374,
+            "plume_tip_flex_deg": 2.864623172812014,
+            "silk_flex_deg": 12.026282048082985,
+            "silk_rear_flex_deg": 8.669623146520653,
+            "tail_tip_height_mm": 242.29812622070312
+          },
+          {
+            "frame": 4,
+            "floor_mm": 1.1472097830846906,
+            "tail_rear_pearls_mm": 214.18358385562897,
+            "plume_ship_mm": 311.18646264076233,
+            "plume_ship_vertical_margin_mm": 213.33575248718262,
+            "plume_flex_deg": 3.020508153352392,
+            "plume_mid_flex_deg": 3.051191497538205,
+            "plume_tip_flex_deg": 2.921710534225215,
+            "silk_flex_deg": 11.859520418176185,
+            "silk_rear_flex_deg": 8.834776266877915,
+            "tail_tip_height_mm": 243.37325990200043
+          },
+          {
+            "frame": 5,
+            "floor_mm": 1.1471952311694622,
+            "tail_rear_pearls_mm": 214.40045535564423,
+            "plume_ship_mm": 315.68443775177,
+            "plume_ship_vertical_margin_mm": 220.32171487808228,
+            "plume_flex_deg": 3.10409494119795,
+            "plume_mid_flex_deg": 3.1531339918913495,
+            "plume_tip_flex_deg": 3.0483682815334623,
+            "silk_flex_deg": 11.694077014779197,
+            "silk_rear_flex_deg": 9.001344090167017,
+            "tail_tip_height_mm": 244.57743763923645
+          },
+          {
+            "frame": 6,
+            "floor_mm": 1.1473348131403327,
+            "tail_rear_pearls_mm": 214.617058634758,
+            "plume_ship_mm": 321.3194012641907,
+            "plume_ship_vertical_margin_mm": 228.0626893043518,
+            "plume_flex_deg": 3.251401631027615,
+            "plume_mid_flex_deg": 3.3077316952165914,
+            "plume_tip_flex_deg": 3.2359566523235124,
+            "silk_flex_deg": 11.531639748390662,
+            "silk_rear_flex_deg": 9.167969116290417,
+            "tail_tip_height_mm": 245.8770126104355
+          },
+          {
+            "frame": 7,
+            "floor_mm": 1.1472406331449747,
+            "tail_rear_pearls_mm": 214.83120322227478,
+            "plume_ship_mm": 328.2262980937958,
+            "plume_ship_vertical_margin_mm": 236.64206266403198,
+            "plume_flex_deg": 3.4563273698086845,
+            "plume_mid_flex_deg": 3.5124920153536996,
+            "plume_tip_flex_deg": 3.4775515423242647,
+            "silk_flex_deg": 11.373784685161558,
+            "silk_rear_flex_deg": 9.333052227208686,
+            "tail_tip_height_mm": 247.23473191261292
+          },
+          {
+            "frame": 8,
+            "floor_mm": 1.1472248006612062,
+            "tail_rear_pearls_mm": 215.04084765911102,
+            "plume_ship_mm": 336.4323675632477,
+            "plume_ship_vertical_margin_mm": 246.02514505386353,
+            "plume_flex_deg": 3.710392691129999,
+            "plume_mid_flex_deg": 3.7625599684632642,
+            "plume_tip_flex_deg": 3.76713448765988,
+            "silk_flex_deg": 11.221820660091591,
+            "silk_rear_flex_deg": 9.494859408646288,
+            "tail_tip_height_mm": 248.61077964305878
+          },
+          {
+            "frame": 9,
+            "floor_mm": 1.1472085025161505,
+            "tail_rear_pearls_mm": 215.24403989315033,
+            "plume_ship_mm": 345.8109498023987,
+            "plume_ship_vertical_margin_mm": 256.0298442840576,
+            "plume_flex_deg": 3.998781207134509,
+            "plume_mid_flex_deg": 4.050714550488701,
+            "plume_tip_flex_deg": 4.096643730675629,
+            "silk_flex_deg": 11.077406555375426,
+            "silk_rear_flex_deg": 9.651850452945386,
+            "tail_tip_height_mm": 249.9641329050064
+          },
+          {
+            "frame": 10,
+            "floor_mm": 1.1471266625449061,
+            "tail_rear_pearls_mm": 215.43891727924347,
+            "plume_ship_mm": 356.0678958892822,
+            "plume_ship_vertical_margin_mm": 266.3188576698303,
+            "plume_flex_deg": 4.307901054817299,
+            "plume_mid_flex_deg": 4.364949356086185,
+            "plume_tip_flex_deg": 4.455481805987412,
+            "silk_flex_deg": 10.941984394701583,
+            "silk_rear_flex_deg": 9.802657614724682,
+            "tail_tip_height_mm": 251.25405192375183
+          },
+          {
+            "frame": 11,
+            "floor_mm": 1.1472048936411738,
+            "tail_rear_pearls_mm": 215.6236320734024,
+            "plume_ship_mm": 366.0546839237213,
+            "plume_ship_vertical_margin_mm": 276.40724182128906,
+            "plume_flex_deg": 4.624475627092337,
+            "plume_mid_flex_deg": 4.692538889058336,
+            "plume_tip_flex_deg": 4.829680122968907,
+            "silk_flex_deg": 10.816688843245931,
+            "silk_rear_flex_deg": 9.945671530660993,
+            "tail_tip_height_mm": 252.44206190109253
+          },
+          {
+            "frame": 12,
+            "floor_mm": 1.1472695041447878,
+            "tail_rear_pearls_mm": 215.79663455486298,
+            "plume_ship_mm": 373.4719157218933,
+            "plume_ship_vertical_margin_mm": 282.57787227630615,
+            "plume_flex_deg": 4.938840633170874,
+            "plume_mid_flex_deg": 5.020596716875457,
+            "plume_tip_flex_deg": 5.2033153762307,
+            "silk_flex_deg": 10.702680179393724,
+            "silk_rear_flex_deg": 10.079512502541979,
+            "tail_tip_height_mm": 253.49217653274536
+          },
+          {
+            "frame": 13,
+            "floor_mm": 1.1471796315163374,
+            "tail_rear_pearls_mm": 215.95638990402222,
+            "plume_ship_mm": 380.27822971343994,
+            "plume_ship_vertical_margin_mm": 282.33182430267334,
+            "plume_flex_deg": 5.249456292281898,
+            "plume_mid_flex_deg": 5.339516605356747,
+            "plume_tip_flex_deg": 5.560192760363866,
+            "silk_flex_deg": 10.601208327763075,
+            "silk_rear_flex_deg": 10.2030040302831,
+            "tail_tip_height_mm": 254.37304377555847
+          },
+          {
+            "frame": 14,
+            "floor_mm": 1.1472526239231229,
+            "tail_rear_pearls_mm": 216.10145270824432,
+            "plume_ship_mm": 386.03898882865906,
+            "plume_ship_vertical_margin_mm": 282.1275591850281,
+            "plume_flex_deg": 5.561178442038464,
+            "plume_mid_flex_deg": 5.6458565660473425,
+            "plume_tip_flex_deg": 5.886882842799691,
+            "silk_flex_deg": 10.513305500692304,
+            "silk_rear_flex_deg": 10.314921802475638,
+            "tail_tip_height_mm": 255.059152841568
+          },
+          {
+            "frame": 15,
+            "floor_mm": 1.1472968617454171,
+            "tail_rear_pearls_mm": 216.23073518276215,
+            "plume_ship_mm": 390.3820812702179,
+            "plume_ship_vertical_margin_mm": 281.9669842720032,
+            "plume_flex_deg": 5.885419474770016,
+            "plume_mid_flex_deg": 5.943275872795079,
+            "plume_tip_flex_deg": 6.176134097073738,
+            "silk_flex_deg": 10.439615443510682,
+            "silk_rear_flex_deg": 10.414283979426399,
+            "tail_tip_height_mm": 255.53107261657715
+          },
+          {
+            "frame": 16,
+            "floor_mm": 1.1472580954432487,
+            "tail_rear_pearls_mm": 216.34308993816376,
+            "plume_ship_mm": 393.0320143699646,
+            "plume_ship_vertical_margin_mm": 281.8516492843628,
+            "plume_flex_deg": 6.23657017217095,
+            "plume_mid_flex_deg": 6.243597583053247,
+            "plume_tip_flex_deg": 6.4306828677222425,
+            "silk_flex_deg": 10.381042302509593,
+            "silk_rear_flex_deg": 10.499952480864929,
+            "tail_tip_height_mm": 255.77673316001892
+          },
+          {
+            "frame": 17,
+            "floor_mm": 1.147284172475338,
+            "tail_rear_pearls_mm": 216.43762290477753,
+            "plume_ship_mm": 393.8267230987549,
+            "plume_ship_vertical_margin_mm": 281.7825675010681,
+            "plume_flex_deg": 6.626915056350355,
+            "plume_mid_flex_deg": 6.563030589495933,
+            "plume_tip_flex_deg": 6.662037596609854,
+            "silk_flex_deg": 10.337994181491942,
+            "silk_rear_flex_deg": 10.570999254837755,
+            "tail_tip_height_mm": 255.79142570495605
+          },
+          {
+            "frame": 18,
+            "floor_mm": 1.1473320191726089,
+            "tail_rear_pearls_mm": 216.51357412338257,
+            "plume_ship_mm": 392.7130103111267,
+            "plume_ship_vertical_margin_mm": 281.76063299179077,
+            "plume_flex_deg": 7.061500783331226,
+            "plume_mid_flex_deg": 6.917517834306419,
+            "plume_tip_flex_deg": 6.892679851389667,
+            "silk_flex_deg": 10.310893698412622,
+            "silk_rear_flex_deg": 10.627201466423205,
+            "tail_tip_height_mm": 255.5781900882721
+          },
+          {
+            "frame": 19,
+            "floor_mm": 1.1472043115645647,
+            "tail_rear_pearls_mm": 216.57030284404755,
+            "plume_ship_mm": 389.7237479686737,
+            "plume_ship_vertical_margin_mm": 280.54994344711304,
+            "plume_flex_deg": 7.534247630978604,
+            "plume_mid_flex_deg": 7.31739339369893,
+            "plume_tip_flex_deg": 7.149567961828901,
+            "silk_flex_deg": 10.300095169334833,
+            "silk_rear_flex_deg": 10.667615695742171,
+            "tail_tip_height_mm": 255.14742732048035
+          },
+          {
+            "frame": 20,
+            "floor_mm": 1.1473068734630942,
+            "tail_rear_pearls_mm": 216.60742163658142,
+            "plume_ship_mm": 384.95010137557983,
+            "plume_ship_vertical_margin_mm": 266.98410511016846,
+            "plume_flex_deg": 8.02752047774234,
+            "plume_mid_flex_deg": 7.761508515232438,
+            "plume_tip_flex_deg": 7.457238101860357,
+            "silk_flex_deg": 10.305800084839086,
+            "silk_rear_flex_deg": 10.691835546539036,
+            "tail_tip_height_mm": 254.5168697834015
+          },
+          {
+            "frame": 21,
+            "floor_mm": 1.14726391620934,
+            "tail_rear_pearls_mm": 216.62457287311554,
+            "plume_ship_mm": 378.51494550704956,
+            "plume_ship_vertical_margin_mm": 250.98949670791626,
+            "plume_flex_deg": 8.513239135284042,
+            "plume_mid_flex_deg": 8.235695252134219,
+            "plume_tip_flex_deg": 7.829232402174053,
+            "silk_flex_deg": 10.327678888297928,
+            "silk_rear_flex_deg": 10.699970301840521,
+            "tail_tip_height_mm": 253.71026992797852
+          },
+          {
+            "frame": 22,
+            "floor_mm": 1.147138886153698,
+            "tail_rear_pearls_mm": 216.6215479373932,
+            "plume_ship_mm": 370.5593943595886,
+            "plume_ship_vertical_margin_mm": 233.2819104194641,
+            "plume_flex_deg": 8.95885519088766,
+            "plume_mid_flex_deg": 8.713429418536176,
+            "plume_tip_flex_deg": 8.26076802280369,
+            "silk_flex_deg": 10.365704258954683,
+            "silk_rear_flex_deg": 10.691542702178372,
+            "tail_tip_height_mm": 252.75719165802002
+          },
+          {
+            "frame": 23,
+            "floor_mm": 1.1472367914393544,
+            "tail_rear_pearls_mm": 216.59857034683228,
+            "plume_ship_mm": 361.2469732761383,
+            "plume_ship_vertical_margin_mm": 214.69348669052124,
+            "plume_flex_deg": 9.331037321403532,
+            "plume_mid_flex_deg": 9.160274054416751,
+            "plume_tip_flex_deg": 8.728970660218895,
+            "silk_flex_deg": 10.419474923195608,
+            "silk_rear_flex_deg": 10.66702829947355,
+            "tail_tip_height_mm": 251.6915500164032
+          },
+          {
+            "frame": 24,
+            "floor_mm": 1.1472703190520406,
+            "tail_rear_pearls_mm": 216.55556559562683,
+            "plume_ship_mm": 350.7815897464752,
+            "plume_ship_vertical_margin_mm": 196.13319635391235,
+            "plume_flex_deg": 9.602443425810451,
+            "plume_mid_flex_deg": 9.539648374128646,
+            "plume_tip_flex_deg": 9.195276212592127,
+            "silk_flex_deg": 10.488450442302629,
+            "silk_rear_flex_deg": 10.626242678618466,
+            "tail_tip_height_mm": 250.55018067359924
+          },
+          {
+            "frame": 25,
+            "floor_mm": 1.1473024496808648,
+            "tail_rear_pearls_mm": 216.49301052093506,
+            "plume_ship_mm": 339.43650126457214,
+            "plume_ship_vertical_margin_mm": 178.55209112167358,
+            "plume_flex_deg": 9.75457564428873,
+            "plume_mid_flex_deg": 9.817515837490397,
+            "plume_tip_flex_deg": 9.614105973818248,
+            "silk_flex_deg": 10.572037443591597,
+            "silk_rear_flex_deg": 10.569887641550336,
+            "tail_tip_height_mm": 249.37152862548828
+          },
+          {
+            "frame": 26,
+            "floor_mm": 1.147362869232893,
+            "tail_rear_pearls_mm": 216.41124784946442,
+            "plume_ship_mm": 325.1868188381195,
+            "plume_ship_vertical_margin_mm": 162.90169954299927,
+            "plume_flex_deg": 9.781530985848185,
+            "plume_mid_flex_deg": 9.968496315319884,
+            "plume_tip_flex_deg": 9.939760001934347,
+            "silk_flex_deg": 10.66930616756175,
+            "silk_rear_flex_deg": 10.498534362838505,
+            "tail_tip_height_mm": 248.19479882717133
+          },
+          {
+            "frame": 27,
+            "floor_mm": 1.1472541373223066,
+            "tail_rear_pearls_mm": 216.3109928369522,
+            "plume_ship_mm": 307.96822905540466,
+            "plume_ship_vertical_margin_mm": 150.08622407913208,
+            "plume_flex_deg": 9.690984875568619,
+            "plume_mid_flex_deg": 9.978475221697272,
+            "plume_tip_flex_deg": 10.132709430892623,
+            "silk_flex_deg": 10.779449798117374,
+            "silk_rear_flex_deg": 10.4125525264718,
+            "tail_tip_height_mm": 247.05758690834045
+          },
+          {
+            "frame": 28,
+            "floor_mm": 1.1472516926005483,
+            "tail_rear_pearls_mm": 216.19300544261932,
+            "plume_ship_mm": 290.81228375434875,
+            "plume_ship_vertical_margin_mm": 140.8538818359375,
+            "plume_flex_deg": 9.510444192784965,
+            "plume_mid_flex_deg": 9.856153363851513,
+            "plume_tip_flex_deg": 10.174081594242683,
+            "silk_flex_deg": 10.901361844612932,
+            "silk_rear_flex_deg": 10.31317412782176,
+            "tail_tip_height_mm": 245.99522352218628
+          },
+          {
+            "frame": 29,
+            "floor_mm": 1.147255301475525,
+            "tail_rear_pearls_mm": 216.05822443962097,
+            "plume_ship_mm": 274.6443748474121,
+            "plume_ship_vertical_margin_mm": 135.44905185699463,
+            "plume_flex_deg": 9.317592094022363,
+            "plume_mid_flex_deg": 9.669776284422083,
+            "plume_tip_flex_deg": 10.10800634421198,
+            "silk_flex_deg": 11.033800066393127,
+            "silk_rear_flex_deg": 10.20092936032271,
+            "tail_tip_height_mm": 245.03947794437408
+          },
+          {
+            "frame": 30,
+            "floor_mm": 1.1472527403384447,
+            "tail_rear_pearls_mm": 215.90781211853027,
+            "plume_ship_mm": 260.5195641517639,
+            "plume_ship_vertical_margin_mm": 134.10252332687378,
+            "plume_flex_deg": 9.151802058524996,
+            "plume_mid_flex_deg": 9.455412504868526,
+            "plume_tip_flex_deg": 9.95189468676852,
+            "silk_flex_deg": 11.175479534120347,
+            "silk_rear_flex_deg": 10.077256832568581,
+            "tail_tip_height_mm": 244.21657621860504
+          },
+          {
+            "frame": 31,
+            "floor_mm": 1.1473208433017135,
+            "tail_rear_pearls_mm": 215.7430201768875,
+            "plume_ship_mm": 249.7236579656601,
+            "plume_ship_vertical_margin_mm": 136.93547248840332,
+            "plume_flex_deg": 9.039647791032449,
+            "plume_mid_flex_deg": 9.245497739785584,
+            "plume_tip_flex_deg": 9.72585384505518,
+            "silk_flex_deg": 11.325224601483706,
+            "silk_rear_flex_deg": 9.94307093613451,
+            "tail_tip_height_mm": 243.5474842786789
+          },
+          {
+            "frame": 32,
+            "floor_mm": 1.1471821926534176,
+            "tail_rear_pearls_mm": 215.56532382965088,
+            "plume_ship_mm": 243.63094568252563,
+            "plume_ship_vertical_margin_mm": 143.89777183532715,
+            "plume_flex_deg": 8.999864500438063,
+            "plume_mid_flex_deg": 9.073128524570205,
+            "plume_tip_flex_deg": 9.461211335473866,
+            "silk_flex_deg": 11.481355895721027,
+            "silk_rear_flex_deg": 9.800019454157765,
+            "tail_tip_height_mm": 243.04643273353577
+          },
+          {
+            "frame": 33,
+            "floor_mm": 1.1471840552985668,
+            "tail_rear_pearls_mm": 215.37619829177856,
+            "plume_ship_mm": 243.39888989925385,
+            "plume_ship_vertical_margin_mm": 154.75893020629883,
+            "plume_flex_deg": 9.039647791032449,
+            "plume_mid_flex_deg": 8.967421101880502,
+            "plume_tip_flex_deg": 9.19689496742542,
+            "silk_flex_deg": 11.64260727051492,
+            "silk_rear_flex_deg": 9.649090202747054,
+            "tail_tip_height_mm": 242.72066354751587
+          },
+          {
+            "frame": 34,
+            "floor_mm": 1.1472165351733565,
+            "tail_rear_pearls_mm": 215.1775062084198,
+            "plume_ship_mm": 249.59078431129456,
+            "plume_ship_vertical_margin_mm": 169.12037134170532,
+            "plume_flex_deg": 9.151887435889622,
+            "plume_mid_flex_deg": 8.946340576780903,
+            "plume_tip_flex_deg": 8.975455965665375,
+            "silk_flex_deg": 11.8071755559245,
+            "silk_rear_flex_deg": 9.491888276357333,
+            "tail_tip_height_mm": 242.5701767206192
+          },
+          {
+            "frame": 35,
+            "floor_mm": 1.147267990745604,
+            "tail_rear_pearls_mm": 214.97103571891785,
+            "plume_ship_mm": 261.94414496421814,
+            "plume_ship_vertical_margin_mm": 186.42443418502808,
+            "plume_flex_deg": 9.317760287430673,
+            "plume_mid_flex_deg": 9.013261062721396,
+            "plume_tip_flex_deg": 8.834776266877915,
+            "silk_flex_deg": 11.973615313166663,
+            "silk_rear_flex_deg": 9.33019720813562,
+            "tail_tip_height_mm": 242.58825182914734
+          },
+          {
+            "frame": 36,
+            "floor_mm": 1.1472268961369991,
+            "tail_rear_pearls_mm": 214.75861966609955,
+            "plume_ship_mm": 279.43670749664307,
+            "plume_ship_vertical_margin_mm": 205.97684383392334,
+            "plume_flex_deg": 9.510444192784965,
+            "plume_mid_flex_deg": 9.156252780542905,
+            "plume_tip_flex_deg": 8.800212948356712,
+            "silk_flex_deg": 12.14042987703953,
+            "silk_rear_flex_deg": 9.16497749343395,
+            "tail_tip_height_mm": 242.76116490364075
+          },
+          {
+            "frame": 37,
+            "floor_mm": 1.1471951147541404,
+            "tail_rear_pearls_mm": 214.54249322414398,
+            "plume_ship_mm": 300.5862832069397,
+            "plume_ship_vertical_margin_mm": 226.97490453720093,
+            "plume_flex_deg": 9.699956329043431,
+            "plume_mid_flex_deg": 9.350750101121836,
+            "plume_tip_flex_deg": 8.877946477526981,
+            "silk_flex_deg": 12.305756313446981,
+            "silk_rear_flex_deg": 8.998384056935462,
+            "tail_tip_height_mm": 243.06954443454742
+          },
+          {
+            "frame": 38,
+            "floor_mm": 1.1472190963104367,
+            "tail_rear_pearls_mm": 214.32454884052277,
+            "plume_ship_mm": 323.7794041633606,
+            "plume_ship_vertical_margin_mm": 248.5406994819641,
+            "plume_flex_deg": 9.858617354594596,
+            "plume_mid_flex_deg": 9.56556979580249,
+            "plume_tip_flex_deg": 9.052986296707838,
+            "silk_flex_deg": 12.468208093987505,
+            "silk_rear_flex_deg": 8.831849530818566,
+            "tail_tip_height_mm": 243.48853528499603
+          },
+          {
+            "frame": 39,
+            "floor_mm": 1.1471858015283942,
+            "tail_rear_pearls_mm": 214.10715579986572,
+            "plume_ship_mm": 347.49943017959595,
+            "plume_ship_vertical_margin_mm": 269.758939743042,
+            "plume_flex_deg": 9.963384772499776,
+            "plume_mid_flex_deg": 9.768142961301315,
+            "plume_tip_flex_deg": 9.29401598855477,
+            "silk_flex_deg": 12.626155364770403,
+            "silk_rear_flex_deg": 8.666730561407153,
+            "tail_tip_height_mm": 243.98937821388245
+          },
+          {
+            "frame": 40,
+            "floor_mm": 1.1473455233499408,
+            "tail_rear_pearls_mm": 213.8923555612564,
+            "plume_ship_mm": 370.4437017440796,
+            "plume_ship_vertical_margin_mm": 289.45571184158325,
+            "plume_flex_deg": 9.999970680788948,
+            "plume_mid_flex_deg": 9.929347378544662,
+            "plume_tip_flex_deg": 9.56139057380409,
+            "silk_flex_deg": 12.778108290782969,
+            "silk_rear_flex_deg": 8.50495326204717,
+            "tail_tip_height_mm": 244.54070627689362
+          },
+          {
+            "frame": 41,
+            "floor_mm": 1.1472963960841298,
+            "tail_rear_pearls_mm": 213.6823534965515,
+            "plume_ship_mm": 390.01792669296265,
+            "plume_ship_vertical_margin_mm": 289.8409366607666,
+            "plume_flex_deg": 9.963384772499776,
+            "plume_mid_flex_deg": 10.02681503177439,
+            "plume_tip_flex_deg": 9.814322724053417,
+            "silk_flex_deg": 12.922457508702019,
+            "silk_rear_flex_deg": 8.34802454322425,
+            "tail_tip_height_mm": 245.1092004776001
+          },
+          {
+            "frame": 42,
+            "floor_mm": 1.1471696197986603,
+            "tail_rear_pearls_mm": 213.47931027412415,
+            "plume_ship_mm": 394.6412205696106,
+            "plume_ship_vertical_margin_mm": 290.19564390182495,
+            "plume_flex_deg": 9.8497107879169,
+            "plume_mid_flex_deg": 10.038375980718284,
+            "plume_tip_flex_deg": 10.008117388921482,
+            "silk_flex_deg": 13.058012858064677,
+            "silk_rear_flex_deg": 8.197178107857225,
+            "tail_tip_height_mm": 245.66146731376648
+          },
+          {
+            "frame": 43,
+            "floor_mm": 1.1472286423668265,
+            "tail_rear_pearls_mm": 213.28531205654144,
+            "plume_ship_mm": 394.6303725242615,
+            "plume_ship_vertical_margin_mm": 290.51631689071655,
+            "plume_flex_deg": 9.598281279284976,
+            "plume_mid_flex_deg": 9.881880125134012,
+            "plume_tip_flex_deg": 10.035876985255706,
+            "silk_flex_deg": 13.183258890648846,
+            "silk_rear_flex_deg": 8.054115526823077,
+            "tail_tip_height_mm": 246.16597592830658
+          },
+          {
+            "frame": 44,
+            "floor_mm": 1.1472190963104367,
+            "tail_rear_pearls_mm": 213.10226619243622,
+            "plume_ship_mm": 394.6300745010376,
+            "plume_ship_vertical_margin_mm": 290.8000946044922,
+            "plume_flex_deg": 9.230485837763544,
+            "plume_mid_flex_deg": 9.560079177483447,
+            "plume_tip_flex_deg": 9.869818864833416,
+            "silk_flex_deg": 13.297247063933543,
+            "silk_rear_flex_deg": 7.920247234185412,
+            "tail_tip_height_mm": 246.59313261508942
+          },
+          {
+            "frame": 45,
+            "floor_mm": 1.147115952335298,
+            "tail_rear_pearls_mm": 212.93209493160248,
+            "plume_ship_mm": 394.64080333709717,
+            "plume_ship_vertical_margin_mm": 291.0442352294922,
+            "plume_flex_deg": 8.79344423088923,
+            "plume_mid_flex_deg": 9.11156114525622,
+            "plume_tip_flex_deg": 9.521807066242927,
+            "silk_flex_deg": 13.398683057071048,
+            "silk_rear_flex_deg": 7.796850475319023,
+            "tail_tip_height_mm": 246.9175010919571
+          },
+          {
+            "frame": 46,
+            "floor_mm": 1.147260656580329,
+            "tail_rear_pearls_mm": 212.77673542499542,
+            "plume_ship_mm": 394.66261863708496,
+            "plume_ship_vertical_margin_mm": 291.2461757659912,
+            "plume_flex_deg": 8.33055206555371,
+            "plume_mid_flex_deg": 8.584077588487183,
+            "plume_tip_flex_deg": 9.02203614825757,
+            "silk_flex_deg": 13.486628572824133,
+            "silk_rear_flex_deg": 7.6849378257683645,
+            "tail_tip_height_mm": 247.11865186691284
+          },
+          {
+            "frame": 47,
+            "floor_mm": 1.147258561104536,
+            "tail_rear_pearls_mm": 212.63760328292847,
+            "plume_ship_mm": 394.69602704048157,
+            "plume_ship_vertical_margin_mm": 291.4044260978699,
+            "plume_flex_deg": 7.875020282822526,
+            "plume_mid_flex_deg": 8.026349100299683,
+            "plume_tip_flex_deg": 8.415318128248154,
+            "silk_flex_deg": 13.56030155453283,
+            "silk_rear_flex_deg": 7.585636266746487,
+            "tail_tip_height_mm": 247.18165397644043
+          },
+          {
+            "frame": 48,
+            "floor_mm": 1.147247850894928,
+            "tail_rear_pearls_mm": 212.5161737203598,
+            "plume_ship_mm": 394.74084973335266,
+            "plume_ship_vertical_margin_mm": 291.51737689971924,
+            "plume_flex_deg": 7.444413567920011,
+            "plume_mid_flex_deg": 7.480413787487856,
+            "plume_tip_flex_deg": 7.755249500631768,
+            "silk_flex_deg": 13.618954096483021,
+            "silk_rear_flex_deg": 7.499967765307956,
+            "tail_tip_height_mm": 247.0979392528534
+          },
+          {
+            "frame": 49,
+            "floor_mm": 1.147263334132731,
+            "tail_rear_pearls_mm": 212.41377294063568,
+            "plume_ship_mm": 394.7966694831848,
+            "plume_ship_vertical_margin_mm": 291.5841341018677,
+            "plume_flex_deg": 7.039618137890974,
+            "plume_mid_flex_deg": 6.974344581314101,
+            "plume_tip_flex_deg": 7.095688868334902,
+            "silk_flex_deg": 13.66191854768334,
+            "silk_rear_flex_deg": 7.428825368686749,
+            "tail_tip_height_mm": 246.86625599861145
+          },
+          {
+            "frame": 50,
+            "floor_mm": 1.1472671758383512,
+            "tail_rear_pearls_mm": 212.33145892620087,
+            "plume_ship_mm": 394.86292004585266,
+            "plume_ship_vertical_margin_mm": 279.4477343559265,
+            "plume_flex_deg": 6.649212208895862,
+            "plume_mid_flex_deg": 6.5172909470584734,
+            "plume_tip_flex_deg": 6.481868305362318,
+            "silk_flex_deg": 13.689054035482155,
+            "silk_rear_flex_deg": 7.372735855222605,
+            "tail_tip_height_mm": 246.4917004108429
+          },
+          {
+            "frame": 51,
+            "floor_mm": 1.1471464531496167,
+            "tail_rear_pearls_mm": 212.27000653743744,
+            "plume_ship_mm": 394.8211967945099,
+            "plume_ship_vertical_margin_mm": 263.59105110168457,
+            "plume_flex_deg": 6.25650237171634,
+            "plume_mid_flex_deg": 6.102282676672975,
+            "plume_tip_flex_deg": 5.94222188922878,
+            "silk_flex_deg": 13.699767187195318,
+            "silk_rear_flex_deg": 7.3321500174007435,
+            "tail_tip_height_mm": 245.98640203475952
+          },
+          {
+            "frame": 52,
+            "floor_mm": 1.1471632169559598,
+            "tail_rear_pearls_mm": 212.23020553588867,
+            "plume_ship_mm": 386.11260056495667,
+            "plume_ship_vertical_margin_mm": 248.43144416809082,
+            "plume_flex_deg": 5.848048094726291,
+            "plume_mid_flex_deg": 5.711763622669734,
+            "plume_tip_flex_deg": 5.48347991758769,
+            "silk_flex_deg": 13.694096422636916,
+            "silk_rear_flex_deg": 7.307861010938532,
+            "tail_tip_height_mm": 245.36897242069244
+          },
+          {
+            "frame": 53,
+            "floor_mm": 1.1472632177174091,
+            "tail_rear_pearls_mm": 212.21226453781128,
+            "plume_ship_mm": 377.21964716911316,
+            "plume_ship_vertical_margin_mm": 234.6348762512207,
+            "plume_flex_deg": 5.417688120407543,
+            "plume_mid_flex_deg": 5.327185125697112,
+            "plume_tip_flex_deg": 5.093824882514456,
+            "silk_flex_deg": 13.672250916350277,
+            "silk_rear_flex_deg": 7.299819316964488,
+            "tail_tip_height_mm": 244.66320872306824
+          },
+          {
+            "frame": 54,
+            "floor_mm": 1.1471250327304006,
+            "tail_rear_pearls_mm": 212.21651136875153,
+            "plume_ship_mm": 368.4927225112915,
+            "plume_ship_vertical_margin_mm": 222.67937660217285,
+            "plume_flex_deg": 4.970759387822813,
+            "plume_mid_flex_deg": 4.935510489063669,
+            "plume_tip_flex_deg": 4.750079817721109,
+            "silk_flex_deg": 13.634211031541536,
+            "silk_rear_flex_deg": 7.308290459082596,
+            "tail_tip_height_mm": 243.8976913690567
+          },
+          {
+            "frame": 55,
+            "floor_mm": 1.1472383048385382,
+            "tail_rear_pearls_mm": 212.24285662174225,
+            "plume_ship_mm": 360.25470495224,
+            "plume_ship_vertical_margin_mm": 212.83721923828125,
+            "plume_flex_deg": 4.521932289535642,
+            "plume_mid_flex_deg": 4.536279528774077,
+            "plume_tip_flex_deg": 4.429930068302394,
+            "silk_flex_deg": 13.5804770795674,
+            "silk_rear_flex_deg": 7.332897069341213,
+            "tail_tip_height_mm": 243.10503900051117
+          },
+          {
+            "frame": 56,
+            "floor_mm": 1.1472591431811452,
+            "tail_rear_pearls_mm": 212.29103207588196,
+            "plume_ship_mm": 352.7623414993286,
+            "plume_ship_vertical_margin_mm": 205.16419410705566,
+            "plume_flex_deg": 4.093585086587932,
+            "plume_mid_flex_deg": 4.138282271403319,
+            "plume_tip_flex_deg": 4.120271489448818,
+            "silk_flex_deg": 13.511443503852435,
+            "silk_rear_flex_deg": 7.3734794920684905,
+            "tail_tip_height_mm": 242.31931567192078
+          },
+          {
+            "frame": 57,
+            "floor_mm": 1.1471450561657548,
+            "tail_rear_pearls_mm": 212.36038208007812,
+            "plume_ship_mm": 344.1181182861328,
+            "plume_ship_vertical_margin_mm": 199.51248168945312,
+            "plume_flex_deg": 3.709970926948751,
+            "plume_mid_flex_deg": 3.761103430622759,
+            "plume_tip_flex_deg": 3.819962158908521,
+            "silk_flex_deg": 13.427867601620866,
+            "silk_rear_flex_deg": 7.4297747649813815,
+            "tail_tip_height_mm": 241.57606065273285
+          },
+          {
+            "frame": 58,
+            "floor_mm": 1.1471799807623029,
+            "tail_rear_pearls_mm": 212.45037019252777,
+            "plume_ship_mm": 335.9856903553009,
+            "plume_ship_vertical_margin_mm": 195.56719064712524,
+            "plume_flex_deg": 3.3946262156111398,
+            "plume_mid_flex_deg": 3.429498173305463,
+            "plume_tip_flex_deg": 3.54046142656149,
+            "silk_flex_deg": 13.33059546255613,
+            "silk_rear_flex_deg": 7.501325265405496,
+            "tail_tip_height_mm": 240.91029167175293
+          },
+          {
+            "frame": 59,
+            "floor_mm": 1.1472171172499657,
+            "tail_rear_pearls_mm": 212.55998313426971,
+            "plume_ship_mm": 328.89530062675476,
+            "plume_ship_vertical_margin_mm": 192.9086446762085,
+            "plume_flex_deg": 3.1647805316432787,
+            "plume_mid_flex_deg": 3.168735424616128,
+            "plume_tip_flex_deg": 3.302284192466683,
+            "silk_flex_deg": 13.220453539547798,
+            "silk_rear_flex_deg": 7.587288318751984,
+            "tail_tip_height_mm": 240.3550148010254
+          },
+          {
+            "frame": 60,
+            "floor_mm": 1.1472294572740793,
+            "tail_rear_pearls_mm": 212.68798410892487,
+            "plume_ship_mm": 322.5928843021393,
+            "plume_ship_vertical_margin_mm": 191.09392166137695,
+            "plume_flex_deg": 3.032405915999731,
+            "plume_mid_flex_deg": 3.002573357252408,
+            "plume_tip_flex_deg": 3.129460983114908,
+            "silk_flex_deg": 13.09861662513311,
+            "silk_rear_flex_deg": 7.686772585334158,
+            "tail_tip_height_mm": 239.93989825248718
+          },
+          {
+            "frame": 61,
+            "floor_mm": 1.147242495790124,
+            "tail_rear_pearls_mm": 212.83318102359772,
+            "plume_ship_mm": 316.75252318382263,
+            "plume_ship_vertical_margin_mm": 189.7704005241394,
+            "plume_flex_deg": 2.999704464357591,
+            "plume_mid_flex_deg": 2.9438633990245053,
+            "plume_tip_flex_deg": 3.043485336607138,
+            "silk_flex_deg": 12.966206577883241,
+            "silk_rear_flex_deg": 7.798960149998911,
+            "tail_tip_height_mm": 239.69027400016785
+          },
+          {
+            "frame": 62,
+            "floor_mm": 1.1473121121525764,
+            "tail_rear_pearls_mm": 212.99386024475098,
+            "plume_ship_mm": 311.70010566711426,
+            "plume_ship_vertical_margin_mm": 189.45932388305664,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9284007045172427,
+            "plume_tip_flex_deg": 2.985579846597416,
+            "silk_flex_deg": 12.82442721863941,
+            "silk_rear_flex_deg": 7.922620724921992,
+            "tail_tip_height_mm": 239.62587118148804
+          },
+          {
+            "frame": 63,
+            "floor_mm": 1.1472378391772509,
+            "tail_rear_pearls_mm": 213.16851675510406,
+            "plume_ship_mm": 307.87530541419983,
+            "plume_ship_vertical_margin_mm": 190.50413370132446,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.924120737228584,
+            "plume_tip_flex_deg": 2.9286679356685195,
+            "silk_flex_deg": 12.67475984467786,
+            "silk_rear_flex_deg": 8.0567408807853,
+            "tail_tip_height_mm": 239.75996673107147
+          },
+          {
+            "frame": 64,
+            "floor_mm": 1.1472307378426194,
+            "tail_rear_pearls_mm": 213.35525810718536,
+            "plume_ship_mm": 305.4756820201874,
+            "plume_ship_vertical_margin_mm": 192.87943840026855,
+            "plume_flex_deg": 2.9999652922065208,
+            "plume_mid_flex_deg": 2.9313396068510524,
+            "plume_tip_flex_deg": 2.8820582978855294,
+            "silk_flex_deg": 12.51855085703873,
+            "silk_rear_flex_deg": 8.199852980690931,
+            "tail_tip_height_mm": 240.09902775287628
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84626,
+            3.14593
+          ],
+          "silk_rear_flex_deg": [
+            2.30092,
+            5.699
+          ],
+          "plume_ship_vertical_margin_mm": [
+            192.18719,
+            264.31251
+          ],
+          "floor_mm": [
+            1.14714,
+            1.14734
+          ],
+          "plume_flex_deg": [
+            2.99944,
+            2.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92412,
+            3.07368
+          ],
+          "tail_tip_height_mm": [
+            258.02049,
+            267.18506
+          ],
+          "tail_rear_pearls_mm": [
+            204.94963,
+            209.66297
+          ],
+          "silk_flex_deg": [
+            2.30126,
+            5.69873
+          ],
+          "plume_ship_mm": [
+            306.06437,
+            378.55664
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.8709,
+            3.14568
+          ],
+          "silk_rear_flex_deg": [
+            7.31622,
+            10.68369
+          ],
+          "plume_ship_vertical_margin_mm": [
+            185.51534,
+            260.00661
+          ],
+          "floor_mm": [
+            1.14708,
+            1.82492
+          ],
+          "plume_flex_deg": [
+            2.99944,
+            3.00023
+          ],
+          "plume_mid_flex_deg": [
+            2.93134,
+            3.07267
+          ],
+          "tail_tip_height_mm": [
+            228.76357,
+            247.06568
+          ],
+          "tail_rear_pearls_mm": [
+            212.22438,
+            216.61475
+          ],
+          "silk_flex_deg": [
+            15.29998,
+            18.69992
+          ],
+          "plume_ship_mm": [
+            303.24581,
+            374.38849
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84626,
+            3.13795
+          ],
+          "silk_rear_flex_deg": [
+            7.30078,
+            10.69902
+          ],
+          "plume_ship_vertical_margin_mm": [
+            192.18743,
+            264.31245
+          ],
+          "floor_mm": [
+            1.14714,
+            1.14733
+          ],
+          "plume_flex_deg": [
+            2.9997,
+            2.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92653,
+            3.07368
+          ],
+          "tail_tip_height_mm": [
+            242.64815,
+            264.62352
+          ],
+          "tail_rear_pearls_mm": [
+            212.21119,
+            216.62574
+          ],
+          "silk_flex_deg": [
+            10.30131,
+            13.69868
+          ],
+          "plume_ship_mm": [
+            306.53659,
+            378.55661
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Grasping tail/Rear pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Front pearls": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Grasping tail/Jacket body": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/Company ship": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "White plume/eye": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Company ship/Rear diagonal sash": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "plume_tip_flex_deg": [
+            2.84791,
+            3.14568
+          ],
+          "silk_rear_flex_deg": [
+            7.30078,
+            10.69902
+          ],
+          "plume_ship_vertical_margin_mm": [
+            189.42273,
+            262.41964
+          ],
+          "floor_mm": [
+            1.1471,
+            1.14733
+          ],
+          "plume_flex_deg": [
+            2.99944,
+            2.99997
+          ],
+          "plume_mid_flex_deg": [
+            2.92385,
+            3.07241
+          ],
+          "tail_tip_height_mm": [
+            239.62314,
+            255.7843
+          ],
+          "tail_rear_pearls_mm": [
+            212.21124,
+            216.62578
+          ],
+          "silk_flex_deg": [
+            10.30002,
+            13.69994
+          ],
+          "plume_ship_mm": [
+            305.4454,
+            376.51411
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; plume/ship separation and tail clearance beneath pearl drapery; not a live solver"
+  }
+}

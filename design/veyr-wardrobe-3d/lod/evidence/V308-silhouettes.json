@@ -1,0 +1,271 @@
+{
+ "10m": {
+  "sha256": "175dcf7ce3f88917e0d41d6a5d6eeb2eb1468ec7838e65d598583edba92e1495",
+  "contact_source": "production/poses/V308.json",
+  "section_triangles": {
+   "Bird apron": 692,
+   "Birds and posy": 334,
+   "Fitted jacket": 724,
+   "Left wedding ribbon": 112,
+   "Muzzle and lips": 512,
+   "Right ear wreath": 312,
+   "Right wedding ribbon": 112,
+   "Short tail": 286,
+   "boot": 824,
+   "dress panel": 1920,
+   "paw": 1184,
+   "sleeve": 1144,
+   "stocking": 520,
+   "wedding ribbon": 224
+  },
+  "clips": {
+   "action_V308_train": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.002,
+     -0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0009,
+     -0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0022,
+     2.1803
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0009,
+     -0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0017,
+     -0.0002
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "1f0f09e4608a6dfbc648c5ac17f65cf6f33201c150570ce9d2934ed939d445cc",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Bird apron": 126,
+   "Birds and posy": 16,
+   "Fitted jacket": 476,
+   "Left wedding ribbon": 18,
+   "Muzzle and lips": 118,
+   "Right ear wreath": 144,
+   "Right wedding ribbon": 19,
+   "Short tail": 72,
+   "boot": 320,
+   "dress panel": 578,
+   "paw": 432,
+   "sleeve": 540,
+   "stocking": 336,
+   "wedding ribbon": 37
+  },
+  "clips": {
+   "action_V308_train": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.002,
+     -0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0009,
+     -0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0022,
+     2.1803
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0009,
+     -0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0017,
+     -0.0002
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.98439,
+   "mean": 0.990086,
+   "views": {
+    "action_V308_train@16:0": 0.989418,
+    "action_V308_train@16:90": 0.988666,
+    "action_V308_train@16:180": 0.989418,
+    "action_V308_train@16:270": 0.988666,
+    "action_V308_train@32:0": 0.994095,
+    "action_V308_train@32:90": 0.985989,
+    "action_V308_train@32:180": 0.994095,
+    "action_V308_train@32:270": 0.985989,
+    "action_V308_train@48:0": 0.995114,
+    "action_V308_train@48:90": 0.989728,
+    "action_V308_train@48:180": 0.995114,
+    "action_V308_train@48:270": 0.989728,
+    "idle-loop@18:0": 0.990789,
+    "idle-loop@18:90": 0.98439,
+    "idle-loop@18:180": 0.990789,
+    "idle-loop@18:270": 0.98439,
+    "run-loop@7:0": 0.991281,
+    "run-loop@7:90": 0.985642,
+    "run-loop@7:180": 0.991281,
+    "run-loop@7:270": 0.985642,
+    "turn@15:0": 0.992529,
+    "turn@15:90": 0.993211,
+    "turn@15:180": 0.992529,
+    "turn@15:270": 0.993211,
+    "walk-loop@15:0": 0.993266,
+    "walk-loop@15:90": 0.987082,
+    "walk-loop@15:180": 0.993266,
+    "walk-loop@15:270": 0.987082
+   }
+  }
+ },
+ "120m": {
+  "sha256": "e57b278331b0de0b5df91ac60d31b65acb610b5ec839c6c37f17815b654e99b2",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Bird apron": 13,
+   "Birds and posy": 6,
+   "Fitted jacket": 160,
+   "Left wedding ribbon": 8,
+   "Muzzle and lips": 12,
+   "Right ear wreath": 6,
+   "Right wedding ribbon": 10,
+   "Short tail": 8,
+   "boot": 68,
+   "dress panel": 136,
+   "paw": 32,
+   "sleeve": 124,
+   "stocking": 92,
+   "wedding ribbon": 18
+  },
+  "clips": {
+   "action_V308_train": {
+    "frames": 65,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.002,
+     -0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0009,
+     -0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0021,
+     2.1804
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0009,
+     -0.0003
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 11,
+    "lowest_mm": [
+     -0.0017,
+     -0.0002
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.93913,
+   "mean": 0.953859,
+   "views": {
+    "action_V308_train@16:0": 0.948529,
+    "action_V308_train@16:90": 0.94902,
+    "action_V308_train@16:180": 0.948529,
+    "action_V308_train@16:270": 0.94902,
+    "action_V308_train@32:0": 0.939163,
+    "action_V308_train@32:90": 0.948207,
+    "action_V308_train@32:180": 0.939163,
+    "action_V308_train@32:270": 0.948207,
+    "action_V308_train@48:0": 0.98155,
+    "action_V308_train@48:90": 0.947581,
+    "action_V308_train@48:180": 0.98155,
+    "action_V308_train@48:270": 0.947581,
+    "idle-loop@18:0": 0.962457,
+    "idle-loop@18:90": 0.93913,
+    "idle-loop@18:180": 0.962457,
+    "idle-loop@18:270": 0.93913,
+    "run-loop@7:0": 0.95189,
+    "run-loop@7:90": 0.965385,
+    "run-loop@7:180": 0.95189,
+    "run-loop@7:270": 0.965385,
+    "turn@15:0": 0.959866,
+    "turn@15:90": 0.956989,
+    "turn@15:180": 0.959866,
+    "turn@15:270": 0.956989,
+    "walk-loop@15:0": 0.94898,
+    "walk-loop@15:90": 0.955285,
+    "walk-loop@15:180": 0.94898,
+    "walk-loop@15:270": 0.955285
+   }
+  }
+ }
+}

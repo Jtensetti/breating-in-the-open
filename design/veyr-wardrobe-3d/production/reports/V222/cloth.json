@@ -1,0 +1,32 @@
+{
+  "id": "V222",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "1ac3d72eb70bb56d48fbf3f721f6d208e78c4650e5acb72746cc4b71ba13b95b",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V222.json",
+    "pairs": [
+      "antler / sleeve",
+      "antler / hand",
+      "hand / leg",
+      "Left shoe / Right shoe",
+      "Left hand / Right hand",
+      "knee panel / leg",
+      "knee panel / hand",
+      "knee panel / shoe",
+      "knee panel / Three plaits",
+      "panel shoots / leg",
+      "panel shoots / hand",
+      "panel shoots / shoe",
+      "panel shoots / Three plaits",
+      "Left knee panel / Right knee panel",
+      "Three plaits / antler",
+      "Three plaits / sleeve",
+      "beads / sleeve",
+      "hand / Fitted jacket"
+    ],
+    "notes": "horn-seeds-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

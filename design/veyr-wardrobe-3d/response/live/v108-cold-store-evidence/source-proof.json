@@ -1,0 +1,87 @@
+{
+  "source_branch": "design/veyr-kit-1.5.1",
+  "source_head": "0ece7416080c6f9b654c5b8577f646d82be9e058",
+  "locked_sources": {
+    "design/veyr-wardrobe-3d/rigged/V108.glb": {
+      "sha256": "ade488ddd6d578c43c29f7fbf481e3341d60975fcc2ff0b4614b25e532f83eea",
+      "bytes": 4249048
+    },
+    "design/veyr-wardrobe-3d/src/v108.py": {
+      "sha256": "0aba5b9bff06e29cddb0ec1991f4de1196b9198e5aa33406ea50ee63fd1f133d",
+      "bytes": 24270
+    },
+    "design/veyr-wardrobe/images/skeld-watch/V108.png": {
+      "sha256": "4e83f7822a8299366821fc86dd94426c03133b07d39ca33d3d43352402b842db",
+      "bytes": 2519351
+    }
+  },
+  "shared_infrastructure": {
+    "design/veyr-wardrobe-3d/response/live/wardrobe_live_layer.gd": {
+      "sha256": "68f89c58673f1844460fd22a8bd36e56fb7529e8caa9f917f033f5fc44006d82",
+      "bytes": 9006
+    },
+    "design/veyr-wardrobe-3d/response/live/audit_hair_stress.py": {
+      "sha256": "23c93a18491828e6aeb652f4efedc4aa6c06e196ebba9c6d47140499447c4ee2",
+      "bytes": 4589
+    },
+    "design/veyr-wardrobe-3d/src/lod_V108.py": {
+      "sha256": "57bee87fc74e34aea924c8f0b582173d243b2877043174a008b5158cc6d37943",
+      "bytes": 14615
+    },
+    "design/veyr-wardrobe-3d/src/finish_v108.py": {
+      "sha256": "eeeaed1437dd4bf3865b855468be12b34e73d9417d0bff35e12ed4aa30fe481c",
+      "bytes": 82222
+    },
+    "design/veyr-wardrobe-3d/production/V108-motion.md": {
+      "sha256": "9dd6eaa8d92357900cbaa2a457819b8f6cc0d11cac5a924d4b7395a5228a3f55",
+      "bytes": 3605
+    },
+    "design/veyr-wardrobe-3d/rigged/evidence/V108/contacts.json": {
+      "sha256": "14ea189210037980883c42a23842c64325b29ba65f15866b588a7e90fe7ca1fa",
+      "bytes": 3002
+    }
+  },
+  "temporary_capture_receipts": {
+    "gust": {
+      "json": {
+        "sha256": "5dcd17f47726f4f467441fbab048b164abeaaf29e763b762e140811a5c49ce0d",
+        "bytes": 1915938
+      },
+      "f32": {
+        "sha256": "40eceb00a075ba6a7a2a9d7f25ddff14c84eae083df55cbc531c62b1c388f411",
+        "bytes": 3650208
+      }
+    },
+    "reverse": {
+      "json": {
+        "sha256": "7f282070e270a6073ccc207cd007f0e9219ec949c82fcf8e73d61a232d1f65e5",
+        "bytes": 1912817
+      },
+      "f32": {
+        "sha256": "c06afc91d238293c782c6cc8ec1d1e45a8dd59f57994d5c839f1f47be44667c7",
+        "bytes": 3650208
+      }
+    },
+    "still": {
+      "json": {
+        "sha256": "bf04cbc60b03187698359c41db32b46afab49773ad571b7ec45aff2ee434e0d8",
+        "bytes": 1912815
+      },
+      "f32": {
+        "sha256": "1da839b656f3fb134e1d831c1f3da3b75c348e479d6b0b64ff9e76335afad4cc",
+        "bytes": 3650208
+      }
+    },
+    "unguarded": {
+      "json": {
+        "sha256": "748b96c9ab286c09ac21e4f9d2b8d7cde1000ea124cd44469a5c7d386fa55578",
+        "bytes": 1912819
+      },
+      "f32": {
+        "sha256": "40eceb00a075ba6a7a2a9d7f25ddff14c84eae083df55cbc531c62b1c388f411",
+        "bytes": 3650208
+      }
+    }
+  },
+  "note": "Capture JSON/F32 files are reproducible temporary evidence and are not publication payloads."
+}

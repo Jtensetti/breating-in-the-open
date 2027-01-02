@@ -1,0 +1,13 @@
+{
+  "id": "V425",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "d1bea11b74318b53161fc7c108ed8498c1fed02ac8afa07b01775fd60f3841a3",
+  "evidence": {
+    "smoke": "V425.glb  44 bones  28 meshes  action_V425_greet 64°, idle-loop 11° loop, run-loop 29° loop, turn 90°, walk-loop 27° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V425.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

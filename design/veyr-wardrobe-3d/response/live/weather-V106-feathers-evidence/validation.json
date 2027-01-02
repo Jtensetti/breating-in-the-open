@@ -1,0 +1,37 @@
+{
+  "id": "V106",
+  "source_head": "724c9772723189a466bb1cdb9726a0e726bea6d2",
+  "source_glb_sha256": "cc26a23eaff10f9eb0844c7f64937ca78ebc4167e4d2ecd94a5c796c8f267db6",
+  "python_py_compile": {
+    "passed": true,
+    "files": 6
+  },
+  "godot_lifecycle": {
+    "version": "4.8.stable.official.6b1d9928d",
+    "checks": 22108,
+    "failures": 0,
+    "exact_imported_triangle_rejections": "2/2"
+  },
+  "blender_bvh": {
+    "version": "4.3.2",
+    "paired_poses_per_scenario": 809,
+    "section_pairs": 150,
+    "pair_poses_per_scenario": 121350,
+    "accepted_scenarios": ["gust", "reverse", "still", "unguarded"],
+    "introduced_contacts_by_scenario": {"gust": 0, "reverse": 0, "still": 0, "unguarded": 0}
+  },
+  "rejected_broad_ownership_trial": {
+    "live_candidate_sections": 14,
+    "limit_degrees": 0.1,
+    "section_pairs": 455,
+    "pair_poses_per_scenario": 368095,
+    "introduced_contacts": {"gust": 29, "reverse": 7},
+    "disposition": "Rejected; all ten wing primaries remain animator-owned."
+  },
+  "existing_chain_patch": {
+    "sha256": "02eade3c7c1c9bec14366791bd4504e649fd31bddb62921301b511c5ab941e72",
+    "unchanged_byte_compare": true,
+    "role": "Exact fitted provenance and negative control only; not live wing ownership."
+  },
+  "manifest_hashes_verified": true
+}

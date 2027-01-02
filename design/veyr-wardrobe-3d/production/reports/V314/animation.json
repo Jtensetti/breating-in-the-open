@@ -1,0 +1,60 @@
+{
+  "id": "V314",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "1d91712c2209df4e4c56c3f3e72597e48838a990fe6e71ec49c1f326bee961e9",
+  "evidence": {
+    "clips": {
+      "action_V314_hitch_lining": {
+        "seconds": 2.133,
+        "deform_m": 0.883,
+        "shift_m": 0.8939
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1597,
+        "shift_m": 0.1708
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2698,
+        "shift_m": 0.2882
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2332,
+        "shift_m": 1.173,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1965,
+        "shift_m": 0.1909
+      }
+    },
+    "action": "action_V314_hitch_lining",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0008
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V314_hitch_lining": [
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

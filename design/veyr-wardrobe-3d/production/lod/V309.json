@@ -1,0 +1,30 @@
+{
+  "id": "V309",
+  "close_sha256": "78620577edf4cf7585aa5d67ed87c92f4c81de0d1a7ad0bab8296bfcc6eb2abc",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "f0ba3015bff68e51f5cc0e8e526c77b4b174e7403f8cbe5bde554664ae6f10bc",
+      "triangles": 4999,
+      "bytes": 635344
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "553e2b4c7b065e398c66c45f78c21d54ac796a9dd649d3efd594d53f732be7b1",
+      "triangles": 900,
+      "bytes": 353816
+    }
+  },
+  "validation": "lod/evidence/V309-validation.json",
+  "silhouette": "lod/evidence/V309-silhouettes.json",
+  "render": "lod/evidence/V309-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V309-silhouettes.json",
+  "switch_measurements": "lod/evidence/V309-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Tightrope Walker on the Brewery Roof. 3,178 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V309-validation.json": "a2aa2edab21a4b99bff68472d6764b2d4bc0d63c36ad795d32c43d7c239fa41e",
+    "lod/evidence/V309-silhouettes.json": "c61c2bf9526eae56d5c364ef7e2b3777f012ef3cfc5f61a70b1db349e0bbd37a",
+    "lod/evidence/V309-silhouettes.jpg": "8be457497ad4d6ff9eee07fb95303d68aa84bc9ac2ff4a0f57cbf6e242659989"
+  }
+}

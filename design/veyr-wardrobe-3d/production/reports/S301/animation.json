@@ -1,0 +1,60 @@
+{
+  "id": "S301",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "501507e3de80976ab08ee93201a878e54b88146ba3ea18c6e3b9c6e80e115838",
+  "evidence": {
+    "clips": {
+      "action_S301_bell_swing": {
+        "seconds": 2.133,
+        "deform_m": 0.4168,
+        "shift_m": 0.4837
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0774,
+        "shift_m": 0.1211
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4104,
+        "shift_m": 0.5187
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1068,
+        "shift_m": 0.8614,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2957,
+        "shift_m": 0.3217
+      }
+    },
+    "action": "action_S301_bell_swing",
+    "frame": 15,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        -0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.00215
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_S301_bell_swing": [
+        -0.0,
+        -0.0
+      ]
+    }
+  }
+}

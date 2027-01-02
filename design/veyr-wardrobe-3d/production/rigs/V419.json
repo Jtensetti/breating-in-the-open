@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V419",
+    "errors": [],
+    "warnings": [],
+    "joints": 61,
+    "weighted_joints": 51,
+    "meshes": 31,
+    "vertices": 19862,
+    "clips": {
+      "action_V419_pivot_stride": {
+        "seconds": 2.133,
+        "deform_m": 0.6721,
+        "shift_m": 0.9025
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.2269,
+        "shift_m": 0.1452
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4136,
+        "shift_m": 0.4178
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3068,
+        "shift_m": 0.9727,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2798,
+        "shift_m": 0.2728
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V419.png": "9cc9f32588b37f81c4e35b947e9b028bad7e198ab5f9df215c62eff0af28b2fe",
+    "production/poses/V419.json": "583e8ce6af4bd9783c1c1c6da35df591951aab22d69ffb822b16f4a9632dbadf",
+    "rigged/V419.glb": "365d463fa0399062ca6300d6882c8af99c821580bfe92adddd13b2e77189ec85"
+  },
+  "godot": "V419.glb  61 bones  31 meshes  action_V419_pivot_stride 59°, idle-loop 8° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

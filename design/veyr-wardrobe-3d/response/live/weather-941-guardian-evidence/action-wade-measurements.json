@@ -1,0 +1,89 @@
+{
+  "id": "941",
+  "source_sha256": "5e6cdb5823fae9cb5c62a8cb1640a6fa01cbfe9eac1c870cb777fb47443904d5",
+  "clip": "action_941_wade",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "knee_reed_proxy": {
+    "lifted_leg": "Left leg",
+    "legs": {
+      "Left leg": {
+        "proxy_definition": "vertices between 0.48 m and 0.65 m vertical at action frame 0",
+        "proxy_vertex_count": 131,
+        "vertical_excursion_mm": 164.872802734375,
+        "highest": {
+          "value_mm": 704.0669555664062,
+          "frame": 52
+        },
+        "lowest": {
+          "value_mm": 539.1941528320312,
+          "frame": 124
+        },
+        "nearest_reed_skirt_mm": {
+          "value_mm": 54.036525198365595,
+          "frame": 29
+        }
+      },
+      "Right leg": {
+        "proxy_definition": "vertices between 0.48 m and 0.65 m vertical at action frame 0",
+        "proxy_vertex_count": 124,
+        "vertical_excursion_mm": 4.94635009765625,
+        "highest": {
+          "value_mm": 539.5599975585938,
+          "frame": 12
+        },
+        "lowest": {
+          "value_mm": 534.6136474609375,
+          "frame": 85
+        },
+        "nearest_reed_skirt_mm": {
+          "value_mm": 112.15581969960061,
+          "frame": 124
+        }
+      }
+    }
+  },
+  "ownership": {
+    "hair_bones": [
+      "locks",
+      "ends"
+    ],
+    "antler_foliage_bones": [
+      "spray.L",
+      "spray.R"
+    ],
+    "shoulder_cloth_bones": [
+      "mantle",
+      "mantle_tip"
+    ],
+    "disjoint": true,
+    "note": "All chains share only authored ancestors; no owned hair bone is an ancestor of an owned foliage or mantle bone."
+  },
+  "maximum_live_vertex_delta_mm": {
+    "hair": 4.694792747497559,
+    "antler_foliage": 0.9478973150253296,
+    "shoulder_cloth": 1.9948885440826416
+  },
+  "relationships": {
+    "hair_to_shoulder_cloth": {
+      "authored_minimum_nearest_vertex_mm": 35.08365948989295,
+      "live_minimum_nearest_vertex_mm": 37.13098637131351,
+      "maximum_nearest_vertex_change_mm": 2.3490201240497797,
+      "maximum_relative_centroid_change_mm": 1.3917120695114136
+    },
+    "hair_to_antler_foliage": {
+      "authored_minimum_nearest_vertex_mm": 110.65547065259274,
+      "live_minimum_nearest_vertex_mm": 110.43088160135676,
+      "maximum_nearest_vertex_change_mm": 0.25890956837019985,
+      "maximum_relative_centroid_change_mm": 1.2684855461120605
+    }
+  },
+  "accepted": true,
+  "limits": [
+    "The knee band is a fixed vertex slice, not a semantic knee joint or reed collision volume.",
+    "Nearest-vertex distances do not prove triangle clearance; the separate full named-pair BVH audit checks sampled intersections.",
+    "Disjoint ownership establishes that hair does not drive foliage controls; it does not mean foliage remains motionless in wind.",
+    "The additive response is joint-driven and bounded, not strand, leaf or cloth force simulation.",
+    "Discrete 60 Hz samples do not establish between-sample clearance or renderer performance."
+  ]
+}

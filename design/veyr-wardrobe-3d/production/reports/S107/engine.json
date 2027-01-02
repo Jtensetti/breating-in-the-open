@@ -1,0 +1,13 @@
+{
+  "id": "S107",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "5b2d30dbdd70117aa53dd58ba69ce1ed43845485ee76d471ea237b89ec72f926",
+  "evidence": {
+    "smoke": "S107.glb  47 bones  34 meshes  action_S107_cutback 135°, idle-loop 12° loop, run-loop 63° loop, turn 90°, walk-loop 40° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S107.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "id": "541",
+  "source_sha256": "0a3d01bc2742491a6154bcc72721215d0b7bcbe56caafd8fd3699e357dffe2c8",
+  "candidate_sha256": "a540c1efd84bbd5fc7baaea2a1eea8c1b228f2ccfbc398881e593642559a4540",
+  "sections": {
+    "Portrait": {
+      "triangle_dyes": {
+        "c76c49": 1320,
+        "a44831": 136,
+        "321d20": 88,
+        "f9d8b7": 84,
+        "311b1b": 72,
+        "522a25": 48,
+        "311f19": 48,
+        "854322": 48,
+        "231519": 48,
+        "9d372b": 42
+      },
+      "source_triangles": 1934,
+      "source_vertices": 1843,
+      "groups": [
+        {
+          "slot": 0,
+          "name": "skin lids and lips",
+          "family": "skin",
+          "dyes": [
+            "c76c49",
+            "a44831",
+            "321d20",
+            "522a25",
+            "9d372b"
+          ],
+          "triangles": 1634,
+          "vertices": 1453
+        },
+        {
+          "slot": 2,
+          "name": "brow hair",
+          "family": "hair",
+          "dyes": [
+            "311b1b"
+          ],
+          "triangles": 72,
+          "vertices": 91
+        },
+        {
+          "slot": 3,
+          "name": "sclera iris pupil",
+          "family": "eye",
+          "dyes": [
+            "f9d8b7",
+            "311f19",
+            "854322",
+            "231519"
+          ],
+          "triangles": 228,
+          "vertices": 299
+        }
+      ],
+      "compact_vertices": 1843,
+      "exact_corner_attributes": [
+        "COLOR_0",
+        "JOINTS_0",
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0",
+        "WEIGHTS_0"
+      ],
+      "provenance": "m541 calls court.portrait(non-elf); actual retained eye dyes and brow curve; rose-gold ear hardware unchanged. Fine geometric catchlights omitted in source game reduction."
+    }
+  },
+  "exact_triangle_partition": true,
+  "other_fields_unchanged": true,
+  "unchanged_original_bin_bytes": 1406668,
+  "animation_and_skin_data_unchanged": true,
+  "scope": "New independently bindable surfaces with original appearance/geometry. Model and atlas approval remain separate; no laboratory material identification."
+}

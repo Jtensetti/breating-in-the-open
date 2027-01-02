@@ -1,0 +1,32 @@
+{
+  "id": "V101",
+  "close_sha256": "5afde9eddae4da71f4a435907c7e43c427da5126bc5b2956cb55468f927b9df6",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "ee357e6d08f074cb0bc5cbe1c53e633b1a535b67db83b8dd4a222934027a1348",
+      "triangles": 4674,
+      "bytes": 703144
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "71fcd68199cd08f40d6e0745e886bd8d1eb44496ce1ddbdf24671cdb2bc2174f",
+      "triangles": 900,
+      "bytes": 358000
+    }
+  },
+  "validation": "lod/evidence/V101-validation.json",
+  "silhouette": "lod/evidence/V101-silhouettes.json",
+  "render": "lod/evidence/V101-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V101-motion.json",
+  "switch_measurements": "lod/evidence/V101-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Skeld Watch adult female elf Rooftop Cartographer: closed exact-weight map panel, retained cross-crease grip lip, five separately skinned mechanical digits, weighted contact knee seam, asymmetric origami vest, fitted tool straps, and rebuilt closed crest. Fifteen named contacts over 227 integer frames at each tier, opposing grip pad and raised knee placement at frame 32, no new named overlap frames compared with close. Five exact animation clips, 600 channels, 40 joints and 16 Godot switches. No continuous/live solver, weather, whole-body collision, close-art, hardware performance or client acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/V101-validation.json": "017451c6756fc45063041226499035feb8d494ea6f911037772ddc336d9686e2",
+    "lod/evidence/V101-silhouettes.json": "c79034b8437b7e032093db1e5af46a1d73c9652c624cdd44df5f357ed16e5cee",
+    "lod/evidence/V101-silhouettes.jpg": "80142261c742a9d9b3d378e44970150d33d0918252aeaeecae01caf5827a7e61",
+    "lod/evidence/V101-motion.json": "e7197811b98563a0f34330306dd5ba26696ed3e5a26fe40d4b0feb0ab4351a02",
+    "lod/evidence/V101-switch.json": "54089b95e64d384806f0448d469d790a809e0ee4bfef8097e91e39eecd60dd02"
+  }
+}

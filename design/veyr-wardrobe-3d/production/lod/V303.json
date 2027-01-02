@@ -1,0 +1,30 @@
+{
+  "id": "V303",
+  "close_sha256": "ba81f0c72d0a3700c34552587a3cb80c130dbf973ec3d5203b8ea53cf104b1c1",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "8f1821fbefca1b1d77786722c5bb16f144218410e171fba7a284f334094af875",
+      "triangles": 4999,
+      "bytes": 897628
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "cb939914d101681272a038872f8ca8e1c62d546194c2d634e350dac29fab8da4",
+      "triangles": 893,
+      "bytes": 579348
+    }
+  },
+  "validation": "lod/evidence/V303-validation.json",
+  "silhouette": "lod/evidence/V303-silhouettes.json",
+  "render": "lod/evidence/V303-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V303-silhouettes.json",
+  "switch_measurements": "lod/evidence/V303-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Basket Dancer. 7,037 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V303-validation.json": "1d8891a6bb65d1f7b245facb1b3a892725eb86ca8fb6801d465b9c68cda7640d",
+    "lod/evidence/V303-silhouettes.json": "845c6868f8ca52e794e094f1b40477821dd2bb531340d6e828b6910edebfea4e",
+    "lod/evidence/V303-silhouettes.jpg": "7541604684f3cba18afeab2777b25be991220209b3f7d6f33d8ead7e17101878"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "213",
+  "close_sha256": "d7f1a634b46f4c2397df0bbe1379a60ab17d3e01992e93b2d9732e544d87275e",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "bb01f6e0441cc54c4b8392ff76ce06cf3fde0270fbdfcc410337ba4d167c392f",
+      "triangles": 4917,
+      "bytes": 686572
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "975e41f9ca79db67bf7996d2f88e27836a4cc8ad92ca40929b7b417e65e1b7af",
+      "triangles": 893,
+      "bytes": 306708
+    }
+  },
+  "validation": "lod/evidence/213-validation.json",
+  "silhouette": "lod/evidence/213-silhouettes.json",
+  "render": "lod/evidence/213-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/213-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/213-switch.json",
+  "source": "src/lod_213.py",
+  "scope": "Individual skinned child distance cuts; visually reviewed reimport, 28 projected pose/view samples, 227 integer frames per tier checking eight selected tail contact pairs, knee-centre and rear cape-point measures, five exact clips and 16 Godot LOD switches. Enlarged action view has some residual strap occlusion; no live cloth, whole-body collision or crowd verification.",
+  "evidence_sha256": {
+    "lod/evidence/213-validation.json": "26ce2e9b3ee6897b11acc6ed527a3d9ff3ae32ad28b1e126409f2eef812607a5",
+    "lod/evidence/213-silhouettes.json": "dbf27f96e72fd537bb7e915ac06ddbd090e68ae4860039f91d7a09b45a4687ce",
+    "lod/evidence/213-silhouettes.jpg": "eeff8ded49a821d35dd3172a114396f6c24edb439351043ab17a5979c1339c88",
+    "lod/evidence/213-motion.json": "83e094bba838bdc62e84b17a32565f5003e9a9846eaee30ce0eda37064e47292",
+    "lod/evidence/213-switch.json": "fe4983267d480e2b999bfa54ad1a1dff30c11d1866886196f3871c6ce2022a4e"
+  }
+}

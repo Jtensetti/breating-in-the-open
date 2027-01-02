@@ -1,0 +1,30 @@
+{
+  "id": "V124",
+  "close_sha256": "58f6cee72272f9d9d324ac72ef9a3b71b89b57aef32989fd8fce6ea0f8d20175",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "fa6286ae226676db9363fe4bee46d396fd1117a3714eed53388a03fa78d8a447",
+      "triangles": 5000,
+      "bytes": 629028
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "97b58dd053020702445dac41f2d9ac524bfcd9a69e1fbf766c3725aae16a8db5",
+      "triangles": 900,
+      "bytes": 333568
+    }
+  },
+  "validation": "lod/evidence/V124-validation.json",
+  "silhouette": "lod/evidence/V124-silhouettes.json",
+  "render": "lod/evidence/V124-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V124-silhouettes.json",
+  "switch_measurements": "lod/evidence/V124-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for After Closing. 2,043 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V124-validation.json": "a53761f33701d08a605a7289fd7780f8f5e239ec0220bc7e8872cc6bd659222d",
+    "lod/evidence/V124-silhouettes.json": "d4dca9a0712581862f4ec9565d04d45e9585ff4a7d795a4ba70516a803086c73",
+    "lod/evidence/V124-silhouettes.jpg": "6d27a56d935acb287d17e94071a1a5c3e584ee162a8a54982cf799f65752324f"
+  }
+}

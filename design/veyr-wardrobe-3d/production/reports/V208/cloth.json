@@ -1,0 +1,25 @@
+{
+  "id": "V208",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "2e17904d258382ebd173694118919ddf4c2cd29a950875bb599bb06c1af3ebc4",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V208.json",
+    "pairs": [
+      "boot / dress panel",
+      "fleece cuff / dress panel",
+      "Short tail / riding braid",
+      "Fringed front / paw",
+      "winter clasps / paw",
+      "Rolled fleece / Muzzle and lips",
+      "stocking / dress panel",
+      "paw / dress panel",
+      "fleece cuff / riding braid",
+      "boot / riding braid",
+      "Fringed front / boot"
+    ],
+    "notes": "bear-dress-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

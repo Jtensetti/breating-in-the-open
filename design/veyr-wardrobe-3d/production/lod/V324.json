@@ -1,0 +1,30 @@
+{
+  "id": "V324",
+  "close_sha256": "f017c786c527f4979f5352042e0af9ada90d42a6defe19a434a955cb5f21d57f",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "2244e6ccfc7bd8f348182b2941d77dcefd08a0ff8767b5e204c3bdc3976281d1",
+      "triangles": 4999,
+      "bytes": 611108
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "d79ba41644d9c42cdf19440a14a69fb0d34255be74b4c55ad4b8e121586edf35",
+      "triangles": 900,
+      "bytes": 334924
+    }
+  },
+  "validation": "lod/evidence/V324-validation.json",
+  "silhouette": "lod/evidence/V324-silhouettes.json",
+  "render": "lod/evidence/V324-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V324-silhouettes.json",
+  "switch_measurements": "lod/evidence/V324-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Portrait Painter at the Wedding. 2,043 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V324-validation.json": "7d7fa9de5d46291d2dcc75dd7c8197319433b3501cdd7ee0f4cc845a0d03a1ab",
+    "lod/evidence/V324-silhouettes.json": "2c81e143af965b126df8cd2711f849aef3edff8044197d77931e5ab945f7409f",
+    "lod/evidence/V324-silhouettes.jpg": "2e509ac850655ab378e4eecbe8fd38af319dd81b0b87862e091ba669ae494a8d"
+  }
+}

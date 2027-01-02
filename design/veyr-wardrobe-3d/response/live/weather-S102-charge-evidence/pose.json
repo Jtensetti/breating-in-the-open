@@ -1,0 +1,19 @@
+{
+  "id": "S102",
+  "source_sha256": "d86b11dc4990e4da681cda2ce6e880548eac61e2ec146bbfcb693686a87dcb2b",
+  "sample": [
+    "action_S102_charge_coil",
+    44,
+    2,
+    0,
+    0
+  ],
+  "selection": "minimum authored tail_0-to-tail_9 distance over chain length during action_S102_charge_coil",
+  "selected_live_displacement_mm": 0.343806721502915,
+  "moving_sections": [
+    "Battery",
+    "Pack charge"
+  ],
+  "camera": "shared orthographic pose-matched framing; front, rear, side and rear pack/tail detail",
+  "material_note": "Blender approximation of source albedo, metallic, roughness and vertex colour; no Godot weather shader"
+}

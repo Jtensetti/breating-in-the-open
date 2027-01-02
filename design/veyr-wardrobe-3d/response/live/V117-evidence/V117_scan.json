@@ -1,0 +1,215 @@
+{
+  "id": "V117",
+  "source_head": "620658874be15ef68cf60dece19c9588baa07e0f",
+  "glb_sha256": "dcd7ab47647b955d1d64ca6f0e1a5ab2e530e46abd08d3c53cfabf06581f3e81",
+  "clip": "action_V117_scan",
+  "sample_rate_hz": 60,
+  "duration_seconds": 2.1333335240681968,
+  "sample_count": 129,
+  "named_section_count": 41,
+  "moving_sections": [
+    "Right silver bracer",
+    "Left antler",
+    "Right antler",
+    "Left forks",
+    "Right forks",
+    "Left inner leaves",
+    "Right inner leaves",
+    "Left outer leaves",
+    "Right outer leaves",
+    "Left hand",
+    "Right hand",
+    "Loose locks",
+    "Gathered locks",
+    "Left swept locks",
+    "Right swept locks"
+  ],
+  "critical_bark_sections": [
+    "Right silver bracer",
+    "Left antler",
+    "Right antler",
+    "Left forks",
+    "Right forks",
+    "Left inner leaves",
+    "Right inner leaves",
+    "Left outer leaves",
+    "Right outer leaves",
+    "Left hand",
+    "Right hand"
+  ],
+  "named_pair_count": 495,
+  "named_pair_pose_checks": 63855,
+  "bark_section_pose_checks": 1419,
+  "authored_contact_frames": {
+    "Brows and mouth / Loose locks": 129,
+    "Cheeks and nose bridge / Gathered locks": 129,
+    "Cheeks and nose bridge / Left antler": 129,
+    "Cheeks and nose bridge / Left swept locks": 129,
+    "Cheeks and nose bridge / Loose locks": 129,
+    "Cheeks and nose bridge / Right antler": 129,
+    "Cheeks and nose bridge / Right outer leaves": 129,
+    "Cheeks and nose bridge / Right swept locks": 129,
+    "Combed hair / Gathered locks": 129,
+    "Combed hair / Left antler": 129,
+    "Combed hair / Left swept locks": 129,
+    "Combed hair / Loose locks": 129,
+    "Combed hair / Right antler": 129,
+    "Combed hair / Right swept locks": 129,
+    "Gathered locks / Left swept locks": 129,
+    "Gathered locks / Loose locks": 129,
+    "Gathered locks / Nape": 129,
+    "Gathered locks / Nape cords": 129,
+    "Gathered locks / Right swept locks": 129,
+    "Left antler / Left forks": 129,
+    "Left antler / Left inner leaves": 129,
+    "Left antler / Left swept locks": 129,
+    "Left forks / Left inner leaves": 129,
+    "Left forks / Left outer leaves": 129,
+    "Left forks / Left swept locks": 129,
+    "Left hand / Left sleeve": 129,
+    "Left swept locks / Left tapered ear": 129,
+    "Left swept locks / Loose locks": 129,
+    "Left swept locks / Nape cords": 129,
+    "Left swept locks / Right swept locks": 129,
+    "Loose locks / Nape cords": 129,
+    "Loose locks / Right antler": 129,
+    "Loose locks / Right forks": 129,
+    "Loose locks / Right swept locks": 129,
+    "Loose locks / Right tapered ear": 129,
+    "Nape cords / Right swept locks": 129,
+    "Right antler / Right forks": 129,
+    "Right antler / Right inner leaves": 129,
+    "Right antler / Right swept locks": 129,
+    "Right forks / Right inner leaves": 129,
+    "Right forks / Right outer leaves": 129,
+    "Right forks / Right swept locks": 129,
+    "Right hand / Right silver bracer": 129,
+    "Right hand / Right sleeve": 129,
+    "Right inner leaves / Right outer leaves": 66,
+    "Right silver bracer / Right sleeve": 129,
+    "Right swept locks / Right tapered ear": 129
+  },
+  "authored_contact_pair_count": 47,
+  "temporary_bark_fixture": {
+    "box_m": [
+      -0.622,
+      0.154,
+      -1.04,
+      -0.81,
+      0.0,
+      2.38
+    ],
+    "source": "src/review_horn_garden.py"
+  },
+  "bark_clearance": {
+    "Right silver bracer": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 233.859179,
+      "maximum_signed_y_gap_mm": 701.645044
+    },
+    "Left antler": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 641.585169,
+      "maximum_signed_y_gap_mm": 707.716247
+    },
+    "Right antler": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 637.616632,
+      "maximum_signed_y_gap_mm": 711.284665
+    },
+    "Left forks": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 648.069439,
+      "maximum_signed_y_gap_mm": 705.184249
+    },
+    "Right forks": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 643.228707,
+      "maximum_signed_y_gap_mm": 711.396737
+    },
+    "Left inner leaves": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 668.972073,
+      "maximum_signed_y_gap_mm": 713.52457
+    },
+    "Right inner leaves": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 663.269756,
+      "maximum_signed_y_gap_mm": 717.331556
+    },
+    "Left outer leaves": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 682.482181,
+      "maximum_signed_y_gap_mm": 736.703371
+    },
+    "Right outer leaves": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 607.702819,
+      "maximum_signed_y_gap_mm": 697.591839
+    },
+    "Left hand": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 647.825537,
+      "maximum_signed_y_gap_mm": 723.593881
+    },
+    "Right hand": {
+      "intersection_frames": 0,
+      "minimum_signed_y_gap_mm": 85.183022,
+      "maximum_signed_y_gap_mm": 685.845492
+    }
+  },
+  "bark_intersection_frame_total": 0,
+  "antler_tip_selection": "Top 15% by world Z of each exact antler/fork section at each sample; nearest exact named head/hair section triangle.",
+  "antler_tip_sample_point_count_range": "frame-dependent exact vertex subset",
+  "negative_control": {
+    "description": "The same bark BVH translated 0.35 m toward the actor, deliberately unsafe and never installed.",
+    "box_m": [
+      -0.622,
+      0.154,
+      -0.6900000000000001,
+      -0.4600000000000001,
+      0.0,
+      2.38
+    ],
+    "intersection_frames_by_section": {
+      "Right silver bracer": 47,
+      "Left antler": 0,
+      "Right antler": 0,
+      "Left forks": 0,
+      "Right forks": 0,
+      "Left inner leaves": 0,
+      "Right inner leaves": 0,
+      "Left outer leaves": 0,
+      "Right outer leaves": 0,
+      "Left hand": 0,
+      "Right hand": 66
+    },
+    "intersection_frame_total": 113,
+    "detected": true
+  },
+  "ranges": {
+    "grip_height_m": [
+      0.8773247,
+      1.857641101
+    ],
+    "grip_above_head_m": [
+      -0.67538476,
+      0.307651401
+    ],
+    "sensor_gap_m": [
+      0.028666101,
+      0.574241787
+    ],
+    "bracer_gap_m": [
+      0.233859179,
+      0.701645044
+    ],
+    "antler_tip_to_head_hair_gap_m": [
+      0.01856743,
+      0.039233796
+    ]
+  },
+  "passed": true,
+  "failures": [],
+  "scope": "Exact imported authored action sampled at 60 Hz with exact named-section BVHs and a documented temporary bark proxy; discrete sampling is not CCD and does not establish a live-response pass."
+}

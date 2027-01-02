@@ -1,0 +1,30 @@
+{
+  "id": "V425",
+  "close_sha256": "d1bea11b74318b53161fc7c108ed8498c1fed02ac8afa07b01775fd60f3841a3",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "2287e95064a47ef7636d645826228dfd5fd223dfe7f82fefa0ac1a6d6c7b7ef8",
+      "triangles": 5000,
+      "bytes": 582324
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "8c77ba171712eb66639919ef78be3c1ecfd1a8b328ffbe008d9096cb719c4222",
+      "triangles": 899,
+      "bytes": 298684
+    }
+  },
+  "validation": "lod/evidence/V425-validation.json",
+  "silhouette": "lod/evidence/V425-silhouettes.json",
+  "render": "lod/evidence/V425-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V425-silhouettes.json",
+  "switch_measurements": "lod/evidence/V425-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Countess’s Last Winter. 3,178 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V425-validation.json": "f8748ea83401995502ba1b087d2f342ab26759b097354dcbf86bac2674236b86",
+    "lod/evidence/V425-silhouettes.json": "2eaafeb6d1087d2c7265b1ce04a55862e492e6c2067a9ca4ea9b4066e0062a39",
+    "lod/evidence/V425-silhouettes.jpg": "dfeb06adb0dc96a8aa7e23465441730c0b916433a2cb177f079493cdd6630e89"
+  }
+}

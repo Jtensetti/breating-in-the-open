@@ -1,0 +1,30 @@
+{
+  "id": "V419",
+  "close_sha256": "365d463fa0399062ca6300d6882c8af99c821580bfe92adddd13b2e77189ec85",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "75a7caa185af077860b3f506999816df6bd9d23b8e8d8c8877c85980e8dd9fc5",
+      "triangles": 5000,
+      "bytes": 851776
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "1b55655c828eeda171823f4c45f6d32bf5573a35b4d4e62d7bca68cb1907b8b4",
+      "triangles": 900,
+      "bytes": 556472
+    }
+  },
+  "validation": "lod/evidence/V419-validation.json",
+  "silhouette": "lod/evidence/V419-silhouettes.json",
+  "render": "lod/evidence/V419-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V419-silhouettes.json",
+  "switch_measurements": "lod/evidence/V419-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for Last Guest at the Dawn Ball. 9,534 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V419-validation.json": "8945889c3aa25aeb25c42a4e7b951abe06359f4fb097a0a8156956534906b8cb",
+    "lod/evidence/V419-silhouettes.json": "ba47b05d83c1884cbe4f723d28a706d5ed1f16d1419ba09330cb75c95653bf8b",
+    "lod/evidence/V419-silhouettes.jpg": "201ef36784b9776538635d5b481fb93fd7b390ca6f01313a93f2a03503301202"
+  }
+}

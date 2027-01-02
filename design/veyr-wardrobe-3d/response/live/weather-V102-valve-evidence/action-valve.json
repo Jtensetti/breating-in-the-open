@@ -1,0 +1,113 @@
+{
+  "id": "V102",
+  "source_sha256": "ef8fb73ba0c6075db8056b605920bc432f5932e15c7165ffc99c8cf93265db0c",
+  "clip": "action_V102_regulate",
+  "frames": 129,
+  "sample_rate_hz": 60,
+  "authored_mechanism": {
+    "turning_mesh": "Flow wheel",
+    "turning_bone": "valve",
+    "maximum_sampled_flow_wheel_relative_turn_degrees": 58.000022888183594,
+    "fixed_sections": {
+      "Fixed grille": {
+        "exclusive_bone": "chest",
+        "relative_rotation_drift_degrees": 0.0
+      },
+      "Return wheel": {
+        "exclusive_bone": "chest",
+        "relative_rotation_drift_degrees": 0.0
+      }
+    }
+  },
+  "gloved_reach": {
+    "Left hand": {
+      "minimum_sampled_vertex_gap_mm": 2.72877551822733,
+      "minimum_gap_frame": 71,
+      "intersection_frames": []
+    },
+    "Left guard": {
+      "minimum_sampled_vertex_gap_mm": 45.143308762295774,
+      "minimum_gap_frame": 96,
+      "intersection_frames": []
+    },
+    "Right hand": {
+      "minimum_sampled_vertex_gap_mm": 353.42060879795486,
+      "minimum_gap_frame": 24,
+      "intersection_frames": []
+    },
+    "Right guard": {
+      "minimum_sampled_vertex_gap_mm": 250.98444521420586,
+      "minimum_gap_frame": 30,
+      "intersection_frames": []
+    }
+  },
+  "tail_to_coolant_and_shell": {
+    "Grasping tail / Left coolant": {
+      "minimum_sampled_vertex_gap_mm": 62.14241265882569,
+      "intersection_frames": []
+    },
+    "Grasping tail / Right coolant": {
+      "minimum_sampled_vertex_gap_mm": 59.92775820084299,
+      "intersection_frames": []
+    },
+    "Grasping tail / Left cooling shell": {
+      "minimum_sampled_vertex_gap_mm": 21.562826697677078,
+      "intersection_frames": []
+    },
+    "Grasping tail / Right cooling shell": {
+      "minimum_sampled_vertex_gap_mm": 27.677470975511433,
+      "intersection_frames": []
+    },
+    "Tail scutes / Left coolant": {
+      "minimum_sampled_vertex_gap_mm": 116.61159068527331,
+      "intersection_frames": []
+    },
+    "Tail scutes / Right coolant": {
+      "minimum_sampled_vertex_gap_mm": 117.23899275351916,
+      "intersection_frames": []
+    },
+    "Tail scutes / Left cooling shell": {
+      "minimum_sampled_vertex_gap_mm": 72.58648419608173,
+      "intersection_frames": []
+    },
+    "Tail scutes / Right cooling shell": {
+      "minimum_sampled_vertex_gap_mm": 78.87436665343003,
+      "intersection_frames": []
+    }
+  },
+  "ownership": {
+    "live_owned_bones": [
+      "tail_0",
+      "tail_1",
+      "tail_2",
+      "tail_3",
+      "tail_4",
+      "tail_5",
+      "tail_6",
+      "tail_7",
+      "tail_8",
+      "tail_9",
+      "tail_10"
+    ],
+    "animator_owned_bones": [
+      "valve",
+      "chest",
+      "hand.L",
+      "hand.R",
+      "forearm.L",
+      "forearm.R",
+      "thigh.L",
+      "shin.L",
+      "thigh.R",
+      "shin.R"
+    ],
+    "coolant_bone_note": "Coolant tubes and cooling shells have no dedicated secondary bones; their imported leg/hips bindings remain animator-owned."
+  },
+  "accepted": true,
+  "limits": [
+    "Flow-wheel rotation is measured relative to chest from sampled imported bone transforms; it does not prove torque or physical contact.",
+    "Gloved reach uses discrete mesh vertex gaps and triangle overlap; near-zero gaps are not a force, grip, or continuous collision claim.",
+    "Tail, coolant and shell checks are discrete 60 Hz CPU-skinned samples from one clip.",
+    "No GPU image, hardware-performance, crowd, global-system or game-client claim is made."
+  ]
+}

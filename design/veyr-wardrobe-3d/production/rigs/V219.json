@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V219",
+    "errors": [],
+    "warnings": [],
+    "joints": 56,
+    "weighted_joints": 46,
+    "meshes": 31,
+    "vertices": 17821,
+    "clips": {
+      "action_V219_open_under_brim": {
+        "seconds": 2.133,
+        "deform_m": 1.0448,
+        "shift_m": 0.7774
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.2237,
+        "shift_m": 0.1431
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4148,
+        "shift_m": 0.4118
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3081,
+        "shift_m": 0.9586,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2824,
+        "shift_m": 0.2688
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V219.png": "8c79a1cdc191e3b34663b58171dad453b8ee94de396881a6e54af1ba55fcce0d",
+    "production/poses/V219.json": "6120e10804255fa1f574a91c467b3de1525ee886e34282e48163470ad1bcf420",
+    "rigged/V219.glb": "712288ee891123ec76b0821604c7a28a6fcf341cc304b88d9f509e6b7491e243"
+  },
+  "godot": "V219.glb  56 bones  31 meshes  action_V219_open_under_brim 59°, idle-loop 8° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

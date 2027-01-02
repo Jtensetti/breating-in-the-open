@@ -1,0 +1,32 @@
+{
+  "id": "343",
+  "close_sha256": "ad48c62ff250c5a76f033ffa8815ed816db7d6d117cd2ee321b9036bcdd21ca4",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "b513c500781bfe12d08322aa0f26c3d02b83ae3434f6cb195baa49a0c6e229c8",
+      "triangles": 4863,
+      "bytes": 926976
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "680690066002010f042942b1b6606d90869f9101347bf60e2a89d2b78a3cd969",
+      "triangles": 890,
+      "bytes": 569624
+    }
+  },
+  "validation": "lod/evidence/343-validation.json",
+  "silhouette": "lod/evidence/343-silhouettes.json",
+  "render": "lod/evidence/343-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/343-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/343-switch.json",
+  "scope": "First Spring Rain, young Merefolk Wingfolk: individually fitted split ochre rain skirt and contrasting embroidered shoulder flap, folded raised hood, sea-green sash, rolled trousers and tied deck boots; four separate transparent, independently skinned wing membranes. 32 geometric silhouette comparisons per tier with nine enlarged posed views, including actual crouch and peak hop; 47 named surface-pair tests across 227 sampled actual frames per tier = 10,669 pair/frame checks per tier; no observed overlaps. 57 joints, 855 exact animation channels and original decoded amber RGBA atlas, Godot 4.8 five actual clip imports and 16 switches. Coarse far face, fingers, trim and curled mass approximations; existing close rig preserved. No continuous whole-body collision, live weather/cloth or GPU performance verdict.",
+  "evidence_sha256": {
+    "lod/evidence/343-validation.json": "0e3a9c75a3b39a3ed34e092ff30a33b9d545f5036ebcaf02e79749c09c83997a",
+    "lod/evidence/343-silhouettes.json": "1d7c58af8e6cdeac8c6880ae911dd62b72864bf42906849cedf371ce838c78ef",
+    "lod/evidence/343-silhouettes.jpg": "0e608135f7b344c66b5862334210a573e5d8aed90a292877334a1bdb5519a4d1",
+    "lod/evidence/343-motion.json": "a90ee2a151438c3c7a469c770c8cfe0da0631c182d9b70fdfbc53afa94545ad6",
+    "lod/evidence/343-switch.json": "d10e4095a1529751a98b229248343fab1e850df8ecc3e7f1fc50e2adeb588db1"
+  }
+}

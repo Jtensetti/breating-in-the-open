@@ -1,0 +1,26 @@
+{
+  "id": "V212",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "2e82f7dacc58341cd20ab7ab5cece96a8081b6b1365d7343ac48cbe5b27299f5",
+  "evidence": {
+    "motion": "The two pendant chains and the coat panels use the original damped, baked response at 30 Hz.",
+    "pairs": [
+      "turquoise drops / Raised collar",
+      "turquoise drops / shoulder",
+      "turquoise drops / Crimson doublet",
+      "saddle skirt / breeches",
+      "saddle skirt / trail boot",
+      "gold scrolls / breeches",
+      "gold scrolls / trail boot",
+      "hand / saddle skirt",
+      "Left saddle skirt / Right saddle skirt",
+      "Left trail boot / Right trail boot"
+    ],
+    "samples_per_pair": 227,
+    "intersection_samples": 0,
+    "measurements": "poses/V212.json",
+    "notes": "nave-variants-motion.md",
+    "scope": "Selected surface pairs and six outward thigh rays per leg. No mount, live cloth or global self-collision test."
+  }
+}

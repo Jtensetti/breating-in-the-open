@@ -1,0 +1,32 @@
+{
+  "id": "831",
+  "close_sha256": "11288dc92ebf04577f1aeff61745201935308ab1df99e1b64b9bb8a31f38611d",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "b9c33e222d8d484fbf9142f26578e7871269a5bf93912baa75fc5d245659a350",
+      "triangles": 4344,
+      "bytes": 746768
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "3a1946fd3197af975d56db90604f21361ea363d86f5bfdb255389482bb73ef11",
+      "triangles": 841,
+      "bytes": 352256
+    }
+  },
+  "validation": "lod/evidence/831-validation.json",
+  "silhouette": "lod/evidence/831-silhouettes.json",
+  "render": "lod/evidence/831-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/831-motion.json",
+  "switch_measurements": "lod/evidence/831-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Hearthbound Bearfolk adult bakery distance cuts with striped apron and fitted skirt, mustard wrap, gathered baker sleeves, carved far paw plane and ear portals. Seven named BVH pairs across 227 integer frames per tier; exact 675 channels; 45 joints; five clips and sixteen switches. At frame 32, loose sleeves clear palm-plane proxies; cuff and transition limitations are documented. No real task collider, weather, continuous/live solver, close art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/831-validation.json": "3c32773df0bcd4f77693d46f3705850c458883fd8b72bd91b39ee9a01040534e",
+    "lod/evidence/831-silhouettes.json": "467265a1a53930fb032b0a728e48026d618df469adfc0504bdabbe366c50558d",
+    "lod/evidence/831-silhouettes.jpg": "263b3e5b2127b88d0a617dc8a4e07ced7f8a1791f1c43ee0afa38c484f4f27aa",
+    "lod/evidence/831-motion.json": "a507348316438f7279b434ec2d008bd74a1d74de80bbd47417658746a96e853b",
+    "lod/evidence/831-switch.json": "4e55aa3889f7228a098ba4d131c5659afa8477c03ce1a4b980a9a3878aba56e3"
+  }
+}

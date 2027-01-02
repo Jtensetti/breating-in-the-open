@@ -1,0 +1,13 @@
+{
+  "id": "S402",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "e853de1866fdb4d0932986ff817d85f701f000b3d8bffd573baaf794827a7630",
+  "evidence": {
+    "smoke": "S402.glb  50 bones  33 meshes  action_S402_procession 22°, idle-loop 6° loop, run-loop 38° loop, turn 90°, walk-loop 22° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S402.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

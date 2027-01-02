@@ -1,0 +1,32 @@
+{
+  "id": "S303",
+  "close_sha256": "5fdbdb19474369e5a4e686e68cac64345d2d7a473534ad33e0c99723373e0082",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "623b79e66ea63b8a185f67bff50c6475a4bf35d7e4e6a0030d1758cb09669bd0",
+      "triangles": 4986,
+      "bytes": 903700
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "23274796e1245719a14d6fb79d5c926fa0430064368e3b8b73cd0ecec9a31de7",
+      "triangles": 900,
+      "bytes": 548952
+    }
+  },
+  "validation": "lod/evidence/S303-validation.json",
+  "silhouette": "lod/evidence/S303-silhouettes.json",
+  "render": "lod/evidence/S303-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S303-motion.json",
+  "switch_measurements": "lod/evidence/S303-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Hearthbound adult Wingfolk orchard Pear Grafter with gathered sleeves, pear sprays, striped girdle, radial rosette, flowing ribbons, white bob, pinstriped breeches and four individually textured membranes. Thirty-eight named BVH pairs over 227 integer frames per tier with analytic bark/rung checks; exact 855 animation channels, 57 joints, five clips, four imported membranes and sixteen switches. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S303-validation.json": "feb3a2c24fc409eae3ea80d3a31500892330cda43e369272d0d5f1f9f40aa0eb",
+    "lod/evidence/S303-silhouettes.json": "8008b5207a7c336471f8f2cd9b71fb22fd84fe98118ee8bdcaf5c1f484d38eda",
+    "lod/evidence/S303-silhouettes.jpg": "d5ae4bd35feaa1ce852119c1205218e08a0150fc159d6a6a4e3f8ca97e31a8a0",
+    "lod/evidence/S303-motion.json": "7007b3e80138effaff299c4aab685bad7c234dcc9c8fd1455ce3ab21efe0addf",
+    "lod/evidence/S303-switch.json": "09ab761a94c9d919b2288344d4c9b16868063ec495bd868d8e15102d92c60110"
+  }
+}

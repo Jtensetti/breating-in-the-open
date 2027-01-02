@@ -1,0 +1,136 @@
+{
+  "summary": {
+    "models": 213,
+    "paired_views": 213,
+    "expression_models": 213,
+    "clips": 1065,
+    "reset_transitions": 1704,
+    "max_contact_delta_mm": 0.00648643,
+    "cloth": {
+      "idle": 176,
+      "no-textile-binding": 1,
+      "probe-only": 36
+    },
+    "face_additions": 57,
+    "acting_directions": 213,
+    "min_peak_joint_change_deg": 10.419,
+    "median_peak_joint_change_deg": 49.005,
+    "poses_by_support": {
+      "R": 112,
+      "L": 101
+    },
+    "clips_decoded": 213,
+    "frames_decoded": 10256
+  },
+  "runtime": {
+    "detaches": 426,
+    "distinct_blink_pairs": 213,
+    "instances": 426,
+    "models": 213,
+    "motion_samples": 107513,
+    "native_idle_checks": 16188,
+    "switches": 2982,
+    "ticks": 123966
+  },
+  "engine": {
+    "blink_models": 213,
+    "blink_shapes": 268,
+    "bones": 10285,
+    "clips": 1065,
+    "face_models": 213,
+    "face_shapes": 808,
+    "idle_tracks": 808,
+    "meshes": 7246,
+    "models": 213,
+    "other_shapes": 8,
+    "poses": 26625,
+    "reset_tracks": 3232,
+    "reset_transitions": 1704
+  },
+  "build": {
+    "bakes": 555,
+    "cloth": {
+      "idle": 176,
+      "no-textile-binding": 1,
+      "probe-only": 36
+    },
+    "count": 213,
+    "expressions": 213,
+    "faces": {
+      "driver": 1,
+      "harbour": 1,
+      "landmarks": 30,
+      "mask": 26,
+      "paired": 155
+    },
+    "factions": {
+      "Hearthbound": 53,
+      "Merefolk": 53,
+      "Skeld Watch": 56,
+      "Stormkin": 51
+    },
+    "max_triangles": 18000,
+    "min_triangles": 12276,
+    "new_faces": 57,
+    "people": {
+      "Bearfolk": 21,
+      "Birdfolk": 21,
+      "Elves": 31,
+      "Foxfolk": 21,
+      "Hornfolk": 40,
+      "Knytlings": 27,
+      "Shadowfolk": 26,
+      "Wingfolk": 26
+    },
+    "stances": {
+      "balance": 12,
+      "bow": 3,
+      "climb": 20,
+      "easy": 12,
+      "glide": 9,
+      "lead": 17,
+      "lift": 11,
+      "listen": 7,
+      "peek": 9,
+      "perch": 15,
+      "shelter": 10,
+      "stand": 12,
+      "turn": 20,
+      "watch": 19,
+      "work": 37
+    },
+    "unique_motion": 213
+  },
+  "contact": {
+    "clip": "idle-loop",
+    "limit_mm": 0.1,
+    "total": 213,
+    "passed": 213,
+    "keys": 15597,
+    "midpoints": 15384,
+    "errors": {},
+    "max_mm": 0.00648643,
+    "max_key_mm": 0.00078443,
+    "max_basis_mm": 0.0005631,
+    "loop_mm": 0.0
+  },
+  "close_revision": "727216ec6579ef8bbc37b82b690a96319899bdcb",
+  "godot": "4.8-stable (official)",
+  "sha256": {
+    "build.json": "3ca08a6ec69ed94183f3a3422cebd641df2057bf5a46eb42596787ecd0b0dc01",
+    "check.json": "092d676029afe1df5b11b81861680f5bcd3d3544a1cef9273be8afe39cf746f3",
+    "feet.json": "4690acbd28c35fe449f2236456991604d4f037600637a79f357246495614add2",
+    "cloth.json": "37804f867da09faf54c48f720fc07e0320dff64a61ed7ea150da7a1ff51d37b6",
+    "godot.json": "a67273c903217368deb6e3427758a72c713b8e6019dbb894ddbdce84a7f64e0a",
+    "attention.json": "601c46e85e52eee99df7863f1e1f9b17d40e2893707ae3bc447fc51ddf1d4180",
+    "audit.json": "660f16eb2cc0692993f64217602dbc22f4dc6b086ea197e5766db2b0ad8ecbb6",
+    "clips/clips.json": "64456912b7626c5e521cdb2b74e263a31dc09bee3c577c33739bd55a4fd9800d",
+    "views/views.json": "f5042f910890ada6f71901fe9d3eac1b87d47191783f8cb0b9f7739158883414",
+    "index.html": "5a22972844b017c88f29ed4b36ef10dce25f4e598d25c0dabe1816dd3bf06621"
+  },
+  "archive": {
+    "filename": "Veyr-213-Acting.zip",
+    "sha256": "cd7bf0df54c7982f378aa62d8b302b852775b78a834c1cc0c6fab14a671520ce"
+  },
+  "scope": "Isolated close build and studio previews. No in-world collision, hardware, crowd or distance certification."
+}

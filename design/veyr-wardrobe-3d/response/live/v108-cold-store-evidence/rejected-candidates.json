@@ -1,0 +1,42 @@
+{
+  "id": "V108",
+  "accepted_scope": {
+    "bones": ["cape_a", "cape_b"],
+    "section": "cape",
+    "reason": "A contiguous, two-joint central rear storm flap with an existing additive calibration record and a bounded 2.2 degree chain budget."
+  },
+  "rejected_candidates": [
+    {
+      "candidate": "upper sleeve, elbow bellows, forearm and hand",
+      "decision": "rejected before registration",
+      "reason": "They carry the plate's authored reach. Additive ownership would confound elbow compression with insulation-volume preservation."
+    },
+    {
+      "candidate": "pressure collar and five orange cases",
+      "decision": "rejected before registration",
+      "reason": "They are rigid chest/hips attachments and must remain animator-owned."
+    },
+    {
+      "candidate": "tail, ears and left/right shoulder-flap helpers",
+      "decision": "rejected as broader ownership",
+      "reason": "They already have authored secondary tracks and are not needed for this bounded rear-flap response. Narrow ownership gives a stronger plate-action isolation."
+    },
+    {
+      "candidate": "wet motion at the fixed maximally folded action pose",
+      "decision": "guard-blocked",
+      "reason": "The exact lifecycle trial returned 0.0 degrees rather than weakening the fitted clearance guard. Wet phases do move in the all-clip capture, but fixed-fold wet deformation is not claimed."
+    },
+    {
+      "candidate": "unguarded production acceptance",
+      "decision": "rejected",
+      "reason": "The bounded unguarded trace happened to introduce no sampled overlap at this amplitude, but it does not enforce stale-source or forced-rotation clearance and is retained only as a control."
+    }
+  ],
+  "failed_lifecycle_trials_preserved": [
+    "rejected-folded-pose-lifecycle.json",
+    "rejected-idle-transition-lifecycle.json",
+    "rejected-idle-pose-lifecycle.json",
+    "rejected-opposite-wet-lifecycle.json",
+    "rejected-negative-cleanup-lifecycle.json"
+  ]
+}

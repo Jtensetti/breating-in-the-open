@@ -1,0 +1,4160 @@
+{
+  "10m": {
+    "sha256": "04471867216d20547b91bd53f4d455bd90f209495b63fe2173f3d4aff48ba91d",
+    "triangles_by_section": {
+      "Left paw": 578,
+      "Right sleeve": 444,
+      "Long tie": 332,
+      "Right paw": 578,
+      "Right leaf mantle": 1072,
+      "Left boot": 412,
+      "Right jacket skirts": 682,
+      "Right boot": 412,
+      "Left sleeve": 444,
+      "Left jacket skirts": 682,
+      "Water tail": 144,
+      "Short tie": 332,
+      "Standing collar": 280
+    },
+    "method": "exact named close sections",
+    "clips": {
+      "action_843_skim": {
+        "frames": 65,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "overlap_max_pairs": 93
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            417.56397,
+            593.18632
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            16.85193,
+            20.33281
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            18.49984,
+            18.51916
+          ],
+          "floor_mm": [
+            -0.00455,
+            -0.00012
+          ],
+          "hip_height_mm": [
+            409.15909,
+            600.08609
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            21.41273,
+            26.02732
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            23.09493,
+            24.35316
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.49984,
+            18.51915
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0001505215436736762,
+            "hip_height_mm": 599.4070768356323,
+            "right_wrist_height_mm": 593.158483505249,
+            "Left paw/Left sleeve_gap_mm": 18.509333953261375,
+            "Right paw/Right sleeve_gap_mm": 18.509404733777046,
+            "Water tail/Left jacket skirts_gap_mm": 21.788137033581734,
+            "Water tail/Right jacket skirts_gap_mm": 23.578153923153877,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.64164525270462
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.00021586308207588445,
+            "hip_height_mm": 599.6363162994385,
+            "right_wrist_height_mm": 593.1403636932373,
+            "Left paw/Left sleeve_gap_mm": 18.510380759835243,
+            "Right paw/Right sleeve_gap_mm": 18.508542329072952,
+            "Water tail/Left jacket skirts_gap_mm": 21.903906017541885,
+            "Water tail/Right jacket skirts_gap_mm": 23.482345044612885,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.69199813902378
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.00020082259766240895,
+            "hip_height_mm": 599.8634099960327,
+            "right_wrist_height_mm": 593.1200385093689,
+            "Left paw/Left sleeve_gap_mm": 18.51128600537777,
+            "Right paw/Right sleeve_gap_mm": 18.507586792111397,
+            "Water tail/Left jacket skirts_gap_mm": 22.034822031855583,
+            "Water tail/Right jacket skirts_gap_mm": 23.39024841785431,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.739340990781784
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.00012196738907732652,
+            "hip_height_mm": 600.0860929489136,
+            "right_wrist_height_mm": 593.0976271629333,
+            "Left paw/Left sleeve_gap_mm": 18.51223222911358,
+            "Right paw/Right sleeve_gap_mm": 18.506653606891632,
+            "Water tail/Left jacket skirts_gap_mm": 22.180603817105293,
+            "Water tail/Right jacket skirts_gap_mm": 23.30530248582363,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.78304237127304
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.00015722338275736547,
+            "hip_height_mm": 599.5109677314758,
+            "right_wrist_height_mm": 592.2439098358154,
+            "Left paw/Left sleeve_gap_mm": 18.513105809688568,
+            "Right paw/Right sleeve_gap_mm": 18.505796790122986,
+            "Water tail/Left jacket skirts_gap_mm": 22.340720519423485,
+            "Water tail/Right jacket skirts_gap_mm": 23.230858147144318,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.824692979454994
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.0003074741528052982,
+            "hip_height_mm": 596.6335535049438,
+            "right_wrist_height_mm": 588.9894366264343,
+            "Left paw/Left sleeve_gap_mm": 18.513992428779602,
+            "Right paw/Right sleeve_gap_mm": 18.504830077290535,
+            "Water tail/Left jacket skirts_gap_mm": 22.514548152685165,
+            "Water tail/Right jacket skirts_gap_mm": 23.170117288827896,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.86728422343731
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0004434488403148862,
+            "hip_height_mm": 591.6411280632019,
+            "right_wrist_height_mm": 583.5511088371277,
+            "Left paw/Left sleeve_gap_mm": 18.51477660238743,
+            "Right paw/Right sleeve_gap_mm": 18.504058942198753,
+            "Water tail/Left jacket skirts_gap_mm": 22.7012000977993,
+            "Water tail/Right jacket skirts_gap_mm": 23.125845938920975,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.910108298063278
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0006981673550399137,
+            "hip_height_mm": 584.7720503807068,
+            "right_wrist_height_mm": 576.2072801589966,
+            "Left paw/Left sleeve_gap_mm": 18.515588715672493,
+            "Right paw/Right sleeve_gap_mm": 18.50339211523533,
+            "Water tail/Left jacket skirts_gap_mm": 22.89946749806404,
+            "Water tail/Right jacket skirts_gap_mm": 23.100217804312706,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.952712580561638
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.000856014821692952,
+            "hip_height_mm": 576.2647390365601,
+            "right_wrist_height_mm": 567.2383308410645,
+            "Left paw/Left sleeve_gap_mm": 18.516307696700096,
+            "Right paw/Right sleeve_gap_mm": 18.50263401865959,
+            "Water tail/Left jacket skirts_gap_mm": 23.107999935746193,
+            "Water tail/Right jacket skirts_gap_mm": 23.09493161737919,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.99509707093239
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.001130757482314948,
+            "hip_height_mm": 566.3577318191528,
+            "right_wrist_height_mm": 556.9214820861816,
+            "Left paw/Left sleeve_gap_mm": 18.51692609488964,
+            "Right paw/Right sleeve_gap_mm": 18.50198581814766,
+            "Water tail/Left jacket skirts_gap_mm": 23.325173184275627,
+            "Water tail/Right jacket skirts_gap_mm": 23.110827431082726,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.03670111298561
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0014472101383944391,
+            "hip_height_mm": 555.2898049354553,
+            "right_wrist_height_mm": 545.5268621444702,
+            "Left paw/Left sleeve_gap_mm": 18.517525866627693,
+            "Right paw/Right sleeve_gap_mm": 18.501417711377144,
+            "Water tail/Left jacket skirts_gap_mm": 23.548951372504234,
+            "Water tail/Right jacket skirts_gap_mm": 23.148030042648315,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.077085122466087
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0016800016737761325,
+            "hip_height_mm": 543.2999730110168,
+            "right_wrist_height_mm": 533.3158373832703,
+            "Left paw/Left sleeve_gap_mm": 18.518010154366493,
+            "Right paw/Right sleeve_gap_mm": 18.50096881389618,
+            "Water tail/Left jacket skirts_gap_mm": 23.777252063155174,
+            "Water tail/Right jacket skirts_gap_mm": 23.205941542983055,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.116638392210007
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.00204319348995341,
+            "hip_height_mm": 530.6271314620972,
+            "right_wrist_height_mm": 520.5385088920593,
+            "Left paw/Left sleeve_gap_mm": 18.518412485718727,
+            "Right paw/Right sleeve_gap_mm": 18.50060373544693,
+            "Water tail/Left jacket skirts_gap_mm": 24.007730185985565,
+            "Water tail/Right jacket skirts_gap_mm": 23.283163085579872,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.15444077551365
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.002354486696276581,
+            "hip_height_mm": 517.5106525421143,
+            "right_wrist_height_mm": 507.4344873428345,
+            "Left paw/Left sleeve_gap_mm": 18.51866953074932,
+            "Right paw/Right sleeve_gap_mm": 18.500197678804398,
+            "Water tail/Left jacket skirts_gap_mm": 24.237779900431633,
+            "Water tail/Right jacket skirts_gap_mm": 23.37758243083954,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.19052393734455
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.00272541410595295,
+            "hip_height_mm": 504.1901469230652,
+            "right_wrist_height_mm": 494.2341446876526,
+            "Left paw/Left sleeve_gap_mm": 18.518947064876556,
+            "Right paw/Right sleeve_gap_mm": 18.49997229874134,
+            "Water tail/Left jacket skirts_gap_mm": 24.464832618832588,
+            "Water tail/Right jacket skirts_gap_mm": 23.486604914069176,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.22404409945011
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0028754648155882023,
+            "hip_height_mm": 490.90516567230225,
+            "right_wrist_height_mm": 481.16108775138855,
+            "Left paw/Left sleeve_gap_mm": 18.51908676326275,
+            "Right paw/Right sleeve_gap_mm": 18.49990151822567,
+            "Water tail/Left jacket skirts_gap_mm": 24.686070159077644,
+            "Water tail/Right jacket skirts_gap_mm": 23.606950417160988,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.254826173186302
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.003134599637633073,
+            "hip_height_mm": 477.8956174850464,
+            "right_wrist_height_mm": 468.43451261520386,
+            "Left paw/Left sleeve_gap_mm": 18.519151955842972,
+            "Right paw/Right sleeve_gap_mm": 18.499841913580894,
+            "Water tail/Left jacket skirts_gap_mm": 24.89875629544258,
+            "Water tail/Right jacket skirts_gap_mm": 23.735156282782555,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.281802862882614
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0033190760859724833,
+            "hip_height_mm": 465.4017388820648,
+            "right_wrist_height_mm": 456.27301931381226,
+            "Left paw/Left sleeve_gap_mm": 18.519140779972076,
+            "Right paw/Right sleeve_gap_mm": 18.499836325645447,
+            "Water tail/Left jacket skirts_gap_mm": 25.100169703364372,
+            "Water tail/Right jacket skirts_gap_mm": 23.83464202284813,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.304124802350998
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.0035490475056576543,
+            "hip_height_mm": 453.66373658180237,
+            "right_wrist_height_mm": 445.0497627258301,
+            "Left paw/Left sleeve_gap_mm": 18.518954515457153,
+            "Right paw/Right sleeve_gap_mm": 18.500052392482758,
+            "Water tail/Left jacket skirts_gap_mm": 25.28759092092514,
+            "Water tail/Right jacket skirts_gap_mm": 23.885099217295647,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.32099850475788
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0037401891859190073,
+            "hip_height_mm": 442.9222047328949,
+            "right_wrist_height_mm": 435.4286193847656,
+            "Left paw/Left sleeve_gap_mm": 18.518708646297455,
+            "Right paw/Right sleeve_gap_mm": 18.500247970223427,
+            "Water tail/Left jacket skirts_gap_mm": 25.458551943302155,
+            "Water tail/Right jacket skirts_gap_mm": 23.941703140735626,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.33081278204918
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.0038997191040834878,
+            "hip_height_mm": 433.4179162979126,
+            "right_wrist_height_mm": 427.6842474937439,
+            "Left paw/Left sleeve_gap_mm": 18.518362194299698,
+            "Right paw/Right sleeve_gap_mm": 18.500542268157005,
+            "Water tail/Left jacket skirts_gap_mm": 25.610551238059998,
+            "Water tail/Right jacket skirts_gap_mm": 24.00141954421997,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.332809537649155
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.00405808532377705,
+            "hip_height_mm": 425.39188265800476,
+            "right_wrist_height_mm": 422.0261573791504,
+            "Left paw/Left sleeve_gap_mm": 18.517978489398956,
+            "Right paw/Right sleeve_gap_mm": 18.50094087421894,
+            "Water tail/Left jacket skirts_gap_mm": 25.741638615727425,
+            "Water tail/Right jacket skirts_gap_mm": 24.06160533428192,
+            "Right leaf mantle/Right sleeve_gap_mm": 20.300367847085
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.004224682015774306,
+            "hip_height_mm": 419.08517479896545,
+            "right_wrist_height_mm": 418.6157286167145,
+            "Left paw/Left sleeve_gap_mm": 18.517451360821724,
+            "Right paw/Right sleeve_gap_mm": 18.50145123898983,
+            "Water tail/Left jacket skirts_gap_mm": 25.849847123026848,
+            "Water tail/Right jacket skirts_gap_mm": 24.119561538100243,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.966932013630867
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.004330130650487263,
+            "hip_height_mm": 414.73931074142456,
+            "right_wrist_height_mm": 417.5639748573303,
+            "Left paw/Left sleeve_gap_mm": 18.516905605793,
+            "Right paw/Right sleeve_gap_mm": 18.50201189517975,
+            "Water tail/Left jacket skirts_gap_mm": 25.933552533388138,
+            "Water tail/Right jacket skirts_gap_mm": 24.17312189936638,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.636381417512894
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.004452459506865125,
+            "hip_height_mm": 412.5956892967224,
+            "right_wrist_height_mm": 418.93017292022705,
+            "Left paw/Left sleeve_gap_mm": 18.516244366765022,
+            "Right paw/Right sleeve_gap_mm": 18.5026116669178,
+            "Water tail/Left jacket skirts_gap_mm": 25.991637259721756,
+            "Water tail/Right jacket skirts_gap_mm": 24.220608174800873,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.31171678006649
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.004458332114154473,
+            "hip_height_mm": 412.2970402240753,
+            "right_wrist_height_mm": 422.1932888031006,
+            "Left paw/Left sleeve_gap_mm": 18.515607342123985,
+            "Right paw/Right sleeve_gap_mm": 18.5033418238163,
+            "Water tail/Left jacket skirts_gap_mm": 26.02301351726055,
+            "Water tail/Right jacket skirts_gap_mm": 24.260926991701126,
+            "Right leaf mantle/Right sleeve_gap_mm": 18.995992839336395
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.004356256340543041,
+            "hip_height_mm": 412.11268305778503,
+            "right_wrist_height_mm": 425.6477355957031,
+            "Left paw/Left sleeve_gap_mm": 18.514834344387054,
+            "Right paw/Right sleeve_gap_mm": 18.504079431295395,
+            "Water tail/Left jacket skirts_gap_mm": 26.027319952845573,
+            "Water tail/Right jacket skirts_gap_mm": 24.293286725878716,
+            "Right leaf mantle/Right sleeve_gap_mm": 18.6923798173666
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.004396771146275569,
+            "hip_height_mm": 411.91574931144714,
+            "right_wrist_height_mm": 429.0796220302582,
+            "Left paw/Left sleeve_gap_mm": 18.513992428779602,
+            "Right paw/Right sleeve_gap_mm": 18.504908308386803,
+            "Water tail/Left jacket skirts_gap_mm": 26.004351675510406,
+            "Water tail/Right jacket skirts_gap_mm": 24.31771531701088,
+            "Right leaf mantle/Right sleeve_gap_mm": 18.40360090136528
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.0043814798118546605,
+            "hip_height_mm": 411.7082357406616,
+            "right_wrist_height_mm": 432.3931336402893,
+            "Left paw/Left sleeve_gap_mm": 18.51307787001133,
+            "Right paw/Right sleeve_gap_mm": 18.505722284317017,
+            "Water tail/Left jacket skirts_gap_mm": 25.954198092222214,
+            "Water tail/Right jacket skirts_gap_mm": 24.33447726070881,
+            "Right leaf mantle/Right sleeve_gap_mm": 18.132567405700684
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.004303431069274666,
+            "hip_height_mm": 411.4921987056732,
+            "right_wrist_height_mm": 435.49424409866333,
+            "Left paw/Left sleeve_gap_mm": 18.512163311243057,
+            "Right paw/Right sleeve_gap_mm": 18.506601452827454,
+            "Water tail/Left jacket skirts_gap_mm": 25.87764523923397,
+            "Water tail/Right jacket skirts_gap_mm": 24.34471808373928,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.881618812680244
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.004443433681444731,
+            "hip_height_mm": 411.2694561481476,
+            "right_wrist_height_mm": 438.29184770584106,
+            "Left paw/Left sleeve_gap_mm": 18.511347472667694,
+            "Right paw/Right sleeve_gap_mm": 18.507573753595352,
+            "Water tail/Left jacket skirts_gap_mm": 25.775635614991188,
+            "Water tail/Right jacket skirts_gap_mm": 24.34970624744892,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.653508111834526
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.004365391760074999,
+            "hip_height_mm": 411.04236245155334,
+            "right_wrist_height_mm": 440.6985342502594,
+            "Left paw/Left sleeve_gap_mm": 18.510399386286736,
+            "Right paw/Right sleeve_gap_mm": 18.508510664105415,
+            "Water tail/Left jacket skirts_gap_mm": 25.649428367614746,
+            "Water tail/Right jacket skirts_gap_mm": 24.351365864276886,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.450284212827682
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.004387350600154605,
+            "hip_height_mm": 410.8130931854248,
+            "right_wrist_height_mm": 442.63017177581787,
+            "Left paw/Left sleeve_gap_mm": 18.509386107325554,
+            "Right paw/Right sleeve_gap_mm": 18.50944198668003,
+            "Water tail/Left jacket skirts_gap_mm": 25.500748306512833,
+            "Water tail/Right jacket skirts_gap_mm": 24.351749569177628,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.274199053645134
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.004347349204181228,
+            "hip_height_mm": 410.58382391929626,
+            "right_wrist_height_mm": 444.00590658187866,
+            "Left paw/Left sleeve_gap_mm": 18.508460372686386,
+            "Right paw/Right sleeve_gap_mm": 18.510373309254646,
+            "Water tail/Left jacket skirts_gap_mm": 25.33155120909214,
+            "Water tail/Right jacket skirts_gap_mm": 24.353161454200745,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.126888036727905
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.004358072146715131,
+            "hip_height_mm": 410.356730222702,
+            "right_wrist_height_mm": 444.7470009326935,
+            "Left paw/Left sleeve_gap_mm": 18.50755326449871,
+            "Right paw/Right sleeve_gap_mm": 18.51133443415165,
+            "Water tail/Left jacket skirts_gap_mm": 25.144051760435104,
+            "Water tail/Right jacket skirts_gap_mm": 24.334173649549484,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.009828239679337
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.0045542574298451655,
+            "hip_height_mm": 410.13404726982117,
+            "right_wrist_height_mm": 444.8499381542206,
+            "Left paw/Left sleeve_gap_mm": 18.506579101085663,
+            "Right paw/Right sleeve_gap_mm": 18.512291833758354,
+            "Water tail/Left jacket skirts_gap_mm": 24.940863251686096,
+            "Water tail/Right jacket skirts_gap_mm": 24.25117790699005,
+            "Right leaf mantle/Right sleeve_gap_mm": 16.924433410167694
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.004435445134731708,
+            "hip_height_mm": 409.9179804325104,
+            "right_wrist_height_mm": 444.8339641094208,
+            "Left paw/Left sleeve_gap_mm": 18.505727872252464,
+            "Right paw/Right sleeve_gap_mm": 18.513109534978867,
+            "Water tail/Left jacket skirts_gap_mm": 24.72454681992531,
+            "Water tail/Right jacket skirts_gap_mm": 24.169351905584335,
+            "Right leaf mantle/Right sleeve_gap_mm": 16.871601343154907
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.004510740836849436,
+            "hip_height_mm": 409.7103774547577,
+            "right_wrist_height_mm": 444.8147118091583,
+            "Left paw/Left sleeve_gap_mm": 18.504876643419266,
+            "Right paw/Right sleeve_gap_mm": 18.513981252908707,
+            "Water tail/Left jacket skirts_gap_mm": 24.497980251908302,
+            "Water tail/Right jacket skirts_gap_mm": 24.091757833957672,
+            "Right leaf mantle/Right sleeve_gap_mm": 16.85193181037903
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.004316230842960067,
+            "hip_height_mm": 409.51356291770935,
+            "right_wrist_height_mm": 444.79304552078247,
+            "Left paw/Left sleeve_gap_mm": 18.50409246981144,
+            "Right paw/Right sleeve_gap_mm": 18.514830619096756,
+            "Water tail/Left jacket skirts_gap_mm": 24.264004081487656,
+            "Water tail/Right jacket skirts_gap_mm": 24.021143093705177,
+            "Right leaf mantle/Right sleeve_gap_mm": 16.865765675902367
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.004315586465963861,
+            "hip_height_mm": 409.32920575141907,
+            "right_wrist_height_mm": 444.76890563964844,
+            "Left paw/Left sleeve_gap_mm": 18.50328966975212,
+            "Right paw/Right sleeve_gap_mm": 18.51557195186615,
+            "Water tail/Left jacket skirts_gap_mm": 24.025646969676018,
+            "Water tail/Right jacket skirts_gap_mm": 23.959867656230927,
+            "Right leaf mantle/Right sleeve_gap_mm": 16.9130377471447
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.004453356723388424,
+            "hip_height_mm": 409.1590940952301,
+            "right_wrist_height_mm": 444.74270939826965,
+            "Left paw/Left sleeve_gap_mm": 18.50263401865959,
+            "Right paw/Right sleeve_gap_mm": 18.516264855861664,
+            "Water tail/Left jacket skirts_gap_mm": 23.785794153809547,
+            "Water tail/Right jacket skirts_gap_mm": 23.909877985715866,
+            "Right leaf mantle/Right sleeve_gap_mm": 16.99349284172058
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.004328529030317441,
+            "hip_height_mm": 409.5788300037384,
+            "right_wrist_height_mm": 445.1427757740021,
+            "Left paw/Left sleeve_gap_mm": 18.502019345760345,
+            "Right paw/Right sleeve_gap_mm": 18.516913056373596,
+            "Water tail/Left jacket skirts_gap_mm": 23.54736253619194,
+            "Water tail/Right jacket skirts_gap_mm": 23.872455582022667,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.10626296699047
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.004436777999217156,
+            "hip_height_mm": 412.2582674026489,
+            "right_wrist_height_mm": 447.2108483314514,
+            "Left paw/Left sleeve_gap_mm": 18.50144937634468,
+            "Right paw/Right sleeve_gap_mm": 18.517570570111275,
+            "Water tail/Left jacket skirts_gap_mm": 23.312991484999657,
+            "Water tail/Right jacket skirts_gap_mm": 23.848317563533783,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.250409349799156
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.004180626092420425,
+            "hip_height_mm": 417.0897305011749,
+            "right_wrist_height_mm": 450.65346360206604,
+            "Left paw/Left sleeve_gap_mm": 18.50093901157379,
+            "Right paw/Right sleeve_gap_mm": 18.517963588237762,
+            "Water tail/Left jacket skirts_gap_mm": 23.085378110408783,
+            "Water tail/Right jacket skirts_gap_mm": 23.837614804506302,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.42461510002613
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.004101472768525127,
+            "hip_height_mm": 423.83405566215515,
+            "right_wrist_height_mm": 454.8911154270172,
+            "Left paw/Left sleeve_gap_mm": 18.500538542866707,
+            "Right paw/Right sleeve_gap_mm": 18.518436700105667,
+            "Water tail/Left jacket skirts_gap_mm": 22.866712883114815,
+            "Water tail/Right jacket skirts_gap_mm": 23.839809000492096,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.62702874839306
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.003977630512963515,
+            "hip_height_mm": 432.2519302368164,
+            "right_wrist_height_mm": 459.92201566696167,
+            "Left paw/Left sleeve_gap_mm": 18.50028522312641,
+            "Right paw/Right sleeve_gap_mm": 18.518755212426186,
+            "Water tail/Left jacket skirts_gap_mm": 22.659193724393845,
+            "Water tail/Right jacket skirts_gap_mm": 23.853743448853493,
+            "Right leaf mantle/Right sleeve_gap_mm": 17.855755984783173
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.003699552507896442,
+            "hip_height_mm": 442.10395216941833,
+            "right_wrist_height_mm": 465.78168869018555,
+            "Left paw/Left sleeve_gap_mm": 18.49999651312828,
+            "Right paw/Right sleeve_gap_mm": 18.518973141908646,
+            "Water tail/Left jacket skirts_gap_mm": 22.46462181210518,
+            "Water tail/Right jacket skirts_gap_mm": 23.87775667011738,
+            "Right leaf mantle/Right sleeve_gap_mm": 18.10852624475956
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.003524664862197824,
+            "hip_height_mm": 453.1504213809967,
+            "right_wrist_height_mm": 472.50333428382874,
+            "Left paw/Left sleeve_gap_mm": 18.499841913580894,
+            "Right paw/Right sleeve_gap_mm": 18.519120290875435,
+            "Water tail/Left jacket skirts_gap_mm": 22.28442020714283,
+            "Water tail/Right jacket skirts_gap_mm": 23.90969730913639,
+            "Right leaf mantle/Right sleeve_gap_mm": 18.38286593556404
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.003272672302045976,
+            "hip_height_mm": 465.1513397693634,
+            "right_wrist_height_mm": 480.10337352752686,
+            "Left paw/Left sleeve_gap_mm": 18.499843776226044,
+            "Right paw/Right sleeve_gap_mm": 18.51915940642357,
+            "Water tail/Left jacket skirts_gap_mm": 22.11984060704708,
+            "Water tail/Right jacket skirts_gap_mm": 23.947129026055336,
+            "Right leaf mantle/Right sleeve_gap_mm": 18.67586560547352
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0030616342883149628,
+            "hip_height_mm": 477.86664962768555,
+            "right_wrist_height_mm": 488.56979608535767,
+            "Left paw/Left sleeve_gap_mm": 18.499908968806267,
+            "Right paw/Right sleeve_gap_mm": 18.51910538971424,
+            "Water tail/Left jacket skirts_gap_mm": 21.971816197037697,
+            "Water tail/Right jacket skirts_gap_mm": 23.987242951989174,
+            "Right leaf mantle/Right sleeve_gap_mm": 18.98481883108616
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.002802479002639302,
+            "hip_height_mm": 491.05602502822876,
+            "right_wrist_height_mm": 497.85107374191284,
+            "Left paw/Left sleeve_gap_mm": 18.499992787837982,
+            "Right paw/Right sleeve_gap_mm": 18.518950790166855,
+            "Water tail/Left jacket skirts_gap_mm": 21.84085361659527,
+            "Water tail/Right jacket skirts_gap_mm": 24.0272618830204,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.222449511289597
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0026869743123825174,
+            "hip_height_mm": 504.4788718223572,
+            "right_wrist_height_mm": 507.8498125076294,
+            "Left paw/Left sleeve_gap_mm": 18.500272184610367,
+            "Right paw/Right sleeve_gap_mm": 18.518738448619843,
+            "Water tail/Left jacket skirts_gap_mm": 21.727444604039192,
+            "Water tail/Right jacket skirts_gap_mm": 24.064287543296814,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.21234466135502
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.002280920853081625,
+            "hip_height_mm": 517.8945064544678,
+            "right_wrist_height_mm": 518.4164047241211,
+            "Left paw/Left sleeve_gap_mm": 18.50060373544693,
+            "Right paw/Right sleeve_gap_mm": 18.51833611726761,
+            "Water tail/Left jacket skirts_gap_mm": 21.631725132465363,
+            "Water tail/Right jacket skirts_gap_mm": 24.09566007554531,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.20904591679573
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.002071281869575614,
+            "hip_height_mm": 531.0618281364441,
+            "right_wrist_height_mm": 529.3492674827576,
+            "Left paw/Left sleeve_gap_mm": 18.500961363315582,
+            "Right paw/Right sleeve_gap_mm": 18.51794309914112,
+            "Water tail/Left jacket skirts_gap_mm": 21.553562954068184,
+            "Water tail/Right jacket skirts_gap_mm": 24.118823930621147,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.212964922189713
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.001644005919843039,
+            "hip_height_mm": 543.7398552894592,
+            "right_wrist_height_mm": 540.3962731361389,
+            "Left paw/Left sleeve_gap_mm": 18.50142329931259,
+            "Right paw/Right sleeve_gap_mm": 18.51756125688553,
+            "Water tail/Left jacket skirts_gap_mm": 21.492891013622284,
+            "Water tail/Right jacket skirts_gap_mm": 24.131694808602333,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.223857671022415
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.0012915102161059622,
+            "hip_height_mm": 555.6870102882385,
+            "right_wrist_height_mm": 551.2603521347046,
+            "Left paw/Left sleeve_gap_mm": 18.501970916986465,
+            "Right paw/Right sleeve_gap_mm": 18.516846001148224,
+            "Water tail/Left jacket skirts_gap_mm": 21.44934982061386,
+            "Water tail/Right jacket skirts_gap_mm": 24.13245663046837,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.24184150993824
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0010972196378133958,
+            "hip_height_mm": 566.6618347167969,
+            "right_wrist_height_mm": 561.6083145141602,
+            "Left paw/Left sleeve_gap_mm": 18.502594903111458,
+            "Right paw/Right sleeve_gap_mm": 18.51629838347435,
+            "Water tail/Left jacket skirts_gap_mm": 21.422749385237694,
+            "Water tail/Right jacket skirts_gap_mm": 24.1199042648077,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.266756251454353
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0008371084732061718,
+            "hip_height_mm": 576.4226317405701,
+            "right_wrist_height_mm": 571.0817575454712,
+            "Left paw/Left sleeve_gap_mm": 18.50327104330063,
+            "Right paw/Right sleeve_gap_mm": 18.515614792704582,
+            "Water tail/Left jacket skirts_gap_mm": 21.41273394227028,
+            "Water tail/Right jacket skirts_gap_mm": 24.093367159366608,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.298110157251358
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.000637458470009733,
+            "hip_height_mm": 584.7274661064148,
+            "right_wrist_height_mm": 579.3107748031616,
+            "Left paw/Left sleeve_gap_mm": 18.5040645301342,
+            "Right paw/Right sleeve_gap_mm": 18.514763563871384,
+            "Water tail/Left jacket skirts_gap_mm": 21.418975666165352,
+            "Water tail/Right jacket skirts_gap_mm": 24.05267208814621,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.335323944687843
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.00045136496851228003,
+            "hip_height_mm": 591.3344025611877,
+            "right_wrist_height_mm": 585.9300494194031,
+            "Left paw/Left sleeve_gap_mm": 18.50482076406479,
+            "Right paw/Right sleeve_gap_mm": 18.5139961540699,
+            "Water tail/Left jacket skirts_gap_mm": 21.441275253891945,
+            "Water tail/Right jacket skirts_gap_mm": 23.998325690627098,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.377928227186203
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.00035512587714947585,
+            "hip_height_mm": 596.0012674331665,
+            "right_wrist_height_mm": 590.575098991394,
+            "Left paw/Left sleeve_gap_mm": 18.50573532283306,
+            "Right paw/Right sleeve_gap_mm": 18.51315051317215,
+            "Water tail/Left jacket skirts_gap_mm": 21.47938683629036,
+            "Water tail/Right jacket skirts_gap_mm": 23.931415751576424,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.425662234425545
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.00015782825357746333,
+            "hip_height_mm": 598.4858870506287,
+            "right_wrist_height_mm": 592.9419994354248,
+            "Left paw/Left sleeve_gap_mm": 18.50658282637596,
+            "Right paw/Right sleeve_gap_mm": 18.51222664117813,
+            "Water tail/Left jacket skirts_gap_mm": 21.533234044909477,
+            "Water tail/Right jacket skirts_gap_mm": 23.85355345904827,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.47798766195774
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.00019074084889325604,
+            "hip_height_mm": 598.9507436752319,
+            "right_wrist_height_mm": 593.1863188743591,
+            "Left paw/Left sleeve_gap_mm": 18.507560715079308,
+            "Right paw/Right sleeve_gap_mm": 18.511252477765083,
+            "Water tail/Left jacket skirts_gap_mm": 21.60266973078251,
+            "Water tail/Right jacket skirts_gap_mm": 23.76684918999672,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.53389309346676
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.00018545134139458241,
+            "hip_height_mm": 599.1777777671814,
+            "right_wrist_height_mm": 593.1738018989563,
+            "Left paw/Left sleeve_gap_mm": 18.50851997733116,
+            "Right paw/Right sleeve_gap_mm": 18.51039007306099,
+            "Water tail/Left jacket skirts_gap_mm": 21.68768271803856,
+            "Water tail/Right jacket skirts_gap_mm": 23.674070835113525,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.588876515626907
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0001505215436736762,
+            "hip_height_mm": 599.4070768356323,
+            "right_wrist_height_mm": 593.158483505249,
+            "Left paw/Left sleeve_gap_mm": 18.509333953261375,
+            "Right paw/Right sleeve_gap_mm": 18.509404733777046,
+            "Water tail/Left jacket skirts_gap_mm": 21.788137033581734,
+            "Water tail/Right jacket skirts_gap_mm": 23.578153923153877,
+            "Right leaf mantle/Right sleeve_gap_mm": 19.64164525270462
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72
+            ],
+            "overlap_max_pairs": 93
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            592.61084,
+            593.20396
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            16.85286,
+            19.96911
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            18.49983,
+            18.51916
+          ],
+          "floor_mm": [
+            -0.00038,
+            -5e-05
+          ],
+          "hip_height_mm": [
+            597.06795,
+            601.74614
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            21.41302,
+            26.02876
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            23.09493,
+            24.3529
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.4998,
+            18.51912
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "overlap_max_pairs": 93
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            557.0308,
+            586.41976
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            11.12913,
+            19.97156
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            18.49984,
+            18.51909
+          ],
+          "floor_mm": [
+            -0.00176,
+            1.98983
+          ],
+          "hip_height_mm": [
+            561.39588,
+            578.9395
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            21.41453,
+            26.22662
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            23.11327,
+            24.35175
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.49978,
+            18.51918
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "overlap_max_pairs": 93
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            567.77108,
+            593.15848
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            16.85281,
+            19.96774
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            18.49994,
+            18.51915
+          ],
+          "floor_mm": [
+            -0.00028,
+            -6e-05
+          ],
+          "hip_height_mm": [
+            574.33623,
+            599.62445
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            21.41303,
+            26.02087
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            23.09863,
+            24.35256
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.49979,
+            18.51911
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "overlap_max_pairs": 93
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            570.22935,
+            589.38873
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            16.61723,
+            19.97696
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            18.49978,
+            18.51908
+          ],
+          "floor_mm": [
+            -0.00123,
+            -0.00015
+          ],
+          "hip_height_mm": [
+            580.40142,
+            591.96943
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            21.41453,
+            26.02891
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            23.10076,
+            24.35175
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.49987,
+            18.51916
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; squat-and-skim reach, cuff/paw and rear tail clearance; not a live solver"
+  },
+  "40m": {
+    "sha256": "36afd124081da9d0923feb8798046a47200d9d9cd502f50b095ec26b99fab0d5",
+    "triangles_by_section": {
+      "Left paw": 95,
+      "Right sleeve": 160,
+      "Long tie": 76,
+      "Right paw": 95,
+      "Right leaf mantle": 280,
+      "Left boot": 150,
+      "Right jacket skirts": 108,
+      "Right boot": 150,
+      "Left sleeve": 160,
+      "Left jacket skirts": 108,
+      "Water tail": 80,
+      "Short tie": 60,
+      "Standing collar": 90
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_843_skim": {
+        "frames": 65,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "overlap_max_pairs": 29
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            417.56389,
+            593.1862
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            21.69026,
+            25.86433
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            19.21687,
+            19.2889
+          ],
+          "floor_mm": [
+            -0.60596,
+            -0.60138
+          ],
+          "hip_height_mm": [
+            409.15909,
+            600.08609
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            46.71452,
+            50.3165
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            45.87,
+            51.59255
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.73345,
+            18.74849
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.6014152313582599,
+            "hip_height_mm": 599.4070768356323,
+            "right_wrist_height_mm": 593.1583642959595,
+            "Left paw/Left sleeve_gap_mm": 18.740924075245857,
+            "Right paw/Right sleeve_gap_mm": 19.252918660640717,
+            "Water tail/Left jacket skirts_gap_mm": 47.00591415166855,
+            "Water tail/Right jacket skirts_gap_mm": 50.88863521814346,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.197459384799004
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.6015193066559732,
+            "hip_height_mm": 599.6363162994385,
+            "right_wrist_height_mm": 593.1403040885925,
+            "Left paw/Left sleeve_gap_mm": 18.740173429250717,
+            "Right paw/Right sleeve_gap_mm": 19.24930512905121,
+            "Water tail/Left jacket skirts_gap_mm": 47.10213840007782,
+            "Water tail/Right jacket skirts_gap_mm": 50.753626972436905,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.249626487493515
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.6013856618665159,
+            "hip_height_mm": 599.8634099960327,
+            "right_wrist_height_mm": 593.1199789047241,
+            "Left paw/Left sleeve_gap_mm": 18.739478662610054,
+            "Right paw/Right sleeve_gap_mm": 19.2459337413311,
+            "Water tail/Left jacket skirts_gap_mm": 47.21108824014664,
+            "Water tail/Right jacket skirts_gap_mm": 50.61441659927368,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.298742577433586
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.6014152313582599,
+            "hip_height_mm": 600.0860929489136,
+            "right_wrist_height_mm": 593.0976271629333,
+            "Left paw/Left sleeve_gap_mm": 18.738633021712303,
+            "Right paw/Right sleeve_gap_mm": 19.2424189299345,
+            "Water tail/Left jacket skirts_gap_mm": 47.33216017484665,
+            "Water tail/Right jacket skirts_gap_mm": 50.473377108573914,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.344783440232277
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.6013833335600793,
+            "hip_height_mm": 599.5109677314758,
+            "right_wrist_height_mm": 592.2438502311707,
+            "Left paw/Left sleeve_gap_mm": 18.738046288490295,
+            "Right paw/Right sleeve_gap_mm": 19.239066168665886,
+            "Water tail/Left jacket skirts_gap_mm": 47.46463522315025,
+            "Water tail/Right jacket skirts_gap_mm": 50.193026661872864,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.38849227130413
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.6014665123075247,
+            "hip_height_mm": 596.6335535049438,
+            "right_wrist_height_mm": 588.9893174171448,
+            "Left paw/Left sleeve_gap_mm": 18.73738318681717,
+            "Right paw/Right sleeve_gap_mm": 19.235914573073387,
+            "Water tail/Left jacket skirts_gap_mm": 47.60761931538582,
+            "Water tail/Right jacket skirts_gap_mm": 49.83926564455032,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.432776659727097
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.6015787948854268,
+            "hip_height_mm": 591.6411280632019,
+            "right_wrist_height_mm": 583.5510492324829,
+            "Left paw/Left sleeve_gap_mm": 18.736746162176132,
+            "Right paw/Right sleeve_gap_mm": 19.2328579723835,
+            "Water tail/Left jacket skirts_gap_mm": 47.760069370269775,
+            "Water tail/Right jacket skirts_gap_mm": 49.48221892118454,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.477100163698196
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.6016147672198713,
+            "hip_height_mm": 584.7720503807068,
+            "right_wrist_height_mm": 576.2072801589966,
+            "Left paw/Left sleeve_gap_mm": 18.73614639043808,
+            "Right paw/Right sleeve_gap_mm": 19.230030477046967,
+            "Water tail/Left jacket skirts_gap_mm": 47.92086407542229,
+            "Water tail/Right jacket skirts_gap_mm": 49.125928431749344,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.520900264382362
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.6018275744281709,
+            "hip_height_mm": 576.2647390365601,
+            "right_wrist_height_mm": 567.2382712364197,
+            "Left paw/Left sleeve_gap_mm": 18.735680729150772,
+            "Right paw/Right sleeve_gap_mm": 19.227422773838043,
+            "Water tail/Left jacket skirts_gap_mm": 48.088669776916504,
+            "Water tail/Right jacket skirts_gap_mm": 48.77433180809021,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.563769042491913
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.6019971333444118,
+            "hip_height_mm": 566.3577318191528,
+            "right_wrist_height_mm": 556.9214224815369,
+            "Left paw/Left sleeve_gap_mm": 18.735194578766823,
+            "Right paw/Right sleeve_gap_mm": 19.225088879466057,
+            "Water tail/Left jacket skirts_gap_mm": 48.262033611536026,
+            "Water tail/Right jacket skirts_gap_mm": 48.4311580657959,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.60548670589924
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.6023876485414803,
+            "hip_height_mm": 555.2898049354553,
+            "right_wrist_height_mm": 545.5268621444702,
+            "Left paw/Left sleeve_gap_mm": 18.73473823070526,
+            "Right paw/Right sleeve_gap_mm": 19.22299712896347,
+            "Water tail/Left jacket skirts_gap_mm": 48.439327627420425,
+            "Water tail/Right jacket skirts_gap_mm": 48.09999093413353,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.64544975757599
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.6025236798450351,
+            "hip_height_mm": 543.2999730110168,
+            "right_wrist_height_mm": 533.3158373832703,
+            "Left paw/Left sleeve_gap_mm": 18.734419718384743,
+            "Right paw/Right sleeve_gap_mm": 19.221274182200432,
+            "Water tail/Left jacket skirts_gap_mm": 48.618774861097336,
+            "Water tail/Right jacket skirts_gap_mm": 47.7839894592762,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.683579966425896
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.6029451615177095,
+            "hip_height_mm": 530.6271314620972,
+            "right_wrist_height_mm": 520.5385088920593,
+            "Left paw/Left sleeve_gap_mm": 18.734032288193703,
+            "Right paw/Right sleeve_gap_mm": 19.219722598791122,
+            "Water tail/Left jacket skirts_gap_mm": 48.79866540431976,
+            "Water tail/Right jacket skirts_gap_mm": 47.48605191707611,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.719579309225082
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.603363907430321,
+            "hip_height_mm": 517.5106525421143,
+            "right_wrist_height_mm": 507.4343681335449,
+            "Left paw/Left sleeve_gap_mm": 18.733806908130646,
+            "Right paw/Right sleeve_gap_mm": 19.21851374208927,
+            "Water tail/Left jacket skirts_gap_mm": 48.97686094045639,
+            "Water tail/Right jacket skirts_gap_mm": 47.208692878484726,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.75279399752617
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.6036052946001291,
+            "hip_height_mm": 504.1901469230652,
+            "right_wrist_height_mm": 494.2340850830078,
+            "Left paw/Left sleeve_gap_mm": 18.733635544776917,
+            "Right paw/Right sleeve_gap_mm": 19.217664375901222,
+            "Water tail/Left jacket skirts_gap_mm": 49.151625484228134,
+            "Water tail/Right jacket skirts_gap_mm": 46.954039484262466,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.78301727771759
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.6039650179445744,
+            "hip_height_mm": 490.90516567230225,
+            "right_wrist_height_mm": 481.1610281467438,
+            "Left paw/Left sleeve_gap_mm": 18.733477219939232,
+            "Right paw/Right sleeve_gap_mm": 19.217131659388542,
+            "Water tail/Left jacket skirts_gap_mm": 49.32072013616562,
+            "Water tail/Right jacket skirts_gap_mm": 46.72393202781677,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.809530168771744
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.6042771856300533,
+            "hip_height_mm": 477.8956174850464,
+            "right_wrist_height_mm": 468.43451261520386,
+            "Left paw/Left sleeve_gap_mm": 18.733447417616844,
+            "Right paw/Right sleeve_gap_mm": 19.216865301132202,
+            "Water tail/Left jacket skirts_gap_mm": 49.482379108667374,
+            "Water tail/Right jacket skirts_gap_mm": 46.51976749300957,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.831719860434532
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.604513508733362,
+            "hip_height_mm": 465.4017388820648,
+            "right_wrist_height_mm": 456.27304911613464,
+            "Left paw/Left sleeve_gap_mm": 18.733521923422813,
+            "Right paw/Right sleeve_gap_mm": 19.217176362872124,
+            "Water tail/Left jacket skirts_gap_mm": 49.63453859090805,
+            "Water tail/Right jacket skirts_gap_mm": 46.342574059963226,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.84885247051716
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.604795350227505,
+            "hip_height_mm": 453.66373658180237,
+            "right_wrist_height_mm": 445.0496733188629,
+            "Left paw/Left sleeve_gap_mm": 18.73360574245453,
+            "Right paw/Right sleeve_gap_mm": 19.21767368912697,
+            "Water tail/Left jacket skirts_gap_mm": 49.77530241012573,
+            "Water tail/Right jacket skirts_gap_mm": 46.19312658905983,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.860054418444633
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.6051801610738039,
+            "hip_height_mm": 442.9222047328949,
+            "right_wrist_height_mm": 435.4284703731537,
+            "Left paw/Left sleeve_gap_mm": 18.73374730348587,
+            "Right paw/Right sleeve_gap_mm": 19.218504428863525,
+            "Water tail/Left jacket skirts_gap_mm": 49.90299046039581,
+            "Water tail/Right jacket skirts_gap_mm": 46.0718609392643,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.864334776997566
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.6053235265426338,
+            "hip_height_mm": 433.4179162979126,
+            "right_wrist_height_mm": 427.6842176914215,
+            "Left paw/Left sleeve_gap_mm": 18.734024837613106,
+            "Right paw/Right sleeve_gap_mm": 19.219666719436646,
+            "Water tail/Left jacket skirts_gap_mm": 50.015807151794434,
+            "Water tail/Right jacket skirts_gap_mm": 45.97894847393036,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.63924714922905
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.605416891630739,
+            "hip_height_mm": 425.39188265800476,
+            "right_wrist_height_mm": 422.0261871814728,
+            "Left paw/Left sleeve_gap_mm": 18.734270706772804,
+            "Right paw/Right sleeve_gap_mm": 19.221169874072075,
+            "Water tail/Left jacket skirts_gap_mm": 50.11248216032982,
+            "Water tail/Right jacket skirts_gap_mm": 45.914437621831894,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.30224621295929
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.6056714337319136,
+            "hip_height_mm": 419.08517479896545,
+            "right_wrist_height_mm": 418.6157286167145,
+            "Left paw/Left sleeve_gap_mm": 18.73469166457653,
+            "Right paw/Right sleeve_gap_mm": 19.223008304834366,
+            "Water tail/Left jacket skirts_gap_mm": 50.191693007946014,
+            "Water tail/Right jacket skirts_gap_mm": 45.878246426582336,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.964159354567528
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.6058223079890013,
+            "hip_height_mm": 414.73931074142456,
+            "right_wrist_height_mm": 417.56388545036316,
+            "Left paw/Left sleeve_gap_mm": 18.735187128186226,
+            "Right paw/Right sleeve_gap_mm": 19.225114956498146,
+            "Water tail/Left jacket skirts_gap_mm": 50.252340734004974,
+            "Water tail/Right jacket skirts_gap_mm": 45.87000235915184,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.627825245261192
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.6058934959582984,
+            "hip_height_mm": 412.5956892967224,
+            "right_wrist_height_mm": 418.93020272254944,
+            "Left paw/Left sleeve_gap_mm": 18.73566024005413,
+            "Right paw/Right sleeve_gap_mm": 19.227515906095505,
+            "Water tail/Left jacket skirts_gap_mm": 50.29367655515671,
+            "Water tail/Right jacket skirts_gap_mm": 45.88937759399414,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.29645135998726
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.6059622974134982,
+            "hip_height_mm": 412.2970402240753,
+            "right_wrist_height_mm": 422.1932888031006,
+            "Left paw/Left sleeve_gap_mm": 18.736153841018677,
+            "Right paw/Right sleeve_gap_mm": 19.23007145524025,
+            "Water tail/Left jacket skirts_gap_mm": 50.315193831920624,
+            "Water tail/Right jacket skirts_gap_mm": 45.9359809756279,
+            "Right leaf mantle/Right sleeve_gap_mm": 23.97329919040203
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.6057512364350259,
+            "hip_height_mm": 412.11268305778503,
+            "right_wrist_height_mm": 425.64770579338074,
+            "Left paw/Left sleeve_gap_mm": 18.736761063337326,
+            "Right paw/Right sleeve_gap_mm": 19.23293247818947,
+            "Water tail/Left jacket skirts_gap_mm": 50.316501408815384,
+            "Water tail/Right jacket skirts_gap_mm": 46.009134501218796,
+            "Right leaf mantle/Right sleeve_gap_mm": 23.661212995648384
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.6058284197933972,
+            "hip_height_mm": 411.91574931144714,
+            "right_wrist_height_mm": 429.0795624256134,
+            "Left paw/Left sleeve_gap_mm": 18.737340345978737,
+            "Right paw/Right sleeve_gap_mm": 19.235961139202118,
+            "Water tail/Left jacket skirts_gap_mm": 50.29761791229248,
+            "Water tail/Right jacket skirts_gap_mm": 46.1086630821228,
+            "Right leaf mantle/Right sleeve_gap_mm": 23.36328662931919
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.6058605504222214,
+            "hip_height_mm": 411.7082357406616,
+            "right_wrist_height_mm": 432.39304423332214,
+            "Left paw/Left sleeve_gap_mm": 18.738016486167908,
+            "Right paw/Right sleeve_gap_mm": 19.239135086536407,
+            "Water tail/Left jacket skirts_gap_mm": 50.25876685976982,
+            "Water tail/Right jacket skirts_gap_mm": 46.23356834053993,
+            "Right leaf mantle/Right sleeve_gap_mm": 23.082399740815163
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.6057001883164048,
+            "hip_height_mm": 411.4921987056732,
+            "right_wrist_height_mm": 435.49421429634094,
+            "Left paw/Left sleeve_gap_mm": 18.738679587841034,
+            "Right paw/Right sleeve_gap_mm": 19.242480397224426,
+            "Water tail/Left jacket skirts_gap_mm": 50.200577825307846,
+            "Water tail/Right jacket skirts_gap_mm": 46.38344794511795,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.821107879281044
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.6058974540792406,
+            "hip_height_mm": 411.2694561481476,
+            "right_wrist_height_mm": 438.2916986942291,
+            "Left paw/Left sleeve_gap_mm": 18.73941905796528,
+            "Right paw/Right sleeve_gap_mm": 19.24585923552513,
+            "Water tail/Left jacket skirts_gap_mm": 50.12372508645058,
+            "Water tail/Right jacket skirts_gap_mm": 46.5574748814106,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.581813856959343
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.6058033904992044,
+            "hip_height_mm": 411.04236245155334,
+            "right_wrist_height_mm": 440.69838523864746,
+            "Left paw/Left sleeve_gap_mm": 18.740123137831688,
+            "Right paw/Right sleeve_gap_mm": 19.24940012395382,
+            "Water tail/Left jacket skirts_gap_mm": 50.02922564744949,
+            "Water tail/Right jacket skirts_gap_mm": 46.75472155213356,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.366926074028015
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.6058622384443879,
+            "hip_height_mm": 410.8130931854248,
+            "right_wrist_height_mm": 442.62999296188354,
+            "Left paw/Left sleeve_gap_mm": 18.740877509117126,
+            "Right paw/Right sleeve_gap_mm": 19.252939149737358,
+            "Water tail/Left jacket skirts_gap_mm": 49.918342381715775,
+            "Water tail/Right jacket skirts_gap_mm": 46.974342316389084,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.17874489724636
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.6057908176444471,
+            "hip_height_mm": 410.58382391929626,
+            "right_wrist_height_mm": 444.0057873725891,
+            "Left paw/Left sleeve_gap_mm": 18.74159462749958,
+            "Right paw/Right sleeve_gap_mm": 19.256392493844032,
+            "Water tail/Left jacket skirts_gap_mm": 49.79247972369194,
+            "Water tail/Right jacket skirts_gap_mm": 47.21509292721748,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.018657997250557
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.6057561840862036,
+            "hip_height_mm": 410.356730222702,
+            "right_wrist_height_mm": 444.74682211875916,
+            "Left paw/Left sleeve_gap_mm": 18.742365762591362,
+            "Right paw/Right sleeve_gap_mm": 19.259847700595856,
+            "Water tail/Left jacket skirts_gap_mm": 49.653276801109314,
+            "Water tail/Right jacket skirts_gap_mm": 47.47553914785385,
+            "Right leaf mantle/Right sleeve_gap_mm": 21.888623014092445
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.6058962899260223,
+            "hip_height_mm": 410.13404726982117,
+            "right_wrist_height_mm": 444.84972953796387,
+            "Left paw/Left sleeve_gap_mm": 18.74304749071598,
+            "Right paw/Right sleeve_gap_mm": 19.263366237282753,
+            "Water tail/Left jacket skirts_gap_mm": 49.50249940156937,
+            "Water tail/Right jacket skirts_gap_mm": 47.75414615869522,
+            "Right leaf mantle/Right sleeve_gap_mm": 21.79001457989216
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.6059447186999023,
+            "hip_height_mm": 409.9179804325104,
+            "right_wrist_height_mm": 444.8338449001312,
+            "Left paw/Left sleeve_gap_mm": 18.743764609098434,
+            "Right paw/Right sleeve_gap_mm": 19.266638904809952,
+            "Water tail/Left jacket skirts_gap_mm": 49.34198409318924,
+            "Water tail/Right jacket skirts_gap_mm": 48.04903268814087,
+            "Right leaf mantle/Right sleeve_gap_mm": 21.723564714193344
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.6058920407667756,
+            "hip_height_mm": 409.7103774547577,
+            "right_wrist_height_mm": 444.8145925998688,
+            "Left paw/Left sleeve_gap_mm": 18.744444474577904,
+            "Right paw/Right sleeve_gap_mm": 19.26986500620842,
+            "Water tail/Left jacket skirts_gap_mm": 49.17363077402115,
+            "Water tail/Right jacket skirts_gap_mm": 48.357944935560226,
+            "Right leaf mantle/Right sleeve_gap_mm": 21.690258756279945
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.6058051367290318,
+            "hip_height_mm": 409.51356291770935,
+            "right_wrist_height_mm": 444.7929561138153,
+            "Left paw/Left sleeve_gap_mm": 18.745057284832,
+            "Right paw/Right sleeve_gap_mm": 19.272977486252785,
+            "Water tail/Left jacket skirts_gap_mm": 48.99944365024567,
+            "Water tail/Right jacket skirts_gap_mm": 48.67860674858093,
+            "Right leaf mantle/Right sleeve_gap_mm": 21.690430119633675
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.6057763239368796,
+            "hip_height_mm": 409.32920575141907,
+            "right_wrist_height_mm": 444.7687566280365,
+            "Left paw/Left sleeve_gap_mm": 18.745679408311844,
+            "Right paw/Right sleeve_gap_mm": 19.275661557912827,
+            "Water tail/Left jacket skirts_gap_mm": 48.82150515913963,
+            "Water tail/Right jacket skirts_gap_mm": 49.00836944580078,
+            "Right leaf mantle/Right sleeve_gap_mm": 21.724097430706024
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.6058714352548122,
+            "hip_height_mm": 409.1590940952301,
+            "right_wrist_height_mm": 444.7425901889801,
+            "Left paw/Left sleeve_gap_mm": 18.746253103017807,
+            "Right paw/Right sleeve_gap_mm": 19.278381019830704,
+            "Water tail/Left jacket skirts_gap_mm": 48.64172264933586,
+            "Water tail/Right jacket skirts_gap_mm": 49.344249069690704,
+            "Right leaf mantle/Right sleeve_gap_mm": 21.791303530335426
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.6058859289623797,
+            "hip_height_mm": 409.5788300037384,
+            "right_wrist_height_mm": 445.1426565647125,
+            "Left paw/Left sleeve_gap_mm": 18.746767193078995,
+            "Right paw/Right sleeve_gap_mm": 19.28073726594448,
+            "Water tail/Left jacket skirts_gap_mm": 48.46205934882164,
+            "Water tail/Right jacket skirts_gap_mm": 49.68316853046417,
+            "Right leaf mantle/Right sleeve_gap_mm": 21.89118042588234
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.6058379076421261,
+            "hip_height_mm": 412.2582674026489,
+            "right_wrist_height_mm": 447.2106993198395,
+            "Left paw/Left sleeve_gap_mm": 18.747230991721153,
+            "Right paw/Right sleeve_gap_mm": 19.282838329672813,
+            "Water tail/Left jacket skirts_gap_mm": 48.28435927629471,
+            "Water tail/Right jacket skirts_gap_mm": 50.02165958285332,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.022977471351624
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.6056586862541735,
+            "hip_height_mm": 417.0897305011749,
+            "right_wrist_height_mm": 450.6533443927765,
+            "Left paw/Left sleeve_gap_mm": 18.747590482234955,
+            "Right paw/Right sleeve_gap_mm": 19.284671172499657,
+            "Water tail/Left jacket skirts_gap_mm": 48.11035096645355,
+            "Water tail/Right jacket skirts_gap_mm": 50.3564290702343,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.18548394739628
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.6054699770174921,
+            "hip_height_mm": 423.83405566215515,
+            "right_wrist_height_mm": 454.89099621772766,
+            "Left paw/Left sleeve_gap_mm": 18.74791644513607,
+            "Right paw/Right sleeve_gap_mm": 19.28619109094143,
+            "Water tail/Left jacket skirts_gap_mm": 47.9416698217392,
+            "Water tail/Right jacket skirts_gap_mm": 50.6836473941803,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.377261891961098
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.605356355663389,
+            "hip_height_mm": 432.2519302368164,
+            "right_wrist_height_mm": 459.9218964576721,
+            "Left paw/Left sleeve_gap_mm": 18.748190253973007,
+            "Right paw/Right sleeve_gap_mm": 19.287414848804474,
+            "Water tail/Left jacket skirts_gap_mm": 47.77990281581879,
+            "Water tail/Right jacket skirts_gap_mm": 50.99984258413315,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.59642817080021
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.6052427925169468,
+            "hip_height_mm": 442.10395216941833,
+            "right_wrist_height_mm": 465.7815396785736,
+            "Left paw/Left sleeve_gap_mm": 18.748359754681587,
+            "Right paw/Right sleeve_gap_mm": 19.288286566734314,
+            "Water tail/Left jacket skirts_gap_mm": 47.62626811861992,
+            "Water tail/Right jacket skirts_gap_mm": 51.128070801496506,
+            "Right leaf mantle/Right sleeve_gap_mm": 22.840797901153564
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.6048456998541951,
+            "hip_height_mm": 453.1504213809967,
+            "right_wrist_height_mm": 472.5031852722168,
+            "Left paw/Left sleeve_gap_mm": 18.74847710132599,
+            "Right paw/Right sleeve_gap_mm": 19.288742914795876,
+            "Water tail/Left jacket skirts_gap_mm": 47.48198762536049,
+            "Water tail/Right jacket skirts_gap_mm": 51.21790990233421,
+            "Right leaf mantle/Right sleeve_gap_mm": 23.108122870326042
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.6044839392416179,
+            "hip_height_mm": 465.1513397693634,
+            "right_wrist_height_mm": 480.1032543182373,
+            "Left paw/Left sleeve_gap_mm": 18.748490139842033,
+            "Right paw/Right sleeve_gap_mm": 19.28890123963356,
+            "Water tail/Left jacket skirts_gap_mm": 47.34814167022705,
+            "Water tail/Right jacket skirts_gap_mm": 51.30217596888542,
+            "Right leaf mantle/Right sleeve_gap_mm": 23.3954805880785
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.6042362074367702,
+            "hip_height_mm": 477.86664962768555,
+            "right_wrist_height_mm": 488.56961727142334,
+            "Left paw/Left sleeve_gap_mm": 18.74847151339054,
+            "Right paw/Right sleeve_gap_mm": 19.288798794150352,
+            "Water tail/Left jacket skirts_gap_mm": 47.22556471824646,
+            "Water tail/Right jacket skirts_gap_mm": 51.378894597291946,
+            "Right leaf mantle/Right sleeve_gap_mm": 23.700373247265816
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.6040166481398046,
+            "hip_height_mm": 491.05602502822876,
+            "right_wrist_height_mm": 497.85104393959045,
+            "Left paw/Left sleeve_gap_mm": 18.7483262270689,
+            "Right paw/Right sleeve_gap_mm": 19.28826980292797,
+            "Water tail/Left jacket skirts_gap_mm": 47.11499810218811,
+            "Water tail/Right jacket skirts_gap_mm": 51.44648998975754,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.019747972488403
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.6035728729330003,
+            "hip_height_mm": 504.4788718223572,
+            "right_wrist_height_mm": 507.84969329833984,
+            "Left paw/Left sleeve_gap_mm": 18.74818094074726,
+            "Right paw/Right sleeve_gap_mm": 19.287345930933952,
+            "Water tail/Left jacket skirts_gap_mm": 47.01707139611244,
+            "Water tail/Right jacket skirts_gap_mm": 51.50303989648819,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.350231513381004
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.6032784003764391,
+            "hip_height_mm": 517.8945064544678,
+            "right_wrist_height_mm": 518.4164047241211,
+            "Left paw/Left sleeve_gap_mm": 18.74803751707077,
+            "Right paw/Right sleeve_gap_mm": 19.286151975393295,
+            "Water tail/Left jacket skirts_gap_mm": 46.93230986595154,
+            "Water tail/Right jacket skirts_gap_mm": 51.547158509492874,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.688825011253357
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.602986488956958,
+            "hip_height_mm": 531.0618281364441,
+            "right_wrist_height_mm": 529.3492674827576,
+            "Left paw/Left sleeve_gap_mm": 18.747633323073387,
+            "Right paw/Right sleeve_gap_mm": 19.284697249531746,
+            "Water tail/Left jacket skirts_gap_mm": 46.86097428202629,
+            "Water tail/Right jacket skirts_gap_mm": 51.577333360910416,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.74534511566162
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.6024911999702454,
+            "hip_height_mm": 543.7398552894592,
+            "right_wrist_height_mm": 540.3962135314941,
+            "Left paw/Left sleeve_gap_mm": 18.747245892882347,
+            "Right paw/Right sleeve_gap_mm": 19.282830879092216,
+            "Water tail/Left jacket skirts_gap_mm": 46.80343344807625,
+            "Water tail/Right jacket skirts_gap_mm": 51.59255489706993,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.760078638792038
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.6022564484737813,
+            "hip_height_mm": 555.6870102882385,
+            "right_wrist_height_mm": 551.2602925300598,
+            "Left paw/Left sleeve_gap_mm": 18.746765330433846,
+            "Right paw/Right sleeve_gap_mm": 19.28073726594448,
+            "Water tail/Left jacket skirts_gap_mm": 46.759918332099915,
+            "Water tail/Right jacket skirts_gap_mm": 51.59179866313934,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.78141151368618
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.6020470173098147,
+            "hip_height_mm": 566.6618347167969,
+            "right_wrist_height_mm": 561.6082549095154,
+            "Left paw/Left sleeve_gap_mm": 18.746258690953255,
+            "Right paw/Right sleeve_gap_mm": 19.27836984395981,
+            "Water tail/Left jacket skirts_gap_mm": 46.730536967515945,
+            "Water tail/Right jacket skirts_gap_mm": 51.57456547021866,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.809103459119797
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.6017860723659396,
+            "hip_height_mm": 576.4226317405701,
+            "right_wrist_height_mm": 571.0816979408264,
+            "Left paw/Left sleeve_gap_mm": 18.745731562376022,
+            "Right paw/Right sleeve_gap_mm": 19.275646656751633,
+            "Water tail/Left jacket skirts_gap_mm": 46.71536758542061,
+            "Water tail/Right jacket skirts_gap_mm": 51.54065415263176,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.84273724257946
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.6016403203830123,
+            "hip_height_mm": 584.7274661064148,
+            "right_wrist_height_mm": 579.3107151985168,
+            "Left paw/Left sleeve_gap_mm": 18.745170906186104,
+            "Right paw/Right sleeve_gap_mm": 19.272904843091965,
+            "Water tail/Left jacket skirts_gap_mm": 46.71452194452286,
+            "Water tail/Right jacket skirts_gap_mm": 51.49011313915253,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.882011115550995
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.6014395621605217,
+            "hip_height_mm": 591.3344025611877,
+            "right_wrist_height_mm": 585.9299898147583,
+            "Left paw/Left sleeve_gap_mm": 18.744440749287605,
+            "Right paw/Right sleeve_gap_mm": 19.269822165369987,
+            "Water tail/Left jacket skirts_gap_mm": 46.72796279191971,
+            "Water tail/Right jacket skirts_gap_mm": 51.42344906926155,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.926533922553062
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.6014622049406171,
+            "hip_height_mm": 596.0012674331665,
+            "right_wrist_height_mm": 590.5750393867493,
+            "Left paw/Left sleeve_gap_mm": 18.743719905614853,
+            "Right paw/Right sleeve_gap_mm": 19.266720861196518,
+            "Water tail/Left jacket skirts_gap_mm": 46.75554856657982,
+            "Water tail/Right jacket skirts_gap_mm": 51.3414703309536,
+            "Right leaf mantle/Right sleeve_gap_mm": 24.975823238492012
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.6014072569087148,
+            "hip_height_mm": 598.4858870506287,
+            "right_wrist_height_mm": 592.9419994354248,
+            "Left paw/Left sleeve_gap_mm": 18.74312199652195,
+            "Right paw/Right sleeve_gap_mm": 19.26339603960514,
+            "Water tail/Left jacket skirts_gap_mm": 46.79730162024498,
+            "Water tail/Right jacket skirts_gap_mm": 51.24538019299507,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.029489770531654
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.6014216924086213,
+            "hip_height_mm": 598.9507436752319,
+            "right_wrist_height_mm": 593.1861996650696,
+            "Left paw/Left sleeve_gap_mm": 18.742365762591362,
+            "Right paw/Right sleeve_gap_mm": 19.259940832853317,
+            "Water tail/Left jacket skirts_gap_mm": 46.85315862298012,
+            "Water tail/Right jacket skirts_gap_mm": 51.13663524389267,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.086676701903343
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.601401028688997,
+            "hip_height_mm": 599.1777777671814,
+            "right_wrist_height_mm": 593.1738018989563,
+            "Left paw/Left sleeve_gap_mm": 18.74164119362831,
+            "Right paw/Right sleeve_gap_mm": 19.256480038166046,
+            "Water tail/Left jacket skirts_gap_mm": 46.922747045755386,
+            "Water tail/Right jacket skirts_gap_mm": 51.017049700021744,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.14290064573288
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.6014152313582599,
+            "hip_height_mm": 599.4070768356323,
+            "right_wrist_height_mm": 593.1583642959595,
+            "Left paw/Left sleeve_gap_mm": 18.740924075245857,
+            "Right paw/Right sleeve_gap_mm": 19.252918660640717,
+            "Water tail/Left jacket skirts_gap_mm": 47.00591415166855,
+            "Water tail/Right jacket skirts_gap_mm": 50.88863521814346,
+            "Right leaf mantle/Right sleeve_gap_mm": 25.197459384799004
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72
+            ],
+            "overlap_max_pairs": 29
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            592.61072,
+            593.2039
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            21.68653,
+            25.5512
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            19.21698,
+            19.2889
+          ],
+          "floor_mm": [
+            -0.60157,
+            -0.60135
+          ],
+          "hip_height_mm": [
+            597.06795,
+            601.74614
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            46.71348,
+            50.31788
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            45.87081,
+            51.59376
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.73348,
+            18.74858
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "overlap_max_pairs": 29
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            557.03068,
+            586.4197
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            18.1614,
+            25.53335
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            19.21692,
+            19.2889
+          ],
+          "floor_mm": [
+            -0.60279,
+            1.51275
+          ],
+          "hip_height_mm": [
+            561.39588,
+            578.9395
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            46.71318,
+            50.56292
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            45.87159,
+            51.5942
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.7335,
+            18.74848
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "overlap_max_pairs": 29
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            567.77102,
+            593.15836
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            21.68656,
+            25.55014
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            19.21698,
+            19.28891
+          ],
+          "floor_mm": [
+            -0.60156,
+            -0.47718
+          ],
+          "hip_height_mm": [
+            574.33623,
+            599.62445
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            46.71634,
+            50.31377
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            45.87083,
+            51.59069
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.73353,
+            18.74858
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "overlap_max_pairs": 29
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            570.22953,
+            589.38885
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            21.51731,
+            25.53678
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            19.21714,
+            19.28867
+          ],
+          "floor_mm": [
+            -0.60224,
+            -0.47731
+          ],
+          "hip_height_mm": [
+            580.40142,
+            591.96943
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            46.71315,
+            50.31834
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            45.87562,
+            51.58585
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            18.73348,
+            18.74845
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; squat-and-skim reach, cuff/paw and rear tail clearance; not a live solver"
+  },
+  "120m": {
+    "sha256": "b33eaa0e60fe255f49096e1545bcf2bb4485175a8c04ba90f9ea41bb4b1111ed",
+    "triangles_by_section": {
+      "Left paw": 26,
+      "Right sleeve": 46,
+      "Long tie": 8,
+      "Right paw": 26,
+      "Right leaf mantle": 42,
+      "Left boot": 36,
+      "Right jacket skirts": 24,
+      "Right boot": 36,
+      "Left sleeve": 46,
+      "Left jacket skirts": 24,
+      "Water tail": 36,
+      "Short tie": 8,
+      "Standing collar": 24
+    },
+    "method": "exported exact _SECTION provenance",
+    "clips": {
+      "action_843_skim": {
+        "frames": 65,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64
+            ],
+            "overlap_max_pairs": 5
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            417.56389,
+            593.1862
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            33.54697,
+            33.82115
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            38.0109,
+            38.01115
+          ],
+          "floor_mm": [
+            -0.00484,
+            -0.0006
+          ],
+          "hip_height_mm": [
+            409.15909,
+            600.08609
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            51.69142,
+            55.6905
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            52.16414,
+            54.69021
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            38.01083,
+            38.01107
+          ]
+        },
+        "frame_samples": [
+          {
+            "frame": 0,
+            "floor_mm": -0.0005984752533549909,
+            "hip_height_mm": 599.4070768356323,
+            "right_wrist_height_mm": 593.1583642959595,
+            "Left paw/Left sleeve_gap_mm": 38.010962307453156,
+            "Right paw/Right sleeve_gap_mm": 38.010984659194946,
+            "Water tail/Left jacket skirts_gap_mm": 51.96129530668259,
+            "Water tail/Right jacket skirts_gap_mm": 52.26852744817734,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.82062166929245
+          },
+          {
+            "frame": 1,
+            "floor_mm": -0.0006383631898643216,
+            "hip_height_mm": 599.6363162994385,
+            "right_wrist_height_mm": 593.1403040885925,
+            "Left paw/Left sleeve_gap_mm": 38.01090642809868,
+            "Right paw/Right sleeve_gap_mm": 38.010984659194946,
+            "Water tail/Left jacket skirts_gap_mm": 52.06197127699852,
+            "Water tail/Right jacket skirts_gap_mm": 52.32604220509529,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.8204987347126
+          },
+          {
+            "frame": 2,
+            "floor_mm": -0.0005984175004414283,
+            "hip_height_mm": 599.8634099960327,
+            "right_wrist_height_mm": 593.1199789047241,
+            "Left paw/Left sleeve_gap_mm": 38.011062890291214,
+            "Right paw/Right sleeve_gap_mm": 38.011062890291214,
+            "Water tail/Left jacket skirts_gap_mm": 52.17742547392845,
+            "Water tail/Right jacket skirts_gap_mm": 52.39717662334442,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.82018581032753
+          },
+          {
+            "frame": 3,
+            "floor_mm": -0.0005984752533549909,
+            "hip_height_mm": 600.0860929489136,
+            "right_wrist_height_mm": 593.0976271629333,
+            "Left paw/Left sleeve_gap_mm": 38.01096975803375,
+            "Right paw/Right sleeve_gap_mm": 38.010962307453156,
+            "Water tail/Left jacket skirts_gap_mm": 52.30686068534851,
+            "Water tail/Right jacket skirts_gap_mm": 52.48210206627846,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.82019326090813
+          },
+          {
+            "frame": 4,
+            "floor_mm": -0.0006549983027070994,
+            "hip_height_mm": 599.5109677314758,
+            "right_wrist_height_mm": 592.2438502311707,
+            "Left paw/Left sleeve_gap_mm": 38.010936230421066,
+            "Right paw/Right sleeve_gap_mm": 38.01094368100166,
+            "Water tail/Left jacket skirts_gap_mm": 52.449438720941544,
+            "Water tail/Right jacket skirts_gap_mm": 52.5810569524765,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.81989896297455
+          },
+          {
+            "frame": 5,
+            "floor_mm": -0.000765463596508198,
+            "hip_height_mm": 596.6335535049438,
+            "right_wrist_height_mm": 588.9893174171448,
+            "Left paw/Left sleeve_gap_mm": 38.01106661558151,
+            "Right paw/Right sleeve_gap_mm": 38.01099210977554,
+            "Water tail/Left jacket skirts_gap_mm": 52.604127675294876,
+            "Water tail/Right jacket skirts_gap_mm": 52.69386246800423,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.819545060396194
+          },
+          {
+            "frame": 6,
+            "floor_mm": -0.0008889132914191578,
+            "hip_height_mm": 591.6411280632019,
+            "right_wrist_height_mm": 583.5510492324829,
+            "Left paw/Left sleeve_gap_mm": 38.010984659194946,
+            "Right paw/Right sleeve_gap_mm": 38.01099956035614,
+            "Water tail/Left jacket skirts_gap_mm": 52.76978015899658,
+            "Water tail/Right jacket skirts_gap_mm": 52.82028391957283,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.81817415356636
+          },
+          {
+            "frame": 7,
+            "floor_mm": -0.0010327032669010805,
+            "hip_height_mm": 584.7720503807068,
+            "right_wrist_height_mm": 576.2072801589966,
+            "Left paw/Left sleeve_gap_mm": 38.01097720861435,
+            "Right paw/Right sleeve_gap_mm": 38.01090270280838,
+            "Water tail/Left jacket skirts_gap_mm": 52.945081144571304,
+            "Water tail/Right jacket skirts_gap_mm": 52.95960232615471,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.81703048944473
+          },
+          {
+            "frame": 8,
+            "floor_mm": -0.0012980450492250384,
+            "hip_height_mm": 576.2647390365601,
+            "right_wrist_height_mm": 567.2382712364197,
+            "Left paw/Left sleeve_gap_mm": 38.01095858216286,
+            "Right paw/Right sleeve_gap_mm": 38.01102936267853,
+            "Water tail/Left jacket skirts_gap_mm": 53.12854051589966,
+            "Water tail/Right jacket skirts_gap_mm": 53.11090126633644,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.81548076868057
+          },
+          {
+            "frame": 9,
+            "floor_mm": -0.0015471923688892275,
+            "hip_height_mm": 566.3577318191528,
+            "right_wrist_height_mm": 556.9214224815369,
+            "Left paw/Left sleeve_gap_mm": 38.011062890291214,
+            "Right paw/Right sleeve_gap_mm": 38.01099956035614,
+            "Water tail/Left jacket skirts_gap_mm": 53.31858620047569,
+            "Water tail/Right jacket skirts_gap_mm": 53.27301844954491,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.813364803791046
+          },
+          {
+            "frame": 10,
+            "floor_mm": -0.0018972800717165228,
+            "hip_height_mm": 555.2898049354553,
+            "right_wrist_height_mm": 545.5268621444702,
+            "Left paw/Left sleeve_gap_mm": 38.01099583506584,
+            "Right paw/Right sleeve_gap_mm": 38.01100701093674,
+            "Water tail/Left jacket skirts_gap_mm": 53.513478487730026,
+            "Water tail/Right jacket skirts_gap_mm": 53.444426506757736,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.811140805482864
+          },
+          {
+            "frame": 11,
+            "floor_mm": -0.0020912959826091537,
+            "hip_height_mm": 543.2999730110168,
+            "right_wrist_height_mm": 533.3158373832703,
+            "Left paw/Left sleeve_gap_mm": 38.010984659194946,
+            "Right paw/Right sleeve_gap_mm": 38.01112622022629,
+            "Water tail/Left jacket skirts_gap_mm": 53.71128395199776,
+            "Water tail/Right jacket skirts_gap_mm": 53.62331122159958,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.808667212724686
+          },
+          {
+            "frame": 12,
+            "floor_mm": -0.002577840177764301,
+            "hip_height_mm": 530.6271314620972,
+            "right_wrist_height_mm": 520.5385088920593,
+            "Left paw/Left sleeve_gap_mm": 38.010962307453156,
+            "Right paw/Right sleeve_gap_mm": 38.010966032743454,
+            "Water tail/Left jacket skirts_gap_mm": 53.91014739871025,
+            "Water tail/Right jacket skirts_gap_mm": 53.80760878324509,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.80618989467621
+          },
+          {
+            "frame": 13,
+            "floor_mm": -0.0028683698474196717,
+            "hip_height_mm": 517.5106525421143,
+            "right_wrist_height_mm": 507.4343681335449,
+            "Left paw/Left sleeve_gap_mm": 38.011059165000916,
+            "Right paw/Right sleeve_gap_mm": 38.01100701093674,
+            "Water tail/Left jacket skirts_gap_mm": 54.10785600543022,
+            "Water tail/Right jacket skirts_gap_mm": 53.995050489902496,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.803462982177734
+          },
+          {
+            "frame": 14,
+            "floor_mm": -0.0031116105674300343,
+            "hip_height_mm": 504.1901469230652,
+            "right_wrist_height_mm": 494.2340850830078,
+            "Left paw/Left sleeve_gap_mm": 38.01089897751808,
+            "Right paw/Right sleeve_gap_mm": 38.011081516742706,
+            "Water tail/Left jacket skirts_gap_mm": 54.30252477526665,
+            "Water tail/Right jacket skirts_gap_mm": 53.98311838507652,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.80069136619568
+          },
+          {
+            "frame": 15,
+            "floor_mm": -0.0033921028261829633,
+            "hip_height_mm": 490.90516567230225,
+            "right_wrist_height_mm": 481.1610281467438,
+            "Left paw/Left sleeve_gap_mm": 38.010984659194946,
+            "Right paw/Right sleeve_gap_mm": 38.0111001431942,
+            "Water tail/Left jacket skirts_gap_mm": 54.49184402823448,
+            "Water tail/Right jacket skirts_gap_mm": 53.93373966217041,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.7979793548584
+          },
+          {
+            "frame": 16,
+            "floor_mm": -0.0036663222999777645,
+            "hip_height_mm": 477.8956174850464,
+            "right_wrist_height_mm": 468.43451261520386,
+            "Left paw/Left sleeve_gap_mm": 38.01094740629196,
+            "Right paw/Right sleeve_gap_mm": 38.011059165000916,
+            "Water tail/Left jacket skirts_gap_mm": 54.673854261636734,
+            "Water tail/Right jacket skirts_gap_mm": 53.895484656095505,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.79517421126366
+          },
+          {
+            "frame": 17,
+            "floor_mm": -0.0038208836485864595,
+            "hip_height_mm": 465.4017388820648,
+            "right_wrist_height_mm": 456.27304911613464,
+            "Left paw/Left sleeve_gap_mm": 38.01095858216286,
+            "Right paw/Right sleeve_gap_mm": 38.01107779145241,
+            "Water tail/Left jacket skirts_gap_mm": 54.84643578529358,
+            "Water tail/Right jacket skirts_gap_mm": 53.86780947446823,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.792492002248764
+          },
+          {
+            "frame": 18,
+            "floor_mm": -0.004049893504998181,
+            "hip_height_mm": 453.66373658180237,
+            "right_wrist_height_mm": 445.0496733188629,
+            "Left paw/Left sleeve_gap_mm": 38.01099583506584,
+            "Right paw/Right sleeve_gap_mm": 38.011111319065094,
+            "Water tail/Left jacket skirts_gap_mm": 55.007487535476685,
+            "Water tail/Right jacket skirts_gap_mm": 53.85005101561546,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78995880484581
+          },
+          {
+            "frame": 19,
+            "floor_mm": -0.0042027222661999986,
+            "hip_height_mm": 442.9222047328949,
+            "right_wrist_height_mm": 435.4284703731537,
+            "Left paw/Left sleeve_gap_mm": 38.01099956035614,
+            "Right paw/Right sleeve_gap_mm": 38.0110926926136,
+            "Water tail/Left jacket skirts_gap_mm": 55.15526607632637,
+            "Water tail/Right jacket skirts_gap_mm": 53.84145304560661,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78773480653763
+          },
+          {
+            "frame": 20,
+            "floor_mm": -0.004352667019702494,
+            "hip_height_mm": 433.4179162979126,
+            "right_wrist_height_mm": 427.6842176914215,
+            "Left paw/Left sleeve_gap_mm": 38.01098093390465,
+            "Right paw/Right sleeve_gap_mm": 38.0111038684845,
+            "Water tail/Left jacket skirts_gap_mm": 55.28778210282326,
+            "Water tail/Right jacket skirts_gap_mm": 53.84128540754318,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78567099571228
+          },
+          {
+            "frame": 21,
+            "floor_mm": -0.0044187972889631055,
+            "hip_height_mm": 425.39188265800476,
+            "right_wrist_height_mm": 422.0261871814728,
+            "Left paw/Left sleeve_gap_mm": 38.01095858216286,
+            "Right paw/Right sleeve_gap_mm": 38.01099956035614,
+            "Water tail/Left jacket skirts_gap_mm": 55.40367215871811,
+            "Water tail/Right jacket skirts_gap_mm": 53.84886637330055,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.784039318561554
+          },
+          {
+            "frame": 22,
+            "floor_mm": -0.004613034434441943,
+            "hip_height_mm": 419.08517479896545,
+            "right_wrist_height_mm": 418.6157286167145,
+            "Left paw/Left sleeve_gap_mm": 38.01093250513077,
+            "Right paw/Right sleeve_gap_mm": 38.0110889673233,
+            "Water tail/Left jacket skirts_gap_mm": 55.50142005085945,
+            "Water tail/Right jacket skirts_gap_mm": 53.86366322636604,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78273919224739
+          },
+          {
+            "frame": 23,
+            "floor_mm": -0.004648337380785961,
+            "hip_height_mm": 414.73931074142456,
+            "right_wrist_height_mm": 417.56388545036316,
+            "Left paw/Left sleeve_gap_mm": 38.01104426383972,
+            "Right paw/Right sleeve_gap_mm": 38.01107779145241,
+            "Water tail/Left jacket skirts_gap_mm": 55.5797815322876,
+            "Water tail/Right jacket skirts_gap_mm": 53.884848952293396,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78191962838173
+          },
+          {
+            "frame": 24,
+            "floor_mm": -0.004754621386382496,
+            "hip_height_mm": 412.5956892967224,
+            "right_wrist_height_mm": 418.93020272254944,
+            "Left paw/Left sleeve_gap_mm": 38.010962307453156,
+            "Right paw/Right sleeve_gap_mm": 38.0110964179039,
+            "Water tail/Left jacket skirts_gap_mm": 55.63782528042793,
+            "Water tail/Right jacket skirts_gap_mm": 53.9122112095356,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78165885806084
+          },
+          {
+            "frame": 25,
+            "floor_mm": -0.004734506546810735,
+            "hip_height_mm": 412.2970402240753,
+            "right_wrist_height_mm": 422.1932888031006,
+            "Left paw/Left sleeve_gap_mm": 38.01102563738823,
+            "Right paw/Right sleeve_gap_mm": 38.01105171442032,
+            "Water tail/Left jacket skirts_gap_mm": 55.674951523542404,
+            "Water tail/Right jacket skirts_gap_mm": 53.94529923796654,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78184139728546
+          },
+          {
+            "frame": 26,
+            "floor_mm": -0.004637181518774014,
+            "hip_height_mm": 412.11268305778503,
+            "right_wrist_height_mm": 425.64770579338074,
+            "Left paw/Left sleeve_gap_mm": 38.01089897751808,
+            "Right paw/Right sleeve_gap_mm": 38.011062890291214,
+            "Water tail/Left jacket skirts_gap_mm": 55.69050461053848,
+            "Water tail/Right jacket skirts_gap_mm": 53.98384854197502,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78210961818695
+          },
+          {
+            "frame": 27,
+            "floor_mm": -0.004700306817539968,
+            "hip_height_mm": 411.91574931144714,
+            "right_wrist_height_mm": 429.0795624256134,
+            "Left paw/Left sleeve_gap_mm": 38.01098093390465,
+            "Right paw/Right sleeve_gap_mm": 38.01114112138748,
+            "Water tail/Left jacket skirts_gap_mm": 55.684417486190796,
+            "Water tail/Right jacket skirts_gap_mm": 54.02793735265732,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78233686089516
+          },
+          {
+            "frame": 28,
+            "floor_mm": -0.004772713964484865,
+            "hip_height_mm": 411.7082357406616,
+            "right_wrist_height_mm": 432.39304423332214,
+            "Left paw/Left sleeve_gap_mm": 38.010913878679276,
+            "Right paw/Right sleeve_gap_mm": 38.01100701093674,
+            "Water tail/Left jacket skirts_gap_mm": 55.656734853982925,
+            "Water tail/Right jacket skirts_gap_mm": 54.077375680208206,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78254547715187
+          },
+          {
+            "frame": 29,
+            "floor_mm": -0.004676578100770712,
+            "hip_height_mm": 411.4921987056732,
+            "right_wrist_height_mm": 435.49421429634094,
+            "Left paw/Left sleeve_gap_mm": 38.01100328564644,
+            "Right paw/Right sleeve_gap_mm": 38.011059165000916,
+            "Water tail/Left jacket skirts_gap_mm": 55.607933551073074,
+            "Water tail/Right jacket skirts_gap_mm": 54.13242429494858,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.782754093408585
+          },
+          {
+            "frame": 30,
+            "floor_mm": -0.004726832230517175,
+            "hip_height_mm": 411.2694561481476,
+            "right_wrist_height_mm": 438.2916986942291,
+            "Left paw/Left sleeve_gap_mm": 38.01088035106659,
+            "Right paw/Right sleeve_gap_mm": 38.011033087968826,
+            "Water tail/Left jacket skirts_gap_mm": 55.53847923874855,
+            "Water tail/Right jacket skirts_gap_mm": 54.19323593378067,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.782947808504105
+          },
+          {
+            "frame": 31,
+            "floor_mm": -0.0047310841182479635,
+            "hip_height_mm": 411.04236245155334,
+            "right_wrist_height_mm": 440.69838523864746,
+            "Left paw/Left sleeve_gap_mm": 38.010962307453156,
+            "Right paw/Right sleeve_gap_mm": 38.01102563738823,
+            "Water tail/Left jacket skirts_gap_mm": 55.44927343726158,
+            "Water tail/Right jacket skirts_gap_mm": 54.260000586509705,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78313034772873
+          },
+          {
+            "frame": 32,
+            "floor_mm": -0.004704198090621503,
+            "hip_height_mm": 410.8130931854248,
+            "right_wrist_height_mm": 442.62999296188354,
+            "Left paw/Left sleeve_gap_mm": 38.01083192229271,
+            "Right paw/Right sleeve_gap_mm": 38.01104053854942,
+            "Water tail/Left jacket skirts_gap_mm": 55.34149333834648,
+            "Water tail/Right jacket skirts_gap_mm": 54.333098232746124,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78332406282425
+          },
+          {
+            "frame": 33,
+            "floor_mm": -0.0047091211854422,
+            "hip_height_mm": 410.58382391929626,
+            "right_wrist_height_mm": 444.0057873725891,
+            "Left paw/Left sleeve_gap_mm": 38.01097720861435,
+            "Right paw/Right sleeve_gap_mm": 38.01100328564644,
+            "Water tail/Left jacket skirts_gap_mm": 55.216509848833084,
+            "Water tail/Right jacket skirts_gap_mm": 54.412592202425,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.783458173274994
+          },
+          {
+            "frame": 34,
+            "floor_mm": -0.004661675120587461,
+            "hip_height_mm": 410.356730222702,
+            "right_wrist_height_mm": 444.74682211875916,
+            "Left paw/Left sleeve_gap_mm": 38.01090270280838,
+            "Right paw/Right sleeve_gap_mm": 38.01102563738823,
+            "Water tail/Left jacket skirts_gap_mm": 55.07572740316391,
+            "Water tail/Right jacket skirts_gap_mm": 54.498568177223206,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78356620669365
+          },
+          {
+            "frame": 35,
+            "floor_mm": -0.004842949238081928,
+            "hip_height_mm": 410.13404726982117,
+            "right_wrist_height_mm": 444.84972953796387,
+            "Left paw/Left sleeve_gap_mm": 38.010936230421066,
+            "Right paw/Right sleeve_gap_mm": 38.01106661558151,
+            "Water tail/Left jacket skirts_gap_mm": 54.92093414068222,
+            "Water tail/Right jacket skirts_gap_mm": 54.59118261933327,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.75884145498276
+          },
+          {
+            "frame": 36,
+            "floor_mm": -0.004726655788545031,
+            "hip_height_mm": 409.9179804325104,
+            "right_wrist_height_mm": 444.8338449001312,
+            "Left paw/Left sleeve_gap_mm": 38.01099583506584,
+            "Right paw/Right sleeve_gap_mm": 38.011010736227036,
+            "Water tail/Left jacket skirts_gap_mm": 54.75397780537605,
+            "Water tail/Right jacket skirts_gap_mm": 54.69021201133728,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.66497531533241
+          },
+          {
+            "frame": 37,
+            "floor_mm": -0.004761839136335766,
+            "hip_height_mm": 409.7103774547577,
+            "right_wrist_height_mm": 444.8145925998688,
+            "Left paw/Left sleeve_gap_mm": 38.01090642809868,
+            "Right paw/Right sleeve_gap_mm": 38.01104798913002,
+            "Water tail/Left jacket skirts_gap_mm": 54.57671359181404,
+            "Water tail/Right jacket skirts_gap_mm": 54.528556764125824,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.598024398088455
+          },
+          {
+            "frame": 38,
+            "floor_mm": -0.004673433068091981,
+            "hip_height_mm": 409.51356291770935,
+            "right_wrist_height_mm": 444.7929561138153,
+            "Left paw/Left sleeve_gap_mm": 38.01099583506584,
+            "Right paw/Right sleeve_gap_mm": 38.01101818680763,
+            "Water tail/Left jacket skirts_gap_mm": 54.39116805791855,
+            "Water tail/Right jacket skirts_gap_mm": 54.3600358068943,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.55861455202103
+          },
+          {
+            "frame": 39,
+            "floor_mm": -0.0046348964133358095,
+            "hip_height_mm": 409.32920575141907,
+            "right_wrist_height_mm": 444.7687566280365,
+            "Left paw/Left sleeve_gap_mm": 38.011014461517334,
+            "Right paw/Right sleeve_gap_mm": 38.011010736227036,
+            "Water tail/Left jacket skirts_gap_mm": 54.19958755373955,
+            "Water tail/Right jacket skirts_gap_mm": 54.1892871260643,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.546969294548035
+          },
+          {
+            "frame": 40,
+            "floor_mm": -0.00474108037451515,
+            "hip_height_mm": 409.1590940952301,
+            "right_wrist_height_mm": 444.7425901889801,
+            "Left paw/Left sleeve_gap_mm": 38.01094740629196,
+            "Right paw/Right sleeve_gap_mm": 38.0110889673233,
+            "Water tail/Left jacket skirts_gap_mm": 54.00389060378075,
+            "Water tail/Right jacket skirts_gap_mm": 54.01838943362236,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.563580363988876
+          },
+          {
+            "frame": 41,
+            "floor_mm": -0.004714419446827378,
+            "hip_height_mm": 409.5788300037384,
+            "right_wrist_height_mm": 445.1426565647125,
+            "Left paw/Left sleeve_gap_mm": 38.01102563738823,
+            "Right paw/Right sleeve_gap_mm": 38.01095113158226,
+            "Water tail/Left jacket skirts_gap_mm": 53.80627512931824,
+            "Water tail/Right jacket skirts_gap_mm": 53.84932458400726,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.60810875892639
+          },
+          {
+            "frame": 42,
+            "floor_mm": -0.004619759238266852,
+            "hip_height_mm": 412.2582674026489,
+            "right_wrist_height_mm": 447.2106993198395,
+            "Left paw/Left sleeve_gap_mm": 38.01097720861435,
+            "Right paw/Right sleeve_gap_mm": 38.01099583506584,
+            "Water tail/Left jacket skirts_gap_mm": 53.60867828130722,
+            "Water tail/Right jacket skirts_gap_mm": 53.6838099360466,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.68024528026581
+          },
+          {
+            "frame": 43,
+            "floor_mm": -0.004626727786671836,
+            "hip_height_mm": 417.0897305011749,
+            "right_wrist_height_mm": 450.6533443927765,
+            "Left paw/Left sleeve_gap_mm": 38.010984659194946,
+            "Right paw/Right sleeve_gap_mm": 38.011010736227036,
+            "Water tail/Left jacket skirts_gap_mm": 53.41310426592827,
+            "Water tail/Right jacket skirts_gap_mm": 53.523555397987366,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.77909958362579
+          },
+          {
+            "frame": 44,
+            "floor_mm": -0.004534524578048149,
+            "hip_height_mm": 423.83405566215515,
+            "right_wrist_height_mm": 454.89099621772766,
+            "Left paw/Left sleeve_gap_mm": 38.01096975803375,
+            "Right paw/Right sleeve_gap_mm": 38.01104426383972,
+            "Water tail/Left jacket skirts_gap_mm": 53.2214492559433,
+            "Water tail/Right jacket skirts_gap_mm": 53.36977168917656,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.78736600279808
+          },
+          {
+            "frame": 45,
+            "floor_mm": -0.004417990112415282,
+            "hip_height_mm": 432.2519302368164,
+            "right_wrist_height_mm": 459.9218964576721,
+            "Left paw/Left sleeve_gap_mm": 38.01097720861435,
+            "Right paw/Right sleeve_gap_mm": 38.01107779145241,
+            "Water tail/Left jacket skirts_gap_mm": 53.03548648953438,
+            "Water tail/Right jacket skirts_gap_mm": 53.22367697954178,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.789265900850296
+          },
+          {
+            "frame": 46,
+            "floor_mm": -0.004265020834282041,
+            "hip_height_mm": 442.10395216941833,
+            "right_wrist_height_mm": 465.7815396785736,
+            "Left paw/Left sleeve_gap_mm": 38.01095113158226,
+            "Right paw/Right sleeve_gap_mm": 38.01105171442032,
+            "Water tail/Left jacket skirts_gap_mm": 52.85682529211044,
+            "Water tail/Right jacket skirts_gap_mm": 53.08593809604645,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.791448920965195
+          },
+          {
+            "frame": 47,
+            "floor_mm": -0.004078939127794001,
+            "hip_height_mm": 453.1504213809967,
+            "right_wrist_height_mm": 472.5031852722168,
+            "Left paw/Left sleeve_gap_mm": 38.01096975803375,
+            "Right paw/Right sleeve_gap_mm": 38.01102191209793,
+            "Water tail/Left jacket skirts_gap_mm": 52.68700420856476,
+            "Water tail/Right jacket skirts_gap_mm": 52.957355976104736,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.793892711400986
+          },
+          {
+            "frame": 48,
+            "floor_mm": -0.0038342204788932577,
+            "hip_height_mm": 465.1513397693634,
+            "right_wrist_height_mm": 480.1032543182373,
+            "Left paw/Left sleeve_gap_mm": 38.01102191209793,
+            "Right paw/Right sleeve_gap_mm": 38.010988384485245,
+            "Water tail/Left jacket skirts_gap_mm": 52.52735689282417,
+            "Water tail/Right jacket skirts_gap_mm": 52.838318049907684,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.79648178815842
+          },
+          {
+            "frame": 49,
+            "floor_mm": -0.0036155788620817475,
+            "hip_height_mm": 477.86664962768555,
+            "right_wrist_height_mm": 488.56961727142334,
+            "Left paw/Left sleeve_gap_mm": 38.010962307453156,
+            "Right paw/Right sleeve_gap_mm": 38.01105543971062,
+            "Water tail/Left jacket skirts_gap_mm": 52.379146218299866,
+            "Water tail/Right jacket skirts_gap_mm": 52.72890627384186,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.79914537072182
+          },
+          {
+            "frame": 50,
+            "floor_mm": -0.0033194266961800167,
+            "hip_height_mm": 491.05602502822876,
+            "right_wrist_height_mm": 497.85104393959045,
+            "Left paw/Left sleeve_gap_mm": 38.01095113158226,
+            "Right paw/Right sleeve_gap_mm": 38.01105543971062,
+            "Water tail/Left jacket skirts_gap_mm": 52.24338546395302,
+            "Water tail/Right jacket skirts_gap_mm": 52.62942612171173,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.80186855792999
+          },
+          {
+            "frame": 51,
+            "floor_mm": -0.0031394592951983213,
+            "hip_height_mm": 504.4788718223572,
+            "right_wrist_height_mm": 507.84969329833984,
+            "Left paw/Left sleeve_gap_mm": 38.011010736227036,
+            "Right paw/Right sleeve_gap_mm": 38.0110889673233,
+            "Water tail/Left jacket skirts_gap_mm": 52.12097242474556,
+            "Water tail/Right jacket skirts_gap_mm": 52.539680153131485,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.804602921009064
+          },
+          {
+            "frame": 52,
+            "floor_mm": -0.002753148237388814,
+            "hip_height_mm": 517.8945064544678,
+            "right_wrist_height_mm": 518.4164047241211,
+            "Left paw/Left sleeve_gap_mm": 38.01104426383972,
+            "Right paw/Right sleeve_gap_mm": 38.01101818680763,
+            "Water tail/Left jacket skirts_gap_mm": 52.0128533244133,
+            "Water tail/Right jacket skirts_gap_mm": 52.459701895713806,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.807262778282166
+          },
+          {
+            "frame": 53,
+            "floor_mm": -0.002545490815464291,
+            "hip_height_mm": 531.0618281364441,
+            "right_wrist_height_mm": 529.3492674827576,
+            "Left paw/Left sleeve_gap_mm": 38.01094740629196,
+            "Right paw/Right sleeve_gap_mm": 38.011107593774796,
+            "Water tail/Left jacket skirts_gap_mm": 51.91952735185623,
+            "Water tail/Right jacket skirts_gap_mm": 52.38930135965347,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.80976989865303
+          },
+          {
+            "frame": 54,
+            "floor_mm": -0.002158858933398733,
+            "hip_height_mm": 543.7398552894592,
+            "right_wrist_height_mm": 540.3962135314941,
+            "Left paw/Left sleeve_gap_mm": 38.01102936267853,
+            "Right paw/Right sleeve_gap_mm": 38.011014461517334,
+            "Water tail/Left jacket skirts_gap_mm": 51.8416203558445,
+            "Water tail/Right jacket skirts_gap_mm": 52.3284412920475,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.81193056702614
+          },
+          {
+            "frame": 55,
+            "floor_mm": -0.001725420020193269,
+            "hip_height_mm": 555.6870102882385,
+            "right_wrist_height_mm": 551.2602925300598,
+            "Left paw/Left sleeve_gap_mm": 38.01095858216286,
+            "Right paw/Right sleeve_gap_mm": 38.01114857196808,
+            "Water tail/Left jacket skirts_gap_mm": 51.77956074476242,
+            "Water tail/Right jacket skirts_gap_mm": 52.27695032954216,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.814262598752975
+          },
+          {
+            "frame": 56,
+            "floor_mm": -0.0015252968523782329,
+            "hip_height_mm": 566.6618347167969,
+            "right_wrist_height_mm": 561.6082549095154,
+            "Left paw/Left sleeve_gap_mm": 38.01095113158226,
+            "Right paw/Right sleeve_gap_mm": 38.010939955711365,
+            "Water tail/Left jacket skirts_gap_mm": 51.733676344156265,
+            "Water tail/Right jacket skirts_gap_mm": 52.23488062620163,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.81609916687012
+          },
+          {
+            "frame": 57,
+            "floor_mm": -0.0012801777984350338,
+            "hip_height_mm": 576.4226317405701,
+            "right_wrist_height_mm": 571.0816979408264,
+            "Left paw/Left sleeve_gap_mm": 38.01097720861435,
+            "Right paw/Right sleeve_gap_mm": 38.01100328564644,
+            "Water tail/Left jacket skirts_gap_mm": 51.70425400137901,
+            "Water tail/Right jacket skirts_gap_mm": 52.202336490154266,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.817801624536514
+          },
+          {
+            "frame": 58,
+            "floor_mm": -0.0009857614031716366,
+            "hip_height_mm": 584.7274661064148,
+            "right_wrist_height_mm": 579.3107151985168,
+            "Left paw/Left sleeve_gap_mm": 38.01102191209793,
+            "Right paw/Right sleeve_gap_mm": 38.011107593774796,
+            "Water tail/Left jacket skirts_gap_mm": 51.69141665101051,
+            "Water tail/Right jacket skirts_gap_mm": 52.179500460624695,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.819153904914856
+          },
+          {
+            "frame": 59,
+            "floor_mm": -0.0008083322882157518,
+            "hip_height_mm": 591.3344025611877,
+            "right_wrist_height_mm": 585.9299898147583,
+            "Left paw/Left sleeve_gap_mm": 38.01099583506584,
+            "Right paw/Right sleeve_gap_mm": 38.011062890291214,
+            "Water tail/Left jacket skirts_gap_mm": 51.69522762298584,
+            "Water tail/Right jacket skirts_gap_mm": 52.16659605503082,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.82011502981186
+          },
+          {
+            "frame": 60,
+            "floor_mm": -0.0007885353170422604,
+            "hip_height_mm": 596.0012674331665,
+            "right_wrist_height_mm": 590.5750393867493,
+            "Left paw/Left sleeve_gap_mm": 38.010887801647186,
+            "Right paw/Right sleeve_gap_mm": 38.01099583506584,
+            "Water tail/Left jacket skirts_gap_mm": 51.7156608402729,
+            "Water tail/Right jacket skirts_gap_mm": 52.164141088724136,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.82067754864693
+          },
+          {
+            "frame": 61,
+            "floor_mm": -0.0006381898174367961,
+            "hip_height_mm": 598.4858870506287,
+            "right_wrist_height_mm": 592.9419994354248,
+            "Left paw/Left sleeve_gap_mm": 38.010984659194946,
+            "Right paw/Right sleeve_gap_mm": 38.0110889673233,
+            "Water tail/Left jacket skirts_gap_mm": 51.75274983048439,
+            "Water tail/Right jacket skirts_gap_mm": 52.17253416776657,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.82115438580513
+          },
+          {
+            "frame": 62,
+            "floor_mm": -0.0006289492375799455,
+            "hip_height_mm": 598.9507436752319,
+            "right_wrist_height_mm": 593.1861996650696,
+            "Left paw/Left sleeve_gap_mm": 38.01095858216286,
+            "Right paw/Right sleeve_gap_mm": 38.01107406616211,
+            "Water tail/Left jacket skirts_gap_mm": 51.80622637271881,
+            "Water tail/Right jacket skirts_gap_mm": 52.19234526157379,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.82094204425812
+          },
+          {
+            "frame": 63,
+            "floor_mm": -0.0006263720706556342,
+            "hip_height_mm": 599.1777777671814,
+            "right_wrist_height_mm": 593.1738018989563,
+            "Left paw/Left sleeve_gap_mm": 38.01099583506584,
+            "Right paw/Right sleeve_gap_mm": 38.011062890291214,
+            "Water tail/Left jacket skirts_gap_mm": 51.87586694955826,
+            "Water tail/Right jacket skirts_gap_mm": 52.22414806485176,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.82087126374245
+          },
+          {
+            "frame": 64,
+            "floor_mm": -0.0005984752533549909,
+            "hip_height_mm": 599.4070768356323,
+            "right_wrist_height_mm": 593.1583642959595,
+            "Left paw/Left sleeve_gap_mm": 38.010962307453156,
+            "Right paw/Right sleeve_gap_mm": 38.010984659194946,
+            "Water tail/Left jacket skirts_gap_mm": 51.96129530668259,
+            "Water tail/Right jacket skirts_gap_mm": 52.26852744817734,
+            "Right leaf mantle/Right sleeve_gap_mm": 33.82062166929245
+          }
+        ]
+      },
+      "idle-loop": {
+        "frames": 73,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72
+            ],
+            "overlap_max_pairs": 5
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            592.61072,
+            593.2039
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            33.54741,
+            33.82406
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            38.01094,
+            38.01115
+          ],
+          "floor_mm": [
+            -0.0008,
+            -0.0005
+          ],
+          "hip_height_mm": [
+            597.06795,
+            601.74614
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            51.69207,
+            55.68885
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            52.16391,
+            54.64541
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            38.01086,
+            38.01107
+          ]
+        }
+      },
+      "run-loop": {
+        "frames": 21,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20
+            ],
+            "overlap_max_pairs": 5
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            557.03068,
+            586.4197
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            29.3463,
+            33.828
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            38.01093,
+            38.0111
+          ],
+          "floor_mm": [
+            -0.00225,
+            1.98915
+          ],
+          "hip_height_mm": [
+            561.39588,
+            578.9395
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            51.69458,
+            56.04403
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            52.26853,
+            54.61046
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            38.0109,
+            38.01102
+          ]
+        }
+      },
+      "turn": {
+        "frames": 37,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36
+            ],
+            "overlap_max_pairs": 5
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            567.77102,
+            593.15836
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            33.54742,
+            33.82392
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            38.01095,
+            38.01113
+          ],
+          "floor_mm": [
+            -0.0008,
+            -0.00049
+          ],
+          "hip_height_mm": [
+            574.33623,
+            599.62445
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            51.69207,
+            55.68887
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            52.16651,
+            54.64542
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            38.0109,
+            38.01111
+          ]
+        }
+      },
+      "walk-loop": {
+        "frames": 31,
+        "contact": {
+          "Water tail/Left jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Water tail/Right jacket skirts": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left paw/Left sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Left paw": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Right sleeve": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right leaf mantle/Standing collar": {
+            "overlap_frames": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30
+            ],
+            "overlap_max_pairs": 5
+          },
+          "Left paw/Long tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Right paw/Short tie": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          },
+          "Left boot/Right boot": {
+            "overlap_frames": [],
+            "overlap_max_pairs": 0
+          }
+        },
+        "controls": {
+          "right_wrist_height_mm": [
+            570.22953,
+            589.38885
+          ],
+          "Right leaf mantle/Right sleeve_gap_mm": [
+            33.81794,
+            33.82568
+          ],
+          "Right paw/Right sleeve_gap_mm": [
+            38.01085,
+            38.01108
+          ],
+          "floor_mm": [
+            -0.00161,
+            -0.00073
+          ],
+          "hip_height_mm": [
+            580.40142,
+            591.96943
+          ],
+          "Water tail/Left jacket skirts_gap_mm": [
+            51.69454,
+            55.68687
+          ],
+          "Water tail/Right jacket skirts_gap_mm": [
+            52.16371,
+            54.64932
+          ],
+          "Left paw/Left sleeve_gap_mm": [
+            38.0109,
+            38.01107
+          ]
+        }
+      }
+    },
+    "scope": "named clearances through actual exported clips; squat-and-skim reach, cuff/paw and rear tail clearance; not a live solver"
+  }
+}

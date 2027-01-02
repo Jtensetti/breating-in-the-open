@@ -1,0 +1,26 @@
+{
+  "id": "S108",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "b2ef14d2d88323b1a02150f7dbce3017808f0508bf7bd52ddfb7dd921af990d7",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/S108.json",
+    "pairs": [
+      "Amber strips / Short tail",
+      "Cyan guidance / Amber strips",
+      "Glacier spectacles / Gloss collar",
+      "forearm plate / dress panel",
+      "paw / hem plate",
+      "forearm plate / sleeve",
+      "stocking / dress panel",
+      "paw / dress panel",
+      "boot / dress panel",
+      "Amber strips / dress panel",
+      "Cyan guidance / Fitted jacket",
+      "Amber strips / forearm plate"
+    ],
+    "notes": "bear-dress-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

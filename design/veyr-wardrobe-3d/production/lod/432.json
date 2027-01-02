@@ -1,0 +1,32 @@
+{
+  "id": "432",
+  "close_sha256": "2fe53d828557be9d8635ffe3ec783a15ad6c490abd62acbdfb00808e0f292e83",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "aa198ee00e804355440997c457bd145cbb54a528772f00e086a72eb497a1f7b8",
+      "triangles": 4498,
+      "bytes": 695188
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "5d6e1e2095f537cee099413d11bda6b65f8d18d27797122868bd911762ca573a",
+      "triangles": 894,
+      "bytes": 381416
+    }
+  },
+  "validation": "lod/evidence/432-validation.json",
+  "silhouette": "lod/evidence/432-silhouettes.json",
+  "render": "lod/evidence/432-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/432-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/432-switch.json",
+  "scope": "Standalone adult Hearthbound Shadowfolk Coppersmith distance pair: individually refitted front and rear leather aprons with side lacing, smooth sheet-bearing surface, continuous sash wraps, fitted hood and masks, copper-capped feet. 16 actual named BVH pairs x 227 imported poses per tier with zero mesh overlaps. 600 x 420 mm copper-sheet fixture in 65 carry frames per tier, zero side-lacing intersections, >239 mm minimum carrying setbacks. Exact 45 joints and 675 animation channels, 16 Godot switches, measured geometric silhouette at distances and visually inspected enlarged matched-pose comparison. Tiny hardware, far hand and mask relief simplified. No close art, live cloth/weather, target renderer or crowd performance approval.",
+  "evidence_sha256": {
+    "lod/evidence/432-validation.json": "0c785e648725bc233f09c6007d0c44a18bcd292c7d1a4fb085c7ef31d0b42e48",
+    "lod/evidence/432-silhouettes.json": "0c6b80e33dfa543addb8175dc42d4b5baa8a395101b151c01f47dd08b201abf9",
+    "lod/evidence/432-motion.json": "cbdf1e6a67afde5ca451aa00a2d0ccbdb3f572a10c0cca173d3e1a08706cfddb",
+    "lod/evidence/432-switch.json": "c184fde02fe55041dc2a7aaf0ae5b4fe9e25093bf650128dd51b9931374a1027",
+    "lod/evidence/432-silhouettes.jpg": "d49c5c6a66bcc9a72a0710e25c83ff4e25c1f5ee23c96783c2ac7bf79078387c"
+  }
+}

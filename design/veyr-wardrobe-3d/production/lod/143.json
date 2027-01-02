@@ -1,0 +1,32 @@
+{
+  "id": "143",
+  "close_sha256": "5ec0c322b8189668695f1b0503c522a3b302db7e7390bc14a07c71e7c6534b62",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "29407fc70a5ca3a88c58fcbe8945d119d8577797fed49aca040bcbe6d22708d5",
+      "triangles": 4975,
+      "bytes": 768236
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "66264917e4e7b77e2b194ef082fe65c66795078c3ae2ce6230a8fe8725e9ba4a",
+      "triangles": 898,
+      "bytes": 413404
+    }
+  },
+  "validation": "lod/evidence/143-validation.json",
+  "silhouette": "lod/evidence/143-silhouettes.json",
+  "render": "lod/evidence/143-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/143-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/143-switch.json",
+  "scope": "Standalone individually fitted child rainwear distance cuts, real hood openings and independent biased cape panel, exact baked clips, five enlarged reimported view/pose samples, projected silhouettes, 12 selected BVH contact pairs over 227 actual exported clip frames per tier (all zero overlaps), floor bounds and Godot 4.8 switch continuity. Far face/plaits/embroidery and other trim are simplified. No claim of whole-body continuous collision, live cloth or mixed crowd rendering performance.",
+  "evidence_sha256": {
+    "lod/evidence/143-validation.json": "7848685d7f04f11d3a4e5d5d95b974735481413b4a4bc02ae815da572f98d9c6",
+    "lod/evidence/143-silhouettes.json": "713182bfebbbe1e027eb65f700beb3b0ed74a81e218ef9736266764da82f26a2",
+    "lod/evidence/143-silhouettes.jpg": "0877662a223f0f17c5a7a316c7cb9546689f7381697019b96e144bfe316aee4e",
+    "lod/evidence/143-motion.json": "a3445b5544ccb8eb442561e5ccf985bd199938bde08de719cffac06cfea4bcf8",
+    "lod/evidence/143-switch.json": "67419f0ff45924bfabec69977187248f8c8b7d687969651e902b59cb15bccd72"
+  }
+}

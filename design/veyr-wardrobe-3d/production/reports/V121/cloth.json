@@ -1,0 +1,40 @@
+{
+  "id": "V121",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "f9f1c9f839a1cc9fcae50c0e43916c383847135e501c69ac4e0ba272371d5d37",
+  "evidence": {
+    "motion": "120 Hz bounded damped-spring angular response sampled and baked into 30fps lead, cowl and culotte hem skinning; lid opens by authored hinge. Selected named triangle-pair crossings checked on actual re-import.",
+    "measurements": "poses/V121.json",
+    "pairs": [
+      "Cowl / Sight strip",
+      "Cowl / lens",
+      "Cowl / Ivory shell",
+      "Lead coil / Elbow pivot",
+      "Lead coil / forearm",
+      "Lead coil / digits",
+      "Lead coil / palm",
+      "Lead coil / Left pocket lid",
+      "Lead coil / Left open upper pocket",
+      "Left digits / Left open upper pocket",
+      "Left palm / Left open upper pocket",
+      "Left digits / Left pocket lid",
+      "Left palm / Left pocket lid",
+      "Left forearm / Left pocket lid",
+      "Left digits / Left culotte",
+      "Left palm / Left culotte",
+      "Left forearm / Rib knit",
+      "Left digits / Left lower pocket",
+      "Left palm / Left lower pocket",
+      "Left forearm / Right forearm",
+      "Left culotte / Right culotte",
+      "Left boot / Right boot",
+      "Right digits / Right upper pocket",
+      "Right palm / Right upper pocket",
+      "Pocket lid stud / Left digits"
+    ],
+    "frames": 227,
+    "notes": "V121-motion.md",
+    "scope": "Selected geometry pairs only; no live cloth solver or ambient winds."
+  }
+}

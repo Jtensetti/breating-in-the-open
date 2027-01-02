@@ -1,0 +1,274 @@
+{
+ "10m": {
+  "sha256": "408366c58488cb3162bb83b55cbfb97278bdde96db49f0f22e8fb6fa5ba08ecf",
+  "contact_source": "production/poses/V320.json",
+  "section_triangles": {
+   "Buttonhole stitch": 978,
+   "Ivory apron": 1184,
+   "Left hand": 336,
+   "Left shoe": 252,
+   "Left split skirt": 1152,
+   "Right apron wing": 168,
+   "Right hand": 336,
+   "Right shoe": 252,
+   "Woven sash": 892,
+   "hand": 672,
+   "heel": 152,
+   "horn": 1252,
+   "leg": 1272,
+   "shoe": 504,
+   "sleeve": 1016
+  },
+  "clips": {
+   "action_V320_bench": {
+    "frames": 65,
+    "pairs": 25,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0007,
+     2.2535
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0003,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0005,
+     -0.0001
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "fb74322bf8b322593ee02de1b149ef6a5da6b0f956fa369deaa93648237f58b6",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Buttonhole stitch": 332,
+   "Ivory apron": 160,
+   "Left hand": 46,
+   "Left shoe": 70,
+   "Left split skirt": 610,
+   "Right apron wing": 28,
+   "Right hand": 44,
+   "Right shoe": 74,
+   "Woven sash": 92,
+   "hand": 90,
+   "heel": 40,
+   "horn": 428,
+   "leg": 532,
+   "shoe": 144,
+   "sleeve": 464
+  },
+  "clips": {
+   "action_V320_bench": {
+    "frames": 65,
+    "pairs": 25,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0007,
+     2.2535
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0003,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0005,
+     -0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.979463,
+   "mean": 0.986207,
+   "views": {
+    "action_V320_bench@16:0": 0.985904,
+    "action_V320_bench@16:90": 0.990008,
+    "action_V320_bench@16:180": 0.985904,
+    "action_V320_bench@16:270": 0.990008,
+    "action_V320_bench@32:0": 0.979463,
+    "action_V320_bench@32:90": 0.988646,
+    "action_V320_bench@32:180": 0.979463,
+    "action_V320_bench@32:270": 0.988646,
+    "action_V320_bench@48:0": 0.982899,
+    "action_V320_bench@48:90": 0.981054,
+    "action_V320_bench@48:180": 0.982899,
+    "action_V320_bench@48:270": 0.981054,
+    "idle-loop@18:0": 0.986509,
+    "idle-loop@18:90": 0.986275,
+    "idle-loop@18:180": 0.986509,
+    "idle-loop@18:270": 0.986275,
+    "run-loop@7:0": 0.983719,
+    "run-loop@7:90": 0.987913,
+    "run-loop@7:180": 0.983719,
+    "run-loop@7:270": 0.987913,
+    "turn@15:0": 0.985798,
+    "turn@15:90": 0.993808,
+    "turn@15:180": 0.985798,
+    "turn@15:270": 0.993808,
+    "walk-loop@15:0": 0.987136,
+    "walk-loop@15:90": 0.987762,
+    "walk-loop@15:180": 0.987136,
+    "walk-loop@15:270": 0.987762
+   }
+  }
+ },
+ "120m": {
+  "sha256": "a5faec9412fed135ade8f1b406cad494ac04e1040b9c11b4fac4c5eefda5a8b5",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Buttonhole stitch": 1,
+   "Ivory apron": 19,
+   "Left hand": 8,
+   "Left shoe": 16,
+   "Left split skirt": 151,
+   "Right apron wing": 9,
+   "Right hand": 8,
+   "Right shoe": 16,
+   "Woven sash": 24,
+   "hand": 16,
+   "heel": 12,
+   "horn": 78,
+   "leg": 114,
+   "shoe": 32,
+   "sleeve": 104
+  },
+  "clips": {
+   "action_V320_bench": {
+    "frames": 65,
+    "pairs": 25,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0001,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0007,
+     2.2535
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 19,
+    "lowest_mm": [
+     -0.0004,
+     -0.0001
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.909774,
+   "mean": 0.953507,
+   "views": {
+    "action_V320_bench@16:0": 0.954198,
+    "action_V320_bench@16:90": 0.962687,
+    "action_V320_bench@16:180": 0.954198,
+    "action_V320_bench@16:270": 0.962687,
+    "action_V320_bench@32:0": 0.922535,
+    "action_V320_bench@32:90": 0.985401,
+    "action_V320_bench@32:180": 0.922535,
+    "action_V320_bench@32:270": 0.985401,
+    "action_V320_bench@48:0": 0.963235,
+    "action_V320_bench@48:90": 0.955224,
+    "action_V320_bench@48:180": 0.963235,
+    "action_V320_bench@48:270": 0.955224,
+    "idle-loop@18:0": 0.968992,
+    "idle-loop@18:90": 0.973451,
+    "idle-loop@18:180": 0.968992,
+    "idle-loop@18:270": 0.973451,
+    "run-loop@7:0": 0.923664,
+    "run-loop@7:90": 0.94964,
+    "run-loop@7:180": 0.923664,
+    "run-loop@7:270": 0.94964,
+    "turn@15:0": 0.948148,
+    "turn@15:90": 0.979021,
+    "turn@15:180": 0.948148,
+    "turn@15:270": 0.979021,
+    "walk-loop@15:0": 0.909774,
+    "walk-loop@15:90": 0.953125,
+    "walk-loop@15:180": 0.909774,
+    "walk-loop@15:270": 0.953125
+   }
+  }
+ }
+}

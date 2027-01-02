@@ -1,0 +1,292 @@
+{
+ "10m": {
+  "sha256": "83263b2ceb0d3acfcf7a58f5c65518f5e9ab28b46b4e05283a3d0b756e633272",
+  "contact_source": "production/poses/V321.json",
+  "section_triangles": {
+   "Ivory mask": 1966,
+   "Left charcoal gathers": 916,
+   "Left crescent hand": 1154,
+   "Left forearm": 480,
+   "Left front apron": 795,
+   "Left gathered linen": 328,
+   "Left maple clog": 440,
+   "Left plum front": 287,
+   "Left rear apron": 790,
+   "Lowered hood": 1001,
+   "Right charcoal gathers": 916,
+   "Right crescent hand": 1158,
+   "Right forearm": 472,
+   "Right front apron": 797,
+   "Right gathered linen": 328,
+   "Right maple clog": 440,
+   "Right plum front": 285,
+   "Right rear apron": 789,
+   "Tan bow": 360,
+   "crescent hand": 2312,
+   "gathered linen": 656
+  },
+  "clips": {
+   "action_V321_fold": {
+    "frames": 65,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     7.0709
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  }
+ },
+ "40m": {
+  "sha256": "16e3de824df4f8c14413c0adcb3ac4a7745b5a7a05dd1da68c0362e8dc82feb7",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Ivory mask": 62,
+   "Left charcoal gathers": 272,
+   "Left crescent hand": 144,
+   "Left forearm": 58,
+   "Left front apron": 173,
+   "Left gathered linen": 206,
+   "Left maple clog": 272,
+   "Left plum front": 20,
+   "Left rear apron": 176,
+   "Lowered hood": 698,
+   "Right charcoal gathers": 270,
+   "Right crescent hand": 142,
+   "Right forearm": 60,
+   "Right front apron": 179,
+   "Right gathered linen": 226,
+   "Right maple clog": 268,
+   "Right plum front": 20,
+   "Right rear apron": 157,
+   "Tan bow": 41,
+   "crescent hand": 286,
+   "gathered linen": 432
+  },
+  "clips": {
+   "action_V321_fold": {
+    "frames": 65,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     0.0001
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     7.0709
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     0.0002
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.974634,
+   "mean": 0.982001,
+   "views": {
+    "action_V321_fold@16:0": 0.978916,
+    "action_V321_fold@16:90": 0.985163,
+    "action_V321_fold@16:180": 0.978916,
+    "action_V321_fold@16:270": 0.985163,
+    "action_V321_fold@32:0": 0.987835,
+    "action_V321_fold@32:90": 0.980337,
+    "action_V321_fold@32:180": 0.987835,
+    "action_V321_fold@32:270": 0.980337,
+    "action_V321_fold@48:0": 0.976657,
+    "action_V321_fold@48:90": 0.974634,
+    "action_V321_fold@48:180": 0.976657,
+    "action_V321_fold@48:270": 0.974634,
+    "idle-loop@18:0": 0.979457,
+    "idle-loop@18:90": 0.984298,
+    "idle-loop@18:180": 0.979457,
+    "idle-loop@18:270": 0.984298,
+    "run-loop@7:0": 0.981046,
+    "run-loop@7:90": 0.982201,
+    "run-loop@7:180": 0.981046,
+    "run-loop@7:270": 0.982201,
+    "turn@15:0": 0.97997,
+    "turn@15:90": 0.988114,
+    "turn@15:180": 0.97997,
+    "turn@15:270": 0.988114,
+    "walk-loop@15:0": 0.981357,
+    "walk-loop@15:90": 0.988034,
+    "walk-loop@15:180": 0.981357,
+    "walk-loop@15:270": 0.988034
+   }
+  }
+ },
+ "120m": {
+  "sha256": "68b62b081ce6c2a5a13e6042118af0d8bd5a221132562107321f83a7570e14e4",
+  "contact_source": "Blender BVH on exported triangles by _SECTION",
+  "section_triangles": {
+   "Ivory mask": 8,
+   "Left charcoal gathers": 82,
+   "Left crescent hand": 14,
+   "Left forearm": 12,
+   "Left front apron": 17,
+   "Left gathered linen": 43,
+   "Left maple clog": 24,
+   "Left plum front": 9,
+   "Left rear apron": 15,
+   "Lowered hood": 132,
+   "Right charcoal gathers": 86,
+   "Right crescent hand": 12,
+   "Right forearm": 20,
+   "Right front apron": 11,
+   "Right gathered linen": 43,
+   "Right maple clog": 22,
+   "Right plum front": 7,
+   "Right rear apron": 12,
+   "Tan bow": 2,
+   "crescent hand": 26,
+   "gathered linen": 86
+  },
+  "clips": {
+   "action_V321_fold": {
+    "frames": 65,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0,
+     0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "idle-loop": {
+    "frames": 73,
+    "pairs": 30,
+    "lowest_mm": [
+     0.0,
+     0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "run-loop": {
+    "frames": 21,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0002,
+     7.0798
+    ],
+    "crossing_frames": {}
+   },
+   "turn": {
+    "frames": 37,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0,
+     0.0004
+    ],
+    "crossing_frames": {}
+   },
+   "walk-loop": {
+    "frames": 31,
+    "pairs": 30,
+    "lowest_mm": [
+     -0.0,
+     0.0089
+    ],
+    "crossing_frames": {}
+   }
+  },
+  "silhouette": {
+   "minimum": 0.865546,
+   "mean": 0.911545,
+   "views": {
+    "action_V321_fold@16:0": 0.917808,
+    "action_V321_fold@16:90": 0.9375,
+    "action_V321_fold@16:180": 0.917808,
+    "action_V321_fold@16:270": 0.9375,
+    "action_V321_fold@32:0": 0.914894,
+    "action_V321_fold@32:90": 0.900826,
+    "action_V321_fold@32:180": 0.914894,
+    "action_V321_fold@32:270": 0.900826,
+    "action_V321_fold@48:0": 0.917241,
+    "action_V321_fold@48:90": 0.865546,
+    "action_V321_fold@48:180": 0.917241,
+    "action_V321_fold@48:270": 0.865546,
+    "idle-loop@18:0": 0.901316,
+    "idle-loop@18:90": 0.913793,
+    "idle-loop@18:180": 0.901316,
+    "idle-loop@18:270": 0.913793,
+    "run-loop@7:0": 0.877419,
+    "run-loop@7:90": 0.920863,
+    "run-loop@7:180": 0.877419,
+    "run-loop@7:270": 0.920863,
+    "turn@15:0": 0.924658,
+    "turn@15:90": 0.955882,
+    "turn@15:180": 0.924658,
+    "turn@15:270": 0.955882,
+    "walk-loop@15:0": 0.926667,
+    "walk-loop@15:90": 0.887218,
+    "walk-loop@15:180": 0.926667,
+    "walk-loop@15:270": 0.887218
+   }
+  }
+ }
+}

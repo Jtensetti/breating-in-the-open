@@ -1,0 +1,86 @@
+{
+  "id": "V112",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "da2c94ed01a74da317b7512bded53c69fe039197d2eb8e9172971caa9dbe79bb",
+  "evidence": {
+    "clips": {
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0461,
+        "shift_m": 0.0591
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3164,
+        "shift_m": 0.2982
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.5042,
+        "shift_m": 0.341
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.3346,
+        "shift_m": 0.722,
+        "yaw_deg": 90.0
+      },
+      "action_V112_stairs": {
+        "seconds": 2.133,
+        "deform_m": 0.7691,
+        "shift_m": 0.807
+      }
+    },
+    "action": "action_V112_stairs",
+    "action_ranges": {
+      "left_sole_mm": [
+        0.01,
+        207.702
+      ],
+      "right_sole_mm": [
+        0.01,
+        207.702
+      ],
+      "Left front_opening_mm": [
+        43.323,
+        123.305
+      ],
+      "Left back_opening_mm": [
+        48.267,
+        519.768
+      ],
+      "Right front_opening_mm": [
+        41.881,
+        83.694
+      ],
+      "Right back_opening_mm": [
+        35.179,
+        176.543
+      ]
+    },
+    "samples": 227,
+    "lowest_sole_m": {
+      "idle-loop": [
+        1e-05,
+        1e-05
+      ],
+      "walk-loop": [
+        1e-05,
+        1e-05
+      ],
+      "run-loop": [
+        1e-05,
+        1e-05
+      ],
+      "turn": [
+        1e-05,
+        1e-05
+      ],
+      "action_V112_stairs": [
+        1e-05,
+        0.207702
+      ]
+    }
+  }
+}

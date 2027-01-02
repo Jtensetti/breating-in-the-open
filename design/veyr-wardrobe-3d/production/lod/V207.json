@@ -1,0 +1,30 @@
+{
+  "id": "V207",
+  "close_sha256": "dac87b5549e7c20451e6c7a5b4e70e194479a0a4b48158cc9ec81ccb01ee219b",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "0a1dcb574449d7f711fc2a6d60baca2e78de5a89fa76292636a230d50859dcf5",
+      "triangles": 5000,
+      "bytes": 643680
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "7e931e3c257449b46d5da049b799ee1f364d0cc2736804decaa33aa877b7983c",
+      "triangles": 896,
+      "bytes": 313820
+    }
+  },
+  "validation": "lod/evidence/V207-validation.json",
+  "silhouette": "lod/evidence/V207-silhouettes.json",
+  "render": "lod/evidence/V207-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V207-silhouettes.json",
+  "switch_measurements": "lod/evidence/V207-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Dust Rider. 1,589 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V207-validation.json": "30e582253b19f27af213768a3cf35d8518f5d36ecc66a9b55448836ad8940e29",
+    "lod/evidence/V207-silhouettes.json": "228f4cb0fc830d5b1c4d78f3f00a123c6eaf139f71e8c00c64be9fc2cfc7326c",
+    "lod/evidence/V207-silhouettes.jpg": "b0b3e14f397b9d6083defe262cb634cbcc6e2c14cd6cda74e013a981105e7f41"
+  }
+}

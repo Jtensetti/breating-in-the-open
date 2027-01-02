@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V313",
+    "errors": [],
+    "warnings": [],
+    "joints": 44,
+    "weighted_joints": 34,
+    "meshes": 31,
+    "vertices": 18608,
+    "clips": {
+      "action_V313_grapple": {
+        "seconds": 2.133,
+        "deform_m": 0.5787,
+        "shift_m": 0.3848
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0473,
+        "shift_m": 0.0784
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3412,
+        "shift_m": 0.5687
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.171,
+        "shift_m": 0.7428,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2134,
+        "shift_m": 0.3491
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V313.png": "5b66346acfea936b2d974ee5b6bd25c918ef592af8d1927b1568d9a1e3a7c34c",
+    "production/poses/V313.json": "b242924af3f319a0cc083a8e6171f1818d45d7c898d34fbeb734e7b5abe1b155",
+    "rigged/V313.glb": "8bb2fa2b0176508fafdc9661971bde11056f09e127a77681ceba09f12ecfa166"
+  },
+  "godot": "V313.glb  44 bones  31 meshes  action_V313_grapple 82°, idle-loop 6° loop, run-loop 48° loop, turn 90°, walk-loop 31° loop"
+}

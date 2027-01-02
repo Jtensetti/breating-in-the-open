@@ -1,0 +1,460 @@
+{
+  "10m": {
+    "channel_count": 825,
+    "channel_digest": "290eb83724f17b8a6b048652fca892b71f3a80d9c99facbd9cd5b4cc7620bcd7",
+    "membrane_texture_size": [
+      256,
+      1024
+    ],
+    "membrane_texel_rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+    "membrane_alpha_extrema": [
+      50,
+      245
+    ],
+    "alpha_meshes": 4,
+    "path": "rigged/323.glb",
+    "sha256": "3094e6411c71be7c7b28c754a82eadba95d88bfda0574a330da64f8ef0ccbc33",
+    "triangles": 17840,
+    "vertices": 22165,
+    "bytes": 2033912,
+    "materials": 3,
+    "mesh_nodes": 34,
+    "primitives": 39,
+    "clips": {
+      "action_323_saddle_fold": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 55,
+    "joint_names": [
+      "root",
+      "hips",
+      "hem_0",
+      "edge_hem_0",
+      "hem_1",
+      "edge_hem_1",
+      "hem_2",
+      "edge_hem_2",
+      "hem_3",
+      "edge_hem_3",
+      "hem_4",
+      "edge_hem_4",
+      "hem_5",
+      "edge_hem_5",
+      "hem_6",
+      "edge_hem_6",
+      "hem_7",
+      "edge_hem_7",
+      "spine",
+      "chest",
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L",
+      "fore_root.R",
+      "fore_mid.R",
+      "fore_tip.R",
+      "hind_root.L",
+      "hind_mid.L",
+      "hind_tip.L",
+      "hind_root.R",
+      "hind_mid.R",
+      "hind_tip.R",
+      "neck",
+      "head",
+      "feel.L",
+      "sensor.L",
+      "feel.R",
+      "sensor.R",
+      "hair",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 1.1827796697616577e-07,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "godot_membranes": [
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Left lesser wing",
+        "width": 256
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Left long wing",
+        "width": 256
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Right lesser wing",
+        "width": 256
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Right long wing",
+        "width": 256
+      }
+    ]
+  },
+  "40m": {
+    "channel_count": 825,
+    "channel_digest": "290eb83724f17b8a6b048652fca892b71f3a80d9c99facbd9cd5b4cc7620bcd7",
+    "membrane_texture_size": [
+      256,
+      1024
+    ],
+    "membrane_texel_rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+    "membrane_alpha_extrema": [
+      50,
+      245
+    ],
+    "alpha_meshes": 4,
+    "path": "lod/40m/323.glb",
+    "sha256": "ab51929a7c464d7f885a18df77c15e5c1911b852aedee5d4705e8df9a42dbf60",
+    "triangles": 4948,
+    "vertices": 5710,
+    "bytes": 885364,
+    "materials": 2,
+    "mesh_nodes": 5,
+    "primitives": 5,
+    "clips": {
+      "action_323_saddle_fold": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 55,
+    "joint_names": [
+      "root",
+      "hips",
+      "hem_0",
+      "edge_hem_0",
+      "hem_1",
+      "edge_hem_1",
+      "hem_2",
+      "edge_hem_2",
+      "hem_3",
+      "edge_hem_3",
+      "hem_4",
+      "edge_hem_4",
+      "hem_5",
+      "edge_hem_5",
+      "hem_6",
+      "edge_hem_6",
+      "hem_7",
+      "edge_hem_7",
+      "spine",
+      "chest",
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L",
+      "fore_root.R",
+      "fore_mid.R",
+      "fore_tip.R",
+      "hind_root.L",
+      "hind_mid.L",
+      "hind_tip.L",
+      "hind_root.R",
+      "hind_mid.R",
+      "hind_tip.R",
+      "neck",
+      "head",
+      "feel.L",
+      "sensor.L",
+      "feel.R",
+      "sensor.R",
+      "hair",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 1.0803341865539551e-07,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 72.26457399103138,
+    "python_command_output": [
+      "PASS 323 | 55 joints | 5710 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "323",
+      "file": "lod/40m/323.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 55,
+      "weighted_joints": 49,
+      "meshes": 5,
+      "vertices": 5710,
+      "clips": {
+        "action_323_saddle_fold": {
+          "seconds": 2.133,
+          "deform_m": 0.3902,
+          "shift_m": 0.3083
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0929,
+          "shift_m": 0.0739
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.2518,
+          "shift_m": 0.2281
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.1756,
+          "shift_m": 0.6558,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.1589,
+          "shift_m": 0.1535
+        }
+      }
+    },
+    "godot_membranes": [
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Left lesser wing",
+        "width": 256
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Left long wing",
+        "width": 256
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Right lesser wing",
+        "width": 256
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Right long wing",
+        "width": 256
+      }
+    ],
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "323.glb  55 bones  5 meshes  action_323_saddle_fold 76\u00b0, idle-loop 9\u00b0 loop, run-loop 31\u00b0 loop, turn 90\u00b0, walk-loop 20\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "120m": {
+    "channel_count": 825,
+    "channel_digest": "290eb83724f17b8a6b048652fca892b71f3a80d9c99facbd9cd5b4cc7620bcd7",
+    "membrane_texture_size": [
+      256,
+      1024
+    ],
+    "membrane_texel_rgba_sha256": "4e0a6f273a17d7eafbbfc6e507903c2bb8b2f3b9dd6c6c99ec7194328576cbdc",
+    "membrane_alpha_extrema": [
+      50,
+      245
+    ],
+    "alpha_meshes": 4,
+    "path": "lod/120m/323.glb",
+    "sha256": "57ffeb68a137e1c2b651c5a1bbc5afd5a14ca2d339905f16e1bdb4ddcb7f1ebe",
+    "triangles": 896,
+    "vertices": 1230,
+    "bytes": 559292,
+    "materials": 2,
+    "mesh_nodes": 5,
+    "primitives": 5,
+    "clips": {
+      "action_323_saddle_fold": 2.133333444595337,
+      "idle-loop": 2.4000000953674316,
+      "run-loop": 0.6666666865348816,
+      "turn": 1.2000000476837158,
+      "walk-loop": 1.0
+    },
+    "joints": 55,
+    "joint_names": [
+      "root",
+      "hips",
+      "hem_0",
+      "edge_hem_0",
+      "hem_1",
+      "edge_hem_1",
+      "hem_2",
+      "edge_hem_2",
+      "hem_3",
+      "edge_hem_3",
+      "hem_4",
+      "edge_hem_4",
+      "hem_5",
+      "edge_hem_5",
+      "hem_6",
+      "edge_hem_6",
+      "hem_7",
+      "edge_hem_7",
+      "spine",
+      "chest",
+      "fore_root.L",
+      "fore_mid.L",
+      "fore_tip.L",
+      "fore_root.R",
+      "fore_mid.R",
+      "fore_tip.R",
+      "hind_root.L",
+      "hind_mid.L",
+      "hind_tip.L",
+      "hind_root.R",
+      "hind_mid.R",
+      "hind_tip.R",
+      "neck",
+      "head",
+      "feel.L",
+      "sensor.L",
+      "feel.R",
+      "sensor.R",
+      "hair",
+      "shoulder.L",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "max_weight_sum_error": 8.521601557731628e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "reduction_pct": 94.97757847533632,
+    "python_command_output": [
+      "PASS 323 | 55 joints | 1230 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "323",
+      "file": "lod/120m/323.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 55,
+      "weighted_joints": 48,
+      "meshes": 5,
+      "vertices": 1230,
+      "clips": {
+        "action_323_saddle_fold": {
+          "seconds": 2.133,
+          "deform_m": 0.3992,
+          "shift_m": 0.3072
+        },
+        "idle-loop": {
+          "seconds": 2.4,
+          "deform_m": 0.0929,
+          "shift_m": 0.0739
+        },
+        "run-loop": {
+          "seconds": 0.667,
+          "deform_m": 0.2464,
+          "shift_m": 0.2288
+        },
+        "turn": {
+          "seconds": 1.2,
+          "deform_m": 0.1731,
+          "shift_m": 0.6614,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.0,
+          "deform_m": 0.1546,
+          "shift_m": 0.1539
+        }
+      }
+    },
+    "godot_membranes": [
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Left lesser wing",
+        "width": 256
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Left long wing",
+        "width": 256
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Right lesser wing",
+        "width": 256
+      },
+      {
+        "alpha": 4,
+        "cull_mode": 2,
+        "height": 1024,
+        "name": "Right long wing",
+        "width": 256
+      }
+    ],
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "323.glb  55 bones  5 meshes  action_323_saddle_fold 76\u00b0, idle-loop 9\u00b0 loop, run-loop 31\u00b0 loop, turn 90\u00b0, walk-loop 20\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  }
+}

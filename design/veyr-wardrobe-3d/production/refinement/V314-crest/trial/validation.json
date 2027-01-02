@@ -1,0 +1,40 @@
+[
+  {
+    "plate": "V314",
+    "file": "trial/V314.glb",
+    "errors": [],
+    "warnings": [],
+    "joints": 54,
+    "weighted_joints": 51,
+    "meshes": 45,
+    "vertices": 20819,
+    "clips": {
+      "action_V314_hitch_lining": {
+        "seconds": 2.133,
+        "deform_m": 0.8832,
+        "shift_m": 0.8939
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1597,
+        "shift_m": 0.1708
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2698,
+        "shift_m": 0.2882
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2332,
+        "shift_m": 1.173,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1965,
+        "shift_m": 0.1909
+      }
+    }
+  }
+]

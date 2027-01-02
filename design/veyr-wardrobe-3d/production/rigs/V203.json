@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V203",
+    "errors": [],
+    "warnings": [],
+    "joints": 58,
+    "weighted_joints": 44,
+    "meshes": 37,
+    "vertices": 19864,
+    "clips": {
+      "action_V203_crosswind": {
+        "seconds": 2.133,
+        "deform_m": 0.5104,
+        "shift_m": 0.4756
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0288,
+        "shift_m": 0.0277
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3935,
+        "shift_m": 0.4132
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2941,
+        "shift_m": 0.9637,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2619,
+        "shift_m": 0.2697
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V203.png": "5cb94a23d1d31860747fad423b7db1b298860b2e37c7650a1893fe13d168a2f5",
+    "production/poses/V203.json": "01ebe02fa15f72ca270cea7a83aee68257cc775ea8736ac261f0352af5a1981f",
+    "rigged/V203.glb": "0f2fc7af48306280296225c859f2d543ce2d8d0a7159258de98f8487facb7986"
+  },
+  "godot": "V203.glb  58 bones  37 meshes  action_V203_crosswind 41°, idle-loop 4° loop, run-loop 38° loop, turn 90°, walk-loop 24° loop"
+}

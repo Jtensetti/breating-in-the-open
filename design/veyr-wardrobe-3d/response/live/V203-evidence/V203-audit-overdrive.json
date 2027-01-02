@@ -1,0 +1,2612 @@
+{
+  "id": "V203",
+  "scenario": "overdrive",
+  "sha256": "0f2fc7af48306280296225c859f2d543ce2d8d0a7159258de98f8487facb7986",
+  "hz": 60,
+  "poses": 809,
+  "clip_frames": {
+    "action_V203_crosswind": 129,
+    "idle-loop": 145,
+    "run-loop": 41,
+    "turn": 73,
+    "walk-loop": 61,
+    "crossfade": 360
+  },
+  "flags": {
+    "0": 439,
+    "2": 193,
+    "6": 177
+  },
+  "backoffs": 0,
+  "unsafe_base": 0,
+  "moving_sections": {
+    "Left cap streamer": {
+      "peak_mm": 107.0843505859375,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    },
+    "Right cap streamer": {
+      "peak_mm": 108.38786315917969,
+      "over_0_1mm": 809,
+      "over_1mm": 809
+    }
+  },
+  "pairs": {
+    "Left cap streamer / Right cap streamer": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Black plait": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 575,
+      "examples": [
+        {
+          "sample": [
+            "action_V203_crosswind",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              26
+            ],
+            [
+              2,
+              697
+            ],
+            [
+              50,
+              36
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              26
+            ],
+            [
+              2,
+              697
+            ],
+            [
+              50,
+              36
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              26
+            ],
+            [
+              2,
+              697
+            ],
+            [
+              50,
+              36
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              26
+            ],
+            [
+              2,
+              697
+            ],
+            [
+              50,
+              36
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              26
+            ],
+            [
+              2,
+              697
+            ],
+            [
+              50,
+              36
+            ]
+          ]
+        }
+      ]
+    },
+    "Left cap streamer / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Cheeks and nose bridge": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 732,
+      "examples": [
+        {
+          "sample": [
+            "action_V203_crosswind",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              669
+            ],
+            [
+              3,
+              668
+            ],
+            [
+              3,
+              671
+            ],
+            [
+              3,
+              734
+            ],
+            [
+              4,
+              737
+            ],
+            [
+              4,
+              800
+            ],
+            [
+              4,
+              801
+            ],
+            [
+              5,
+              798
+            ],
+            [
+              5,
+              862
+            ],
+            [
+              5,
+              863
+            ],
+            [
+              49,
+              598
+            ],
+            [
+              49,
+              601
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              669
+            ],
+            [
+              3,
+              668
+            ],
+            [
+              3,
+              671
+            ],
+            [
+              3,
+              734
+            ],
+            [
+              4,
+              737
+            ],
+            [
+              4,
+              800
+            ],
+            [
+              4,
+              801
+            ],
+            [
+              5,
+              798
+            ],
+            [
+              5,
+              862
+            ],
+            [
+              5,
+              863
+            ],
+            [
+              49,
+              598
+            ],
+            [
+              49,
+              601
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              669
+            ],
+            [
+              3,
+              668
+            ],
+            [
+              3,
+              671
+            ],
+            [
+              3,
+              734
+            ],
+            [
+              4,
+              737
+            ],
+            [
+              4,
+              800
+            ],
+            [
+              4,
+              801
+            ],
+            [
+              5,
+              798
+            ],
+            [
+              5,
+              862
+            ],
+            [
+              5,
+              863
+            ],
+            [
+              49,
+              598
+            ],
+            [
+              49,
+              601
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              669
+            ],
+            [
+              3,
+              668
+            ],
+            [
+              3,
+              671
+            ],
+            [
+              3,
+              734
+            ],
+            [
+              4,
+              737
+            ],
+            [
+              4,
+              800
+            ],
+            [
+              4,
+              801
+            ],
+            [
+              5,
+              798
+            ],
+            [
+              5,
+              862
+            ],
+            [
+              5,
+              863
+            ],
+            [
+              49,
+              598
+            ],
+            [
+              49,
+              601
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              2,
+              669
+            ],
+            [
+              3,
+              668
+            ],
+            [
+              3,
+              671
+            ],
+            [
+              3,
+              734
+            ],
+            [
+              4,
+              737
+            ],
+            [
+              4,
+              800
+            ],
+            [
+              4,
+              801
+            ],
+            [
+              5,
+              798
+            ],
+            [
+              5,
+              862
+            ],
+            [
+              5,
+              863
+            ],
+            [
+              49,
+              598
+            ],
+            [
+              49,
+              601
+            ]
+          ]
+        }
+      ]
+    },
+    "Left cap streamer / Combed hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 713,
+      "examples": [
+        {
+          "sample": [
+            "action_V203_crosswind",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              45
+            ],
+            [
+              3,
+              127
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              4,
+              116
+            ],
+            [
+              4,
+              128
+            ],
+            [
+              5,
+              115
+            ],
+            [
+              49,
+              136
+            ],
+            [
+              50,
+              34
+            ],
+            [
+              50,
+              127
+            ],
+            [
+              50,
+              137
+            ],
+            [
+              51,
+              127
+            ],
+            [
+              51,
+              128
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              45
+            ],
+            [
+              3,
+              127
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              4,
+              116
+            ],
+            [
+              4,
+              128
+            ],
+            [
+              5,
+              115
+            ],
+            [
+              49,
+              136
+            ],
+            [
+              50,
+              34
+            ],
+            [
+              50,
+              127
+            ],
+            [
+              50,
+              137
+            ],
+            [
+              51,
+              127
+            ],
+            [
+              51,
+              128
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              45
+            ],
+            [
+              3,
+              127
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              4,
+              116
+            ],
+            [
+              4,
+              128
+            ],
+            [
+              5,
+              115
+            ],
+            [
+              49,
+              136
+            ],
+            [
+              50,
+              34
+            ],
+            [
+              50,
+              127
+            ],
+            [
+              50,
+              137
+            ],
+            [
+              51,
+              127
+            ],
+            [
+              51,
+              128
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              45
+            ],
+            [
+              3,
+              127
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              4,
+              116
+            ],
+            [
+              4,
+              128
+            ],
+            [
+              5,
+              115
+            ],
+            [
+              49,
+              136
+            ],
+            [
+              50,
+              34
+            ],
+            [
+              50,
+              127
+            ],
+            [
+              50,
+              137
+            ],
+            [
+              51,
+              127
+            ],
+            [
+              51,
+              128
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              45
+            ],
+            [
+              3,
+              127
+            ],
+            [
+              4,
+              25
+            ],
+            [
+              4,
+              116
+            ],
+            [
+              4,
+              128
+            ],
+            [
+              5,
+              115
+            ],
+            [
+              49,
+              136
+            ],
+            [
+              50,
+              34
+            ],
+            [
+              50,
+              127
+            ],
+            [
+              50,
+              137
+            ],
+            [
+              51,
+              127
+            ],
+            [
+              51,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    "Left cap streamer / Crest": {
+      "authored": 31,
+      "candidate": 84,
+      "introduced": 67,
+      "changed_triangle_pairs": 67,
+      "examples": [
+        {
+          "sample": [
+            "idle-loop",
+            91,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              7,
+              108
+            ],
+            [
+              7,
+              254
+            ],
+            [
+              54,
+              108
+            ],
+            [
+              54,
+              254
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            92,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              7,
+              108
+            ],
+            [
+              7,
+              254
+            ],
+            [
+              54,
+              108
+            ],
+            [
+              54,
+              254
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            93,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              7,
+              108
+            ],
+            [
+              7,
+              254
+            ],
+            [
+              54,
+              108
+            ],
+            [
+              54,
+              254
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            94,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              7,
+              108
+            ],
+            [
+              7,
+              254
+            ],
+            [
+              54,
+              108
+            ],
+            [
+              54,
+              254
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "idle-loop",
+            95,
+            6
+          ],
+          "triangle_pairs": [
+            [
+              7,
+              108
+            ],
+            [
+              7,
+              254
+            ],
+            [
+              54,
+              108
+            ],
+            [
+              54,
+              254
+            ]
+          ]
+        }
+      ]
+    },
+    "Left cap streamer / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Crossed frog closures": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left fore wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left half belts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left hip frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left stirrup braid": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left vest flower": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Left wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right fore wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right half belts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right hip frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right stirrup braid": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right vest flower": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Right wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Sun collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Swept side locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Left cap streamer / Wind cap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 773,
+      "examples": [
+        {
+          "sample": [
+            "action_V203_crosswind",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              66
+            ],
+            [
+              1,
+              387
+            ],
+            [
+              1,
+              402
+            ],
+            [
+              2,
+              375
+            ],
+            [
+              3,
+              67
+            ],
+            [
+              3,
+              361
+            ],
+            [
+              4,
+              51
+            ],
+            [
+              4,
+              362
+            ],
+            [
+              5,
+              29
+            ],
+            [
+              5,
+              331
+            ],
+            [
+              49,
+              403
+            ],
+            [
+              50,
+              67
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              66
+            ],
+            [
+              1,
+              387
+            ],
+            [
+              1,
+              402
+            ],
+            [
+              2,
+              375
+            ],
+            [
+              3,
+              67
+            ],
+            [
+              3,
+              361
+            ],
+            [
+              4,
+              51
+            ],
+            [
+              4,
+              362
+            ],
+            [
+              5,
+              29
+            ],
+            [
+              5,
+              331
+            ],
+            [
+              49,
+              403
+            ],
+            [
+              50,
+              67
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              66
+            ],
+            [
+              1,
+              387
+            ],
+            [
+              1,
+              402
+            ],
+            [
+              2,
+              375
+            ],
+            [
+              3,
+              67
+            ],
+            [
+              3,
+              361
+            ],
+            [
+              4,
+              51
+            ],
+            [
+              4,
+              362
+            ],
+            [
+              5,
+              29
+            ],
+            [
+              5,
+              331
+            ],
+            [
+              49,
+              403
+            ],
+            [
+              50,
+              67
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              66
+            ],
+            [
+              1,
+              387
+            ],
+            [
+              1,
+              402
+            ],
+            [
+              2,
+              375
+            ],
+            [
+              3,
+              67
+            ],
+            [
+              3,
+              361
+            ],
+            [
+              4,
+              51
+            ],
+            [
+              4,
+              362
+            ],
+            [
+              5,
+              29
+            ],
+            [
+              5,
+              331
+            ],
+            [
+              49,
+              403
+            ],
+            [
+              50,
+              67
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              66
+            ],
+            [
+              1,
+              387
+            ],
+            [
+              1,
+              402
+            ],
+            [
+              2,
+              375
+            ],
+            [
+              3,
+              67
+            ],
+            [
+              3,
+              361
+            ],
+            [
+              4,
+              51
+            ],
+            [
+              4,
+              362
+            ],
+            [
+              5,
+              29
+            ],
+            [
+              5,
+              331
+            ],
+            [
+              49,
+              403
+            ],
+            [
+              50,
+              67
+            ]
+          ]
+        }
+      ]
+    },
+    "Right cap streamer / Black plait": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 772,
+      "examples": [
+        {
+          "sample": [
+            "action_V203_crosswind",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              28
+            ],
+            [
+              0,
+              33
+            ],
+            [
+              0,
+              38
+            ],
+            [
+              1,
+              699
+            ],
+            [
+              46,
+              699
+            ],
+            [
+              48,
+              30
+            ],
+            [
+              48,
+              701
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              28
+            ],
+            [
+              0,
+              33
+            ],
+            [
+              0,
+              38
+            ],
+            [
+              1,
+              699
+            ],
+            [
+              46,
+              699
+            ],
+            [
+              48,
+              30
+            ],
+            [
+              48,
+              701
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              28
+            ],
+            [
+              0,
+              33
+            ],
+            [
+              0,
+              38
+            ],
+            [
+              1,
+              699
+            ],
+            [
+              46,
+              699
+            ],
+            [
+              48,
+              30
+            ],
+            [
+              48,
+              701
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              28
+            ],
+            [
+              0,
+              33
+            ],
+            [
+              0,
+              38
+            ],
+            [
+              1,
+              699
+            ],
+            [
+              46,
+              699
+            ],
+            [
+              48,
+              30
+            ],
+            [
+              48,
+              701
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              28
+            ],
+            [
+              0,
+              33
+            ],
+            [
+              0,
+              38
+            ],
+            [
+              1,
+              699
+            ],
+            [
+              46,
+              699
+            ],
+            [
+              48,
+              30
+            ],
+            [
+              48,
+              701
+            ]
+          ]
+        }
+      ]
+    },
+    "Right cap streamer / Brows and mouth": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Cheeks and nose bridge": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 802,
+      "examples": [
+        {
+          "sample": [
+            "action_V203_crosswind",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              673
+            ],
+            [
+              0,
+              737
+            ],
+            [
+              1,
+              611
+            ],
+            [
+              1,
+              675
+            ],
+            [
+              2,
+              612
+            ],
+            [
+              3,
+              619
+            ],
+            [
+              7,
+              803
+            ],
+            [
+              7,
+              866
+            ],
+            [
+              7,
+              869
+            ],
+            [
+              8,
+              803
+            ],
+            [
+              46,
+              672
+            ],
+            [
+              46,
+              673
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              673
+            ],
+            [
+              0,
+              737
+            ],
+            [
+              1,
+              611
+            ],
+            [
+              1,
+              675
+            ],
+            [
+              2,
+              612
+            ],
+            [
+              3,
+              619
+            ],
+            [
+              7,
+              866
+            ],
+            [
+              7,
+              869
+            ],
+            [
+              8,
+              803
+            ],
+            [
+              46,
+              672
+            ],
+            [
+              46,
+              673
+            ],
+            [
+              47,
+              610
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              673
+            ],
+            [
+              0,
+              737
+            ],
+            [
+              1,
+              611
+            ],
+            [
+              1,
+              675
+            ],
+            [
+              2,
+              612
+            ],
+            [
+              3,
+              619
+            ],
+            [
+              7,
+              866
+            ],
+            [
+              7,
+              869
+            ],
+            [
+              8,
+              803
+            ],
+            [
+              46,
+              672
+            ],
+            [
+              46,
+              673
+            ],
+            [
+              47,
+              610
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              673
+            ],
+            [
+              0,
+              737
+            ],
+            [
+              1,
+              611
+            ],
+            [
+              1,
+              675
+            ],
+            [
+              2,
+              612
+            ],
+            [
+              3,
+              619
+            ],
+            [
+              7,
+              866
+            ],
+            [
+              7,
+              869
+            ],
+            [
+              8,
+              803
+            ],
+            [
+              46,
+              672
+            ],
+            [
+              46,
+              673
+            ],
+            [
+              47,
+              610
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              673
+            ],
+            [
+              0,
+              737
+            ],
+            [
+              1,
+              611
+            ],
+            [
+              1,
+              675
+            ],
+            [
+              2,
+              612
+            ],
+            [
+              3,
+              619
+            ],
+            [
+              7,
+              866
+            ],
+            [
+              7,
+              869
+            ],
+            [
+              8,
+              803
+            ],
+            [
+              46,
+              672
+            ],
+            [
+              46,
+              673
+            ],
+            [
+              47,
+              610
+            ]
+          ]
+        }
+      ]
+    },
+    "Right cap streamer / Combed hair": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 801,
+      "examples": [
+        {
+          "sample": [
+            "action_V203_crosswind",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              35
+            ],
+            [
+              2,
+              49
+            ],
+            [
+              2,
+              154
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              116
+            ],
+            [
+              46,
+              35
+            ],
+            [
+              47,
+              140
+            ],
+            [
+              54,
+              128
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              35
+            ],
+            [
+              2,
+              49
+            ],
+            [
+              2,
+              154
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              116
+            ],
+            [
+              46,
+              35
+            ],
+            [
+              47,
+              140
+            ],
+            [
+              54,
+              128
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              35
+            ],
+            [
+              2,
+              49
+            ],
+            [
+              2,
+              154
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              116
+            ],
+            [
+              46,
+              35
+            ],
+            [
+              47,
+              140
+            ],
+            [
+              54,
+              128
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              35
+            ],
+            [
+              2,
+              49
+            ],
+            [
+              2,
+              154
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              116
+            ],
+            [
+              46,
+              35
+            ],
+            [
+              47,
+              140
+            ],
+            [
+              54,
+              128
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              1,
+              35
+            ],
+            [
+              2,
+              49
+            ],
+            [
+              2,
+              154
+            ],
+            [
+              3,
+              51
+            ],
+            [
+              7,
+              17
+            ],
+            [
+              8,
+              116
+            ],
+            [
+              46,
+              35
+            ],
+            [
+              47,
+              140
+            ],
+            [
+              54,
+              128
+            ]
+          ]
+        }
+      ]
+    },
+    "Right cap streamer / Crest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Cropped vest": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Crossed frog closures": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Joined seat and folded trousers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left fore wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left half belts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left hip frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left stirrup braid": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left vest flower": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Left wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Nape": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right ear": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right feelers": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right fore wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right half belts": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right hand": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right hind wing": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right hip frogs": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right shoe": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right stirrup braid": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right vest flower": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Right wing socket": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Shoulders and continuous sleeves": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Sun collar": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Swept side locks": {
+      "authored": 0,
+      "candidate": 0,
+      "introduced": 0,
+      "changed_triangle_pairs": 0,
+      "examples": []
+    },
+    "Right cap streamer / Wind cap": {
+      "authored": 809,
+      "candidate": 809,
+      "introduced": 0,
+      "changed_triangle_pairs": 808,
+      "examples": [
+        {
+          "sample": [
+            "action_V203_crosswind",
+            0,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              68
+            ],
+            [
+              0,
+              362
+            ],
+            [
+              1,
+              80
+            ],
+            [
+              1,
+              391
+            ],
+            [
+              2,
+              81
+            ],
+            [
+              8,
+              39
+            ],
+            [
+              8,
+              51
+            ],
+            [
+              46,
+              68
+            ],
+            [
+              47,
+              81
+            ],
+            [
+              47,
+              405
+            ],
+            [
+              48,
+              407
+            ],
+            [
+              49,
+              82
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            1,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              68
+            ],
+            [
+              0,
+              362
+            ],
+            [
+              1,
+              80
+            ],
+            [
+              1,
+              391
+            ],
+            [
+              2,
+              81
+            ],
+            [
+              8,
+              39
+            ],
+            [
+              8,
+              51
+            ],
+            [
+              46,
+              68
+            ],
+            [
+              47,
+              81
+            ],
+            [
+              47,
+              405
+            ],
+            [
+              48,
+              407
+            ],
+            [
+              49,
+              82
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            2,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              68
+            ],
+            [
+              0,
+              362
+            ],
+            [
+              1,
+              80
+            ],
+            [
+              1,
+              391
+            ],
+            [
+              2,
+              81
+            ],
+            [
+              8,
+              39
+            ],
+            [
+              8,
+              51
+            ],
+            [
+              46,
+              68
+            ],
+            [
+              47,
+              81
+            ],
+            [
+              47,
+              405
+            ],
+            [
+              48,
+              407
+            ],
+            [
+              49,
+              82
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            3,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              68
+            ],
+            [
+              0,
+              362
+            ],
+            [
+              1,
+              80
+            ],
+            [
+              1,
+              391
+            ],
+            [
+              2,
+              81
+            ],
+            [
+              8,
+              39
+            ],
+            [
+              8,
+              51
+            ],
+            [
+              46,
+              68
+            ],
+            [
+              47,
+              81
+            ],
+            [
+              47,
+              405
+            ],
+            [
+              48,
+              407
+            ],
+            [
+              49,
+              82
+            ]
+          ]
+        },
+        {
+          "sample": [
+            "action_V203_crosswind",
+            4,
+            0
+          ],
+          "triangle_pairs": [
+            [
+              0,
+              68
+            ],
+            [
+              0,
+              362
+            ],
+            [
+              1,
+              80
+            ],
+            [
+              1,
+              391
+            ],
+            [
+              2,
+              81
+            ],
+            [
+              8,
+              39
+            ],
+            [
+              8,
+              51
+            ],
+            [
+              46,
+              68
+            ],
+            [
+              47,
+              81
+            ],
+            [
+              47,
+              405
+            ],
+            [
+              48,
+              407
+            ],
+            [
+              49,
+              82
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "moving_named_sections": 2,
+  "all_named_sections": 37,
+  "section_pairs": 71,
+  "pair_pose_count": 57439,
+  "scope": "Discrete Blender BVH on both cap streamers versus every named section at each authored/candidate 60 Hz pair."
+}

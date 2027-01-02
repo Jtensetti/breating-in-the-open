@@ -1,0 +1,32 @@
+{
+  "id": "V105",
+  "close_sha256": "1aaa5232d473d72b401a83e8f4638d4516290b43849761acd280ffb0b2c4e83a",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "3fe712e234c390e2eb27fc1e40ef4772c256f1de543a2702ce26640f96fc1b5f",
+      "triangles": 4977,
+      "bytes": 659928
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "2b845a83afe5e0cd4cd2c85bbc65018e20ca73ae17bd65dc166ca7e1c4bb63d1",
+      "triangles": 899,
+      "bytes": 324212
+    }
+  },
+  "validation": "lod/evidence/V105-validation.json",
+  "silhouette": "lod/evidence/V105-silhouettes.json",
+  "render": "lod/evidence/V105-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V105-motion.json",
+  "switch_measurements": "lod/evidence/V105-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Hornfolk adult female Skeld Watch Last Shift worker. Curled horns, pale forward crest, angular orange vest, steel left arm, fitted tan case, reconstructed helical compression springs, balloon trousers and corrected heel ground fit. Twenty-six named pair contacts and two coil self-contact probes across 227 integer frames per tier; actual coil compression approximately 21.7mm, measured squat and knee flexion, exact 600 animation channels, 40 joints, five clips and sixteen switches. Far crossed-strip springs are deliberately nonphysical proxies; no live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/V105-validation.json": "1635be973ddf958fee2ec188da9ea18fbf1ae13f4b726b735bf83d19724bb002",
+    "lod/evidence/V105-silhouettes.json": "c25db08bb8069345336e835fcc9b2a13b6274523b424dfa3cbad6e8962ae621b",
+    "lod/evidence/V105-silhouettes.jpg": "6ebff66c6d515725bd79fe686dc3467804eb58d0e5295f12044c393648a4dbe6",
+    "lod/evidence/V105-motion.json": "4a8d441f7b54975159df91ef35247389ce8449495e3195ea8825c0685b829fd3",
+    "lod/evidence/V105-switch.json": "bc46ac8e5c02e50c000e76637455e9abf4bd762f2896a558d538847b132eab80"
+  }
+}

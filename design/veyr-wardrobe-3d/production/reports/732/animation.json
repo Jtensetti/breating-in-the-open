@@ -1,0 +1,60 @@
+{
+  "id": "732",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "ac3994cd1cfdfc597ea63b4ea6b0912186566379374b17bc5570b11e563827a8",
+  "evidence": {
+    "clips": {
+      "action_732_wheel": {
+        "seconds": 2.133,
+        "deform_m": 0.7321,
+        "shift_m": 0.5439
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.209,
+        "shift_m": 0.4981
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.6953,
+        "shift_m": 0.6795
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2875,
+        "shift_m": 0.7521,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.5053,
+        "shift_m": 0.5287
+      }
+    },
+    "action": "action_732_wheel",
+    "frame": 32,
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        -0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0116
+      ],
+      "turn": [
+        -0.0,
+        -0.0
+      ],
+      "action_732_wheel": [
+        -0.0,
+        -0.0
+      ]
+    }
+  }
+}

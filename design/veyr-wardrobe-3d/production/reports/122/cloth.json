@@ -1,0 +1,31 @@
+{
+  "id": "122",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "4c258bd4e6d2a18cc224e112d8ff535fccac0103724b3d7b4621cfb0f7846c11",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/122.json",
+    "pairs": [
+      "long ear / Peaked cap",
+      "long ear / Fleece",
+      "long ear / rear plait",
+      "long ear / shoulder plait",
+      "rear plait / Fleece",
+      "shoulder plait / Fleece",
+      "shoulder plait / Fleece collar",
+      "Inner robe / Joined seat and folded trousers",
+      "Inner robe / shoe",
+      "shoulder plait / Chest toggles",
+      "Diagonal overlap / Shoulders and continuous sleeves",
+      "storm coat / shoe",
+      "storm coat / Joined seat and folded trousers",
+      "storm coat / hand",
+      "rearing horse / shoe",
+      "Left shoe / Right shoe",
+      "Sash ends / hand"
+    ],
+    "notes": "willow-men-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

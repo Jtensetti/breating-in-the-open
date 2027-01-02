@@ -1,0 +1,32 @@
+{
+  "id": "521",
+  "close_sha256": "ace0bd784891b3dd9fc19b9640a28bfb0279a6d08dc2514d7bb770082ec67305",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "f68046fcf389f71199f9335c816844d6e283ea1425b1ab5e1d1fe982653ca286",
+      "triangles": 4907,
+      "bytes": 766432
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "a544043279c79d85b7140b15ced9424b525fdaa27e66cb62fb07cd2f1a2f7d9d",
+      "triangles": 893,
+      "bytes": 410996
+    }
+  },
+  "validation": "lod/evidence/521-validation.json",
+  "silhouette": "lod/evidence/521-silhouettes.json",
+  "render": "lod/evidence/521-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/521-motion.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "switch_measurements": "lod/evidence/521-switch.json",
+  "scope": "Standalone individually fitted Hornfolk Stormkin older camp woman 40m and 120m cuts. Specific horn curves and rebuilt silver plaits, fleece-facing overlap, coat hem, boots, buckle and seven-rayed emblem. 28 silhouette samples and seven visual rows; sixteen named pairs sampled at 227 frames per tier and 65 plate-specific overlap frames, no named triangle overlaps. Exact 750 channels and 50 joints, five Godot 4.8 clips and sixteen error-free switches. Close-art, live weather/cloth, whole-body continuous collision and real GPU render performance remain outside distance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/521-motion.json": "03d0ce3dcadd954e56f7869ee589fd71ecd9ff95765ea328164547dede8d79cf",
+    "lod/evidence/521-silhouettes.jpg": "79551fa6fa3fdc9fa53bb80b073eb3ea9b53fa08a0fc9d86f91d77515da36101",
+    "lod/evidence/521-silhouettes.json": "963741b35204f054eaedb1b7e40a7c0e84e1d6064aadae032da41fa42370ac37",
+    "lod/evidence/521-switch.json": "b1588ded1d02a2acfc6a27e94d04f7625c66a012a641aa48b818a8a33467c5d5",
+    "lod/evidence/521-validation.json": "316f7eecdff9c936dfb78a29415ad3b503788407ae4319b21dc0cd74c74032b6"
+  }
+}

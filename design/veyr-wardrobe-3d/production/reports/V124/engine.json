@@ -1,0 +1,13 @@
+{
+  "id": "V124",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "58f6cee72272f9d9d324ac72ef9a3b71b89b57aef32989fd8fce6ea0f8d20175",
+  "evidence": {
+    "smoke": "V124.glb  44 bones  36 meshes  action_V124_stroll 24°, idle-loop 7° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V124.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

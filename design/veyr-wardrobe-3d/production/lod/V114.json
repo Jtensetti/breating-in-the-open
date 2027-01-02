@@ -1,0 +1,30 @@
+{
+  "id": "V114",
+  "close_sha256": "dbeb271880e96c82a26ee61a39ea4b2ac713aca944eb7e2c3ae4120e4d02d80d",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "c8c372ca7dfa2cfce96b4915140deecce764829f79f02d3d9a7d3afde4f27247",
+      "triangles": 4999,
+      "bytes": 704876
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "7590d01efa677df4573d20e91a73751a3ff8a3795e9e3a8efe30f0ce4afd2545",
+      "triangles": 900,
+      "bytes": 401424
+    }
+  },
+  "validation": "lod/evidence/V114-validation.json",
+  "silhouette": "lod/evidence/V114-silhouettes.json",
+  "render": "lod/evidence/V114-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V114-silhouettes.json",
+  "switch_measurements": "lod/evidence/V114-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Lookout. 11,804 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V114-validation.json": "b62e992ba1a941a2555f70922c9b0ddf7499c6be13ea7b1347396b292b0daffb",
+    "lod/evidence/V114-silhouettes.json": "fbfa44a9f6e7555150996163d5303f4f0e13c70156e3f1702f1ac3f2970a342f",
+    "lod/evidence/V114-silhouettes.jpg": "3485d00b98334f9aacecade9aaea9d61d7ef1c2fdfcddff0a9c2046fc4749b7f"
+  }
+}

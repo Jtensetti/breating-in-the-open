@@ -1,0 +1,39 @@
+{
+  "id": "822",
+  "source_sha256": "155dd28929477c4fdf963f151eb423964ea0153a969bf222ea674185a40f3a6e",
+  "clip": "action_822_watch",
+  "samples": 129,
+  "head_yaw_range_degrees": 103.827880859375,
+  "states": {
+    "authored": {
+      "collar_vertical_extent_min_mm": 314.7262268066406,
+      "collar_vertical_extent_max_mm": 337.91412353515625,
+      "collar_vertical_extent_change_mm": 23.187875747680664,
+      "minimum_extent_frame": 100,
+      "minimum_muzzle_above_collar_mm": 103.67953491210938,
+      "minimum_tassel_bottom_above_collar_mm": 58.170082092285156,
+      "minimum_ear_to_collar_vertex_clearance_mm": {
+        "Left round ear": 107.60308581464032,
+        "Right round ear": 113.29109023073961
+      }
+    },
+    "live": {
+      "collar_vertical_extent_min_mm": 314.7262268066406,
+      "collar_vertical_extent_max_mm": 337.91412353515625,
+      "collar_vertical_extent_change_mm": 23.187875747680664,
+      "minimum_extent_frame": 100,
+      "minimum_muzzle_above_collar_mm": 103.67953491210938,
+      "minimum_tassel_bottom_above_collar_mm": 58.04526901245117,
+      "minimum_ear_to_collar_vertex_clearance_mm": {
+        "Left round ear": 107.64975479219987,
+        "Right round ear": 113.24499385752945
+      }
+    }
+  },
+  "accepted": true,
+  "limits": [
+    "Discrete 60 Hz CPU-skinning measurement.",
+    "Collar compression is represented by vertical mesh-extent change, not pressure or a cloth solve.",
+    "Vertex clearance does not replace the full named-pair triangle-BVH audit."
+  ]
+}

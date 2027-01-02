@@ -1,0 +1,93 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+SHA 483d73deb0cad7b3a7d4e265bbc348ca31462706d1e954dbf2400cfa2afb7c5d
+BONES 56
+B 0 root parent=-1 rest=(0.0, 0.0, 0.0)
+B 1 hips parent=0 rest=(0.0, 0.909194, 0.0)
+B 2 front parent=1 rest=(0.0, 1.043306, 0.136083)
+B 3 rear parent=1 rest=(0.0, 1.043306, -0.136083)
+B 4 Seat parent=1 rest=(0.0, 0.804667, -0.0355)
+B 5 spine parent=1 rest=(0.0, 1.0295, 0.0)
+B 6 chest parent=5 rest=(0.0, 1.203056, 0.0)
+B 7 fore_root.L parent=6 rest=(0.086778, 1.410139, -0.163694)
+B 8 fore_mid.L parent=7 rest=(0.131739, 1.134028, -0.322356)
+B 9 fore_tip.L parent=8 rest=(0.169869, 0.857917, -0.431486)
+B 10 fore_root.R parent=6 rest=(-0.086778, 1.410139, -0.163694)
+B 11 fore_mid.R parent=10 rest=(-0.131739, 1.134028, -0.322356)
+B 12 fore_tip.R parent=11 rest=(-0.169869, 0.857917, -0.431486)
+B 13 hind_root.L parent=6 rest=(0.051278, 1.380556, -0.205111)
+B 14 hind_mid.L parent=13 rest=(0.083749, 1.18925, -0.397134)
+B 15 hind_tip.L parent=14 rest=(0.109388, 0.997945, -0.4918)
+B 16 hind_root.R parent=6 rest=(-0.051278, 1.380556, -0.205111)
+B 17 hind_mid.R parent=16 rest=(-0.083749, 1.18925, -0.397134)
+B 18 hind_tip.R parent=17 rest=(-0.109388, 0.997945, -0.4918)
+B 19 neck parent=6 rest=(0.0, 1.400278, 0.0)
+B 20 head parent=19 rest=(0.0, 1.518611, 0.003944)
+B 21 braid.L parent=20 rest=(0.063111, 1.577778, -0.037472)
+B 22 braid.R parent=20 rest=(-0.063111, 1.577778, -0.037472)
+B 23 crest parent=20 rest=(0.0, 1.709916, -0.061139)
+B 24 ear.L parent=20 rest=(0.092694, 1.593555, 0.007889)
+B 25 ear.R parent=20 rest=(-0.092694, 1.593555, 0.007889)
+B 26 feel.L parent=20 rest=(0.043389, 1.611305, 0.072972)
+B 27 feel.R parent=20 rest=(-0.043389, 1.611305, 0.072972)
+B 28 shoulder.L parent=6 rest=(0.057194, 1.388444, 0.0)
+B 29 upper_arm.L parent=28 rest=(0.181445, 1.370694, -0.003944)
+B 30 forearm.L parent=29 rest=(0.246528, 1.161639, -0.003944)
+B 31 forearm_twist1.L parent=30 rest=(0.2641, 1.096674, 0.008836)
+B 32 forearm_twist2.L parent=30 rest=(0.290785, 0.998023, 0.028242)
+B 33 hand.L parent=30 rest=(0.311611, 0.921028, 0.043389)
+B 34 GripL parent=33 rest=(0.315556, 0.838194, 0.063111)
+B 35 upper_arm_twist1.L parent=29 rest=(0.199017, 1.314249, -0.003944)
+B 36 upper_arm_twist2.L parent=29 rest=(0.225701, 1.228536, -0.003944)
+B 37 shoulder.R parent=6 rest=(-0.057194, 1.388444, 0.0)
+B 38 upper_arm.R parent=37 rest=(-0.181445, 1.370694, -0.003944)
+B 39 forearm.R parent=38 rest=(-0.246528, 1.161639, -0.003944)
+B 40 forearm_twist1.R parent=39 rest=(-0.2641, 1.096674, 0.008836)
+B 41 forearm_twist2.R parent=39 rest=(-0.290785, 0.998023, 0.028242)
+B 42 hand.R parent=39 rest=(-0.311611, 0.921028, 0.043389)
+B 43 GripR parent=42 rest=(-0.315556, 0.838194, 0.063111)
+B 44 upper_arm_twist1.R parent=38 rest=(-0.199017, 1.314249, -0.003944)
+B 45 upper_arm_twist2.R parent=38 rest=(-0.225701, 1.228536, -0.003944)
+B 46 thigh.L parent=1 rest=(0.080861, 0.903278, -0.003944)
+B 47 shin.L parent=46 rest=(0.082833, 0.536444, 0.009861)
+B 48 foot.L parent=47 rest=(0.096639, 0.1065, -0.0)
+B 49 Sole.L parent=48 rest=(0.096639, -0.0, 0.059167)
+B 50 toe.L parent=48 rest=(0.108472, 0.029583, 0.110444)
+B 51 thigh.R parent=1 rest=(-0.080861, 0.903278, -0.003944)
+B 52 shin.R parent=51 rest=(-0.082833, 0.536444, 0.009861)
+B 53 foot.R parent=52 rest=(-0.096639, 0.1065, -0.0)
+B 54 Sole.R parent=53 rest=(-0.096639, -0.0, 0.059167)
+B 55 toe.R parent=53 rest=(-0.108472, 0.029583, 0.110444)
+M Altimeter surfaces=2 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Brows and mouth surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Cheeks and nose bridge surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Combed hair surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Crown surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Field jacket surfaces=2 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Joined seat and folded trousers surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Left chart pouch surfaces=2 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Left feelers surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Left hand surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Left leg straps surfaces=2 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Left lesser wing surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Left long wing surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Left shoe surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Nape surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Pollen surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Profile surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Right feelers surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Right hand surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Right leg straps surfaces=2 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Right lesser wing surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Right long wing surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Right shoe surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Shoulders and continuous sleeves surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Side locks surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Topknot surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Vented stock surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+M Wing sockets surfaces=1 binds=["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""]
+A action_V111_sample_current length=2.13333344459534 keyed=["hips", "front", "rear", "spine", "chest", "fore_root.L", "fore_mid.L", "fore_tip.L", "fore_root.R", "fore_mid.R", "fore_tip.R", "hind_root.L", "hind_mid.L", "hind_tip.L", "hind_root.R", "hind_mid.R", "hind_tip.R", "neck", "head", "braid.L", "braid.R", "crest", "feel.L", "feel.R", "shoulder.L", "upper_arm.L", "forearm.L", "forearm_twist1.L", "forearm_twist2.L", "hand.L", "upper_arm_twist1.L", "upper_arm_twist2.L", "shoulder.R", "upper_arm.R", "forearm.R", "forearm_twist1.R", "forearm_twist2.R", "hand.R", "GripR", "upper_arm_twist1.R", "upper_arm_twist2.R", "thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R", "Sole.R"]
+A idle-loop length=2.40000009536743 keyed=["hips", "front", "rear", "spine", "chest", "fore_root.L", "fore_mid.L", "fore_tip.L", "fore_root.R", "fore_mid.R", "fore_tip.R", "hind_root.L", "hind_mid.L", "hind_tip.L", "hind_root.R", "hind_mid.R", "hind_tip.R", "neck", "head", "braid.L", "braid.R", "crest", "feel.L", "feel.R", "shoulder.L", "upper_arm.L", "forearm.L", "forearm_twist1.L", "forearm_twist2.L", "hand.L", "upper_arm_twist1.L", "upper_arm_twist2.L", "shoulder.R", "upper_arm.R", "forearm.R", "forearm_twist1.R", "forearm_twist2.R", "hand.R", "GripR", "upper_arm_twist1.R", "upper_arm_twist2.R", "thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R", "Sole.R"]
+A run-loop length=0.66666668653488 keyed=["hips", "front", "rear", "spine", "chest", "fore_root.L", "fore_mid.L", "fore_tip.L", "fore_root.R", "fore_mid.R", "fore_tip.R", "hind_root.L", "hind_mid.L", "hind_tip.L", "hind_root.R", "hind_mid.R", "hind_tip.R", "neck", "head", "braid.L", "braid.R", "crest", "feel.L", "feel.R", "shoulder.L", "upper_arm.L", "forearm.L", "forearm_twist1.L", "forearm_twist2.L", "hand.L", "upper_arm_twist1.L", "upper_arm_twist2.L", "shoulder.R", "upper_arm.R", "forearm.R", "forearm_twist1.R", "forearm_twist2.R", "hand.R", "GripR", "upper_arm_twist1.R", "upper_arm_twist2.R", "thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R", "Sole.R"]
+A turn length=1.20000004768372 keyed=["hips", "front", "rear", "spine", "chest", "fore_root.L", "fore_mid.L", "fore_tip.L", "fore_root.R", "fore_mid.R", "fore_tip.R", "hind_root.L", "hind_mid.L", "hind_tip.L", "hind_root.R", "hind_mid.R", "hind_tip.R", "neck", "head", "braid.L", "braid.R", "crest", "feel.L", "feel.R", "shoulder.L", "upper_arm.L", "forearm.L", "forearm_twist1.L", "forearm_twist2.L", "hand.L", "upper_arm_twist1.L", "upper_arm_twist2.L", "shoulder.R", "upper_arm.R", "forearm.R", "forearm_twist1.R", "forearm_twist2.R", "hand.R", "GripR", "upper_arm_twist1.R", "upper_arm_twist2.R", "thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R", "Sole.R"]
+A walk-loop length=1.0 keyed=["hips", "front", "rear", "spine", "chest", "fore_root.L", "fore_mid.L", "fore_tip.L", "fore_root.R", "fore_mid.R", "fore_tip.R", "hind_root.L", "hind_mid.L", "hind_tip.L", "hind_root.R", "hind_mid.R", "hind_tip.R", "neck", "head", "braid.L", "braid.R", "crest", "feel.L", "feel.R", "shoulder.L", "upper_arm.L", "forearm.L", "forearm_twist1.L", "forearm_twist2.L", "hand.L", "upper_arm_twist1.L", "upper_arm_twist2.L", "shoulder.R", "upper_arm.R", "forearm.R", "forearm_twist1.R", "forearm_twist2.R", "hand.R", "GripR", "upper_arm_twist1.R", "upper_arm_twist2.R", "thigh.L", "shin.L", "foot.L", "thigh.R", "shin.R", "foot.R", "Sole.R"]

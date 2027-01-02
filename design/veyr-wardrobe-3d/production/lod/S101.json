@@ -1,0 +1,32 @@
+{
+  "id": "S101",
+  "close_sha256": "388d715b3caff02b6b0efc22b5c8eaf0664496865ddaa542090c6a4320388dec",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "7134e7b176206a29d9f570c0be70f025d37e7311e7fb4a0b114407f9b0039a94",
+      "triangles": 4942,
+      "bytes": 814076
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "8ac049d4f9d080008468272cafffba866f3318ba7563c20b6c6ea103f11306be",
+      "triangles": 881,
+      "bytes": 407360
+    }
+  },
+  "validation": "lod/evidence/S101-validation.json",
+  "silhouette": "lod/evidence/S101-silhouettes.json",
+  "render": "lod/evidence/S101-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/S101-motion.json",
+  "switch_measurements": "lod/evidence/S101-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Skeld Watch adult female elf Current Runner. Gathered asymmetric cuffs, independent split toe pads, graduated silver curl shell, cyan Y cue, fitted suit and left mechanical arm. Six named BVH pairs across 227 integer frames per tier; exact 720 animation channels, 48 joints, five clips and sixteen switches. No continuous/live solver, weather, close-art, client or hardware performance acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/S101-validation.json": "60e03d894adc98f9925703f7e902b905bed391c718cdcd1df97a9932d3792e82",
+    "lod/evidence/S101-silhouettes.json": "cde280557fa1134bb3a01727500735666cef3380ec4868426bfa8ba850710560",
+    "lod/evidence/S101-silhouettes.jpg": "9f3973d7377d271a950e06c3e21c640da8155760ba98af0f3ff59961f2a726e1",
+    "lod/evidence/S101-motion.json": "bf16949a059c4630110d071dc9ae8a29f704559d15fffc3a47538089dbb8242c",
+    "lod/evidence/S101-switch.json": "1d676d97f646f161097903a28035603ed75d867d0514428dc63cd429441b9728"
+  }
+}

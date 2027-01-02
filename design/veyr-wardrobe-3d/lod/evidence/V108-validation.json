@@ -1,0 +1,391 @@
+{
+  "10m": {
+    "path": "rigged/V108.glb",
+    "sha256": "ade488ddd6d578c43c29f7fbf481e3341d60975fcc2ff0b4614b25e532f83eea",
+    "triangles": 15411,
+    "vertices": 13237,
+    "bytes": 4249048,
+    "materials": 1,
+    "mesh_nodes": 1,
+    "primitives": 1,
+    "clips": {
+      "action_v108_reach": 3.200000047683716,
+      "idle-loop": 4.0,
+      "run-loop": 0.8666666746139526,
+      "turn": 1.7999999523162842,
+      "walk-loop": 1.2000000476837158
+    },
+    "joints": 48,
+    "joint_names": [
+      "root",
+      "hips",
+      "spine",
+      "chest",
+      "cape_a",
+      "cape_b",
+      "cape_a.L",
+      "cape_b.L",
+      "cape_a.R",
+      "cape_b.R",
+      "neck",
+      "head",
+      "ear.L",
+      "ear.R",
+      "jaw",
+      "shoulder.L",
+      "upper_arm.L",
+      "elbow.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "fingers.L",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "elbow.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "fingers.R",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "tail",
+      "thigh.L",
+      "flap.L",
+      "knee.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "flap.R",
+      "knee.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "channel_count": 720,
+    "channel_accessors_sha256": "2a6f7bd164805d4e873935369f82ad6edeac923adb8c186827ad55aa4beb6f6d",
+    "max_weight_sum_error": 5.960464477539063e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "inverse_bind_sha256": "e7934faf268db8f3ce9c0176ae3d95da83d8b152e16c4fa1785462e4d39235fd",
+    "attachments": 13,
+    "attachment_transform_parent_sha256": "f6e6a7489074cef5c5e36efd37820682b9ec096764a4b3e4ad9e0cd600bd9155",
+    "material_definition_sha256": "fd2ee653f3cef2de86bb0c9431a4db79ed33348a8e097bc1e8c41dd5ebbc7da9",
+    "atlas_images": {
+      "V108_normal": {
+        "width": 1024,
+        "height": 1024,
+        "bytes": 671048,
+        "sha256": "fcd376d49caab3cd01100a73a3598c665c42860e5987b8e5bcb55141468d01e6"
+      },
+      "V108_base": {
+        "width": 2048,
+        "height": 2048,
+        "bytes": 2155268,
+        "sha256": "799c001ccea5058ee50ac29840d38e6f02984009b06549aca37ac9a91a7fa3d5"
+      },
+      "V108_orm": {
+        "width": 1024,
+        "height": 1024,
+        "bytes": 148840,
+        "sha256": "b3fa2c7da068b0e4eecb95169c7a1e7952eb1bb91054cee3e9c022d5899b020a"
+      }
+    }
+  },
+  "40m": {
+    "path": "lod/40m/V108.glb",
+    "sha256": "bd571308e4bea191edaa7576852a0e9c1b2b4e43cf898711f72a37acdeb2d6e2",
+    "triangles": 4967,
+    "vertices": 5310,
+    "bytes": 1193576,
+    "materials": 1,
+    "mesh_nodes": 1,
+    "primitives": 1,
+    "clips": {
+      "action_v108_reach": 3.200000047683716,
+      "idle-loop": 4.0,
+      "run-loop": 0.8666666746139526,
+      "turn": 1.7999999523162842,
+      "walk-loop": 1.2000000476837158
+    },
+    "joints": 48,
+    "joint_names": [
+      "root",
+      "hips",
+      "spine",
+      "chest",
+      "cape_a",
+      "cape_b",
+      "cape_a.L",
+      "cape_b.L",
+      "cape_a.R",
+      "cape_b.R",
+      "neck",
+      "head",
+      "ear.L",
+      "ear.R",
+      "jaw",
+      "shoulder.L",
+      "upper_arm.L",
+      "elbow.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "fingers.L",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "elbow.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "fingers.R",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "tail",
+      "thigh.L",
+      "flap.L",
+      "knee.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "flap.R",
+      "knee.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "channel_count": 720,
+    "channel_accessors_sha256": "2a6f7bd164805d4e873935369f82ad6edeac923adb8c186827ad55aa4beb6f6d",
+    "max_weight_sum_error": 4.1676685214042664e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "inverse_bind_sha256": "e7934faf268db8f3ce9c0176ae3d95da83d8b152e16c4fa1785462e4d39235fd",
+    "attachments": 13,
+    "attachment_transform_parent_sha256": "f6e6a7489074cef5c5e36efd37820682b9ec096764a4b3e4ad9e0cd600bd9155",
+    "material_definition_sha256": "fd2ee653f3cef2de86bb0c9431a4db79ed33348a8e097bc1e8c41dd5ebbc7da9",
+    "atlas_images": {
+      "V108_normal": {
+        "width": 512,
+        "height": 512,
+        "bytes": 173453,
+        "sha256": "0b394444acde578030d3d79620bbc5d52c512fc04b30797b1d5262f1f9840181"
+      },
+      "V108_base": {
+        "width": 512,
+        "height": 512,
+        "bytes": 211626,
+        "sha256": "f879a271e5d7e4638079c64edd1ec6e1a15e26970e781d3a9c8f9de04600e655"
+      },
+      "V108_orm": {
+        "width": 512,
+        "height": 512,
+        "bytes": 29669,
+        "sha256": "1984f91bfeaa9f914c933df52fae8f01ea723e8147b3fce4a02bd2fd17bf2353"
+      }
+    },
+    "reduction_pct": 67.76977483615599,
+    "python_command_output": [
+      "PASS V108 | 48 joints | 5310 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "V108",
+      "file": "lod/40m/V108.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 48,
+      "weighted_joints": 47,
+      "meshes": 1,
+      "vertices": 5310,
+      "clips": {
+        "action_v108_reach": {
+          "seconds": 3.2,
+          "deform_m": 0.6549,
+          "shift_m": 0.7784
+        },
+        "idle-loop": {
+          "seconds": 4.0,
+          "deform_m": 0.0638,
+          "shift_m": 0.1125
+        },
+        "run-loop": {
+          "seconds": 0.867,
+          "deform_m": 0.7739,
+          "shift_m": 0.8984
+        },
+        "turn": {
+          "seconds": 1.8,
+          "deform_m": 0.222,
+          "shift_m": 0.9033,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.2,
+          "deform_m": 0.4124,
+          "shift_m": 0.6254
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "V108.glb  48 bones  1 meshes  action_v108_reach 92\u00b0, idle-loop 14\u00b0 loop, run-loop 62\u00b0 loop, turn 90\u00b0, walk-loop 28\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  },
+  "120m": {
+    "path": "lod/120m/V108.glb",
+    "sha256": "e88d53ebadf13df47a2502db1520a1c641318e65c180c75e45f7770dadbfc846",
+    "triangles": 879,
+    "vertices": 1092,
+    "bytes": 594772,
+    "materials": 1,
+    "mesh_nodes": 1,
+    "primitives": 1,
+    "clips": {
+      "action_v108_reach": 3.200000047683716,
+      "idle-loop": 4.0,
+      "run-loop": 0.8666666746139526,
+      "turn": 1.7999999523162842,
+      "walk-loop": 1.2000000476837158
+    },
+    "joints": 48,
+    "joint_names": [
+      "root",
+      "hips",
+      "spine",
+      "chest",
+      "cape_a",
+      "cape_b",
+      "cape_a.L",
+      "cape_b.L",
+      "cape_a.R",
+      "cape_b.R",
+      "neck",
+      "head",
+      "ear.L",
+      "ear.R",
+      "jaw",
+      "shoulder.L",
+      "upper_arm.L",
+      "elbow.L",
+      "forearm.L",
+      "forearm_twist1.L",
+      "forearm_twist2.L",
+      "hand.L",
+      "fingers.L",
+      "upper_arm_twist1.L",
+      "upper_arm_twist2.L",
+      "shoulder.R",
+      "upper_arm.R",
+      "elbow.R",
+      "forearm.R",
+      "forearm_twist1.R",
+      "forearm_twist2.R",
+      "hand.R",
+      "fingers.R",
+      "upper_arm_twist1.R",
+      "upper_arm_twist2.R",
+      "tail",
+      "thigh.L",
+      "flap.L",
+      "knee.L",
+      "shin.L",
+      "foot.L",
+      "toe.L",
+      "thigh.R",
+      "flap.R",
+      "knee.R",
+      "shin.R",
+      "foot.R",
+      "toe.R"
+    ],
+    "channel_count": 720,
+    "channel_accessors_sha256": "2a6f7bd164805d4e873935369f82ad6edeac923adb8c186827ad55aa4beb6f6d",
+    "max_weight_sum_error": 3.818422555923462e-08,
+    "max_influences": 4,
+    "zero_uv_area_triangles": 0,
+    "inverse_bind_sha256": "e7934faf268db8f3ce9c0176ae3d95da83d8b152e16c4fa1785462e4d39235fd",
+    "attachments": 13,
+    "attachment_transform_parent_sha256": "f6e6a7489074cef5c5e36efd37820682b9ec096764a4b3e4ad9e0cd600bd9155",
+    "material_definition_sha256": "fd2ee653f3cef2de86bb0c9431a4db79ed33348a8e097bc1e8c41dd5ebbc7da9",
+    "atlas_images": {
+      "V108_normal": {
+        "width": 256,
+        "height": 256,
+        "bytes": 49070,
+        "sha256": "b0fec08505dc128d1fa510998c38503e9d538c325998f9226e7ac414d3f211fc"
+      },
+      "V108_base": {
+        "width": 256,
+        "height": 256,
+        "bytes": 67063,
+        "sha256": "2be57bfc8dcf25c15a88f0a0cee58d720d21f45f9eba12d81c0347a9c495a255"
+      },
+      "V108_orm": {
+        "width": 256,
+        "height": 256,
+        "bytes": 11319,
+        "sha256": "bf0e38dbdc4b15f1eb6db5ea39e8f3bf17ac6ffcf79d17004f58fde25d2ba858"
+      }
+    },
+    "reduction_pct": 94.29628187658167,
+    "python_command_output": [
+      "PASS V108 | 48 joints | 1092 vertices | 5 clips measured",
+      "1 passed, 0 failed"
+    ],
+    "validator": {
+      "plate": "V108",
+      "file": "lod/120m/V108.glb",
+      "errors": [],
+      "warnings": [],
+      "joints": 48,
+      "weighted_joints": 44,
+      "meshes": 1,
+      "vertices": 1092,
+      "clips": {
+        "action_v108_reach": {
+          "seconds": 3.2,
+          "deform_m": 0.5866,
+          "shift_m": 0.8126
+        },
+        "idle-loop": {
+          "seconds": 4.0,
+          "deform_m": 0.0625,
+          "shift_m": 0.1118
+        },
+        "run-loop": {
+          "seconds": 0.867,
+          "deform_m": 0.6688,
+          "shift_m": 0.8984
+        },
+        "turn": {
+          "seconds": 1.8,
+          "deform_m": 0.2129,
+          "shift_m": 0.8948,
+          "yaw_deg": 90.0
+        },
+        "walk-loop": {
+          "seconds": 1.2,
+          "deform_m": 0.385,
+          "shift_m": 0.6254
+        }
+      }
+    },
+    "godot": [
+      "Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org",
+      "",
+      "V108.glb  48 bones  1 meshes  action_v108_reach 92\u00b0, idle-loop 14\u00b0 loop, run-loop 62\u00b0 loop, turn 90\u00b0, walk-loop 28\u00b0 loop",
+      "Checked 1 files. Failures: 0"
+    ]
+  }
+}

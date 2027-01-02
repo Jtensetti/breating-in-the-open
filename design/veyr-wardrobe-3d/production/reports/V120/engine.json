@@ -1,0 +1,13 @@
+{
+  "id": "V120",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "f16d746e7d05b8d2ca303214a6fd0ed6b411eabe491ab8c2d2a2eac007384287",
+  "evidence": {
+    "smoke": "V120.glb  47 bones  41 meshes  action_V120_crosswind 30°, idle-loop 6° loop, run-loop 28° loop, turn 90°, walk-loop 24° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/V120.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

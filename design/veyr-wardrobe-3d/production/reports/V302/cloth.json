@@ -1,0 +1,26 @@
+{
+  "id": "V302",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "78b9e7b2f1941ba285a1cb065ec59e6b96d4391b2d189cea4bb0e9156e7351ec",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/V302.json",
+    "pairs": [
+      "Grasping tail / Notched waist",
+      "Grasping tail / Notch braid",
+      "Pleated ruff / Skull",
+      "Pleated ruff / eye",
+      "Rainbow apron / leg",
+      "Scallops / leg",
+      "Apron loops / hand",
+      "Rainbow apron / hand",
+      "Scallops / hand",
+      "Pointed lace / Skull",
+      "Pleated ruff / Smile",
+      "hand / Notched waist"
+    ],
+    "notes": "knyt-women-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

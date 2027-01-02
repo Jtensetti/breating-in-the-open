@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "313",
+    "errors": [],
+    "warnings": [],
+    "joints": 57,
+    "weighted_joints": 46,
+    "meshes": 47,
+    "vertices": 26029,
+    "clips": {
+      "action_313_wear_mittens": {
+        "seconds": 2.133,
+        "deform_m": 0.2819,
+        "shift_m": 0.2897
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0641,
+        "shift_m": 0.0696
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2445,
+        "shift_m": 0.2232
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0898,
+        "shift_m": 0.6269,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1577,
+        "shift_m": 0.1501
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/313.png": "96f83354b864b4cfff60db221add75275e16d88bb263e9e21ed9b9362e109333",
+    "production/poses/313.json": "0269167165935518e4c10cadc62b8b8be507230b07ac5ee7ccbd9b49da10d98a",
+    "rigged/313.glb": "7ce3ea54f88374daca2db885bcb42f372dd0f9c7761a13548334f5d6c4a1349b"
+  },
+  "godot": "313.glb  57 bones  47 meshes  action_313_wear_mittens 47°, idle-loop 9° loop, run-loop 31° loop, turn 90°, walk-loop 20° loop"
+}

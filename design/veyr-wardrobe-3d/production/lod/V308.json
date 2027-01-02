@@ -1,0 +1,30 @@
+{
+  "id": "V308",
+  "close_sha256": "175dcf7ce3f88917e0d41d6a5d6eeb2eb1468ec7838e65d598583edba92e1495",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "1f0f09e4608a6dfbc648c5ac17f65cf6f33201c150570ce9d2934ed939d445cc",
+      "triangles": 4999,
+      "bytes": 650032
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "e57b278331b0de0b5df91ac60d31b65acb610b5ec839c6c37f17815b654e99b2",
+      "triangles": 899,
+      "bytes": 342176
+    }
+  },
+  "validation": "lod/evidence/V308-validation.json",
+  "silhouette": "lod/evidence/V308-silhouettes.json",
+  "render": "lod/evidence/V308-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/V308-silhouettes.json",
+  "switch_measurements": "lod/evidence/V308-validation.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone distance geometry and motion for The Bride’s Elder Sister. 2,497 named surface-pair checks over 227 baked frames per cut, zero sampled intersections. Five original clips and 16 switches. Live contacts, close artwork and hardware performance require separate review.",
+  "evidence_sha256": {
+    "lod/evidence/V308-validation.json": "4257ffd38b65d93e157651bb79eb3928eb62f08454f970e12b4567b16582bca4",
+    "lod/evidence/V308-silhouettes.json": "a039bb34996ba8240e1fdb8941a1b435b529d9d9e6f48dbeac59fec3f65bf127",
+    "lod/evidence/V308-silhouettes.jpg": "d0a60525640b5613f1116b8ac4a613d0d95221c078666a24bc7b8818c220aa70"
+  }
+}

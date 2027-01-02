@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "713",
+    "errors": [],
+    "warnings": [],
+    "joints": 42,
+    "weighted_joints": 32,
+    "meshes": 22,
+    "vertices": 28658,
+    "clips": {
+      "action_713_kneel": {
+        "seconds": 2.133,
+        "deform_m": 0.4757,
+        "shift_m": 0.3733
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0253,
+        "shift_m": 0.0668
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.2483,
+        "shift_m": 0.2424
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.1247,
+        "shift_m": 0.4436,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.1694,
+        "shift_m": 0.1734
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/713.png": "7045962c2a55ab05b4d5d30c89e9a04fe91a0b0b8a455d95aa42bc5cbfe9a232",
+    "production/poses/713.json": "a63260faed31172d65c2a3890203e83bd51d7aac764baf6f245710fb99bfbe82",
+    "rigged/713.glb": "9967b79297ca809003ff928f25b0a8e6bf98c0518d226a11a6ca4ef425f357ce"
+  },
+  "godot": "713.glb  42 bones  22 meshes  action_713_kneel 110°, idle-loop 6° loop, run-loop 45° loop, turn 90°, walk-loop 24° loop"
+}

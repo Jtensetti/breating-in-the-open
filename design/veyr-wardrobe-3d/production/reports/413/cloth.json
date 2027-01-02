@@ -1,0 +1,28 @@
+{
+  "id": "413",
+  "stage": "cloth",
+  "passed": true,
+  "asset_sha256": "920eba2db381be3d31e6389f573dafa9e26a4cb9acd1f11eff8f8a589563e8a8",
+  "evidence": {
+    "motion": "Baked bone tracks",
+    "measurements": "poses/413.json",
+    "pairs": [
+      "Right boot and bindings / Left boot and bindings",
+      "Shell mask / Shoulder wrap",
+      "Shell mask / Sun pin",
+      "Shell mask / Folding hood",
+      "Shell mask / mitten",
+      "Chest satchel / mitten",
+      "Chest lock / mitten",
+      "Rear satchel / mitten",
+      "Rear lock / mitten",
+      "Rear satchel / blue sleeve",
+      "Left mitten / Right mitten",
+      "knee repair / snow gaiter",
+      "Blue snow coat / knee repair",
+      "Snow coat border / mitten"
+    ],
+    "notes": "nave-children-motion.md",
+    "scope": "Selected geometry pairs only. No live solver or client integration."
+  }
+}

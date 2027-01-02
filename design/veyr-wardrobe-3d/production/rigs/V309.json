@@ -1,0 +1,45 @@
+{
+  "validator": {
+    "plate": "V309",
+    "errors": [],
+    "warnings": [],
+    "joints": 47,
+    "weighted_joints": 37,
+    "meshes": 37,
+    "vertices": 16312,
+    "clips": {
+      "action_V309_recovery": {
+        "seconds": 2.133,
+        "deform_m": 0.5743,
+        "shift_m": 0.681
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.1094,
+        "shift_m": 0.1272
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.4863,
+        "shift_m": 0.5326
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.2628,
+        "shift_m": 0.6139,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.3745,
+        "shift_m": 0.3307
+      }
+    }
+  },
+  "sha256": {
+    "production/poses/V309.png": "42ec73db3694015d48c74993e4e6f22ea40982ed48d0acf8330e39f202894e74",
+    "production/poses/V309.json": "ca5bde161ae9f7eec6dc94f17808771361ae367073e23ad2c766568755bcc969",
+    "rigged/V309.glb": "78620577edf4cf7585aa5d67ed87c92f4c81de0d1a7ad0bab8296bfcc6eb2abc"
+  },
+  "godot": "V309.glb  47 bones  37 meshes  action_V309_recovery 54°, idle-loop 14° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop"
+}

@@ -1,0 +1,76 @@
+{
+  "id": "V412",
+  "stage": "animation",
+  "passed": true,
+  "asset_sha256": "d83bfe9fcbe488773a2ea4d127c282b695a491b19ddeed10456489d9738c1b54",
+  "evidence": {
+    "clips": {
+      "action_V412_memorial": {
+        "seconds": 2.133,
+        "deform_m": 0.6822,
+        "shift_m": 0.7088
+      },
+      "idle-loop": {
+        "seconds": 2.4,
+        "deform_m": 0.0579,
+        "shift_m": 0.0496
+      },
+      "run-loop": {
+        "seconds": 0.667,
+        "deform_m": 0.3359,
+        "shift_m": 0.2551
+      },
+      "turn": {
+        "seconds": 1.2,
+        "deform_m": 0.0865,
+        "shift_m": 1.0694,
+        "yaw_deg": 90.0
+      },
+      "walk-loop": {
+        "seconds": 1.0,
+        "deform_m": 0.2392,
+        "shift_m": 0.1718
+      }
+    },
+    "action": "action_V412_memorial",
+    "samples": "poses/V412-action.json",
+    "hand_vertex_gap_mm": 11.68,
+    "front_visible_lily_vertex_fraction": {
+      "Left lilies": {
+        "start": 0.167,
+        "peak": 0.4117,
+        "peak_frame": 32,
+        "end": 0.167
+      },
+      "Right lilies": {
+        "start": 0.2461,
+        "peak": 0.6523,
+        "peak_frame": 36,
+        "end": 0.2461
+      }
+    },
+    "lowest_sole_m": {
+      "idle-loop": [
+        -0.0,
+        0.0
+      ],
+      "walk-loop": [
+        -0.0,
+        0.0
+      ],
+      "run-loop": [
+        -0.0,
+        0.0002
+      ],
+      "turn": [
+        -0.0,
+        0.0
+      ],
+      "action_V412_memorial": [
+        -0.0,
+        0.0
+      ]
+    },
+    "scope": "33 degree bow; hands near but do not physically clasp; front-view rays test visible petal vertices, not rendered pixel coverage."
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "id": "S101",
+  "stage": "engine",
+  "passed": true,
+  "asset_sha256": "388d715b3caff02b6b0efc22b5c8eaf0664496865ddaa542090c6a4320388dec",
+  "evidence": {
+    "smoke": "S101.glb  48 bones  47 meshes  action_S101_line_change 39°, idle-loop 8° loop, run-loop 48° loop, turn 90°, walk-loop 28° loop",
+    "version": "Godot 4.8 headless",
+    "validator": "src/validate_rig.py",
+    "evidence": "rigs/S101.json",
+    "scope": "Export validation and sampled animation playback. No GPU or game-client benchmark."
+  }
+}

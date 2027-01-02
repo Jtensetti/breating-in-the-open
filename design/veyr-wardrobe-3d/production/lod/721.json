@@ -1,0 +1,32 @@
+{
+  "id": "721",
+  "close_sha256": "321f5f2580a76fa0cdde08dbfd102f8a4f42ac447650b508b9f612ca89283544",
+  "tiers": {
+    "40m": {
+      "accepted": true,
+      "sha256": "043c3f00e274fce3aa9915d020da83397f21dc38b0808a0847451d1f5825be6b",
+      "triangles": 4921,
+      "bytes": 761132
+    },
+    "120m": {
+      "accepted": true,
+      "sha256": "8b17275dbb56deca55a255c3db17ca899f0c2dd479c1d5ebe28dc54ad3ce1ff5",
+      "triangles": 880,
+      "bytes": 352448
+    }
+  },
+  "validation": "lod/evidence/721-validation.json",
+  "silhouette": "lod/evidence/721-silhouettes.json",
+  "render": "lod/evidence/721-silhouettes.jpg",
+  "motion_measurements": "lod/evidence/721-motion.json",
+  "switch_measurements": "lod/evidence/721-switch.json",
+  "switch_preview": "lod/preview_lod.gd",
+  "scope": "Standalone individually fitted Stormkin adult Foxfolk courier. Perforated crown, brim, split ivory coat, scarf, brush, widened far ear channels and fitted ears. Eleven named contact groups clear at all 227 integer frames per tier; both ears rotate independently to 180 degrees without head rotation. 29 silhouette comparisons, seven visual rows, 45 joints, 675 exact channels, Blender 5.3.1 and Godot 4.8 five moving clips and sixteen switches. Live/weather, continuous contact, close-art and hardware rendering not part of this acceptance.",
+  "evidence_sha256": {
+    "lod/evidence/721-validation.json": "d5b8151f726ed661445104e213b0b221615f28e6e6e287301b6b6a18150ae633",
+    "lod/evidence/721-silhouettes.json": "8e2e5850f7502ab8ded5a183f7efeb6d7458b091173e6d880c3ddb33e5eddbce",
+    "lod/evidence/721-silhouettes.jpg": "5d569344227256969ae1f77fcec0359661a3e54d5402991794a38875dd06b59b",
+    "lod/evidence/721-motion.json": "4d14680479488fd01d64e8d266689f4591285f3864aa103a104c88526007a593",
+    "lod/evidence/721-switch.json": "238680822ccaaed631d10117254f11e3f6fa6a105e59117d4a0eac2ad7716cd2"
+  }
+}
