@@ -326,7 +326,7 @@ func _bygg_fjader() -> void:
 
 # A wind feather that empties from the top. The notch shows the low level without colour.
 func _ork(q: Vector2, j: Dictionary) -> void:
-	var kvar := clampf(j.ork / j.maxork, 0.0, 1.0) * 10.0
+	var kvar := clampf(float(j.ork) / float(j.maxork), 0.0, 1.0) * 10.0 if j.maxork > 0 else 0.0
 	var lag: bool = j.trott or j.ork < 20
 	var tomma := PackedVector2Array()
 	var fulla := PackedVector2Array()
