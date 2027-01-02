@@ -21,8 +21,43 @@ pub(crate) fn pick<const N: usize>(of: [u32; N], a: i32, b: i32) -> u32 { of[((h
 fn out(a: f32, r: f32, y: f32) -> Vec3 { vec3(a.sin() * r, y, a.cos() * r) }
 fn turn(a: f32, b: &mut B, f: impl FnOnce(&mut B)) { b.med(M4::ry(a), f); }
 
+/// Stones are laid this much larger than asked, to pay for their broken corners.
+pub(crate) const CHUNKY: f32 = 1.19;
+
+/// One stone as the mason left it: corners knocked off by different amounts, a
+/// belly that catches the light and a bed that lies in shade. `at` takes metres
+/// along and up the face and how far the stone stands out.
+pub(crate) fn dressed(b: &mut B, colour: u32, (w, h): (f32, f32), salt: i32, proud: f32, at: &dyn Fn(f32, f32, f32) -> Vec3) {
+    let roll = |k: i32| hash(salt + 37 * k, salt ^ 91);
+    let small = w.min(h);
+    let cut = |k: i32| small * (0.10 + 0.28 * roll(k) * roll(k));
+    let slip = |k: i32| small * 0.07 * roll(k);
+    // Weather and feet take the upper corners. The lower ones sit in their bed.
+    let rim = [(slip(8), slip(9)), (w - slip(10), slip(11)), (w - slip(12), h - cut(4)), (w - cut(5), h - slip(13)), (cut(6), h - slip(14)), (slip(15), h - cut(7))];
+    let edge = small * 0.13;
+    let inner = rim.map(|(x, y)| (x + (w * 0.5 - x).clamp(-edge, edge), if y < h * 0.2 { y } else { y + (h * 0.5 - y).clamp(-edge, edge) }));
+    // Say it is stone. A kind guessed from the pigment turns into glass half way down a dark bevel.
+    b.f(colour).mask(crate::bygg::ROCK);
+    let shade = b.farg.map(|c| c * 0.60);
+    let face = inner.map(|(x, y)| at(x, y, proud));
+    for i in 1..5 { b.tri(face[0], face[i], face[i + 1]); }
+    for i in 0..6 {
+        let j = (i + 1) % 6;
+        // Nobody looks at a stone from below.
+        if rim[i].1.max(rim[j].1) < h * 0.2 { continue; }
+        let (p, q) = (face[i], face[j]);
+        let [r, s] = [rim[i], rim[j]].map(|(x, y)| at(x, y, 0.));
+        let from = b.nat.p.len();
+        b.fyr(r, s, q, p);
+        // `tri` stores its corners as first, last, middle.
+        for k in [0, 2, 3] { if let Some(f) = b.nat.f.get_mut(from + k) { f[..3].copy_from_slice(&shade); } }
+    }
+}
+
 /// Courses of uneven blocks on a round wall. `open` leaves a hole.
 pub(crate) fn masonry(b: &mut B, (r0, y0): (f32, f32), (r1, y1): (f32, f32), size: f32, near: bool, open: &dyn Fn(f32, f32) -> bool) {
+    let from = b.nat.p.len();
+    let size = if near { size * CHUNKY } else { size };
     let courses = ((y1 - y0) / (size * if near { 0.62 } else { 1.3 })).round().max(1.) as usize;
     let radius = |y: f32| r0 + (r1 - r0) * (y - y0) / (y1 - y0);
     let n = ((TAU * r0.max(r1) / (size * if near { 1. } else { 1.7 })) as usize).max(7);
@@ -32,28 +67,26 @@ pub(crate) fn masonry(b: &mut B, (r0, y0): (f32, f32), (r1, y1): (f32, f32), siz
         for k in 0..n {
             let salt = (k * 17 + c * 101) as i32;
             let j = |i: i32| hash(salt + i, (size * 90.) as i32 + c as i32) - 0.5;
-            let step = TAU / n as f32;
-            let at = (k as f32 + 0.5 * (c % 2) as f32) * step;
+            // Some stones are long and some short. A neighbour gives up what this one takes.
+            let seam = |k: usize| (k as f32 + 0.5 * (c % 2) as f32 + if near { 0.42 * (hash((k % n) as i32 * 5 + 1, c as i32 * 23) - 0.5) } else { 0. }) * TAU / n as f32;
+            let (at, step) = (seam(k), seam(k + 1) - seam(k));
             if open(at + step * 0.5, (lo + hi) * 0.5) { continue; }
-            b.f(pick(STONE, salt, 7));
-            if !near {
+            // What lies in the ground only has to close the wall.
+            if !near || hi < -0.7 {
+                b.f(pick(STONE, salt, 7));
                 let p = |a: f32, y: f32| out(a, radius(y), y);
                 b.fyr(p(at, lo), p(at + step, lo), p(at + step, hi), p(at, hi));
                 continue;
             }
-            // The face is smaller than its bed, so every joint catches a shadow.
-            let proud = 0.07 + 0.05 * (j(1) + 0.5);
-            let (gap, lift) = (step * (0.035 + 0.02 * j(2)), (hi - lo) * 0.05);
-            let p = |a: f32, y: f32, d: f32| out(a, radius(y) + d, y);
-            let (a0, a1) = (at + gap, at + step - gap);
-            let (e, v) = (step * 0.06, (hi - lo) * 0.09);
-            let bed = [p(a0, lo + lift, 0.), p(a1, lo + lift, 0.), p(a1, hi - lift, 0.), p(a0, hi - lift, 0.)];
-            let tip = v * j(3);
-            let face = [p(a0 + e, lo + lift + v + tip, proud), p(a1 - e, lo + lift + v, proud), p(a1 - e, hi - lift - v, proud), p(a0 + e, hi - lift - v + tip, proud)];
-            b.fyr(face[0], face[1], face[2], face[3]);
-            for i in 0..4 { let j = (i + 1) % 4; b.fyr(bed[i], bed[j], face[j], face[i]); }
+            let (gap, lift) = (step * 0.02, (hi - lo) * 0.03);
+            let wide = (step - 2. * gap) * radius(lo);
+            dressed(b, pick(STONE, salt, 7), (wide, hi - lo - 2. * lift), salt * 7 + c as i32, 0.07 + 0.06 * (j(1) + 0.5), &|x, y, d| {
+                let y = lo + lift + y;
+                out(at + gap + (step - 2. * gap) * x / wide, radius(y) + d, y)
+            });
         }
     }
+    if near { b.nat.weld(from); }
 }
 
 /// One roof from flared eave to flue. The eave sags between its posts.

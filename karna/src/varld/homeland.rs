@@ -33,7 +33,8 @@ pub(super) fn relief(p: Vec2, h: f32, r: f32, road: f32) -> f32 {
     // sector lines without a step and leave a continuous swale between them.
     let grain = (p.x * 0.017 + p.y * 0.009).sin();
     let fold = (p.y * 0.026 - p.x * 0.013 + 0.9 * grain).sin();
-    let rolling = h + (4. + 6. * fold + 2. * grain) * mjuk(435., 615., r);
+    let folds = 0.7 * swell::at(p) * mjuk(330., 480., r) * mjuk(3., 12., h);
+    let rolling = h + (4. + 6. * fold + 2. * grain) * mjuk(435., 615., r) + folds;
     let district = mjuk(580., 410., d);
     if district <= 0. {
         return lerp(h, rolling, apron);

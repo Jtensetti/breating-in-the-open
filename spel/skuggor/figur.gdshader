@@ -15,6 +15,7 @@ varying float materialtyp;
 varying float bar;                  // 1 placed model, 2 plant, 0 town mesh or living figure
 varying float ute_i_det;            // 1 for somebody under open sky
 varying vec3 shelter;                // daylight that reaches this spot, set in fragment
+varying float gloss;                 // how smooth this spot is, for the light
 varying vec3 farg; varying float glod; varying float blixt; varying float is_;
 mat2 r2(float a) { float s = sin(a), c = cos(a); return mat2(vec2(c, s), vec2(-s, c)); }
 void vridx(inout vec3 p, inout vec3 n, vec3 o, float a) { mat2 m = r2(-a); p.yz = m * (p.yz - o.yz) + o.yz; n.yz = m * n.yz; }  // positive = forward for what hangs down
@@ -445,7 +446,7 @@ void vertex() {
 		// Bare faces tell timber from stone by their pigment: brown has a grain, grey has grit.
 		float top = max(f.r, max(f.g, f.b)), low = min(f.r, min(f.g, f.b));
 		if (f.r >= f.g && f.g >= f.b * 0.92 && top - low > 0.34 * top && top < 0.68) { materialtyp = 21.0; }
-		else if (top - low < 0.30 * top && top > 0.38) { materialtyp = 22.0; }
+		else if (top > 0.36 && top - low < (top > 0.66 ? 0.46 : 0.34) * top) { materialtyp = 22.0; }
 	}
 	blixt = (fl & 32) != 0 ? 1.0 : 0.0; is_ = frusen ? 1.0 : (fl & 8) != 0 ? 0.35 : 0.0;
 	if ((fl & 1) != 0) { f = mix(f, vec3(1.0, 0.45, 0.12), 0.25); }
@@ -484,18 +485,34 @@ void fragment() {
 		f = mix(f, lin(sky), smoothstep(0.30, 0.85, h) * (materialtyp > 10.0 ? 0.34 : 0.42));
 	}
 	float near_eye = 1.0 - smoothstep(6.0, 26.0, -VERTEX.z);
+	float raised = 0.0;
+	gloss = 0.0;
 	if (materialtyp > 20.5 && near_eye > 0.0) {
 		vec2 q = vec2(pensel.x + pensel.z, pensel.y + pensel.z * 0.3);
 		if (materialtyp > 21.5) {
 			// Grit and pits in cut stone.
 			float grit = texture(penslar, q * 1.7).b + texture(penslar, q.yx * 3.1).r - 1.0;
 			f *= 1.0 + near_eye * (0.13 * grit - 0.05 * smoothstep(0.20, 0.34, -grit));
+			// Trowel and chisel leave broad dents, grit stands up between them.
+			float dent = texture(penslar, q * 0.55).g - 0.5;
+			raised = near_eye * (0.011 * grit + 0.060 * dent);
+			gloss = near_eye * smoothstep(0.05, -0.30, grit) * 0.5;
+			f *= 1.0 + near_eye * 0.22 * dent;
 		} else {
 			// Long fibres and a darker knot here and there.
 			float fibre = texture(penslar, q * vec2(2.9, 0.42)).r - 0.5;
 			f *= 1.0 + near_eye * (0.42 * fibre - 0.16 * smoothstep(0.66, 0.80, texture(penslar, q * 0.55).g));
+			raised = near_eye * 0.020 * fibre;
+			gloss = near_eye * smoothstep(-0.1, 0.3, fibre) * 0.35;
 		}
 	}
+	if (materialtyp > 20.5 && bar > 0.5 && bar < 1.5) {
+		// Damp climbs from the ground. Walls darken there and moss takes the lowest stones.
+		float creep = pensel.y + (texture(penslar, vec2(pensel.x + pensel.z, pensel.y) * 0.31).g - 0.5) * 0.9;
+		f *= mix(0.62, 1.0, smoothstep(-0.25, 0.75, creep));
+		f = mix(f, lin(vec3(0.34, 0.43, 0.20)) * (0.75 + 0.6 * texture(penslar, pensel.xz * 1.9 + pensel.y).b), 0.55 * (1.0 - smoothstep(-0.05, 0.42, creep)) * (1.0 - nedfall.a));
+	}
+	if (!metal) { NORMAL = bumped(NORMAL, VERTEX, raised); }
 	if (nedfall.a > 0.0 && (roof || bar > 0.5 && (materialtyp < 12.5 || materialtyp > 19.5))) {
 		// shortcut: a level face on a placed model may be a floor, so only pitched
 		// ones hold snow. Town roofs carry their own flag. Flag these too if it shows.
@@ -576,6 +593,10 @@ void light() {
 	if (abs(materialtyp-7.0) < 0.5) {
 		float glans = pow(max(0.0,dot(NORMAL,normalize(LIGHT+VIEW))),42.0);
 		SPECULAR_LIGHT += vec3(1.0,0.83,0.54)*glans*ATTENUATION*LIGHT_COLOR*0.55;
+	}
+	if (gloss > 0.01 && LIGHT_IS_DIRECTIONAL) {
+		// Worn spots answer the sun. The rough grain round them does not.
+		SPECULAR_LIGHT += vec3(1.0, 0.93, 0.80) * gloss * pow(max(0.0, dot(NORMAL, normalize(LIGHT + VIEW))), 22.0) * ATTENUATION * LIGHT_COLOR * 0.22;
 	}
 	if (materialtyp > 19.5 && materialtyp < 21.5) {
 		// Forged iron takes a cold, small light. Oiled timber a wide and quiet one.

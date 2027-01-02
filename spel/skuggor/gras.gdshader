@@ -3,10 +3,11 @@ render_mode cull_disabled, skip_vertex_transform;
 stencil_mode write, 1;   // leaves ask the outline to pass them by
 #include "ljus.gdshaderinc"
 // The mesh is built in huvud.gd, _grasmesh():
-//   UV.y   height along the blade, 0 at the root and 1 at the top
+//   UV.y   height along the blade, 0 at the root and 1 at the top. Across a petal in the flower
 //   UV.x   0 to 1 across the blade. 2 is the middle of the flower and 3 the edge of the petals
 //   NORMAL the blade's sideways direction. The light uses a normal straight up instead
 global uniform vec2 vind; global uniform vec3 spelare; global uniform float rorelse;
+varying float petal;                // across a petal, -1 to 1 where it is widest
 varying float hojd; varying float sida; varying float gront;
 varying vec3 farg;
 
@@ -22,8 +23,8 @@ vec3 angsfarg(float f) {
 }
 
 void vertex() {
-	hojd = UV.y; sida = UV.x;
 	bool krona = UV.x > 1.5;
+	hojd = krona ? 1.0 : UV.y; sida = UV.x; petal = UV.y * 2.0 - 1.0;
 	// The client marks the tufts that only fill the near meadow with a negative alpha.
 	bool nara = COLOR.a < -0.5;
 	float blom = nara ? -1.0 - COLOR.a : COLOR.a;
@@ -49,9 +50,9 @@ void vertex() {
 		float at = sign(UV.x - 0.5);
 		// A few long blades carry a feathery plume, more often where the meadow is dry
 		if (!blommar && gront > 0.5 && slump > mix(0.86, 0.52, torr)) { ax = smoothstep(0.6, 0.78, hojd); }
-		float bredd = ax * 0.016 * (1.0 - step(0.99, hojd));
+		float bredd = ax * (0.006 + 0.010 * smoothstep(3.0, 20.0, avst)) * (1.0 - step(0.99, hojd));
 		// A little wider from afar, or the thin blades flicker
-		bredd += 0.012 * smoothstep(12.0, 55.0, avst) * (1.0 - hojd * 0.5);
+		bredd += (0.005 * smoothstep(3.0, 14.0, avst) + 0.012 * smoothstep(12.0, 55.0, avst)) * (1.0 - hojd * 0.5);
 		lokal += NORMAL * (at * bredd);
 	}
 
@@ -83,7 +84,12 @@ void vertex() {
 void fragment() {
 	vec3 f = farg;
 	if (sida > 1.5) {
-		f = mix(vec3(0.95, 0.66, 0.16), f, smoothstep(2.22, 2.34, sida));
+		// Each petal is cut round from its wedge, with a vein and a pale rim.
+		float out_ = sida - 2.0;
+		float side = petal / max(out_, 0.05);
+		if (out_ > 0.30 && out_ > 0.98 - 0.42 * side * side) { discard; }
+		f *= (0.80 + 0.28 * out_) * (1.0 - 0.14 * (1.0 - smoothstep(0.0, 0.22, abs(side))));
+		f = mix(vec3(0.95, 0.66, 0.16), f, smoothstep(0.20, 0.27, out_));
 	} else {
 		// A golden edge on one side of the blade, like a brush stroke
 		f = mix(f, vec3(0.93, 0.78, 0.40), smoothstep(0.62, 0.88, sida) * hojd * gront * 0.55);

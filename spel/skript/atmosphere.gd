@@ -19,10 +19,14 @@ var _mark := Vector2.ZERO
 var _level := 1
 var _motes := MultiMeshInstance3D.new()
 var _mote_mat := ShaderMaterial.new()
+var _flocks := MultiMeshInstance3D.new()
+var _flock_mat := ShaderMaterial.new()
 var _shower := MultiMeshInstance3D.new()
 var rain := ShaderMaterial.new()
 var _drift := Vector3.ZERO
 var _drift_time := 0.0
+var blown := Vector2.ZERO # the way the wind has pushed the water, in metres
+var _blown_time := 0.0
 var _rays := ColorRect.new()
 var _ray_mat := ShaderMaterial.new()
 # One point before each lit doorway, in world space.
@@ -34,6 +38,9 @@ func setup(env: Environment, sky: ShaderMaterial) -> void:
 	_sky = sky
 	sky.set_shader_parameter("clouds", preload("res://bilder/clouds.png"))
 	sky.set_shader_parameter("paint", preload("res://bilder/paint.png"))
+	# Shade where things meet: under eaves, in the joints of a wall, at the foot of a tree.
+	env.ssao_radius = 0.9
+	env.ssao_intensity = 1.6
 	env.glow_blend_mode = Environment.GLOW_BLEND_MODE_SCREEN
 	env.glow_strength = 1.0
 	env.glow_bloom = 0.0
@@ -98,6 +105,45 @@ func _build_motes() -> void:
 	_shower.custom_aabb = _motes.custom_aabb
 	_shower.hide()
 	add_child(_shower)
+	_build_flocks(rng)
+
+## Seven flocks of eighteen in one draw. Two bent wings and a body, eight triangles a bird.
+func _build_flocks(rng: RandomNumberGenerator) -> void:
+	var body := PackedVector3Array([Vector3(0.09, 0, 0), Vector3(0, 0, 0.55), Vector3(-0.09, 0, 0), Vector3(0.09, 0, 0), Vector3(-0.09, 0, 0), Vector3(0, 0, -0.5)])
+	for s: float in [-1.0, 1.0]:
+		var root_front := Vector3(0, 0, 0.2); var root_back := Vector3(0, 0, -0.16)
+		var bend_front := Vector3(0.5 * s, 0, 0.3); var bend_back := Vector3(0.5 * s, 0, -0.06)
+		body.append_array([root_front, bend_front, bend_back, root_front, bend_back, root_back, bend_front, Vector3(1.15 * s, 0, -0.1), bend_back])
+	var shape := []
+	shape.resize(Mesh.ARRAY_MAX)
+	shape[Mesh.ARRAY_VERTEX] = body
+	var bird := ArrayMesh.new()
+	bird.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, shape)
+	var birds := MultiMesh.new()
+	birds.transform_format = MultiMesh.TRANSFORM_3D
+	birds.use_custom_data = true
+	birds.use_colors = true
+	birds.mesh = bird
+	birds.instance_count = 126
+	var place := Color()
+	for i in birds.instance_count:
+		if i % 18 == 0: place = Color(rng.randf(), rng.randf(), rng.randf(), rng.randf())
+		birds.set_instance_transform(i, Transform3D.IDENTITY)
+		birds.set_instance_custom_data(i, place)
+		birds.set_instance_color(i, Color(rng.randf(), rng.randf(), rng.randf(), rng.randf()))
+	_flock_mat.shader = preload("res://skuggor/flock.gdshader")
+	_flocks.multimesh = birds
+	_flocks.material_override = _flock_mat
+	_flocks.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_flocks.custom_aabb = AABB(Vector3.ONE * -420.0, Vector3.ONE * 840.0)
+	_flocks.hide()
+	add_child(_flocks)
+
+## Sums the way travelled. Wind times clock would fling the whole lake sideways
+## each time the wind turns, and the longer the game has run the further.
+func blow(wind: Vector2, time: float) -> void:
+	blown += wind * 0.25 * clampf(time - _blown_time, 0.0, 0.1)
+	_blown_time = time
 
 func quality(level: int) -> void:
 	_level = level
@@ -135,7 +181,13 @@ func step(k: float, time: float, day: float, dawn: float, clouds: float, shower:
 	# Lamps and lit glass bloom into the dark. By day only the sun and wet glints do.
 	_env.glow_intensity = lerpf(0.32, 0.8, _night)
 	_env.glow_hdr_threshold = lerpf(0.90, 0.50, _night)
+	blow(wind, time)
+	rain.set_shader_parameter("blown", blown)
 	_step_motes(shower, time, day, region, land, sun, wind, open, camera)
+	# Birds roost in the dark and sit out the rain.
+	_flocks.visible = open and day > 0.3 and shower < 0.2
+	_flocks.position = camera.global_position
+	_flock_mat.set_shader_parameter("day", smoothstep(0.3, 0.6, day))
 	_shower.visible = shower > 0.0
 	_shower.position = camera.global_position
 	rain.set_shader_parameter("amount", shower * [0.35, 0.7, 1.0][_level] * (0.4 if Val.v.mindre_rorelse else 1.0))

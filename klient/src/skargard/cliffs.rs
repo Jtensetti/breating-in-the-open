@@ -71,16 +71,18 @@ pub(super) fn append(o: &mut Himmelo, i: usize, far: bool) {
         let grain = noise(4.3, 29.);
         let face = shade.lerp(light, (0.32 + grain * 0.72) * (1. - fault));
         let base = slate.lerp(shade, 0.14 + fold * 0.55);
-        let [red, green, blue, _] = o.f[rim + j];
-        let turf = Vec3::new(red, green, blue);
+        // Turf and creepers hang over the lip in aprons, between bare headlands.
+        let apron = karna::brus::mjuk(0.40, 0.62, noise(3.1, 77.));
+        let turf = Vec3::from_slice(&o.f[rim + j][..3]);
         // Additional cuts stay on the corresponding straight profile segment.
         // Narrow lips and spalls never form a second landing surface.
+        let green = turf.lerp(root, 0.35);
         let rows = [
             (loam * 0.30, 0.10, turf.lerp(root, 0.32)),
             (loam, 0.03, root.lerp(shade, 0.47) * 0.86),
             (loam + 0.012, -0.07, shade.lerp(slate, 0.45)),
-            (a, 0., face),
-            (band, 0.13, face.lerp(shade, fold) * 0.91),
+            (a, 0., face.lerp(green, apron * 0.9)),
+            (band, 0.13, (face.lerp(shade, fold) * 0.91).lerp(green, apron * 0.6)),
             (band + 0.013, 0.08, face.lerp(light, grain)),
             (band + 0.021, -0.09, base * 0.80),
             (b, 0., base.lerp(face, 0.17 + 0.68 * grain)),

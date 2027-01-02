@@ -1,6 +1,6 @@
 //! Kharoven regrowth. The old bole ends in a black fork, while living wood
 //! arches downwind around it. Both distances share the same branch tips.
-use crate::bygg::{B, BLAD};
+use crate::bygg::{B, BLAD, rgb};
 use karna::{Vec3, vec3};
 use std::f32::consts::TAU;
 
@@ -30,62 +30,25 @@ fn wood(b: &mut B, joints: &[(Vec3, f32)], sides: usize) {
     }
 }
 
-fn fan(b: &mut B, p: Vec3, size: f32, phase: f32, count: usize, veins: bool, upper: bool) {
-    let edge = if upper {
-        [0xffe682, 0xffcb43, 0xffde60]
-    } else {
-        [0xffb52b, 0xf9851a, 0xffca42]
-    };
-    let shade = if upper {
-        [0xffad27, 0xfb902a]
-    } else {
-        [0xdd5a1f, 0xeb7929]
-    };
-    // A fluted, overlapping spray. The long leeward lobes catch the light,
-    // the short windward ones curl up. Veins are inset faces, never decals.
-    let start = b.nat.p.len();
-    let angle = TAU / count as f32;
-    for k in 0..count {
-        let a = phase + k as f32 * angle;
-        let ray = |t: f32| vec3(t.cos() + 0.28, 0.0, t.sin() * 0.9);
-        let shoulder = |t: f32| p + size * (ray(t) * 0.67 + Vec3::Y * (0.17 + 0.14 * t.sin()));
-        let left = shoulder(a - angle * 0.68);
-        let right = shoulder(a + angle * 0.68);
-        let tip = p + size
-            * (ray(a) * (1.0 + 0.11 * (3. * a).cos())
-                + Vec3::Y * (0.08 - 0.19 * a.cos() + 0.17 * (2. * a).sin()));
-        let mut face = |l, r, colour| {
-            b.f(colour).mask(BLAD);
-            b.tri(p, l, r);
-            b.tri(p, r, l);
-        };
-        if veins {
-            let ridge = (p + tip) * 0.5 + Vec3::Y * (size * 0.23);
-            let rib = ridge.lerp(right, 0.12);
-            // The fan is a folded kite, triangulated at the ridge.
-            face(left, ridge, edge[k % 3]);
-            face(ridge, rib, 0xbe3819);
-            face(rib, right, shade[k % 2]);
-            for (l, r, c) in [
-                (left, ridge, edge[k % 3]),
-                (ridge, rib, 0xd9471b),
-                (rib, right, edge[(k + 1) % 3]),
-            ] {
-                b.f(c).mask(BLAD);
-                b.tri(tip, l, r);
-                b.tri(tip, r, l);
-            }
-        } else {
-            face(left, tip, edge[k % 3]);
-            face(tip, right, shade[k % 2]);
-        }
-    }
-    // Warm sky light filters through to the undersides.
-    for normal in &mut b.nat.n[start..] {
-        if normal.y < 0.0 {
-            *normal = -*normal;
-        }
-        *normal = (*normal + 0.38 * Vec3::Y).normalize();
+// One cloud of leaves on a twig, longer to leeward. Gold lies where the sun
+// reaches, and the red underside glows through from below.
+fn spray(b: &mut B, p: Vec3, size: f32, phase: f32, near: bool) {
+    // Twenty faces cut the corners of the cloud, so the far one is drawn larger.
+    let half = vec3(1.16, 0.56, 1.) * size * if near { 1. } else { 1.1 };
+    let middle = p + vec3(0.2, 0.2, 0.) * size;
+    let from = b.nat.p.len();
+    b.f(0xffb52b).mask(BLAD).sphere(u32::from(near), &|q| {
+        let lobe = 0.13 * (q.x * 5. + phase).sin() * (q.z * 5.3 - phase).cos()
+            + 0.10 * (q.y * 6. + q.x * 3.1 + phase * 2.).sin();
+        // A flat belly, and a crest that piles up.
+        middle + q * half * (1. + lobe) * vec3(1., if q.y < 0. { 0.55 } else { 1. }, 1.)
+    });
+    for i in from..b.nat.p.len() {
+        let lift = (b.nat.p[i].y - middle.y) / half.y;
+        let tone = if lift < -0.28 { 0xd9471b } else if lift < 0.25 { 0xf9961f } else { 0xffcf4a };
+        b.nat.f[i][..3].copy_from_slice(&rgb(tone));
+        let n = b.nat.n[i];
+        b.nat.n[i] = (n + Vec3::Y * (0.38 - 1.5 * n.y.min(0.))).normalize();
     }
 }
 
@@ -171,14 +134,14 @@ pub(super) fn build(b: &mut B, near: bool) {
             if near { 5 } else { 3 },
         );
         let phase = k as f32 * 2.39;
-        fan(b, end, r, phase, if near { 7 } else { 5 }, near, false);
+        spray(b, end, r, phase, near);
         if near {
             let bud = end + vec3(-0.14, 0.27, 0.06) * r;
             b.f(0x573130).ror(bend, bud, 0.037, 0., 3);
-            fan(b, bud, r * 0.77, phase + 0.57, 5, false, true);
+            spray(b, bud, r * 0.5, phase + 0.57, false);
         }
     }
-    fan(b, summit, 1.08, 0.55, if near { 8 } else { 6 }, near, true);
+    spray(b, summit, 0.86, 0.55, near);
 }
 
 #[cfg(test)]

@@ -6,6 +6,8 @@ pub(crate) mod inkwell;
 pub(crate) mod school;
 mod spill;
 mod ember_tree;
+mod stone;
+mod foliage;
 mod woodland;
 pub(crate) mod ecology;
 mod hearth;
@@ -548,7 +550,8 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
             }
         }
         Lov => { let n = if d > 0 { 7 } else { 4 }; b.f(0x6b4a35).ror(vec3(0.0, -0.3, 0.0), vec3(0.15, 2.1, 0.05), 0.42, 0.24, n).ror(vec3(0.15, 2.0, 0.05), vec3(-0.2, 3.4, 0.1), 0.25, 0.14, n); if d > 0 { b.ror(vec3(0.1, 2.0, 0.0), vec3(1.2, 3.2, 0.4), 0.14, 0.06, 5).ror(vec3(0.05, 2.2, 0.0), vec3(-1.2, 3.3, -0.5), 0.13, 0.05, 5); } b.mask = BLAD; b.ton = 0.1;
-            for (x, y, z, r) in [(-0.1, 4.6, 0.0, 1.55), (1.25, 3.9, 0.5, 1.05), (-1.3, 3.95, -0.45, 1.1), (0.2, 3.9, -1.25, 1.0), (-0.3, 3.85, 1.25, 0.95)].into_iter().take(if d > 0 { 5 } else { 3 }) { b.farg = rgb(0x7aa65a); b.mask = BLAD; b.klot(vec3(x, y, z), vec3(r, r * 0.82, r), d, 0.13); } }
+            for (x, y, z, r) in [(-0.1, 4.6, 0.0, 1.55), (1.25, 3.9, 0.5, 1.05), (-1.3, 3.95, -0.45, 1.1), (0.2, 3.9, -1.25, 1.0), (-0.3, 3.85, 1.25, 0.95)].into_iter().take(if d > 0 { 5 } else { 3 }) { b.farg = rgb(0x7aa65a); b.mask = BLAD; b.klot(vec3(x, y, z), vec3(r, r * 0.82, r), d, 0.13);
+                if d > 0 { foliage::tufts(&mut b, vec3(x, y, z), vec3(r, r * 0.82, r) * 1.04, [0x7aa65a, 0x9fc066], 15, (x * 9.) as i32); } } }
         Gran if d & !1 == CYPRESS => {
             // A dark flame, leaning a little from the prevailing wind.
             let near = d & 1 == 1;
@@ -561,9 +564,20 @@ pub fn objekt(o: Objekt, detalj: u32) -> Nat {
                 b.f([0x3f6a4a, 0x35593f, 0x4b7850][i % 3]).mask(CROWN).med(M4::ry(i as f32 * 1.7), |b| { b.klot(vec3(0.1 * t, 0.9 + 5. * t, 0.05), vec3(r, 6.2 / n as f32, r * 0.94), near as u32, 0.16); });
             }
         }
-        Gran => { b.f(0x5a4334).kon(vec3(0.0, -0.3, 0.0), 0.3, 0.16, 2.2, if d > 0 { 6 } else { 4 }); let n = if d > 0 { 4 } else { 2 }; b.ton = 0.1; for i in 0..n { let t = i as f32 / n as f32; b.f(0x3f6e5c).mask(BLAD); let y = 1.1 + t * 4.6; let r = 1.75 * (1.0 - t * 0.72); b.med(M4::ry(i as f32), |b| { b.kon(vec3(0.0, y, 0.0), r, 0.0, 2.4 - t * 0.6, if d > 0 { 8 } else { 5 }); }); b.f(0xe8f2f8).med(M4::ry(i as f32), |b| { b.kon(vec3(0.0, y + 0.95 - t * 0.2, 0.0), r * 0.62, 0.0, 1.5 - t * 0.4, if d > 0 { 8 } else { 5 }); }); } }
-        Sten => { b.f(0x8b8a86).ton = 0.09; b.klot(vec3(0.0, 0.45, 0.0), vec3(1.05, 0.8, 0.95), d.min(1), 0.17); if d > 0 { b.f(0x7f9a5e).klot(vec3(-0.1, 1.02, 0.05), vec3(0.62, 0.2, 0.55), 1, 0.2); b.f(0x7f7e7a).klot(vec3(0.95, 0.1, 0.5), vec3(0.35, 0.3, 0.33), 0, 0.15); } }
-        Dod => { let n = if d > 0 { 6 } else { 4 }; b.f(0x2e2826).ror(vec3(0.0, -0.3, 0.0), vec3(0.25, 2.2, 0.1), 0.34, 0.2, n).ror(vec3(0.25, 2.1, 0.1), vec3(-0.15, 4.3, 0.3), 0.2, 0.05, n).ror(vec3(0.2, 2.0, 0.1), vec3(1.4, 3.4, -0.3), 0.12, 0.02, 4).ror(vec3(0.15, 1.7, 0.1), vec3(-1.1, 3.0, 0.5), 0.12, 0.02, 4); if d > 0 { b.ror(vec3(0.0, 3.2, 0.2), vec3(0.7, 4.3, 0.7), 0.07, 0.0, 4); b.f(0xff6a2a).mask(GLOD).lada(vec3(0.2, 0.9, 0.3), 0.05, 0.25, 0.03); } }
+        Gran => {
+            b.f(0x5a4334).kon(-Vec3::Y * 0.3, 0.27, 0.05, 6.3, if d > 0 { 7 } else { 4 });
+            foliage::spruce(&mut b, (1.05, 7.), 2.05, if d > 0 { (9, 10) } else { (5, 6) }, [0x1f4a40, 0x4d8268], 11, d > 0);
+        }
+        Sten => {
+            b.f(0x94908a).ton = 0.07;
+            stone::boulder(&mut b, vec3(0., 0.42, 0.), vec3(0.98, 0.74, 0.88), 5, [1, 3][d.min(1) as usize], true);
+            if d > 0 { stone::boulder(&mut b, vec3(0.98, 0.08, 0.52), vec3(0.42, 0.36, 0.38), 23, 2, false); }
+        }
+        Dod => {
+            foliage::thinned(&mut b, 0x3a302c, [0xa8502a, 0x8c6a34, 0xc27a33], d > 0);
+            // An ember that has crept into the trunk.
+            if d > 0 { b.f(0xff6a2a).mask(GLOD).lada(vec3(0.2, 0.9, 0.3), 0.05, 0.25, 0.03); }
+        }
         Svamptrad => { let n = if d > 0 { 9 } else { 6 }; b.f(0xd8c8d8).ror(vec3(0.0, -0.3, 0.0), vec3(0.15, 3.4, 0.0), 0.5, 0.26, n.min(7)); b.f(0x8d5fb0).ton = 0.08; b.kon(vec3(0.15, 3.2, 0.0), 2.1, 1.5, 0.55, n).kon(vec3(0.15, 3.75, 0.0), 1.5, 0.35, 0.65, n); if d > 0 { b.f(0xf0d8ff).mask(GLOD); for k in 0..5 { let a = k as f32 * 1.257; b.klot(vec3(0.15 + a.cos() * 1.35, 3.85, a.sin() * 1.35), vec3(0.2, 0.1, 0.2), 0, 0.0); } b.f(0xe8d8ee).kon(vec3(0.15, 3.1, 0.0), 0.4, 1.9, 0.12, n); } }
         Palm => { let n = if d > 0 { 6 } else { 4 }; let mut p = vec3(0.0, -0.3, 0.0); b.f(0x9a7a56); for k in 0..4 { let q = vec3(0.1 * (k * k) as f32, 1.35 * (k + 1) as f32, 0.0); b.ror(p, q, 0.3 - k as f32 * 0.03, 0.24 - k as f32 * 0.03, n); p = q; } b.ton = 0.1; for k in 0..(if d > 0 { 8 } else { 5 }) { let a = k as f32 * if d > 0 { 0.785 } else { 1.257 }; let r = vec3(a.cos(), 0.0, a.sin()); let t = vec3(-a.sin(), 0.0, a.cos()) * 0.42; b.f(0x4f9a62).mask(BLAD).duk(p, p + r * 1.4 + Vec3::Y * 0.6 - t, p + r * 2.7 - Vec3::Y * 0.5, p + r * 1.4 + Vec3::Y * 0.6 + t); } if d > 0 { b.f(0xd98f4a); for k in 0..3 { let a = k as f32 * 2.1; b.klot(p + vec3(a.cos() * 0.25, -0.2, a.sin() * 0.25), Vec3::splat(0.16), 0, 0.0); } } }
         Hydda => { b.f(0x9a8a76).kon(vec3(0.0, -0.8, 0.0), 2.75, 2.6, 1.2, 9); b.f(0xe4d6ba).kon(vec3(0.0, 0.4, 0.0), 2.45, 2.3, 2.1, 9); b.f(0xffffff).mask(TYG).ton = 0.12; b.kon(vec3(0.0, 2.35, 0.0), 3.3, 1.7, 1.0, 9).kon(vec3(0.0, 3.3, 0.0), 1.75, 0.2, 1.5, 9); b.f(0x6b4a35).kon(vec3(0.0, 4.6, 0.0), 0.12, 0.08, 0.7, 5); for k in 0..9 { let a = k as f32 * 0.698 + 0.35; b.ror(vec3(a.cos() * 2.5, 0.3, a.sin() * 2.5), vec3(a.cos() * 2.45, 2.5, a.sin() * 2.45), 0.09, 0.09, 4); }

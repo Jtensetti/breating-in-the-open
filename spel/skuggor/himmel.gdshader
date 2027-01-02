@@ -59,8 +59,8 @@ vec3 ring(vec3 back, vec3 d, float y, float turns, float base, float phase, floa
 	body = mix(body, pigment(vec3(0.29, 0.36, 0.55)), natt);
 	light = mix(light, pigment(vec3(0.52, 0.60, 0.78)), natt);
 	// Rain clouds are lit from nowhere in particular.
-	vec3 slate = pigment(vec3(0.55, 0.60, 0.66)) * mix(1.0, 0.12, natt);
-	shade = mix(shade, slate * 0.72, skur * 0.9); body = mix(body, slate, skur * 0.9); light = mix(light, slate * 1.25, skur * 0.9);
+	vec3 slate = mix(pigment(vec3(0.66, 0.70, 0.76)) * mix(1.0, 0.12, natt), back, 0.45);
+	shade = mix(shade, slate * 0.84, skur); body = mix(body, slate, skur); light = mix(light, slate * 1.18, skur);
 	vec3 colour = mix(mix(shade, body, smoothstep(0.0, 0.62, lit)), light, max(crest, smoothstep(0.62, 1.0, lit)));
 	// Thin rims catch the sun when it stands behind them.
 	float toward = max(dot(d, normalize(soldir)), 0.0);
@@ -98,6 +98,31 @@ vec3 skyline(vec3 bak, vec3 d) {
 		if (y < -0.06) { bak = mix(mix(kant,bla,0.4),bak,smoothstep(-0.205,-0.071,y)); }
 	}
 	return bak;
+}
+
+// Hill behind hill, each paler than the last, for a traveller on the ground.
+// Soft sums of waves, so no crest is a straight line and none repeats in view.
+vec3 downs(vec3 back, vec3 d) {
+	if (d.y > 0.17 || d.y < -0.03) { return back; }
+	float a = atan(d.x, -d.z);
+	vec3 near = mix(mix(pigment(vec3(0.33, 0.48, 0.66)), pigment(vec3(0.52, 0.42, 0.60)), gryn * 0.8), pigment(vec3(0.08, 0.11, 0.21)), natt);
+	near = mix(near, kant * 0.5, skur * 0.6);
+	for (int i = 0; i < 3; i++) {
+		float k = float(i);
+		float far = 1.0 - k * 0.5;
+		// Whole numbers of waves close the circle at due south.
+		float h = 0.5 + 0.30 * sin(a * (3.0 + k) + k * 2.1 + 0.6) + 0.20 * sin(a * (7.0 + 2.0 * k) + k * 4.0) + 0.09 * sin(a * (17.0 + 4.0 * k) + k);
+		float peak = max(0.0, sin(a * (5.0 + k) + 1.7 * k)) * (brus(vec2(a * 9.0 + k * 31.0, 3.0)) + 0.5 * brus(vec2(a * 23.0 + k * 11.0, 7.0)));
+		h = mix(0.012, 0.030, h) * (1.0 + 0.5 * far) + peak * 0.045 * far * far;
+		float y = d.y - (h - 0.006 * k);
+		float cover = 1.0 - smoothstep(-0.0008, 0.0008, y);
+		float brush = textureLod(paint, vec2(a * 2.3, d.y * 9.0 + k * 0.3), 0.0).g - 0.5;
+		vec3 tone = near * (1.0 + 0.35 * brush) * (1.0 + 0.5 * smoothstep(-0.02, 0.0, y));
+		// Mist lies in every valley between them.
+		float mist = mix(0.42, 0.80, far) + 0.30 * (1.0 - smoothstep(-0.030, 0.0, y));
+		back = mix(back, mix(tone, kant * 0.96, clamp(mist, 0.0, 0.94)), cover);
+	}
+	return back;
 }
 
 void sky() {
@@ -161,8 +186,8 @@ void sky() {
 		}
 		if (hog < 1.0 && under < 0.5) {
 			float ground = 1.0 - hog;
-			f = ring(f, d, d.y, 5.0, -0.012, t * 0.00022 + 0.18, 0.0, 0.34, ground);
-			f = ring(f, d, d.y, 4.0, -0.075, t * 0.00030 + 0.64, 0.0, 0.24, ground);
+			f = ring(f, d, d.y, 3.0, -0.030, t * 0.00022 + 0.18, 0.0, 0.20, ground);
+			f = mix(f, downs(f, d), ground);
 		}
 		if (hog > 0. && d.y < 0.42) { f=mix(f,skyline(f,d),hog); }
 		f = mix(f, mix(vec3(0.012, 0.02, 0.045), vec3(0.05, 0.14, 0.17), pow(max(1.0 - abs(d.y), 0.0), 3.0)), under);

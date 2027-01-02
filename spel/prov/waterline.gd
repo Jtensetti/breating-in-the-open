@@ -110,6 +110,15 @@ func _ready() -> void:
 	scene.step(0.1,false,scene.sites[0].frame.origin,false,false)
 	await get_tree().process_frame
 	check(scene.get_child_count() == 0, "Clear on entry")
+	# A turning wind may bend the ripples, but never fling the whole surface.
+	var air := preload("res://skript/atmosphere.gd").new()
+	air.setup(Environment.new(), ShaderMaterial.new())
+	for i in 60: air.blow(Vector2(6,0), 3600.0+i/60.0)
+	var way: Vector2 = air.blown
+	check(way.x > 1.2, "Wind pushes the water")
+	air.blow(Vector2(-6,3), 3601.0)
+	check(air.blown.distance_to(way) < 0.05, "The water jumped when the wind turned")
+	air.free()
 	print("WATERLINE DONE %d checks, %d failures" % [checks,failures])
 	await Ljud.stoppa()
 	await get_tree().create_timer(0.4).timeout

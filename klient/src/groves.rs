@@ -126,13 +126,13 @@ impl Varldsvy {
         }
         for ((layer, kind, _, fill), mut batch) in stands {
             use Kind::*;
-            let rounded = matches!(kind, Oak | Pine | Fir | Birch | Alder | Fig);
+            let rounded = matches!(kind, Oak | Pine | Fir | Birch | Alder | Fig | Snag);
             // Reserve the high bit for vegetation, separate from legacy object meshes.
             let mesh = self
                 .obj_mesh
                 .entry((128 + kind as u8, lod))
                 .or_insert_with(|| {
-                    let n = modeller::ecology::mesh(kind, lod);
+                    let n = modeller::ecology::mesh(kind, lod).round();
                     rita::nat(&if rounded { n.soften() } else { n })
                 });
             // Herbs and flowers below the knee are a few pixels tall past the
@@ -168,12 +168,13 @@ impl Varldsvy {
                     light * (1.09 - 0.18 * seed),
                     seed,
                 ]);
-                data.extend([34., 0., 200., 0.]);
+                let snow = rounded && layer == 0 && self.varld.mark(p.pos.x, p.pos.z, false) == Mark::Sno;
+                data.extend([34., snow as u8 as f32, 200., 0.]);
             }
             mm.set_buffer(&PackedFloat32Array::from(data.as_slice()));
             let mut node = MultiMeshInstance3D::new_alloc();
             node.set_multimesh(&mm);
-            node.set_material_override(self.standing(rounded || matches!(kind, Palm | Snag), lod));
+            node.set_material_override(self.standing(!modeller::ecology::solid(kind), lod));
             node.set_position(v3(origin));
             node.set_layer_mask(1 | (1 << (10 + layer)));
             if lod > 0 || low {

@@ -357,6 +357,11 @@ fn ground(p: Vec2, r: f32, modern: bool) -> f32 {
     if vikt > 0. {
         h = lerp(h, district(j), vikt);
     }
+    if weight > 0. {
+        // Pans, fens and tideways are meant to lie level.
+        const FOLDS: [f32; 12] = [0.5, 0., 0.4, 0., 0.6, 0.7, 0.5, 0.35, 0.9, 0., 0.3, 0.6];
+        h += weight * lerp(FOLDS[i], FOLDS[j], vikt) * super::swell::at(p) * mjuk(3., 14., h);
+    }
     // The tidal channel widens from the quay outwards, following the lower
     // ground as it approaches the sea. Both workplaces sit on dry land.
     let ort = &YTTRE[i];

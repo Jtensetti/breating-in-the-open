@@ -155,7 +155,7 @@ impl Varldsvy {
     }
 }
 /// Placed objects that are living trees and use tree.gdshader.
-fn tree(o: Objekt) -> bool { matches!(o, Objekt::Lov | Objekt::Gran | Objekt::Alder | Objekt::Fir | Objekt::Palm) }
+fn tree(o: Objekt) -> bool { matches!(o, Objekt::Lov | Objekt::Gran | Objekt::Alder | Objekt::Fir | Objekt::Palm | Objekt::Dod) }
 fn farg(h: u32) -> [f32; 3] { bygg::rgb(h) }
 fn json_heltal(v: serde_json::Value) -> serde_json::Value { use serde_json::Value::*; match v { Number(n) => match n.as_f64() { Some(f) if n.is_f64() && f.fract() == 0.0 && f.abs() < 9e15 => Number((f as i64).into()), _ => Number(n) }, Array(a) => Array(a.into_iter().map(json_heltal).collect()), Object(o) => Object(o.into_iter().map(|(k, v)| (k, json_heltal(v))).collect()), x => x } }
 
@@ -961,9 +961,11 @@ impl Varldsvy {
     fn obj_mesh(&mut self, o: Objekt, detalj: u32) -> Gd<ArrayMesh> { self.obj_mesh.entry((o as u8, detalj as u8)).or_insert_with(|| {
         let n = modeller::objekt(o, detalj);
         // A palm is a few single fronds. Every other tree carries a closed crown.
+        use Objekt::*;
+        let n = if tree(o) || matches!(o, Sten | Svamptrad | Ring | Stubbe | Windfall | Glodlok | Askvaxt) { n.round() } else { n };
         if !tree(o) || o == Objekt::Palm { return rita::nat(&n); }
         // The islands' and Kharoven's trees hang separate leaves. Even styles are the far model.
-        let far = (o == Objekt::Lov && detalj >= 2).then(|| modeller::objekt(o, detalj & !1).soften());
+        let far = (o == Objekt::Lov && detalj >= 2).then(|| modeller::objekt(o, detalj & !1).round().soften());
         rita::nat_far(&n.soften(), far.as_ref())
     }).clone() }
     fn ting(&mut self, rot: &mut Gd<Node3D>, obj: &[Obj], lod: u8) {
@@ -1007,10 +1009,12 @@ impl Varldsvy {
                     _ if modeller::hometowns::ALL.contains(&stil) => farg(FOLKFARG[modeller::hometowns::town(stil)]),
                     _ if stil >= 4 => farg(modeller::hamnhus::garn(p)),
                     Objekt::Lov if stil == 2 => [1., 0.8 + 0.25 * hash(o.id as i32, 5), 0.92],
-                    Objekt::Lov | Objekt::Gran | Objekt::Palm | Objekt::Ring => { let h = hash(o.id as i32, 5); let w = pragel(p); if sort == Objekt::Lov && h > 0.86 { [1.25, 0.95, 0.75] } else { let g = 0.85 + h * 0.3; [g * (1.0 + w[3] * 0.2), g, g * (1.0 - w[0] * 0.2)] } }
+                    Objekt::Lov | Objekt::Gran | Objekt::Palm | Objekt::Ring | Objekt::Dod => { let h = hash(o.id as i32, 5); let w = pragel(p); if sort == Objekt::Lov && h > 0.86 { [1.25, 0.95, 0.75] } else { let g = 0.85 + h * 0.3; [g * (1.0 + w[3] * 0.2), g, g * (1.0 - w[0] * 0.2)] } }
                     _ => { let i = if p.distance(LA) < 200.0 { 4 } else { (0..4).min_by(|&a, &b| p.distance(REGION[a].mitt).total_cmp(&p.distance(REGION[b].mitt))).unwrap() }; farg(FOLKFARG[i]) }
                 };
-                b.extend([f[0], f[1], f[2], hash(o.id as i32, 9)]); b.extend([0.0, 0.0, 200.0, 0.0]);
+                // Trees that stand in snow carry some, see tree.gdshader.
+                let snow = (tree(sort) && o.pos.y < 150. && !ar_under(o.pos.y) && self.varld.mark(p.x, p.y, false) == Mark::Sno) as u8 as f32;
+                b.extend([f[0], f[1], f[2], hash(o.id as i32, 9)]); b.extend([0.0, snow, 200.0, 0.0]);
             }
             mm.set_buffer(&PackedFloat32Array::from(b.as_slice()));
             let mut nod = MultiMeshInstance3D::new_alloc(); nod.set_multimesh(&mm); nod.set_material_override(self.standing(tree(sort), lod)); nod.set_position(v3(mitt)); if lod > 0 { nod.set_cast_shadows_setting(godot::classes::geometry_instance_3d::ShadowCastingSetting::OFF); }

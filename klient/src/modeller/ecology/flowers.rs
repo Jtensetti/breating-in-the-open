@@ -53,26 +53,13 @@ fn willowherb(b: &mut B, d: usize) {
             u.cross(Y) * 0.041,
         );
     }
-    for j in 0..[12, 7, 4][d] {
-        let t = j as f32 / [12., 7., 4.][d];
+    for j in 0..[30, 8, 4][d] {
+        let t = j as f32 / [30., 8., 4.][d];
         let u = ray(j as f32 * TURN);
         let p = FOOT.lerp(top, 0.61 + 0.39 * t);
         let tip = p + u * (0.14 - 0.117 * t) + Y * 0.086;
-        let v = u.cross(Y) * (0.073 - 0.040 * t);
-        leaf(
-            green(b, if j % 2 == 0 { 0xcb4176 } else { 0xf695b9 }),
-            p,
-            tip,
-            v,
-        );
-        if d == 0 {
-            leaf(
-                green(b, 0xffcbce),
-                p.lerp(tip, 0.52),
-                tip + u * 0.024 - Y * 0.036,
-                v * 0.56,
-            );
-        }
+        let v = u.cross(Y) * ([0.040, 0.062, 0.073][d] * (1. - 0.5 * t));
+        leaf(green(b, [0xcb4176, 0xf695b9, 0xe0689a, 0xffb9cb][(j * 3) % 4]), p, tip, v);
     }
 }
 
@@ -219,9 +206,9 @@ fn sedge(b: &mut B, d: usize, cotton: bool) {
         let root = FOOT + u * 0.062;
         green(b, [0x507839, 0x879a3b, 0xb0b749][j % 3]).duk(
             root,
-            knee + side * 0.035,
+            knee + side * 0.021,
             tip,
-            knee - side * 0.035,
+            knee - side * 0.021,
         );
     }
     for j in 0..[5, 3, 2][d] {
@@ -343,16 +330,18 @@ fn heather(b: &mut B, d: usize) {
     for j in 0..[8, 4, 2][d] {
         let u = ray(j as f32 * TURN);
         let z = u * (0.09 + 0.037 * j as f32) + Y * (0.47 - 0.021 * j as f32);
-        timber(green(b, 0x573c26), FOOT, z, 0.017, 0.008, 3);
-        for i in 0..[4, 3, 2][d] {
-            let p = FOOT.lerp(z, 1. - 0.099 * i as f32);
-            let v = ray(TURN * i as f32);
-            bud(
-                green(b, [0xf2a4c7, 0xcd6896, 0x983f82][(i + j) % 3]),
+        timber(green(b, 0x6b5a34), FOOT, z, 0.017, 0.008, 3);
+        // A spike of small bells, palest at the top.
+        let bells = [7, 4, 2][d];
+        for i in 0..bells {
+            let t = i as f32 / bells as f32;
+            let p = FOOT.lerp(z, 1. - 0.46 * t);
+            let v = ray(TURN * (i + 3 * j) as f32);
+            leaf(
+                green(b, [0xf7bdd8, 0xe389b3, 0xc76398, 0x9c4788][(4. * t) as usize]),
                 p,
-                p + v * 0.053 - Y * 0.05,
-                0.049,
-                3,
+                p + v * (0.062 + 0.05 * t) + Y * (0.070 - 0.05 * t),
+                v.cross(Y) * [0.034, 0.044, 0.056][d],
             );
         }
     }

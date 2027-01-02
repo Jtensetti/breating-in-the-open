@@ -196,7 +196,7 @@ func _grasmesh() -> ArrayMesh:
 		var b := r * (0.03 + 0.025 * i if i < 6 else 0.17 + 0.045 * ((i * 3) % 7))
 		var h := hojder[i]
 		var fall := h * (0.5 if lang else 0.62)
-		var halv := 0.024 if lang else (0.028 if i < 6 else 0.034)
+		var halv := 0.009 if lang else (0.010 if i < 6 else 0.013)
 		# Each level: height, how far the blade has leaned out, width
 		var nivaer := PackedVector3Array([Vector3(0, 0, 1), Vector3(0.4, 0.1, 0.92), Vector3(0.78, 0.46, 0.6)]) if lang else PackedVector3Array([Vector3(0, 0, 1), Vector3(0.5, 0.25, 0.85)])
 		var bas := v.size()
@@ -214,12 +214,12 @@ func _grasmesh() -> ArrayMesh:
 	var upp := Vector3(0.45, 1, 0).normalized()
 	var tvar := upp.cross(Vector3.BACK)
 	var nav := v.size()
-	v.append(krona); u.append(Vector2(2, 1)); n.append(Vector3.UP)
+	v.append(krona); u.append(Vector2(2, 0.5)); n.append(Vector3.UP)
 	for i in 5:
-		for t: float in [-0.42, 0.42]:
+		for t: float in [-0.56, 0.56]:
 			var w := i * TAU / 5.0 + t
-			v.append(krona + (tvar * cos(w) + Vector3.BACK * sin(w)) * 0.075 + upp * 0.02)
-			u.append(Vector2(3, 1)); n.append(Vector3.UP)
+			v.append(krona + (tvar * cos(w) + Vector3.BACK * sin(w)) * 0.098 + upp * 0.026)
+			u.append(Vector2(3, 0.5 + signf(t) * 0.5)); n.append(Vector3.UP)
 		ix.append_array(PackedInt32Array([nav, nav + 1 + i * 2, nav + 2 + i * 2]))
 	c.resize(v.size()); c.fill(Color.WHITE)
 	var ar := []
@@ -243,11 +243,13 @@ func _val() -> void:
 	var give: Dictionary = detail.STEPS[detail.step]
 	sol.directional_shadow_max_distance = maxf([45.0, 80.0, 140.0][g] * give.reach, 1.0)
 	get_viewport().mesh_lod_threshold = give.shape
+	varld.vatten_mat.set_shader_parameter("quality", 1.0 if g > 0 and detail.step < 2 else 0.0)
 	get_viewport().msaa_3d = [Viewport.MSAA_DISABLED, Viewport.MSAA_2X, Viewport.MSAA_4X][g]
 	get_viewport().scaling_3d_scale = [0.75, 1.0, 1.0][g] * give.scale
 	sol.shadow_enabled = g > 0 and give.reach > 0.0
 	RenderingServer.directional_shadow_atlas_set_size(give.map, true)
 	atmosphere.quality(g)
+	miljo.ssao_enabled = g > 0 and detail.step == 0   # the first thing a hot computer gives up
 	RenderingServer.global_shader_parameter_set("rorelse", 0.35 if Val.v.mindre_rorelse else 1.0)
 
 # ---- Your own server ----
@@ -848,6 +850,7 @@ func _ljussatt(dt: float) -> void:
 	himmel.set_shader_parameter("soldir", arc); himmel.set_shader_parameter("natt", 1.0 - dag); himmel.set_shader_parameter("moln", moln); himmel.set_shader_parameter("skur", shower)
 	himmel.set_shader_parameter("under", 1.0 if under or mall == 8 else 0.0); himmel.set_shader_parameter("t", fposmod(tid, 20000.0))
 	varld.vatten_mat.set_shader_parameter("himmel", kant)
+	varld.vatten_mat.set_shader_parameter("blown", atmosphere.blown)
 	varld.vatten_mat.set_shader_parameter("zenit", topp)
 	var air := miljo.fog_light_color.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("horisont", Vector4(air.r, air.g, air.b, miljo.fog_density))

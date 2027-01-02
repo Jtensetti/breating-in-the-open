@@ -1,6 +1,6 @@
 extends RefCounted
 ## Holds 30 frames a second on a hot or slow computer. It looks at the median and
-## the slowest twentieth of the last 45 frames and gives up crisp shadow, far shapes and sharpness, in
+## the slowest twentieth of the last 45 frames and gives up contact shade and crisp shadow, far shapes and sharpness, in
 ## that order. The player's own graphics setting is the best it ever goes back to.
 
 const STEPS := [

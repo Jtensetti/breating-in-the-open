@@ -26,17 +26,16 @@ var sken := OmniLight3D.new()
 var windows := PackedVector3Array()
 
 # A fold along the midrib gives two different reflections when the leaf turns in the wind.
-# The same six triangles are used in the crown, on the path and by the leaf fall.
+# The same ten triangles are used in the crown, on the path and by the leaf fall.
 func _lov(langd := 1.0, bredd := 1.0) -> ArrayMesh:
 	var yta := SurfaceTool.new()
 	yta.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for sida in [-1.0,1.0]:
-		var fot := Vector3(-1,0,0)
-		var kant := Vector3(-0.41,0.12,sida*0.94)
-		var rygg := Vector3(-0.1,0.71,0)
-		var falt := Vector3(0.48,-0.05,sida*0.68)
-		var spets := Vector3(1.0,0.04,0)
-		var punkter := [fot,kant,rygg,rygg,kant,falt,rygg,falt,spets]
+		# A round belly and a blunt tip, so it reads as a leaf or a petal and not a splinter.
+		var kant := [Vector3(-1,0,0),Vector3(-0.66,0.04,sida*0.58),Vector3(-0.12,0.10,sida*0.96),
+			Vector3(0.44,0.02,sida*0.80),Vector3(0.84,-0.05,sida*0.36),Vector3(1.0,0.04,0)]
+		var punkter := []
+		for i in 5: punkter.append_array([Vector3(-0.1,0.71,0),kant[i],kant[i+1]])
 		if sida < 0: punkter.reverse()
 		for q in punkter: yta.add_vertex(Basis(X,0.84 if langd < 1.0 else 0.0)*(q*Vector3(langd,bredd,bredd)))
 	yta.generate_normals()
@@ -881,10 +880,10 @@ func _strand() -> void:
 			var h := f(0.15,0.38)
 			var c := [IVORY,IVORY,Color("eca632"),Color("dc4b30")][i%4] as Color
 			for t in 3:
-				bit("lov",q+Y*h*0.38,Vector3(0.225,0.072,0.1),Color("578442"),Basis(Y,j+t*2.39)*Basis(Z,h*1.5),1,0.08)
-			for k in 4:
-				var bladvinkel := k*PI/2+j*1.1
-				bit("lov",q+Y*h+radie(bladvinkel)*0.055,Vector3(0.076,0.031,0.063),c,Basis(Y,-bladvinkel)*Basis(Z,0.31),1,0.06)
+				bit("lov",q+Y*h*0.38,Vector3(0.19,0.072,0.068),Color("578442"),Basis(Y,j+t*2.39)*Basis(Z,h*1.5),1,0.08)
+			for k in 6:
+				var bladvinkel := k*TAU/6+j*1.1
+				bit("lov",q+Y*h+radie(bladvinkel)*0.052,Vector3(0.062,0.026,0.036),c,Basis(Y,-bladvinkel)*Basis(Z,0.31),1,0.06)
 			bit("sten",q+Y*(h+0.017),Vector3(0.044,0.038,0.044),BRASS,Basis.IDENTITY,1,0.06)
 	for i in 380:
 		var p := _floor(f(104,123),f(292,323))+Y*0.082

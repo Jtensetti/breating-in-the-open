@@ -286,6 +286,11 @@ fn profile(p: Vec2) -> Option<Sample> {
     (s.fade > 0. || s.glacier).then_some(s)
 }
 
+/// 0 on a bank, 1 where no channel can feel a change in the land.
+pub(super) fn dry_margin(p: Vec2) -> f32 {
+    nearest(p).map_or(1., |(r, t, d)| (1. - r.profile(t, d).fade) * mjuk(90., 205., d.length()))
+}
+
 pub fn near_tile(origin: Vec2, size: f32) -> bool {
     let hi = origin + Vec2::splat(size);
     if origin.abs().max_element() + size <= 4000. {

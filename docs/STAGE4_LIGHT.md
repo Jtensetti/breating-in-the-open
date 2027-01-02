@@ -23,6 +23,62 @@ Light, sky, surfaces and drifting particles, followed by climate air, town windo
 
 Every light has a source in the world: sun, moon, sky, ground, a window or an insect. No particle marks an item, and the dust leaves no trail.
 
+## Grown forms, 2 January 2027
+
+The owner found the concept images softer, less blocky and more rolling than the game, and named the firs, the bare trees, the flowers and the stones in the walls. This pass changes shapes first and shading second.
+
+![The game before this pass and after it, same cameras](production/evidence/organic-before-after.jpg)
+
+| Where | What changed |
+|---|---|
+| Land | Long folds run through open country and die out 45 m before a surveyed town, see [swell.rs](../karna/src/varld/swell.rs). Layered hills close the horizon. |
+| Firs | Whorls of separate boughs that sag and lift at the tip, no two alike, with a torn fringe of needles. Trees that stand in snow carry it along each bough. The stacked cones are gone. |
+| Broadleaf trees | Sprays of leaves root inside the crown and fray to nothing at the tip, so the outline is leaves and not the edge of a face. |
+| Bare trees | The thinned trees of the ash and salt lands keep leaves at the ends of forked limbs. Standing dead trunks carry two living limbs and a sleeve of ivy. |
+| Flowers and herbs | A leaf has a belly, a bent tip and a dark stalk. Heather and willowherb are spikes of small bells. Meadow petals are cut round. Blades of grass are narrower near the eye. |
+| Walls of the villages | Every stone has its own length, worn upper corners, rounded edges and a shaded bed. Damp darkens the foot of a wall and moss takes the lowest stones. |
+| Boulders | Rounded by many random planes, see [stone.rs](../klient/src/modeller/stone.rs). |
+| Water | Mirrors its bank. The surface no longer races when the wind changes, because the client sums the way travelled and no longer multiplies wind by the clock. |
+| Air | Seven flocks of birds by day in dry weather. |
+
+The renderer is still Compatibility, which has no ray tracing, no fog with volume and no true scattering inside a surface. The list below says what each technique is here.
+
+| Technique | In the game |
+|---|---|
+| Procedural noise | Yes. Land, stones, boughs, leaves and paint |
+| Normal and roughness | Relief and wear computed in the shader from the painted texture. There are no separate map files |
+| Ambient occlusion | Yes, screen-space, on medium and high. It is a mild effect under eaves and in joints |
+| HDRI sky | No photograph. The painted sky sets the colour of sky and ground light |
+| Soft shadows | Yes, filtered shadow edges |
+| Planar reflection | A screen-space mirror. What is outside the picture is not reflected |
+| Subsurface scattering | Look-alike. Leaves, blades and crowns let the sun through from behind |
+| Particles | Yes. Seeds, insects, flakes, ash, rain, smoke and steam |
+| Volumetric light | Look-alike. Shafts are drawn over the picture from the sun's place |
+| Motion blur | At high speed only, at the edges of the picture |
+| Colour grade | Yes |
+
+The close-ups in the picture, whose names begin with c, were taken halfway through this pass. The others show the game before it.
+
+### Frame times, 2 January 2027
+
+Same MacBook, 1280 × 720, medium, no frame limit, three seconds per view.
+
+| View | Median | Slowest 5% |
+|---|---:|---:|
+| Old Kettle, street (before contact shade) | 22.9 ms | 24.3 ms |
+| Brindlewick | 23.2 ms | 24.5 ms |
+| Reedle, street | 22.8 ms | 27.5 ms |
+| Kite's End | 25.8 ms | 27.7 ms |
+| Jungle | 28.5 ms | 29.2 ms |
+
+The jungle cost 24.1 ms earlier the same day. Drawing both sides of the leaves is most of the rise. Leaves are now single sheets, which were faster in both paired runs that finished on a busy computer, but the jungle has not been timed again on a calm one.
+
+Sixteen minutes with automatic detail on ended at a median of 27.4 ms and a slowest twentieth of 37.7 ms in the jungle, and 20.0 and 29.6 ms at Kite's End. A backup, a cloud sync and Messages ran at the same time, and the window was covered for much of the run. **The jungle therefore does not yet meet the limit of 33 ms.** With automatic detail off it reached 48 ms. Contact shade is the first thing automatic detail gives up.
+
+### Tests, 2 January 2027
+
+Rust: 750 passed, 0 failed, 35 opt-in tests not run. The client library ran again after the last change. Client run: 1,236 of 1,236. Scenes: 26, where `acoustics` failed once beside two others and then passed three times, once beside two others. Six scenes and the client run were repeated on the final version. Shaders: 33 variants without errors.
+
 ## The world beyond home
 
 ![Bearfolk in snow, Hornfolk and Foxfolk in salt, Birdfolk on soot, a Foxfolk walker in damp woods](stage4/townsfolk.jpg)

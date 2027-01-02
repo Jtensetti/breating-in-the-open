@@ -224,7 +224,21 @@ pub fn contact(p: Vec2) -> Option<waters::Sample> {
 }
 
 pub fn height(p: Vec2) -> f32 {
-    waters::carve(p,dry_height(p))
+    let dry = dry_height(p);
+    waters::carve(p, dry + folds(p, dry))
+}
+
+// Open country rolls. Banks, trails, landings and the salt basin keep their level,
+// and the channels above keep the datum they were surveyed on.
+fn folds(p: Vec2, dry: f32) -> f32 {
+    let inland = mjuk(2.5, 16., dry) * mjuk(135., 118., dry);
+    if inland <= 0. { return 0.; }
+    let apart = |q: Vec2, near: f32, far: f32| mjuk(near * near, far * far, p.distance_squared(q));
+    let sights = SIGHTS.iter().map(|s| apart(s.1, 620., 1100.)).fold(1., f32::min);
+    let open = inland * sights * apart(BASIN, 4000., 8000.)
+        * mjuk(10., 90., super::prospect::trail_distance(p));
+    if open <= 0. { return 0.; }
+    open * waters::dry_margin(p) * crate::varld::swell::clear_of_towns(p) * crate::varld::swell::at(p)
 }
 
 // The Underfold keeps this datum when a new channel cuts the surface.

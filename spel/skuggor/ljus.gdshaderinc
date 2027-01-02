@@ -27,6 +27,18 @@ vec3 malat(vec3 n, vec3 l, float open, vec3 colour, bool sun, mat4 view) {
 	return lit * warm * colour / PI + (1.0 - lit) * mix(markstuds, himmelsken, up * 0.78);
 }
 
+// Turns a painted height in metres into light and shade, without another texture.
+// `v` is the point seen from the camera. Call it outside any branch.
+vec3 bumped(vec3 n, vec3 v, float h) {
+	vec3 dx = dFdx(v), dy = dFdy(v);
+	vec3 a = cross(dy, n), b = cross(n, dx);
+	float area = dot(dx, a);
+	vec3 tilt = (dFdx(h) * a + dFdy(h) * b) * sign(area);
+	// A pixel on a distant slope spans metres. Hold the tilt to some forty degrees.
+	tilt *= min(1.0, 0.85 * abs(area) / max(length(tilt), 1e-9));
+	return normalize(abs(area) * n - tilt);
+}
+
 // The renderer draws everything twice when the sun casts shadows. Land past
 // their reach is drawn once by a copy of its shader with FAR defined, which
 // lights itself from these three. huvud.gd makes the copy and sets the values.

@@ -5,6 +5,7 @@ use karna::{Vec3, varld::ecology::Kind, vec3};
 use std::f32::consts::TAU;
 
 mod flowers;
+use super::foliage::leaf;
 
 const Y: Vec3 = Vec3::Y;
 const TURN: f32 = 2.399963;
@@ -58,16 +59,9 @@ fn roots(b: &mut B, bark: u32, radius: f32, d: usize) {
     }
 }
 
-// One folded leaf or a plume of overlapping pinnae. Two faces keep
-// the colour readable from underneath and on the descent from an island.
-fn leaf(b: &mut B, a: Vec3, z: Vec3, side: Vec3) {
-    let middle = a.lerp(z, 0.46) + Y * (side.length() * 0.32);
-    b.duk(a, middle + side, z, middle - side);
-}
-
 // A low, dark skirt and lit pads with offset summits. Lobes use the
 // smaller single ring, so the model spends its triangles on the outline.
-fn pad(b: &mut B, centre: Vec3, size: Vec3, colours: [u32; 3], phase: f32, n: usize, full: bool) {
+fn pad(b: &mut B, centre: Vec3, size: Vec3, colours: [u32; 3], phase: f32, n: usize, full: bool, tufts: usize) {
     let top = centre + (Y + ray(phase + 2.) * 0.19) * size;
     let base = centre - Y * size.y * 0.66;
     let ring = |i: usize, upper: bool| {
@@ -98,16 +92,19 @@ fn pad(b: &mut B, centre: Vec3, size: Vec3, colours: [u32; 3], phase: f32, n: us
             b.f(colours[1 + i % 2]).mask(material).tri(top, a, z);
         }
     }
+    if material == BLAD {
+        super::foliage::tufts(b, centre, size, [colours[1], colours[2]], tufts, (phase * 97.) as i32);
+    }
     b.ton = 0.06;
 }
 
 fn crown(b: &mut B, c: Vec3, size: Vec3, colour: [u32; 3], angle: f32, d: usize) {
     if d == 2 {
         // Leave the mass of the smaller lobes in the silhouette.
-        pad(b, c, size * vec3(1.22, 1., 1.22), colour, angle, 5, false);
+        pad(b, c, size * vec3(1.22, 1., 1.22), colour, angle, 5, false, 0);
         return;
     }
-    pad(b, c, size, colour, angle, [8, 6][d], d == 0);
+    pad(b, c, size, colour, angle, [8, 6][d], d == 0, [20, 6][d]);
     for j in 0..if d == 0 { 2 } else { 1 } {
         let phase = angle + if j == 0 { 0.72 } else { -0.94 };
         let u = ray(phase);
@@ -120,6 +117,7 @@ fn crown(b: &mut B, c: Vec3, size: Vec3, colour: [u32; 3], angle: f32, d: usize)
             phase,
             5,
             false,
+            [9, 3][d],
         );
         if d == 0 {
             let start = edge + u * size.x * 0.35;
@@ -286,47 +284,7 @@ fn fir(b: &mut B, d: usize) {
         [8, 5, 4][d],
     );
     roots(b, 0x52382d, 0.41, d);
-    let colours = [0x23524a, 0x286050, 0x316c56, 0x39765a, 0x467e5c, 0x63986a];
-    // The tips sweep down before curling back up. Alternate longer boughs
-    // and shortened gaps keep light between the staggered tiers.
-    for (j, &green) in colours.iter().enumerate() {
-        if d == 2 && ![0, 2, 5].contains(&j) {
-            continue;
-        }
-        let y = 1.84 + j as f32 * 1.12;
-        let r = 2.24 - j as f32 * 0.31;
-        let n = [18, 10, 8][d];
-        let head = Y
-            * (y + if d == 2 && j < 5 {
-                4.22
-            } else {
-                1.70 + r * 0.42
-            });
-        let inside = Y * (y + 0.38);
-        let rim = |i: usize| {
-            let a = (i % n) as f32 * TAU / n as f32 + j as f32 * 1.31;
-            let reach = if i % 2 == 0 {
-                1.0 + 0.11 * (3. * a).cos()
-            } else {
-                0.56
-            };
-            ray(a) * (reach * r) + Y * (y + r * (0.43 - 0.64 * reach))
-        };
-        for i in 0..n {
-            let (a, z) = (rim(i), rim(i + 1));
-            b.f(green).mask(BLAD).tri(head, a, z);
-            b.f(0x173b38).mask(BLAD).tri(inside, z, a);
-            if d == 0 && i % 2 == 0 {
-                let u = a.with_y(0.).normalize();
-                let side = u.cross(Y);
-                let turn = a.lerp(head, 0.30);
-                timber(b.f(0x48322e), inside - Y * 0.04, a, 0.059, 0., 3);
-                b.f(if j < 3 { 0x35705a } else { 0x578763 }).mask(BLAD);
-                let tip = a + u * (0.13 * r) - side * 0.05 + Y * 0.08;
-                leaf(b, turn, tip, side * (0.105 * r));
-            }
-        }
-    }
+    super::foliage::spruce(b, (1.5, 8.5), 2.3, [(10, 11), (7, 8), (4, 5)][d], [0x1b453d, 0x5a9068], 23, d == 0);
 }
 
 fn palm(b: &mut B, d: usize) {
@@ -450,6 +408,20 @@ fn snag(b: &mut B, d: usize) {
             );
         }
     }
+    for j in 0..[7, 3, 2][d] {
+        let tone = [[0x58733a, 0x7d8f45], [0x6d8a3e, 0x9fae50], [0x9a7a34, 0xc79a3f]][j % 3];
+        // What still lives grows at the ends of two limbs. Ivy has taken the bole.
+        let (at, half) = if j % 3 == 2 {
+            let i = j / 3;
+            let u = ray(0.66 + i as f32 * TURN);
+            let start = if i == 0 { fork - Y * 0.72 } else { fork.lerp(snap, 0.40) };
+            (start + u * (1.5 - 0.18 * i as f32) + Y * (1.0 + 0.26 * i as f32), vec3(0.95, 0.60, 0.90))
+        } else {
+            let high = 0.7 + 0.62 * j as f32;
+            (vec3(0.08 * high / 3.5, high, -0.05 * high) + ray(1.1 + j as f32 * TURN) * 0.24, vec3(0.40, 0.72, 0.40))
+        };
+        super::foliage::wisp(b, at, half, tone, j as i32, [14, 0, 0][d]);
+    }
 }
 
 // Pleated gills radiate from a pale central stem. The smaller ground
@@ -533,7 +505,7 @@ fn understory(b: &mut B, kind: Kind, d: usize) {
                 }
                 b.f([0x668149, 0x97a34d, 0xc0ad57][j % 3]).mask(BLAD);
                 let bend = foot.lerp(tip, 0.7) - u * 0.12;
-                b.duk(foot, bend + side * 0.076, tip, bend - side * 0.076);
+                b.duk(foot, bend + side * 0.046, tip, bend - side * 0.046);
                 if (d == 0 && j < 3) || (d == 1 && j == 0) {
                     let head = foot + u * 0.19 + Y * (1.15 + 0.13 * j as f32);
                     timber(b.f(0xa6a85b).mask(BLAD), foot, head, 0.022, 0.015, 3);
@@ -601,8 +573,7 @@ fn duff(b: &mut B, kind: Kind, d: usize) {
                 [0x254437, 0x487442, 0x899737],
                 j as f32,
                 6,
-                false,
-            );
+                false, 0);
             if d == 0 && j < 3 {
                 let top = centre + Y * 0.175;
                 timber(b.f(0xb19d51), centre, top, 0.012, 0.006, 3);
@@ -640,6 +611,13 @@ fn duff(b: &mut B, kind: Kind, d: usize) {
     }
 }
 
+/// Caps, crystals and cut wood are closed bodies. Everything that grows leaves is
+/// drawn with a material that shows both sides of them.
+pub(crate) fn solid(kind: Kind) -> bool {
+    use Kind::*;
+    matches!(kind, Stump | Log | Cap | Glow | ShelfFungus | CrystalFan)
+}
+
 pub(crate) fn mesh(kind: Kind, detail: u8) -> Nat {
     use Kind::*;
     let d = detail.min(2) as usize;
@@ -657,6 +635,7 @@ pub(crate) fn mesh(kind: Kind, detail: u8) -> Nat {
         | CrystalFan => (0., 0.),
     };
     b.led = [flex, base, 0., -99.];
+    b.thin = !solid(kind);
     match kind {
         Oak | Pine | Birch | Alder | Fig => grove(&mut b, kind, d),
         Fir => fir(&mut b, d),

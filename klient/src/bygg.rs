@@ -14,6 +14,10 @@ pub const GLOD: f32 = 4.0;
 pub const BLAD: f32 = 5.0;
 /// Foliage that belongs to one rounded crown. Still 5 when rounded, see tree.gdshader.
 pub const CROWN: f32 = 5.25;
+/// Needles on a bough. Still 5 when rounded.
+pub const NEEDLE: f32 = 5.4;
+/// Added to the leaf kind in a corner where the foliage should fray away.
+pub const FRAY: f32 = 0.08;
 /// Window glass seen from the street. The second kind has a lamp behind it.
 pub const PANE: f32 = 15.0;
 pub const LAMP_PANE: f32 = 16.0;
@@ -23,6 +27,9 @@ pub const HEARTH_PANE: f32 = 19.0;
 pub const BLIND: f32 = 17.0;
 /// The upper side of a roof, where snow and ash settle. Otherwise plain.
 pub const ROOF: f32 = 18.0;
+
+/// Weathered rock. Said outright, since moss would hide the grey that tells stone from paint.
+pub const ROCK: f32 = 22.0;
 
 /// The joint number of hanging cloth. Its data is the drop and the length.
 pub const HUNG: f32 = 14.0;
@@ -45,11 +52,33 @@ impl Nat {
             (self.p[t + 1], self.p[t + 2]) = (mid[0], mid[2]);
         }
     }
+    /// Turns the facets of wood and stone into one worn surface. Corners that meet
+    /// share a normal and a tone unless the surface folds by more than some 75 degrees.
+    pub fn round(mut self) -> Self { self.weld(0); self }
+    /// The same for everything from corner `from` on.
+    pub fn weld(&mut self, from: usize) {
+        let key = |p: Vec3| (p * 500.0).round().as_ivec3().to_array();
+        let mut meet: std::collections::HashMap<([i32; 3], u32), Vec<usize>> = Default::default();
+        for i in from..self.p.len() { meet.entry((key(self.p[i]), self.uv[i][1].to_bits())).or_default().push(i); }
+        let (n, f) = (self.n.clone(), self.f.clone());
+        for group in meet.values() {
+            for &i in group {
+                let (mut out, mut tone, mut count) = (Vec3::ZERO, [0.0; 3], 0.0);
+                for &j in group.iter().filter(|&&j| n[i].dot(n[j]) > 0.25) {
+                    out += n[j];
+                    for c in 0..3 { tone[c] += f[j][c]; }
+                    count += 1.0;
+                }
+                self.n[i] = out.normalize_or(n[i]);
+                for c in 0..3 { self.f[i][c] = tone[c] / count; }
+            }
+        }
+    }
     /// Turns the facets of a tree's foliage into one soft mass. Corners that meet
     /// share a normal and a tone, every normal leans out from the heart of the
     /// crown, and the underside sinks into shade.
     pub fn soften(mut self) -> Self {
-        let leaves: Vec<usize> = (0..self.p.len()).filter(|&i| self.uv[i][1] == BLAD).collect();
+        let leaves: Vec<usize> = (0..self.p.len()).filter(|&i| (BLAD..CROWN).contains(&self.uv[i][1]) || (NEEDLE..5.5).contains(&self.uv[i][1])).collect();
         if leaves.is_empty() { return self; }
         let (mut lo, mut hi) = (Vec3::splat(f32::MAX), Vec3::splat(f32::MIN));
         let mut shared: std::collections::HashMap<[i32; 3], (Vec3, [f32; 3], f32)> = Default::default();
@@ -68,7 +97,7 @@ impl Nat {
             self.n[i] = (n.normalize_or_zero() * 0.9 + out + Vec3::Y * 0.15).normalize_or(Vec3::Y);
             let shade = 0.66 + 0.40 * ((self.p[i].y - lo.y) / (half.y * 2.0)).clamp(0.0, 1.0);
             for c in 0..3 { self.f[i][c] = (f[c] / count * shade).min(1.0); }
-            self.uv[i][1] = CROWN;
+            if self.uv[i][1] < CROWN { self.uv[i][1] += CROWN - BLAD; }
         }
         self
     }
@@ -88,8 +117,10 @@ impl M4 {
 }
 pub fn rgb(h: u32) -> [f32; 3] { [(h >> 16 & 255) as f32 / 255.0, (h >> 8 & 255) as f32 / 255.0, (h & 255) as f32 / 255.0] }
 
-pub struct B { pub nat: Nat, pub m: M4, pub farg: [f32; 3], pub ben: f32, pub mask: f32, pub led: [f32; 4], pub ton: f32 }
-impl Default for B { fn default() -> Self { B { nat: Nat::default(), m: M4::ETT, farg: [1.0; 3], ben: 0.0, mask: RAK, led: [0.0, 0.0, 0.0, -99.0], ton: 0.06 } } }
+pub struct B { pub nat: Nat, pub m: M4, pub farg: [f32; 3], pub ben: f32, pub mask: f32, pub led: [f32; 4], pub ton: f32,
+    /// The material draws both sides, so `duk` needs only one.
+    pub thin: bool }
+impl Default for B { fn default() -> Self { B { nat: Nat::default(), m: M4::ETT, farg: [1.0; 3], ben: 0.0, mask: RAK, led: [0.0, 0.0, 0.0, -99.0], ton: 0.06, thin: false } } }
 impl B {
     pub fn ny() -> Self { Self::default() }
     pub fn f(&mut self, h: u32) -> &mut Self { self.farg = rgb(h); self.mask = if IRONS.contains(&h) { JARN } else { RAK }; self }
@@ -145,6 +176,12 @@ impl B {
     }
     /// An angular ball. `skrov` makes it uneven like stone or leaves.
     pub fn klot(&mut self, m: Vec3, r: Vec3, del: u32, skrov: f32) -> &mut Self {
+        let fro = (m.x * 13.0 + m.y * 7.0 + m.z * 29.0) as i32;
+        let f = move |p: Vec3| m + p * r * (1.0 + (hash((p.x * 40.0).round() as i32 + fro, (p.y * 40.0).round() as i32 * 131 + (p.z * 40.0).round() as i32) - 0.5) * 2.0 * skrov);
+        self.sphere(del, &f)
+    }
+    /// Twenty faces halved `del` times. `f` places each direction from the middle.
+    pub fn sphere(&mut self, del: u32, f: &dyn Fn(Vec3) -> Vec3) -> &mut Self {
         let t = 1.618034f32;
         let h: [Vec3; 12] = [vec3(-1.0, t, 0.0), vec3(1.0, t, 0.0), vec3(-1.0, -t, 0.0), vec3(1.0, -t, 0.0), vec3(0.0, -1.0, t), vec3(0.0, 1.0, t), vec3(0.0, -1.0, -t), vec3(0.0, 1.0, -t), vec3(t, 0.0, -1.0), vec3(t, 0.0, 1.0), vec3(-t, 0.0, -1.0), vec3(-t, 0.0, 1.0)].map(|p| p.normalize());
         const Y: [[usize; 3]; 20] = [[0, 11, 5], [0, 5, 1], [0, 1, 7], [0, 7, 10], [0, 10, 11], [1, 5, 9], [5, 11, 4], [11, 10, 2], [10, 7, 6], [7, 1, 8], [3, 9, 4], [3, 4, 2], [3, 2, 6], [3, 6, 8], [3, 8, 9], [4, 9, 5], [2, 4, 11], [6, 2, 10], [8, 6, 7], [9, 8, 1]];
@@ -153,9 +190,7 @@ impl B {
             let (x, y, z) = (((a + c) / 2.0).normalize(), ((c + d) / 2.0).normalize(), ((d + a) / 2.0).normalize());
             dela(b, a, x, z, n - 1, f); dela(b, x, c, y, n - 1, f); dela(b, z, y, d, n - 1, f); dela(b, x, y, z, n - 1, f);
         }
-        let fro = (m.x * 13.0 + m.y * 7.0 + m.z * 29.0) as i32;
-        let f = move |p: Vec3| m + p * r * (1.0 + (hash((p.x * 40.0).round() as i32 + fro, (p.y * 40.0).round() as i32 * 131 + (p.z * 40.0).round() as i32) - 0.5) * 2.0 * skrov);
-        for y in Y { dela(self, h[y[0]], h[y[1]], h[y[2]], del, &f); }
+        for y in Y { dela(self, h[y[0]], h[y[1]], h[y[2]], del, f); }
         self
     }
     /// A flat ring or wheel around the z axis.
@@ -190,7 +225,7 @@ impl B {
         })
     }
     /// Thin cloth that shows from both sides.
-    pub fn duk(&mut self, a: Vec3, b: Vec3, c: Vec3, d: Vec3) -> &mut Self { self.fyr(a, b, c, d); self.fyr(d, c, b, a); self }
+    pub fn duk(&mut self, a: Vec3, b: Vec3, c: Vec3, d: Vec3) -> &mut Self { self.fyr(a, b, c, d); if !self.thin { self.fyr(d, c, b, a); } self }
 }
 
 #[cfg(test)]
@@ -232,12 +267,13 @@ fn a_softened_crown_is_one_mass_and_the_trunk_is_left_alone() {
     let mut tone = std::collections::HashMap::new();
     let mut crown = 0;
     for i in 0..soft.p.len() {
-        if raw.uv[i][1] != BLAD {
+        // Leaves, and the corners of a spray that fray away.
+        if !(BLAD..CROWN).contains(&raw.uv[i][1]) {
             assert_eq!((raw.n[i], raw.f[i], raw.uv[i]), (soft.n[i], soft.f[i], soft.uv[i]));
             continue;
         }
         crown += 1;
-        assert!(soft.uv[i][1] == CROWN && (soft.n[i].length() - 1.0).abs() < 1e-3);
+        assert!(soft.uv[i][1] == raw.uv[i][1] + CROWN - BLAD && (soft.n[i].length() - 1.0).abs() < 1e-3);
         let here = (soft.n[i], soft.f[i]);
         let key = (soft.p[i] * 200.0).round().as_ivec3().to_array();
         assert_eq!(*tone.entry(key).or_insert(here), here, "a crown corner shows its facets");

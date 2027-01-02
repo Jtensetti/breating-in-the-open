@@ -3,6 +3,7 @@ render_mode unshaded, blend_mix, depth_draw_never, cull_disabled, shadows_disabl
 // Falling rain in a box around the camera. Each drop owns a column in the
 // world, so the shower stands still while the traveller walks through it.
 global uniform vec2 vind;
+uniform vec2 blown;                    // the way travelled, see atmosphere.gd
 global uniform vec3 himmelsken;
 // One texel per metre, black under a roof. The same mask dries the ground.
 uniform sampler2D rain_mask : filter_nearest, repeat_disable, hint_default_white;
@@ -17,7 +18,7 @@ void vertex() {
 	vec4 s = INSTANCE_CUSTOM;
 	vec3 way = vec3(vind.x * 4.5, -FALL * (0.85 + 0.3 * s.w), vind.y * 4.5);
 	// TIME wraps once an hour. One jump of a drop then goes unnoticed.
-	vec3 at = mod(s.xyz * BOX + way * TIME - CAMERA_POSITION_WORLD, BOX) - BOX * 0.5;
+	vec3 at = mod(s.xyz * BOX + vec3(blown.x * 18.0, way.y * TIME, blown.y * 18.0) - CAMERA_POSITION_WORLD, BOX) - BOX * 0.5;
 	vec3 world = CAMERA_POSITION_WORLD + at;
 	vec2 cell = (world.xz - rain_frame.xy) / max(rain_frame.z, 1.0);
 	bool near = rain_frame.z > 1.0 && all(greaterThan(cell, vec2(0.0))) && all(lessThan(cell, vec2(1.0)));

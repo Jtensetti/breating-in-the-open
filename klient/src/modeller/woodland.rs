@@ -79,7 +79,7 @@ pub(super) fn alder(b: &mut B, near: bool) {
             let d = radial(j as f32 * 2.4);
             let across = d.cross(Vec3::Y);
             let p = fork * t + d * (0.335 - 0.13 * t);
-            b.f(0x695343).ror(p - across * 0.13, p + across * 0.13, 0.025, 0.009, 3);
+            b.f(0x695343).ror(p - across * 0.13, p + across * 0.13, 0.025, 0., 3);
         }
     }
     b.ton = 0.11;
@@ -94,38 +94,17 @@ pub(super) fn alder(b: &mut B, near: bool) {
     ].into_iter().take(if near { 7 } else { 3 }).enumerate() {
         let c = vec3(x, y, z);
         if near && (1..=4).contains(&j) {
-            b.f(0xa1866c).ror(fork, c, 0.145, 0.046, 5);
+            b.f(0xa1866c).ror(fork, c, 0.145, 0.046, 4);
         }
-        b.f(tint).mask(BLAD).klot(c, vec3(r, 0.84 * r, r), 0, 0.14);
+        let half = vec3(r, 0.84 * r, r);
+        b.f(tint).mask(BLAD).klot(c, half * if near { 0.86 } else { 1. }, 0, 0.14);
+        if near { super::foliage::tufts(b, c, half, [tint, 0xffd75a], 12, j as i32 * 7); }
     }
 }
 
 pub(super) fn fir(b: &mut B, near: bool) {
-    b.f(0x4e3632).kon(-Vec3::Y * 0.25, 0.34, 0.11, 6.1, if near { 7 } else { 4 });
-    // Interleaved drooping tips with dark undersides, turning between whorls.
-    let n = if near { 16 } else { 8 };
-    for (j, (y, r, h, green)) in [
-        (1.52, 2.09, 2.68, 0x204739),
-        (2.61, 1.79, 2.52, 0x265647),
-        (3.85, 1.39, 2.28, 0x2d6554),
-        (5.01, 1.04, 2.16, 0x32715a),
-        (6.15, 0.69, 1.95, 0x498164),
-    ].into_iter().enumerate() {
-        if !near && (j == 1 || j == 3) { continue; }
-        let rim = |i: usize| {
-            let a = (i % n) as f32 * TAU / n as f32 + 0.91 * j as f32;
-            let tip = i % 2 == 0;
-            let reach = if tip { 1. + 0.09 * (3. * a).sin() } else { 0.62 };
-            radial(a) * r * reach + Vec3::Y * (y - if tip { 0.23 * r } else { 0. })
-        };
-        let crown = Vec3::Y * (y + h + if !near && j < 4 { 0.55 } else { 0. });
-        let underside = Vec3::Y * (y + 0.38);
-        for i in 0..n {
-            let (a, c) = (rim(i), rim(i + 1));
-            b.f(green).mask(BLAD).tri(crown, a, c);
-            b.f(0x183831).mask(BLAD).tri(underside, c, a);
-        }
-    }
+    b.f(0x4e3632).kon(-Vec3::Y * 0.25, 0.34, 0.06, 7.2, if near { 7 } else { 4 });
+    super::foliage::spruce(b, (1.25, 8.1), 2.1, if near { (7, 7) } else { (4, 5) }, [0x1d4236, 0x4a8266], 5, false);
 }
 
 pub(super) fn rush(b: &mut B, near: bool) {

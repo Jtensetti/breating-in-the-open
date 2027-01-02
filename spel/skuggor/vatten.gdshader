@@ -1,12 +1,16 @@
 shader_type spatial;
 render_mode cull_disabled, depth_draw_opaque, shadows_disabled;
 #include "ljus.gdshaderinc"
-global uniform vec2 vind;
 global uniform float rorelse;
+// How far the wind has pushed the surface. Wind times the clock would fling the
+// whole lake sideways at every change of wind.
+uniform vec2 blown;
+uniform float quality = 1.0;    // 0 leaves only the sky in the mirror, see detail.gd
 uniform float high_water = 0.0; // metres, from ground::high_water
 uniform vec3 himmel : source_color = vec3(0.55, 0.78, 0.92);
 uniform vec3 zenit : source_color = vec3(0.2, 0.47, 0.82);
 uniform sampler2D bed_depth : hint_depth_texture, filter_nearest, repeat_disable;
+uniform sampler2D drawn : hint_screen_texture, filter_linear, repeat_disable;
 varying vec3 varld;
 varying vec3 nar;   // the same surface, counted from a nearby mark
 varying vec3 stream;
@@ -34,6 +38,28 @@ float foam(vec2 p, vec2 direction) {
 	return brus(p * 1.55) * 0.60 + brus((p - direction * 0.48) * 1.55) * 0.40;
 }
 
+// What stands on the far bank, found by walking the mirrored ray across the
+// picture. Alpha is how sure we are. Past the edge of the picture the sky takes over.
+vec4 mirrored_bank(vec3 from, vec3 ray, mat4 project, mat4 unproject) {
+	float stride = 0.35 + length(from) * 0.05;
+	vec3 at = from;
+	for (int i = 0; i < 12; i++) {
+		at += ray * stride;
+		stride *= 1.5;
+		vec4 clip = project * vec4(at, 1.0);
+		vec2 uv = clip.xy / clip.w * 0.5 + 0.5;
+		if (clip.w <= 0.0 || uv.x < 0.0 || uv.x > 1.0 || uv.y > 1.0) { break; }
+		float deep = textureLod(bed_depth, uv, 0.0).r;
+		vec4 there = unproject * vec4(vec3(uv, deep) * 2.0 - 1.0, 1.0);
+		float behind = there.z / there.w - at.z;
+		if (behind > 0.0 && behind < stride * 1.3 + 0.5) {
+			float edge = smoothstep(0.0, 0.10, uv.x) * smoothstep(0.0, 0.10, 1.0 - uv.x) * smoothstep(0.0, 0.14, 1.0 - uv.y);
+			return vec4(textureLod(drawn, uv, 0.0).rgb, edge);
+		}
+	}
+	return vec4(0.0);
+}
+
 void fragment() {
 	// The drawn bed gives the true water column, so clarity and foam follow every
 	// stone, post and hull. Far off the surveyed depth in the mesh takes over.
@@ -46,16 +72,16 @@ void fragment() {
 	// In the flooded workings, only faint ripples reach the pump.
 	float below = step(0.75, COLOR.g);
 	float t = TIME * rorelse;
-	vec2 p = nar.xz; vec2 v = mix(vind * 0.25, vec2(0.032, 0.017), below) * (1.0 - stream.z * step(0.25, COLOR.g));
+	vec2 p = nar.xz; vec2 gone = mix(blown, vec2(0.032, 0.017) * t, below) * (1.0 - stream.z * step(0.25, COLOR.g));
 	float e = 0.25;
-	float a = brus(p * 0.5 + v * t) + brus(p * 1.3 - v.yx * t * 1.4) * 0.5;
-	float ax = brus((p + vec2(e, 0)) * 0.5 + v * t) + brus((p + vec2(e, 0)) * 1.3 - v.yx * t * 1.4) * 0.5;
-	float az = brus((p + vec2(0, e)) * 0.5 + v * t) + brus((p + vec2(0, e)) * 1.3 - v.yx * t * 1.4) * 0.5;
+	float a = brus(p * 0.5 + gone) + brus(p * 1.3 - gone.yx * 1.4) * 0.5;
+	float ax = brus((p + vec2(e, 0)) * 0.5 + gone) + brus((p + vec2(e, 0)) * 1.3 - gone.yx * 1.4) * 0.5;
+	float az = brus((p + vec2(0, e)) * 0.5 + gone) + brus((p + vec2(0, e)) * 1.3 - gone.yx * 1.4) * 0.5;
 	vec3 slope = cross(dFdx(nar), dFdy(nar));
 	vec2 tilt = slope.xz * sign(slope.y) / max(abs(slope.y), 0.000001);
 	// Small chop for the eye at the bank. It melts into the swell further out.
 	float close = 1.0 - smoothstep(8.0, 45.0, length(CAMERA_POSITION_WORLD - varld));
-	vec2 chop = (texture(penslar, p * 0.31 + v * t * 0.35).rb + texture(penslar, p.yx * 0.47 - v * t * 0.27).br - 1.0) * close * (1.0 - below * 0.7);
+	vec2 chop = (texture(penslar, p * 0.31 + gone * 0.35).rb + texture(penslar, p.yx * 0.47 - gone * 0.27).br - 1.0) * close * (1.0 - below * 0.7);
 	vec3 n = normalize(vec3((a - ax) * 0.55 + chop.x * 0.15, 1.0, (a - az) * 0.55 + chop.y * 0.15)
 		+ vec3(tilt.x, 0.0, tilt.y) * stream.z);
 	vec3 titt = normalize(CAMERA_POSITION_WORLD - varld);
@@ -66,11 +92,11 @@ void fragment() {
 	grund = mix(grund, lin(vec3(0.10, 0.66, 0.62)), still);
 	vec3 f = mix(grund, djupt, 1.0 - exp(-column * mix(0.42, 0.8, still)));
 	// Long strokes of colour lie across the swell and travel with it.
-	vec3 strokes = texture(penslar, p * vec2(0.055, 0.085) + v * t * 0.10).rgb - 0.5;
-	f *= 1.0 + (strokes.r * 0.24 + strokes.b * 0.16) * (1.0 - below);
+	vec3 strokes = texture(penslar, p * vec2(0.055, 0.085) + gone * 0.10).rgb - 0.5;
+	f *= 1.0 + (strokes.r * 0.12 + strokes.b * 0.08) * (1.0 - below);
 	// One broken line where the water meets land, and a second that the swell
 	// washes in. Rivers and pools have no swell.
-	float lace = texture(penslar, p * 0.43 + v * t * 0.12).b + a * 0.35 - 0.76;
+	float lace = texture(penslar, p * 0.43 + gone * 0.12).b + a * 0.35 - 0.76;
 	float wash = fract(t * 0.11 + lace * 0.25 + nar.x * 0.013 + nar.z * 0.009);
 	float skum = 1.0 - smoothstep(0.03, 0.15, column + lace * 0.22);
 	skum = max(skum, (1.0 - smoothstep(0.0, 0.11, abs(column - (1.0 - wash) * 0.62))) * wash * (1.0 - wash) * 2.4 * (1.0 - step(0.25, COLOR.g)) * smoothstep(-0.12, 0.10, lace));
@@ -111,7 +137,15 @@ void fragment() {
 	// Level water mirrors the pale horizon, tilted faces the blue above it.
 	float up = clamp(reflect(-titt, n).y, 0.0, 1.0);
 	vec3 mirrored = mix(lin(himmel) * 0.64, lin(zenit) * 0.9, pow(up, 0.45));
-	f = mix(f, mix(mirrored, lin(vec3(0.11,0.24,0.28)), below), clamp((0.08 + fres * 0.60 * (1.0 + strokes.r * 0.4)) * (1.0 - 0.6 * still), 0.0, 1.0));
+	float sure = 0.0;
+	if (quality > 0.5 && fres > 0.10 && below < 0.5 && fall < 0.5 && titt.y > 0.0) {
+		// Ripples pull the picture out along the line of sight.
+		vec3 calm = normalize(vec3(n.x * 0.22, 1.0, n.z * 0.22));
+		vec4 bank = mirrored_bank(VERTEX, mat3(VIEW_MATRIX) * reflect(-titt, calm), PROJECTION_MATRIX, INV_PROJECTION_MATRIX);
+		sure = bank.a * smoothstep(0.10, 0.30, fres);
+		mirrored = mix(mirrored, bank.rgb * 0.92, sure);
+	}
+	f = mix(f, mix(mirrored, lin(vec3(0.11,0.24,0.28)), below), clamp((0.08 + fres * 0.60 * (1.0 + strokes.r * 0.4)) * (1.0 - 0.6 * still) + 0.30 * sure, 0.0, 1.0));
 	EMISSION = mineral * below * (0.17 + 0.04 * a) + vent * vec3(0.014, 0.07, 0.04);
 	f = mix(f, vec3(0.9), skum * 0.75);
 	// Solglitter

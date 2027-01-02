@@ -1,6 +1,7 @@
 shader_type spatial;
 #include "res://skuggor/ljus.gdshaderinc"
 #include "res://skuggor/ice.gdshaderinc"
+varying vec3 lay;                   // the land itself, before its relief
 varying vec3 varld;
 varying vec2 jord;   // the same ground, counted from a nearby mark
 global uniform float rorelse;
@@ -282,15 +283,24 @@ void fragment() {
 	}
 	// Brush across the beds on a cliff and along the wind on level ground.
 	vec2 level = vec2(dot(jord, vec2(0.94, 0.34)), dot(jord, vec2(-0.34, 0.94)));
-	vec2 cliff = vec2(jord.x + jord.y * 0.8, varld.y * 1.3);
+	// A wall is painted from the side it faces, or the strokes run out along it.
+	float side = smoothstep(0.35, 0.65, nv.x * nv.x / max(dot(nv.xz, nv.xz), 1e-6));
+	vec2 wall_z = vec2(jord.x, varld.y * 1.3), wall_x = vec2(jord.y + 7.3, varld.y * 1.3);
 	float stroke = 0.10 * (1.0 - 0.5 * smoothstep(12.0, 70.0, d));
 	// Turf is short dabs laid every way, dark at the roots and light at the tips.
 	// Long strokes alone smear into a blur when the camera stands low.
 	float dab = texture(penslar, jord * 0.37).b + texture(penslar, jord.yx * 0.93 + 0.31).b - 1.0;
 	float snow = smoothstep(0.72, 0.84, min(f.r, min(f.g, f.b)));
-	f *= 1.0 + dab * mix(mix(0.24, 0.05, snow), 0.50, gront) * (1.0 - brant);
+	// Tussocks, clods and drifts stand up in low light. Cliffs are laid in courses.
+	float rough = texture(penslar, jord * 0.11 + 0.17, 1.5).g - 0.5;
+	vec2 beds = vec2(0.055, 0.125);
+	float course = mix(texture(penslar, wall_z * beds, 2.5).r, texture(penslar, wall_x * beds, 2.5).r, side) - 0.5;
+	float raised = mix(rough * 0.55 * (1.0 - smoothstep(0.10, 0.45, max(world_pixel.x, world_pixel.y))) + dab * mix(0.045, 0.085, gront) * nara, (course * 1.1 + (n - 0.5) * 0.10) * (1.0 - smoothstep(0.03, 0.16, max(world_pixel.x, world_pixel.y))), brant);
+	lay = NORMAL;
+	NORMAL = bumped(NORMAL, VERTEX, raised * (1.0 - 0.45 * snow));
+	f *= 1.0 + dab * mix(mix(0.18, 0.05, snow), 0.40, gront) * (1.0 - brant);
 	f = mix(f, f * vec3(1.16, 1.04, 0.70), smoothstep(0.10, 0.45, dab) * 0.6 * gront);
-	f = mix(penslat(f, level * 0.19, stroke), penslat(f, cliff * 0.11, 0.52), brant);
+	f = mix(penslat(f, level * 0.19, stroke), mix(penslat(f, wall_z * 0.11, 0.45), penslat(f, wall_x * 0.11, 0.45), side), brant);
 	// Snow and salt keep their brushwork at noon instead of burning to paper.
 	f *= 1.0 - 0.17 * smoothstep(0.62, 0.95, dot(f, vec3(0.3, 0.59, 0.11)));
 	f *= mix(vec3(1.0), vec3(0.94, 1.0, 1.10), snow); // the sky lies in every crystal
@@ -339,7 +349,8 @@ void fragment() {
 }
 #ifndef FAR
 void light() {
-	DIFFUSE_LIGHT += malat(NORMAL, LIGHT, ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX);
+	// A tussock on a slope that faces away from the sun stands in the shade of the slope.
+	DIFFUSE_LIGHT += malat(NORMAL, LIGHT, LIGHT_IS_DIRECTIONAL ? ATTENUATION * smoothstep(0.02, 0.16, dot(lay, LIGHT)) : ATTENUATION, LIGHT_COLOR, LIGHT_IS_DIRECTIONAL, VIEW_MATRIX);
 	if (ROUGHNESS < 1.0) {
 		vec3 h = normalize(LIGHT + VIEW + NORMAL * 0.00001);
 		float lobe = pow(clamp(dot(NORMAL, h), 0.0, 1.0), 24.0);

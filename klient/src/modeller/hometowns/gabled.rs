@@ -2,7 +2,7 @@
 //! E1, Crow's Rest in tarred logs under snow against F1, Reedle in pale
 //! sandstone against G1 and G2, and Leth in limewash under red tile against J1. Measures are metres, the door faces +Z, and
 //! the outline comes from `villages::form`.
-use super::kettle::{arch, casement, door, flames, panel, pick, window};
+use super::kettle::{arch, casement, door, dressed, CHUNKY, flames, panel, pick, window};
 use crate::bygg::{B, GLOD, HEARTH_PANE, M4, ROOF, rgb};
 use crate::kit::BRONS;
 use karna::brus::hash;
@@ -46,24 +46,25 @@ pub(crate) fn blocks(b: &mut B, home: usize, (w, z): (f32, f32), (y0, y1): (f32,
         }
         return;
     }
+    let from = b.nat.p.len();
     b.f(JOINT[home]).fyr(vec3(-w, y0, z - 0.03), vec3(w, y0, z - 0.03), vec3(w, y1, z - 0.03), vec3(-w, y1, z - 0.03));
+    let size = size * CHUNKY;
     let rows = ((y1 - y0) / (size * 0.6)).round().max(1.) as i32;
     let n = (w * 2. / size).round().max(1.) as i32;
     for r in 0..rows {
         let (lo, hi) = (y0 + (y1 - y0) * r as f32 / rows as f32, y0 + (y1 - y0) * (r + 1) as f32 / rows as f32);
         for k in 0..=n {
             let j = |m: i32| hash(salt + k * 13 + m, r * 29 + m) - 0.5;
-            let at = |k: i32| (-w + 2. * w * (k as f32 - 0.5 * (r % 2) as f32) / n as f32).clamp(-w, w);
-            let (a, c) = (at(k) + 0.02, at(k + 1) - 0.02);
+            // Some stones are long and some short. A neighbour gives up what this one takes.
+            let at = |k: i32| (-w + 2. * w * (k as f32 - 0.5 * (r % 2) as f32 + 0.5 * (hash(k * 5 + salt, r * 23) - 0.5)) / n as f32).clamp(-w, w);
+            let (a, c) = (if k == 0 { -w } else { at(k) } + 0.012, if k == n { w } else { at(k + 1) } - 0.012);
             if c - a < 0.12 || open((a + c) * 0.5, (lo + hi) * 0.5) { continue; }
-            let d = z + 0.03 + 0.05 * (j(1) + 0.5);
-            let (e, v) = (0.05 + 0.03 * j(2), 0.03 + 0.03 * j(3).abs());
-            let bed = [vec3(a, lo + 0.015, z - 0.02), vec3(c, lo + 0.015, z - 0.02), vec3(c, hi - 0.015, z - 0.02), vec3(a, hi - 0.015, z - 0.02)];
-            let top = [vec3(a + e, lo + v, d), vec3(c - e, lo + v, d), vec3(c - e, hi - v, d), vec3(a + e, hi - v, d)];
-            b.f(pick(STONE[home], salt + k * 7, r)).fyr(top[0], top[1], top[2], top[3]);
-            for i in 0..4 { let m = (i + 1) % 4; b.fyr(bed[i], bed[m], top[m], top[i]); }
+            // What lies in the ground only has to close the wall.
+            if hi < -0.7 { b.f(pick(STONE[home], salt + k * 7, r)).fyr(vec3(a, lo, z), vec3(c, lo, z), vec3(c, hi, z), vec3(a, hi, z)); continue; }
+            dressed(b, pick(STONE[home], salt + k * 7, r), (c - a, hi - lo - 0.03), salt + k * 7 + r * 131, 0.05 + 0.06 * (j(1) + 0.5), &|x, y, d| vec3(a + x, lo + 0.015 + y, z - 0.02 + d));
         }
     }
+    b.nat.weld(from);
 }
 
 /// The outline of a pitched roof: height above the eave at the share `t` of
